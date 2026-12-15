@@ -1,0 +1,2218 @@
+[
+  {
+    "durations_s": [
+      1,
+      1
+    ],
+    "speed": {
+      "segments": [
+        {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "duration_s": 1.0,
+          "peak_time_s": 0.5,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.5,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              },
+              "motor": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 60.0,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.375,
+                "peak_rad_s": 0.375,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.225,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              },
+              "motor": {
+                "signed_peak_rad_s": -18.75,
+                "peak_rad_s": 18.75,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 41.25,
+                "passes": true,
+                "minimum_duration_s": 0.3125
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.75,
+                "peak_rad_s": 0.75,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.75,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 37.5,
+                "peak_rad_s": 37.5,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 72.5,
+                "passes": true,
+                "minimum_duration_s": 0.34090909090909094
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.375,
+                "peak_rad_s": 0.375,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.125,
+                "passes": true,
+                "minimum_duration_s": 0.10714285714285715
+              },
+              "motor": {
+                "signed_peak_rad_s": 7.5,
+                "peak_rad_s": 7.5,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 72.5,
+                "passes": true,
+                "minimum_duration_s": 0.09375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.375,
+                "peak_rad_s": 0.375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.125,
+                "passes": true,
+                "minimum_duration_s": 0.15
+              },
+              "motor": {
+                "signed_peak_rad_s": -15.0,
+                "peak_rad_s": 15.0,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 75.0,
+                "passes": true,
+                "minimum_duration_s": 0.16666666666666669
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.5625,
+                "peak_rad_s": 0.5625,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 3.9375,
+                "passes": true,
+                "minimum_duration_s": 0.125
+              },
+              "motor": {
+                "signed_peak_rad_s": 8.4375,
+                "peak_rad_s": 8.4375,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 71.5625,
+                "passes": true,
+                "minimum_duration_s": 0.10546875
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 0.34090909090909094,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        },
+        {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "duration_s": 1.0,
+          "peak_time_s": 1.5,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.75,
+                "peak_rad_s": 0.75,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.75,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 15.0,
+                "peak_rad_s": 15.0,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 45.0,
+                "passes": true,
+                "minimum_duration_s": 0.25
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -1.6875,
+                "peak_rad_s": 1.6875,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": -0.0875,
+                "passes": false,
+                "minimum_duration_s": 1.0546875
+              },
+              "motor": {
+                "signed_peak_rad_s": -84.375,
+                "peak_rad_s": 84.375,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": -24.375,
+                "passes": false,
+                "minimum_duration_s": 1.40625
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 3.375,
+                "peak_rad_s": 3.375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": -0.875,
+                "passes": false,
+                "minimum_duration_s": 1.35
+              },
+              "motor": {
+                "signed_peak_rad_s": 168.75,
+                "peak_rad_s": 168.75,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": -58.75,
+                "passes": false,
+                "minimum_duration_s": 1.5340909090909092
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.9375,
+                "peak_rad_s": 0.9375,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 2.5625,
+                "passes": true,
+                "minimum_duration_s": 0.2678571428571429
+              },
+              "motor": {
+                "signed_peak_rad_s": 18.75,
+                "peak_rad_s": 18.75,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 61.25,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -2.0625,
+                "peak_rad_s": 2.0625,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 0.4375,
+                "passes": true,
+                "minimum_duration_s": 0.825
+              },
+              "motor": {
+                "signed_peak_rad_s": -82.5,
+                "peak_rad_s": 82.5,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 7.5,
+                "passes": true,
+                "minimum_duration_s": 0.9166666666666667
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": -0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.3125,
+                "passes": true,
+                "minimum_duration_s": 0.04166666666666667
+              },
+              "motor": {
+                "signed_peak_rad_s": -2.8125,
+                "peak_rad_s": 2.8125,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 77.1875,
+                "passes": true,
+                "minimum_duration_s": 0.03515625
+              }
+            }
+          },
+          "output_passes": false,
+          "motor_passes": false,
+          "passes": false,
+          "minimum_duration_s": 1.5340909090909092,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        }
+      ],
+      "output_passes": false,
+      "motor_passes": false,
+      "passes": false
+    },
+    "peak_pass": false,
+    "continuous_proxy_pass": false,
+    "capacity_kg": {
+      "peak": 2.6288602196003867,
+      "continuous_proxy": 1.5759893277264996
+    }
+  },
+  {
+    "durations_s": [
+      2,
+      2
+    ],
+    "speed": {
+      "segments": [
+        {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "duration_s": 2.0,
+          "peak_time_s": 1.0,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.5,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              },
+              "motor": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 60.0,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.4125,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              },
+              "motor": {
+                "signed_peak_rad_s": -9.375,
+                "peak_rad_s": 9.375,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 50.625,
+                "passes": true,
+                "minimum_duration_s": 0.3125
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.375,
+                "peak_rad_s": 0.375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.125,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 18.75,
+                "peak_rad_s": 18.75,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 91.25,
+                "passes": true,
+                "minimum_duration_s": 0.34090909090909094
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.3125,
+                "passes": true,
+                "minimum_duration_s": 0.10714285714285715
+              },
+              "motor": {
+                "signed_peak_rad_s": 3.75,
+                "peak_rad_s": 3.75,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 76.25,
+                "passes": true,
+                "minimum_duration_s": 0.09375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.3125,
+                "passes": true,
+                "minimum_duration_s": 0.15
+              },
+              "motor": {
+                "signed_peak_rad_s": -7.5,
+                "peak_rad_s": 7.5,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 82.5,
+                "passes": true,
+                "minimum_duration_s": 0.16666666666666669
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.28125,
+                "peak_rad_s": 0.28125,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.21875,
+                "passes": true,
+                "minimum_duration_s": 0.125
+              },
+              "motor": {
+                "signed_peak_rad_s": 4.21875,
+                "peak_rad_s": 4.21875,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 75.78125,
+                "passes": true,
+                "minimum_duration_s": 0.10546875
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 0.34090909090909094,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        },
+        {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "duration_s": 2.0,
+          "peak_time_s": 3.0,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.375,
+                "peak_rad_s": 0.375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.125,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 7.5,
+                "peak_rad_s": 7.5,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 52.5,
+                "passes": true,
+                "minimum_duration_s": 0.25
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.84375,
+                "peak_rad_s": 0.84375,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 0.75625,
+                "passes": true,
+                "minimum_duration_s": 1.0546875
+              },
+              "motor": {
+                "signed_peak_rad_s": -42.1875,
+                "peak_rad_s": 42.1875,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 17.8125,
+                "passes": true,
+                "minimum_duration_s": 1.40625
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 1.6875,
+                "peak_rad_s": 1.6875,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 0.8125,
+                "passes": true,
+                "minimum_duration_s": 1.35
+              },
+              "motor": {
+                "signed_peak_rad_s": 84.375,
+                "peak_rad_s": 84.375,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 25.625,
+                "passes": true,
+                "minimum_duration_s": 1.5340909090909092
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.46875,
+                "peak_rad_s": 0.46875,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.03125,
+                "passes": true,
+                "minimum_duration_s": 0.2678571428571429
+              },
+              "motor": {
+                "signed_peak_rad_s": 9.375,
+                "peak_rad_s": 9.375,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 70.625,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -1.03125,
+                "peak_rad_s": 1.03125,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.46875,
+                "passes": true,
+                "minimum_duration_s": 0.825
+              },
+              "motor": {
+                "signed_peak_rad_s": -41.25,
+                "peak_rad_s": 41.25,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 48.75,
+                "passes": true,
+                "minimum_duration_s": 0.9166666666666667
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": -0.09375,
+                "peak_rad_s": 0.09375,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.40625,
+                "passes": true,
+                "minimum_duration_s": 0.04166666666666667
+              },
+              "motor": {
+                "signed_peak_rad_s": -1.40625,
+                "peak_rad_s": 1.40625,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 78.59375,
+                "passes": true,
+                "minimum_duration_s": 0.03515625
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 1.5340909090909092,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        }
+      ],
+      "output_passes": true,
+      "motor_passes": true,
+      "passes": true
+    },
+    "peak_pass": false,
+    "continuous_proxy_pass": false,
+    "capacity_kg": {
+      "peak": 10.515440878401547,
+      "continuous_proxy": 6.303957310905998
+    }
+  },
+  {
+    "durations_s": [
+      4,
+      4
+    ],
+    "speed": {
+      "segments": [
+        {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "duration_s": 4.0,
+          "peak_time_s": 2.0,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.5,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              },
+              "motor": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 60.0,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.09375,
+                "peak_rad_s": 0.09375,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.50625,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              },
+              "motor": {
+                "signed_peak_rad_s": -4.6875,
+                "peak_rad_s": 4.6875,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 55.3125,
+                "passes": true,
+                "minimum_duration_s": 0.3125
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.3125,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 9.375,
+                "peak_rad_s": 9.375,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 100.625,
+                "passes": true,
+                "minimum_duration_s": 0.34090909090909094
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.09375,
+                "peak_rad_s": 0.09375,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.40625,
+                "passes": true,
+                "minimum_duration_s": 0.10714285714285715
+              },
+              "motor": {
+                "signed_peak_rad_s": 1.875,
+                "peak_rad_s": 1.875,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 78.125,
+                "passes": true,
+                "minimum_duration_s": 0.09375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.09375,
+                "peak_rad_s": 0.09375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.40625,
+                "passes": true,
+                "minimum_duration_s": 0.15
+              },
+              "motor": {
+                "signed_peak_rad_s": -3.75,
+                "peak_rad_s": 3.75,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 86.25,
+                "passes": true,
+                "minimum_duration_s": 0.16666666666666669
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.140625,
+                "peak_rad_s": 0.140625,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.359375,
+                "passes": true,
+                "minimum_duration_s": 0.125
+              },
+              "motor": {
+                "signed_peak_rad_s": 2.109375,
+                "peak_rad_s": 2.109375,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 77.890625,
+                "passes": true,
+                "minimum_duration_s": 0.10546875
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 0.34090909090909094,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        },
+        {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "duration_s": 4.0,
+          "peak_time_s": 6.0,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.3125,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 3.75,
+                "peak_rad_s": 3.75,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 56.25,
+                "passes": true,
+                "minimum_duration_s": 0.25
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.421875,
+                "peak_rad_s": 0.421875,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.178125,
+                "passes": true,
+                "minimum_duration_s": 1.0546875
+              },
+              "motor": {
+                "signed_peak_rad_s": -21.09375,
+                "peak_rad_s": 21.09375,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 38.90625,
+                "passes": true,
+                "minimum_duration_s": 1.40625
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.84375,
+                "peak_rad_s": 0.84375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.65625,
+                "passes": true,
+                "minimum_duration_s": 1.35
+              },
+              "motor": {
+                "signed_peak_rad_s": 42.1875,
+                "peak_rad_s": 42.1875,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 67.8125,
+                "passes": true,
+                "minimum_duration_s": 1.5340909090909092
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.234375,
+                "peak_rad_s": 0.234375,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.265625,
+                "passes": true,
+                "minimum_duration_s": 0.2678571428571429
+              },
+              "motor": {
+                "signed_peak_rad_s": 4.6875,
+                "peak_rad_s": 4.6875,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 75.3125,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.515625,
+                "peak_rad_s": 0.515625,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.984375,
+                "passes": true,
+                "minimum_duration_s": 0.825
+              },
+              "motor": {
+                "signed_peak_rad_s": -20.625,
+                "peak_rad_s": 20.625,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 69.375,
+                "passes": true,
+                "minimum_duration_s": 0.9166666666666667
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": -0.046875,
+                "peak_rad_s": 0.046875,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.453125,
+                "passes": true,
+                "minimum_duration_s": 0.04166666666666667
+              },
+              "motor": {
+                "signed_peak_rad_s": -0.703125,
+                "peak_rad_s": 0.703125,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 79.296875,
+                "passes": true,
+                "minimum_duration_s": 0.03515625
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 1.5340909090909092,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        }
+      ],
+      "output_passes": true,
+      "motor_passes": true,
+      "passes": true
+    },
+    "peak_pass": true,
+    "continuous_proxy_pass": true,
+    "capacity_kg": {
+      "peak": 37.19471706031329,
+      "continuous_proxy": 20.63498063817664
+    }
+  },
+  {
+    "durations_s": [
+      0.35,
+      4
+    ],
+    "speed": {
+      "segments": [
+        {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "duration_s": 0.35,
+          "peak_time_s": 0.175,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.5,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              },
+              "motor": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 60.0,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -1.0714285714285714,
+                "peak_rad_s": 1.0714285714285714,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 0.5285714285714286,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              },
+              "motor": {
+                "signed_peak_rad_s": -53.57142857142857,
+                "peak_rad_s": 53.57142857142857,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 6.428571428571429,
+                "passes": true,
+                "minimum_duration_s": 0.3125
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 2.142857142857143,
+                "peak_rad_s": 2.142857142857143,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 0.35714285714285715,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 107.14285714285714,
+                "peak_rad_s": 107.14285714285714,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 2.857142857142857,
+                "passes": true,
+                "minimum_duration_s": 0.34090909090909094
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 1.0714285714285714,
+                "peak_rad_s": 1.0714285714285714,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 2.4285714285714284,
+                "passes": true,
+                "minimum_duration_s": 0.10714285714285715
+              },
+              "motor": {
+                "signed_peak_rad_s": 21.428571428571427,
+                "peak_rad_s": 21.428571428571427,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 58.57142857142857,
+                "passes": true,
+                "minimum_duration_s": 0.09375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -1.0714285714285714,
+                "peak_rad_s": 1.0714285714285714,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.4285714285714286,
+                "passes": true,
+                "minimum_duration_s": 0.15
+              },
+              "motor": {
+                "signed_peak_rad_s": -42.857142857142854,
+                "peak_rad_s": 42.857142857142854,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 47.142857142857146,
+                "passes": true,
+                "minimum_duration_s": 0.16666666666666669
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": 1.6071428571428572,
+                "peak_rad_s": 1.6071428571428572,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 2.892857142857143,
+                "passes": true,
+                "minimum_duration_s": 0.125
+              },
+              "motor": {
+                "signed_peak_rad_s": 24.107142857142858,
+                "peak_rad_s": 24.107142857142858,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 55.892857142857146,
+                "passes": true,
+                "minimum_duration_s": 0.10546875
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 0.34090909090909094,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        },
+        {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "duration_s": 4.0,
+          "peak_time_s": 2.35,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.3125,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 3.75,
+                "peak_rad_s": 3.75,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 56.25,
+                "passes": true,
+                "minimum_duration_s": 0.25
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.421875,
+                "peak_rad_s": 0.421875,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.178125,
+                "passes": true,
+                "minimum_duration_s": 1.0546875
+              },
+              "motor": {
+                "signed_peak_rad_s": -21.09375,
+                "peak_rad_s": 21.09375,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 38.90625,
+                "passes": true,
+                "minimum_duration_s": 1.40625
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.84375,
+                "peak_rad_s": 0.84375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.65625,
+                "passes": true,
+                "minimum_duration_s": 1.35
+              },
+              "motor": {
+                "signed_peak_rad_s": 42.1875,
+                "peak_rad_s": 42.1875,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 67.8125,
+                "passes": true,
+                "minimum_duration_s": 1.5340909090909092
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.234375,
+                "peak_rad_s": 0.234375,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.265625,
+                "passes": true,
+                "minimum_duration_s": 0.2678571428571429
+              },
+              "motor": {
+                "signed_peak_rad_s": 4.6875,
+                "peak_rad_s": 4.6875,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 75.3125,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.515625,
+                "peak_rad_s": 0.515625,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.984375,
+                "passes": true,
+                "minimum_duration_s": 0.825
+              },
+              "motor": {
+                "signed_peak_rad_s": -20.625,
+                "peak_rad_s": 20.625,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 69.375,
+                "passes": true,
+                "minimum_duration_s": 0.9166666666666667
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": -0.046875,
+                "peak_rad_s": 0.046875,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.453125,
+                "passes": true,
+                "minimum_duration_s": 0.04166666666666667
+              },
+              "motor": {
+                "signed_peak_rad_s": -0.703125,
+                "peak_rad_s": 0.703125,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 79.296875,
+                "passes": true,
+                "minimum_duration_s": 0.03515625
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 1.5340909090909092,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        }
+      ],
+      "output_passes": true,
+      "motor_passes": true,
+      "passes": true
+    },
+    "peak_pass": false,
+    "continuous_proxy_pass": false,
+    "capacity_kg": {
+      "peak": 4.148010606109908,
+      "continuous_proxy": 2.4774800806243844
+    }
+  },
+  {
+    "durations_s": [
+      0.5,
+      4
+    ],
+    "speed": {
+      "segments": [
+        {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "duration_s": 0.5,
+          "peak_time_s": 0.25,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.5,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              },
+              "motor": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 60.0,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.75,
+                "peak_rad_s": 0.75,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 0.85,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              },
+              "motor": {
+                "signed_peak_rad_s": -37.5,
+                "peak_rad_s": 37.5,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 22.5,
+                "passes": true,
+                "minimum_duration_s": 0.3125
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 1.5,
+                "peak_rad_s": 1.5,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.0,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 75.0,
+                "peak_rad_s": 75.0,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 35.0,
+                "passes": true,
+                "minimum_duration_s": 0.34090909090909094
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.75,
+                "peak_rad_s": 0.75,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 2.75,
+                "passes": true,
+                "minimum_duration_s": 0.10714285714285715
+              },
+              "motor": {
+                "signed_peak_rad_s": 15.0,
+                "peak_rad_s": 15.0,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 65.0,
+                "passes": true,
+                "minimum_duration_s": 0.09375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.75,
+                "peak_rad_s": 0.75,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.75,
+                "passes": true,
+                "minimum_duration_s": 0.15
+              },
+              "motor": {
+                "signed_peak_rad_s": -30.0,
+                "peak_rad_s": 30.0,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 60.0,
+                "passes": true,
+                "minimum_duration_s": 0.16666666666666669
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": 1.125,
+                "peak_rad_s": 1.125,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 3.375,
+                "passes": true,
+                "minimum_duration_s": 0.125
+              },
+              "motor": {
+                "signed_peak_rad_s": 16.875,
+                "peak_rad_s": 16.875,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 63.125,
+                "passes": true,
+                "minimum_duration_s": 0.10546875
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 0.34090909090909094,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        },
+        {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "duration_s": 4.0,
+          "peak_time_s": 2.5,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.3125,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 3.75,
+                "peak_rad_s": 3.75,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 56.25,
+                "passes": true,
+                "minimum_duration_s": 0.25
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.421875,
+                "peak_rad_s": 0.421875,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.178125,
+                "passes": true,
+                "minimum_duration_s": 1.0546875
+              },
+              "motor": {
+                "signed_peak_rad_s": -21.09375,
+                "peak_rad_s": 21.09375,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 38.90625,
+                "passes": true,
+                "minimum_duration_s": 1.40625
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.84375,
+                "peak_rad_s": 0.84375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.65625,
+                "passes": true,
+                "minimum_duration_s": 1.35
+              },
+              "motor": {
+                "signed_peak_rad_s": 42.1875,
+                "peak_rad_s": 42.1875,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 67.8125,
+                "passes": true,
+                "minimum_duration_s": 1.5340909090909092
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.234375,
+                "peak_rad_s": 0.234375,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.265625,
+                "passes": true,
+                "minimum_duration_s": 0.2678571428571429
+              },
+              "motor": {
+                "signed_peak_rad_s": 4.6875,
+                "peak_rad_s": 4.6875,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 75.3125,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.515625,
+                "peak_rad_s": 0.515625,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.984375,
+                "passes": true,
+                "minimum_duration_s": 0.825
+              },
+              "motor": {
+                "signed_peak_rad_s": -20.625,
+                "peak_rad_s": 20.625,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 69.375,
+                "passes": true,
+                "minimum_duration_s": 0.9166666666666667
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": -0.046875,
+                "peak_rad_s": 0.046875,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.453125,
+                "passes": true,
+                "minimum_duration_s": 0.04166666666666667
+              },
+              "motor": {
+                "signed_peak_rad_s": -0.703125,
+                "peak_rad_s": 0.703125,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 79.296875,
+                "passes": true,
+                "minimum_duration_s": 0.03515625
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 1.5340909090909092,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        }
+      ],
+      "output_passes": true,
+      "motor_passes": true,
+      "passes": true
+    },
+    "peak_pass": false,
+    "continuous_proxy_pass": false,
+    "capacity_kg": {
+      "peak": 8.46532776757124,
+      "continuous_proxy": 5.056081797192621
+    }
+  },
+  {
+    "durations_s": [
+      1,
+      4
+    ],
+    "speed": {
+      "segments": [
+        {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "duration_s": 1.0,
+          "peak_time_s": 0.5,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.5,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              },
+              "motor": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 60.0,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.375,
+                "peak_rad_s": 0.375,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.225,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              },
+              "motor": {
+                "signed_peak_rad_s": -18.75,
+                "peak_rad_s": 18.75,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 41.25,
+                "passes": true,
+                "minimum_duration_s": 0.3125
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.75,
+                "peak_rad_s": 0.75,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.75,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 37.5,
+                "peak_rad_s": 37.5,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 72.5,
+                "passes": true,
+                "minimum_duration_s": 0.34090909090909094
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.375,
+                "peak_rad_s": 0.375,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.125,
+                "passes": true,
+                "minimum_duration_s": 0.10714285714285715
+              },
+              "motor": {
+                "signed_peak_rad_s": 7.5,
+                "peak_rad_s": 7.5,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 72.5,
+                "passes": true,
+                "minimum_duration_s": 0.09375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.375,
+                "peak_rad_s": 0.375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.125,
+                "passes": true,
+                "minimum_duration_s": 0.15
+              },
+              "motor": {
+                "signed_peak_rad_s": -15.0,
+                "peak_rad_s": 15.0,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 75.0,
+                "passes": true,
+                "minimum_duration_s": 0.16666666666666669
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.5625,
+                "peak_rad_s": 0.5625,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 3.9375,
+                "passes": true,
+                "minimum_duration_s": 0.125
+              },
+              "motor": {
+                "signed_peak_rad_s": 8.4375,
+                "peak_rad_s": 8.4375,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 71.5625,
+                "passes": true,
+                "minimum_duration_s": 0.10546875
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 0.34090909090909094,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        },
+        {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "duration_s": 4.0,
+          "peak_time_s": 3.0,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.3125,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 3.75,
+                "peak_rad_s": 3.75,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 56.25,
+                "passes": true,
+                "minimum_duration_s": 0.25
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.421875,
+                "peak_rad_s": 0.421875,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.178125,
+                "passes": true,
+                "minimum_duration_s": 1.0546875
+              },
+              "motor": {
+                "signed_peak_rad_s": -21.09375,
+                "peak_rad_s": 21.09375,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 38.90625,
+                "passes": true,
+                "minimum_duration_s": 1.40625
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.84375,
+                "peak_rad_s": 0.84375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.65625,
+                "passes": true,
+                "minimum_duration_s": 1.35
+              },
+              "motor": {
+                "signed_peak_rad_s": 42.1875,
+                "peak_rad_s": 42.1875,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 67.8125,
+                "passes": true,
+                "minimum_duration_s": 1.5340909090909092
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.234375,
+                "peak_rad_s": 0.234375,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.265625,
+                "passes": true,
+                "minimum_duration_s": 0.2678571428571429
+              },
+              "motor": {
+                "signed_peak_rad_s": 4.6875,
+                "peak_rad_s": 4.6875,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 75.3125,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.515625,
+                "peak_rad_s": 0.515625,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.984375,
+                "passes": true,
+                "minimum_duration_s": 0.825
+              },
+              "motor": {
+                "signed_peak_rad_s": -20.625,
+                "peak_rad_s": 20.625,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 69.375,
+                "passes": true,
+                "minimum_duration_s": 0.9166666666666667
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": -0.046875,
+                "peak_rad_s": 0.046875,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.453125,
+                "passes": true,
+                "minimum_duration_s": 0.04166666666666667
+              },
+              "motor": {
+                "signed_peak_rad_s": -0.703125,
+                "peak_rad_s": 0.703125,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 79.296875,
+                "passes": true,
+                "minimum_duration_s": 0.03515625
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 1.5340909090909092,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        }
+      ],
+      "output_passes": true,
+      "motor_passes": true,
+      "passes": true
+    },
+    "peak_pass": true,
+    "continuous_proxy_pass": false,
+    "capacity_kg": {
+      "peak": 33.86131107028496,
+      "continuous_proxy": 20.224327188770484
+    }
+  },
+  {
+    "durations_s": [
+      2,
+      4
+    ],
+    "speed": {
+      "segments": [
+        {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "duration_s": 2.0,
+          "peak_time_s": 1.0,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.5,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              },
+              "motor": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 60.0,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.4125,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              },
+              "motor": {
+                "signed_peak_rad_s": -9.375,
+                "peak_rad_s": 9.375,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 50.625,
+                "passes": true,
+                "minimum_duration_s": 0.3125
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.375,
+                "peak_rad_s": 0.375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.125,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 18.75,
+                "peak_rad_s": 18.75,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 91.25,
+                "passes": true,
+                "minimum_duration_s": 0.34090909090909094
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.3125,
+                "passes": true,
+                "minimum_duration_s": 0.10714285714285715
+              },
+              "motor": {
+                "signed_peak_rad_s": 3.75,
+                "peak_rad_s": 3.75,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 76.25,
+                "passes": true,
+                "minimum_duration_s": 0.09375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.3125,
+                "passes": true,
+                "minimum_duration_s": 0.15
+              },
+              "motor": {
+                "signed_peak_rad_s": -7.5,
+                "peak_rad_s": 7.5,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 82.5,
+                "passes": true,
+                "minimum_duration_s": 0.16666666666666669
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.28125,
+                "peak_rad_s": 0.28125,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.21875,
+                "passes": true,
+                "minimum_duration_s": 0.125
+              },
+              "motor": {
+                "signed_peak_rad_s": 4.21875,
+                "peak_rad_s": 4.21875,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 75.78125,
+                "passes": true,
+                "minimum_duration_s": 0.10546875
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 0.34090909090909094,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        },
+        {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "duration_s": 4.0,
+          "peak_time_s": 4.0,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.3125,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 3.75,
+                "peak_rad_s": 3.75,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 56.25,
+                "passes": true,
+                "minimum_duration_s": 0.25
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.421875,
+                "peak_rad_s": 0.421875,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.178125,
+                "passes": true,
+                "minimum_duration_s": 1.0546875
+              },
+              "motor": {
+                "signed_peak_rad_s": -21.09375,
+                "peak_rad_s": 21.09375,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 38.90625,
+                "passes": true,
+                "minimum_duration_s": 1.40625
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.84375,
+                "peak_rad_s": 0.84375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.65625,
+                "passes": true,
+                "minimum_duration_s": 1.35
+              },
+              "motor": {
+                "signed_peak_rad_s": 42.1875,
+                "peak_rad_s": 42.1875,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 67.8125,
+                "passes": true,
+                "minimum_duration_s": 1.5340909090909092
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.234375,
+                "peak_rad_s": 0.234375,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.265625,
+                "passes": true,
+                "minimum_duration_s": 0.2678571428571429
+              },
+              "motor": {
+                "signed_peak_rad_s": 4.6875,
+                "peak_rad_s": 4.6875,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 75.3125,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.515625,
+                "peak_rad_s": 0.515625,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.984375,
+                "passes": true,
+                "minimum_duration_s": 0.825
+              },
+              "motor": {
+                "signed_peak_rad_s": -20.625,
+                "peak_rad_s": 20.625,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 69.375,
+                "passes": true,
+                "minimum_duration_s": 0.9166666666666667
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": -0.046875,
+                "peak_rad_s": 0.046875,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.453125,
+                "passes": true,
+                "minimum_duration_s": 0.04166666666666667
+              },
+              "motor": {
+                "signed_peak_rad_s": -0.703125,
+                "peak_rad_s": 0.703125,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 79.296875,
+                "passes": true,
+                "minimum_duration_s": 0.03515625
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 1.5340909090909092,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        }
+      ],
+      "output_passes": true,
+      "motor_passes": true,
+      "passes": true
+    },
+    "peak_pass": true,
+    "continuous_proxy_pass": true,
+    "capacity_kg": {
+      "peak": 37.19471706031329,
+      "continuous_proxy": 20.63498063817664
+    }
+  },
+  {
+    "durations_s": [
+      3,
+      4
+    ],
+    "speed": {
+      "segments": [
+        {
+          "segment_index": 0,
+          "start": "folded",
+          "end": "primary",
+          "duration_s": 3.0,
+          "peak_time_s": 1.5,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.5,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              },
+              "motor": {
+                "signed_peak_rad_s": 0.0,
+                "peak_rad_s": 0.0,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 60.0,
+                "passes": true,
+                "minimum_duration_s": 0.0
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.125,
+                "peak_rad_s": 0.125,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.475,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              },
+              "motor": {
+                "signed_peak_rad_s": -6.25,
+                "peak_rad_s": 6.25,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 53.75,
+                "passes": true,
+                "minimum_duration_s": 0.3125
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.25,
+                "peak_rad_s": 0.25,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.25,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 12.5,
+                "peak_rad_s": 12.5,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 97.5,
+                "passes": true,
+                "minimum_duration_s": 0.34090909090909094
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.125,
+                "peak_rad_s": 0.125,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.375,
+                "passes": true,
+                "minimum_duration_s": 0.10714285714285715
+              },
+              "motor": {
+                "signed_peak_rad_s": 2.5,
+                "peak_rad_s": 2.5,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 77.5,
+                "passes": true,
+                "minimum_duration_s": 0.09375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.125,
+                "peak_rad_s": 0.125,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.375,
+                "passes": true,
+                "minimum_duration_s": 0.15
+              },
+              "motor": {
+                "signed_peak_rad_s": -5.0,
+                "peak_rad_s": 5.0,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 85.0,
+                "passes": true,
+                "minimum_duration_s": 0.16666666666666669
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.3125,
+                "passes": true,
+                "minimum_duration_s": 0.125
+              },
+              "motor": {
+                "signed_peak_rad_s": 2.8125,
+                "peak_rad_s": 2.8125,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 77.1875,
+                "passes": true,
+                "minimum_duration_s": 0.10546875
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 0.34090909090909094,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        },
+        {
+          "segment_index": 1,
+          "start": "primary",
+          "end": "tilted",
+          "duration_s": 4.0,
+          "peak_time_s": 5.0,
+          "by_joint": {
+            "j1_base_yaw": {
+              "output": {
+                "signed_peak_rad_s": 0.1875,
+                "peak_rad_s": 0.1875,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 2.3125,
+                "passes": true,
+                "minimum_duration_s": 0.3
+              },
+              "motor": {
+                "signed_peak_rad_s": 3.75,
+                "peak_rad_s": 3.75,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 56.25,
+                "passes": true,
+                "minimum_duration_s": 0.25
+              }
+            },
+            "j2_shoulder": {
+              "output": {
+                "signed_peak_rad_s": -0.421875,
+                "peak_rad_s": 0.421875,
+                "rating_rad_s": 1.6,
+                "margin_rad_s": 1.178125,
+                "passes": true,
+                "minimum_duration_s": 1.0546875
+              },
+              "motor": {
+                "signed_peak_rad_s": -21.09375,
+                "peak_rad_s": 21.09375,
+                "rating_rad_s": 60.0,
+                "margin_rad_s": 38.90625,
+                "passes": true,
+                "minimum_duration_s": 1.40625
+              }
+            },
+            "j3_elbow": {
+              "output": {
+                "signed_peak_rad_s": 0.84375,
+                "peak_rad_s": 0.84375,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.65625,
+                "passes": true,
+                "minimum_duration_s": 1.35
+              },
+              "motor": {
+                "signed_peak_rad_s": 42.1875,
+                "peak_rad_s": 42.1875,
+                "rating_rad_s": 110.0,
+                "margin_rad_s": 67.8125,
+                "passes": true,
+                "minimum_duration_s": 1.5340909090909092
+              }
+            },
+            "j4_wrist_roll": {
+              "output": {
+                "signed_peak_rad_s": 0.234375,
+                "peak_rad_s": 0.234375,
+                "rating_rad_s": 3.5,
+                "margin_rad_s": 3.265625,
+                "passes": true,
+                "minimum_duration_s": 0.2678571428571429
+              },
+              "motor": {
+                "signed_peak_rad_s": 4.6875,
+                "peak_rad_s": 4.6875,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 75.3125,
+                "passes": true,
+                "minimum_duration_s": 0.234375
+              }
+            },
+            "j5_wrist_pitch": {
+              "output": {
+                "signed_peak_rad_s": -0.515625,
+                "peak_rad_s": 0.515625,
+                "rating_rad_s": 2.5,
+                "margin_rad_s": 1.984375,
+                "passes": true,
+                "minimum_duration_s": 0.825
+              },
+              "motor": {
+                "signed_peak_rad_s": -20.625,
+                "peak_rad_s": 20.625,
+                "rating_rad_s": 90.0,
+                "margin_rad_s": 69.375,
+                "passes": true,
+                "minimum_duration_s": 0.9166666666666667
+              }
+            },
+            "j6_tool_roll": {
+              "output": {
+                "signed_peak_rad_s": -0.046875,
+                "peak_rad_s": 0.046875,
+                "rating_rad_s": 4.5,
+                "margin_rad_s": 4.453125,
+                "passes": true,
+                "minimum_duration_s": 0.04166666666666667
+              },
+              "motor": {
+                "signed_peak_rad_s": -0.703125,
+                "peak_rad_s": 0.703125,
+                "rating_rad_s": 80.0,
+                "margin_rad_s": 79.296875,
+                "passes": true,
+                "minimum_duration_s": 0.03515625
+              }
+            }
+          },
+          "output_passes": true,
+          "motor_passes": true,
+          "passes": true,
+          "minimum_duration_s": 1.5340909090909092,
+          "minimum_duration_status": "feasible",
+          "governing_limits": [
+            {
+              "joint": "j3_elbow",
+              "side": "motor"
+            }
+          ],
+          "missing_ratings": []
+        }
+      ],
+      "output_passes": true,
+      "motor_passes": true,
+      "passes": true
+    },
+    "peak_pass": true,
+    "continuous_proxy_pass": true,
+    "capacity_kg": {
+      "peak": 37.19471706031329,
+      "continuous_proxy": 20.63498063817664
+    }
+  }
+]

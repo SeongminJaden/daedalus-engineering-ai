@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Rotation of the occluding square
+
+The axis-aligned mask overstated resistance to occlusion. At each of
+841 registration sites, we identified the export rays that still
+failed the height gate after favorable depth corrections of 25 µm.
+If their maximum separation is D, a covering square must have side
+at least D/√2. We put the farthest two rays on opposite corners
+and verified containment of every other outlier. This establishes
+attainability for these patterns. The script stops if containment
+fails.
+
+| Pattern | Minimum square side, axes fixed | Minimum side, free rotation |
+| --- | ---: | ---: |
+| Focused | 150 µm | 107.53 µm |
+| Extended | 400 µm | 283.39 µm |
+| Wider | 450 µm | 318.69 µm |
+
+A 300 µm square can therefore hide the extended pattern. Moving the
+ray at (1250, 0) to (1300, 0) µm enlarges the footprint to 2.30 mm
+and retains a discrepancy at every sampled shift under this mask.
+The largest source deviation rises to 471.63 µm, leaving just 3.37 µm
+after the adverse depth correction. A larger footprint trades away
+reference margin. The result concerns a single opaque square that
+removes rays on the archived meshes.
+
+Run `python -m scripts.check_hinge_scan --rotated` for the
+[rotation bounds](hinge-web-413-rotated.json).
+
 ### Contiguous loss of inspection rays
 
 A single occlusion can remove more than two neighboring rays. We

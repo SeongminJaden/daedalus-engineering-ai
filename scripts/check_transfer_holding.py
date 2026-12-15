@@ -5,7 +5,7 @@ from pathlib import Path
 from projects.manipulator.drive_mount_gravity import drive_mount_gravity, read_bom
 
 
-def study(data, *, placement=False, capacity=False, acceleration=False, timed=False):
+def study(data, *, placement=False, capacity=False, acceleration=False, timed=False, speed=False):
     def read(key):
         return json.loads((data/f"offset-grip-{key}.json").read_text())
 
@@ -27,16 +27,23 @@ def study(data, *, placement=False, capacity=False, acceleration=False, timed=Fa
     ]:
         lead = dict(name="lead",point_m=[.11,y,0],anchor_world_m=anchor,
                     rest_length_m=rest,stiffness_n_m=.5,max_extension_m=.15,max_tension_n=.08)
-        if timed:
+        if timed or speed:
             if rest!=.37:
                 continue
-            for duration in (1,2,4,8,16):
-                for n in (40,80):
-                    spec = dict(waypoints=route,intervals_per_segment=n,segment_durations_s=[duration]*2,
+            schedules = [(1,1),(2,2),(4,4),(.35,4),(.5,4),(1,4),(2,4),(3,4)] if speed else [(t,t) for t in (1,2,4,8,16)]
+            for durations in schedules:
+                for n in ((80,) if speed else (40,80)):
+                    spec = dict(waypoints=route,intervals_per_segment=n,segment_durations_s=list(durations),
                                 size_payload=True)
                     trial = dict(load,payload_com_m=[-.1045,*load["payload_com_m"][1:]],spring_tethers=[lead],
                                  static_holding_path=spec)
                     path = drive_mount_gravity(bom,masses,poses,static_loads=trial)["static_holding"]["static_holding_path"]
+                    if speed:
+                        rows.append(dict(durations_s=durations,speed=path["speed_ratings"],
+                                         peak_pass=path["all_peak_checks_pass"],
+                                         continuous_proxy_pass=path["all_continuous_proxy_checks_pass"],
+                                         capacity_kg={k:v["maximum_payload_kg"] for k,v in path["payload_capacity"].items()}))
+                        continue
                     rows.append(dict(center_m=trial["payload_com_m"],inputs=spec,samples=path["samples_evaluated"],
                                      capacity=path["payload_capacity"]))
             continue
@@ -83,6 +90,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--speed",action="store_true",help="Compare motor and gearbox speeds with payload screens")
     mode.add_argument("--timed",action="store_true",help="Derive payload acceleration from timed joint motion")
     mode.add_argument("--acceleration",action="store_true",help="Compare prescribed payload inertial loads")
     mode.add_argument("--capacity",action="store_true",help="Compare waypoint and path payload limits")

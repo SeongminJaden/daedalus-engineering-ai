@@ -12576,3 +12576,37 @@ WEB jobs 413 and 400 [contiguous dropout](pai-2-compression.md#contiguous-loss-o
 showed the cost of clustering probes. Retest the wider footprint on a
 revised export. The guide and queue were reviewed. All 13 reports
 remained New without replies. No new upload or report. Balance 43 credits.
+
+### Shaft speed and transfer time
+
+2026-12-15. The [quintic speed check](../../core/assembly/README.md#check-exact-shaft-speed-and-size-each-segment-duration)
+compares each output and motor speed with its BOM rating. The elbow
+motor limits both segments of the 370 mm route. Speed alone requires
+0.34091 s from folded to primary and 1.53409 s from primary to tilted.
+Finite differences over 10,000 intervals per segment reproduced all
+six output speed maxima across eight schedules within 1e-7 relative error.
+
+| Seconds per segment | Speed | Peak torque | Continuous proxy ceiling |
+| --- | --- | --- | ---: |
+| 1 + 1 | Fail | Fail | 1.576 kg |
+| 2 + 2 | Pass | Fail | 6.304 kg |
+| 1 + 4 | Pass | Pass | 20.224 kg |
+| 2 + 4 | Pass | Pass | 20.635 kg |
+| 4 + 4 | Pass | Pass | 20.635 kg |
+
+The 2 + 4 s schedule was the shortest of the tested schedules meeting
+all three screens for 20.61 kg. The first segment can be shortened in
+this model while retaining the same limiting capacity. Torque samples
+use 80 time intervals per segment and the fixed center from the timed
+study. The 25 g proxy reserve excludes installation error, rotating
+inertia, link acceleration, thermal duty and torque derating with speed.
+No hardware cycle time has been established.
+
+Run `python -m scripts.check_transfer_holding --speed` for the
+[eight schedules and shaft ratings](offset-grip-transfer-speed.json).
+
+WEB jobs 413 and 400 [rotated masks](pai-2-compression.md#rotation-of-the-occluding-square)
+exposed an orientation dependence in the prior 300 µm result. Compare
+the wider pattern on a revised export. The guide and report queue were
+reviewed. All 13 reports remained New without replies. No new submission
+or upload. Balance 43 credits.

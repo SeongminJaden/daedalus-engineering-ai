@@ -1742,3 +1742,28 @@ def test_quintic_workpiece_acceleration_independent_fk_differences_and_capacity_
         with pytest.raises(ValueError): run(dict(path,segment_durations_s=bad))
     with pytest.raises(ValueError): run(dict(path,payload_com_tolerance_m=[.001,0,0]))
     with pytest.raises(ValueError): run(path,payload_linear_acceleration_world_m_s2=[0,0,0])
+
+
+def test_exact_quintic_output_motor_speed_bounds_ties_reverse_missing_and_zero():
+    from projects.manipulator.drive_mount_gravity import _quintic_speed_ratings
+    names=["a","b"]
+    rows=[dict(axis="b",ratio=2,motor_max_speed_rad_s=10,output_speed_rating_rad_s=5),
+          dict(axis="a",ratio=4,motor_max_speed_rad_s=8,output_speed_rating_rad_s=2)]
+    poses={"from":[0,0],"to":[-1,0]}
+    def run(t):
+        return _quintic_speed_ratings(rows,names,poses,["from","to","from"],[t,2*t])
+    result=run(.9375)
+    s=result["segments"][0]
+    assert result["passes"] and s["minimum_duration_s"]==.9375 and s["peak_time_s"]==.46875
+    assert s["by_joint"]["a"]["motor"]["signed_peak_rad_s"]==-8 and s["by_joint"]["a"]["output"]["signed_peak_rad_s"]==-2
+    assert {r["side"] for r in s["governing_limits"]}=={"motor","output"}
+    assert result["segments"][1]["by_joint"]["a"]["motor"]["signed_peak_rad_s"]==4
+    assert not run(.937499999)["passes"]
+    rows[0].pop("motor_max_speed_rad_s")
+    partial=run(1)
+    assert partial["passes"] is None and partial["output_passes"] and partial["segments"][0]["minimum_duration_s"] is None
+    rows[1]["output_speed_rating_rad_s"]=0
+    blocked=run(1)["segments"][0]
+    assert not blocked["passes"] and blocked["minimum_duration_status"]=="infeasible"
+    rows[1]["output_speed_rating_rad_s"]=-1
+    with pytest.raises(ValueError): run(1)

@@ -208,3 +208,13 @@ def test_closed_square_mask_matches_explicit_placement():
         assert count==sum(all((np.abs(row[~mask])>.525).any() for mask in masks) for row in export)
     assert result["protected_shifts"]["100"]==2
     assert result["protected_shifts"]["150"]==1
+
+
+def test_rotated_mask_bound_requires_attainable_diagonal():
+    import pytest
+    from scripts.check_hinge_scan import diagonal_square
+
+    assert diagonal_square(np.array([[0,0]]))==0
+    assert diagonal_square(np.array([[0,0],[3,4],[2,2]]))==pytest.approx(5/np.sqrt(2))
+    with pytest.raises(ValueError,match="not certified"):
+        diagonal_square(np.array([[0,0],[10,0],[5,8]]))

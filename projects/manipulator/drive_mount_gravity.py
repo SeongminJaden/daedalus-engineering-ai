@@ -1598,6 +1598,63 @@ def _mount_cases(arm,mounts,checked):
     return cases
 
 
+def _quintic_speed_ratings(rows,names,poses,path,durations):
+    def verdict(values):
+        return False if False in values else None if None in values else True
+    def ceil_seconds(time):
+        value = float(time)
+        return math.nextafter(value,math.inf) if Fraction(str(value))<time else value
+    by_name = {r["axis"]:r for r in rows}
+    elapsed = Fraction(0)
+    segments = []
+    for index,(start,end,duration) in enumerate(zip(path,path[1:],durations)):
+        T = Fraction(str(duration))
+        axes = {}
+        bounds = {}
+        missing,blocked = [],[]
+        for i,axis in enumerate(names):
+            row = by_name[axis]
+            delta = Fraction(str(poses[end][i]))-Fraction(str(poses[start][i]))
+            speed_time = delta*Fraction(15,8)
+            checks = {}
+            for side,field,factor in (("output","output_speed_rating_rad_s",1),("motor","motor_max_speed_rad_s",Fraction(str(row["ratio"])))):
+                numerator = factor*speed_time
+                demand = numerator/T
+                raw = row.get(field)
+                item = dict(signed_peak_rad_s=float(demand),peak_rad_s=float(abs(demand)))
+                if raw is None or raw=="":
+                    missing.append((axis,side))
+                    item.update(rating_rad_s=None,margin_rad_s=None,passes=None,minimum_duration_s=None)
+                else:
+                    try:
+                        rating = Fraction(str(raw))
+                    except (ValueError,ZeroDivisionError) as exc:
+                        raise ValueError(f"Invalid {field} on {axis}") from exc
+                    if rating<0:
+                        raise ValueError("Speed ratings must be nonnegative")
+                    lower = abs(numerator)/rating if rating else (None if numerator else Fraction(0))
+                    if lower is None:
+                        blocked.append((axis,side))
+                    else:
+                        bounds[axis,side] = lower
+                    item.update(rating_rad_s=float(rating),margin_rad_s=float(rating-abs(demand)),passes=abs(demand)<=rating,
+                                minimum_duration_s=None if lower is None else ceil_seconds(lower))
+                checks[side] = item
+            axes[axis] = checks
+        statuses = {s:verdict([v[s]["passes"] for v in axes.values()]) for s in ("output","motor")}
+        lower = max(bounds.values(),default=Fraction(0))
+        def labels(keys):
+            return [dict(joint=j,side=s) for j,s in keys]
+        segments.append(dict(segment_index=index,start=start,end=end,duration_s=float(T),peak_time_s=float(elapsed+T/2),
+                by_joint=axes,output_passes=statuses["output"],motor_passes=statuses["motor"],passes=verdict(list(statuses.values())),
+                minimum_duration_s=None if missing or blocked else ceil_seconds(lower),
+                minimum_duration_status="infeasible" if blocked else "unassessed" if missing else "feasible",
+                governing_limits=labels(blocked or [k for k,v in bounds.items() if v==lower]),
+                missing_ratings=labels(missing)))
+        elapsed += T
+    return dict(segments=segments,**{k:verdict([v[k] for v in segments]) for k in ("output_passes","motor_passes","passes")})
+
+
 def _static_holding_path(arm,rows,mounts,checked,load):
     spec = load["static_holding_path"]
     required = {"waypoints","intervals_per_segment"}
@@ -1689,6 +1746,8 @@ def _static_holding_path(arm,rows,mounts,checked,load):
                     all_peak_checks_pass=all(p["peak"]["passes"] for p in peaks.values()),
                     all_continuous_proxy_checks_pass=continuous)
     result = dict(inputs=spec,samples_evaluated=(len(path)-1)*n+1,**summary(peaks))
+    if durations is not None:
+        result["speed_ratings"] = _quintic_speed_ratings(rows,list(peaks),checked,path,durations)
     if tol is not None:
         result["placement_tolerance"] = dict(half_widths_m=spec["payload_com_tolerance_m"],payload_kg=load["payload_kg"],
                                              reference_payload_com_m=load["payload_com_m"],**summary(robust))

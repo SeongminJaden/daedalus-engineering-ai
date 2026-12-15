@@ -421,6 +421,8 @@ for alignment, straight length before bending and installation displacement.
 and compare joint reactions across mounting tolerances.
 [Compare tool and world force directions](docs/physical_ai/execution_log.md#force-direction-at-a-moving-clamp)
 at the same tool-fixed application point.
+[Screen motor and output speeds](docs/physical_ai/execution_log.md#shaft-speed-and-transfer-time)
+before comparing segment times against the torque limits.
 [Compare timed transfers](docs/physical_ai/execution_log.md#timed-transfer-and-payload-inertia)
 using workpiece acceleration derived from joint motion.
 [Apply a prescribed payload acceleration](docs/physical_ai/execution_log.md#payload-acceleration-and-elbow-margin)
@@ -858,6 +860,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
 | [Mirrored gripper jaws · 409](docs/physical_ai/mirrored-jaws-web-409.json) | An instanced right jaw reflected across X retained its handed tip after optimization. The 44 mm stem and 30 mm tip gaps survived in a two-mesh return. Removing the reflection locally opened the tip to 37 mm. [Matched controls](docs/physical_ai/mirrored-jaws-001.json). The returned tips retained the same [120 mm² of opposed, inward-facing area](docs/physical_ai/mirrored-jaws-web-409-pads.json). A 32 mm gauge reached the 30 mm shoulder on both triangle meshes; using [one convex hull per jaw](docs/physical_ai/mirrored-jaws-web-409-entry.json) predicted contact 4.286 mm earlier. A [two-box-per-jaw MuJoCo fixture](docs/physical_ai/mirrored-jaws-web-409.xml) restored the 30 mm contact transition. A 29 mm gauge [cleared at ±0.4 mm lateral offset and contacted at ±0.6 mm](docs/physical_ai/execution_log.md#web-job-409--lateral-positioning-tolerance-during-jaw-entry) on both meshes. |
 | [Hinged fixture cover · 411](docs/physical_ai/pai-2-compression.md#web-job-411--hinge-replay) | The optimizer folded the cover into its named hinge. A 90° rotation about that node reproduced the reference tip within 0.000002 mm. The cover lost its independent node name. |
+| [Rotated occlusion · 413 × 400](docs/physical_ai/pai-2-compression.md#rotation-of-the-occluding-square) | A 0.30 mm square can hide the extended pattern at an oblique angle. Moving one ray another 0.05 mm preserved detection at 841 sampled positions. |
 | [Contiguous loss · 413 × 400](docs/physical_ai/pai-2-compression.md#contiguous-loss-of-inspection-rays) | Extending the footprint by 0.25 mm increased the smallest square that could hide the discrepancy from 0.15 to 0.40 mm per side. |
 | [Nine-ray placement · 413 × 400](docs/physical_ai/pai-2-compression.md#placing-nine-rays-for-redundancy) | Moving two rays preserved the discrepancy after any two missing returns across 194,481 paired shifts and 160,000 midpoint pairs on the archived cells. |
 | [Missing depth returns · 413 × 400](docs/physical_ai/pai-2-compression.md#independent-registration-and-missing-depth-returns) | At the shifted center a 9 × 9 grid retained the discrepancy in 128,772 of 194,481 shift pairs after any one lost return. A 3 × 3 grid retained none under that requirement. |

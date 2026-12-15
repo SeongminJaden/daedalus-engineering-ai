@@ -9121,3 +9121,22 @@ segment samples only stationary endpoints. Denser sampling is needed to
 resolve interior peaks. Forces from link and rotor acceleration remain
 outside this workpiece-only load case. A nonzero center-tolerance box would
 change both acceleration and moment arm and requires a separate model.
+
+#### Check exact shaft speed and size each segment duration
+
+When `segment_durations_s` is supplied, `static_holding_path.speed_ratings`
+compares output speed against BOM `output_speed_rating_rad_s` and ideal
+motor shaft speed against `motor_max_speed_rad_s` at the recorded reduction
+ratio. The rest-to-rest quintic reaches a peak signed speed of
+`15 Δq / (8 T)` halfway through each segment, regardless of the sampling
+grid. Each segment reports the governing joint and side, minimum travel
+time, signed peak speed and remaining speed margin.
+
+The 2 s extended-to-folded move requires at least **1.193182 s**. The 3 s
+folded-to-tilted move requires **1.875000 s**. Both bounds come from the
+elbow motor shaft. These times are speed-only limits. Changing a duration
+requires recomputing payload acceleration and torque. Missing speed ratings
+leave the full duration bound unassessed. A known overload still fails its
+speed check. A zero rating on a moving shaft precludes any finite travel
+time. Peak motor speed here is a kinematic result without a loaded motor
+torque-speed curve.

@@ -117,25 +117,46 @@ def inspection_layouts():
     return {"regular":regular,"focused":focused}
 
 
-def mask_widths(source, exported, offsets, bound=.025):
+def diagonal_square(points):
+    """Attain the diameter bound when a farthest pair can form a square diagonal."""
+    if len(points)<2:
+        return 0.
+    delta = points[:,None,:]-points
+    distances = np.sum(delta**2,axis=2)
+    i,j = np.unravel_index(distances.argmax(),distances.shape)
+    d = delta[i,j]
+    # In coordinates along and across the diagonal, the square is an L1 ball.
+    centered = 2*points-points[i]-points[j]
+    if np.any(np.abs(centered@d)+np.abs(centered@[-d[1],d[0]])>distances[i,j]):
+        raise ValueError("Diameter lower bound is not certified for this layout")
+    return float(np.sqrt(distances[i,j]/2))
+
+
+def mask_widths(source, exported, offsets, bound=.025, *, rotated=False):
     """Smallest closed axis-aligned square covering every reliable export outlier."""
     if np.any(np.abs(source)+bound>.5):
         raise ValueError("Source no longer passes for every depth error")
     widths = []
     for errors in exported:
         points = offsets[np.abs(errors)-bound>.5]
-        widths.append(int(np.ptp(points,axis=0).max()) if len(points) else 0)
+        width = int(np.ptp(points,axis=0).max()) if len(points) else 0
+        widths.append(diagonal_square(points) if rotated else width)
     return dict(minimum_width_um=min(widths),maximum_width_um=max(widths),
                 protected_shifts={str(w):sum(v>w for v in widths) for w in (100,150,200,300,400)})
 
 
-def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False, layout=False, square_mask=False):
+def study(root, recovery=False, alignment=False, noise=False, registration=False, dropout=False, layout=False, square_mask=False, rotated=False):
+    square_mask = square_mask or rotated
     layout = layout or square_mask
     layouts = inspection_layouts()
     if square_mask:
         extended = layouts["focused"].copy()
         extended[5] = [1250,0]
         layouts["extended"] = extended
+        if rotated:
+            wider = extended.copy()
+            wider[5] = [1300,0]
+            layouts["wider"] = wider
     registration = registration or layout
     registration = registration or dropout
     noise = noise or registration
@@ -236,7 +257,7 @@ def study(root, recovery=False, alignment=False, noise=False, registration=False
             if square_mask:
                 rows.append(dict(layout=key,offsets_um=offsets.tolist(),
                                  source_max_mm=float(np.abs(source[key]).max()),
-                                 **mask_widths(source[key],exported[key],offsets)))
+                                 **mask_widths(source[key],exported[key],offsets,rotated=rotated)))
                 continue
             errors = np.abs(exported[key])
             rows.append(dict(layout=key,offsets_um=offsets.tolist(),
@@ -268,6 +289,7 @@ if __name__=="__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--rotated",action="store_true",help="Certify square occlusion at arbitrary rotation")
     mode.add_argument("--mask",dest="square_mask",action="store_true",help="Cover neighboring diagnostic rays with a square mask")
     mode.add_argument("--layout",action="store_true",help="Compare two nine-ray layouts under dropout")
     mode.add_argument("--dropout",action="store_true",help="Compare independent shifts and missing depth returns")
