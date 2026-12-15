@@ -1391,3 +1391,30 @@ def test_dropout_recovery_adds_exposures_without_new_motion():
         assert original["travel_ms"]==recovery["travel_ms"]<reallocated["travel_ms"]
         assert np.isclose(recovery["total_ms"]-original["total_ms"],5*report["exposure_ms"])
         assert sum(s["exposures"] for s in recovery["stops"])==22
+
+
+def test_dropout_return_leg_needs_continuous_clearance():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-dropout-clearance.json").read_text())
+    travel = (data/"workcell-web-400-dropout-travel.json").read_bytes()
+    assert report["route_sha256"]==hashlib.sha256(travel).hexdigest()
+    assert report["sha256"]==json.loads((data/"workcell-web-400-quarter-turns.json").read_text())["sha256"]
+    assert len(report["cases"])==24
+    for row in report["cases"]:
+        bounded = bool(row["vertical_loss_um"])
+        decoded = row["mesh"]=="decoded.glb"
+        assert row["lift_um"]==((681 if bounded else 433) if decoded else (98 if bounded else 0))
+        assert row["lower_gap_at_681_um"]>=100
+        if row["route"].endswith("recovery"):
+            assert not row["changed_from_original"]
+        missed = row["missed_nominal_height_crossings"]
+        if not decoded:
+            assert not missed
+        elif not bounded:
+            alternate = row["route"].endswith("reallocated")
+            assert len(missed)==4+alternate
+            if alternate:
+                assert missed["bushing-2-8"]==dict(leg=7,gap_um=-171.762943,stop_gap_um=2.283938)

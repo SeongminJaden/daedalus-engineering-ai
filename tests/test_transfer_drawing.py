@@ -28,3 +28,30 @@ def test_missing_qualified_stock_cannot_produce_drawing(monkeypatch):
     monkeypatch.setattr(drawing,"robust_fit_study",lambda _:{"scenarios":[{"required_scale":1.25,"selected":None}]})
     with pytest.raises(ValueError,match="No shaft qualifies"):
         drawing.render_shaft(None)
+
+
+def test_step_readback_matches_mass_dimensions_and_public_metadata(tmp_path):
+    pytest.importorskip("build123d")
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    blank = drawing.selected_shaft(data)
+    shipped = data/"transfer-shaft.step"
+    volume = drawing.audit_step(shipped,blank)
+    assert volume*blank.density_kg_m3/1e6 == pytest.approx(blank.mass_g,rel=1e-9)
+    generated = tmp_path/"replayed.step"
+    assert drawing.export_shaft_step(data,generated) == pytest.approx(volume,rel=1e-12)
+    header = generated.read_text().split("ENDSEC;",1)[0]
+    assert "Transfer shaft blank" in header and "Author" in header
+    assert str(Path.home()) not in generated.read_text() and str(tmp_path) not in generated.read_text()
+
+
+def test_step_audit_rejects_incorrect_bore_and_closed_end(tmp_path):
+    from dataclasses import replace
+    cad = pytest.importorskip("build123d")
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    blank = drawing.selected_shaft(data)
+    with pytest.raises(ValueError,match="dimensions"):
+        drawing.audit_step(data/"transfer-shaft.step",replace(blank,bore_mm=blank.bore_mm+.1))
+    closed = tmp_path/"closed.step"
+    assert cad.export_step(cad.extrude(cad.Plane.YZ*cad.Circle(blank.od_mm/2),amount=blank.length_mm),closed)
+    with pytest.raises(ValueError,match="annular"):
+        drawing.audit_step(closed,blank)

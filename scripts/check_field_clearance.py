@@ -43,8 +43,9 @@ def swept_peak(triangles,start,end,half=4.):
     return float(best)
 
 
-def study(root,data,*,all_parts=False,lateral_um=0):
-    raw = (data/"workcell-web-400-roll-travel.json").read_bytes()
+def study(root,data,*,all_parts=False,lateral_um=0,dropouts=False):
+    travel = "dropout" if dropouts else "roll"
+    raw = (data/f"workcell-web-400-{travel}-travel.json").read_bytes()
     control = json.loads((data/"workcell-web-400-diagonal.json").read_bytes())
     if all_parts:
         control = json.loads((data/"workcell-web-400-quarter-turns.json").read_bytes())
@@ -53,8 +54,8 @@ def study(root,data,*,all_parts=False,lateral_um=0):
     for case in json.loads(raw)["cases"]:
         if case["roll_speed_deg_s"]!=90:
             continue
-        for route in case["routes"]:
-            key = ("concurrent" if case["concurrent"] else "serial")+str(route["visits"])
+        for route in ([case] if dropouts else case["routes"]):
+            key = ("concurrent" if case["concurrent"] else "serial")+(case["plan"] if dropouts else str(route["visits"]))
             routes[key] = [center(0,0)]+[center(s["angle_deg"],s["offset_um"]) for s in route["stops"]]+[center(0,0)]
     results = {}
     for filename,digest in control["sha256"].items():
@@ -127,6 +128,33 @@ def tilt_envelope(degrees):
     return radius_um*(1-math.cos(theta)),radius_um*math.sin(theta)
 
 
+def dropout_study(root,data):
+    from scripts.check_field_standoff import lift_budget
+
+    pad,drop = tilt_envelope(2)
+    cases = []
+    for drift,error in ((0,0),(200+pad,50+drop)):
+        report = study(root,data,all_parts=True,lateral_um=drift,dropouts=True)
+        for filename,rows in report["results"].items():
+            if len({r["name"] for r in rows})!=36:
+                raise ValueError("Expected four trays of nine bushings")
+            for mode in ("serial","concurrent"):
+                for plan in ("original","recovery","reallocated"):
+                    key = mode+plan
+                    subset = [dict(name=r["name"],gap_um={key:r["gap_um"][key]}) for r in rows]
+                    changed = [r["name"] for r in rows if r["gap_um"][key]!=r["gap_um"][mode+"original"]]
+                    missed = {r["name"]:dict(leg=r["peak_leg_index"][key],gap_um=r["gap_um"][key],
+                                             stop_gap_um=r["stops_only_gap_um"][key])
+                              for r in rows if r["gap_um"][key]<0<=r["stops_only_gap_um"][key]}
+                    budget = lift_budget(subset,100,error)
+                    cases.append(dict(mesh=filename,projection_expansion_um=drift,vertical_loss_um=error,
+                                      changed_from_original=changed,missed_nominal_height_crossings=missed,
+                                      lower_gap_at_681_um=budget["guaranteed_gap_um"]+681-budget["lift_um"],
+                                      **budget))
+    return dict(sha256=report["sha256"],route_sha256=report["route_sha256"],
+                tilt_deg=2,lateral_um=200,vertical_um=50,reserve_um=100,cases=cases)
+
+
 def tilt_study(root,data):
     from scripts.check_field_standoff import lift_budget
 
@@ -167,6 +195,7 @@ if __name__=="__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--tilt",action="store_true",help="Bound horizontal-axis tilt about the underside center")
     mode.add_argument("--lateral",action="store_true",help="Sweep all 36 positions with independent X and Z errors")
+    mode.add_argument("--dropouts",action="store_true",help="Compare three dropout plans across four trays")
     args = parser.parse_args()
-    run = tilt_study if args.tilt else lateral_study if args.lateral else study
+    run = dropout_study if args.dropouts else tilt_study if args.tilt else lateral_study if args.lateral else study
     print(json.dumps(run(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai")),indent=2,allow_nan=False))

@@ -4883,6 +4883,28 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Return leg clearance after reallocation
+
+At nominal height, stationary checks missed interference at four of
+36 decoded bushing positions on both six-stop plans and five on the
+seven-stop alternative. The source had no such misses. At bushing-2-8
+the six-stop minimum **at rest** was −43.170 µm. Reallocation raised
+that minimum to +2.284 µm, yet the sweep back home reached −171.763 µm
+in both motion modes. The extra miss reflects lost detection of an
+existing interference. It does not establish a new defect in the export.
+
+The [sweep results](workcell-web-400-dropout-clearance.json) use the
+world-aligned 8 mm square at Y = 787.250 mm. Leg zero starts at home.
+The missed-crossing lists compare stops and segments at the reference
+height, before vertical loss or lift. With ±200 µm per lateral axis,
+50 µm downward error and up to 2° tilt, the conservative 681 µm lift
+leaves at least 100.704 µm on the decoded mesh across all six schedules.
+Bushing-3-4 remains limiting. The corresponding source bound is
+683.578 µm. These are geometric bounds for the underside only.
+
+Run `python -m scripts.check_field_clearance --dropouts` with the
+archived job 400 meshes to replay both envelopes and both motion modes.
+
 ### Cycle time for third-dropout recovery
 
 We applied the [closed-route model](#overlapping-field-motion-and-sensor-roll)

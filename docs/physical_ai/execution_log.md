@@ -14021,3 +14021,18 @@ seven-stop schedule next. The public guide was checked on 2026-12-16.
 Sign-in still blocks verification of the last confirmed 13 pending
 reports and 43 credits. No upload or new report. Review replies
 before service retests.
+
+### Transfer shaft solid and return clearance
+
+2026-12-16 KST. Rebuilt the [STEP blank](transfer-shaft.step) with
+`python -m scripts.draw_transfer_shaft --step docs/physical_ai/transfer-shaft.step`.
+The reopened solid matches the 1.25× selection at both ends and has
+volume 24,831.598210 mm³. Tests reject a closed end and an incorrect
+bore. This checks nominal CAD geometry only.
+
+The [job 400 return sweep](pai-2-compression.md#return-leg-clearance-after-reallocation)
+identified one additional stationary false pass on the seven-stop plan.
+Next, isolate the return segment at bushing-2-8 and measure how much
+of its length intersects the decoded surface. The WEB guide was checked.
+Sign-in still prevents refreshing the last confirmed 13 pending reports
+and 43 credits. No new upload or report. Check replies before retesting.

@@ -1,11 +1,25 @@
 """Generate a dimensioned SVG of the static transfer study's selected shaft blank."""
 import argparse
+from dataclasses import dataclass
+import math
 from pathlib import Path
 
 from scripts.check_transfer_holding import redesign_study, robust_fit_study
 
 
-def render_shaft(data):
+@dataclass(frozen=True)
+class ShaftBlank:
+    length_mm: float
+    od_mm: float
+    bore_mm: float
+    od_tolerance_mm: float
+    bore_tolerance_mm: float
+    density_kg_m3: float
+    mass_g: float
+    installation_scale: float
+
+
+def selected_shaft(data):
     study = robust_fit_study(data)
     scenario, = (s for s in study["scenarios"] if s["required_scale"] == 1.25)
     selected = scenario["selected"]
@@ -19,6 +33,14 @@ def render_shaft(data):
     od_tol = (max(stock["outer_diameter_limits_m"])-min(stock["outer_diameter_limits_m"]))*500
     bore_tol = (max(stock["inner_diameter_limits_m"])-min(stock["inner_diameter_limits_m"]))*500
     mass = selected["nominal_mass_kg"]*1000
+    return ShaftBlank(length,od,bore,od_tol,bore_tol,density,mass,scenario["required_scale"])
+
+
+def render_shaft(data):
+    blank = selected_shaft(data)
+    length,od,bore = blank.length_mm,blank.od_mm,blank.bore_mm
+    od_tol,bore_tol = blank.od_tolerance_mm,blank.bore_tolerance_mm
+    mass,density = blank.mass_g,blank.density_kg_m3
     # Side view spans 600 SVG units. Section A–A is enlarged independently.
     sy,ey = 252,320
     half_od,half_bore = od*300/length,bore*300/length
@@ -35,7 +57,7 @@ def render_shaft(data):
 </defs>
 <rect width="1120" height="720" fill="white"/><rect x="24" y="24" width="1072" height="672" fill="none" stroke="#84959b"/>
 <text x="54" y="72" font-size="33" font-weight="bold">Transfer shaft blank</text>
-<text x="54" y="104" class="label">105 N transverse load study · {scenario["required_scale"]:.2f}× installation tolerance</text>
+<text x="54" y="104" class="label">105 N transverse load study · {blank.installation_scale:.2f}× installation tolerance</text>
 <path d="M24 128H1096" class="guide"/>
 <text x="55" y="167" class="head">Longitudinal view</text>
 <rect id="side-outline" x="80" y="{sy-half_od:.6f}" width="600" height="{2*half_od:.6f}" class="line"/>
@@ -65,9 +87,65 @@ def render_shaft(data):
 '''
 
 
+def audit_step(path, blank):
+    """Read one annular solid and check its two open ends, axial extent and volume."""
+    import build123d as cad
+
+    shape = cad.import_step(path)
+    if not shape.is_valid or len(shape.solids())!=1:
+        raise ValueError("Expected one valid solid")
+    faces = shape.faces()
+    ends = [f for f in faces if f.geom_type==cad.GeomType.PLANE]
+    if len(faces)!=4 or len(ends)!=2 or sum(f.geom_type==cad.GeomType.CYLINDER for f in faces)!=2:
+        raise ValueError("Expected two annular end faces and two cylindrical walls")
+    radii = [blank.bore_mm/2,blank.od_mm/2]
+    for end,x in zip(sorted(ends,key=lambda f:f.center().X),(0.,blank.length_mm),strict=True):
+        edges = end.edges()
+        if len(edges)!=2 or any(edge.geom_type!=cad.GeomType.CIRCLE for edge in edges):
+            raise ValueError("An end face lacks the open circular bore")
+        for edge,r in zip(sorted(edges,key=lambda e:e.radius),radii,strict=True):
+            center = edge.arc_center
+            if any(abs(a-b)>1e-6 for a,b in zip((center.X,center.Y,center.Z,edge.radius),(x,0.,0.,r),strict=True)):
+                raise ValueError("End dimensions or center differ from selected shaft")
+    box = shape.bounding_box().size
+    volume = math.pi/4*(blank.od_mm**2-blank.bore_mm**2)*blank.length_mm
+    if any(abs(a-b)>1e-6 for a,b in zip((box.X,box.Y,box.Z),(blank.length_mm,blank.od_mm,blank.od_mm),strict=True)):
+        raise ValueError("STEP bounding dimensions differ from selected shaft")
+    if not math.isclose(shape.volume,volume,rel_tol=1e-9):
+        raise ValueError("STEP volume differs from the nominal annulus")
+    return shape.volume
+
+
+def export_shaft_step(data, destination):
+    """Publish the STEP only after successful round-trip readback."""
+    from tempfile import TemporaryDirectory
+    import build123d as cad
+
+    blank = selected_shaft(data)
+    annulus = cad.Plane.YZ*(cad.Circle(blank.od_mm/2)-cad.Circle(blank.bore_mm/2))
+    part = cad.extrude(annulus,amount=blank.length_mm)
+    part.label = "Transfer shaft blank"
+    with TemporaryDirectory(dir=destination.parent) as directory:
+        stage = Path(directory)/"transfer-shaft.step"
+        if not cad.export_step(part,stage,timestamp="2000-01-01T00:00:00"):
+            raise ValueError("STEP export failed")
+        # Normalize trailing padding emitted by Open CASCADE.
+        stage.write_text("".join(line.rstrip()+"\n" for line in stage.read_text().splitlines()))
+        volume = audit_step(stage,blank)
+        stage.replace(destination)
+    return volume
+
+
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output",type=Path,default=root/"docs/physical_ai/transfer-shaft.svg")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--output",type=Path,help="SVG destination")
+    mode.add_argument("--step",type=Path,help="Export and verify nominal STEP instead of SVG")
     args = parser.parse_args()
-    args.output.write_text(render_shaft(root/"docs/physical_ai"),encoding="utf-8")
+    if args.step:
+        volume = export_shaft_step(root/"docs/physical_ai",args.step)
+        print(f"Verified STEP volume {volume:.6f} mm³")
+    else:
+        output = args.output or root/"docs/physical_ai/transfer-shaft.svg"
+        output.write_text(render_shaft(root/"docs/physical_ai"),encoding="utf-8")

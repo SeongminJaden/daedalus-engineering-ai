@@ -1,0 +1,610 @@
+{
+  "sha256": {
+    "workcell.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "decoded.glb": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+  },
+  "route_sha256": "3abaf99b77af96014b6128dd75fe6af93744a4788ec63a144e8daaba74ec35c8",
+  "tilt_deg": 2,
+  "lateral_um": 200,
+  "vertical_um": 50,
+  "reserve_um": 100,
+  "cases": [
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 930.9995225,
+      "lift_um": 0,
+      "limiting_target": "bushing-0-0",
+      "route": "serialoriginal",
+      "guaranteed_gap_um": 249.9995225,
+      "previous_gap_um": null
+    },
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 930.9995225,
+      "lift_um": 0,
+      "limiting_target": "bushing-0-0",
+      "route": "serialrecovery",
+      "guaranteed_gap_um": 249.9995225,
+      "previous_gap_um": null
+    },
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 930.9995225,
+      "lift_um": 0,
+      "limiting_target": "bushing-0-0",
+      "route": "serialreallocated",
+      "guaranteed_gap_um": 249.9995225,
+      "previous_gap_um": null
+    },
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 930.9995225,
+      "lift_um": 0,
+      "limiting_target": "bushing-0-0",
+      "route": "concurrentoriginal",
+      "guaranteed_gap_um": 249.9995225,
+      "previous_gap_um": null
+    },
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 930.9995225,
+      "lift_um": 0,
+      "limiting_target": "bushing-0-0",
+      "route": "concurrentrecovery",
+      "guaranteed_gap_um": 249.9995225,
+      "previous_gap_um": null
+    },
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 930.9995225,
+      "lift_um": 0,
+      "limiting_target": "bushing-0-0",
+      "route": "concurrentreallocated",
+      "guaranteed_gap_um": 249.9995225,
+      "previous_gap_um": null
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 5,
+          "gap_um": -171.762943,
+          "stop_gap_um": 59.407567
+        },
+        "bushing-1-5": {
+          "leg": 3,
+          "gap_um": -91.177464,
+          "stop_gap_um": 90.141188
+        },
+        "bushing-2-3": {
+          "leg": 6,
+          "gap_um": -72.180508,
+          "stop_gap_um": 13.618109
+        },
+        "bushing-3-8": {
+          "leg": 5,
+          "gap_um": -171.762943,
+          "stop_gap_um": 111.841847
+        }
+      },
+      "lower_gap_at_681_um": 348.1257015,
+      "lift_um": 433,
+      "limiting_target": "bushing-3-4",
+      "route": "serialoriginal",
+      "guaranteed_gap_um": 100.12570149999999,
+      "previous_gap_um": 99.12570149999999
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 5,
+          "gap_um": -171.762943,
+          "stop_gap_um": 59.407567
+        },
+        "bushing-1-5": {
+          "leg": 3,
+          "gap_um": -91.177464,
+          "stop_gap_um": 90.141188
+        },
+        "bushing-2-3": {
+          "leg": 6,
+          "gap_um": -72.180508,
+          "stop_gap_um": 13.618109
+        },
+        "bushing-3-8": {
+          "leg": 5,
+          "gap_um": -171.762943,
+          "stop_gap_um": 111.841847
+        }
+      },
+      "lower_gap_at_681_um": 348.1257015,
+      "lift_um": 433,
+      "limiting_target": "bushing-3-4",
+      "route": "serialrecovery",
+      "guaranteed_gap_um": 100.12570149999999,
+      "previous_gap_um": 99.12570149999999
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [
+        "bushing-0-1",
+        "bushing-1-8",
+        "bushing-2-2",
+        "bushing-2-3"
+      ],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 59.407567
+        },
+        "bushing-1-5": {
+          "leg": 3,
+          "gap_um": -91.177464,
+          "stop_gap_um": 90.141188
+        },
+        "bushing-2-3": {
+          "leg": 7,
+          "gap_um": -81.782767,
+          "stop_gap_um": 13.618109
+        },
+        "bushing-2-8": {
+          "leg": 7,
+          "gap_um": -171.762943,
+          "stop_gap_um": 2.283938
+        },
+        "bushing-3-8": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 111.841847
+        }
+      },
+      "lower_gap_at_681_um": 348.1257015,
+      "lift_um": 433,
+      "limiting_target": "bushing-3-4",
+      "route": "serialreallocated",
+      "guaranteed_gap_um": 100.12570149999999,
+      "previous_gap_um": 99.12570149999999
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 59.407567
+        },
+        "bushing-1-5": {
+          "leg": 2,
+          "gap_um": -91.177464,
+          "stop_gap_um": 90.141188
+        },
+        "bushing-2-3": {
+          "leg": 1,
+          "gap_um": -10.591984,
+          "stop_gap_um": 13.618109
+        },
+        "bushing-3-8": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 111.841847
+        }
+      },
+      "lower_gap_at_681_um": 348.1257015,
+      "lift_um": 433,
+      "limiting_target": "bushing-3-4",
+      "route": "concurrentoriginal",
+      "guaranteed_gap_um": 100.12570149999999,
+      "previous_gap_um": 99.12570149999999
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 59.407567
+        },
+        "bushing-1-5": {
+          "leg": 2,
+          "gap_um": -91.177464,
+          "stop_gap_um": 90.141188
+        },
+        "bushing-2-3": {
+          "leg": 1,
+          "gap_um": -10.591984,
+          "stop_gap_um": 13.618109
+        },
+        "bushing-3-8": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 111.841847
+        }
+      },
+      "lower_gap_at_681_um": 348.1257015,
+      "lift_um": 433,
+      "limiting_target": "bushing-3-4",
+      "route": "concurrentrecovery",
+      "guaranteed_gap_um": 100.12570149999999,
+      "previous_gap_um": 99.12570149999999
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 0,
+      "vertical_loss_um": 0,
+      "changed_from_original": [
+        "bushing-0-1",
+        "bushing-1-8",
+        "bushing-2-2",
+        "bushing-2-3",
+        "bushing-2-8",
+        "bushing-3-0"
+      ],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 59.407567
+        },
+        "bushing-1-5": {
+          "leg": 3,
+          "gap_um": -91.177464,
+          "stop_gap_um": 90.141188
+        },
+        "bushing-2-3": {
+          "leg": 7,
+          "gap_um": -81.782767,
+          "stop_gap_um": 13.618109
+        },
+        "bushing-2-8": {
+          "leg": 7,
+          "gap_um": -171.762943,
+          "stop_gap_um": 2.283938
+        },
+        "bushing-3-8": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 111.841847
+        }
+      },
+      "lower_gap_at_681_um": 348.1257015,
+      "lift_um": 433,
+      "limiting_target": "bushing-3-4",
+      "route": "concurrentreallocated",
+      "guaranteed_gap_um": 100.12570149999999,
+      "previous_gap_um": 99.12570149999999
+    },
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 683.5781562733121,
+      "lift_um": 98,
+      "limiting_target": "bushing-0-0",
+      "route": "serialoriginal",
+      "guaranteed_gap_um": 100.57815627331209,
+      "previous_gap_um": 99.57815627331209
+    },
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 683.5781562733121,
+      "lift_um": 98,
+      "limiting_target": "bushing-0-0",
+      "route": "serialrecovery",
+      "guaranteed_gap_um": 100.57815627331209,
+      "previous_gap_um": 99.57815627331209
+    },
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 683.5781562733121,
+      "lift_um": 98,
+      "limiting_target": "bushing-0-0",
+      "route": "serialreallocated",
+      "guaranteed_gap_um": 100.57815627331209,
+      "previous_gap_um": 99.57815627331209
+    },
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 683.5781562733121,
+      "lift_um": 98,
+      "limiting_target": "bushing-0-0",
+      "route": "concurrentoriginal",
+      "guaranteed_gap_um": 100.57815627331209,
+      "previous_gap_um": 99.57815627331209
+    },
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 683.5781562733121,
+      "lift_um": 98,
+      "limiting_target": "bushing-0-0",
+      "route": "concurrentrecovery",
+      "guaranteed_gap_um": 100.57815627331209,
+      "previous_gap_um": 99.57815627331209
+    },
+    {
+      "mesh": "workcell.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {},
+      "lower_gap_at_681_um": 683.5781562733121,
+      "lift_um": 98,
+      "limiting_target": "bushing-0-0",
+      "route": "concurrentreallocated",
+      "guaranteed_gap_um": 100.57815627331209,
+      "previous_gap_um": 99.57815627331209
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 5,
+          "gap_um": -171.762943,
+          "stop_gap_um": 51.745606
+        },
+        "bushing-1-5": {
+          "leg": 3,
+          "gap_um": -91.177464,
+          "stop_gap_um": 85.298132
+        },
+        "bushing-2-3": {
+          "leg": 6,
+          "gap_um": -83.222339,
+          "stop_gap_um": 8.887702
+        },
+        "bushing-3-8": {
+          "leg": 5,
+          "gap_um": -171.762943,
+          "stop_gap_um": 98.718648
+        }
+      },
+      "lower_gap_at_681_um": 100.70433527331204,
+      "lift_um": 681,
+      "limiting_target": "bushing-3-4",
+      "route": "serialoriginal",
+      "guaranteed_gap_um": 100.70433527331207,
+      "previous_gap_um": 99.70433527331207
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 5,
+          "gap_um": -171.762943,
+          "stop_gap_um": 51.745606
+        },
+        "bushing-1-5": {
+          "leg": 3,
+          "gap_um": -91.177464,
+          "stop_gap_um": 85.298132
+        },
+        "bushing-2-3": {
+          "leg": 6,
+          "gap_um": -83.222339,
+          "stop_gap_um": 8.887702
+        },
+        "bushing-3-8": {
+          "leg": 5,
+          "gap_um": -171.762943,
+          "stop_gap_um": 98.718648
+        }
+      },
+      "lower_gap_at_681_um": 100.70433527331204,
+      "lift_um": 681,
+      "limiting_target": "bushing-3-4",
+      "route": "serialrecovery",
+      "guaranteed_gap_um": 100.70433527331207,
+      "previous_gap_um": 99.70433527331207
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [
+        "bushing-0-1",
+        "bushing-1-8",
+        "bushing-2-2",
+        "bushing-2-3"
+      ],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 51.745606
+        },
+        "bushing-1-5": {
+          "leg": 3,
+          "gap_um": -91.177464,
+          "stop_gap_um": 85.298132
+        },
+        "bushing-2-3": {
+          "leg": 7,
+          "gap_um": -91.177464,
+          "stop_gap_um": 8.887702
+        },
+        "bushing-3-8": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 98.718648
+        }
+      },
+      "lower_gap_at_681_um": 100.70433527331204,
+      "lift_um": 681,
+      "limiting_target": "bushing-3-4",
+      "route": "serialreallocated",
+      "guaranteed_gap_um": 100.70433527331207,
+      "previous_gap_um": 99.70433527331207
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 51.745606
+        },
+        "bushing-1-5": {
+          "leg": 2,
+          "gap_um": -91.177464,
+          "stop_gap_um": 85.298132
+        },
+        "bushing-2-3": {
+          "leg": 1,
+          "gap_um": -10.591984,
+          "stop_gap_um": 8.887702
+        },
+        "bushing-3-8": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 98.718648
+        }
+      },
+      "lower_gap_at_681_um": 100.70433527331204,
+      "lift_um": 681,
+      "limiting_target": "bushing-3-4",
+      "route": "concurrentoriginal",
+      "guaranteed_gap_um": 100.70433527331207,
+      "previous_gap_um": 99.70433527331207
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 51.745606
+        },
+        "bushing-1-5": {
+          "leg": 2,
+          "gap_um": -91.177464,
+          "stop_gap_um": 85.298132
+        },
+        "bushing-2-3": {
+          "leg": 1,
+          "gap_um": -10.591984,
+          "stop_gap_um": 8.887702
+        },
+        "bushing-3-8": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 98.718648
+        }
+      },
+      "lower_gap_at_681_um": 100.70433527331204,
+      "lift_um": 681,
+      "limiting_target": "bushing-3-4",
+      "route": "concurrentrecovery",
+      "guaranteed_gap_um": 100.70433527331207,
+      "previous_gap_um": 99.70433527331207
+    },
+    {
+      "mesh": "decoded.glb",
+      "projection_expansion_um": 203.44600276570407,
+      "vertical_loss_um": 247.42136622668792,
+      "changed_from_original": [
+        "bushing-0-1",
+        "bushing-1-8",
+        "bushing-2-2",
+        "bushing-2-3",
+        "bushing-2-8"
+      ],
+      "missed_nominal_height_crossings": {
+        "bushing-1-2": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 51.745606
+        },
+        "bushing-1-5": {
+          "leg": 3,
+          "gap_um": -91.177464,
+          "stop_gap_um": 85.298132
+        },
+        "bushing-2-3": {
+          "leg": 7,
+          "gap_um": -91.177464,
+          "stop_gap_um": 8.887702
+        },
+        "bushing-3-8": {
+          "leg": 4,
+          "gap_um": -171.762943,
+          "stop_gap_um": 98.718648
+        }
+      },
+      "lower_gap_at_681_um": 100.70433527331204,
+      "lift_um": 681,
+      "limiting_target": "bushing-3-4",
+      "route": "concurrentreallocated",
+      "guaranteed_gap_um": 100.70433527331207,
+      "previous_gap_um": 99.70433527331207
+    }
+  ]
+}
