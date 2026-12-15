@@ -1,0 +1,161 @@
+{
+  "payload_kg": 20.61,
+  "rows": [
+    {
+      "route": {
+        "name": "harness",
+        "linear_density_kg_m": 0.18,
+        "points_m": [
+          [
+            0.02,
+            0,
+            0
+          ],
+          [
+            0.02,
+            -0.06,
+            0
+          ],
+          [
+            0.2,
+            -0.06,
+            0
+          ],
+          [
+            0.2,
+            0,
+            0
+          ]
+        ]
+      },
+      "mass_g": 54.00000000000001,
+      "com_m": [
+        0.11,
+        -0.048,
+        0.0
+      ],
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "shoulder_nm": 0.3781051974,
+      "wrist_nm": 0.01882850505988905,
+      "reserve_g": 174.41203322795218
+    },
+    {
+      "route": {
+        "name": "harness",
+        "linear_density_kg_m": 0.18,
+        "points_m": [
+          [
+            0.02,
+            0,
+            0
+          ],
+          [
+            0.02,
+            0.06,
+            0
+          ],
+          [
+            0.2,
+            0.06,
+            0
+          ],
+          [
+            0.2,
+            0,
+            0
+          ]
+        ]
+      },
+      "mass_g": 54.00000000000001,
+      "com_m": [
+        0.11,
+        0.048,
+        0.0
+      ],
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "shoulder_nm": 0.3781051974,
+      "wrist_nm": -0.018828505059889068,
+      "reserve_g": 29.52175232117682
+    },
+    {
+      "route": {
+        "name": "harness",
+        "linear_density_kg_m": 0.3,
+        "points_m": [
+          [
+            0.02,
+            0,
+            0
+          ],
+          [
+            0.02,
+            -0.06,
+            0
+          ],
+          [
+            0.2,
+            -0.06,
+            0
+          ],
+          [
+            0.2,
+            0,
+            0
+          ]
+        ]
+      },
+      "mass_g": 90.00000000000001,
+      "com_m": [
+        0.11,
+        -0.048,
+        0.0
+      ],
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "shoulder_nm": 0.630175329,
+      "wrist_nm": 0.03138084176648175,
+      "reserve_g": 222.70879353020945
+    },
+    {
+      "route": {
+        "name": "harness",
+        "linear_density_kg_m": 0.3,
+        "points_m": [
+          [
+            0.02,
+            0,
+            0
+          ],
+          [
+            0.02,
+            0.06,
+            0
+          ],
+          [
+            0.2,
+            0.06,
+            0
+          ],
+          [
+            0.2,
+            0,
+            0
+          ]
+        ]
+      },
+      "mass_g": 90.00000000000001,
+      "com_m": [
+        0.11,
+        0.048,
+        0.0
+      ],
+      "limiting_joint": "j6_tool_roll",
+      "limiting_pose": "tilted",
+      "shoulder_nm": 0.630175329,
+      "wrist_nm": -0.03138084176648178,
+      "reserve_g": -18.77500798108045
+    }
+  ]
+}

@@ -12058,3 +12058,34 @@ WEB job 400 [readout error](pai-2-compression.md#readout-error-at-the-share-limi
 left 71 simulated decisions sensitive to the assumed measurement error.
 Guide and queue checked. All 13 reports remained New without replies.
 No new submissions or service runs. Balance remained 43 credits.
+
+### Cable routing and wrist reserve
+
+Two hypothetical 300 mm harness routes connect the same points on
+the gripper. Each runs 60 mm laterally, 180 mm along tool X and 60 mm
+back. Their mass centers lie at (110, ±48, 0) mm. The plate, washers,
+four bolts, 20.61 kg payload and ±0.4 mm placement tolerance are fixed.
+
+| Harness | Side | Added shoulder torque at extension | Added wrist roll torque at tilt | Static payload reserve |
+| ---: | --- | ---: | ---: | ---: |
+| 54 g | −Y | +0.3781 N·m | +0.01883 N·m | +174.41 g |
+| 54 g | +Y | +0.3781 N·m | −0.01883 N·m | +29.52 g |
+| 90 g | −Y | +0.6302 N·m | +0.03138 N·m | +222.71 g |
+| 90 g | +Y | +0.6302 N·m | −0.03138 N·m | −18.78 g |
+
+The tilted wrist roll limits all four cases under the continuous
+torque proxy. Routing on −Y offsets part of the existing wrist moment.
+Both routes increase shoulder demand equally. The +Y route at 300 g/m
+fails the placement-tolerant static screen. These are ideal tool-fixed
+polylines. Bend radius, interference, moving cable tension and dynamic
+loads remain unchecked. Next assess the allowable routing envelope
+before proposing a physical harness layout.
+
+Run `python -m scripts.check_gripper_cables` for the [four routes](offset-grip-cables.json).
+The [assembly example](../../core/assembly/README.md#weigh-a-cable-route-fixed-to-the-tool)
+describes segment integration and tool-frame inputs.
+
+WEB job 400 [normalized load shares](pai-2-compression.md#gain-errors-in-normalized-load-shares)
+revealed 61 ambiguous settings missed by endpoint testing at ±0.5%
+gain error. The guide and all 13 New reports were checked. No replies,
+uploads or new submissions. Balance remained 43 credits.

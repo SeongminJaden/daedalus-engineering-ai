@@ -1,0 +1,67 @@
+{
+  "job": 400,
+  "center": 13,
+  "rows": [
+    {
+      "error": 0.0,
+      "max_source": 0.3946613882892088,
+      "always_within": 281,
+      "always_above": 6280,
+      "uncertain": 0
+    },
+    {
+      "error": 0.001,
+      "max_source": 0.3951392965273551,
+      "always_within": 264,
+      "always_above": 6236,
+      "uncertain": 61
+    },
+    {
+      "error": 0.0025,
+      "max_source": 0.39585653664996856,
+      "always_within": 245,
+      "always_above": 6175,
+      "uncertain": 141
+    },
+    {
+      "error": 0.005,
+      "max_source": 0.3970529452909812,
+      "always_within": 213,
+      "always_above": 6089,
+      "uncertain": 259
+    },
+    {
+      "error": 0.01,
+      "max_source": 0.3994495513959519,
+      "always_within": 131,
+      "always_above": 5939,
+      "uncertain": 491
+    }
+  ],
+  "corner_check": {
+    "error": 0.005,
+    "phase_deg": [
+      1.25,
+      15.25
+    ],
+    "angle_deg": 22.645,
+    "ratios": [
+      1.1,
+      1.21,
+      0.99
+    ],
+    "web": [
+      0.3989286946508489,
+      0.19974469410367518,
+      0.40132661124547625
+    ],
+    "minimum": 0.39956636121520256,
+    "corner_minimum": 0.40052256845233913,
+    "gains": [
+      1.0009808357825511,
+      1.005,
+      0.995
+    ],
+    "missed": 61
+  }
+}

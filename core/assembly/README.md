@@ -8772,3 +8772,31 @@ row's `components_nm.bolts_nm` for their sum. The same gravity moments enter
 the continuous holding proxy and payload-center sizing. Enter measured or CAD
 mass properties for an actual design. The bolt engagement geometry supplies
 no mass estimate, and this static calculation excludes rotational inertia.
+
+#### Weigh a cable route fixed to the tool
+
+Specify each route as tool-frame XYZ points in metres and uniform linear
+density in kg/m. Segments between successive points are straight. This
+illustrative sensor cable follows the tool for 80 mm along X and turns for
+30 mm along Y. It is added to the preceding fixture and bolt load case.
+
+```sh
+jq '.cable_routes=[{name:"sensor",linear_density_kg_m:.080,
+    points_m:[[0,0,0],[.08,0,0],[.08,.03,0]]}]' /tmp/daedalus-bolt-masses.json \
+    > /tmp/daedalus-cable-loads.json
+d=docs/physical_ai
+.venv/bin/python -m projects.manipulator.drive_mount_gravity \
+  "$d/offset-grip-flex-bom.csv" "$d/offset-grip-flex-masses.json" \
+  "$d/offset-grip-mount-poses.json" --static-loads /tmp/daedalus-cable-loads.json \
+  --size-static-payload | jq '.static_holding|{cable_routes,capacity:.payload_capacity.peak.maximum_payload_kg}'
+```
+
+At 80 g/m, the 110 mm route weighs **8.800 g**. Its mass center lies at
+**(50.909, 4.091, 0) mm**. Segment masses act at their midpoints under
+uniform gravity. At full extension the cable adds **0.056518 N·m** of
+shoulder holding torque. Across the sampled poses the peak workpiece capacity
+is **21.287720 kg**. The report includes each route's signed joint torques
+and each joint's aggregate `cables_nm` contribution. All route vertices must
+move rigidly with the tool. Gravity from cable runs on upstream links,
+slack, sag, connector masses, and tension across joints need separate inputs
+or models.

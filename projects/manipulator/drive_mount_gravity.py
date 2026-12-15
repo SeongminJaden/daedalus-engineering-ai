@@ -946,12 +946,21 @@ def _plate_footprint(section,block,spec,outer_radius):
     return result
 
 
+def _mass_center(items):
+    mass = Fraction(0)
+    moments = [Fraction(0) for _ in range(3)]
+    for item in items:
+        w = Fraction(str(item["mass_kg"]))
+        mass += w
+        for k,c in enumerate(item["com_m"]):
+            moments[k] += w*Fraction(str(c))
+    return float(mass),[float(v/mass) for v in moments] if mass else None
+
+
 def _bolt_hardware(items):
     if not isinstance(items,list):
         raise ValueError("Bolt hardware requires a list of named masses and tool-frame centers")
     names = set()
-    mass = Fraction(0)
-    moments = [Fraction(0) for _ in range(3)]
     for bolt in items:
         if not isinstance(bolt,dict) or set(bolt)!={"name","mass_kg","com_m"}:
             raise ValueError("Each bolt requires name, mass_kg and com_m")
@@ -964,11 +973,42 @@ def _bolt_hardware(items):
             raise ValueError("Each bolt mass must be positive and finite")
         if not isinstance(center,(tuple,list)) or len(center)!=3 or any(type(v) not in (int,float) or not math.isfinite(v) for v in center):
             raise ValueError("Each bolt center requires three finite tool-frame coordinates")
-        w = Fraction(str(weight))
-        mass += w
-        for k,c in enumerate(center):
-            moments[k] += w*Fraction(str(c))
-    return dict(items=items,count=len(items),total_mass_kg=float(mass),com_m=[float(v/mass) for v in moments] if mass else None)
+    mass,center = _mass_center(items)
+    return dict(items=items,count=len(items),total_mass_kg=mass,com_m=center)
+
+
+def _cable_routes(routes):
+    if not isinstance(routes,list):
+        raise ValueError("Cable routes must be a list of named tool-fixed polylines")
+    names = set()
+    items = []
+    for route in routes:
+        if not isinstance(route,dict) or set(route)!={"name","linear_density_kg_m","points_m"}:
+            raise ValueError("Each cable route requires name, linear_density_kg_m and points_m")
+        name,density,points = route["name"],route["linear_density_kg_m"],route["points_m"]
+        if not isinstance(name,str) or not name.strip() or name in names:
+            raise ValueError("Cable route names must be nonempty and unique")
+        names.add(name)
+        if type(density) not in (int,float) or not math.isfinite(density) or density<=0:
+            raise ValueError("Cable linear density must be positive and finite")
+        if (not isinstance(points,(list,tuple)) or len(points)<2 or
+                any(not isinstance(p,(list,tuple)) or len(p)!=3 or
+                    any(type(v) not in (int,float) or not math.isfinite(v) for v in p) for p in points)):
+            raise ValueError("A cable route needs at least two finite tool-frame XYZ points")
+        segments = []
+        for a,b in zip(points,points[1:]):
+            length = math.dist(a,b)
+            mass = length*density
+            if not math.isfinite(mass) or mass<=0:
+                raise ValueError("Each cable segment must have distinct endpoints and finite positive mass")
+            midpoint = [float((Fraction(str(x))+Fraction(str(y)))/2) for x,y in zip(a,b)]
+            segments.append(dict(length_m=length,mass_kg=mass,com_m=midpoint))
+        mass,center = _mass_center(segments)
+        items.append(dict(**route,segments=segments,length_m=math.fsum(seg["length_m"] for seg in segments),
+                          mass_kg=mass,com_m=center))
+    mass,center = _mass_center(items)
+    return dict(items=items,count=len(items),total_length_m=math.fsum(r["length_m"] for r in items),
+                total_mass_kg=mass,com_m=center)
 
 
 def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,tolerance):
@@ -980,6 +1020,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
     source_load = load
     block = None
     bolts = _bolt_hardware(load["bolt_hardware"]) if "bolt_hardware" in load else None
+    cables = _cable_routes(load["cable_routes"]) if "cable_routes" in load else None
     if "fixture_block" in load:
         if fixture_fields&load.keys():
             raise ValueError("Choose either fixture_block or measured fixture mass and center")
@@ -988,7 +1029,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         load.update(fixture_mass_kg=block["mass_kg"],fixture_com_m=block.get("com_m",block["center_m"]))
     if load.keys()&fixture_fields and not fixture_fields<=load.keys():
         raise ValueError("Supply fixture_mass_kg and fixture_com_m together")
-    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware"}:
+    if not fields<=load.keys() or load.keys()-fields-fixture_fields-{"section_overrides_m","bolt_hardware","cable_routes"}:
         raise ValueError("Supply both tool and payload masses and local centers")
     fixed_bodies = [("tool_nm","tool_mass_kg","tool_com_m")]
     if fixture_fields<=load.keys():
@@ -1025,13 +1066,17 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
         for component,mass_key,center_key in fixed_bodies:
             point = transform_point(tool,load[center_key])
             components[component] = (-position_jacobian(arm,q,point_world=point).T@g)*load[mass_key]
-        if bolts is not None:
-            per_bolt = {}
-            for bolt in bolts["items"]:
-                point = transform_point(tool,bolt["com_m"])
-                vector = (-position_jacobian(arm,q,point_world=point).T@g)*bolt["mass_kg"]
-                per_bolt[bolt["name"]] = dict(zip(names,map(float,vector)))
-            components["bolts_nm"] = [math.fsum(t[axis] for t in per_bolt.values()) for axis in names]
+        hardware_torque = {}
+        for group,component,field in ((bolts,"bolts_nm","bolt_holding_nm"),(cables,"cables_nm","cable_holding_nm")):
+            if group is None:
+                continue
+            torques = {}
+            for item in group["items"]:
+                point = transform_point(tool,item["com_m"])
+                vector = (-position_jacobian(arm,q,point_world=point).T@g)*item["mass_kg"]
+                torques[item["name"]] = dict(zip(names,map(float,vector)))
+            components[component] = [math.fsum(t[axis] for t in torques.values()) for axis in names]
+            hardware_torque[field] = torques
         origin_torque = -position_jacobian(arm,q,point_world=tool[:3,3]).T@g
         com = list(map(Fraction,load["payload_com_m"]))
         mass = Fraction(load["payload_kg"])
@@ -1079,8 +1124,7 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
             joints[axis] = row
             all_rows.append(row)
         poses[label] = dict(joints=joints,passes=all(r["passes"] for r in joints.values()))
-        if bolts is not None:
-            poses[label]["bolt_holding_nm"] = per_bolt
+        poses[label].update(hardware_torque)
     worst = max(all_rows,key=lambda r:(r["utilization"] is None and not r["passes"],r["utilization"] or 0.))
     least = min(all_rows,key=lambda r:r["output_headroom_nm"])
     known = [r for r in all_rows if r["continuous_proxy_passes"] is not None]
@@ -1091,6 +1135,8 @@ def _holding_assessment(arm,rows,cases,load,size_payload,com_axis,direction,box,
                 least_continuous_proxy_headroom=min(known,key=lambda r:r["continuous_output_headroom_nm"],default=None))
     if bolts is not None:
         result["bolt_hardware"] = bolts
+    if cables is not None:
+        result["cable_routes"] = cables
     if block is not None:
         result["fixture_block"] = block
     studies = []

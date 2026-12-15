@@ -1190,3 +1190,47 @@ def test_bolt_list_validation_and_empty_list():
                 [dict(bolt,com_m=[0,float("inf"),0])],[dict(bolt,com_m=[0,0])],[dict(bolt,axis="x")]):
         with pytest.raises(ValueError):
             _bolt_hardware(bad)
+
+
+def test_tool_fixed_cable_integrates_segment_weights_and_pose_capacity():
+    rows,masses,names=study_inputs()
+    for row in rows:
+        row.update(ratio=10.,blocked_output_transfer_factor=.5,motor_torque_rating_nm=40.,
+                   output_torque_rating_nm=150.,motor_continuous_torque_nm=20.)
+    base=dict(tool_mass_kg=0.,tool_com_m=[0]*3,payload_kg=1.,payload_com_m=[.08,.01,-.01])
+    pts=[[0,0,0],[.03,.04,0],[.03,.04,.10]]
+    routes=[dict(name="power",linear_density_kg_m=.2,points_m=pts),
+            dict(name="data",linear_density_kg_m=.1,points_m=[[.10,0,0],[0,0,0]])]
+    def run(**extra):
+        return drive_mount_gravity(rows,masses,{"home":[0]*6,"bent":[.2,.4,-.3,.6,.2,.8]},
+                                   static_loads=dict(base,**extra),size_static_payload=True)["static_holding"]
+    result=run(cable_routes=routes)
+    cables=result["cable_routes"]
+    assert cables["total_mass_kg"]==pytest.approx(.04) and cables["total_length_m"]==pytest.approx(.25)
+    assert cables["items"][0]["mass_kg"]==pytest.approx(.03)
+    assert cables["items"][0]["com_m"]==pytest.approx([.025,1/30,1/30])
+    points=[dict(name="A",mass_kg=.01,com_m=[.015,.02,0]),dict(name="B",mass_kg=.02,com_m=[.03,.04,.05]),
+            dict(name="C",mass_kg=.01,com_m=[.05,0,0])]
+    replay=run(bolt_hardware=points)
+    for pose in result["poses"]:
+        target=result["poses"][pose]
+        for axis in names:
+            a,b,c=[replay["poses"][pose]["bolt_holding_nm"][k][axis] for k in "ABC"]
+            assert target["cable_holding_nm"]["power"][axis]==pytest.approx(a+b,abs=1e-14)
+            assert target["cable_holding_nm"]["data"][axis]==pytest.approx(c,abs=1e-14)
+            assert target["joints"][axis]["components_nm"]["cables_nm"]==pytest.approx(a+b+c,abs=1e-14)
+    for mode in ("peak","continuous_proxy"):
+        assert result["payload_capacity"][mode]["maximum_payload_kg"]==pytest.approx(replay["payload_capacity"][mode]["maximum_payload_kg"])
+
+
+def test_cable_route_segmentation_invariance_and_invalid_inputs():
+    from projects.manipulator.drive_mount_gravity import _cable_routes
+    route=dict(name="signal",linear_density_kg_m=.15,points_m=[[0,0,0],[0,.3,0]])
+    original=_cable_routes([route])
+    split=_cable_routes([dict(route,points_m=[[0,0,0],[0,.15,0],[0,.3,0]])])
+    assert split["com_m"]==pytest.approx(original["com_m"]) and split["total_mass_kg"]==pytest.approx(original["total_mass_kg"])
+    assert _cable_routes([])["com_m"] is None
+    for invalid in (None,[route,route],[dict(route,linear_density_kg_m=0)],[dict(route,points_m=[[0,0,0]])],
+                    [dict(route,points_m=[[0,0,0],[0,0,0]])],[dict(route,points_m=[[0,0,0],[0,float("inf"),0]])]):
+        with pytest.raises(ValueError):
+            _cable_routes(invalid)

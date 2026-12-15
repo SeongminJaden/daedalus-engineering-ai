@@ -3388,6 +3388,42 @@ analysis uses the opposite phase grid and a static model. The error
 budget is hypothetical. Calibration drift shared by the channels
 would require a different error model.
 
+#### Gain errors in normalized load shares
+
+We divided each roller reading by the sum of the three readings.
+A common gain cancels in this ratio. Each channel could independently
+vary between 1 − e and 1 + e times its simulated value. The same
+6,561 settings on the opposite grid were retained. Source peaks stayed
+below 40% throughout. The table classifies the decoded peak.
+
+| Gain error | Always within 40% | Always above 40% | Decision depends on gain |
+| ---: | ---: | ---: | ---: |
+| 0 | 281 | 6,280 | 0 |
+| ±0.10% | 264 | 6,236 | 61 |
+| ±0.25% | 245 | 6,175 | 141 |
+| ±0.50% | 213 | 6,089 | 259 |
+| ±1.00% | 131 | 5,939 | 491 |
+
+For each channel the highest share occurs at its upper reading with
+both neighbors at their lower readings. Minimizing the largest share
+requires an additional step. Let m be the largest lower reading.
+With maximum reading fixed at m, raise every channel to its upper
+reading or m, whichever is smaller. This maximizes the sum. Increasing
+m cannot improve the ratio because each capped reading divided by m
+is nonincreasing.
+
+At ±0.5%, evaluating only the eight combinations of gain endpoints
+missed 61 of the 259 uncertain settings. At neighbor shifts
+(1.25°, 15.25°), angle 22.645° and relative stiffness (1.10, 1.21, 0.99),
+the lowest endpoint peak was 40.0523%. Gains (1.000981, 1.005, 0.995)
+brought the peak to 39.9566%. An independent linear feasibility test
+bracketed that minimum using the archived force vector.
+
+Run `python -m scripts.check_peak_stiffness --gain` for the
+[gain sweep and counterexample](workcell-web-400-gain-13.json).
+The gain ranges are illustrative. They describe per-setting uncertainty
+and give no frequency estimate for a fixed calibration across a production run.
+
 #### Which roller profiles reproduce the high central load?
 
 We evaluated all eight combinations of source and WEB roller profiles

@@ -1870,3 +1870,31 @@ def test_peak_screen_matches_error_box_corners():
     assert result["guaranteed"]==dict(count=int(passes.all(axis=1).sum()),disjoint=2)
     assert result["possible"]==dict(count=int(passes.any(axis=1).sum()),disjoint=4)
     assert result["guaranteed_crossings"]==1
+
+
+def test_normalized_peak_interior_gain_can_reverse_corner_decision():
+    import json
+    from itertools import product
+    from pathlib import Path
+    from scipy.optimize import linprog
+    from scripts.check_peak_stiffness import normalized_bounds
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    record = json.loads((data/"workcell-web-400-gain-13.json").read_text())
+    row = record["corner_check"]
+    v,e = np.array(row["web"]),row["error"]
+    low,high = normalized_bounds(v,e)
+    corners = np.array(list(product((1-e,1+e),repeat=3)))*v
+    peaks = corners.max(axis=1)/corners.sum(axis=1)
+    assert low<.4<peaks.min()
+    assert high==pytest.approx(peaks.max())
+    assert peaks.min()==pytest.approx(row["corner_minimum"])
+    assert np.all(abs(np.array(row["gains"])-1)<=e+1e-12)
+    trial = v*row["gains"]
+    assert trial.max()/trial.sum()==pytest.approx(low)
+    # Independent feasibility test on unnormalized channels.
+    for target,possible in [(low-1e-5,False),(low+1e-5,True)]:
+        result = linprog(np.zeros(3),A_ub=np.eye(3)-target,b_ub=np.zeros(3),
+                         bounds=list(zip(v*(1-e),v*(1+e))))
+        assert result.success==possible
+    assert all(r["always_within"]+r["always_above"]+r["uncertain"]==6561 for r in record["rows"])

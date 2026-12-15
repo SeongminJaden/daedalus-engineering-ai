@@ -55,7 +55,44 @@ def screen_summary(a,b,phases,angles,ratios,epsilon):
                 nearest_inside=nearest(worst<=.4),nearest_outside=nearest(worst>.4))
 
 
-def study(data,*,local=False,opposite=False,leaders=False,screen=False):
+def normalized_bounds(values,error):
+    """Extreme largest channel divided by the sum under independent gain errors."""
+    low,high = values*(1-error),values*(1+error)
+    cap = low.max(axis=-1,keepdims=True)
+    minimum = cap[...,0]/np.minimum(high,cap).sum(axis=-1)
+    maximum = (high/(low.sum(axis=-1,keepdims=True)+high-low)).max(axis=-1)
+    return minimum,maximum
+
+
+def gain_summary(a,b,phases,angles,ratios):
+    rows = []
+    for error in (0.,.001,.0025,.005,.01):
+        _,upper_a = normalized_bounds(a,error)
+        lower,upper = normalized_bounds(b,error)
+        if upper_a.max()>.4:
+            raise ValueError("Source no longer always within the limit")
+        inside,outside = upper<=.4,lower>.4
+        rows.append(dict(error=error,max_source=upper_a.max(),always_within=int(inside.sum()),
+                         always_above=int(outside.sum()),uncertain=int((~inside&~outside).sum())))
+    # Look for an interior gain that changes the screening decision.
+    error = .005
+    lower,_ = normalized_bounds(b,error)
+    corners = []
+    for gain in product((1-error,1+error),repeat=3):
+        z = b*gain
+        corners.append(z.max(axis=-1)/z.sum(axis=-1))
+    bound = np.minimum.reduce(corners)
+    missed = (bound>.4)&(lower<=.4)
+    i,j,k = np.unravel_index(np.where(missed,bound-lower,-1).argmax(),lower.shape)
+    v = b[i,j,k]
+    gains = np.minimum(1+error,(1-error)*v.max()/v)
+    return dict(rows=rows,corner_check=dict(error=error,phase_deg=phases[i],angle_deg=angles[j],
+                ratios=ratios[k],web=b[i,j,k].tolist(),minimum=lower[i,j,k],corner_minimum=bound[i,j,k],
+                gains=gains.tolist(),missed=int(missed.sum())))
+
+
+def study(data,*,local=False,opposite=False,leaders=False,screen=False,gain=False):
+    leaders = leaders or gain
     leaders = leaders or screen
     opposite = opposite or leaders
     local = local or opposite
@@ -83,6 +120,8 @@ def study(data,*,local=False,opposite=False,leaders=False,screen=False):
             count = int(((a[i].max(axis=-1)<=.4)&(b[i].max(axis=-1)<=.4)).sum())
             if row["phase_deg"]!=phases[i] or count!=archive["per_phase"]-row["crossings"]-row["reverse"]-row["both_over"]:
                 raise ValueError("Changed phase controls")
+        if gain:
+            return dict(job=prior["job"],center=prior["center"],**gain_summary(a,b,phases,angles,ratios))
         summarize = screen_summary if screen else leader_summary
         return dict(job=prior["job"],center=prior["center"],
                     **summarize(a,b,phases,angles,ratios,read("phase-locked-13")["channel_error"]))
@@ -132,4 +171,5 @@ if __name__=="__main__":
     parser.add_argument("--opposite",action="store_true",help="Center the local grid on the opposite neighbor shifts")
     parser.add_argument("--leaders",action="store_true",help="Compare busiest rollers below the bound on the opposite grid")
     parser.add_argument("--screen",action="store_true",help="Include channel error in the 40% screen")
+    parser.add_argument("--gain",action="store_true",help="Normalize channels with independent multiplicative errors")
     print(json.dumps(study(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))
