@@ -15476,3 +15476,11 @@ WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. 
 [Elevated cameras](pai-2-compression.md#elevated-workcell-cameras) at 30° and azimuths 180° and 270° cleared both targets on both job 400 meshes. At 280° the isolated decoded 3-0 part blocked a near-edge ray. Next, use identical world-space rays and compare first-hit positions before assessing a distinct failure mechanism.
 
 WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
+
+### Repaired pin capacity and fixed camera registration
+
+2026-12-16 KST. The static model guarantees at least 0.041345 and 0.042499 N beyond 101.027775 N for the repaired drawing on the 94,000 and 96,000 N/mm grades. Both are limited by the 149.95 mm span. Transfer and hinge suites passed (107 and 197 tests). Next, compare the capacity intervals before ranking grades by additional usable load.
+
+[Fixed camera rays](pai-2-compression.md#fixed-camera-rays) reached the tray in three of eight near-edge probes on the archived WEB assembly. All eight recovered target identity at 100 µm inset. Next, isolate the contour loss from the previously reported bushing surface distortion before considering a separate report.
+
+WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.

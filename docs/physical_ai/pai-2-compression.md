@@ -4883,6 +4883,21 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Fixed camera rays
+
+The elevation sweep followed the contour of each mesh. We next fixed the camera rays in world coordinates using the original bushing-3-0 section at Y = 770 mm. Each ray passes through the front of this section at a specified horizontal inset. We projected all assembly triangles along the viewing direction and selected the nearest intersection to an orthographic camera at 30° elevation. Azimuths were 180°, 270°, 190° and 280°, with two probes per view.
+
+| Inset (µm) | Source bushing hits | WEB bushing hits | Largest absolute WEB depth shift (mm) |
+|---:|---:|---:|---:|
+| 25 | 8 | 5 | 47.984 |
+| 100 | 8 | 8 | 1.729 |
+| 250 | 8 | 8 | 0.854 |
+| 500 | 8 | 8 | 0.504 |
+
+At 25 µm the right probe at 180°, left at 270° and right at 280° reached tray geometry 47.984 mm behind the source point. That distance measures a change of hit object. It does not measure displacement of the barrel surface. The previously visible 180°/270° pair therefore requires new registration or a larger inset for fixed probes. The 100 µm control recovered object identity with residual depth error.
+
+Run `python -m scripts.check_workcell_fixed_rays` for the source and add `--decoded artifacts/beta/complex-workcell-001/decoded.glb` for the [paired ray records](workcell-web-400-fixed-rays.json). A separate ray-triangle intersection calculation reproduced all 32 archived WEB depths within 0.00001 µm. This geometric replay excludes camera noise and does not establish a distinct optimizer fault.
+
 ### Elevated workcell cameras
 
 We raised the sightlines through the two near-edge probes at Y = 770 mm. For each mesh, the starting points are the frontmost section intersections 25 µm inside its own horizontal extrema. The azimuth convention places 0° on +Z and 90° on −X. A vertical slice through each ray tests all triangles for intervening surfaces, including the target itself. Each pair has equal elevation and a 90° difference in azimuth. Its optical axes cease to be perpendicular above the horizontal plane.

@@ -4485,3 +4485,24 @@ def test_elevated_barrel_views_with_wall_and_full_assembly():
             if row["elevation_deg"]==30:
                 assert 180 in row["pair_starts_deg"]
                 assert 190 in row["pair_starts_deg"]
+
+
+def test_fixed_workcell_rays_signed_depth_and_source_hits():
+    import json
+    from scripts.check_workcell_fixed_rays import compare,first_hit
+
+    plane = np.array([[[-1.,-1.,0.],[1.,-1.,0.],[0.,1.,0.]]])
+    triangles = np.concatenate([plane-[0,0,1],plane+[0,0,2]])
+    view = np.array([0.,0.,1.])
+    labels = np.array(["back","front"])
+    assert first_hit(triangles,labels,np.zeros(3),view)==dict(node="front",depth_um=2e6)
+    assert first_hit(triangles,labels,np.array([0.,0.,3.]),view)["depth_um"]==-1e6
+    assert first_hit(triangles,labels,np.array([3.,0.,0.]),view) is None
+    data = REFERENCE.parent
+    source = compare(data)["workcell.glb"]
+    saved = json.loads((data/"workcell-web-400-fixed-rays.json").read_text())
+    assert len(source["rows"])==32
+    for row,other in zip(source["rows"],saved["decoded.glb"]["rows"],strict=True):
+        assert row["hit"]["node"]=="bushing-3-0"
+        assert abs(row["hit"]["depth_um"])<1e-6
+        np.testing.assert_allclose(row["point_m"],other["point_m"],rtol=0,atol=1e-12)

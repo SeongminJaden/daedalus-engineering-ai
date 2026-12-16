@@ -1775,6 +1775,11 @@ def _overload_screen(reference,factor,bounds):
                 required_load_exact_n=str(demand),required_load_rounded_up_n=rounded)
 
 
+def _repaired_span_check(*args):
+    row = _pin_load_position_search(*args)
+    return dict(status=row["status"],capacity_bounds=row["capacity_bounds"])
+
+
 def _rounded_pin_replay(minimum,original,step,ptol,end_margins,cos_pin,reserve,pivots,
                         load,young,limits,spans,search_range,supports):
     """Replay a larger drawing pin on the original shop grid at unchanged support settings."""
@@ -1803,11 +1808,12 @@ def _rounded_pin_replay(minimum,original,step,ptol,end_margins,cos_pin,reserve,p
             if Fraction(drawing)>limit:
                 drawing = float((index-1)*step)
             repaired_margins = [m+(Fraction(ptol)-Fraction(drawing))/(2*cos_pin) for m in margins]
-            checks = [_pin_load_position_search(diameter,drawing,load,young,limits,span,search_range,supports)["status"]
+            checks = [_repaired_span_check(diameter,drawing,load,young,limits,span,search_range,supports)
                       for span in spans]
             recovery.update(maximum_tolerance_mm=maximum,drawing_tolerance_mm=drawing,
-                pin_clearance_margins_mm=list(map(float,repaired_margins)),span_statuses=checks,
-                verified=min(repaired_margins)>=0 and all(state=="bounded_pass" for state in checks))
+                pin_clearance_margins_mm=list(map(float,repaired_margins)),span_checks=checks,
+                span_statuses=[row["status"] for row in checks],
+                verified=min(repaired_margins)>=0 and all(row["status"]=="bounded_pass" for row in checks))
     return dict(nominal_diameter_mm=diameter,structural_status=structural,
                 symmetric_pin_tolerance_repair=recovery,
                 installed_span_checks=[dict(span_mm=float(span),status=state) for span,state in zip(spans,states)],
@@ -1822,12 +1828,21 @@ def _compare_repaired_pins(drawings,grades,load,young,limits,spans,search_range,
     for (diameter,tolerance), (margins, evaluated) in drawings.items():
         options = []
         for grade in sorted(grades):
-            states = evaluated.get(grade)
-            if states is None:
-                states = [_pin_load_position_search(diameter,tolerance,load,young,limits,span,search_range,
-                          (left,right_retention*Fraction(grade)))["status"] for span in spans]
+            checks = evaluated.get(grade)
+            if checks is None:
+                checks = [_repaired_span_check(diameter,tolerance,load,young,limits,span,search_range,
+                          (left,right_retention*Fraction(grade))) for span in spans]
+            states = [row["status"] for row in checks]
+            index = min(range(len(checks)),key=lambda i:checks[i]["capacity_bounds"]["safe_load_n"])
+            safe = checks[index]["capacity_bounds"]["safe_load_n"]
+            headroom = Fraction(safe)-load
+            lower = float(headroom)
+            if Fraction(lower)>headroom:
+                lower = math.nextafter(lower,-math.inf)
             verified = min(margins)>=0 and all(state=="bounded_pass" for state in states)
-            options.append(dict(nominal_support_n_mm=grade,span_statuses=states,verified=verified))
+            options.append(dict(nominal_support_n_mm=grade,span_statuses=states,verified=verified,
+                safe_load_n=safe,upper_load_n=min(row["capacity_bounds"]["upper_load_n"] for row in checks),
+                safe_limiting_span_mm=float(spans[index]),structural_headroom_lower_bound_n=lower))
         comparisons.append(dict(nominal_pin_mm=diameter,diameter_tolerance_mm=tolerance,
             installed_spans_mm=list(map(float,spans)),pin_clearance_margins_mm=margins,candidates=options,
             lowest_verified_nominal_n_mm=next((o["nominal_support_n_mm"] for o in options if o["verified"]),None)))
@@ -2767,7 +2782,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                             if correction and correction["drawing_tolerance_mm"] is not None:
                                                 key = (replay["nominal_diameter_mm"],correction["drawing_tolerance_mm"])
                                                 _, evaluated = repaired_drawings.setdefault(key,(correction["pin_clearance_margins_mm"],{}))
-                                                evaluated[repair["failed_nominal_n_mm"]] = correction["span_statuses"]
+                                                evaluated[repair["failed_nominal_n_mm"]] = correction["span_checks"]
                                     if repaired_drawings:
                                         cat["repaired_pin_comparisons"] = _compare_repaired_pins(
                                             repaired_drawings,pin_right_support_catalog,Fraction(witness["load_exact_n"]),

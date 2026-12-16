@@ -2111,9 +2111,15 @@ def test_compare_repaired_pin_reuses_known_grade(monkeypatch):
     def trace(*args):
         calls.append(args[-1][1])
         return original(*args)
+    checks = [drawing._repaired_span_check(13.877,.009,F("101.027775"),200,(14.47,F("20.09971")),
+              span,10,(95000,91200)) for span in (F("149.85"),F("149.95"))]
     monkeypatch.setattr(drawing,"_pin_load_position_search",trace)
-    rows = drawing._compare_repaired_pins({(13.877,.009):([.000184,.000330],{96000:["bounded_pass"]*2})},
+    rows = drawing._compare_repaired_pins({(13.877,.009):([.000184,.000330],{96000:checks})},
         [96000,94000],F("101.027775"),200,(14.47,F("20.09971")),(F("149.85"),F("149.95")),
         10,95000,F(".95"))
     assert calls == [89300,89300]
     assert rows[0]["lowest_verified_nominal_n_mm"] == 94000
+    for grade in rows[0]["candidates"]:
+        assert 0 < F(grade["structural_headroom_lower_bound_n"]) <= F(grade["safe_load_n"])-F("101.027775")
+        assert grade["safe_load_n"] <= grade["upper_load_n"]
+        assert grade["safe_limiting_span_mm"] == 149.95
