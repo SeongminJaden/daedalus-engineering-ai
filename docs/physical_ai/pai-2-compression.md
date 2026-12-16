@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Bushing rim at the launch pose
+
+Which surface limits clearance in the [paired sweep](#matched-bushing-offsets)?
+Clip every bushing triangle against the 8 mm square footprint in the
+head frame. Classify faces by the absolute world Y component of their
+unit normal. A value of at least cos(45°) places a triangle in the cap
+group. The wall group contains the remaining faces. These groups
+describe orientation and do not require matching topology across files.
+
+The [face records](workcell-web-400-surfaces.json) retain every
+triangle within 10⁻⁸ µm of its group minimum. At nominal placement,
+source cap face 785 gives 682.994 µm and the nearest wall gives
+716.370 µm. In the decoded mesh, five cap and three wall triangles
+share one rim point at 99.780 µm. The same tie occurs at ten of
+eleven sampled placements, including the largest gap reduction at
+−10 µm. Counting these triangles as independent failures would
+overstate the evidence.
+
+At −50 µm only decoded cap face 622 limits the gap at 150.020 µm.
+The nearest wall is 731.925 µm away. The cap alone reproduces the
+minimum at all eleven placements in both meshes. This localizes the
+effect to the upper surface without identifying a processing cause.
+
+Run `python -m scripts.check_bushing_placement --surfaces` on the
+archived pair. Face indices are zero-based within each bushing mesh.
+Each group minimum is checked against the full scene by taking the
+smaller of the two and comparing it with the scene clearance.
+
 ### Matched bushing offsets
 
 At the +5° launch pose, how much of the clearance difference persists

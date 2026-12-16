@@ -3039,3 +3039,34 @@ def test_matched_bushing_offsets_preserve_gap_loss_across_reserve_crossing():
     for row in rows:
         assert row["workcell.glb"] > 632
         assert 583 < row["loss_um"] == row["workcell.glb"]-row["decoded.glb"] < 583.23
+
+
+def test_bushing_rim_ties_and_clipped_cap_reproduce_whole_scene():
+    import json
+    from scripts.check_bushing_placement import face_gaps
+
+    data = REFERENCE.parent
+    paired = json.loads((data/"workcell-web-400-placement.json").read_text())
+    report = json.loads((data/"workcell-web-400-surfaces.json").read_text())
+    for row in report["rows"]:
+        surfaces = row.pop("surfaces")
+        for name, groups in surfaces.items():
+            cap, wall = groups["cap"], groups["wall"]
+            assert cap["gap_um"] == row[name]
+            for key, group in groups.items():
+                for point in group["witnesses"]:
+                    assert (abs(point["normal_y"]) >= np.sqrt(.5)) == (key == "cap")
+                    x,y,z = point["local_um"]
+                    assert max(abs(x),abs(z)) <= 4000+1e-8
+                    assert abs(y+group["gap_um"]) <= 1e-8
+            if name == "workcell.glb" or row["y_um"] == -50:
+                assert wall["gap_um"] > cap["gap_um"]+33
+            else:
+                assert len(cap["witnesses"]) == 5 and len(wall["witnesses"]) == 3
+                points = [p["local_um"] for p in cap["witnesses"]+wall["witnesses"]]
+                assert np.allclose(points,points[0],rtol=0,atol=1e-8)
+    assert report == paired
+    # No vertex in the footprint, but clipping leaves a valid cap intersection.
+    result = face_gaps(np.array([[[-9000.,-7,0],[9000,-7,0],[0,-7,9000]]]), [[0,1,0]])
+    assert result["cap"]["gap_um"] == 7
+    assert result["wall"] == {"gap_um":None,"witnesses":[]}

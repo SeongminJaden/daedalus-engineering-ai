@@ -14762,3 +14762,18 @@ Next isolate which contact surface controls the largest difference
 by comparing top and side faces at the same pose. Chrome unavailable.
 Guide, replies and credits could not be refreshed. Last recorded
 13 pending reports and 43 credits. No upload, report or spending.
+
+### Axis drift and bushing rim witnesses
+
+2026-12-16 KST. The two verified drawings have 1.247 and 0.706 nm
+of tilt-induced housing axis motion left at their respective limiting
+stations. This static conversion grants no additional machining offset.
+Next screen these drawings against an explicit lateral offset.
+
+[Job 400 surface clipping](pai-2-compression.md#bushing-rim-at-the-launch-pose)
+locates a shared rim point on eight decoded triangles at ten offsets.
+The cap reproduces the scene minimum in every sample. Next assess
+whether a localized rim change can alter an inspection depth image
+at the existing camera resolution. Chrome remains inaccessible.
+Guide updates and replies remain unchecked. Last observed 13 pending
+reports and 43 credits. No upload, report or credit use.

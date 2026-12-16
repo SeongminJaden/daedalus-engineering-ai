@@ -675,6 +675,15 @@ def _datum_frontier(rows,field="grid_origin_sizing",dimension="maximum_total_dat
     return frontier
 
 
+def _axis_drift_reserve_mm(lever,maximum,target):
+    """Signed change in axis position at the same axial station for two tilt magnitudes."""
+    if target>=90:
+        return None
+    # tan(maximum)-tan(target), evaluated without subtracting nearly equal tangents.
+    return (float(lever)*math.sin(math.radians(float(maximum-target)))/
+            (math.cos(math.radians(float(maximum)))*math.cos(math.radians(float(target)))))
+
+
 def _assess_offered_grade(shop,grade,place,swept,required,alignment,headroom,window,overhangs,channel_errors,reserve):
     from fractions import Fraction
 
@@ -699,6 +708,10 @@ def _assess_offered_grade(shop,grade,place,swept,required,alignment,headroom,win
     result["angular_margin_after_requirement_deg"] = {
         side:float(Fraction(v["maximum_supported_deg"])-Fraction(v["required_deg"])-Fraction(headroom))
         for side,v in angular["interfaces"].items()}
+    lever = Fraction(angular["worst_lever_exact_mm"])
+    result["axis_drift_reserve_mm"] = {side:_axis_drift_reserve_mm(lever,Fraction(v["maximum_supported_deg"]),
+                                           Fraction(v["required_deg"])+Fraction(headroom))
+                                      for side,v in angular["interfaces"].items()}
     # The worst axial lever occurs at an endpoint of the combined error interval.
     ends = [(sign,Fraction(alignment(x+sign*total,0)["worst_lever_exact_mm"])) for sign in ((-1,1) if total else (0,))]
     longest = max(length for _,length in ends)

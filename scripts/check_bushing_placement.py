@@ -1,4 +1,5 @@
 """Compare identical bushing offsets in the two archived job 400 meshes."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -6,12 +7,32 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-from scripts.check_field_clearance import swept_peak
+from scripts.check_field_clearance import clip_xz, swept_peak
 from scripts.check_field_travel import center
 from scripts.check_scheduled_yaw import head_frame
 
 
-def study(root, data):
+def face_gaps(local, normals):
+    """Clip each face independently, keeping ties where two surfaces meet."""
+    planes = ((1,0,-4000), (-1,0,-4000), (0,1,-4000), (0,-1,-4000))
+    groups = {"cap": [], "wall": []}
+    for index, (triangle, normal) in enumerate(zip(local, normals, strict=True)):
+        polygon = clip_xz(triangle, planes)
+        if not polygon:
+            continue
+        point = max(polygon, key=lambda p: p[1])
+        group = "cap" if abs(normal[1]) >= np.sqrt(.5) else "wall"
+        groups[group].append(dict(face=index, gap_um=float(-point[1]),
+                                  normal_y=float(normal[1]), local_um=point.tolist()))
+    result = {}
+    for group, candidates in groups.items():
+        minimum = min((c["gap_um"] for c in candidates), default=None)
+        result[group] = dict(gap_um=minimum, witnesses=[
+            c for c in candidates if c["gap_um"] <= minimum + 1e-8])
+    return result
+
+
+def study(root, data, surfaces=False):
     keys = ("launch-witness", "route-witness", "diagonal")
     raw = {k: (data/f"workcell-web-400-{k}.json").read_bytes() for k in keys}
     hashes = {k: hashlib.sha256(v).hexdigest() for k, v in raw.items()}
@@ -44,7 +65,14 @@ def study(root, data):
         fixed_gap = gap((fixed*1e6-origin)@frame)
         local = (moving.triangles*1e6-origin)@frame
         for row in rows:
-            row[name] = min(fixed_gap, gap(local + row["y_um"]*frame[1]))
+            shifted = local + row["y_um"]*frame[1]
+            row[name] = min(fixed_gap, gap(shifted))
+            if surfaces:
+                groups = face_gaps(shifted, moving.face_normals)
+                closest = min(g["gap_um"] for g in groups.values() if g["gap_um"] is not None)
+                if abs(closest-row[name]) > 1e-8 or fixed_gap <= closest:
+                    raise ValueError("Bushing faces do not reproduce scene clearance")
+                row.setdefault("surfaces", {})[name] = groups
             if row["y_um"] == 0 and abs(row[name]-case["normal_gap_um"][name]) > 1e-8:
                 raise ValueError("Nominal gap changed")
     for row in rows:
@@ -54,5 +82,7 @@ def study(root, data):
 
 
 if __name__ == "__main__":
-    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"), Path("docs/physical_ai")),
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--surfaces", action="store_true")
+    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"), Path("docs/physical_ai"), parser.parse_args().surfaces),
                      indent=2, allow_nan=False))

@@ -1175,3 +1175,13 @@ def test_equal_relaxation_margin_labels_retain_dominated_and_equal_drawings():
     assert [v["performance_margins"]["nondominated"] for v in options]==[True,True,False,False,True]
     assert options[0]["performance_margins"]["limiting_interfaces"]==["pin"]
     assert options[1]["performance_margins"]["limiting_interfaces"]==["housing","pin"]
+
+
+def test_axis_drift_allowance_uses_same_station_and_signed_tangent_difference():
+    from fractions import Fraction
+    lever,high,low = Fraction(100),Fraction(45),Fraction(30)
+    actual = drawing._axis_drift_reserve_mm(lever,high,low)
+    assert actual==pytest.approx(100*(1-1/math.sqrt(3)))
+    assert drawing._axis_drift_reserve_mm(lever,low,high)==pytest.approx(-actual)
+    assert drawing._axis_drift_reserve_mm(lever,high,high)==0
+    assert drawing._axis_drift_reserve_mm(lever,high,Fraction(90)) is None
