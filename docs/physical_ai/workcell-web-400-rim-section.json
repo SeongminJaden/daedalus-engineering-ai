@@ -1,0 +1,297 @@
+{
+  "inputs": {
+    "rim-neighborhood": "892b4c1470a77507e116ca4c215063a5c41afc167f77b5dfbc6a936c6fb176f6",
+    "rim-depth": "d6352f9920416a228966db13e4aa14579d9e5295d0a389c36020a223455276db",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "n": 128,
+  "threshold_mm": 770,
+  "rows": [
+    {
+      "xz_um": [
+        250,
+        -1375
+      ],
+      "sections": {
+        "workcell.glb": {
+          "edge_um": [
+            -5.0,
+            -4.0
+          ],
+          "center_mm": 786.0044811617481,
+          "upper": 8340,
+          "median_mm": 786.0044811617481
+        },
+        "decoded.glb": {
+          "edge_um": [
+            5.0,
+            6.0
+          ],
+          "center_mm": 753.9793708150997,
+          "upper": 8064,
+          "median_mm": 753.9793708150997
+        }
+      }
+    },
+    {
+      "xz_um": [
+        750,
+        -1375
+      ],
+      "sections": {
+        "workcell.glb": {
+          "edge_um": [
+            -17.0,
+            -16.0
+          ],
+          "center_mm": 786.0167565917079,
+          "upper": 8716,
+          "median_mm": 786.0160229790924
+        },
+        "decoded.glb": {
+          "edge_um": [
+            5.0,
+            6.0
+          ],
+          "center_mm": 753.9793504541068,
+          "upper": 8064,
+          "median_mm": 753.9774033958669
+        }
+      }
+    },
+    {
+      "xz_um": [
+        1250,
+        -1375
+      ],
+      "sections": {
+        "workcell.glb": {
+          "edge_um": [
+            -11.0,
+            -10.0
+          ],
+          "center_mm": 786.0103727206088,
+          "upper": 8530,
+          "median_mm": 786.0103727206089
+        },
+        "decoded.glb": {
+          "edge_um": [
+            5.0,
+            6.0
+          ],
+          "center_mm": 753.8800764823254,
+          "upper": 8064,
+          "median_mm": 753.9158924668818
+        }
+      }
+    },
+    {
+      "xz_um": [
+        375,
+        -1375
+      ],
+      "sections": {
+        "workcell.glb": {
+          "edge_um": [
+            -8.0,
+            -7.0
+          ],
+          "center_mm": 786.007550019238,
+          "upper": 8436,
+          "median_mm": 786.007550019238
+        },
+        "decoded.glb": {
+          "edge_um": [
+            5.0,
+            6.0
+          ],
+          "center_mm": 753.9793657248515,
+          "upper": 8064,
+          "median_mm": 753.9793657248515
+        }
+      }
+    },
+    {
+      "xz_um": [
+        875,
+        -1375
+      ],
+      "sections": {
+        "workcell.glb": {
+          "edge_um": [
+            -20.0,
+            -19.0
+          ],
+          "center_mm": 786.0195793504415,
+          "upper": 8745,
+          "median_mm": 786.016633475419
+        },
+        "decoded.glb": {
+          "edge_um": [
+            5.0,
+            6.0
+          ],
+          "center_mm": 753.9793453638586,
+          "upper": 8064,
+          "median_mm": 753.9773932153704
+        }
+      }
+    },
+    {
+      "xz_um": [
+        1375,
+        -1375
+      ],
+      "sections": {
+        "workcell.glb": {
+          "edge_um": [
+            -8.0,
+            -7.0
+          ],
+          "center_mm": 786.0073039006826,
+          "upper": 8429,
+          "median_mm": 786.0073039006825
+        },
+        "decoded.glb": {
+          "edge_um": [
+            5.0,
+            6.0
+          ],
+          "center_mm": 753.8464240040918,
+          "upper": 8064,
+          "median_mm": 753.8822399886482
+        }
+      }
+    },
+    {
+      "xz_um": [
+        500,
+        -1375
+      ],
+      "sections": {
+        "workcell.glb": {
+          "edge_um": [
+            -11.0,
+            -10.0
+          ],
+          "center_mm": 786.010618876728,
+          "upper": 8538,
+          "median_mm": 786.010618876728
+        },
+        "decoded.glb": {
+          "edge_um": [
+            5.0,
+            6.0
+          ],
+          "center_mm": 753.9793606346033,
+          "upper": 8064,
+          "median_mm": 753.9793606346033
+        }
+      }
+    },
+    {
+      "xz_um": [
+        1000,
+        -1375
+      ],
+      "sections": {
+        "workcell.glb": {
+          "edge_um": [
+            -17.0,
+            -16.0
+          ],
+          "center_mm": 786.0165103604614,
+          "upper": 8713,
+          "median_mm": 786.0159349567251
+        },
+        "decoded.glb": {
+          "edge_um": [
+            5.0,
+            6.0
+          ],
+          "center_mm": 753.9473814387927,
+          "upper": 8064,
+          "median_mm": 753.9695839851363
+        }
+      }
+    },
+    {
+      "xz_um": [
+        125,
+        -1375
+      ],
+      "sections": {
+        "workcell.glb": {
+          "edge_um": [
+            -2.0,
+            -1.0
+          ],
+          "center_mm": 786.0014123042582,
+          "upper": 8231,
+          "median_mm": 786.0011503225275
+        },
+        "decoded.glb": {
+          "edge_um": [
+            5.0,
+            6.0
+          ],
+          "center_mm": 753.9793759053479,
+          "upper": 8064,
+          "median_mm": 753.9793759053479
+        }
+      }
+    },
+    {
+      "xz_um": [
+        625,
+        -1375
+      ],
+      "sections": {
+        "workcell.glb": {
+          "edge_um": [
+            -14.0,
+            -13.0
+          ],
+          "center_mm": 786.0136877342179,
+          "upper": 8640,
+          "median_mm": 786.0136877342179
+        },
+        "decoded.glb": {
+          "edge_um": [
+            5.0,
+            6.0
+          ],
+          "center_mm": 753.979355544355,
+          "upper": 8064,
+          "median_mm": 753.979355544355
+        }
+      }
+    },
+    {
+      "xz_um": [
+        1125,
+        -1375
+      ],
+      "sections": {
+        "workcell.glb": {
+          "edge_um": [
+            -14.0,
+            -13.0
+          ],
+          "center_mm": 786.013441540535,
+          "upper": 8632,
+          "median_mm": 786.013441540535
+        },
+        "decoded.glb": {
+          "edge_um": [
+            5.0,
+            6.0
+          ],
+          "center_mm": 753.9137289605591,
+          "upper": 8064,
+          "median_mm": 753.9495449451155
+        }
+      }
+    }
+  ]
+}

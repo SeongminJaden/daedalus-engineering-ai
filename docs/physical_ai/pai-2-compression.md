@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Sections through downward median crossings
+
+All eleven downward changes in the [neighborhood scan](#median-height-across-the-rim-neighborhood)
+occur at Z = −1,375 µm relative to the witness, with X offsets from
+125 to 1,375 µm. At each pixel center, scan along world Z from
+−250 to +250 µm in 1 µm steps. Record adjacent samples bracketing
+the first return's transition from below to above Y = 770 mm.
+Distances in this section use each pixel center as the origin.
+
+The [section records](workcell-web-400-rim-section.json) show one
+rising transition on each line. Source brackets lie between −20
+and −1 µm. All decoded brackets span +5 to +6 µm. The center ray
+therefore changes from an upper to a lower return. All rays still
+hit the named bushing.
+
+The independent two-dimensional replay confirms the change in
+majority. Of 16,384 rays per pixel, 8,231 to 8,745 source returns
+are above the plane. Every decoded pixel has 8,064 above it.
+This explains how a lateral shift of a few tens of micrometres in
+the visible boundary can switch the median between surfaces roughly
+32 mm apart. The sections do not track material points.
+
+Run `python -m scripts.check_rim_section` with the archived job 400
+meshes. The script checks ownership and reproduces each median change
+on a fresh 128 × 128 grid.
+
 ### Median height across the rim neighborhood
 
 The [five peak pixels](#pixel-height-statistics-at-the-rim) were selected

@@ -1297,3 +1297,19 @@ def test_solid_pin_repair_bending_worst_diameter_and_scaling():
         diameter = study["interfaces"]["pin"]["diameter_mm"]
         assert bend[key] == drawing._solid_pin_bending(diameter,.01,100,150,200)
     assert bend["reserved_repair"]["midspan_deflection_um"] > bend["original"]["midspan_deflection_um"]
+
+
+def test_pin_static_load_limits_with_zero_load_and_capacity_boundary():
+    def check(load,limits):
+        return drawing._solid_pin_bending(11,1,load,100,200,limits=limits)["static_load_screen"]
+    for limits,governs in (((2,200),"stress"),((200,2),"deflection")):
+        zero = check(0,limits)
+        capacity = zero["allowable_load_n"]
+        assert zero["passes"] and capacity>0 and zero["governing_constraints"]==[governs]
+        assert capacity==min(zero["allowable_load_by_constraint_n"].values())
+        assert check(capacity,limits)["passes"]
+        assert not check(math.nextafter(capacity,math.inf),limits)["passes"]
+    assert check(0,(0,0))["passes"] and check(0,(0,0))["governing_constraints"]==["stress","deflection"]
+    assert not check(1,(0,0))["passes"]
+    with pytest.raises(ValueError):
+        drawing.check_collision_fit(None,20,13,pin_bending_limits=(10,-1))

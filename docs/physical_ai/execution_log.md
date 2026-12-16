@@ -14856,3 +14856,18 @@ has 14 further median crossings among 792 other centers, including
 overall. Next isolate the reverse crossings with a cross-section.
 Chrome unavailable. Guide and replies remain unchecked. Last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Pin load bounds and downward transitions
+
+2026-12-16 KST. Under illustrative limits of 15 MPa and 19.33 µm,
+deflection governs all three pins. The baseline repair permits
+100.11675 N and the 5 µm reserve revision permits 99.82849 N.
+Next find the largest discrete radial reserve consistent with
+both limits at 100 N. This is a static model with assumed limits.
+
+[Job 400 cross-sections](pai-2-compression.md#sections-through-downward-median-crossings)
+place all eleven reverse transitions on opposite sides of the
+pixel center in the two meshes. Next check whether the effect
+persists across other bushing sites with the same camera settings.
+Chrome unavailable. No guide or reply refresh. Last observed 13
+pending reports and 43 credits. No upload, report or credit use.

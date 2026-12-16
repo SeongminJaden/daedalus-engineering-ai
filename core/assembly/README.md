@@ -10237,3 +10237,5 @@ Append `--pin-bending 100 150 200` to the 1 µm grid / 5 µm reserve example, re
 | With 5 µm additional clearance | 13.868 | 14.3215 | 19.3632 |
 
 The comparison quantifies stress and displacement changes for the stated load. Strength acceptance requires a material allowable. A loaded clearance calculation would also need the pin deflection direction and contact/support geometry.
+
+Add `--pin-bending-limits 15 19.33` to screen against illustrative 15 MPa bending stress and 19.33 µm midpoint deflection limits. At 100 N the original and baseline-repaired pins pass, with allowable static loads of 100.17447 and 100.11675 N. The 5 µm clearance-reserve pin remains 0.67845 MPa below the stress limit but exceeds the displacement limit by 0.03321 µm. Its allowable load is 99.82849 N (rounded inward). Deflection governs all three cases. The two load bounds come from unit-load stress and displacement, so the calculation also reports a capacity for an unloaded pin. The bending verdict is independent of the radial-fit verdict.

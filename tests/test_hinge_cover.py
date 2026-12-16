@@ -3203,3 +3203,25 @@ def test_neighborhood_medians_include_reverse_changes_outside_selected_peaks():
         assert sum(abs(p["change_mm"])>25 for p in points) == large
         assert sum(p["change_mm"]<0 and not p["peak"] for p in points) == 11
     assert locations[1] == locations[2]
+
+
+def test_reverse_rim_sections_place_the_edge_on_opposite_sides_of_pixel_center():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-rim-section.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest() == digest
+    fine = json.loads((data/"workcell-web-400-rim-neighborhood.json").read_text())["rows"][-1]
+    reverse = {tuple(p["xz_um"]):p["change_mm"] for p in fine["switches"] if p["change_mm"]<0}
+    assert report["n"] == fine["n"] == 128
+    assert {tuple(r["xz_um"]) for r in report["rows"]} == set(reverse)
+    for r in report["rows"]:
+        a,b = (r["sections"][name] for name in ("workcell.glb","decoded.glb"))
+        assert a["edge_um"][1]-a["edge_um"][0] == 1
+        assert -20 <= a["edge_um"][0] < a["edge_um"][1] < 0
+        assert b["edge_um"] == [5,6]
+        assert a["upper"] > 8192 > b["upper"] == 8064
+        assert a["center_mm"] > report["threshold_mm"] > b["center_mm"]
+        assert abs(b["median_mm"]-a["median_mm"]-reverse[tuple(r["xz_um"])]) < 1e-6
