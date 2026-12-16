@@ -1,0 +1,314 @@
+{
+  "matched_sha256": "77682a48644e1809822cb6198fd841d0d5f25429c54dc19e759bd8abe609879a",
+  "threshold_um": 200,
+  "rows": [
+    {
+      "pattern": "selected",
+      "phase_deg": null,
+      "misses": [
+        {
+          "site": "bushing-0-2",
+          "reference_deg": 270,
+          "reference_loss_um": 239.564593026671,
+          "sampled_deg": 315,
+          "sampled_loss_um": 120.41907549280495
+        },
+        {
+          "site": "bushing-0-4",
+          "reference_deg": 270,
+          "reference_loss_um": 210.13249418695068,
+          "sampled_deg": 202.5,
+          "sampled_loss_um": 79.5125961303711
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 0.0,
+      "misses": [
+        {
+          "site": "bushing-3-3",
+          "reference_deg": 202.5,
+          "reference_loss_um": 288.0306928562959,
+          "sampled_deg": 135.0,
+          "sampled_loss_um": 157.89527458423436
+        },
+        {
+          "site": "bushing-0-6",
+          "reference_deg": 315,
+          "reference_loss_um": 222.64603231633373,
+          "sampled_deg": 247.5,
+          "sampled_loss_um": 146.333053241392
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 22.5,
+      "misses": [
+        {
+          "site": "bushing-3-6",
+          "reference_deg": 292.5,
+          "reference_loss_um": 274.29369463595776,
+          "sampled_deg": 157.5,
+          "sampled_loss_um": 193.74714893149303
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 45.0,
+      "misses": [
+        {
+          "site": "bushing-3-3",
+          "reference_deg": 202.5,
+          "reference_loss_um": 288.0306928562959,
+          "sampled_deg": 90.0,
+          "sampled_loss_um": 194.34855914141735
+        },
+        {
+          "site": "bushing-0-2",
+          "reference_deg": 270,
+          "reference_loss_um": 239.564593026671,
+          "sampled_deg": 22.5,
+          "sampled_loss_um": 151.50266085584008
+        },
+        {
+          "site": "bushing-0-4",
+          "reference_deg": 270,
+          "reference_loss_um": 210.13249418695068,
+          "sampled_deg": 202.5,
+          "sampled_loss_um": 79.5125961303711
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 67.5,
+      "misses": []
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 90.0,
+      "misses": [
+        {
+          "site": "bushing-2-4",
+          "reference_deg": 180,
+          "reference_loss_um": 304.22310919470874,
+          "sampled_deg": 270.0,
+          "sampled_loss_um": 190.78455362557634
+        },
+        {
+          "site": "bushing-3-6",
+          "reference_deg": 292.5,
+          "reference_loss_um": 274.29369463595776,
+          "sampled_deg": 157.5,
+          "sampled_loss_um": 193.74714893149303
+        },
+        {
+          "site": "bushing-0-6",
+          "reference_deg": 315,
+          "reference_loss_um": 222.64603231633373,
+          "sampled_deg": 247.5,
+          "sampled_loss_um": 146.333053241392
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 112.5,
+      "misses": [
+        {
+          "site": "bushing-3-3",
+          "reference_deg": 202.5,
+          "reference_loss_um": 288.0306928562959,
+          "sampled_deg": 292.5,
+          "sampled_loss_um": 133.88179462913286
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 135.0,
+      "misses": [
+        {
+          "site": "bushing-2-0",
+          "reference_deg": 45,
+          "reference_loss_um": 420.1788928073711,
+          "sampled_deg": 247.5,
+          "sampled_loss_um": 106.4746125576903
+        },
+        {
+          "site": "bushing-3-6",
+          "reference_deg": 292.5,
+          "reference_loss_um": 274.29369463595776,
+          "sampled_deg": 90.0,
+          "sampled_loss_um": 172.7496113695679
+        },
+        {
+          "site": "bushing-0-2",
+          "reference_deg": 270,
+          "reference_loss_um": 239.564593026671,
+          "sampled_deg": 22.5,
+          "sampled_loss_um": 151.50266085584008
+        },
+        {
+          "site": "bushing-0-4",
+          "reference_deg": 270,
+          "reference_loss_um": 210.13249418695068,
+          "sampled_deg": 202.5,
+          "sampled_loss_um": 79.5125961303711
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 157.5,
+      "misses": []
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 180.0,
+      "misses": [
+        {
+          "site": "bushing-3-3",
+          "reference_deg": 202.5,
+          "reference_loss_um": 288.0306928562959,
+          "sampled_deg": 135.0,
+          "sampled_loss_um": 157.89527458423436
+        },
+        {
+          "site": "bushing-0-6",
+          "reference_deg": 315,
+          "reference_loss_um": 222.64603231633373,
+          "sampled_deg": 247.5,
+          "sampled_loss_um": 146.333053241392
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 202.5,
+      "misses": [
+        {
+          "site": "bushing-3-6",
+          "reference_deg": 292.5,
+          "reference_loss_um": 274.29369463595776,
+          "sampled_deg": 157.5,
+          "sampled_loss_um": 193.74714893149303
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 225.0,
+      "misses": [
+        {
+          "site": "bushing-3-3",
+          "reference_deg": 202.5,
+          "reference_loss_um": 288.0306928562959,
+          "sampled_deg": 90.0,
+          "sampled_loss_um": 194.34855914141735
+        },
+        {
+          "site": "bushing-0-2",
+          "reference_deg": 270,
+          "reference_loss_um": 239.564593026671,
+          "sampled_deg": 22.5,
+          "sampled_loss_um": 151.50266085584008
+        },
+        {
+          "site": "bushing-0-4",
+          "reference_deg": 270,
+          "reference_loss_um": 210.13249418695068,
+          "sampled_deg": 202.5,
+          "sampled_loss_um": 79.5125961303711
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 247.5,
+      "misses": []
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 270.0,
+      "misses": [
+        {
+          "site": "bushing-2-4",
+          "reference_deg": 180,
+          "reference_loss_um": 304.22310919470874,
+          "sampled_deg": 270.0,
+          "sampled_loss_um": 190.78455362557634
+        },
+        {
+          "site": "bushing-3-6",
+          "reference_deg": 292.5,
+          "reference_loss_um": 274.29369463595776,
+          "sampled_deg": 157.5,
+          "sampled_loss_um": 193.74714893149303
+        },
+        {
+          "site": "bushing-0-6",
+          "reference_deg": 315,
+          "reference_loss_um": 222.64603231633373,
+          "sampled_deg": 247.5,
+          "sampled_loss_um": 146.333053241392
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 292.5,
+      "misses": [
+        {
+          "site": "bushing-3-3",
+          "reference_deg": 202.5,
+          "reference_loss_um": 288.0306928562959,
+          "sampled_deg": 292.5,
+          "sampled_loss_um": 133.88179462913286
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 315.0,
+      "misses": [
+        {
+          "site": "bushing-2-0",
+          "reference_deg": 45,
+          "reference_loss_um": 420.1788928073711,
+          "sampled_deg": 247.5,
+          "sampled_loss_um": 106.4746125576903
+        },
+        {
+          "site": "bushing-3-6",
+          "reference_deg": 292.5,
+          "reference_loss_um": 274.29369463595776,
+          "sampled_deg": 90.0,
+          "sampled_loss_um": 172.7496113695679
+        },
+        {
+          "site": "bushing-0-2",
+          "reference_deg": 270,
+          "reference_loss_um": 239.564593026671,
+          "sampled_deg": 22.5,
+          "sampled_loss_um": 151.50266085584008
+        },
+        {
+          "site": "bushing-0-4",
+          "reference_deg": 270,
+          "reference_loss_um": 210.13249418695068,
+          "sampled_deg": 202.5,
+          "sampled_loss_um": 79.5125961303711
+        }
+      ]
+    },
+    {
+      "pattern": "uniform",
+      "phase_deg": 337.5,
+      "misses": []
+    }
+  ]
+}

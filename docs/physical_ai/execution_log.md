@@ -15248,3 +15248,19 @@ of missed losses at matched counts, including the worst missed site.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Shared refinement budget and missed loss magnitude
+
+2026-12-16 KST. A five-split catalog budget allocates four splits to
+the 90,000 N/mm grade at 149.95 mm. It passes the 101 N static
+range check. Next report the limiting displacement margin across
+the certified intervals for comparing verified candidates.
+
+Offline [job 400 missed losses](pai-2-compression.md#missed-step-losses)
+show different missed sites despite equal 29 of 31 recovery. The
+largest missed losses are 239.565 and 288.031 µm for selected and
+zero-phase patterns. Next test whether a second archived workcell
+offers independent comparable geometry before tuning any angle.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

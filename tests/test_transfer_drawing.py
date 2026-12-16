@@ -1824,3 +1824,23 @@ def test_position_range_catalog_preserves_unresolved_lower_grade():
     assert proven["verified_n_mm"]==[90000,95000] and not proven["unresolved_n_mm"]
     assert select([85000],32)["status"]=="all_grades_failed"
     assert select([85000,90000],1)["status"]=="inconclusive"
+
+
+def test_catalog_shared_refinement_spends_only_to_resolve_lower_candidates():
+    from fractions import Fraction as F
+    def select(total,per_end=0):
+        study = drawing._installed_right_support_sizing(13.876,.01,101,200,(15,20.10971),F("149.9"),F(".05"),
+            (100000,50000),shortfall=.05,catalog=[95000,85000,90000],left_shortfall=.05,search_range=10,
+            refine_budget=per_end,shared_budget=total)
+        return study["catalog"]["load_range_selection"]
+    for total,used,grade in ((0,0,95000),(1,1,95000),(5,4,90000)):
+        result = select(total)
+        summary = result["shared_refinement"]
+        assert result["lowest_verified_nominal_n_mm"]==grade
+        assert summary["used"]==used and summary["remaining"]==total-used
+        assert sum(row["bisections"] for row in summary["allocations"])==used
+        assert all(row["nominal_n_mm"]==90000 for row in summary["allocations"])
+        assert result["unresolved_below_selected_n_mm"]==([90000] if grade==95000 else [])
+    assert select(5,1)["shared_refinement"]["used"]==1
+    with pytest.raises(ValueError,match="Shared refinements"):
+        drawing.check_collision_fit(None,20,13,pin_shared_refinements=-1)

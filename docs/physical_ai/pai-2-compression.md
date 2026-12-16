@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Missed step losses
+
+At the illustrative 200 µm loss threshold, the selected pattern
+and the [zero-phase control](#matched-direction-counts) each recover
+29 of 31 reference flags. Their missed sites do not overlap.
+For each missed site, compare the largest step decrease among all
+sixteen sampled angles with the largest decrease in the reduced set.
+
+| Pattern | Bushing | Reference angle | Reference loss (µm) | Reduced loss (µm) |
+| --- | --- | ---: | ---: | ---: |
+| Selected | 0-2 | 270° | 239.565 | 120.419 |
+| Selected | 0-4 | 270° | 210.132 | 79.513 |
+| Zero phase | 3-3 | 202.5° | 288.031 | 157.895 |
+| Zero phase | 0-6 | 315° | 222.646 | 146.333 |
+
+Across the sixteen control rotations, the largest missed loss was
+420.179 µm at 45° on `bushing-2-0`. The 135° phase control sampled
+only 106.475 µm there. Both misses of the selected pattern have
+their largest loss at 270°. Adding that angle after inspecting
+these results would require a separate validation scene.
+
+Run `python -m scripts.compare_step_coverage --missed-losses` to
+reproduce the [site and angle pairs](workcell-web-400-missed-losses.json).
+These are simulated depth comparisons on one archived mesh pair.
+
 ### Matched direction counts
 
 For each withheld tray, keep the number of directions chosen by

@@ -167,6 +167,38 @@ def matched_rotations(data):
     return dict(redundant_sha256=hashlib.sha256(raw).hexdigest(),phase_deg=(np.arange(16)*22.5).tolist(),rows=rows)
 
 
+def missed_losses(data):
+    """Replay missed sites at 200 µm without selecting a phase from the outcomes."""
+    raw = (data/"workcell-web-400-matched-rotations.json").read_bytes()
+    matched = json.loads(raw)
+    if matched!=matched_rotations(data):
+        raise ValueError("Changed matched controls")
+    plans = json.loads((data/"workcell-web-400-redundant.json").read_bytes())
+    base = json.loads((data/"workcell-web-400-step-coverage.json").read_bytes())
+    mid = json.loads((data/"workcell-web-400-midpoint-screen.json").read_bytes())
+    angles = base["angles_deg"]+mid["midpoint_angles_deg"]
+    sites = {site:dict(zip(angles,old+row["midpoint_changes_um"],strict=True))
+             for site,old,row in zip(base["sites"],base["changes_um"],mid["rows"],strict=True)}
+    rows = []
+    for phase in [None]+matched["phase_deg"]:
+        misses = []
+        for fold,control in zip(plans["rows"],matched["rows"],strict=True):
+            if fold["threshold_um"]!=200:
+                continue
+            selected = fold["chosen_deg"] if phase is None else [(a+phase)%360 for a in control["zero_phase_deg"]]
+            for site,changes in sites.items():
+                if not site.startswith(f'bushing-{fold["held_tray"]}-'):
+                    continue
+                worst = min(changes,key=changes.get)
+                observed = min(selected,key=changes.get)
+                if changes[worst]<=-200<changes[observed]:
+                    misses.append(dict(site=site,reference_deg=worst,reference_loss_um=-changes[worst],
+                                       sampled_deg=observed,sampled_loss_um=-changes[observed]))
+        misses.sort(key=lambda r:-r["reference_loss_um"])
+        rows.append(dict(pattern="selected" if phase is None else "uniform",phase_deg=phase,misses=misses))
+    return dict(matched_sha256=hashlib.sha256(raw).hexdigest(),threshold_um=200,rows=rows)
+
+
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--loss-screen",action="store_true",help="Compare fixed and eight-direction step losses")
@@ -174,10 +206,13 @@ if __name__=="__main__":
     parser.add_argument("--dense-trays",action="store_true",help="Select and score directions on the sixteen-angle grid")
     parser.add_argument("--redundant",action="store_true",help="Require two training hits wherever available on the sixteen-angle grid")
     parser.add_argument("--matched-rotations",action="store_true",help="Compare near-uniform patterns at the same direction counts")
+    parser.add_argument("--missed-losses",action="store_true",help="List reference and sampled losses for missed sites")
     args = parser.parse_args()
     run = tray_validation if args.tray_validation else loss_screen if args.loss_screen else compare
     data = Path("docs/physical_ai")
-    if args.matched_rotations:
+    if args.missed_losses:
+        report = missed_losses(data)
+    elif args.matched_rotations:
         report = matched_rotations(data)
     elif args.dense_trays or args.redundant:
         report = tray_validation(data,dense=True,redundant=args.redundant)

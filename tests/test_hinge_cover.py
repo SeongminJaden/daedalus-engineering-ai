@@ -3957,3 +3957,36 @@ def test_equal_direction_budget_rotations_replay_all_withheld_trays():
     totals = np.sum([r["fixed_by_phase"] for r in rows],axis=0)
     assert (totals.min(),totals.mean(),totals.max())==(27,29.25,31)
     assert sum(r["selected"] for r in rows)==totals[0]==29
+
+
+def test_missed_loss_severity_replays_every_phase_and_site():
+    import json
+    from scripts.compare_step_coverage import missed_losses
+
+    data = REFERENCE.parent
+    def archive(name):
+        return json.loads((data/f"workcell-web-400-{name}.json").read_text())
+
+    report = missed_losses(data)
+    assert report==archive("missed-losses")
+    matched = archive("matched-rotations")
+    plans = [r for r in archive("redundant")["rows"] if r["threshold_um"]==200]
+    counts = [r for r in matched["rows"] if r["threshold_um"]==200]
+    base,mid = archive("step-coverage"),archive("midpoint-screen")
+    values = -np.stack((base["changes_um"],[r["midpoint_changes_um"] for r in mid["rows"]]),axis=2).reshape(36,16)
+    assert [r["phase_deg"] for r in report["rows"]]==[None]+matched["phase_deg"]
+    for j,row in enumerate(report["rows"]):
+        missed = {r["site"]:r for r in row["misses"]}
+        total = sum(r["fixed_by_phase"][j-1] if j else r["selected"] for r in counts)
+        assert len(missed)==len(row["misses"])==31-total
+        assert row["misses"]==sorted(row["misses"],key=lambda r:-r["reference_loss_um"])
+        for site,v in zip(base["sites"],values,strict=True):
+            tray = int(site.split("-")[1])
+            angles = counts[tray]["zero_phase_deg"] if j else plans[tray]["chosen_deg"]
+            indices = (np.array(angles)/22.5).astype(int)
+            measured = v[(indices+max(j-1,0))%16].max()
+            assert (site in missed)==(measured<200<=v.max())
+            if site in missed:
+                assert missed[site]["reference_loss_um"]==v.max()
+                assert missed[site]["sampled_loss_um"]==measured
+    assert abs(max(m["reference_loss_um"] for r in report["rows"] for m in r["misses"])-420.179)<.001
