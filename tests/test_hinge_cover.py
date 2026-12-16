@@ -4173,3 +4173,32 @@ def test_pin_growth_tradeoff_reaches_each_radius_with_minimum_faces():
         assert distance[-1]>row["meridians"]
     assert [next(r["triangles"] for r in report["rows"] if r["contact_growth_um"]>x)
             for x in (0,.25,.5,1,1.5,2)]==[2230,2302,2494,2686,2878,3070]
+
+
+def test_profile_entry_separates_bottom_edge_collapse_from_bore_fit():
+    import json
+    from scripts.check_bushing_profile_entry import compare
+
+    data = REFERENCE.parent
+    report = compare(data)
+    assert report==json.loads((data/"bushing-web-415-profile-entry.json").read_text())
+    cases = {(r["triangles"],r["side"],tuple(r["offset_um"]),r["radius_um"]):r["travel_mm"]
+             for r in report["rows"]}
+    assert len(cases)==150
+    for (faces,side,offset,radius),travel in cases.items():
+        if radius==9980:
+            assert travel is None
+        elif radius==9981:
+            assert (travel is not None)==(faces in (2230,2232) and offset!=(0,0))
+            if travel:
+                assert 3.999<travel[0]<travel[1]<4
+        else:
+            assert 3.46<travel[0]<travel[1]<3.52 and travel[1]-travel[0]<=1e-5
+            if faces in (2232,2688):
+                paired = cases[faces-2,side,offset,radius]
+                if side=="top":
+                    assert paired==travel
+                else:
+                    assert paired[1]+.02<travel[0]
+                opposite = cases[faces,"top",offset,radius]
+                assert abs(travel[0]-opposite[0])<.00002

@@ -4883,6 +4883,40 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Chamfer entry
+
+Test the source and the 93- and 112-meridian profiles from the
+[radius study](#pin-radius-allowance). For each reduced profile, keep
+the same meridians and toggle only the bottom edge collapse. Approach
+from both ends, starting 3 mm outside the nominal face. Test the
+center and all four corners of the ±6 µm positioning box. Bracket
+first contact within 0.01 µm over a 47 mm stroke.
+
+The nominal 9.980 mm radius pin clears all 50 paths. At 9.981 mm,
+both 93-meridian versions pass on center but stop 999.078 to
+999.117 µm inside the nominal face at the four corners. The source
+and both 112-meridian versions clear those paths.
+
+An intentionally oversized 10.480 mm radius gauge stops on the
+chamfer. The table gives centered penetration beyond each nominal
+face, using the midpoint of each numerical contact bracket.
+
+| Faces | Top (µm) | Bottom (µm) |
+| ---: | ---: | ---: |
+| 3,072 source | 516.808 | 516.802 |
+| 2,230 | 507.328 | 469.268 |
+| 2,232 | 507.328 | 507.322 |
+| 2,686 | 507.345 | 469.268 |
+| 2,688 | 507.345 | 507.339 |
+
+Keep the bottom edge intact for bidirectional inspection. The two
+restored faces remove most of the top-to-bottom asymmetry but leave
+about 9.5 µm difference from the source. These local rigid geometry
+checks do not measure friction, deformation or physical seating force.
+
+Run `python -m scripts.check_bushing_profile_entry` to reproduce
+the [150 contact checks](bushing-web-415-profile-entry.json).
+
 ### Pin radius allowance
 
 Hold the [profile construction](#bushing-profile-selection) and

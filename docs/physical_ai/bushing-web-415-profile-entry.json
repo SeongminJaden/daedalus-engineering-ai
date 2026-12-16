@@ -1,0 +1,1705 @@
+{
+  "tradeoff_sha256": "e79cb2c60eab24ce6804f41ac066299aac57e84925a7fec2d0b4276b1f62cab0",
+  "start_gap_mm": 3,
+  "stroke_mm": 47,
+  "rows": [
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.516805291175846,
+        3.5168108940124547
+      ]
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.508345007896426,
+        3.5083506107330353
+      ]
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.5083281993866,
+        3.5083338022232087
+      ]
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.508361816406253,
+        3.508367419242862
+      ]
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.508345007896426,
+        3.5083506107330353
+      ]
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.516799688339237,
+        3.516805291175846
+      ]
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.5083394050598176,
+        3.508345007896426
+      ]
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.5083225965499913,
+        3.5083281993866
+      ]
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.508356213569644,
+        3.508361816406253
+      ]
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 3072,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.5083394050598176,
+        3.508345007896426
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.507325291633609,
+        3.5073308944702184
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.9990918636322053,
+        3.999097466468815
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499498128890994,
+        3.499503731727603
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.999086260795597,
+        3.9990918636322053
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499503731727603,
+        3.499509334564212
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.999114274978642,
+        3.999119877815251
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499503731727603,
+        3.499509334564212
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.9990918636322053,
+        3.999097466468815
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499509334564212,
+        3.4995149374008205
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.469265222549441,
+        3.4692708253860505
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.999086260795597,
+        3.9990918636322053
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.4746719598770177,
+        3.474677562713626
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.999075055122379,
+        3.999080657958988
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.475854158401493,
+        3.4758597612381017
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.9991086721420324,
+        3.999114274978642
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.4626706838607824,
+        3.4626762866973912
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.999086260795597,
+        3.9990918636322053
+      ]
+    },
+    {
+      "triangles": 2230,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.463852882385257,
+        3.4638584852218663
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.507325291633609,
+        3.5073308944702184
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.9990918636322053,
+        3.999097466468815
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499498128890994,
+        3.499503731727603
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.999086260795597,
+        3.9990918636322053
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499503731727603,
+        3.499509334564212
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.999114274978642,
+        3.999119877815251
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499503731727603,
+        3.499509334564212
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.9990918636322053,
+        3.999097466468815
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499509334564212,
+        3.4995149374008205
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.5073196887970006,
+        3.507325291633609
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.999086260795597,
+        3.9990918636322053
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499486923217776,
+        3.499492526054385
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.999075055122379,
+        3.999080657958988
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499492526054385,
+        3.499498128890994
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.9991086721420324,
+        3.999114274978642
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499498128890994,
+        3.499503731727603
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": [
+        3.999086260795597,
+        3.9990918636322053
+      ]
+    },
+    {
+      "triangles": 2232,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.499503731727603,
+        3.499509334564212
+      ]
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.507342100143436,
+        3.507347702980045
+      ]
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.50052344799042,
+        3.500529050827029
+      ]
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.500529050827029,
+        3.5005346536636375
+      ]
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.50052344799042,
+        3.500529050827029
+      ]
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.500529050827029,
+        3.5005346536636375
+      ]
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.469265222549441,
+        3.4692708253860505
+      ]
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.4746719598770177,
+        3.474677562713626
+      ]
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.475854158401493,
+        3.4758597612381017
+      ]
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.4626706838607824,
+        3.4626762866973912
+      ]
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2686,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.463852882385257,
+        3.4638584852218663
+      ]
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.507342100143436,
+        3.507347702980045
+      ]
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.50052344799042,
+        3.500529050827029
+      ]
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.500529050827029,
+        3.5005346536636375
+      ]
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.50052344799042,
+        3.500529050827029
+      ]
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "top",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.500529050827029,
+        3.5005346536636375
+      ]
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        0,
+        0
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.5073364973068273,
+        3.507342100143436
+      ]
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.5005178451538113,
+        3.50052344799042
+      ]
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        -6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.50052344799042,
+        3.500529050827029
+      ]
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        -6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.500512242317203,
+        3.5005178451538113
+      ]
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9980,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 9981,
+      "travel_mm": null
+    },
+    {
+      "triangles": 2688,
+      "side": "bottom",
+      "offset_um": [
+        6,
+        6
+      ],
+      "radius_um": 10480,
+      "travel_mm": [
+        3.5005178451538113,
+        3.50052344799042
+      ]
+    }
+  ]
+}

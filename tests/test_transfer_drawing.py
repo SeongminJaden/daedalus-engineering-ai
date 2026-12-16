@@ -1951,3 +1951,20 @@ def test_shared_qualification_precedes_selected_grade_precision():
         assert allocation["used"]==sum(end["bisections_used"] for grade in result["candidates"] for end in grade["load_position_search"])
         assert result["candidates"][1]["range_capacity_bounds"]["width_status"]==width
         assert allocation["remaining"]==(0 if budget==4 else 2)
+
+
+def test_pin_overload_screen_exact_product_and_three_way_limits():
+    from fractions import Fraction as F
+    bounds = dict(safe_load_n=100.,upper_load_n=125.)
+    assert drawing._overload_screen(100,1,bounds)["status"]=="verified"
+    assert drawing._overload_screen(100,1.25,bounds)["status"]=="unresolved"
+    assert drawing._overload_screen(100,1.25001,bounds)["status"]=="failed"
+    # This exact product lies above its nearest binary64 value.
+    rounded = float(F(101)*F("1.00028"))
+    assert F(rounded)<F(101)*F("1.00028")
+    report = drawing._overload_screen(101,1.00028,dict(safe_load_n=rounded,upper_load_n=rounded))
+    assert report["status"]=="failed" and report["required_load_rounded_up_n"]==math.nextafter(rounded,math.inf)
+    assert F(report["required_load_exact_n"])==F(101)*F("1.00028")
+    for invalid in (.99,float("nan"),True):
+        with pytest.raises(ValueError,match="overload factor"):
+            drawing.check_collision_fit(None,20,13,pin_overload_factor=invalid)

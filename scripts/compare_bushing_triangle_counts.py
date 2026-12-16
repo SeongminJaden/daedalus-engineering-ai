@@ -20,12 +20,13 @@ def preserve_profile(mesh, count):
     return connect_meridians(mesh,np.arange(sectors)*128//sectors)
 
 
-def connect_meridians(mesh,indices):
+def connect_meridians(mesh,indices,*,collapse=True):
     sectors = len(indices)
-    count = 24*sectors-2
+    count = 24*sectors-2*int(collapse)
     vertices = mesh.vertices.reshape(128,12,3)[indices].reshape(-1,3)
     faces = np.vstack([((mesh.faces[:24]+12*i) % len(vertices)) for i in range(sectors)])
-    faces[faces == 12] = 0
+    if collapse:
+        faces[faces == 12] = 0
     faces = faces[np.all(np.diff(np.sort(faces, axis=1), axis=1) != 0, axis=1)]
     result = trimesh.Trimesh(vertices, faces, process=False)
     result.remove_unreferenced_vertices()

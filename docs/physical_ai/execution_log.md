@@ -15357,3 +15357,19 @@ the selected profiles preserve the approach chamfer and entry depth.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Static overload and bidirectional chamfer entry
+
+2026-12-16 KST. At 0.01 µm displacement reserve the 95,000 grade
+verifies a factor of 1.00027 on 101 N. A factor of 1.000275 is
+unresolved at baseline precision and 1.00028 fails. Next direct
+refinement to candidates with unresolved overload decisions.
+
+Offline [chamfer entry](pai-2-compression.md#chamfer-entry) shows
+the two-face collapse advances centered bottom contact by about
+38 µm for the oversized gauge. Retain both faces for future entry
+controls. Next check whether selectively restoring meridians can
+reduce the residual source error under a stated face budget.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.
