@@ -3542,3 +3542,25 @@ def test_dense_step_scan_replays_eight_angles_and_checks_start_angle_bias():
     peaks = np.array([max(abs(values[i::45])) for i in range(45)])
     assert (peaks>=.95*max(abs(values))).sum()==4
     assert abs(peaks.min()-139.679)<.001
+
+
+def test_step_peak_persists_across_three_pixel_widths_on_refined_grid():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-angle-refinement.json").read_text())
+    raw = (data/"workcell-web-400-angle-scan.json").read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==report["scan_sha256"]
+    base = json.loads(raw)
+    assert report["site"]==base["site"] and report["n"]==base["n"]==256
+    angles = np.array(report["angles_deg"])
+    assert np.array_equal(angles,314+np.arange(-40,41)/20)
+    changes = {row["pitch_um"]:np.array(row["step_change_um"]) for row in report["rows"]}
+    assert set(changes)=={250,500,1000}
+    assert np.allclose(changes[500][::20],base["step_change_um"][312:317],atol=1e-6,rtol=0)
+    for pitch,angle,minimum in ((250,314.2,-652.608),(500,314.35,-642.343),(1000,314.3,-614.088)):
+        values = changes[pitch]
+        assert values.shape==angles.shape and np.all(values<0)
+        assert angles[values.argmin()]==angle and abs(values.min()-minimum)<.001
+        assert values.min()<values[40]<-600

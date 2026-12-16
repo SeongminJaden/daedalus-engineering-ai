@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Local step refinement
+
+The [one-degree scan](#one-degree-step-scan) places the largest
+sampled decrease at 314° on `bushing-3-1`. Retain its two sampling
+centers and rotate them from 312° through 316° in 0.05° increments.
+Repeat with three square footprints. Each contains 256 × 256 rays.
+Changing width also changes the spacing between rays.
+
+| Pixel width (mm) | Decrease at 314° (µm) | Largest sampled decrease (µm) | Angle |
+| ---: | ---: | ---: | ---: |
+| 0.25 | 648.552 | 652.608 | 314.20° |
+| 0.50 | 637.298 | 642.343 | 314.35° |
+| 1.00 | 611.049 | 614.088 | 314.30° |
+
+All three widths show a decrease exceeding 600 µm at 314°.
+At the original 0.50 mm width, finer angular sampling increases
+the observed peak by 5.045 µm. The peak location varies by 0.15°
+across widths. This local comparison cannot establish the continuous
+maximum or the accuracy of a physical depth sensor.
+
+Run `python -m scripts.scan_step_angles --refine` to reproduce the
+[243 signed changes](workcell-web-400-angle-refinement.json).
+The five integer angles at the original pitch are checked against
+the archived scan.
+
 ### One-degree step scan
 
 The [four-direction comparison](#four-versus-eight-inspection-directions)

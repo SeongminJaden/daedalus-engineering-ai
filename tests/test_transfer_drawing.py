@@ -1575,3 +1575,28 @@ def test_requested_reserve_design_integrates_shop_pivot_and_installed_spacing():
     assert screen((15,20),reserve=20)["rejection_reasons"]==["pin_diameter_grid_infeasible"]
     unloaded = screen((0,0),load=0)
     assert unloaded["feasible"] and unloaded["nominal_support_span_mm"]==150
+
+
+def test_integrated_extra_registration_budget_rounds_inward_and_replays():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    # Binary-exact clearance/reserve sum and pivot endpoints allow direct boundary replay.
+    clearance,reserve = .0625,.015625
+    kwargs = dict(housing_axis_tilt_deg=.0031,pin_axis_tilt_deg=.0031,
+                  housing_diameter_tolerance_mm=.005,pin_diameter_tolerance_mm=.01)
+    base = drawing.check_collision_fit(path,19.72,13.89,clearance,mating_axis_pivot_x_mm=92,
+        diameter_pivot_tolerance_mm=1.25,housing_axis_offset_mm=.004,pin_axis_offset_mm=.003,
+        diameter_repair_step_mm=.001,diameter_repair_reserve_mm=reserve,pin_bending=(100,150,200),
+        pin_bending_limits=(15,20.1133),pin_span_drawing_mm=(.1,.05),pin_support_stiffness_n_mm=(100000,50000),**kwargs)
+    design = base["diameter_fit"]["shop_repair"]["solid_pin_bending"]["requested_reserve_design"]
+    budget = design["additional_registration_budget"]
+    values = {s:b["additional_mm"] for s,b in budget["interfaces"].items()}
+    assert budget["common_additional_mm"]==min(values.values())
+    assert budget["limiting_interfaces"]==[s for s,m in values.items() if m==min(values.values())]
+    for side,interface in budget["interfaces"].items():
+        for exceed in (False,True):
+            offsets = {"housing_axis_offset_mm":.004,"pin_axis_offset_mm":.003}
+            bound = interface["maximum_total_offset_mm"]
+            offsets[side+"_axis_offset_mm"] = math.nextafter(bound,math.inf) if exceed else bound
+            replay = drawing.check_collision_fit(path,design["nominal_housing_bore_mm"],design["nominal_pin_mm"],
+                clearance+reserve,mating_axis_pivot_x_mm=interface["limiting_pivots_mm"][0],**kwargs,**offsets)
+            assert replay["passes"]== (not exceed)

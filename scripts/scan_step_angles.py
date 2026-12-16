@@ -1,4 +1,5 @@
 """Densely sample the site with the largest four-direction step shortfall."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -10,7 +11,7 @@ from scripts.measure_roller_visibility import first_hits
 from scripts.measure_workcell_pin_depth_map import local_parts
 
 
-def scan(root,data):
+def scan(root,data,*,angles=None,pitch_um=None):
     keys = ("step-coverage","steps","rim-sites","cap-registration","flange-registration","diagonal")
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes() for k in keys}
     hashes = {k:hashlib.sha256(v).hexdigest() for k,v in raw.items()}
@@ -21,7 +22,9 @@ def scan(root,data):
     target = subset["worst_site"]
     centers = {r["site"]:np.array(r["source_center_xz_m"]) for r in sites["rows"]}
     origin = centers[target]
-    pitch = base["pitch_um"]*1e-6
+    if pitch_um is None:
+        pitch_um = base["pitch_um"]
+    pitch = pitch_um*1e-6
     n = base["n"]
     parts = {}
     for name,digest in manifest["sha256"].items():
@@ -37,7 +40,7 @@ def scan(root,data):
         for name,items in parts.items():
             triangles = [(key,m.triangles,m.triangles[:,:,[0,2]]) for key,m in items]
             medians = []
-            for angle in range(360):
+            for angle in (range(360) if angles is None else angles):
                 t = np.deg2rad(angle)
                 c,s = np.cos(t),np.sin(t)
                 center = origin + np.array([[c,-s],[s,c]])@delta
@@ -58,6 +61,8 @@ def scan(root,data):
     source,decoded = (np.subtract(heights["cap"][k],heights["flange"][k])
                       for k in ("workcell.glb","decoded.glb"))
     changes = (decoded-source)*1000
+    if angles is not None:
+        return hashes,target,changes
     previous = coverage["changes_um"][coverage["sites"].index(target)]
     if not np.allclose(changes[::45],previous,rtol=0,atol=1e-6):
         raise ValueError("Eight-direction replay changed")
@@ -65,6 +70,29 @@ def scan(root,data):
                 step_change_um=changes.tolist())
 
 
+def refine(root,data):
+    raw = (data/"workcell-web-400-angle-scan.json").read_bytes()
+    reference = json.loads(raw)
+    peak = int(np.argmax(np.abs(reference["step_change_um"])))
+    angles = peak + np.arange(-40,41)/20
+    rows = []
+    for factor in (1,.5,2):
+        pitch = reference["pitch_um"]*factor
+        hashes,target,values = scan(root,data,angles=angles,pitch_um=pitch)
+        if hashes!=reference["inputs"] or target!=reference["site"]:
+            raise ValueError("Changed coarse scan inputs")
+        if factor==1:
+            old = np.array(reference["step_change_um"])[angles[::20].astype(int)%360]
+            if not np.allclose(values[::20],old,rtol=0,atol=1e-6):
+                raise ValueError("Coarse samples changed")
+        rows.append(dict(pitch_um=pitch,step_change_um=values.tolist()))
+    return dict(scan_sha256=hashlib.sha256(raw).hexdigest(),site=reference["site"],
+                n=reference["n"],angles_deg=angles.tolist(),rows=rows)
+
+
 if __name__=="__main__":
-    print(json.dumps(scan(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai")),
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refine",action="store_true",help="Resample the strongest recorded change at three footprint widths")
+    run = refine if parser.parse_args().refine else scan
+    print(json.dumps(run(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai")),
                      indent=2,allow_nan=False))

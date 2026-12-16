@@ -1202,7 +1202,7 @@ def _correct_mating_diameter(side,nominal,tolerance,residual,cos_pin):
     return result
 
 
-def _diameter_grid_repair(side,nominal,tolerance,step,residuals,cos_pin):
+def _diameter_grid_repair(side,nominal,tolerance,step,residuals,cos_pin,*,registration_offset=None):
     """Search outward from the supplied drawing dimension in whole decimal increments."""
     from fractions import Fraction
     import sys
@@ -1244,6 +1244,14 @@ def _diameter_grid_repair(side,nominal,tolerance,step,residuals,cos_pin):
     _,d,margins = evaluate(hi)
     result = dict(feasible=True,increments=hi,diameter_mm=d,drawing_diameter_exact_mm=str(start+direction*hi*step),
                   endpoint_radial_margins_mm=list(map(float,margins)))
+    if registration_offset is not None:
+        remaining = min(margins)
+        def inward(x):
+            rounded = float(x)
+            return math.nextafter(rounded,0.) if Fraction(rounded)>x else rounded
+        result["registration_budget"] = dict(additional_mm=inward(remaining),exact_additional_mm=str(remaining),
+            maximum_total_offset_mm=inward(registration_offset+remaining),
+            controlling_endpoint_indices=[i for i,m in enumerate(margins) if m==remaining])
     if hi:
         result["previous_endpoint_radial_margins_mm"] = list(map(float,evaluate(hi-1)[2]))
     return result
@@ -1506,6 +1514,14 @@ def _requested_reserve_design(repairs,beam,pivots,reserve,ptol,loading,limits,su
     result["pivot_replay"] = [dict(pivot_x_mm=float(p),remaining_radial_margin_mm={
         side:repair["endpoint_radial_margins_mm"][i] for side,repair in repairs.items()})
         for i,p in enumerate(pivots)]
+    budgets = {side:repair["registration_budget"] for side,repair in repairs.items()}
+    common = min(Fraction(b["exact_additional_mm"]) for b in budgets.values())
+    result["additional_registration_budget"] = dict(
+        interfaces={side:dict(additional_mm=b["additional_mm"],maximum_total_offset_mm=b["maximum_total_offset_mm"],
+                              limiting_pivots_mm=[float(pivots[i]) for i in b["controlling_endpoint_indices"]])
+                    for side,b in budgets.items()},
+        common_additional_mm=min(b["additional_mm"] for b in budgets.values()),
+        limiting_interfaces=[side for side,b in budgets.items() if Fraction(b["exact_additional_mm"])==common])
     grid = beam["support_span_sizing"]["full_span_drawing_grid"]
     force,reference,young = loading
     step,tolerance = (Fraction(str(v)) for v in span_drawing)
@@ -2013,7 +2029,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                 diameters[side] = _diameter_grid_repair(side,nom,tol,step,residuals,cos_pin)
                 if diameter_repair_reserve_mm is not None:
                     extra = Fraction(diameter_repair_reserve_mm)
-                    repair = _diameter_grid_repair(side,nom,tol,step,[r-extra for r in residuals],cos_pin)
+                    repair = _diameter_grid_repair(side,nom,tol,step,[r-extra for r in residuals],cos_pin,
+                        registration_offset=hoff if side=="housing" else poff)
                     if repair["feasible"]:
                         repair["increments_above_baseline"] = repair["increments"]-diameters[side]["increments"]
                     reserved[side] = repair

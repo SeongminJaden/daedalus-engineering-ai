@@ -15048,3 +15048,19 @@ starts recover at least 95% of that magnitude. Next check the
 local extremum at finer angular spacing and a second sample pitch.
 Chrome unavailable. Guide and replies unchecked. Last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Registration allowance and local step refinement
+
+2026-12-16 KST. The 5 µm reserve candidate allows just 1.247 nm
+of additional housing offset. Increasing both offset bounds by
+1 µm selects a 13.876 mm pin and 19.734 mm bore at 149.9 ±0.05 mm.
+Direct replay gives 14.323 MPa and 20.10555 µm at 149.95 mm.
+Next check the allowable load across this installed interval.
+
+The [job 400 refinement](pai-2-compression.md#local-step-refinement)
+shows a 642.343 µm decrease at 314.35° for the original pitch.
+The decrease at 314° exceeds 600 µm for all three widths.
+Next isolate the contribution of the cap and flange at this angle.
+Chrome unavailable. No new organizer email found. Guide and WEB
+replies unchecked. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.
