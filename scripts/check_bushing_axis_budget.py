@@ -94,6 +94,44 @@ def profile_search(data):
                 selected=selected,uniform=regular,step_change_um=changes.tolist())
 
 
+def radius_tradeoff(data):
+    """Maximize worst radial clearance for every feasible meridian count."""
+    baseline = compare(data)
+    mesh = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    axis,radius = baseline["axis_xz_m"],baseline["pin_radius_um"]
+    bore = (mesh.vertices.reshape(128,12,3)[:,10,[0,2]]-axis)*1e6
+    start,end = np.triu_indices(129,1)
+    valid = end-start<64
+    start,end = start[valid],end[valid]
+    edges = bore[end%128]-bore[start]
+    normal = np.sign(np.linalg.det(bore[:2]))*np.column_stack((edges[:,1],-edges[:,0]))
+    normal /= np.linalg.norm(normal,axis=1)[:,None]
+    gaps = np.full((129,129),-np.inf)
+    gaps[start,end] = (normal*bore[start]).sum(axis=1)-6*abs(normal).sum(axis=1)-radius
+    best = np.full(129,-np.inf)
+    best[0] = np.inf
+    parents,rows = [],[]
+    for n in range(1,129):
+        scores = np.minimum(best[:,None],gaps)
+        best = scores.max(axis=0)
+        parents.append(scores.argmax(axis=0))
+        if best[-1]<=0:
+            continue
+        j = 128
+        indices = []
+        for parent in reversed(parents):
+            j = int(parent[j])
+            indices.append(j)
+        indices.reverse()
+        part = connect_meridians(mesh,indices)
+        measured = alignment(part,axis,radius)["six_um_gap"]
+        if abs(measured-best[-1])>1e-6:
+            raise ValueError("Full-depth and bore profile disagree")
+        rows.append(dict(meridians=n,triangles=len(part.faces),contact_growth_um=measured,
+                         omitted=sorted(set(range(128))-set(indices))))
+    return dict(fit_sha256=baseline["fit_sha256"],half_width_um=6,radius_um=radius,rows=rows)
+
+
 def facets(ring,winding):
     edges = np.roll(ring,-1,axis=0)-ring
     normals = winding*np.column_stack((edges[:,1],-edges[:,0]))
@@ -103,5 +141,7 @@ def facets(ring,winding):
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile-search",action="store_true",help="Select meridians for ±6 µm alignment")
-    run = profile_search if parser.parse_args().profile_search else compare
+    parser.add_argument("--radius-tradeoff",action="store_true",help="Maximize pin radius allowance at each face count")
+    args = parser.parse_args()
+    run = radius_tradeoff if args.radius_tradeoff else profile_search if args.profile_search else compare
     print(json.dumps(run(Path("docs/physical_ai")),indent=2,allow_nan=False))

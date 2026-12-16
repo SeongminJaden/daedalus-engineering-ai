@@ -15342,3 +15342,18 @@ radius variation at the same placement bound.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Qualification priority and pin radius allowance
+
+2026-12-16 KST. With no extra margin at 101 N, four shared splits
+qualify the 90,000 N/mm grade. Two more meet the 0.00001 N width
+target. Next compare load capacities against a specified overload
+factor across the verified catalog.
+
+The offline [radius allowance study](pai-2-compression.md#pin-radius-allowance)
+requires 2,686 faces for 1 µm pin radius growth at ±6 µm placement.
+At 2 µm all 128 source meridians are required. Next assess whether
+the selected profiles preserve the approach chamfer and entry depth.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Pin radius allowance
+
+Hold the [profile construction](#bushing-profile-selection) and
+±6 µm positioning box fixed. Increase the 9.98 mm pin radius by
+the specified amount. A diameter allowance would be twice this
+increment. Require strictly positive remaining clearance.
+
+| Radius increase (µm) | Minimum meridians | Faces | Remaining worst-case gap (µm) |
+| ---: | ---: | ---: | ---: |
+| 0 | 93 | 2,230 | 0.1011 |
+| 0.25 | 96 | 2,302 | 0.0076 |
+| 0.50 | 104 | 2,494 | 0.1761 |
+| 1.00 | 112 | 2,686 | 0.1292 |
+| 1.50 | 120 | 2,878 | 0.1418 |
+| 2.00 | 128 | 3,070 | 6.4984 |
+
+For each number of chords ending at a source meridian, retain the
+path with the greatest minimum chord clearance. Reconstruct each
+feasible cycle and check the final gap against all projected triangles.
+With 127 meridians the best contact threshold is 1.9622 µm of
+radius growth. The jump at 128 occurs because the last skipped
+meridian is restored. The construction still collapses one bottom
+edge, saving two faces relative to the source.
+
+These offline results cover a parallel rigid pin and one seam.
+They do not include bore manufacturing error or tilt. Run
+`python -m scripts.check_bushing_axis_budget --radius-tradeoff`
+to reproduce the [contact thresholds and omitted meridians](bushing-web-415-radius-tradeoff.json).
+
 ### Bushing profile selection
 
 Require a 19.96 mm pin to clear every center in the [±6 µm square](#pin-alignment-budget).

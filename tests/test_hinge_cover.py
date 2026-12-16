@@ -4140,3 +4140,36 @@ def test_profile_search_matches_independent_corner_reachability():
     assert report["selected"]["triangles"]==2230 and report["uniform"]["triangles"]==2974
     assert 0<report["selected"]["six_um_gap"]<report["uniform"]["six_um_gap"]
     assert report["step_change_um"]==[0.]*16
+
+
+def test_pin_growth_tradeoff_reaches_each_radius_with_minimum_faces():
+    import json
+    from scripts.check_bushing_axis_budget import radius_tradeoff
+
+    data = REFERENCE.parent
+    report = radius_tradeoff(data)
+    assert report==json.loads((data/"bushing-web-415-radius-tradeoff.json").read_text())
+    mesh = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    ring = (mesh.vertices.reshape(128,12,3)[:,10,[0,2]]-[.8,-.55])*1e6
+    a,b = np.triu_indices(129,1)
+    shift = np.array([[x,z] for x in (-6,6) for z in (-6,6)])-ring[a,None]
+    edge = ring[b%128]-ring[a]
+    area = abs(shift[:,:,0]*edge[:,None,1]-shift[:,:,1]*edge[:,None,0])
+    gaps = np.full((129,129),-np.inf)
+    valid = b-a<64
+    gaps[a[valid],b[valid]] = area[valid].min(axis=1)/np.linalg.norm(edge[valid],axis=1)-9980
+    assert [r["meridians"] for r in report["rows"]]==list(range(93,129))
+    for row in report["rows"]:
+        path = sorted(set(range(129))-set(row["omitted"]))
+        assert path[0]==0 and path[-1]==128 and len(path)==row["meridians"]+1
+        assert row["triangles"]==24*row["meridians"]-2
+        assert abs(min(gaps[path[:-1],path[1:]])-row["contact_growth_um"])<1e-6
+        # Even allowing fewer edges, no path can improve this radius.
+        links = gaps>row["contact_growth_um"]+1e-6
+        distance = np.full(129,999)
+        distance[0] = 0
+        for i in range(128):
+            distance[links[i]] = np.minimum(distance[links[i]],distance[i]+1)
+        assert distance[-1]>row["meridians"]
+    assert [next(r["triangles"] for r in report["rows"] if r["contact_growth_um"]>x)
+            for x in (0,.25,.5,1,1.5,2)]==[2230,2302,2494,2686,2878,3070]

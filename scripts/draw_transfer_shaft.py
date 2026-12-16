@@ -1616,7 +1616,7 @@ def _capacity_width(bounds,target):
                 width_status="achieved" if width<=Fraction(target) else "unresolved")
 
 
-def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,supports,refine_budget=0,width_target=None):
+def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,supports,refine_budget=0,width_target=None,precision_callbacks=None):
     """Uniform coverage certificate and a locally refined numerical witness."""
     from fractions import Fraction
     radius = Fraction(str(half_range))
@@ -1701,9 +1701,10 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
             upper_load_n=math.nextafter(ceiling,math.inf) if Fraction(ceiling)<high else ceiling,
             upper_constraint="stress" if high==allowable_stress else "displacement",
             upper_witness_offset_mm=0. if high==allowable_stress else float(observed["load_offset_mm"]))
-    if force:
+    def refine_capacity(total_budget):
+        nonlocal used,observed
         capacity = capacity_bounds()
-        while (width_target is not None and certified is not None and used<refine_budget and
+        while (width_target is not None and certified is not None and used<total_budget and
                Fraction(capacity["upper_load_n"])-Fraction(capacity["safe_load_n"])>Fraction(width_target)):
             left,right = max(leaf_upper,key=leaf_upper.get)
             parent = leaf_upper.pop((left,right))
@@ -1715,19 +1716,38 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
             observed = max((observed,mid),key=lambda row:row["lower_um"])
             used += 1
             capacity = capacity_bounds()
+        return capacity
+    if force:
+        capacity = refine_capacity(refine_budget if precision_callbacks is None else used)
     else:
         unit = _pin_load_position_search(pin,ptol,1,young,limits,span,half_range,supports,
-                                         refine_budget if width_target is not None else 0,width_target)
+                                         refine_budget if width_target is not None else 0,width_target,precision_callbacks)
         capacity = unit["capacity_bounds"]
         used = unit["bisections_used"]
     if width_target is not None:
         capacity.update(_capacity_width(capacity,width_target))
     position = float(witness["load_offset_mm"])
-    return dict(installed_span_mm=float(span),offset_range_mm=[-half_range,half_range],grid_intervals=cells,
+    result = dict(installed_span_mm=float(span),offset_range_mm=[-half_range,half_range],grid_intervals=cells,
                 interpolation_allowance_um=float(error_um),estimated_critical_offset_mm=position,
                 capacity_bounds=capacity,certified_displacement_margin=certified,witness=dict(witness,load_offset_mm=position),refinement_budget=refine_budget,
                 bisections_used=used,unresolved_intervals=len(pending),
                 status="witnessed_violation" if not witness["passes"] else "inconclusive" if pending else "bounded_pass")
+    if precision_callbacks is not None and width_target is not None:
+        def resume(additional):
+            previous = result["bisections_used"]
+            if force:
+                bounds = refine_capacity(previous+additional)
+                bounds.update(_capacity_width(bounds,width_target))
+                result.update(capacity_bounds=bounds,bisections_used=used,refinement_budget=previous+additional)
+            else:
+                unit_resume(additional)
+                result.update(capacity_bounds=unit["capacity_bounds"],bisections_used=unit["bisections_used"],
+                              refinement_budget=previous+additional)
+            return result["bisections_used"]-previous
+        if not force:
+            unit_resume = precision_callbacks.pop()
+        precision_callbacks.append(resume)
+    return result
 
 
 def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,tolerance,supports,shortfall=None,catalog=None,left_shortfall=None,load_offsets=None,search_range=None,refine_budget=0,shared_budget=None,range_margin_um=None,width_target=None):
@@ -1794,22 +1814,40 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                          for offset in load_offsets for end in ends]
                 options[-1]["specified_load_offsets"] = dict(passes=all(case["passes"] for case in cases),cases=cases)
             if search_range is not None:
-                def search(end,budget):
-                    return _pin_load_position_search(pin,ptol,force,young,(limits[0],adjusted_limit),end,
-                        search_range,(retained_left,effective),budget,width_target)
-                searches = [search(end,refine_budget if shared_budget is None else 0) for end in ends]
+                callbacks = [None,None]
+                def search(index,budget):
+                    deferred = [] if shared_budget is not None and width_target is not None else None
+                    report = _pin_load_position_search(pin,ptol,force,young,(limits[0],adjusted_limit),ends[index],
+                        search_range,(retained_left,effective),budget,width_target,deferred)
+                    if deferred:
+                        callbacks[index] = deferred[0]
+                    return report
+                searches = [search(i,refine_budget if shared_budget is None else 0) for i in range(len(ends))]
                 if shared_budget is not None and not have_verified and not any(
                         item["status"]=="witnessed_violation" for item in searches):
                     for i,item in enumerate(searches):
-                        needs_width = item["capacity_bounds"].get("width_status")=="unresolved"
-                        if remaining_budget and (item["status"]=="inconclusive" or needs_width):
+                        if remaining_budget and item["status"]=="inconclusive":
                             budget = min(remaining_budget,refine_budget) if refine_budget else remaining_budget
-                            searches[i] = search(ends[i],budget)
+                            searches[i] = search(i,budget)
                             used = searches[i]["bisections_used"]
                             remaining_budget -= used
-                            allocations.append(dict(nominal_n_mm=rating,installed_span_mm=float(ends[i]),bisections=used))
+                            allocations.append(dict(nominal_n_mm=rating,installed_span_mm=float(ends[i]),bisections=used,
+                                                    purpose="qualification"))
                             if searches[i]["status"]=="witnessed_violation":
                                 break
+                    if width_target is not None and all(item["status"]=="bounded_pass" for item in searches):
+                        for i in sorted(range(len(ends)),key=lambda i: searches[i]["capacity_bounds"]["safe_load_n"]):
+                            grade_low = min(item["capacity_bounds"]["safe_load_n"] for item in searches)
+                            grade_high = min(item["capacity_bounds"]["upper_load_n"] for item in searches)
+                            if Fraction(grade_high)-Fraction(grade_low)<=Fraction(width_target):
+                                break
+                            item = searches[i]
+                            budget = min(remaining_budget,refine_budget-item["bisections_used"]) if refine_budget else remaining_budget
+                            if budget and item["capacity_bounds"]["width_status"]=="unresolved":
+                                used = callbacks[i](budget)
+                                remaining_budget -= used
+                                allocations.append(dict(nominal_n_mm=rating,installed_span_mm=float(ends[i]),bisections=used,
+                                                        purpose="capacity_precision"))
                 have_verified |= all(item["status"]=="bounded_pass" for item in searches)
                 options[-1]["load_position_search"] = searches
                 lower_end = min(searches,key=lambda end:end["capacity_bounds"]["safe_load_n"])

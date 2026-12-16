@@ -1932,3 +1932,22 @@ def test_capacity_width_target_spends_only_available_bisections_after_pass():
     assert final["upper_load_n"]<=reports[0]["capacity_bounds"]["upper_load_n"]
     with pytest.raises(ValueError,match="capacity width"):
         drawing.check_collision_fit(None,20,13,pin_capacity_width_n=0)
+
+
+def test_shared_qualification_precedes_selected_grade_precision():
+    from fractions import Fraction as F
+    def run(budget):
+        return drawing._installed_right_support_sizing(13.876,.01,101,200,(15,20.10971),F("149.9"),F(".05"),
+            (100000,50000),shortfall=.05,catalog=[85000,90000,95000],left_shortfall=.05,search_range=10,
+            shared_budget=budget,width_target=.00001)["catalog"]
+    for budget,width in ((4,"unresolved"),(8,"achieved")):
+        result = run(budget)
+        decision = result["load_range_selection"]
+        assert decision["lowest_verified_nominal_n_mm"]==90000
+        allocation = decision["shared_refinement"]
+        first,*later = allocation["allocations"]
+        assert first==dict(nominal_n_mm=90000,installed_span_mm=149.95,bisections=4,purpose="qualification")
+        assert all(row["nominal_n_mm"]==90000 and row["purpose"]=="capacity_precision" for row in later)
+        assert allocation["used"]==sum(end["bisections_used"] for grade in result["candidates"] for end in grade["load_position_search"])
+        assert result["candidates"][1]["range_capacity_bounds"]["width_status"]==width
+        assert allocation["remaining"]==(0 if budget==4 else 2)
