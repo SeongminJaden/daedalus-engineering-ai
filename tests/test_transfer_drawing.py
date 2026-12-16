@@ -1565,6 +1565,27 @@ def test_requested_reserve_design_integrates_shop_pivot_and_installed_spacing():
     design = screen((15,20.1133))
     assert design["feasible"] and not design["rejection_reasons"]
     assert all(row["passes"] for row in design["spacing_replay"])
+    from fractions import Fraction
+    capacity = design["installed_static_load_capacity"]
+    safe = capacity["allowable_load_n"]
+    assert safe==min(row["load_screen"]["allowable_load_n"] for row in design["spacing_replay"])
+    assert capacity["remaining_load_n"]==safe-100
+    assert capacity["next_load_n"]==math.nextafter(safe,math.inf)
+    for applied,expected in ((safe,True),(capacity["next_load_n"],False)):
+        violations = []
+        for row in design["spacing_replay"]:
+            beam = drawing._solid_pin_bending(design["nominal_pin_mm"],.01,applied,
+                Fraction(str(row["installed_span_mm"])),200,limits=(15,20.1133),support_stiffness_n_mm=(100000,50000))
+            failures = []
+            if beam["static_load_screen"]["stress_margin_mpa"]<0:
+                failures.append("stress")
+            if not beam["full_span_displacement"]["meets_midpoint_limit_everywhere"]:
+                failures.append("full_span_deflection")
+            if failures:
+                violations.append(dict(end=row["end"],installed_span_mm=row["installed_span_mm"],next_load_violations=failures))
+        assert (not violations)==expected
+        if violations:
+            assert violations==capacity["governing_endpoints"]
     for row in design["pivot_replay"]:
         fit = drawing.check_collision_fit(path,design["nominal_housing_bore_mm"],design["nominal_pin_mm"],.085,
             mating_axis_pivot_x_mm=row["pivot_x_mm"],housing_axis_tilt_deg=.0031,pin_axis_tilt_deg=.0031,

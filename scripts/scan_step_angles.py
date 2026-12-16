@@ -62,7 +62,7 @@ def scan(root,data,*,angles=None,pitch_um=None):
                       for k in ("workcell.glb","decoded.glb"))
     changes = (decoded-source)*1000
     if angles is not None:
-        return hashes,target,changes
+        return hashes,target,changes,heights
     previous = coverage["changes_um"][coverage["sites"].index(target)]
     if not np.allclose(changes[::45],previous,rtol=0,atol=1e-6):
         raise ValueError("Eight-direction replay changed")
@@ -70,7 +70,7 @@ def scan(root,data,*,angles=None,pitch_um=None):
                 step_change_um=changes.tolist())
 
 
-def refine(root,data):
+def refine(root,data,*,components=False):
     raw = (data/"workcell-web-400-angle-scan.json").read_bytes()
     reference = json.loads(raw)
     peak = int(np.argmax(np.abs(reference["step_change_um"])))
@@ -78,14 +78,19 @@ def refine(root,data):
     rows = []
     for factor in (1,.5,2):
         pitch = reference["pitch_um"]*factor
-        hashes,target,values = scan(root,data,angles=angles,pitch_um=pitch)
+        hashes,target,values,heights = scan(root,data,angles=angles,pitch_um=pitch)
         if hashes!=reference["inputs"] or target!=reference["site"]:
             raise ValueError("Changed coarse scan inputs")
         if factor==1:
             old = np.array(reference["step_change_um"])[angles[::20].astype(int)%360]
             if not np.allclose(values[::20],old,rtol=0,atol=1e-6):
                 raise ValueError("Coarse samples changed")
-        rows.append(dict(pitch_um=pitch,step_change_um=values.tolist()))
+        row = dict(pitch_um=pitch,step_change_um=values.tolist())
+        if components:
+            for label,pair in heights.items():
+                change = np.subtract(pair["decoded.glb"],pair["workcell.glb"])*1000
+                row[label+"_change_um"] = change.tolist()
+        rows.append(row)
     return dict(scan_sha256=hashlib.sha256(raw).hexdigest(),site=reference["site"],
                 n=reference["n"],angles_deg=angles.tolist(),rows=rows)
 
@@ -93,6 +98,9 @@ def refine(root,data):
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--refine",action="store_true",help="Resample the strongest recorded change at three footprint widths")
-    run = refine if parser.parse_args().refine else scan
-    print(json.dumps(run(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai")),
+    parser.add_argument("--components",action="store_true",help="Include cap and flange changes in the refined scan")
+    args = parser.parse_args()
+    run = refine if args.refine or args.components else scan
+    print(json.dumps(run(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),
+                         **({"components":True} if args.components else {})),
                      indent=2,allow_nan=False))

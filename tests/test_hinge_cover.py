@@ -3564,3 +3564,22 @@ def test_step_peak_persists_across_three_pixel_widths_on_refined_grid():
         assert values.shape==angles.shape and np.all(values<0)
         assert angles[values.argmin()]==angle and abs(values.min()-minimum)<.001
         assert values.min()<values[40]<-600
+
+
+def test_cap_and_flange_reconstruct_every_archived_step_change():
+    import json
+
+    def report(name):
+        return json.loads((REFERENCE.parent/f"workcell-web-400-angle-{name}.json").read_text())
+
+    components = report("components")
+    for row in components["rows"]:
+        cap = np.array(row.pop("cap_change_um"))
+        flange = np.array(row.pop("flange_change_um"))
+        assert cap.shape==flange.shape==(81,)
+        assert np.all(cap<0) and np.all(flange>0)
+        assert np.allclose(cap-flange,row["step_change_um"],rtol=0,atol=1e-6)
+        if row["pitch_um"]==500:
+            peak = components["angles_deg"].index(314.35)
+            assert abs(cap[peak]+281.836)<.001 and abs(flange[peak]-360.507)<.001
+    assert components==report("refinement")

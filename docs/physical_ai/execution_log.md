@@ -15064,3 +15064,17 @@ Next isolate the contribution of the cap and flange at this angle.
 Chrome unavailable. No new organizer email found. Guide and WEB
 replies unchecked. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Installed load margin and signed surface changes
+
+2026-12-16 KST. The 13.876 mm pin with 1 µm extra registration
+error allows 100.23144 N at 149.85 mm and 100.03853 N at 149.95 mm.
+Whole-span deflection limits the static margin to 0.03853 N.
+Next size the design for a specified additional load margin.
+
+Offline [job 400 replay](pai-2-compression.md#cap-and-flange-contributions)
+reconstructed 243 step changes. At 314.35° and 500 µm width the cap
+fell 281.836 µm and the flange rose 360.507 µm. Next compare a local
+plane fit with the median to test sensitivity to facet slope.
+Chrome unavailable. Guide, replies and fixes unchecked. Last observed
+13 pending reports and 43 credits. No upload, report or credit use.

@@ -4883,6 +4883,28 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Cap and flange contributions
+
+At each [refined angle](#local-step-refinement), subtract the source
+median height from the decoded median separately for each surface.
+The cap is lower and the flange higher in all 243 paired samples.
+Their difference reproduces the archived step change. A shared
+vertical translation would cancel in this difference.
+
+| Width (mm) | Angle of largest sampled decrease | Cap (µm) | Flange (µm) | Step change (µm) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.25 | 314.20° | −284.655 | +367.952 | −652.608 |
+| 0.50 | 314.35° | −281.836 | +360.507 | −642.343 |
+| 1.00 | 314.30° | −265.084 | +349.004 | −614.088 |
+
+For the 0.50 mm footprint, 56.1% of the peak decrease comes from
+the flange. Correcting the cap alone would leave a 361 µm shortfall.
+These are simulated overhead depth readings on one archived mesh pair.
+The comparison does not identify the encoder operation responsible.
+
+Run `python -m scripts.scan_step_angles --components` with the original
+job 400 files to reproduce the [paired samples](workcell-web-400-angle-components.json).
+
 ### Local step refinement
 
 The [one-degree scan](#one-degree-step-scan) places the largest

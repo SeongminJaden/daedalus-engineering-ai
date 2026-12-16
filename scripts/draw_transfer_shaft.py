@@ -1538,12 +1538,24 @@ def _requested_reserve_design(repairs,beam,pivots,reserve,ptol,loading,limits,su
     nominal = index*step
     pin = repairs["pin"]["diameter_mm"]
     endpoints = []
-    for span in (nominal-tolerance,nominal+tolerance):
+    for end,span in (("lower",nominal-tolerance),("upper",nominal+tolerance)):
         row = _solid_pin_bending(pin,ptol,force,span,young,limits=limits,support_stiffness_n_mm=supports)
         screen = row["full_span_load_screen"]
-        endpoints.append(dict(installed_span_mm=float(span),peak_stress_mpa=row["peak_bending_stress_mpa"],
-                              peak_displacement=row["full_span_displacement"],passes=screen["passes"]))
+        endpoints.append(dict(end=end,installed_span_mm=float(span),peak_stress_mpa=row["peak_bending_stress_mpa"],
+                              peak_displacement=row["full_span_displacement"],passes=screen["passes"],
+                              load_screen=screen))
         reasons.extend(v for v in screen["violations"] if v not in reasons)
+    capacity = min(row["load_screen"]["allowable_load_n"] for row in endpoints)
+    governing = [row for row in endpoints if row["load_screen"]["allowable_load_n"]==capacity]
+    reserve = Fraction(capacity)-Fraction(force)
+    remaining = float(reserve)
+    if Fraction(remaining)>reserve:
+        remaining = math.nextafter(remaining,-math.inf)
+    result["installed_static_load_capacity"] = dict(
+        design_load_n=force,allowable_load_n=capacity,remaining_load_n=remaining,
+        next_load_n=governing[0]["load_screen"]["next_load_n"],
+        governing_endpoints=[dict(end=row["end"],installed_span_mm=row["installed_span_mm"],
+            next_load_violations=row["load_screen"]["next_load_violations"]) for row in governing])
     result.update(feasible=not reasons,nominal_pin_mm=pin,nominal_housing_bore_mm=repairs["housing"]["diameter_mm"],
                   nominal_support_span_mm=float(nominal),installed_span_tolerance_mm=float(tolerance),
                   spacing_status=grid["status"],spacing_replay=endpoints)
