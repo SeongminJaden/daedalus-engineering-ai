@@ -1821,6 +1821,15 @@ def _rounded_pin_replay(minimum,original,step,ptol,end_margins,cos_pin,reserve,p
                 pin_clearance_passes=min(margins)>=0,verified=structural=="verified" and min(margins)>=0)
 
 
+def _support_capacity_order(options):
+    """Identify possible capacity leaders using inclusive structural capacity bounds."""
+    eligible = [row for row in options if row["verified"]]
+    highest_lower = max((row["safe_load_n"] for row in eligible),default=None)
+    possible = [row["nominal_support_n_mm"] for row in eligible if row["upper_load_n"]>=highest_lower]
+    return dict(possible_highest_verified_grades_n_mm=possible,
+                unique_capacity_leader_n_mm=possible[0] if len(possible)==1 else None)
+
+
 def _compare_repaired_pins(drawings,grades,load,young,limits,spans,search_range,left,right_retention):
     """Group identical repaired drawings and reuse prior structural replays by grade."""
     from fractions import Fraction
@@ -1845,6 +1854,7 @@ def _compare_repaired_pins(drawings,grades,load,young,limits,spans,search_range,
                 safe_limiting_span_mm=float(spans[index]),structural_headroom_lower_bound_n=lower))
         comparisons.append(dict(nominal_pin_mm=diameter,diameter_tolerance_mm=tolerance,
             installed_spans_mm=list(map(float,spans)),pin_clearance_margins_mm=margins,candidates=options,
+            capacity_order=_support_capacity_order(options),
             lowest_verified_nominal_n_mm=next((o["nominal_support_n_mm"] for o in options if o["verified"]),None)))
     return comparisons
 

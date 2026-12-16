@@ -15484,3 +15484,11 @@ WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. 
 [Fixed camera rays](pai-2-compression.md#fixed-camera-rays) reached the tray in three of eight near-edge probes on the archived WEB assembly. All eight recovered target identity at 100 µm inset. Next, isolate the contour loss from the previously reported bushing surface distortion before considering a separate report.
 
 WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
+
+### Capacity ordering and projected barrel contour
+
+2026-12-16 KST. The 96,000 N/mm support has a verified static capacity above the 94,000 grade's upper bound. Both pass the required load. Touching or overlapping bounds leave the leader unresolved. Transfer and hinge suites passed (108 and 198 tests). Next, quantify the guaranteed gain between grades against a specified minimum improvement.
+
+The [extracted barrel](pai-2-compression.md#projected-barrel-contour) missed the same three rays without the tray. The job 415 standalone control recovered all eight. Next, compare a matched-count profile control before attributing the change to a separate mechanism.
+
+WEB guide and issue list checked. The existing title covers flat-face tilt. The list did not expose the full report body. All 13 reports remained New. Latest visible optimizer entry 2.0.16. No duplicate report, upload or credit use. Balance 43 credits across 19 listed jobs.

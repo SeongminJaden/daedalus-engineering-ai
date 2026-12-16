@@ -4506,3 +4506,25 @@ def test_fixed_workcell_rays_signed_depth_and_source_hits():
         assert row["hit"]["node"]=="bushing-3-0"
         assert abs(row["hit"]["depth_um"])<1e-6
         np.testing.assert_allclose(row["point_m"],other["point_m"],rtol=0,atol=1e-12)
+
+
+def test_projected_barrel_margin_and_background_identity():
+    import json
+    from scripts.check_workcell_contour import compare,margin
+
+    data = REFERENCE.parent
+    saved = json.loads((data/"workcell-web-400-contour.json").read_text())
+    fresh = compare(data)
+    assert fresh["ray_sha256"]==saved["ray_sha256"]
+    assert len(fresh["rows"])==8
+    assert all(abs(r["margin_um"]-25)<1e-6 for r in fresh["rows"])
+    full = json.loads((data/"workcell-web-400-fixed-rays.json").read_text())
+    rays = [r for r in full["decoded.glb"]["rows"] if r["inset_um"]==25]
+    control = [r for r in saved["rows"] if r["model"]=="workcell"]
+    for ray,row in zip(rays,control,strict=True):
+        assert (row["margin_um"]<0)==(row["depth_um"] is None)==(ray["hit"]["node"]!="bushing-3-0")
+    # A rectangular patch at z=0 spans x from -1 to +1 mm.
+    patch = np.array([[[-1,-1,0],[1,-1,0],[1,1,0]],[[-1,-1,0],[1,1,0],[-1,1,0]]])*1e-3
+    for side,sign in (("left",-1),("right",1)):
+        outside = margin(patch,np.array([sign*.00102,0,0]),0,side)
+        assert abs(outside["margin_um"]+20)<1e-6 and outside["depth_um"] is None

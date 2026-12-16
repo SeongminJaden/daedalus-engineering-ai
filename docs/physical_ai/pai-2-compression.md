@@ -4883,6 +4883,20 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Projected barrel contour
+
+Does the tray obscure the bushing, or does the probe miss the bushing itself? We removed all other objects from the job 400 output and replayed the eight 25 µm inset rays against the extracted barrel, the common source and the standalone job 415 output. At each probe's image row we intersected every triangle edge with the row plane and measured the signed horizontal distance to the outermost crossing. Positive values place a probe inside the projected extent. An independent ray intersection tests actual coverage.
+
+| Probe | Source margin (µm) | Extracted job 400 (µm) | Standalone job 415 (µm) |
+|---|---:|---:|---:|
+| 180° right | 25.00 | −40.74 | 33.94 |
+| 270° left | 25.00 | −23.56 | 48.31 |
+| 280° right | 25.00 | −14.43 | 47.50 |
+
+Exactly these three rays missed the extracted part. All eight hit the source and standalone export. The three limiting contour points lie at heights of 768.65 to 769.59 mm on the cylindrical wall. The tray supplies the background depth after a miss. The earlier inspection-face test measured plane tilt on another surface. These observations do not establish independent optimizer causes because scene context and output triangle count changed together.
+
+Run `python -m scripts.check_workcell_contour --archive artifacts/beta` with the two archived outputs to reproduce the [signed margins and depths](workcell-web-400-contour.json). Omit the archive argument for the public source control.
+
 ### Fixed camera rays
 
 The elevation sweep followed the contour of each mesh. We next fixed the camera rays in world coordinates using the original bushing-3-0 section at Y = 770 mm. Each ray passes through the front of this section at a specified horizontal inset. We projected all assembly triangles along the viewing direction and selected the nearest intersection to an orthographic camera at 30° elevation. Azimuths were 180°, 270°, 190° and 280°, with two probes per view.

@@ -2123,3 +2123,16 @@ def test_compare_repaired_pin_reuses_known_grade(monkeypatch):
         assert 0 < F(grade["structural_headroom_lower_bound_n"]) <= F(grade["safe_load_n"])-F("101.027775")
         assert grade["safe_load_n"] <= grade["upper_load_n"]
         assert grade["safe_limiting_span_mm"] == 149.95
+
+
+def test_support_capacity_order_requires_strict_interval_separation():
+    def option(grade,lo,hi,ok=True):
+        return dict(nominal_support_n_mm=grade,safe_load_n=lo,upper_load_n=hi,verified=ok)
+    for upper in (10.,11.):
+        rows = [option(1,9,upper),option(2,10,12),option(3,20,25,False)]
+        result = drawing._support_capacity_order(rows)
+        assert result["unique_capacity_leader_n_mm"] is None
+        assert result["possible_highest_verified_grades_n_mm"] == [1,2]
+    rows[0]["upper_load_n"] = math.nextafter(10.,0.)
+    assert drawing._support_capacity_order(rows)["unique_capacity_leader_n_mm"] == 2
+    assert drawing._support_capacity_order([])["possible_highest_verified_grades_n_mm"] == []
