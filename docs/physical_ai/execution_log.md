@@ -15492,3 +15492,11 @@ WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. 
 The [extracted barrel](pai-2-compression.md#projected-barrel-contour) missed the same three rays without the tray. The job 415 standalone control recovered all eight. Next, compare a matched-count profile control before attributing the change to a separate mechanism.
 
 WEB guide and issue list checked. The existing title covers flat-face tilt. The list did not expose the full report body. All 13 reports remained New. Latest visible optimizer entry 2.0.16. No duplicate report, upload or credit use. Balance 43 credits across 19 listed jobs.
+
+### Required capacity improvement and equal-count controls
+
+2026-12-16 KST. For the repaired pin, upgrading from 94,000 to 96,000 N/mm gains between 0.0005384 and 0.0011537 N of static capacity. A required 0.0005 N gain passes, 0.001 N remains unresolved and 0.002 N fails. Transfer and hinge suites passed (109 and 199 tests). Next, refine only ambiguous upgrade decisions under a bounded analysis budget.
+
+[Equal-count controls](pai-2-compression.md#equal-count-contour-controls) reproduced barrel misses at 814 faces without reproducing the asymmetric WEB pattern. The evidence does not isolate a separate defect. Next, test an asymmetric sampling control at fixed count.
+
+WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.

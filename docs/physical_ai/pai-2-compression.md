@@ -4883,6 +4883,19 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Equal-count contour controls
+
+We kept the source profile and sampled 34 or 110 of its 128 meridians. For each count we shifted the retained index sequence by every integer offset modulo 128. Collapsing one bottom edge removed two triangles to match the archived face counts. All controls were closed solids. Each received the same eight world-space rays at 25 µm inset.
+
+| Faces | WEB hits | Offsets with 4 hits | With 6 hits | With 8 hits |
+|---:|---:|---:|---:|---:|
+| 814 | 5 | 52 | 68 | 8 |
+| 2,638 | 8 | 0 | 0 | 128 |
+
+The 814-face control retained all hits at offset 13 and only four at offset 2. Profile sampling alone can lose coverage. Its opposite meridians remain paired, which limits the patterns this control can reproduce. No offset matched the five-hit WEB result. The sweep cannot isolate a separate optimizer defect. Offsets are deterministic choices and may repeat equivalent barrel geometry.
+
+Run `python -m scripts.check_workcell_contour_counts` for the [probe masks](workcell-web-400-contour-counts.json). Each bit denotes a hit in the archived ray order, left then right at 180°, 270°, 190° and 280°. A separate projected polygon calculation checks three offsets.
+
 ### Projected barrel contour
 
 Does the tray obscure the bushing, or does the probe miss the bushing itself? We removed all other objects from the job 400 output and replayed the eight 25 µm inset rays against the extracted barrel, the common source and the standalone job 415 output. At each probe's image row we intersected every triangle edge with the row plane and measured the signed horizontal distance to the outermost crossing. Positive values place a probe inside the projected extent. An independent ray intersection tests actual coverage.

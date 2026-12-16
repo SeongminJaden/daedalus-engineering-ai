@@ -4528,3 +4528,32 @@ def test_projected_barrel_margin_and_background_identity():
     for side,sign in (("left",-1),("right",1)):
         outside = margin(patch,np.array([sign*.00102,0,0]),0,side)
         assert abs(outside["margin_um"]+20)<1e-6 and outside["depth_um"] is None
+
+
+def test_equal_triangle_count_does_not_fix_barrel_visibility():
+    import json
+    from scripts.check_workcell_contour_counts import compare
+
+    data = REFERENCE.parent
+    report = compare(data)
+    assert report==json.loads((data/"workcell-web-400-contour-counts.json").read_text())
+    mixed,isolated = report["rows"]
+    assert mixed["hit_histogram"]=={"4":52,"6":68,"8":8}
+    assert mixed["web_mask"].count("1")==5 and mixed["matching_phases"]==0
+    assert isolated["matching_phases"]==128
+    # Independently project the polygon enclosing the cylindrical wall.
+    mesh = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    ring = mesh.vertices.reshape(128,12,3)[:,6,[0,2]]
+    raw = json.loads((data/"workcell-web-400-fixed-rays.json").read_text())
+    for phase in (0,2,13):
+        polygon = ring[(np.arange(34)*128//34+phase)%128]
+        mask = ""
+        for ray in raw["workcell.glb"]["rows"]:
+            if ray["inset_um"]!=25:
+                continue
+            t = np.deg2rad(ray["azimuth"])
+            right = np.array([np.cos(t),np.sin(t)])
+            x = np.array(ray["point_m"])[[0,2]]@right
+            projected = polygon@right
+            mask += "1" if projected.min()<=x<=projected.max() else "0"
+        assert mask==mixed["masks"][phase]

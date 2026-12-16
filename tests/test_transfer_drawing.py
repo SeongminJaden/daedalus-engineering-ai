@@ -2136,3 +2136,16 @@ def test_support_capacity_order_requires_strict_interval_separation():
     rows[0]["upper_load_n"] = math.nextafter(10.,0.)
     assert drawing._support_capacity_order(rows)["unique_capacity_leader_n_mm"] == 2
     assert drawing._support_capacity_order([])["possible_highest_verified_grades_n_mm"] == []
+
+
+def test_required_capacity_gain_uses_both_opposing_bounds():
+    options = [dict(nominal_support_n_mm=k,safe_load_n=l,upper_load_n=h,verified=True)
+               for k,l,h in ((10,100,102),(20,101,104),(30,105,106))]
+    def statuses(gain):
+        return [(r["gain_lower_n"],r["gain_upper_n"],r["status"]) for r in
+                drawing._support_capacity_order(options,gain)["upgrade_gain"]["candidates"]]
+    assert statuses(3) == [(-1,4,"unresolved"),(3,6,"verified")]
+    assert statuses(4)[0][-1] == "unresolved"
+    assert statuses(4.01)[0][-1] == "failed"
+    with pytest.raises(ValueError,match="capacity gain"):
+        drawing.check_collision_fit(None,20,13,pin_min_capacity_gain_n=-1)
