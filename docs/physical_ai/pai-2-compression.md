@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### First returns on the bushing wall
+
+The [overhead sweep](#overhead-depth-at-the-bushing-rim) includes five
+grid maxima above 25 mm. To locate the visible surface, solve for the
+barycentric coordinates of each peak ray in the XZ projection of every
+bushing triangle. Sort intersections from high to low Y and compare the
+first returns against the archived full-scene depth differences.
+
+All five [ray histories](workcell-web-400-rim-peaks.json) begin on
+decoded face 264. Its unit normal has a Y component of only 0.0136.
+This nearly vertical wall intercepts the overhead rays at heights of
+780.024–785.392 mm. The corresponding source hits lie on inclined
+faces 803, 826 or 827 at 753.912–753.991 mm.
+
+Four rays also cross faces 265 and 266 in that order. The height of
+face 266 differs from the source first return by less than 21 µm on
+each of those rays. The fifth ray, at grid phase (250, 0) µm, has no
+second bushing intersection. Its 31.402 mm rise is the largest of the
+five. First-return differences measure visibility here. They cannot
+establish the displacement of a corresponding material point.
+
+Run `python -m scripts.trace_rim_peaks` with the archived GLBs.
+The trace retains both face orientations. Indices refer to the
+unprocessed bushing meshes in each file. These five rays are selected
+maxima from one scene and share a single first-hit triangle.
+
 ### Overhead depth at the bushing rim
 
 Can the existing overhead camera sample the [limiting rim point](#bushing-rim-at-the-launch-pose)

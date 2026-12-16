@@ -3093,3 +3093,33 @@ def test_overhead_rim_depth_separates_source_cap_from_deeper_returns():
     aligned, = [r for r in rows if r["phase_um"] == [250,250]]
     assert aligned["at_xz_um"] == [0,0]
     assert abs(aligned["cap_max_um"]-(report["vertex_m"][1]-np.float32(.787).item())*1e6) < 1e-6
+
+
+def test_large_depth_changes_share_one_steep_decoded_face():
+    import hashlib
+    import json
+    from scripts.trace_rim_peaks import intersections
+    import trimesh
+
+    data = REFERENCE.parent
+    raw = (data/"workcell-web-400-rim-depth.json").read_bytes()
+    report = json.loads((data/"workcell-web-400-rim-peaks.json").read_text())
+    assert report["depth_sha256"] == hashlib.sha256(raw).hexdigest()
+    peaks = [r for r in json.loads(raw)["rows"] if r["maximum_rise_um"]>25000]
+    assert len(peaks) == 5
+    deeper = []
+    for ray,peak in zip(report["rows"],peaks,strict=True):
+        assert ray["phase_um"] == peak["phase_um"]
+        source,decoded = (ray["hits"][name] for name in ("workcell.glb","decoded.glb"))
+        assert 753.9 < source[0]["y_mm"] < 754 and .706 < source[0]["normal_y"] < .708
+        assert decoded[0]["face"] == 264 and 0 < decoded[0]["normal_y"] < .014
+        assert abs(1000*(decoded[0]["y_mm"]-source[0]["y_mm"])-peak["maximum_rise_um"]) < 1e-5
+        if len(decoded)>1:
+            assert [h["face"] for h in decoded] == [264,265,266]
+            deeper.append(abs(decoded[2]["y_mm"]-source[0]["y_mm"]))
+    assert len(deeper) == 4 and max(deeper) < .021
+    # Reject the vertical face and return the two horizontal layers from above.
+    mesh = trimesh.Trimesh([[0,0,0],[1,0,0],[0,0,1],[0,1,0],[1,1,0],[0,1,1]],
+                           [[0,1,2],[0,1,3],[3,4,5]],process=False)
+    assert [h["face"] for h in intersections(mesh,np.array([.2,.2]))] == [2,0]
+    assert intersections(mesh,np.array([1,1])) == []

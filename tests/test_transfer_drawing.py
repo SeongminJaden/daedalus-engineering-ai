@@ -1207,3 +1207,24 @@ def test_full_radial_replay_at_shop_grade_accounts_for_actual_offset_and_incline
         altered = drawing.check_collision_fit(path,20,13,.08,**(spec|{side+"_axis_tilt_deg":check["evaluated_deg"],
                                                 side+"_axis_offset_mm":check["total_axis_offset_mm"]+extra}),mating_axis_pivot_x_mm=98.75)
         assert altered["remaining_radial_margin_mm"][side]==pytest.approx(check["remaining_margin_mm"]-extra)
+
+
+def test_diameter_repairs_replay_joint_fit_and_nearest_failing_neighbor():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(pocket_x_mm=(-1,201),mating_axis_pivot_x_mm=90.65,
+                housing_axis_tilt_deg=1,pin_axis_tilt_deg=2,housing_axis_offset_mm=.004,
+                pin_axis_offset_mm=.003,housing_diameter_tolerance_mm=.005,pin_diameter_tolerance_mm=.01)
+    def run(h,p):
+        return drawing.check_collision_fit(path,h,p,.08,**spec)
+    initial = run(20,13.89)
+    fix = initial["diameter_fit"]["corrections"]
+    h,p = (fix[k]["corrected_diameter_mm"] for k in ("housing","pin"))
+    assert h>20 and 0<p<13.89 and run(h,p)["passes"]
+    assert p-13.89==pytest.approx(2*initial["remaining_radial_margin_mm"]["pin"]*math.cos(math.radians(2)))
+    for side in ("housing","pin"):
+        assert run(h,p)["remaining_radial_margin_mm"][side]==fix[side]["replay_radial_margin_mm"]
+        assert run(h,p)["diameter_fit"]["corrections"][side]["signed_change_mm"]==0
+    assert not run(fix["housing"]["next_toward_original_mm"],p)["passes"]
+    assert not run(h,fix["pin"]["next_toward_original_mm"])["passes"]
+    assert run(20,13.89)["diameter_fit"]["corrections"]["pin"]["feasible"]
+    assert not drawing._correct_mating_diameter("pin",1,.1,-1,1)["feasible"]

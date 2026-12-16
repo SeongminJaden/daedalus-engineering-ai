@@ -1176,6 +1176,31 @@ def _pivot_placement(interval,xmin,xmax,pivot_location_tolerance_mm,pivot_grid_s
     return placed
 
 
+def _correct_mating_diameter(side,nominal,tolerance,residual,cos_pin):
+    """Minimum representable nominal change with fixed tolerance and pose."""
+    from fractions import Fraction
+    import sys
+
+    original = Fraction(nominal)
+    gain = Fraction(1,2) if side=="housing" else -Fraction(1,2)/cos_pin
+    exact = original-min(0,residual)/gain
+    if exact>Fraction(sys.float_info.max) or exact<=tolerance:
+        return dict(feasible=False,corrected_diameter_mm=None)
+    diameter = float(exact)
+    def replay(d):
+        return residual+(Fraction(d)-original)*gain
+    if replay(diameter)<0:
+        diameter = math.nextafter(diameter,math.inf if gain>0 else -math.inf)
+    if Fraction(diameter)<=tolerance:
+        return dict(feasible=False,corrected_diameter_mm=None)
+    result = dict(feasible=True,corrected_diameter_mm=diameter,signed_change_mm=float(Fraction(diameter)-original),
+                  replay_radial_margin_mm=float(replay(diameter)))
+    if diameter!=nominal:
+        neighbor = math.nextafter(diameter,nominal)
+        result.update(next_toward_original_mm=neighbor,next_radial_margin_mm=float(replay(neighbor)))
+    return result
+
+
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
                         pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None, size_end_relief=False,
                         relief_step_mm=None, max_left_relief_mm=None, max_right_relief_mm=None,
@@ -1548,6 +1573,9 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                                 evaluated_deg=target,total_axis_offset_mm=float(hoff if side=="housing" else poff),
                                                 required_clearance_mm=float(clearance),available_clearance_mm=float(clearance+residual),
                                                 remaining_margin_mm=float(residual),passes=residual>=0)
+                                            data[side]["radial_fit_at_required_tilt"]["diameter_correction"] = _correct_mating_diameter(
+                                                side,housing_bore_mm if side=="housing" else pin_diameter_mm,
+                                                htol if side=="housing" else ptol,residual,cosine(target))
                                         else:
                                             data[side]["radial_fit_at_required_tilt"] = dict(evaluated_deg=target,passes=False,
                                                                                            remaining_margin_mm=None)
@@ -1598,6 +1626,10 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             worst_housing_bore_mm=float(Fraction(housing_bore_mm)-htol),worst_pin_diameter_mm=float(Fraction(pin_diameter_mm)+ptol),
             nominal_margins_mm=margins,nominal_limiting_interfaces=[k for k,v in margins.items() if v==least],nominal_passes=least>=0,
             minimum_nominal_housing_bore_mm=minimum,maximum_nominal_pin_diameter_mm=maximum if maximum>ptol else None)
+        if tilted:
+            report["diameter_fit"]["corrections"] = {
+                "housing":_correct_mating_diameter("housing",housing_bore_mm,htol,worst["housing"],cos_pin),
+                "pin":_correct_mating_diameter("pin",pin_diameter_mm,ptol,worst["pin"],cos_pin)}
         if any(v is not None for v in mate_offsets):
             report["diameter_fit"]["mating_axis_offset_bounds_mm"] = dict(housing=float(hoff),pin=float(poff))
             report["diameter_fit"]["concentric_worst_diameter_margins_mm"] = dict(

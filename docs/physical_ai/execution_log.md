@@ -14792,3 +14792,19 @@ finds at least two source cap samples rising over 0.5 mm at all
 off-cap peaks. Chrome unavailable. No guide or reply refresh.
 Last observed 13 pending reports and 43 credits. No new WEB job,
 report or credit use.
+
+### Mating diameter recovery and first-hit attribution
+
+2026-12-16 KST. With 1 µm added to each axis offset, the loaded
+station at X = 90.65 mm passes the 0.080 mm radial requirement
+with 19.721998 mm bore and 13.888368 mm pin. The model leaves
+less than 1 nm of margin at each interface. Next apply discrete
+shop sizes and compare the revised design across pivot positions.
+
+The [five large depth peaks](pai-2-compression.md#first-returns-on-the-bushing-wall)
+all originate on decoded face 264. Four rays reach a deeper face
+within 21 µm of the source first hit. Next measure how much of
+the pixel footprint the steep face occupies before interpreting
+the single-ray extremes. Chrome unavailable. Guide, replies and
+credits remain unchecked since the last 13 pending reports and
+43 credits. No upload, report or spending.
