@@ -1,0 +1,53 @@
+{
+  "entry_sha256": "1f68975ab159c52ae2eb734c128d51bccce460c5d6e5fc7ba7e437947cb7666c",
+  "rows": [
+    {
+      "exterior_meridians": 64,
+      "matched_paths": 30,
+      "paths": 30,
+      "max_flange_chord_error_um": 32.55467804591726,
+      "max_abs_step_um": 0.0,
+      "fit": {
+        "triangles": 2048,
+        "radial_contact_um": 16.95787914000175,
+        "square_half_width_nm": 12011,
+        "remaining_um": 0.00017287381888309028,
+        "next_nm_gap_um": -0.0012409131977619836,
+        "five_um_gap": 9.912233649145492,
+        "six_um_gap": 8.498446632267587
+      }
+    },
+    {
+      "exterior_meridians": 93,
+      "matched_paths": 30,
+      "paths": 30,
+      "max_flange_chord_error_um": 32.55169487347799,
+      "max_abs_step_um": 0.0,
+      "fit": {
+        "triangles": 2512,
+        "radial_contact_um": 16.95787914000175,
+        "square_half_width_nm": 12011,
+        "remaining_um": 0.00017287381888309028,
+        "next_nm_gap_um": -0.0012409131977619836,
+        "five_um_gap": 9.912233649145492,
+        "six_um_gap": 8.498446632267587
+      }
+    },
+    {
+      "exterior_meridians": 112,
+      "matched_paths": 30,
+      "paths": 30,
+      "max_flange_chord_error_um": 32.54217574978982,
+      "max_abs_step_um": 0.0,
+      "fit": {
+        "triangles": 2816,
+        "radial_contact_um": 16.95787914000175,
+        "square_half_width_nm": 12011,
+        "remaining_um": 0.00017287381888309028,
+        "next_nm_gap_um": -0.0012409131977619836,
+        "five_um_gap": 9.912233649145492,
+        "six_um_gap": 8.498446632267587
+      }
+    }
+  ]
+}

@@ -15373,3 +15373,18 @@ reduce the residual source error under a stated face budget.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Overload refinement and selective ring reduction
+
+2026-12-16 KST. Two splits verify the 101.027775 N static demand
+at the 95,000 N/mm grade. A one-split cap leaves it unresolved.
+Next assess simultaneous precision and overload requests under
+a tight common budget.
+
+Offline [selective rings](pai-2-compression.md#selective-ring-reduction)
+retain the source bore and both chamfers at 2,048 faces. All 30
+entry paths match, but the flange contour deviates by 32.555 µm.
+Next evaluate the effect on external radial contact in a locating
+fixture. Chrome unavailable. WEB guide, replies and fixes unchecked.
+No new organizer email found. Last observed 13 pending reports and
+43 credits. No upload, report or credit use.

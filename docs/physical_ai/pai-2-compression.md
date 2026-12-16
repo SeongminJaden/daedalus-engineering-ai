@@ -4883,6 +4883,36 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Selective ring reduction
+
+Keep all 128 vertices on each of the four rings defining the bore
+and its two chamfers. Reduce the other eight rings and connect the
+rings in angular order. This retains the 768 source triangles on
+the three inner surfaces. Test the resulting local meshes against
+the [source entry brackets](#chamfer-entry) from both ends.
+
+| Exterior meridians | Faces | Matching entry paths | Maximum flange contour error (µm) |
+| ---: | ---: | ---: | ---: |
+| 64 | 2,048 | 30 of 30 | 32.555 |
+| 93 | 2,512 | 30 of 30 | 32.552 |
+| 112 | 2,816 | 30 of 30 | 32.542 |
+
+Use alternate source meridians for the first row and the previous
+[radius study](#pin-radius-allowance) selections for the other two.
+All three reproduce the original 8.498 µm worst radial clearance
+at ±6 µm placement and all sixteen sampled step heights. A path
+matches when both meshes allow full travel or return identical
+contact brackets at 0.01 µm resolution.
+
+The 2,048-face mesh removes one third of the original triangles.
+The contour metric measures the largest distance from an original
+outer flange vertex to the nearest retained chord in the XZ plane.
+Increasing the exterior count leaves some gaps of two meridian
+steps in each case. Check external mating surfaces separately.
+
+Run `python -m scripts.check_bushing_selective_rings` to reproduce
+the [local comparisons](bushing-web-415-selective-rings.json).
+
 ### Chamfer entry
 
 Test the source and the 93- and 112-meridian profiles from the

@@ -1968,3 +1968,20 @@ def test_pin_overload_screen_exact_product_and_three_way_limits():
     for invalid in (.99,float("nan"),True):
         with pytest.raises(ValueError,match="overload factor"):
             drawing.check_collision_fit(None,20,13,pin_overload_factor=invalid)
+
+
+def test_shared_overload_refinement_resolves_ambiguous_demand_within_budget():
+    from fractions import Fraction as F
+    def run(total,cap=0):
+        return drawing._installed_right_support_sizing(13.876,.01,101,200,(15,20.10971),F("149.9"),F(".05"),
+            (100000,50000),shortfall=.05,catalog=[85000,90000,95000],left_shortfall=.05,search_range=10,
+            range_margin_um=.01,overload_factor=1.000275,shared_budget=total,refine_budget=cap)["catalog"]
+    for budget,cap,verified,spent in ((0,0,False,0),(1,0,False,1),(4,1,False,1),(4,0,True,2)):
+        cat = run(budget,cap)
+        assert cat["overload_selection"]["verified"]==([95000] if verified else [])
+        assert cat["overload_selection"]["unresolved"]==([] if verified else [95000])
+        summary = cat["load_range_selection"]["shared_refinement"]
+        assert summary["used"]==spent and summary["remaining"]==budget-spent
+        assert all(row["purpose"]=="overload_refinement" and row["nominal_n_mm"]==95000 for row in summary["allocations"])
+        bounds = cat["candidates"][-1]["range_capacity_bounds"]
+        assert (F(bounds["safe_load_n"])>=F("101.027775"))==verified

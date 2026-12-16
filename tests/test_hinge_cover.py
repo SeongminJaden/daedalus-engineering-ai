@@ -4202,3 +4202,27 @@ def test_profile_entry_separates_bottom_edge_collapse_from_bore_fit():
                     assert paired[1]+.02<travel[0]
                 opposite = cases[faces,"top",offset,radius]
                 assert abs(travel[0]-opposite[0])<.00002
+
+
+def test_selective_rings_keep_original_bore_and_entry_faces():
+    import json
+    from scripts.check_bushing_selective_rings import compare,selective_mesh
+
+    data = REFERENCE.parent
+    report = compare(data)
+    assert report==json.loads((data/"bushing-web-415-selective-rings.json").read_text())
+    base = json.loads((data/"bushing-web-415-axis-budget.json").read_text())["source"]
+    assert [r["fit"]["triangles"] for r in report["rows"]]==[2048,2512,2816]
+    for row in report["rows"]:
+        assert row["matched_paths"]==row["paths"]==30 and row["max_abs_step_um"]==0
+        assert 32<row["max_flange_chord_error_um"]<33
+        assert abs(row["fit"]["six_um_gap"]-base["six_um_gap"])<1e-7
+    source = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    reduced = selective_mesh(source,list(range(0,128,2)))
+    def bore_faces(mesh):
+        radius = np.linalg.norm(mesh.triangles[:,:,[0,2]]-[.8,-.55],axis=2)
+        return {tuple(sorted(map(tuple,t))) for t in mesh.triangles[radius.max(axis=1)<.012]}
+    assert len(bore_faces(source))==768
+    assert bore_faces(source)==bore_faces(reduced)
+    with np.testing.assert_raises(ValueError):
+        selective_mesh(source,[0,2,2,4])
