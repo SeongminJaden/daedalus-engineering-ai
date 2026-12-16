@@ -15185,3 +15185,19 @@ directions against intermediate azimuths on the same mesh.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Off-center loads and intermediate inspection angles
+
+2026-12-16 KST. At 101 N and 149.95 mm span, the 90,000 N/mm
+candidate with 5% shortfall on both supports gives 19.652314,
+20.109683 and 19.662677 µm peak displacement at offsets of
+−10, 0 and +10 mm. Next locate the critical load position within
+that interval, accounting for the asymmetric support stiffnesses.
+
+The offline [job 400 midpoint screen](pai-2-compression.md#intermediate-azimuths)
+added 288 observations. At 200 µm the sixteen directions flag 31
+sites versus 28 for both earlier sets. Next check whether a reduced
+pattern still transfers across trays using the sixteen-direction reference.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Intermediate azimuths
+
+Freeze the five directions from the [tray study](#held-out-trays).
+Sample eight additional directions from 22.5° through 337.5° at 45°
+intervals on each of 36 bushings. Use median heights on 0.5 mm
+footprints with 256 × 256 overhead rays. The five and eight direction
+sets flag the same 28 sites at 200 µm. Combining the eight original
+and eight new directions flags 31 sites.
+
+| Additional site | Largest loss at eight directions (µm) | Largest loss at sixteen (µm) | Angle |
+| --- | ---: | ---: | ---: |
+| bushing-3-3 | 194.349 | 288.031 | 202.5° |
+| bushing-3-6 | 172.750 | 274.294 | 292.5° |
+| bushing-3-7 | 172.784 | 218.256 | 202.5° |
+
+Fifteen sites show a larger sampled loss after refinement.
+At `bushing-1-0`, the largest loss increases from 263.519 to
+590.929 µm at 247.5°, even though the screening decision stays
+the same. Agreement with the original eight directions therefore
+understates both missed sites and the magnitude of some local
+changes. Sixteen directions still leave unsampled arcs.
+
+Run `python -m scripts.scan_step_angles --midpoint-screen` on the
+archived job 400 meshes to reproduce the [288 additional measurements](workcell-web-400-midpoint-screen.json).
+
 ### Held-out trays
 
 The workcell contains four trays with nine bushings each. Hold out

@@ -3807,3 +3807,36 @@ def test_direction_selection_holds_out_whole_trays_and_breaks_ties_before_scorin
     assert sum(r["held_flags"] for r in at200)==28
     assert all(r["chosen_deg"]==[0,45,180,270,315] and not r["missed"] for r in at200)
     assert max(r["miss_range"][1] for r in at200)==1
+
+
+def test_intermediate_azimuths_expose_three_losses_missed_by_both_grids():
+    import hashlib
+    import json
+
+    def raw(key):
+        return (REFERENCE.parent/f"workcell-web-400-{key}.json").read_bytes()
+
+    report = json.loads(raw("midpoint-screen"))
+    plan = raw("tray-validation")
+    assert report["validation_sha256"]==hashlib.sha256(plan).hexdigest()
+    base = json.loads(raw("step-coverage"))
+    assert report["pitch_um"]==json.loads(raw("steps"))["pitch_um"]==500
+    assert report["threshold_um"]==200
+    assert report["chosen_deg"]==[0,45,180,270,315]
+    assert report["midpoint_angles_deg"]==[22.5+45*i for i in range(8)]
+    assert [r["site"] for r in report["rows"]]==base["sites"]
+    flags = [set(),set(),set()]
+    gaps = {}
+    for row,old in zip(report["rows"],base["changes_um"],strict=True):
+        new = row["midpoint_changes_um"]
+        assert len(new)==8 and np.isfinite(new).all()
+        selected = [v for a,v in zip(base["angles_deg"],old) if a in report["chosen_deg"]]
+        for sites,key,values in zip(flags,("five","eight","sixteen"),(selected,old,old+new)):
+            assert min(values)==row[key+"_min_um"]
+            if min(values)<=-200:
+                sites.add(row["site"])
+        gaps[row["site"]] = min(old)-min(old+new)
+    assert flags[0]==flags[1] and len(flags[1])==28
+    assert flags[2]-flags[1]=={"bushing-3-3","bushing-3-6","bushing-3-7"}
+    assert sum(x>0 for x in gaps.values())==15
+    assert abs(max(gaps.values())-327.409)<.001

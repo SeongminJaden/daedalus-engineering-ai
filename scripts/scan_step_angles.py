@@ -182,6 +182,33 @@ def transfer(root,data):
                 angle_deg=angle,n=reference["n"],rows=rows)
 
 
+def midpoint_screen(root,data):
+    """Test the frozen five directions against eight additional azimuths."""
+    raw = (data/"workcell-web-400-tray-validation.json").read_bytes()
+    plan = json.loads(raw)
+    old = (data/"workcell-web-400-step-coverage.json").read_bytes()
+    if plan["coverage_sha256"]!=hashlib.sha256(old).hexdigest():
+        raise ValueError("Changed coverage archive")
+    coverage = json.loads(old)
+    folds = [r for r in plan["rows"] if r["threshold_um"]==200]
+    chosen = [0,45,180,270,315]
+    if len(folds)!=4 or any(r["chosen_deg"]!=chosen for r in folds):
+        raise ValueError("Changed inspection directions")
+    indices = [coverage["angles_deg"].index(a) for a in chosen]
+    angles = [a+22.5 for a in coverage["angles_deg"]]
+    rows = []
+    cache = {}
+    for site,original in zip(coverage["sites"],coverage["changes_um"],strict=True):
+        hashes,_,values,_ = scan(root,data,angles=angles,pitch_um=500,site=site,cache=cache)
+        if hashes["step-coverage"]!=plan["coverage_sha256"] or not np.isfinite(values).all():
+            raise ValueError("Invalid midpoint observations")
+        five = min(original[i] for i in indices)
+        rows.append(dict(site=site,midpoint_changes_um=values.tolist(),five_min_um=five,
+                         eight_min_um=min(original),sixteen_min_um=min(min(original),float(values.min()))))
+    return dict(validation_sha256=hashlib.sha256(raw).hexdigest(),chosen_deg=chosen,
+                midpoint_angles_deg=angles,threshold_um=200,pitch_um=500,rows=rows)
+
+
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--refine",action="store_true",help="Resample the strongest recorded change at three footprint widths")
@@ -189,10 +216,13 @@ if __name__=="__main__":
     parser.add_argument("--planes",action="store_true",help="Compare fitted planes with the refined median scan")
     parser.add_argument("--interleave",action="store_true",help="Check the fixed inspection window on unseen midpoints")
     parser.add_argument("--transfer",action="store_true",help="Apply the fixed center to all bushing sites")
+    parser.add_argument("--midpoint-screen",action="store_true",help="Check fixed directions against intermediate azimuths")
     args = parser.parse_args()
     root = Path("artifacts/beta/complex-workcell-001")
     data = Path("docs/physical_ai")
-    if args.transfer:
+    if args.midpoint_screen:
+        report = midpoint_screen(root,data)
+    elif args.transfer:
         report = transfer(root,data)
     elif args.refine or args.components or args.planes or args.interleave:
         report = refine(root,data,components=args.components,fit=args.planes,interleave=args.interleave)

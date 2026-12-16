@@ -1751,3 +1751,25 @@ def test_catalog_inverse_left_shortfall_replays_last_passing_float_and_neighbor(
             forwards = [drawing._solid_pin_bending(13.876,.01,101,end,200,limits=args[4],
                         support_stiffness_n_mm=pair)["full_span_load_screen"]["passes"] for end in ends]
             assert all(forwards)==passed and forwards[0]
+
+
+def test_offset_pin_center_mirror_end_load_and_invalid_positions():
+    from fractions import Fraction as F
+    span = F("149.95")
+    pair = (95000,85500)
+    def study(offset,supports=pair):
+        return drawing._offset_pin_screen(13.876,.01,101,200,(15,20.1133),span,offset,supports)
+    center = study(0)
+    reference = drawing._solid_pin_bending(13.876,.01,101,span,200,limits=(15,20.1133),support_stiffness_n_mm=pair)
+    assert center["peak_stress_mpa"]==reference["peak_bending_stress_mpa"]
+    assert center["peak_displacement_um"]==pytest.approx(reference["full_span_displacement"]["maximum_displacement_m_upper_bound"]*1e6)
+    left,right = study(-10),study(10,pair[::-1])
+    assert left["peak_displacement_um"]==pytest.approx(right["peak_displacement_um"])
+    assert left["peak_position_from_left_mm"]+right["peak_position_from_left_mm"]==pytest.approx(float(span))
+    assert left["reactions_left_right_n"]==right["reactions_left_right_n"][::-1]
+    end = study(float(span)/2)
+    assert end["peak_stress_mpa"]==0 and end["peak_displacement_um"]==pytest.approx(101000/pair[1])
+    with pytest.raises(ValueError,match="outside"):
+        study(75)
+    with pytest.raises(ValueError,match="offsets"):
+        drawing.check_collision_fit(None,20,13,pin_right_support_catalog=[90000],pin_load_offsets_mm=[1,1])
