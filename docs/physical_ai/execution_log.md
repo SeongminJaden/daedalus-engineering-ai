@@ -15107,3 +15107,18 @@ orientation error affects a nominal 314° inspection.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Single support replacement and inspection placement
+
+2026-12-16 KST. Keeping the left spring at 100,000 N/mm and the
+149.9 ±0.05 mm spacing requires 80,876.291 N/mm on the right
+(rounded up) at 101 N in the static model. Next account for
+supplier stiffness tolerance when specifying the replacement.
+
+Offline [job 400 placement study](pai-2-compression.md#inspection-placement)
+selects 314.45° for a ±0.25° sampling window. The smallest loss
+is 600.550 µm across six width and estimator combinations.
+Next test the selected window on interleaved angles without reselection.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

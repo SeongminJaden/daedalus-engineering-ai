@@ -1,4 +1,5 @@
 """Compare two depth estimators on the archived job 400 angular grid."""
+import argparse
 import hashlib
 import json
 import math
@@ -55,6 +56,35 @@ def summarize(raw, threshold=600):
                 samples_per_width=len(angles), threshold_um=threshold, rows=rows)
 
 
+def placement(raw, threshold=600):
+    """Maximize the minimum sampled loss over both estimators and all widths."""
+    data = json.loads(raw)
+    angles = data["angles_deg"]
+    if angles!=[312+i/20 for i in range(81)] or sorted(r["pitch_um"] for r in data["rows"])!=[250,500,1000]:
+        raise ValueError("Expected the complete job 400 refinement grid")
+    series = {(row["pitch_um"],label):row[key] for row in data["rows"]
+              for label,key in (("median","step_change_um"),("plane","plane_step_change_um"))}
+    if any(len(v)!=len(angles) or not all(map(math.isfinite,v)) for v in series.values()):
+        raise ValueError("Incomplete angular series")
+    lower = [min((-v[i],angle,width,label) for (width,label),v in series.items())
+             for i,angle in enumerate(angles)]
+    rows = []
+    for radius in (0,2,5,6,10):
+        windows = {i:min(lower[i-radius:i+radius+1]) for i in range(radius,len(angles)-radius)}
+        best = max(windows,key=lambda i:(windows[i][0],-abs(i-40)))
+        loss,angle,width,label = windows[best]
+        rows.append(dict(radius_deg=radius/20, nominal_min_um=windows[40][0],
+                         best_center_deg=angles[best], best_min_um=loss,
+                         limiting_angle_deg=angle, pitch_um=width, estimator=label,
+                         qualifying_centers=runs([angles[i] for i in windows],
+                                                [v[0]>=threshold for v in windows.values()])))
+    return dict(planes_sha256=hashlib.sha256(raw).hexdigest(),site=data["site"],
+                nominal_deg=314,threshold_um=threshold,rows=rows)
+
+
 if __name__=="__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--placement",action="store_true",help="Screen bounded angular placement errors")
+    run = placement if parser.parse_args().placement else summarize
     path = Path("docs/physical_ai/workcell-web-400-angle-planes.json")
-    print(json.dumps(summarize(path.read_bytes()),indent=2,allow_nan=False))
+    print(json.dumps(run(path.read_bytes()),indent=2,allow_nan=False))

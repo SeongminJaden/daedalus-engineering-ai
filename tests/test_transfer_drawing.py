@@ -1661,3 +1661,19 @@ def test_requested_force_margin_reselects_spacing_and_replays_at_target():
     assert not select(10000)["load_reserved_design"]["feasible"]
     with pytest.raises(ValueError,match="Pin load reserve"):
         select(-1)
+
+
+def test_installed_right_support_replacement_retains_left_and_replays_boundary():
+    from fractions import Fraction as F
+    args = (13.876,.01,101,200,(15,20.1133),F("149.9"),F(".05"))
+    right = drawing._installed_right_support_sizing(*args,(100000,50000))
+    k = right["minimum_right_stiffness_n_mm"]
+    assert right["feasible"] and k==pytest.approx(80876.29042499)
+    assert all(row["passes"] for row in right["endpoint_replay"])
+    assert right["next_lower_stiffness_n_mm"]==math.nextafter(k,0.)
+    weak = drawing._solid_pin_bending(args[0],args[1],args[2],F("149.95"),args[3],limits=args[4],
+                                      support_stiffness_n_mm=(100000,right["next_lower_stiffness_n_mm"]))
+    assert not weak["full_span_load_screen"]["passes"]
+    assert drawing._installed_right_support_sizing(*args,(1,50000))["status"]=="infeasible_with_rigid_right_support"
+    zero = drawing._installed_right_support_sizing(13.876,.01,0,200,(0,0),F("149.9"),F(".05"),(1,50000))
+    assert zero["feasible"] and zero["minimum_right_stiffness_n_mm"] is None

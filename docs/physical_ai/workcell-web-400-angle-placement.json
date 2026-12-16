@@ -1,0 +1,76 @@
+{
+  "planes_sha256": "05b11d93cebc59e5a8f54ecc6d70d24fc52b155fdeb893e51fc6b82a3d56e999",
+  "site": "bushing-3-1",
+  "nominal_deg": 314,
+  "threshold_um": 600,
+  "rows": [
+    {
+      "radius_deg": 0.0,
+      "nominal_min_um": 593.7286580602859,
+      "best_center_deg": 314.45,
+      "best_min_um": 603.8265858636578,
+      "limiting_angle_deg": 314.45,
+      "pitch_um": 1000,
+      "estimator": "plane",
+      "qualifying_centers": [
+        {
+          "first_deg": 314.2,
+          "last_deg": 314.7,
+          "samples": 11
+        }
+      ]
+    },
+    {
+      "radius_deg": 0.1,
+      "nominal_min_um": 588.9615993884263,
+      "best_center_deg": 314.45,
+      "best_min_um": 603.2259613898532,
+      "limiting_angle_deg": 314.35,
+      "pitch_um": 1000,
+      "estimator": "plane",
+      "qualifying_centers": [
+        {
+          "first_deg": 314.3,
+          "last_deg": 314.6,
+          "samples": 7
+        }
+      ]
+    },
+    {
+      "radius_deg": 0.25,
+      "nominal_min_um": 580.1964554389087,
+      "best_center_deg": 314.45,
+      "best_min_um": 600.5499125132019,
+      "limiting_angle_deg": 314.2,
+      "pitch_um": 1000,
+      "estimator": "plane",
+      "qualifying_centers": [
+        {
+          "first_deg": 314.45,
+          "last_deg": 314.45,
+          "samples": 1
+        }
+      ]
+    },
+    {
+      "radius_deg": 0.3,
+      "nominal_min_um": 576.8611027293673,
+      "best_center_deg": 314.45,
+      "best_min_um": 599.19007792098,
+      "limiting_angle_deg": 314.15,
+      "pitch_um": 1000,
+      "estimator": "plane",
+      "qualifying_centers": []
+    },
+    {
+      "radius_deg": 0.5,
+      "nominal_min_um": 561.6245279895793,
+      "best_center_deg": 314.45,
+      "best_min_um": 591.4555666500974,
+      "limiting_angle_deg": 313.95,
+      "pitch_um": 1000,
+      "estimator": "plane",
+      "qualifying_centers": []
+    }
+  ]
+}

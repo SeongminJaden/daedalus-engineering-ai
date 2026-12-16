@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Inspection placement
+
+Where should an overhead inspection sample the step on `bushing-3-1`
+to reproduce the observed loss? Rotate both sampling centers together
+about the source datum. Keep the overhead rays and square footprints
+fixed in orientation. This models an error in locating the inspection
+points around the bushing. Camera tilt and sensor noise remain untested.
+
+For each candidate angle, take the smallest loss across both depth
+estimators, all three widths and all sampled offsets within the specified
+radius. Exclude windows extending beyond 312° to 316°. Select the center
+with the largest minimum. The 0.05° grid gives the same optimum, 314.45°,
+at every tested radius.
+
+| Radius (°) | Minimum at 314° (µm) | Minimum at 314.45° (µm) | Centers reaching 600 µm |
+| ---: | ---: | ---: | ---: |
+| 0 | 593.729 | 603.827 | 11 |
+| 0.10 | 588.962 | 603.226 | 7 |
+| 0.25 | 580.196 | 600.550 | 1 |
+| 0.30 | 576.861 | 599.190 | 0 |
+| 0.50 | 561.625 | 591.456 | 0 |
+
+At ±0.25°, the 1 mm plane fit at 314.20° limits the margin to
+0.550 µm. The 600 µm threshold is illustrative. This result describes
+the sampled grid only. The same data selected and evaluated the center.
+Run `python -m scripts.compare_step_thresholds --placement` to reproduce
+the [window minima](workcell-web-400-angle-placement.json).
+
 ### Angular disagreement
 
 Flag a sample when the decoded step loses at least 600 µm relative

@@ -3654,3 +3654,27 @@ def test_step_threshold_boundary_ties_and_reversed_disagreement():
     assert compare([0],[600],[600],600)["example_threshold_um"] is None
     with np.testing.assert_raises(ValueError):
         compare([0,1],[600],[599,600],600)
+
+
+def test_angular_placement_uses_every_estimator_and_complete_windows():
+    import json
+    from scripts.compare_step_thresholds import placement
+
+    raw = (REFERENCE.parent/"workcell-web-400-angle-planes.json").read_bytes()
+    result = placement(raw)
+    assert result==json.loads((REFERENCE.parent/"workcell-web-400-angle-placement.json").read_text())
+    data = json.loads(raw)
+    angles = np.array(data["angles_deg"])
+    losses = -np.array([r[k] for r in data["rows"] for k in ("step_change_um","plane_step_change_um")])
+    for row in result["rows"]:
+        radius = round(row["radius_deg"]*20)
+        values = np.lib.stride_tricks.sliding_window_view(losses,2*radius+1,axis=1).min(axis=(0,2))
+        assert values[40-radius]==row["nominal_min_um"]
+        assert values.max()==row["best_min_um"]
+        assert angles[radius+values.argmax()]==row["best_center_deg"]==314.45
+        assert sum(r["samples"] for r in row["qualifying_centers"])==np.count_nonzero(values>=600)
+    assert result["rows"][2]["qualifying_centers"]==[dict(first_deg=314.45,last_deg=314.45,samples=1)]
+    assert not result["rows"][3]["qualifying_centers"]
+    data["rows"][0]["step_change_um"].pop()
+    with np.testing.assert_raises(ValueError):
+        placement(json.dumps(data).encode())

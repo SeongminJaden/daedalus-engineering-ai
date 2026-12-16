@@ -1257,7 +1257,7 @@ def _diameter_grid_repair(side,nominal,tolerance,step,residuals,cos_pin,*,regist
     return result
 
 
-def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,size_span=False,span_drawing=None,support_stiffness_n_mm=None,size_support=False):
+def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,size_span=False,span_drawing=None,support_stiffness_n_mm=None,size_support=False,size_right=False):
     """Simply supported solid round pin under a transverse midspan point load."""
     from fractions import Fraction
 
@@ -1309,6 +1309,26 @@ def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,si
                     return failed
 
                 safe,next_load = _last_passing_float(lambda f: not violations(f),math.inf)
+                if size_right:
+                    fixed_left = ends_m[0]
+                    def right_passes(k):
+                        settlement = force/(2*1000*Fraction(k)) if k else 0
+                        return _span_displacement(fixed_left,settlement,beam_m,span,limit_m,verdict_only=True)
+                    sizing = dict(minimum_right_stiffness_n_mm=None,fixed_left_stiffness_n_mm=left)
+                    if not force:
+                        sizing["status"] = "any_positive_stiffness_zero_load"
+                    elif force*stress_per_n>Fraction(limits[0]):
+                        sizing["status"] = "stress_exceeds_limit"
+                    elif not right_passes(None):
+                        sizing["status"] = "infeasible_with_rigid_right_support"
+                    else:
+                        weaker,minimum = _last_passing_float(lambda k: not right_passes(k),math.inf)
+                        if math.isfinite(minimum):
+                            sizing.update(status="feasible",minimum_right_stiffness_n_mm=minimum,
+                                          next_lower_stiffness_n_mm=weaker)
+                        else:
+                            sizing["status"] = "no_finite_representable_stiffness"
+                    result["right_support_sizing"] = sizing
                 failed = violations(load)
                 result["full_span_load_screen"] = dict(
                     allowable_load_n=safe,passes=not failed,violations=failed,
@@ -1522,6 +1542,21 @@ def _installed_support_sizing(pin,ptol,force,young,limits,nominal,tolerance):
         installed["whole_span_endpoint_screens"] = [row["full_span_load_screen"] for row in rows]
         installed["feasible"] = all(row["full_span_load_screen"]["passes"] for row in rows)
     return installed
+
+
+def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,tolerance,supports):
+    ends = (nominal-tolerance,nominal+tolerance)
+    upper = _solid_pin_bending(pin,ptol,force,ends[1],young,limits=limits,support_stiffness_n_mm=supports,size_right=True)
+    result = dict(upper["right_support_sizing"],nominal_span_mm=float(nominal),qualification_load_n=force,feasible=False)
+    if result["status"] in ("feasible","any_positive_stiffness_zero_load"):
+        right = result["minimum_right_stiffness_n_mm"] or supports[1]
+        result["endpoint_replay"] = []
+        for span in ends:
+            row = _solid_pin_bending(pin,ptol,force,span,young,limits=limits,support_stiffness_n_mm=(supports[0],right))
+            result["endpoint_replay"].append(dict(installed_span_mm=float(span),passes=row["full_span_load_screen"]["passes"],
+                                                  peak=row["full_span_displacement"]))
+        result["feasible"] = all(row["passes"] for row in result["endpoint_replay"])
+    return result
 
 
 def _requested_reserve_design(repairs,beam,pivots,reserve,ptol,loading,limits,supports,span_drawing,extra_load=None):
@@ -2138,7 +2173,13 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                     bending["load_reserved_support_design"] = _installed_support_sizing(
                                         baseline["nominal_pin_mm"],ptol,bending["load_reserved_design"]["qualification_load_n"],
                                         pin_bending[2],pin_bending_limits,nominal,Fraction(str(pin_span_drawing_mm[1])))
+                                    bending["load_reserved_right_support_design"] = _installed_right_support_sizing(
+                                        baseline["nominal_pin_mm"],ptol,bending["load_reserved_design"]["qualification_load_n"],
+                                        pin_bending[2],pin_bending_limits,nominal,Fraction(str(pin_span_drawing_mm[1])),
+                                        pin_support_stiffness_n_mm)
                                 else:
+                                    bending["load_reserved_right_support_design"] = dict(
+                                        feasible=False,status="no_baseline_design",rejection_reasons=baseline["rejection_reasons"])
                                     bending["load_reserved_support_design"] = dict(
                                         feasible=False,status="no_baseline_design",rejection_reasons=baseline["rejection_reasons"])
                 report["diameter_fit"]["shop_repair"]["solid_pin_bending"] = bending
