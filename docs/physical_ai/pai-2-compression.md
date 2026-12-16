@@ -4883,6 +4883,21 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Two-stop location
+
+Does a centered insertion check predict fit when the fixture locates the bushing by its flange? We used the 3,072-triangle source from job 415 and generated four local variants with identical bore and entry geometry. Two perpendicular planes touch the source flange. At each orientation we held yaw fixed and translated each variant into contact with both planes. Along each plane normal, the displacement equals the difference between the maximum projected source and variant vertex coordinates. We projected the translated triangles onto XZ and subtracted the 9,980 µm pin radius from the minimum distance to the original pin axis over the full stroke.
+
+| Triangles | Flange samples per ring | Maximum translation (µm) | Minimum radial gap (µm) | Interfering orientations out of 256 |
+|---:|---:|---:|---:|---:|
+| 2,048 | 64 | 46.021 | −29.049 | 64 |
+| 2,512 | 93 | 46.024 | −29.027 | 52 |
+| 2,816 | 112 | 45.983 | −28.982 | 16 |
+| 2,304 | 128 | 0 | +16.958 | 0 |
+
+The 2,048-triangle model passed the centered check. Locating it against the stops shifted the bore farther than the available clearance. Restoring just the two flange rings retained the source clearance with 25% fewer triangles than the source. For this fixture, preserve the locating surfaces together with the bore.
+
+The counts describe a uniform grid at 1.40625° intervals. They do not estimate failure probabilities. The rigid model excludes compliance, friction and manufacturing variation. These are offline controls with no new service output or hardware measurements. Run `python -m scripts.check_bushing_locators` to reproduce the [orientation traces](bushing-web-415-locators.json).
+
 ### Selective ring reduction
 
 Keep all 128 vertices on each of the four rings defining the bore

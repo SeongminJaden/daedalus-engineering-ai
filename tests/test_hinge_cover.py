@@ -4226,3 +4226,29 @@ def test_selective_rings_keep_original_bore_and_entry_faces():
     assert bore_faces(source)==bore_faces(reduced)
     with np.testing.assert_raises(ValueError):
         selective_mesh(source,[0,2,2,4])
+
+
+def test_two_stop_location_cross_checks_bore_facets_and_flange_restoration():
+    import json
+    from scripts.check_bushing_locators import compare
+
+    data = REFERENCE.parent
+    report = compare(data)
+    assert report==json.loads((data/"bushing-web-415-locators.json").read_text())
+    assert [r["interferences"] for r in report["rows"]]==[64,52,16,0]
+    source = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    rings = (source.vertices.reshape(128,12,3)[:,:,[0,2]]-report["axis_xz_m"])*1e6
+    flange,bore = rings[:,2],rings[:,10]
+    edges = np.roll(bore,-1,axis=0)-bore
+    normals = np.column_stack((edges[:,1],-edges[:,0]))
+    normals /= np.linalg.norm(normals,axis=1)[:,None]
+    normals *= np.sign((bore*normals).sum(axis=1))[:,None]
+    first,*_,fixed = report["rows"]
+    assert first["faces"]==2048 and fixed["faces"]==2304
+    for angle,gap in zip(report["angles_deg"],first["clearance_um"],strict=True):
+        t = np.deg2rad(angle)
+        basis = np.array([[np.cos(t),np.sin(t)],[-np.sin(t),np.cos(t)]])
+        shift = np.linalg.solve(basis,(basis@flange.T).max(axis=1)-(basis@flange[::2].T).max(axis=1))
+        expected = ((bore+shift)*normals).sum(axis=1).min()-9980
+        assert abs(gap-expected)<1e-6
+    assert fixed["max_shift_um"]==0 and min(fixed["clearance_um"])>16.95

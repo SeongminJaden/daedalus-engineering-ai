@@ -15388,3 +15388,11 @@ Next evaluate the effect on external radial contact in a locating
 fixture. Chrome unavailable. WEB guide, replies and fixes unchecked.
 No new organizer email found. Last observed 13 pending reports and
 43 credits. No upload, report or credit use.
+
+### Shared refinement budget and flange location
+
+2026-12-16 KST. The static support selector rejected 94,000 N/mm at 101.027775 N without spending the shared budget. For 95,000 N/mm, two splits verified overload and four narrowed the bracket to within 0.00001 N. A budget of two leaves precision unresolved. Six focused suites passed (570 tests). Next, check selection stability across catalog orderings.
+
+Offline [two-stop location](pai-2-compression.md#two-stop-location) on the job 415 source found interference in 64/256 orientations at 2,048 triangles and 0/256 at 2,304 with full flange rings. Next, verify the latter after GLB serialization against the 30 entry cases, sixteen steps and locator sweep.
+
+Chrome access was unavailable. WEB guide updates, issue replies and fixes remain unchecked. No new organizer email found. Last observed 13 pending reports and 43 credits. No upload, report or credit use.

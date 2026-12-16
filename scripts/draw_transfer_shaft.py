@@ -1701,13 +1701,13 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
             upper_load_n=math.nextafter(ceiling,math.inf) if Fraction(ceiling)<high else ceiling,
             upper_constraint="stress" if high==allowable_stress else "displacement",
             upper_witness_offset_mm=0. if high==allowable_stress else float(observed["load_offset_mm"]))
-    def refine_capacity(total_budget):
+    def refine_capacity(total_budget,purpose=None):
         nonlocal used,observed
         capacity = capacity_bounds()
         while certified is not None and used<total_budget:
             low,high = Fraction(capacity["safe_load_n"]),Fraction(capacity["upper_load_n"])
-            needs_overload = overload_demand is not None and low<overload_demand<=high
-            needs_width = width_target is not None and high-low>Fraction(width_target)
+            needs_overload = purpose!="capacity_precision" and overload_demand is not None and low<overload_demand<=high
+            needs_width = purpose!="overload_refinement" and width_target is not None and high-low>Fraction(width_target)
             if not (needs_overload or needs_width):
                 break
             left,right = max(leaf_upper,key=leaf_upper.get)
@@ -1737,15 +1737,15 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
                 bisections_used=used,unresolved_intervals=len(pending),
                 status="witnessed_violation" if not witness["passes"] else "inconclusive" if pending else "bounded_pass")
     if precision_callbacks is not None and (width_target is not None or overload_demand is not None):
-        def resume(additional):
+        def resume(additional,purpose):
             previous = result["bisections_used"]
             if force:
-                bounds = refine_capacity(previous+additional)
+                bounds = refine_capacity(previous+additional,purpose)
                 if width_target is not None:
                     bounds.update(_capacity_width(bounds,width_target))
                 result.update(capacity_bounds=bounds,bisections_used=used,refinement_budget=previous+additional)
             else:
-                unit_resume(additional)
+                unit_resume(additional,purpose)
                 result.update(capacity_bounds=unit["capacity_bounds"],bisections_used=unit["bisections_used"],
                               refinement_budget=previous+additional)
             return result["bisections_used"]-previous
@@ -1849,7 +1849,9 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                         callbacks[index] = deferred[0]
                     return report
                 searches = [search(i,refine_budget if shared_budget is None else 0) for i in range(len(ends))]
-                if shared_budget is not None and not have_verified and not any(
+                overload_impossible = overload_demand is not None and any(
+                    Fraction(item["capacity_bounds"]["upper_load_n"])<overload_demand for item in searches)
+                if shared_budget is not None and not have_verified and not overload_impossible and not any(
                         item["status"]=="witnessed_violation" for item in searches):
                     for i,item in enumerate(searches):
                         if remaining_budget and item["status"]=="inconclusive":
@@ -1861,23 +1863,35 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                                                     purpose="qualification"))
                             if searches[i]["status"]=="witnessed_violation":
                                 break
-                    if (width_target is not None or overload_demand is not None) and all(item["status"]=="bounded_pass" for item in searches):
-                        for i in sorted(range(len(ends)),key=lambda i: searches[i]["capacity_bounds"]["safe_load_n"]):
-                            grade_low = min(item["capacity_bounds"]["safe_load_n"] for item in searches)
-                            grade_high = min(item["capacity_bounds"]["upper_load_n"] for item in searches)
-                            needs_overload = overload_demand is not None and Fraction(grade_low)<overload_demand<=Fraction(grade_high)
-                            needs_width = width_target is not None and Fraction(grade_high)-Fraction(grade_low)>Fraction(width_target)
-                            if not (needs_overload or needs_width):
-                                break
-                            item = searches[i]
-                            budget = min(remaining_budget,refine_budget-item["bisections_used"]) if refine_budget else remaining_budget
-                            bounds = item["capacity_bounds"]
-                            endpoint_ambiguous = needs_overload and Fraction(bounds["safe_load_n"])<overload_demand<=Fraction(bounds["upper_load_n"])
-                            if budget and (endpoint_ambiguous or (needs_width and bounds.get("width_status")=="unresolved")):
-                                used = callbacks[i](budget)
+                    if all(item["status"]=="bounded_pass" for item in searches):
+                        def spend(i,purpose):
+                            nonlocal remaining_budget
+                            prior = searches[i]["bisections_used"]
+                            budget = min(remaining_budget,refine_budget-prior) if refine_budget else remaining_budget
+                            if budget:
+                                used = callbacks[i](budget,purpose)
                                 remaining_budget -= used
-                                allocations.append(dict(nominal_n_mm=rating,installed_span_mm=float(ends[i]),bisections=used,
-                                                        purpose="overload_refinement" if endpoint_ambiguous else "capacity_precision"))
+                                allocations.append(dict(nominal_n_mm=rating,installed_span_mm=float(ends[i]),
+                                                        bisections=used,purpose=purpose))
+                        ordered = sorted(range(len(ends)),key=lambda i: searches[i]["capacity_bounds"]["safe_load_n"])
+                        if overload_demand is not None:
+                            for i in ordered:
+                                bounds = searches[i]["capacity_bounds"]
+                                if Fraction(bounds["safe_load_n"])<overload_demand:
+                                    if overload_demand<=Fraction(bounds["upper_load_n"]):
+                                        spend(i,"overload_refinement")
+                                    if Fraction(searches[i]["capacity_bounds"]["safe_load_n"])<overload_demand:
+                                        break
+                        overload_verified = overload_demand is None or all(
+                            Fraction(item["capacity_bounds"]["safe_load_n"])>=overload_demand for item in searches)
+                        if overload_verified and width_target is not None:
+                            for i in ordered:
+                                grade_low = min(item["capacity_bounds"]["safe_load_n"] for item in searches)
+                                grade_high = min(item["capacity_bounds"]["upper_load_n"] for item in searches)
+                                if Fraction(grade_high)-Fraction(grade_low)<=Fraction(width_target):
+                                    break
+                                if searches[i]["capacity_bounds"]["width_status"]=="unresolved":
+                                    spend(i,"capacity_precision")
                 have_verified |= all(item["status"]=="bounded_pass" and
                                      (overload_demand is None or Fraction(item["capacity_bounds"]["safe_load_n"])>=overload_demand)
                                      for item in searches)

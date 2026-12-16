@@ -1985,3 +1985,24 @@ def test_shared_overload_refinement_resolves_ambiguous_demand_within_budget():
         assert all(row["purpose"]=="overload_refinement" and row["nominal_n_mm"]==95000 for row in summary["allocations"])
         bounds = cat["candidates"][-1]["range_capacity_bounds"]
         assert (F(bounds["safe_load_n"])>=F("101.027775"))==verified
+
+
+def test_shared_overload_plus_width_prioritizes_grade_selection_then_precision():
+    from fractions import Fraction as F
+    def run(budget):
+        return drawing._installed_right_support_sizing(13.876,.01,101,200,(15,20.10971),F("149.9"),F(".05"),
+            (100000,50000),shortfall=.05,catalog=[94000,95000,96000],left_shortfall=.05,search_range=10,
+            range_margin_um=.01,overload_factor=1.000275,shared_budget=budget,width_target=.00001)["catalog"]
+    for budget,precision in ((2,0),(4,2),(8,4)):
+        cat = run(budget)
+        failed,chosen,_ = cat["candidates"]
+        assert failed["nominal_n_mm"]==94000 and all(x["status"]=="bounded_pass" for x in failed["load_position_search"])
+        assert failed["overload_screen"]["status"]=="failed"
+        assert cat["overload_selection"]["lowest_verified_nominal_n_mm"]==95000
+        summary = cat["load_range_selection"]["shared_refinement"]
+        expected = [(95000,"overload_refinement",2)]
+        if precision:
+            expected.append((95000,"capacity_precision",precision))
+        assert [(r["nominal_n_mm"],r["purpose"],r["bisections"]) for r in summary["allocations"]]==expected
+        assert summary["remaining"]==budget-2-precision
+        assert (chosen["range_capacity_bounds"]["width_status"]=="achieved")== (budget==8)

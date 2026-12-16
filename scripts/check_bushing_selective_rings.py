@@ -11,12 +11,13 @@ from scripts.measure_bushing_entry_depth import entry_bracket
 from scripts.scan_step_angles import measure_steps
 
 
-def selective_mesh(source,exterior):
+def selective_mesh(source,exterior,*,retain_flange=False):
     """Stitch consecutive rings in angular order using the original seam."""
     full = list(range(128))
     if not exterior or exterior[0]!=0 or sorted(set(exterior))!=exterior or exterior[-1]>=128:
         raise ValueError("Expected increasing meridian indices starting at zero")
-    rings = [full if i in (0,9,10,11) else exterior for i in range(12)]
+    fixed = (0,2,3,9,10,11) if retain_flange else (0,9,10,11)
+    rings = [full if i in fixed else exterior for i in range(12)]
     faces = []
     for k,first in enumerate(rings):
         other = (k+1)%12
@@ -33,7 +34,7 @@ def selective_mesh(source,exterior):
                 faces.append((right,left,12*(b[j]%128)+other))
     mesh = trimesh.Trimesh(source.vertices.copy(),faces,process=False)
     mesh.remove_unreferenced_vertices()
-    if not mesh.is_volume or mesh.euler_number!=0 or len(mesh.faces)!=1024+16*len(exterior):
+    if not mesh.is_volume or mesh.euler_number!=0 or len(mesh.faces)!=2*sum(map(len,rings)):
         raise ValueError("Invalid stitched bushing")
     return mesh
 
