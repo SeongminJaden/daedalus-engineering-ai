@@ -4085,3 +4085,27 @@ def test_step_and_full_depth_fit_require_different_geometry():
                               .0005,256,report["angles_deg"])
     assert max(abs(changes))==rows[-1]["max_abs_step_error_um"]==0
     assert report==json.loads((data/"bushing-web-415-step-counts.json").read_text())
+
+
+def test_bushing_axis_budget_matches_independent_bore_half_planes():
+    import json
+    from scripts.check_bushing_axis_budget import compare
+
+    data = REFERENCE.parent
+    report = compare(data)
+    assert report==json.loads((data/"bushing-web-415-axis-budget.json").read_text())
+    mesh = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    bore = (mesh.vertices.reshape(128,12,3)[:,10,[0,2]]-report["axis_xz_m"])*1e6
+    for label,stride,expected in (("source",1,12011),("profile",2,5631)):
+        ring = bore[::stride]
+        edges = np.roll(ring,-1,axis=0)-ring
+        normals = np.column_stack((edges[:,1],-edges[:,0]))
+        normals /= np.linalg.norm(normals,axis=1)[:,None]
+        slack = abs((normals*ring).sum(axis=1))-report["pin_radius_um"]
+        support = abs(normals).sum(axis=1)
+        row = report[label]
+        assert abs(min(slack)-row["radial_contact_um"])<1e-7
+        assert row["square_half_width_nm"]==expected==int(min(slack/support)*1000)
+        assert row["remaining_um"]>0>row["next_nm_gap_um"]
+        for half,key in ((5,"five_um_gap"),(6,"six_um_gap")):
+            assert abs(min(slack-half*support)-row[key])<1e-7

@@ -15311,3 +15311,18 @@ much transverse pin misalignment that profile tolerates.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Refined capacity bounds and two-axis alignment
+
+2026-12-16 KST. For the 90,000 N/mm grade without extra reserve,
+two splits raise the safe lower bound to 100.999976068 N. Four
+reach 101.000029557 N. Next allow a user-specified target width
+for the capacity interval even after the nominal load passes.
+
+The offline [pin alignment study](pai-2-compression.md#pin-alignment-budget)
+finds a 5.631 µm passing half-width for the local 1,534-face profile
+versus 12.011 µm for the source. Next evaluate the minimum profile
+size that retains ±6 µm of position tolerance on both axes.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

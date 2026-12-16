@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Pin alignment budget
+
+Keep the 19.96 mm pin parallel to the bore. Allow independent X and Z
+offsets from the original axis on the [first clear profile](#step-and-bore-fit).
+For a square of possible centers, subtract the pin radius from the
+minimum distance between the square and all projected mesh triangles.
+The search box lies inside the open bore. For these disjoint polygons,
+check both triangle vertices against the square and square corners
+against the triangles. Search half-widths in 1 nm increments by bisection.
+
+| Geometry | Centered clearance (µm) | Largest passing half-width (µm) | Gap at ±5 µm | Gap at ±6 µm |
+| --- | ---: | ---: | ---: | ---: |
+| Source, 3,072 faces | 16.958 | 12.011 | +9.912 µm | +8.498 µm |
+| Local profile, 1,534 faces | 7.928 | 5.631 | +0.891 µm | −0.521 µm |
+
+At ±6 µm per axis the reduced mesh admits the nominal center but
+blocks part of the allowed placement region. A second calculation
+uses the inward distances to all bore facets to verify both limits.
+The increment describes numerical resolution. The model excludes
+pin tilt, radius tolerance and elastic deformation.
+
+Run `python -m scripts.check_bushing_axis_budget` to reproduce the
+[contact brackets](bushing-web-415-axis-budget.json) from the frozen
+job 415 input and its local reduction.
+
 ### Step and bore fit
 
 Require positive radial clearance for a 19.96 mm cylindrical pin

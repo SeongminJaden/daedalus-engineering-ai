@@ -1637,8 +1637,13 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
     from collections import deque
     pending = deque()
     limiting = None
-    def record(left,right,error,first,last):
-        nonlocal limiting
+    leaf_upper = {}
+    observed = max(samples+[evaluate(witness["load_offset_mm"],limits,bound=True)],key=lambda row:row["lower_um"])
+    def record(left,right,error,first,last,parent_upper=None):
+        nonlocal limiting,observed
+        upper = max(first["upper_um"],last["upper_um"])+error
+        leaf_upper[left,right] = min(upper,parent_upper) if parent_upper is not None else upper
+        observed = max((observed,first,last),key=lambda row:row["lower_um"])
         if not(first["passes"] and last["passes"]):
             pending.append((left,right,error))
             return
@@ -1663,8 +1668,9 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
             witness = trial
         threshold = (limits[0],Fraction(limits[1])-error/4)
         first,mid,last = [evaluate(x,threshold,bound=True) for x in (left,middle,right)]
-        record(left,middle,error/4,first,mid)
-        record(middle,right,error/4,mid,last)
+        parent_upper = leaf_upper.pop((left,right))
+        record(left,middle,error/4,first,mid,parent_upper)
+        record(middle,right,error/4,mid,last,parent_upper)
     certified = None
     if witness["passes"] and not pending:
         margin,left,right,error = limiting
@@ -1674,11 +1680,9 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
         certified = dict(lower_bound_um=rounded,interval_mm=[float(left),float(right)],
                          interpolation_allowance_um=float(error))
     if force:
-        upper_peak = max(sample["upper_um"] for sample in samples)+error_um
+        upper_peak = max(leaf_upper.values())
         if certified is not None:
             upper_peak = min(upper_peak,Fraction(limits[1])-Fraction(certified["lower_bound_um"]))
-        trial = evaluate(witness["load_offset_mm"],limits,bound=True)
-        observed = max([*samples,trial],key=lambda row:row["lower_um"])
         allowable_stress = Fraction(limits[0])*8*inertia/(span*(Fraction(pin)-Fraction(ptol)))
         displacement_limit = Fraction(limits[1])*Fraction(force)
         low = min(allowable_stress,displacement_limit/upper_peak)

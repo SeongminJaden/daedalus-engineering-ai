@@ -1899,3 +1899,21 @@ def test_continuous_load_capacity_bounds_replay_lower_and_violate_above_upper():
         assert not drawing._offset_pin_screen(pin,.01,above,200,limits,end,bound["upper_witness_offset_mm"],supports)["passes"]
     zero = drawing._pin_load_position_search(pin,.01,0,200,(15,20),end,10,supports)
     assert zero["capacity_bounds"]["safe_load_n"]>0
+
+
+def test_active_leaves_tighten_capacity_before_binary_pass_verdict():
+    from fractions import Fraction as F
+    args = (13.876,.01,101,200,(15,20.10971),F("149.95"),10,(95000,85500))
+    reports = [drawing._pin_load_position_search(*args,refine_budget=n) for n in range(5)]
+    bounds = [row["capacity_bounds"] for row in reports]
+    for coarse,fine in zip(bounds,bounds[1:]):
+        assert coarse["safe_load_n"]<=fine["safe_load_n"]<=fine["upper_load_n"]<=coarse["upper_load_n"]
+    assert bounds[0]["safe_load_n"]<bounds[2]["safe_load_n"]<101<bounds[2]["upper_load_n"]
+    assert reports[2]["status"]=="inconclusive"
+    assert reports[4]["status"]=="bounded_pass" and bounds[4]["safe_load_n"]>=101
+    end,_,springs = args[-3:]
+    for bound in bounds:
+        for offset in (-10,-.08,0,.05,.12,10):
+            assert drawing._offset_pin_screen(args[0],args[1],bound["safe_load_n"],args[3],args[4],end,offset,springs)["passes"]
+        above = math.nextafter(bound["upper_load_n"],math.inf)
+        assert not drawing._offset_pin_screen(args[0],args[1],above,args[3],args[4],end,bound["upper_witness_offset_mm"],springs)["passes"]

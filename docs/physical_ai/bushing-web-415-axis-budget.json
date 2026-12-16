@@ -1,0 +1,26 @@
+{
+  "fit_sha256": "9e7abd2447f1d6776ac60933a91c2555ba8d4ae84e108c4b9d504caea5292449",
+  "axis_xz_m": [
+    0.8,
+    -0.55
+  ],
+  "pin_radius_um": 9980.0,
+  "source": {
+    "triangles": 3072,
+    "radial_contact_um": 16.95787914000175,
+    "square_half_width_nm": 12011,
+    "remaining_um": 0.00017287381888309028,
+    "next_nm_gap_um": -0.0012409131977619836,
+    "five_um_gap": 9.912233649145492,
+    "six_um_gap": 8.498446632267587
+  },
+  "profile": {
+    "triangles": 1534,
+    "radial_contact_um": 7.928220962676278,
+    "square_half_width_nm": 5631,
+    "remaining_um": 4.269784767529927e-06,
+    "next_nm_gap_um": -0.001408235808412428,
+    "five_um_gap": 0.8912952999016852,
+    "six_um_gap": -0.5212102945788502
+  }
+}
