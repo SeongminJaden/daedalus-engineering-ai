@@ -2996,3 +2996,22 @@ def test_launch_decision_changes_with_one_binary32_step_but_control_survives():
     gaps = np.array([r["original_um"]]+[row["gaps_um"] for row in cases.values()])
     assert (gaps>=100).sum(axis=0).tolist()==[18,10,0]
     assert gaps[:,2].max()<99.85
+
+
+def test_rigid_bushing_translation_changes_five_degree_decision_at_four_steps():
+    import json
+
+    data = REFERENCE.parent
+    local = json.loads((data/"workcell-web-400-launch-precision.json").read_text())
+    rigid = json.loads((data/"workcell-web-400-rigid-precision.json").read_text())
+    assert rigid["inputs"] == local["inputs"]
+    assert rigid["target"] == "bushing-3-4"
+    assert rigid["corner_count"] == 3*rigid["faces"] == 2874
+    assert rigid["original_um"] == local["original_um"]
+    for a,b in zip(rigid["perturbations"],local["perturbations"],strict=True):
+        assert a["steps"] == b["steps"] and a["delta_nm"] == b["delta_nm"]
+        assert np.array_equal(np.array(a["gaps_um"])>=100,np.array(b["gaps_um"])>=100)
+    sweep = np.array(rigid["downward_um"])
+    assert sweep[0].tolist() == rigid["original_um"]
+    assert np.all(np.diff(sweep,axis=0)>0)
+    assert (sweep[:,2]>=100).tolist() == [False]*4+[True]*2

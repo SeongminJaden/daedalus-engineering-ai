@@ -14731,3 +14731,19 @@ Next, check whether a coherent shift of the full bushing yields
 the same conclusion. WEB guide checked. Sign-in prevents refreshing
 the last observed 13 pending reports and 43 credits. No upload,
 report or credit use.
+
+### Minimum revision limits and rigid bushing placement
+
+2026-12-16 KST. The static drawing comparison at ±0.05 mm datum
+grade requires a combined 0.02 mm increase over 0.08/0.08 mm
+revision caps. The verified 0.10/0.08 and 0.09/0.09 mm options
+give 3.010 and 3.030 mm service gaps respectively.
+
+The [job 400 rigid replay](pai-2-compression.md#rigid-bushing-translation)
+reproduced every local decision across 27 offsets. At +5° the first
+passing downward sample took four steps. Next compare matched source
+and decoded placements to separate common alignment sensitivity from
+a differential gap change. Chrome access unavailable in this chat.
+Guide changes, replies, jobs and balance remain unverified since the
+last observation of 13 pending reports and 43 credits. Offline only.
+No submission or credit use.

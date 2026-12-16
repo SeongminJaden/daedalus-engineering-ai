@@ -734,6 +734,38 @@ def _grade_alternatives(rows,verify,reserve,revision_caps=None):
             capped = dict(datum_grade_mm=rejected["datum_grade_mm"],bracket_cap_mm=revision_caps[0],channel_cap_mm=revision_caps[1])
             _compare_revisions(row,capped,permitted,permitted,verify,reserve)
             capped["feasible"] = "recovery_objectives" in capped
+            if not capped["feasible"]:
+                relief = dict(feasible=False,minimum_total_increase_mm=None,options=[])
+                capped["cap_relaxation"] = relief
+                if "recovery_objectives" in rejected:
+                    best,picks = None,[]
+                    grade = rejected["datum_grade_mm"]
+                    for alt in rows:
+                        other_s,other_c = alt["shop_tolerance_mm"],alt["common_channel_tolerance_mm"]
+                        if other_s>s or other_c>c or (other_s,other_c)==(s,c):
+                            continue
+                        cap = alt["grid_origin_sizing"]
+                        if not cap["feasible"] or cap["maximum_total_datum_tolerance_mm"]<grade:
+                            continue
+                        excess_s = max(0,lo_s-Fraction(str(other_s)))
+                        excess_c = max(0,lo_c-Fraction(str(other_c)))
+                        cost = excess_s+excess_c
+                        if best is None or cost<best:
+                            best,picks = cost,[]
+                        if cost==best:
+                            picks.append((other_s,other_c,excess_s,excess_c))
+                    def upper_cap(value):
+                        cap = float(value)
+                        return math.nextafter(cap,math.inf) if Fraction(str(cap))<value else cap
+                    for other_s,other_c,incr_s,incr_c in picks:
+                        evidence = verify(other_s,other_c,grade)
+                        if not evidence["feasible"]:
+                            raise ArithmeticError("Relaxed revision caps failed forward verification")
+                        relief["options"].append(dict(shop_tolerance_mm=other_s,common_channel_tolerance_mm=other_c,
+                            bracket_cap_increase_mm=float(incr_s),channel_cap_increase_mm=float(incr_c),
+                            revised_bracket_cap_mm=upper_cap(ds+incr_s),revised_channel_cap_mm=upper_cap(dc+incr_c),verified_grade=evidence))
+                    if picks:
+                        relief.update(feasible=True,minimum_total_increase_mm=float(best),minimum_total_increase_exact_mm=str(best))
             rejected["with_tightening_caps"] = capped
 
 

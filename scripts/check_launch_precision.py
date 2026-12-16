@@ -1,4 +1,5 @@
 """Test job 400 clearance decisions against adjacent stored vertex coordinates."""
+import argparse
 import hashlib
 from itertools import product
 import json
@@ -27,7 +28,7 @@ def positions(blob,target):
     return index,np.frombuffer(binary,dtype="<f4",count=3*accessor["count"],offset=offset).reshape(-1,3)
 
 
-def study(root,data):
+def study(root,data,rigid=False):
     keys = ("launch-transition","route-witness","diagonal","launch-witness")
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes() for k in keys}
     transition,reference,control,early = map(json.loads,raw.values())
@@ -56,10 +57,23 @@ def study(root,data):
     scene = trimesh.load_scene(path,process=False).dump()
     triangles = np.concatenate([m.triangles for m in scene])*1e6-origin
     uv = triangles[:,:,[0,2]]
-    near = triangles[((uv.min(axis=1)<=b+6000)&(uv.max(axis=1)>=a-6000)).all(axis=1)]
+    keep = ((uv.min(axis=1)<=b+6000)&(uv.max(axis=1)>=a-6000)).all(axis=1)
+    near = triangles[keep]
     mask = (near==vertex).all(axis=2)
     if not mask.any():
         raise ValueError("Vertex missing from world geometry")
+    extra = {}
+    if rigid:
+        target, = [m for m in scene if m.metadata["name"]==reference["target"]]
+        if not (np.spacing(np.abs(vertices))==2**-24).all():
+            raise ValueError("Nonuniform coordinate steps")
+        moving = np.concatenate([np.full(len(m.faces),m is target) for m in scene])
+        if not moving[keep][mask.any(axis=1)].all():
+            raise ValueError("Shared vertex outside target")
+        keep |= moving
+        near = triangles[keep]
+        mask = moving[keep]
+        extra.update(target=reference["target"],faces=len(target.faces))
     prior = early["cases"][0]
     u,v = a+prior["fraction"]*(b-a)+prior["drift_um"]
     vector = vertex-[u,vertex[1],v]
@@ -84,11 +98,15 @@ def study(root,data):
         neighbor = np.nextafter(stored,toward.astype(np.float32))
         delta = (neighbor.astype(float)-stored)*1e6
         rows.append(dict(steps=signs,delta_nm=(1000*delta).tolist(),gaps_um=gaps(delta)))
-    return dict(inputs=hashes,accessor=index,stored_m=stored.tolist(),position_indices=ids.tolist(),
-                corner_count=int(mask.sum()),errors_deg=[transition["resolved_deg"],transition["witness_deg"],prior["tracking_error_deg"]],
+    if rigid:
+        extra["downward_um"] = [gaps(np.array([0,-i,0])*2**-24*1e6) for i in range(6)]
+    return dict(**extra,inputs=hashes,accessor=index,stored_m=stored.tolist(),position_indices=ids.tolist(),
+                corner_count=int(mask.sum())*(3 if rigid else 1),errors_deg=[transition["resolved_deg"],transition["witness_deg"],prior["tracking_error_deg"]],
                 original_um=original,perturbations=rows)
 
 
 if __name__=="__main__":
-    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai")),
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--rigid",action="store_true",help="Translate the whole bushing")
+    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),parser.parse_args().rigid),
                      indent=2,allow_nan=False))

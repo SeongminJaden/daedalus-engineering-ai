@@ -4883,6 +4883,28 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Rigid bushing translation
+
+Does the decision depend on deforming a single vertex? The
+[rigid replay](workcell-web-400-rigid-precision.json) translates all
+958 triangles of `bushing-3-4` together, holding the head frames
+and surrounding scene fixed. All stored coordinates on this part
+have the same binary32 spacing of 59.605 nm. Across the 27 offsets
+the decisions agree individually with the single-vertex experiment.
+At +4.948°, +4.954° and +5°, respectively, 18, 10 and 0 offsets
+meet the 100 µm reserve.
+
+A second sweep holds X and Z fixed. At +5° the gap rises from
+99.959 µm after three downward steps to 100.018 µm after four.
+The first passing sample is 0.2384 µm below the nominal position.
+The experiment bounds sensitivity to part placement in the decoded
+scene. It cannot establish the service's positioning error or the
+accuracy of physical assembly.
+
+Run `python -m scripts.check_launch_precision --rigid` with the archived
+job 400 GLB. Each row of `downward_um` gives the three gaps in the
+angle order above, starting at zero displacement and ending at five steps.
+
 ### Sensitivity to stored vertex precision
 
 The [1.9 nm shortfall](#tracking-transition-at-fixed-leads) changes

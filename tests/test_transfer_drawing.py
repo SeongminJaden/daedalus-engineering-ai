@@ -1143,3 +1143,23 @@ def test_drawing_caps_find_previously_dominated_stock_and_respect_exact_boundari
     drawing._grade_alternatives(rows,verified,.05,(math.nextafter(.08,0.),.11))
     assert not rejected["with_tightening_caps"]["feasible"]
     assert rejected["recovery_objectives"]["minimum_total_tightening_mm"]==.16
+
+
+def test_minimum_cap_relaxation_reports_tied_repairs_with_forward_replay():
+    def row(s,c,cap):
+        return dict(shop_tolerance_mm=s,common_channel_tolerance_mm=c,grid_origin_sizing=dict(feasible=True,maximum_total_datum_tolerance_mm=cap))
+    rows = [row(1.4,.4,.01),row(1.2,.4,.05),row(1.30,.34,.05),row(1.31,.31,.05)]
+    rejected = rows[0]["first_rejected_datum_grade"] = dict(datum_grade_mm=.05)
+    def verify(s,c,g):
+        return dict(feasible=True,point=(s,c,g))
+    drawing._grade_alternatives(rows,verify,.05,(.08,.08))
+    r = rejected["with_tightening_caps"]["cap_relaxation"]
+    assert r["minimum_total_increase_exact_mm"]=="1/50"
+    assert {(p["bracket_cap_increase_mm"],p["channel_cap_increase_mm"]) for p in r["options"]}=={(.02,0),(.01,.01)}
+    for p in r["options"]:
+        caps = p["revised_bracket_cap_mm"],p["revised_channel_cap_mm"]
+        drawing._grade_alternatives(rows,verify,.05,caps)
+        assert rejected["with_tightening_caps"]["feasible"]
+        assert p["verified_grade"]["point"]==(p["shop_tolerance_mm"],p["common_channel_tolerance_mm"],.05)
+    drawing._grade_alternatives(rows,verify,.1,(.08,.08))
+    assert not rejected["with_tightening_caps"]["cap_relaxation"]["feasible"]
