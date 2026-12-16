@@ -1381,3 +1381,27 @@ def test_pin_support_span_drawing_checks_every_installed_endpoint():
     assert beam(150,(.1,.05),0,(0,0))["support_span_sizing"]["drawing_grid"]["status"]=="unbounded_zero_load"
     with pytest.raises(ValueError,match="Pin span drawing"):
         drawing.check_collision_fit(None,20,13,pin_span_drawing_mm=(0,-1))
+
+
+def test_equal_pin_support_settlement_capacity_span_and_grid():
+    def beam(span,k,limit=19.33):
+        return drawing._solid_pin_bending(13.878,.01,100,span,200,limits=(15,limit),
+                                          size_span=True,span_drawing=(.1,.05),support_stiffness_n_mm=k)
+    rigid,elastic = beam(150,None),beam(150,100000)
+    assert elastic["reaction_per_support_n"]==50
+    assert elastic["support_settlement_um"]==.5
+    assert elastic["beam_bending_um"]==rigid["midspan_deflection_um"]
+    assert elastic["midspan_deflection_um"]==pytest.approx(rigid["midspan_deflection_um"]+.5)
+    assert elastic["peak_bending_stress_mpa"]==rigid["peak_bending_stress_mpa"]
+    assert elastic["static_load_screen"]["allowable_load_n"]==pytest.approx(100*19.33/elastic["midspan_deflection_um"])
+    sizing = elastic["support_span_sizing"]
+    assert beam(sizing["maximum_span_mm"],100000)["static_load_screen"]["passes"]
+    assert not beam(sizing["next_span_mm"],100000)["static_load_screen"]["passes"]
+    assert sizing["drawing_grid"]["selected"]["nominal_span_mm"]==148.5
+    for limit in (.49,.5):
+        blocked = beam(150,100000,limit)["support_span_sizing"]
+        assert blocked["settlement_exhausts_displacement_limit"] and blocked["status"]=="no_positive_span"
+        assert blocked["drawing_grid"]["status"]=="no_passing_grid_span"
+    for value in (0,-1,float("inf")):
+        with pytest.raises(ValueError,match="stiffness"):
+            drawing.check_collision_fit(None,20,13,pin_bending=(100,150,200),pin_support_stiffness_n_mm=value)

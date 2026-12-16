@@ -14918,3 +14918,18 @@ bushing-1-3 as a negative control and compare its height margins
 against the crossing sites. Chrome unavailable. Guide and replies
 unchecked. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Elastic supports and a non-crossing depth control
+
+2026-12-16 KST. With an illustrative 100,000 N/mm per support
+and 100 N central load, 0.500 µm settlement reduces the maximum
+nominal span to 148.5 mm on the 0.1 mm grid with ±0.05 mm
+installation tolerance. Next size the required support stiffness
+for an existing nominal span and tolerance.
+
+The [job 400 control](pai-2-compression.md#height-error-without-a-threshold-crossing)
+has an 11.197 mm median drop despite zero threshold crossings.
+At 512 × 512 it drops 11.181 mm. Next compare the sensitivity
+of this location to lateral camera registration. Chrome unavailable.
+Guide and replies unchecked. Last observed 13 pending reports
+and 43 credits. No upload, report or credit use.

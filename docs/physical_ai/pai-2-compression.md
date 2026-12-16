@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Height error without a threshold crossing
+
+The [four-strip scan](#quarter-turn-inspection) left one site with
+all 44 decoded medians above 770 mm. Does this imply close agreement
+with the source? At `bushing-1-3`, the largest drop occurs on the
++X strip at zero-based index 8. The median falls from 786.001 to
+774.804 mm, still 4.804 mm above the plane. The smallest maximum
+drop among the 34 crossing sites is 20.856 mm.
+
+| Rays per pixel | Source median (mm) | Decoded median (mm) | Source minus decoded (mm) |
+| --- | ---: | ---: | ---: |
+| 32 × 32 | 770.000 | 774.664 | −4.664 |
+| 64 × 64 | 786.001 | 774.866 | +11.135 |
+| 128 × 128 | 786.001 | 774.804 | +11.197 |
+| 256 × 256 | 786.001 | 774.823 | +11.178 |
+| 512 × 512 | 786.001 | 774.821 | +11.181 |
+
+At the coarsest grid exactly 512 of the 1,024 source rays lie above
+the plane. The median averages returns near 754 and 786 mm. All four
+finer grids place a majority on the upper surface. Record both the
+continuous difference and threshold classification with sampling
+density. This pixel was selected after inspecting the largest drop
+at the non-crossing site. It cannot estimate a typical pixel error.
+
+Run `python -m scripts.check_rim_control` to reproduce the
+[site extrema and middle order statistics](workcell-web-400-rim-control.json)
+with the four archived strips and both job 400 meshes.
+
 ### Quarter-turn inspection
 
 Rotate both [opposing strips](#opposite-rim-inspection) around each

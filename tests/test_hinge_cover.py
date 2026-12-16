@@ -3308,3 +3308,29 @@ def test_quarter_turn_rim_strips_add_four_comparison_sites():
         assert count == expected and len(hits-detected) == added
         detected.update(hits)
     assert {r["site"] for r in base["rows"]}-detected == {base["reference"],"bushing-1-3"}
+
+
+def test_rim_non_crossing_control_retains_large_continuous_depth_change():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-rim-control.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-rim-{key}.json").read_bytes()).hexdigest() == digest
+    assert len(report["rows"]) == 35
+    control, = [r for r in report["rows"] if r["crossings"] == 0]
+    assert (control["site"],control["strip"],control["index"]) == ("bushing-1-3","east",8)
+    assert 4.80 < control["minimum_margin_mm"] < 4.81
+    assert min(r["drop_mm"] for r in report["rows"] if r["crossings"]) > 20
+    source,decoded = (report["samples"][name] for name in ("workcell.glb","decoded.glb"))
+    for a,b,n in zip(source,decoded,(32,64,128,256,512),strict=True):
+        assert a["n"] == b["n"] == n
+        drop = np.mean(a["middle_mm"])-np.mean(b["middle_mm"])
+        if n == 32:
+            assert a["above"] == n*n//2 and drop < 0
+        else:
+            assert a["above"] > n*n//2 and b["above"] > n*n//2
+            assert 11.1 < drop < 11.3
+        if n == 128:
+            assert abs(drop-control["drop_mm"]) < 1e-6
