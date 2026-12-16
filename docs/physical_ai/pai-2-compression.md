@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Quarter-turn inspection
+
+Rotate both [opposing strips](#opposite-rim-inspection) around each
+source center using (X, Z) → (−Z, X). This moves the inspection
+footprints while keeping the camera overhead. The 35 comparison
+sites, 0.5 mm pixels, 128 × 128 rays per pixel and 770 mm height
+threshold stay fixed. The largest source median difference between
+corresponding original and rotated positions is below 0.04 µm.
+
+| Strip | Crossing pixels of 385 | Sites with a crossing | Cumulative sites |
+| --- | ---: | ---: | ---: |
+| −Z | 183 | 22 | 22 |
+| +Z | 132 | 17 | 30 |
+| [+X](workcell-web-400-rim-east.json) | 145 | 19 | 32 |
+| [−X](workcell-web-400-rim-west.json) | 129 | 16 | 34 |
+
+The +X strip adds `bushing-0-4` and `bushing-3-7`. The −X strip
+adds `bushing-1-4` and `bushing-1-2`. Only `bushing-1-3` has no
+downward median crossing at any of the 44 sampled positions.
+This does not establish agreement elsewhere on that part. Counts
+describe one synthetic scene and exclude the selection site.
+
+Run `python -m scripts.check_rim_sites --rotate` for +X and append
+`--mirror` for −X. The reflection precedes the rotation. Both
+transformations act on the anchor and the pixel offsets.
+
 ### Opposite rim inspection
 
 Reflect each [inspection pixel](#fixed-inspection-pixels-across-bushings)

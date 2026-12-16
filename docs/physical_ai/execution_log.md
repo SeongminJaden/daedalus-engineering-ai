@@ -14903,3 +14903,18 @@ Next rotate the strips by 90 degrees to inspect the five other
 sites under the same geometry and threshold. Chrome unavailable.
 Guide and replies unchecked. Last observed 13 pending reports
 and 43 credits. No new upload, report or credit use.
+
+### Installed spacing tolerance and quarter-turn inspection
+
+2026-12-16 KST. On a 0.1 mm drawing grid with ±0.05 mm installed
+spacing tolerance, the 5 µm reserve pin requires a nominal span
+of 149.8 mm or less under the example limits. Both endpoints
+pass. At 149.9 mm nominal the 149.95 mm endpoint fails deflection.
+Next evaluate sensitivity to support compliance.
+
+[Job 400 quarter-turn inspection](pai-2-compression.md#quarter-turn-inspection)
+adds four sites for 34 of 35 comparison bushings. Next use
+bushing-1-3 as a negative control and compare its height margins
+against the crossing sites. Chrome unavailable. Guide and replies
+unchecked. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

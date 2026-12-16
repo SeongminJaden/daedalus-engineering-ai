@@ -1362,3 +1362,22 @@ def test_pin_support_span_zero_load_and_zero_allowables():
     for limits in ((0,10),(10,0),(0,0)):
         result = size(100,limits)
         assert result["status"]=="no_positive_span" and result["required_reduction_mm"] is None
+
+
+def test_pin_support_span_drawing_checks_every_installed_endpoint():
+    def beam(span,grid=None,load=100,limits=(15,19.33)):
+        return drawing._solid_pin_bending(13.878,.01,load,span,200,limits=limits,
+                                         size_span=grid is not None,span_drawing=grid)
+    result = beam(150,(.1,.05))["support_span_sizing"]["drawing_grid"]
+    assert result["selected"]["installed_span_mm"]==[149.75,149.85]
+    assert result["next_step"]["installed_span_mm"]==[149.85,149.95]
+    for choice in (result["selected"],result["next_step"]):
+        actual = [beam(span)["static_load_screen"]["passes"] for span in choice["installed_span_mm"]]
+        assert actual==[not failures for failures in choice["endpoint_violations"]]
+    assert result["selected"]["passes"] and not result["next_step"]["passes"]
+    blocked = beam(150,(100,100))["support_span_sizing"]["drawing_grid"]
+    assert blocked["status"]=="no_passing_grid_span"
+    assert blocked["first_positive_interval"]["installed_span_mm"]==[100,300]
+    assert beam(150,(.1,.05),0,(0,0))["support_span_sizing"]["drawing_grid"]["status"]=="unbounded_zero_load"
+    with pytest.raises(ValueError,match="Pin span drawing"):
+        drawing.check_collision_fit(None,20,13,pin_span_drawing_mm=(0,-1))

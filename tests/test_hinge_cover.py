@@ -3276,3 +3276,35 @@ def test_opposite_rim_inspection_preserves_source_heights_and_adds_eight_sites()
     assert (first.sum(),second.sum(),(first&second).sum()) == (183,132,55)
     left,right = first.any(axis=1),second.any(axis=1)
     assert ((left&right).sum(),(left&~right).sum(),(~left&right).sum(),(~left&~right).sum()) == (9,13,8,5)
+
+
+def test_quarter_turn_rim_strips_add_four_comparison_sites():
+    import json
+
+    def read(name):
+        return json.loads((REFERENCE.parent/f"workcell-web-400-rim-{name}.json").read_text())
+    base = read("sites")
+    detected = set()
+    for name,expected,added in (("sites",183,22),("mirror",132,8),("east",145,2),("west",129,2)):
+        report = read(name)
+        for k in ("inputs","reference","threshold_mm","pitch_um","n"):
+            assert report[k] == base[k]
+        if name in ("east","west"):
+            previous = base if name=="east" else read("mirror")
+            for k in ("anchor_xz_m","offsets_um"):
+                assert np.array_equal(np.array(previous[k])[...,::-1]*[-1,1],report[k])
+        hits = set()
+        count = 0
+        for a,b in zip(base["rows"],report["rows"],strict=True):
+            assert a["site"] == b["site"] and a["source_center_xz_m"] == b["source_center_xz_m"]
+            if a["site"] == base["reference"]:
+                continue
+            source = np.array(b["median_mm"]["workcell.glb"])
+            assert np.max(abs(source-a["median_mm"]["workcell.glb"])) < .00004
+            crossed = (source>770) & (np.array(b["median_mm"]["decoded.glb"])<=770)
+            if crossed.any():
+                hits.add(b["site"])
+            count += crossed.sum()
+        assert count == expected and len(hits-detected) == added
+        detected.update(hits)
+    assert {r["site"] for r in base["rows"]}-detected == {base["reference"],"bushing-1-3"}
