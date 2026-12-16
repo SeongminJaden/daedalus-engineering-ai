@@ -1201,6 +1201,53 @@ def _correct_mating_diameter(side,nominal,tolerance,residual,cos_pin):
     return result
 
 
+def _diameter_grid_repair(side,nominal,tolerance,step,residuals,cos_pin):
+    """Search outward from the supplied drawing dimension in whole decimal increments."""
+    from fractions import Fraction
+    import sys
+
+    gain = Fraction(1,2) if side=="housing" else -Fraction(1,2)/cos_pin
+    direction = 1 if side=="housing" else -1
+    start = Fraction(str(nominal))
+    def evaluate(index):
+        drawing = start+direction*index*step
+        if drawing>Fraction(sys.float_info.max):
+            return False,None,[]
+        d = float(drawing)
+        change = (Fraction(d)-Fraction(nominal))*gain
+        margins = [r+change for r in residuals]
+        return Fraction(d)>tolerance and min(margins)>=0,d,margins
+
+    # Estimate an index from the passing binary64 diameter, then bisect the
+    # monotone radial test over the admissible positive-diameter range.
+    correction = _correct_mating_diameter(side,nominal,tolerance,min(residuals),cos_pin)
+    if not correction["feasible"]:
+        return dict(feasible=False)
+    target = Fraction(correction["corrected_diameter_mm"])
+    hi = max(0,math.ceil(direction*(target-start)/step))
+    if side=="pin":
+        hi = min(hi,max(0,math.ceil((start-tolerance)/step)-1))
+    # A candidate just past an edge of the representable range can be invalid
+    # while its neighbor already rounds to the passing boundary diameter.
+    if not evaluate(hi)[0] and hi:
+        hi-=1
+    if not evaluate(hi)[0]:
+        return dict(feasible=False)
+    lo = -1
+    while hi-lo>1:
+        mid = (hi+lo)//2
+        if evaluate(mid)[0]:
+            hi = mid
+        else:
+            lo = mid
+    _,d,margins = evaluate(hi)
+    result = dict(feasible=True,increments=hi,diameter_mm=d,drawing_diameter_exact_mm=str(start+direction*hi*step),
+                  endpoint_radial_margins_mm=list(map(float,margins)))
+    if hi:
+        result["previous_endpoint_radial_margins_mm"] = list(map(float,evaluate(hi-1)[2]))
+    return result
+
+
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
                         pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None, size_end_relief=False,
                         relief_step_mm=None, max_left_relief_mm=None, max_right_relief_mm=None,
@@ -1214,7 +1261,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         pivot_bracket_overhangs_mm=None, pivot_overhang_oversize_mm=None, pivot_service_clearance_mm=None, size_pivot_service_clearance=False,
                         size_pivot_location_tolerance=False, pivot_shop_tolerances_mm=None, size_shop_keepout_tolerances=False,
                         pivot_channel_shop_tolerances_mm=None, shop_additional_service_margin_mm=None, size_shop_additional_margin=False,
-                        shop_angular_headroom_deg=None, shop_grid_origin_tolerance_mm=None, size_shop_grid_origin_tolerance=False,shop_datum_grades_mm=None,shop_revision_caps_mm=None):
+                        shop_angular_headroom_deg=None, shop_grid_origin_tolerance_mm=None, size_shop_grid_origin_tolerance=False,shop_datum_grades_mm=None,shop_revision_caps_mm=None,diameter_repair_step_mm=None,diameter_pivot_tolerance_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -1222,6 +1269,13 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
            for v in (housing_bore_mm,pin_diameter_mm,radial_clearance_mm)) or housing_bore_mm<=0 or pin_diameter_mm<=0:
         raise ValueError("Housing and pin diameters must be positive and required radial clearance nonnegative")
     from fractions import Fraction
+    if diameter_repair_step_mm is not None and (type(diameter_repair_step_mm) not in (int,float) or
+            not math.isfinite(diameter_repair_step_mm) or diameter_repair_step_mm<=0 or mating_axis_pivot_x_mm is None):
+        raise ValueError("Diameter grid sizing requires a positive finite step and mating pivot")
+    if diameter_pivot_tolerance_mm is not None and (diameter_repair_step_mm is None or
+            type(diameter_pivot_tolerance_mm) not in (int,float) or not math.isfinite(diameter_pivot_tolerance_mm)
+            or diameter_pivot_tolerance_mm<0):
+        raise ValueError("Specify a finite nonnegative pivot half-width with the diameter repair grid")
     mate_offsets = (housing_axis_offset_mm,pin_axis_offset_mm)
     if any(v is not None and (type(v) not in (int,float) or not math.isfinite(v) or v<0) for v in mate_offsets):
         raise ValueError("Mating-axis offsets must be finite nonnegative radial bounds")
@@ -1630,6 +1684,17 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             report["diameter_fit"]["corrections"] = {
                 "housing":_correct_mating_diameter("housing",housing_bore_mm,htol,worst["housing"],cos_pin),
                 "pin":_correct_mating_diameter("pin",pin_diameter_mm,ptol,worst["pin"],cos_pin)}
+        if diameter_repair_step_mm is not None:
+            step = Fraction(str(diameter_repair_step_mm))
+            uncertainty = Fraction(str(diameter_pivot_tolerance_mm or 0))
+            endpoints = sorted({pivot-uncertainty,pivot+uncertainty})
+            diameters = {}
+            for side,nom,tol,angle,d0 in zip(("housing","pin"),(housing_bore_mm,pin_diameter_mm),
+                                             (htol,ptol),angles,(housing_drift,pin_drift)):
+                residuals = [worst[side]+d0-drift(angle,max(xmax-x,x-xmin)) for x in endpoints]
+                diameters[side] = _diameter_grid_repair(side,nom,tol,step,residuals,cos_pin)
+            report["diameter_fit"]["shop_repair"] = dict(step_mm=diameter_repair_step_mm,pivot_endpoints_mm=list(map(float,endpoints)),
+                feasible=all(d["feasible"] for d in diameters.values()),interfaces=diameters)
         if any(v is not None for v in mate_offsets):
             report["diameter_fit"]["mating_axis_offset_bounds_mm"] = dict(housing=float(hoff),pin=float(poff))
             report["diameter_fit"]["concentric_worst_diameter_margins_mm"] = dict(
@@ -1763,7 +1828,11 @@ if __name__ == "__main__":
     parser.add_argument("--shop-datum-grades-mm",nargs="+",type=float,help="Compare available symmetric datum tolerance grades with bracket and channel options")
     parser.add_argument("--shop-revision-caps-mm",nargs=2,type=float,metavar=("BRACKET","CHANNEL"),
                         help="Maximum allowed tightening of each drawing half-width during grade recovery")
+    parser.add_argument("--diameter-repair-step-mm",type=float,help="Whole nominal diameter change increment for both mating parts")
+    parser.add_argument("--diameter-pivot-tolerance-mm",type=float,help="Symmetric pivot location tolerance for diameter repair")
     args = parser.parse_args()
+    if (args.diameter_repair_step_mm is not None or args.diameter_pivot_tolerance_mm is not None) and not args.check_collision_fit:
+        parser.error("Diameter repair options require --check-collision-fit")
     if (args.shop_revision_caps_mm is not None or args.shop_datum_grades_mm is not None or args.size_shop_grid_origin_tolerance or args.shop_grid_origin_tolerance_mm is not None or args.shop_angular_headroom_deg is not None or args.size_shop_additional_margin or args.shop_additional_service_margin_mm is not None or args.pivot_channel_shop_tolerances_mm is not None or args.size_shop_keepout_tolerances or args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepout_tolerances_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm,args.pivot_overhang_oversize_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
     if (args.housing_axis_offset_mm is not None or args.pin_axis_offset_mm is not None) and not args.check_collision_fit:
@@ -1823,7 +1892,8 @@ if __name__ == "__main__":
                                              shop_additional_service_margin_mm=args.shop_additional_service_margin_mm,
                                              size_shop_additional_margin=args.size_shop_additional_margin,
                                              shop_angular_headroom_deg=args.shop_angular_headroom_deg,shop_grid_origin_tolerance_mm=args.shop_grid_origin_tolerance_mm,
-                                             size_shop_grid_origin_tolerance=args.size_shop_grid_origin_tolerance,shop_datum_grades_mm=args.shop_datum_grades_mm,shop_revision_caps_mm=args.shop_revision_caps_mm),indent=2,allow_nan=False))
+                                             size_shop_grid_origin_tolerance=args.size_shop_grid_origin_tolerance,shop_datum_grades_mm=args.shop_datum_grades_mm,shop_revision_caps_mm=args.shop_revision_caps_mm,diameter_repair_step_mm=args.diameter_repair_step_mm,
+                                             diameter_pivot_tolerance_mm=args.diameter_pivot_tolerance_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

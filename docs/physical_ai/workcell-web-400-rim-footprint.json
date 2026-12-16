@@ -1,0 +1,165 @@
+{
+  "inputs": {
+    "rim-peaks": "eac75ea2b2f71b5cc0adc1cace8b69a71b79e53dab77f957be8b7fd1a07c1723",
+    "rim-depth": "d6352f9920416a228966db13e4aa14579d9e5295d0a389c36020a223455276db",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "pitch_um": 500,
+  "rows": [
+    {
+      "phase_um": [
+        0,
+        375
+      ],
+      "face": 264,
+      "projected_fraction": 0.08107898737590577,
+      "samples": [
+        {
+          "n": 32,
+          "paired": 1024,
+          "visible": 84,
+          "large": 131,
+          "large_on_face": 84
+        },
+        {
+          "n": 64,
+          "paired": 4096,
+          "visible": 329,
+          "large": 513,
+          "large_on_face": 329
+        },
+        {
+          "n": 128,
+          "paired": 16384,
+          "visible": 1327,
+          "large": 2074,
+          "large_on_face": 1327
+        }
+      ]
+    },
+    {
+      "phase_um": [
+        125,
+        375
+      ],
+      "face": 264,
+      "projected_fraction": 0.23930149078828022,
+      "samples": [
+        {
+          "n": 32,
+          "paired": 1024,
+          "visible": 244,
+          "large": 204,
+          "large_on_face": 190
+        },
+        {
+          "n": 64,
+          "paired": 4096,
+          "visible": 977,
+          "large": 817,
+          "large_on_face": 760
+        },
+        {
+          "n": 128,
+          "paired": 16384,
+          "visible": 3917,
+          "large": 3267,
+          "large_on_face": 3039
+        }
+      ]
+    },
+    {
+      "phase_um": [
+        250,
+        0
+      ],
+      "face": 264,
+      "projected_fraction": 0.3992734311085787,
+      "samples": [
+        {
+          "n": 32,
+          "paired": 1024,
+          "visible": 407,
+          "large": 204,
+          "large_on_face": 200
+        },
+        {
+          "n": 64,
+          "paired": 4096,
+          "visible": 1632,
+          "large": 809,
+          "large_on_face": 794
+        },
+        {
+          "n": 128,
+          "paired": 16384,
+          "visible": 6539,
+          "large": 3236,
+          "large_on_face": 3181
+        }
+      ]
+    },
+    {
+      "phase_um": [
+        250,
+        375
+      ],
+      "face": 264,
+      "projected_fraction": 0.1859775106814825,
+      "samples": [
+        {
+          "n": 32,
+          "paired": 1024,
+          "visible": 191,
+          "large": 191,
+          "large_on_face": 168
+        },
+        {
+          "n": 64,
+          "paired": 4096,
+          "visible": 758,
+          "large": 756,
+          "large_on_face": 667
+        },
+        {
+          "n": 128,
+          "paired": 16384,
+          "visible": 3044,
+          "large": 3030,
+          "large_on_face": 2675
+        }
+      ]
+    },
+    {
+      "phase_um": [
+        375,
+        375
+      ],
+      "face": 264,
+      "projected_fraction": 0.1326535305746847,
+      "samples": [
+        {
+          "n": 32,
+          "paired": 1024,
+          "visible": 134,
+          "large": 163,
+          "large_on_face": 130
+        },
+        {
+          "n": 64,
+          "paired": 4096,
+          "visible": 539,
+          "large": 654,
+          "large_on_face": 520
+        },
+        {
+          "n": 128,
+          "paired": 16384,
+          "visible": 2171,
+          "large": 2627,
+          "large_on_face": 2094
+        }
+      ]
+    }
+  ]
+}

@@ -1228,3 +1228,24 @@ def test_diameter_repairs_replay_joint_fit_and_nearest_failing_neighbor():
     assert not run(h,fix["pin"]["next_toward_original_mm"])["passes"]
     assert run(20,13.89)["diameter_fit"]["corrections"]["pin"]["feasible"]
     assert not drawing._correct_mating_diameter("pin",1,.1,-1,1)["feasible"]
+
+
+def test_shop_diameter_steps_cover_both_pivot_endpoints_and_previous_steps_fail():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(pocket_x_mm=(-1,201),housing_axis_tilt_deg=.1,pin_axis_tilt_deg=.2,
+                housing_axis_offset_mm=.004,pin_axis_offset_mm=.003,housing_diameter_tolerance_mm=.005,
+                pin_diameter_tolerance_mm=.01)
+    def run(h,p,x,**options):
+        return drawing.check_collision_fit(path,h,p,.08,mating_axis_pivot_x_mm=x,**spec,**options)
+    study = run(19.72,13.89,92,diameter_repair_step_mm=.001,diameter_pivot_tolerance_mm=1.35)["diameter_fit"]["shop_repair"]
+    edits = study["interfaces"]
+    for j,x in enumerate(study["pivot_endpoints_mm"]):
+        direct = run(edits["housing"]["diameter_mm"],edits["pin"]["diameter_mm"],x)
+        assert direct["passes"]
+        for side in ("pin","housing"):
+            assert direct["remaining_radial_margin_mm"][side]==edits[side]["endpoint_radial_margins_mm"][j]
+    for side in ("pin","housing"):
+        assert min(edits[side]["previous_endpoint_radial_margins_mm"])<0
+    assert not run(19.72,13.89,92,diameter_repair_step_mm=20)["diameter_fit"]["shop_repair"]["interfaces"]["pin"]["feasible"]
+    with pytest.raises(ValueError):
+        run(19.72,13.89,92,diameter_repair_step_mm=0)

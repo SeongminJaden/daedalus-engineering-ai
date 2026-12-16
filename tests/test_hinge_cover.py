@@ -3123,3 +3123,32 @@ def test_large_depth_changes_share_one_steep_decoded_face():
                            [[0,1,2],[0,1,3],[3,4,5]],process=False)
     assert [h["face"] for h in intersections(mesh,np.array([.2,.2]))] == [2,0]
     assert intersections(mesh,np.array([1,1])) == []
+
+
+def test_steep_wall_is_a_minority_of_each_peak_pixel():
+    import hashlib
+    import json
+    from scripts.check_rim_footprint import projected_fraction
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-rim-footprint.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest() == digest
+    peaks = json.loads((data/"workcell-web-400-rim-peaks.json").read_text())
+    assert report["pitch_um"] == 500
+    for row,peak in zip(report["rows"],peaks["rows"],strict=True):
+        assert row["phase_um"] == peak["phase_um"] and row["face"] == 264
+        assert .081 < row["projected_fraction"] < .4
+        assert [s["n"] for s in row["samples"]] == [32,64,128]
+        for s in row["samples"]:
+            assert s["paired"] == s["n"]**2
+            assert 0 < s["large_on_face"] <= s["visible"]
+            assert s["large_on_face"] < s["large"] < .21*s["paired"]
+            assert abs(s["visible"]/s["paired"]-row["projected_fraction"]) < .004
+        fine = row["samples"][-1]
+        assert abs(fine["visible"]/fine["paired"]-row["projected_fraction"]) < .0003
+        assert .126 < fine["large"]/fine["paired"] < .20
+    tri = np.array([[-1.,0,-1],[1,0,-1],[-1,0,1]])
+    assert projected_fraction(tri,[0,0],1) == .5
+    assert projected_fraction(tri[::-1],[0,0],1) == .5
+    assert projected_fraction(tri,[3,3],1) == 0

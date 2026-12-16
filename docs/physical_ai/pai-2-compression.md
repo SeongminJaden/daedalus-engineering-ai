@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Area coverage of the five peak pixels
+
+A centre ray intersects decoded face 264 in each of the [five peak
+pixels](#first-returns-on-the-bushing-wall). How much of each 0.5 mm
+square does the triangle cover? Clip the projected triangle to the
+pixel boundary in XZ and compute the polygon area. Independently
+sample both complete scenes on regular 32 × 32, 64 × 64 and 128 × 128
+subpixel grids. Count a ray as seeing the face when its isolated height
+agrees with the decoded first return within 10⁻¹² m.
+
+| Grid phase X, Z (µm) | Projected area | Visible on face 264 | Rise over 25 mm, all faces |
+| --- | ---: | ---: | ---: |
+| 0, 375 | 8.11% | 1,327 | 2,074 |
+| 125, 375 | 23.93% | 3,917 | 3,267 |
+| 250, 0 | 39.93% | 6,539 | 3,236 |
+| 250, 375 | 18.60% | 3,044 | 3,030 |
+| 375, 375 | 13.27% | 2,171 | 2,627 |
+
+Counts use 16,384 paired rays per pixel. Visible fractions agree
+with projected area within 0.03 percentage points at this resolution.
+Only 12.66–19.94% of rays per pixel exceed the 25 mm threshold.
+Some of those rays miss face 264, so removing that face alone would
+leave additional large differences. These pixels were selected for
+their extreme centre returns. The area fractions describe this sample
+and do not predict the response of a physical depth sensor.
+
+Run `python -m scripts.check_rim_footprint` with the archived meshes
+to reproduce the [subpixel counts](workcell-web-400-rim-footprint.json).
+
 ### First returns on the bushing wall
 
 The [overhead sweep](#overhead-depth-at-the-bushing-rim) includes five

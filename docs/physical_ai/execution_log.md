@@ -14808,3 +14808,19 @@ the pixel footprint the steep face occupies before interpreting
 the single-ray extremes. Chrome unavailable. Guide, replies and
 credits remain unchecked since the last 13 pending reports and
 43 credits. No upload, report or spending.
+
+### Discrete diameters and pixel area
+
+2026-12-16 KST. With 1 µm diameter increments the loaded 105 N
+example needs a 19.722 mm bore and a 13.888 mm pin. Both pass
+at X = 90.65 and 93.35 mm, with only 1.247 nm housing reserve
+at the first endpoint. Next size to a deliberate radial reserve
+and quantify the additional diameter increments.
+
+[Job 400 pixel coverage](pai-2-compression.md#area-coverage-of-the-five-peak-pixels)
+places face 264 over 8.11–39.93% of each selected pixel. At
+128 × 128 sampling, 12.66–19.94% of rays per pixel show a rise
+above 25 mm. Next test the sensitivity of the depth statistic
+to the chosen pixel aggregation rule. Chrome unavailable.
+Last recorded 13 pending reports and 43 credits. No guide or
+reply refresh, upload, report or credit use.
