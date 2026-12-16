@@ -1,0 +1,469 @@
+{
+  "coverage_sha256": "a935b1f1dc8dbc01a352182ab26a360ede6c0419c145063701885444a16b219a",
+  "midpoints_sha256": "d31add0aa1d71de44b4e0d3159f7c7d17387fb5e854268d781d7be80ac452f43",
+  "rows": [
+    {
+      "threshold_um": 100,
+      "held_tray": 0,
+      "training_flags": 27,
+      "held_flags": 8,
+      "minimum_sets": 9,
+      "chosen_deg": [
+        0,
+        22.5,
+        45,
+        90,
+        180,
+        247.5,
+        292.5
+      ],
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4"
+      ],
+      "miss_range": [
+        0,
+        2
+      ],
+      "singleton_training_sites": 0,
+      "equal_size_single_cover_sets": 4109,
+      "equal_size_miss_histogram": [
+        531,
+        607,
+        1368,
+        924,
+        444,
+        184,
+        30,
+        20,
+        1,
+        0
+      ]
+    },
+    {
+      "threshold_um": 100,
+      "held_tray": 1,
+      "training_flags": 26,
+      "held_flags": 9,
+      "minimum_sets": 23,
+      "chosen_deg": [
+        0,
+        22.5,
+        90,
+        112.5,
+        225,
+        247.5,
+        270,
+        292.5
+      ],
+      "missed": [],
+      "miss_range": [
+        0,
+        0
+      ],
+      "singleton_training_sites": 3,
+      "equal_size_single_cover_sets": 1460,
+      "equal_size_miss_histogram": [
+        1322,
+        138,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 100,
+      "held_tray": 2,
+      "training_flags": 26,
+      "held_flags": 9,
+      "minimum_sets": 12,
+      "chosen_deg": [
+        0,
+        22.5,
+        45,
+        202.5,
+        225,
+        247.5,
+        270,
+        292.5
+      ],
+      "missed": [],
+      "miss_range": [
+        0,
+        0
+      ],
+      "singleton_training_sites": 3,
+      "equal_size_single_cover_sets": 1447,
+      "equal_size_miss_histogram": [
+        1322,
+        125,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 100,
+      "held_tray": 3,
+      "training_flags": 26,
+      "held_flags": 9,
+      "minimum_sets": 3,
+      "chosen_deg": [
+        0,
+        45,
+        225,
+        247.5,
+        270,
+        292.5,
+        315
+      ],
+      "missed": [],
+      "miss_range": [
+        0,
+        0
+      ],
+      "singleton_training_sites": 3,
+      "equal_size_single_cover_sets": 738,
+      "equal_size_miss_histogram": [
+        531,
+        150,
+        56,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 200,
+      "held_tray": 0,
+      "training_flags": 26,
+      "held_flags": 5,
+      "minimum_sets": 4,
+      "chosen_deg": [
+        0,
+        45,
+        67.5,
+        112.5,
+        157.5,
+        180,
+        202.5,
+        225,
+        247.5,
+        292.5,
+        315,
+        337.5
+      ],
+      "missed": [
+        "bushing-0-2",
+        "bushing-0-4"
+      ],
+      "miss_range": [
+        0,
+        2
+      ],
+      "singleton_training_sites": 2,
+      "equal_size_single_cover_sets": 715,
+      "equal_size_miss_histogram": [
+        364,
+        131,
+        129,
+        82,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 200,
+      "held_tray": 1,
+      "training_flags": 23,
+      "held_flags": 8,
+      "minimum_sets": 4,
+      "chosen_deg": [
+        0,
+        45,
+        67.5,
+        90,
+        112.5,
+        157.5,
+        202.5,
+        247.5,
+        270,
+        292.5,
+        315,
+        337.5
+      ],
+      "missed": [],
+      "miss_range": [
+        0,
+        0
+      ],
+      "singleton_training_sites": 5,
+      "equal_size_single_cover_sets": 414,
+      "equal_size_miss_histogram": [
+        364,
+        50,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 200,
+      "held_tray": 2,
+      "training_flags": 22,
+      "held_flags": 9,
+      "minimum_sets": 1,
+      "chosen_deg": [
+        0,
+        45,
+        112.5,
+        157.5,
+        180,
+        202.5,
+        247.5,
+        270,
+        292.5,
+        315
+      ],
+      "missed": [],
+      "miss_range": [
+        0,
+        0
+      ],
+      "singleton_training_sites": 5,
+      "equal_size_single_cover_sets": 482,
+      "equal_size_miss_histogram": [
+        397,
+        85,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 200,
+      "held_tray": 3,
+      "training_flags": 22,
+      "held_flags": 9,
+      "minimum_sets": 1,
+      "chosen_deg": [
+        0,
+        45,
+        67.5,
+        180,
+        202.5,
+        247.5,
+        270,
+        292.5,
+        315,
+        337.5
+      ],
+      "missed": [],
+      "miss_range": [
+        0,
+        0
+      ],
+      "singleton_training_sites": 3,
+      "equal_size_single_cover_sets": 1575,
+      "equal_size_miss_histogram": [
+        397,
+        519,
+        482,
+        161,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 300,
+      "held_tray": 0,
+      "training_flags": 19,
+      "held_flags": 0,
+      "minimum_sets": 2,
+      "chosen_deg": [
+        0,
+        22.5,
+        45,
+        67.5,
+        90,
+        112.5,
+        135,
+        157.5,
+        180,
+        247.5,
+        315,
+        337.5
+      ],
+      "missed": [],
+      "miss_range": [
+        0,
+        0
+      ],
+      "singleton_training_sites": 10,
+      "equal_size_single_cover_sets": 175,
+      "equal_size_miss_histogram": [
+        175,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 300,
+      "held_tray": 1,
+      "training_flags": 13,
+      "held_flags": 6,
+      "minimum_sets": 3,
+      "chosen_deg": [
+        0,
+        22.5,
+        45,
+        67.5,
+        90,
+        112.5,
+        135,
+        157.5,
+        180,
+        292.5,
+        337.5
+      ],
+      "missed": [
+        "bushing-1-0"
+      ],
+      "miss_range": [
+        1,
+        1
+      ],
+      "singleton_training_sites": 6,
+      "equal_size_single_cover_sets": 351,
+      "equal_size_miss_histogram": [
+        176,
+        175,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 300,
+      "held_tray": 2,
+      "training_flags": 12,
+      "held_flags": 7,
+      "minimum_sets": 1,
+      "chosen_deg": [
+        0,
+        22.5,
+        45,
+        67.5,
+        90,
+        135,
+        157.5,
+        180,
+        247.5,
+        315,
+        337.5
+      ],
+      "missed": [],
+      "miss_range": [
+        0,
+        0
+      ],
+      "singleton_training_sites": 6,
+      "equal_size_single_cover_sets": 266,
+      "equal_size_miss_histogram": [
+        176,
+        85,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 300,
+      "held_tray": 3,
+      "training_flags": 13,
+      "held_flags": 6,
+      "minimum_sets": 4,
+      "chosen_deg": [
+        0,
+        22.5,
+        45,
+        67.5,
+        112.5,
+        180,
+        247.5,
+        315,
+        337.5
+      ],
+      "missed": [
+        "bushing-3-2"
+      ],
+      "miss_range": [
+        1,
+        1
+      ],
+      "singleton_training_sites": 8,
+      "equal_size_single_cover_sets": 260,
+      "equal_size_miss_histogram": [
+        39,
+        156,
+        65,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

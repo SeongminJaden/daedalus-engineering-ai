@@ -3882,3 +3882,43 @@ def test_dense_tray_selection_against_exhaustive_site_bitmasks():
             assert row["missed"]==[s for i,s in enumerate(sites) if (full^subsets[chosen]) & (1<<i)]
             counts = [(full^subsets[i]).bit_count() for i in shortest]
             assert row["miss_range"]==[min(counts),max(counts)]
+
+
+def test_redundant_tray_patterns_and_equal_cost_controls():
+    import json
+    from scripts.compare_step_coverage import tray_validation
+
+    data = REFERENCE.parent
+    def archive(name):
+        return json.loads((data/f"workcell-web-400-{name}.json").read_text())
+
+    report = tray_validation(data,dense=True,redundant=True)
+    assert report==archive("redundant")
+    base,mid = archive("step-coverage"),archive("midpoint-screen")
+    for threshold,total in ((100,2),(200,2),(300,2)):
+        once,twice = [0],[0]
+        for j in range(16):
+            values = ([r["midpoint_changes_um"][j//2] for r in mid["rows"]] if j%2
+                      else [r[j//2] for r in base["changes_um"]])
+            hits = sum(1<<i for i,x in enumerate(values) if x<=-threshold)
+            twice += [b | (a & hits) for a,b in zip(once,twice)]
+            once += [a | hits for a in once]
+        folds = [r for r in report["rows"] if r["threshold_um"]==threshold]
+        assert len(folds)==4 and sum(len(r["missed"]) for r in folds)==total
+        for row in folds:
+            tray = row["held_tray"]
+            held = sum(1<<i for i,s in enumerate(base["sites"]) if s.startswith(f"bushing-{tray}-"))
+            train = once[-1] & ~held
+            repeat = twice[-1] & ~held
+            assert row["singleton_training_sites"]==(train^repeat).bit_count()
+            eligible = [m for m,v in enumerate(once) if v & train==train]
+            valid = [m for m in eligible if twice[m] & repeat==repeat]
+            size = min(map(int.bit_count,valid))
+            choices = [m for m in valid if m.bit_count()==size]
+            assert len(choices)==row["minimum_sets"]
+            assert row["chosen_deg"]==min([j*22.5 for j in range(16) if m & (1<<j)] for m in choices)
+            hist = [0]*10
+            for m in eligible:
+                if m.bit_count()==size:
+                    hist[(once[-1]^once[m]).bit_count()]+=1
+            assert hist==row["equal_size_miss_histogram"] and sum(hist)==row["equal_size_single_cover_sets"]

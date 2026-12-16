@@ -1790,3 +1790,20 @@ def test_pin_load_position_search_bounds_unsampled_peak_and_observes_violation()
     assert search(20.10971)["status"]=="inconclusive"
     with pytest.raises(ValueError,match="outside"):
         drawing._pin_load_position_search(*args,(15,20),span,75,supports)
+
+
+def test_adaptive_load_search_resolves_only_ambiguous_cells_within_budget():
+    from fractions import Fraction as F
+    def study(limit,budget):
+        return drawing._pin_load_position_search(13.876,.01,101,200,(15,limit),F("149.95"),10,
+                                                 (95000,85500),refine_budget=budget)
+    exhausted = study(20.10971,1)
+    assert exhausted["status"]=="inconclusive" and exhausted["bisections_used"]==1
+    assert exhausted["unresolved_intervals"]>0
+    resolved = study(20.10971,32)
+    assert resolved["status"]=="bounded_pass" and resolved["unresolved_intervals"]==0
+    assert 1<resolved["bisections_used"]<32
+    assert study(20.1133,32)["bisections_used"]==0
+    assert study(20.10969,32)["status"]=="witnessed_violation"
+    with pytest.raises(ValueError,match="refinements"):
+        drawing.check_collision_fit(None,20,13,pin_load_refinements=-1)

@@ -84,7 +84,7 @@ def loss_screen(data):
                                  angle_deg=base["angles_deg"][int(values[worst].argmin())]),rows=rows)
 
 
-def tray_validation(data,*,dense=False):
+def tray_validation(data,*,dense=False,redundant=False):
     """Select minimum direction sets without observations from the evaluation tray."""
     raw = (data/"workcell-web-400-step-coverage.json").read_bytes()
     base = json.loads(raw)
@@ -116,9 +116,12 @@ def tray_validation(data,*,dense=False):
         for tray in range(4):
             held = np.array([s.startswith(f"bushing-{tray}-") for s in sites])
             training = hits[~held & reference]
+            required = np.minimum(training.sum(axis=1),2 if redundant else 1)
             for size in range(len(angles)+1):
-                choices = [c for c in combinations(range(len(angles)),size) if training[:,c].any(axis=1).all()]
-                if choices:
+                candidates = np.array(list(combinations(range(len(angles)),size)),dtype=int)
+                hit_counts = training.T[candidates].sum(axis=1)
+                choices = candidates[(hit_counts>=required).all(axis=1)]
+                if len(choices):
                     break
             # Break ties by increasing angular order before looking at held sites.
             def misses(choice):
@@ -129,6 +132,12 @@ def tray_validation(data,*,dense=False):
                              held_flags=int(reference[held].sum()),minimum_sets=len(choices),
                              chosen_deg=[angles[j] for j in choices[0]],
                              missed=misses(choices[0]),miss_range=[min(counts),max(counts)]))
+            if redundant:
+                controls = candidates[(hit_counts>=1).all(axis=1)]
+                losses = (~hits[held & reference].T[controls].any(axis=1)).sum(axis=1)
+                rows[-1].update(singleton_training_sites=int((required==1).sum()),
+                                equal_size_single_cover_sets=len(controls),
+                                equal_size_miss_histogram=np.bincount(losses,minlength=10).tolist())
     return dict(**hashes,rows=rows)
 
 
@@ -137,8 +146,9 @@ if __name__=="__main__":
     parser.add_argument("--loss-screen",action="store_true",help="Compare fixed and eight-direction step losses")
     parser.add_argument("--tray-validation",action="store_true",help="Hold out each tray when selecting directions")
     parser.add_argument("--dense-trays",action="store_true",help="Select and score directions on the sixteen-angle grid")
+    parser.add_argument("--redundant",action="store_true",help="Require two training hits wherever available on the sixteen-angle grid")
     args = parser.parse_args()
     run = tray_validation if args.tray_validation else loss_screen if args.loss_screen else compare
     data = Path("docs/physical_ai")
-    report = tray_validation(data,dense=True) if args.dense_trays else run(data)
+    report = tray_validation(data,dense=True,redundant=args.redundant) if args.dense_trays or args.redundant else run(data)
     print(json.dumps(report,indent=2,allow_nan=False))

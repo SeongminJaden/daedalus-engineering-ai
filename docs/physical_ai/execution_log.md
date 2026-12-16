@@ -15217,3 +15217,18 @@ the effect of adding redundancy to the direction selection criterion.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Adaptive interval checks and redundant directions
+
+2026-12-16 KST. At a deliberately tight 20.10971 µm ceiling, four
+bisections resolve the 90,000 N/mm grade at the 149.95 mm span.
+A one-split budget leaves uncertainty. Next use the interval results
+to distinguish verified catalog selections from unresolved grades.
+
+Offline [job 400 redundant screening](pai-2-compression.md#redundant-directions)
+recovers 29 of 31 sites at 200 µm with 10 to 12 directions.
+Both misses occur on tray 0. Next compare fixed, evenly spaced
+patterns at matched inspection cost to separate count from selection.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Redundant directions
+
+For each training site flagged by the [sixteen-direction reference](#sixteen-direction-validation),
+require two distinct directions to detect the loss when available.
+Keep the sole detecting angle for sites with just one hit. Select
+the shortest qualifying list with the same ascending tie rule.
+One hit still suffices for detection on the withheld tray.
+
+| Loss threshold (µm) | Original recovery | Directions with redundancy | Recovery with redundancy |
+| ---: | ---: | ---: | ---: |
+| 100 | 27 of 35 | 7–8 | 33 of 35 |
+| 200 | 26 of 31 | 10–12 | 29 of 31 |
+| 300 | 14 of 19 | 9–12 | 17 of 19 |
+
+The larger inspection budget also affects recovery. At 200 µm with
+tray 0 withheld, the selected twelve directions miss `bushing-0-2`
+and `bushing-0-4`. Of the 715 twelve-direction sets covering every
+training flag at least once, 364 miss nothing on tray 0. With tray 3
+withheld, the selected ten directions miss nothing, as do 397 of
+1,575 equal-size sets. These counts describe the full comparison
+pool, which includes the selected set. They give no guarantee for
+a new scene. Keep sixteen directions for this reference inspection.
+
+Run `python -m scripts.compare_step_coverage --redundant` to reproduce
+the [fold results](workcell-web-400-redundant.json). Entry *k* in
+each zero-indexed histogram counts equal-size sets missing *k* sites.
+
 ### Sixteen-direction validation
 
 Repeat [tray validation](#held-out-trays) with the [eight intermediate
