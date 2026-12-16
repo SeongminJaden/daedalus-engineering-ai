@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Diagonal step predictions
+
+Hold the [four-direction fit](#four-direction-step-fit) fixed for each
+bushing. Rotate the cap and flange footprint centers by 45°, 135°,
+225° and 315° relative to the original strip. Keep the pixel axes
+fixed. Measure the step change at these new locations with 256 × 256
+rays per footprint. The original four measurements determine the
+intercept and both slopes before any diagonal value enters the score.
+
+| Prediction of step change | Mean absolute error (µm) | Median absolute error (µm) |
+| --- | ---: | ---: |
+| Zero | 137.248 | 116.665 |
+| Mean of the four original changes | 137.502 | 90.323 |
+| Fitted intercept and gradient | 166.867 | 151.981 |
+
+The gradient misses by over 100 µm at 93 of 144 positions across
+33 of 36 bushings. Of the 29 bushings with an original fit residual
+at or below 100 µm, 26 exceed that threshold on a diagonal. The
+largest error occurs at 315° on `bushing-3-1`. The model predicts
+a 71.187 µm increase and the replay shows a 622.459 µm decrease.
+
+The gradient does not improve prediction on these held-out locations.
+Use direct surface measurements when assessing local step tolerances.
+The diagonal test holds out locations within the same archived scene.
+It does not measure generalization to independent WEB jobs.
+
+Run `python -m scripts.check_step_predictions` to reproduce the
+[diagonal results](workcell-web-400-step-predictions.json).
+
 ### Four-direction step fit
 
 Can a uniform step change plus a linear height gradient reproduce all

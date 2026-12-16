@@ -11,7 +11,9 @@ from scripts.measure_roller_visibility import first_hits
 from scripts.measure_workcell_pin_depth_map import local_parts
 
 
-def study(root, data, opposite=False, perpendicular=False):
+def study(root, data, opposite=False, perpendicular=False, *, angle=None):
+    if angle is not None and (opposite or perpendicular):
+        raise ValueError("Select a single rotation")
     keys = ("rim-sites","cap-registration","flange-registration","diagonal")
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes() for k in keys}
     hashes = {k:hashlib.sha256(v).hexdigest() for k,v in raw.items()}
@@ -52,6 +54,11 @@ def study(root, data, opposite=False, perpendicular=False):
         heights = {}
         for key,ref,level in (("cap",cap,.787),("flange",flange,.753)):
             center = np.array(ref["center_xz_m"])+delta
+            if angle is not None:
+                theta = np.deg2rad(angle)
+                c,s = np.cos(theta),np.sin(theta)
+                relative = center-site["source_center_xz_m"]
+                center = site["source_center_xz_m"]+np.array([[c,-s],[s,c]])@relative
             if perpendicular:
                 relative = center-site["source_center_xz_m"]
                 center = site["source_center_xz_m"]+np.array([-relative[1],relative[0]])
@@ -67,7 +74,7 @@ def study(root, data, opposite=False, perpendicular=False):
                 if name=="workcell.glb" and not np.allclose(image,level,atol=1e-7,rtol=0):
                     raise ValueError("Source is not planar at inspection point")
                 value = float(np.median(image)*1000)
-                if site==anchor and not (opposite or perpendicular):
+                if site==anchor and angle is None and not (opposite or perpendicular):
                     baseline, = [r for r in ref["rows"] if r["n"]==n and r["shift_um"]==[0,0]]
                     if abs(value-baseline["median_mm"][name])>1e-6:
                         raise ValueError("Control median changed")

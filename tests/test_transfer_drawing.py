@@ -1511,3 +1511,23 @@ def test_full_span_grid_replays_selected_and_next_nominal_endpoints():
     assert beam(150,load=0,size=True)["support_span_sizing"]["full_span_drawing_grid"]["status"]=="unbounded_zero_load"
     blocked = beam(150,limits=(15,.9),size=True)["support_span_sizing"]["full_span_drawing_grid"]
     assert blocked["status"]=="no_passing_grid_span"
+
+
+def test_full_span_reserve_selects_next_thicker_pin_and_replays_endpoints():
+    from fractions import Fraction as F
+    # Known initial signed radial gaps at two pivot endpoints in millimeters.
+    residuals = {"pin":[F("-.0008"),F("-.0006")],"housing":[F("-.001"),F("-.0005")]}
+    args = (13.89,19.72,F(.01),F(.005),F(".001"),residuals,F(1),(100,150,200),(15,20.1133),(100000,50000))
+    mid = drawing._bending_limited_reserve(*args)
+    full = drawing._bending_limited_reserve(*args,full_span=True)
+    assert mid["pin"]["diameter_mm"]==13.878 and full["pin"]["diameter_mm"]==13.879
+    assert full["next_smaller_pin"]["diameter_mm"]==mid["pin"]["diameter_mm"]
+    assert not full["next_smaller_pin"]["passes"] and full["pin"]["passes"]
+    for pin,passes in ((13.878,False),(13.879,True)):
+        replay = drawing._solid_pin_bending(pin,.01,100,150,200,limits=(15,20.1133),support_stiffness_n_mm=args[-1])
+        assert replay["static_load_screen"]["passes"]
+        assert replay["full_span_displacement"]["meets_midpoint_limit_everywhere"]==passes
+    reserve = F(full["maximum_additional_reserve_exact_mm"])
+    assert reserve==min(residuals["pin"])+(F(13.89)-F(13.879))/2
+    bore = full["minimum_matching_bore"]
+    assert min(bore["endpoint_radial_margins_mm"])>=0 and min(bore["previous_endpoint_radial_margins_mm"])<0

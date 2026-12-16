@@ -15004,3 +15004,17 @@ leaves over 100 µm of residual at seven of 36 sites. Next test
 the fitted model on diagonal positions held out of the fit.
 Chrome unavailable. Guide and replies unchecked. Last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Whole-span diameter selection and held-out step prediction
+
+2026-12-16 KST. At 100 N and a fixed 150 mm span, the 20.1133 µm
+peak limit selects a 13.879 mm pin and a 19.732 mm minimum bore.
+Additional reserve reaches 4.684224 µm. Next combine installation
+span tolerance and whole-span reserve in a single selection.
+
+[Diagonal predictions](pai-2-compression.md#diagonal-step-predictions)
+have 166.867 µm mean absolute error against 137.248 µm for zero
+change. Next evaluate whether direct eight-direction sampling
+changes the observed worst step relative to four directions.
+Chrome unavailable. Guide and replies unchecked. Last observed
+13 pending reports and 43 credits. No upload, report or credit use.

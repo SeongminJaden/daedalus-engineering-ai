@@ -1426,7 +1426,7 @@ def _pin_span_grid(span_drawing,failures):
 
 
 
-def _bending_limited_reserve(pin,housing,ptol,htol,step,end_margins,cos_pin,loading,limits,support_stiffness_n_mm=None):
+def _bending_limited_reserve(pin,housing,ptol,htol,step,end_margins,cos_pin,loading,limits,support_stiffness_n_mm=None,*,full_span=False):
     """A smaller pin increases radial clearance and raises bending demand monotonically."""
     from fractions import Fraction
 
@@ -1436,7 +1436,8 @@ def _bending_limited_reserve(pin,housing,ptol,htol,step,end_margins,cos_pin,load
         if Fraction(diameter)<=ptol:
             return dict(diameter_mm=diameter,passes=False,status="nonpositive_minimum_diameter")
         beam = _solid_pin_bending(diameter,ptol,*loading,limits=limits,support_stiffness_n_mm=support_stiffness_n_mm)
-        return dict(diameter_mm=diameter,passes=beam["static_load_screen"]["passes"],
+        screen = beam["full_span_load_screen"] if full_span else beam["static_load_screen"]
+        return dict(diameter_mm=diameter,passes=screen["passes"],
                     status="bending_evaluated",bending=beam)
     if not assess(0)["passes"]:
         return dict(feasible=False,status="original_pin_fails_bending")
@@ -1986,6 +1987,10 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                 if pin_bending_limits is not None:
                     bending["reserve_capacity"] = _bending_limited_reserve(pin_diameter_mm,housing_bore_mm,ptol,htol,
                         step,end_margins,cos_pin,pin_bending,pin_bending_limits,pin_support_stiffness_n_mm)
+                    if isinstance(pin_support_stiffness_n_mm,(tuple,list)):
+                        bending["full_span_reserve_capacity"] = _bending_limited_reserve(
+                            pin_diameter_mm,housing_bore_mm,ptol,htol,step,end_margins,cos_pin,
+                            pin_bending,pin_bending_limits,pin_support_stiffness_n_mm,full_span=True)
                 report["diameter_fit"]["shop_repair"]["solid_pin_bending"] = bending
         if any(v is not None for v in mate_offsets):
             report["diameter_fit"]["mating_axis_offset_bounds_mm"] = dict(housing=float(hoff),pin=float(poff))

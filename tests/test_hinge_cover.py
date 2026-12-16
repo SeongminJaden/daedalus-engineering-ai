@@ -3462,3 +3462,31 @@ def test_four_bushing_steps_bound_the_error_of_a_common_linear_gradient():
     assert len(residuals)==36 and sum(v>100 for v in residuals)==7
     assert reports[0][np.argmax(residuals)]["site"] == "bushing-1-1"
     assert abs(max(residuals)-265.964)<.001
+
+
+def test_diagonal_steps_are_held_out_of_the_gradient_fit():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-step-predictions.json").read_text())
+    training = []
+    for key in ("steps","opposite-steps","perpendicular-steps","cross-steps"):
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == report["inputs"][key]
+        training.append(json.loads(raw)["rows"])
+    assert report["angles_deg"] == [45,135,225,315]
+    basis = np.array([[1,1,0],[1,-1,0],[1,0,1],[1,0,-1]])
+    diagonal = np.array([[1,1],[-1,1],[-1,-1],[1,-1]]) / np.sqrt(2)
+    errors = []
+    for *points,row in zip(*training,report["rows"],strict=True):
+        assert all(p["site"]==row["site"] for p in points)
+        fit = np.linalg.lstsq(basis,[p["step_change_um"] for p in points],rcond=None)[0]
+        prediction = fit[0]+diagonal@fit[1:]
+        assert np.allclose(prediction,row["predicted_um"],atol=1e-9,rtol=0)
+        assert np.allclose(row["observed_um"]-prediction,row["error_um"],atol=1e-9,rtol=0)
+        errors.append(row["error_um"])
+    absolute = np.abs(errors)
+    assert absolute.shape==(36,4) and (absolute>100).sum()==93
+    assert (absolute.max(axis=1)>100).sum()==33
+    assert abs(absolute.max()-693.646)<.001
