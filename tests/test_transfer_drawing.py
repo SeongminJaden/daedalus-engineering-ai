@@ -1773,3 +1773,20 @@ def test_offset_pin_center_mirror_end_load_and_invalid_positions():
         study(75)
     with pytest.raises(ValueError,match="offsets"):
         drawing.check_collision_fit(None,20,13,pin_right_support_catalog=[90000],pin_load_offsets_mm=[1,1])
+
+
+def test_pin_load_position_search_bounds_unsampled_peak_and_observes_violation():
+    from fractions import Fraction as F
+    args = (13.876,.01,101,200)
+    span,supports = F("149.95"),(95000,85500)
+    def search(limit):
+        return drawing._pin_load_position_search(*args,(15,limit),span,10,supports)
+    result = search(20.1133)
+    assert result["status"]=="bounded_pass"
+    assert 0<result["estimated_critical_offset_mm"]<.1
+    samples = [drawing._offset_pin_screen(*args,(15,20.1133),span,x,supports)["peak_displacement_um"] for x in (-10,0,10)]
+    assert max(samples)<result["witness"]["peak_displacement_um"]
+    assert search(20.10969)["status"]=="witnessed_violation"
+    assert search(20.10971)["status"]=="inconclusive"
+    with pytest.raises(ValueError,match="outside"):
+        drawing._pin_load_position_search(*args,(15,20),span,75,supports)

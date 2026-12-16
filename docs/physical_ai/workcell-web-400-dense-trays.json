@@ -1,0 +1,268 @@
+{
+  "coverage_sha256": "a935b1f1dc8dbc01a352182ab26a360ede6c0419c145063701885444a16b219a",
+  "midpoints_sha256": "d31add0aa1d71de44b4e0d3159f7c7d17387fb5e854268d781d7be80ac452f43",
+  "rows": [
+    {
+      "threshold_um": 100,
+      "held_tray": 0,
+      "training_flags": 27,
+      "held_flags": 8,
+      "minimum_sets": 20,
+      "chosen_deg": [
+        0,
+        22.5,
+        90,
+        292.5
+      ],
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-3",
+        "bushing-0-4",
+        "bushing-0-6"
+      ],
+      "miss_range": [
+        1,
+        5
+      ]
+    },
+    {
+      "threshold_um": 100,
+      "held_tray": 1,
+      "training_flags": 26,
+      "held_flags": 9,
+      "minimum_sets": 14,
+      "chosen_deg": [
+        0,
+        45,
+        247.5,
+        270,
+        292.5
+      ],
+      "missed": [],
+      "miss_range": [
+        0,
+        2
+      ]
+    },
+    {
+      "threshold_um": 100,
+      "held_tray": 2,
+      "training_flags": 26,
+      "held_flags": 9,
+      "minimum_sets": 1,
+      "chosen_deg": [
+        135,
+        247.5,
+        270,
+        292.5
+      ],
+      "missed": [
+        "bushing-2-7"
+      ],
+      "miss_range": [
+        1,
+        1
+      ]
+    },
+    {
+      "threshold_um": 100,
+      "held_tray": 3,
+      "training_flags": 26,
+      "held_flags": 9,
+      "minimum_sets": 1,
+      "chosen_deg": [
+        225,
+        247.5,
+        270,
+        315
+      ],
+      "missed": [
+        "bushing-3-0",
+        "bushing-3-3",
+        "bushing-3-4"
+      ],
+      "miss_range": [
+        3,
+        3
+      ]
+    },
+    {
+      "threshold_um": 200,
+      "held_tray": 0,
+      "training_flags": 26,
+      "held_flags": 5,
+      "minimum_sets": 4,
+      "chosen_deg": [
+        0,
+        45,
+        180,
+        202.5,
+        270,
+        292.5
+      ],
+      "missed": [
+        "bushing-0-6"
+      ],
+      "miss_range": [
+        0,
+        1
+      ]
+    },
+    {
+      "threshold_um": 200,
+      "held_tray": 1,
+      "training_flags": 23,
+      "held_flags": 8,
+      "minimum_sets": 1,
+      "chosen_deg": [
+        0,
+        202.5,
+        270,
+        292.5,
+        315
+      ],
+      "missed": [
+        "bushing-1-0"
+      ],
+      "miss_range": [
+        1,
+        1
+      ]
+    },
+    {
+      "threshold_um": 200,
+      "held_tray": 2,
+      "training_flags": 22,
+      "held_flags": 9,
+      "minimum_sets": 2,
+      "chosen_deg": [
+        0,
+        180,
+        202.5,
+        270,
+        292.5,
+        315
+      ],
+      "missed": [],
+      "miss_range": [
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 200,
+      "held_tray": 3,
+      "training_flags": 22,
+      "held_flags": 9,
+      "minimum_sets": 6,
+      "chosen_deg": [
+        0,
+        45,
+        180,
+        270,
+        315
+      ],
+      "missed": [
+        "bushing-3-3",
+        "bushing-3-6",
+        "bushing-3-7"
+      ],
+      "miss_range": [
+        2,
+        6
+      ]
+    },
+    {
+      "threshold_um": 300,
+      "held_tray": 0,
+      "training_flags": 19,
+      "held_flags": 0,
+      "minimum_sets": 6,
+      "chosen_deg": [
+        0,
+        45,
+        67.5,
+        112.5,
+        157.5,
+        180,
+        247.5,
+        337.5
+      ],
+      "missed": [],
+      "miss_range": [
+        0,
+        0
+      ]
+    },
+    {
+      "threshold_um": 300,
+      "held_tray": 1,
+      "training_flags": 13,
+      "held_flags": 6,
+      "minimum_sets": 6,
+      "chosen_deg": [
+        0,
+        45,
+        67.5,
+        112.5,
+        157.5,
+        180,
+        337.5
+      ],
+      "missed": [
+        "bushing-1-0"
+      ],
+      "miss_range": [
+        1,
+        1
+      ]
+    },
+    {
+      "threshold_um": 300,
+      "held_tray": 2,
+      "training_flags": 12,
+      "held_flags": 7,
+      "minimum_sets": 3,
+      "chosen_deg": [
+        0,
+        22.5,
+        45,
+        67.5,
+        157.5,
+        180,
+        247.5
+      ],
+      "missed": [
+        "bushing-2-5",
+        "bushing-2-8"
+      ],
+      "miss_range": [
+        1,
+        2
+      ]
+    },
+    {
+      "threshold_um": 300,
+      "held_tray": 3,
+      "training_flags": 13,
+      "held_flags": 6,
+      "minimum_sets": 3,
+      "chosen_deg": [
+        0,
+        67.5,
+        112.5,
+        180,
+        247.5,
+        337.5
+      ],
+      "missed": [
+        "bushing-3-0",
+        "bushing-3-2"
+      ],
+      "miss_range": [
+        2,
+        2
+      ]
+    }
+  ]
+}

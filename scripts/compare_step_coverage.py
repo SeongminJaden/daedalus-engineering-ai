@@ -84,7 +84,7 @@ def loss_screen(data):
                                  angle_deg=base["angles_deg"][int(values[worst].argmin())]),rows=rows)
 
 
-def tray_validation(data):
+def tray_validation(data,*,dense=False):
     """Select minimum direction sets without observations from the evaluation tray."""
     raw = (data/"workcell-web-400-step-coverage.json").read_bytes()
     base = json.loads(raw)
@@ -92,6 +92,23 @@ def tray_validation(data):
     if base!=compare(data) or set(sites)!={f"bushing-{i}-{j}" for i in range(4) for j in range(9)}:
         raise ValueError("Unexpected workcell coverage")
     values = np.array(base["changes_um"])
+    angles = base["angles_deg"]
+    hashes = dict(coverage_sha256=hashlib.sha256(raw).hexdigest())
+    if dense:
+        raw_mid = (data/"workcell-web-400-midpoint-screen.json").read_bytes()
+        mid = json.loads(raw_mid)
+        prior = (data/"workcell-web-400-tray-validation.json").read_bytes()
+        if (mid["validation_sha256"]!=hashlib.sha256(prior).hexdigest() or
+                json.loads(prior)["coverage_sha256"]!=hashes["coverage_sha256"] or
+                mid["pitch_um"]!=500 or mid["midpoint_angles_deg"]!=[a+22.5 for a in angles] or
+                [r["site"] for r in mid["rows"]]!=sites):
+            raise ValueError("Inconsistent midpoint archive")
+        extra = np.array([r["midpoint_changes_um"] for r in mid["rows"]])
+        if extra.shape!=values.shape or not np.isfinite(extra).all():
+            raise ValueError("Incomplete midpoint observations")
+        values = np.stack((values,extra),axis=2).reshape(len(sites),16)
+        angles = sorted(angles+mid["midpoint_angles_deg"])
+        hashes["midpoints_sha256"] = hashlib.sha256(raw_mid).hexdigest()
     rows = []
     for threshold in (100,200,300):
         hits = values<=-threshold
@@ -99,8 +116,8 @@ def tray_validation(data):
         for tray in range(4):
             held = np.array([s.startswith(f"bushing-{tray}-") for s in sites])
             training = hits[~held & reference]
-            for size in range(9):
-                choices = [c for c in combinations(range(8),size) if training[:,c].any(axis=1).all()]
+            for size in range(len(angles)+1):
+                choices = [c for c in combinations(range(len(angles)),size) if training[:,c].any(axis=1).all()]
                 if choices:
                     break
             # Break ties by increasing angular order before looking at held sites.
@@ -110,15 +127,18 @@ def tray_validation(data):
             counts = [len(misses(c)) for c in choices]
             rows.append(dict(threshold_um=threshold,held_tray=tray,training_flags=len(training),
                              held_flags=int(reference[held].sum()),minimum_sets=len(choices),
-                             chosen_deg=[base["angles_deg"][j] for j in choices[0]],
+                             chosen_deg=[angles[j] for j in choices[0]],
                              missed=misses(choices[0]),miss_range=[min(counts),max(counts)]))
-    return dict(coverage_sha256=hashlib.sha256(raw).hexdigest(),rows=rows)
+    return dict(**hashes,rows=rows)
 
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--loss-screen",action="store_true",help="Compare fixed and eight-direction step losses")
     parser.add_argument("--tray-validation",action="store_true",help="Hold out each tray when selecting directions")
+    parser.add_argument("--dense-trays",action="store_true",help="Select and score directions on the sixteen-angle grid")
     args = parser.parse_args()
     run = tray_validation if args.tray_validation else loss_screen if args.loss_screen else compare
-    print(json.dumps(run(Path("docs/physical_ai")),indent=2,allow_nan=False))
+    data = Path("docs/physical_ai")
+    report = tray_validation(data,dense=True) if args.dense_trays else run(data)
+    print(json.dumps(report,indent=2,allow_nan=False))

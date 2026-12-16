@@ -3840,3 +3840,45 @@ def test_intermediate_azimuths_expose_three_losses_missed_by_both_grids():
     assert flags[2]-flags[1]=={"bushing-3-3","bushing-3-6","bushing-3-7"}
     assert sum(x>0 for x in gaps.values())==15
     assert abs(max(gaps.values())-327.409)<.001
+
+
+def test_dense_tray_selection_against_exhaustive_site_bitmasks():
+    import json
+    from scripts.compare_step_coverage import tray_validation
+
+    data = REFERENCE.parent
+    def archive(name):
+        return json.loads((data/f"workcell-web-400-{name}.json").read_text())
+
+    report = tray_validation(data,dense=True)
+    assert report==archive("dense-trays")
+    base,mid = archive("step-coverage"),archive("midpoint-screen")
+    sites = base["sites"]
+    for threshold,expected in ((100,(35,8)),(200,(31,5)),(300,(19,5))):
+        flags = {}
+        for i,site in enumerate(sites):
+            angles = base["angles_deg"]+mid["midpoint_angles_deg"]
+            changes = base["changes_um"][i]+mid["rows"][i]["midpoint_changes_um"]
+            for a,v in zip(angles,changes,strict=True):
+                flags[a] = flags.get(a,0) | (int(v<=-threshold)<<i)
+        subsets = [0]
+        for angle in sorted(flags):
+            subsets += [covered|flags[angle] for covered in subsets]
+        full = subsets[-1]
+        folds = [r for r in report["rows"] if r["threshold_um"]==threshold]
+        assert [r["held_tray"] for r in folds]==list(range(4))
+        assert (full.bit_count(),sum(len(r["missed"]) for r in folds))==expected
+        for row in folds:
+            held = sum(1<<i for i,s in enumerate(sites) if s.startswith(f'bushing-{row["held_tray"]}-'))
+            train = full & ~held
+            valid = [i for i,v in enumerate(subsets) if v & train==train]
+            size = min(map(int.bit_count,valid))
+            shortest = [i for i in valid if i.bit_count()==size]
+            assert len(shortest)==row["minimum_sets"]
+            def directions(mask):
+                return [a for j,a in enumerate(sorted(flags)) if mask & (1<<j)]
+            chosen = min(shortest,key=directions)
+            assert directions(chosen)==row["chosen_deg"]
+            assert row["missed"]==[s for i,s in enumerate(sites) if (full^subsets[chosen]) & (1<<i)]
+            counts = [(full^subsets[i]).bit_count() for i in shortest]
+            assert row["miss_range"]==[min(counts),max(counts)]

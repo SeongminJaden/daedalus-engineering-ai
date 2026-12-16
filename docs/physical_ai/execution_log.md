@@ -15201,3 +15201,19 @@ pattern still transfers across trays using the sixteen-direction reference.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Load position interval and dense tray validation
+
+2026-12-16 KST. At 101 N and the 149.95 mm endpoint the numerical
+critical offset is +0.058594 mm for the 90,000 N/mm grade with both
+supports at 95%. A curvature bound verifies the ±10 mm load range at
+both installed endpoints. Next refine only ambiguous load intervals
+when the initial bound is too wide for a decision.
+
+Offline [sixteen-direction validation](pai-2-compression.md#sixteen-direction-validation)
+recovered 26 of 31 reference flags at 200 µm. The tray 3 holdout
+missed two to six sites across tied minimum patterns. Next measure
+the effect of adding redundancy to the direction selection criterion.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

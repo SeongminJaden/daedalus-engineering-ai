@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Sixteen-direction validation
+
+Repeat [tray validation](#held-out-trays) with the [eight intermediate
+azimuths](#intermediate-azimuths) included in both the candidate set
+and the reference. Hold out each tray in turn. Select the shortest
+pattern that recovers the reference flags on the other three trays.
+Resolve ties by ascending angle lists before scoring the withheld tray.
+
+| Loss threshold (µm) | Directions per fold | Held-out flags recovered | Misses |
+| ---: | ---: | ---: | ---: |
+| 100 | 4–5 | 27 of 35 | 8 |
+| 200 | 5–6 | 26 of 31 | 5 |
+| 300 | 6–8 | 14 of 19 | 5 |
+
+At 200 µm, withholding tray 3 produces six equally short five-angle
+patterns. They miss between two and six of its nine flagged sites.
+The first pattern misses three. With tray 1 withheld, the unique
+shortest pattern misses `bushing-1-0` despite its 590.929 µm loss
+at 247.5°. Keep all sixteen sampled directions for the reference
+inspection. Selecting solely for the fewest directions on three
+trays loses coverage on the fourth.
+
+The earlier 28 of 28 result used an eight-angle reference. The two
+experiments differ in both the candidate directions and the set of
+reference flags. Neither measures continuous rim coverage.
+Run `python -m scripts.compare_step_coverage --dense-trays` to reproduce
+the [patterns, misses and tie ranges](workcell-web-400-dense-trays.json).
+
 ### Intermediate azimuths
 
 Freeze the five directions from the [tray study](#held-out-trays).
