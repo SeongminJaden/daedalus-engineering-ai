@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Step height at matched counts
+
+Apply the [paired inspection](#isolated-step-control) to the same
+source bushing after two local reductions. Hold the sixteen angles,
+0.5 mm square footprints and median estimator fixed. Positive changes
+indicate an increase in cap height relative to the flange.
+
+| Mesh | Actual triangles | Minimum change (µm) | Maximum change (µm) |
+| --- | ---: | ---: | ---: |
+| WEB 400, workcell part | 814 | −340.032 | +247.095 |
+| Local profile | 814 | 0 | 0 |
+| Local quadric, requested 814 | 1,126 | +993.462 | +2,384.246 |
+| WEB 415, isolated part | 2,638 | −17.313 | +64.899 |
+| Local profile | 2,638 | 0 | 0 |
+| Local quadric | 2,638 | −0.003 | 0 |
+
+The 814-face profile control preserves this step at all sampled
+locations. Triangle count alone therefore does not require the loss
+seen in job 400. Bore clearance remains a separate constraint.
+The low-count quadric run stopped above its target and cannot serve
+as an equal-count comparison. Its large positive changes also show
+why a loss-only screen can miss substantial height errors. These
+local controls do not identify the service algorithm.
+
+With `fast-simplification==0.1.12`, run
+`python -m scripts.compare_bushing_triangle_counts docs/physical_ai/isolated-bushing-415-source.glb --steps`
+to reproduce the [64 local changes](bushing-web-415-step-counts.json).
+
 ### Isolated step control
 
 The archived [isolated bushing](#isolated-bushing-versus-the-full-industrial-workcell)

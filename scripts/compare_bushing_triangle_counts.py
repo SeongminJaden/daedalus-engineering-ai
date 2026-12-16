@@ -27,7 +27,7 @@ def preserve_profile(mesh, count):
     return result
 
 
-def compare(source):
+def compare(source,*,steps=False):
     import fast_simplification
 
     digest = hashlib.sha256(source.read_bytes()).hexdigest()
@@ -35,6 +35,21 @@ def compare(source):
         raise ValueError("Expected the frozen 128-meridian job 415 source")
     mesh = trimesh.load_scene(source, process=False).to_mesh()
     center = mesh.bounds.mean(axis=0)[[0, 2]]
+    if steps:
+        from scripts.scan_step_angles import measure_steps
+
+        data = Path("docs/physical_ai")
+        raw = (data/"bushing-web-415-step-control.json").read_bytes()
+        paired = json.loads(raw)
+        target = paired["site"]
+        def registration(key):
+            name = "workcell-web-400-"+key
+            content = (data/(name+".json")).read_bytes()
+            if hashlib.sha256(content).hexdigest()!=paired["inputs"][name]:
+                raise ValueError("Changed step registration")
+            return json.loads(content)
+        centers = {r["site"]:np.array(r["source_center_xz_m"]) for r in registration("rim-sites")["rows"]}
+        cap,flange = registration("cap-registration"),registration("flange-registration")
     rows = []
     for count in (814, 2638):
         vertices, faces = fast_simplification.simplify(mesh.vertices.copy(), mesh.faces.copy(),
@@ -45,11 +60,20 @@ def compare(source):
             rows.append(dict(method=method, requested=count, actual=len(part.faces),
                              watertight=part.is_watertight, peak_deg=float(values.max()),
                              above_5_deg=int((values > 5).sum())))
-    return dict(source_sha256=digest, fast_simplification=fast_simplification.__version__, samples=rows)
+            if steps:
+                parts = {"workcell.glb":[(target,mesh)],"decoded.glb":[(target,part)]}
+                changes,_ = measure_steps(parts,target,centers,cap,flange,paired["pitch_um"]*1e-6,
+                                          paired["n"],paired["angles_deg"])
+                rows[-1]["step_change_um"] = changes.tolist()
+    report = dict(source_sha256=digest, fast_simplification=fast_simplification.__version__, samples=rows)
+    if steps:
+        report.update(paired_sha256=hashlib.sha256(raw).hexdigest(),site=target,angles_deg=paired["angles_deg"])
+    return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
+    parser.add_argument("--steps",action="store_true",help="Replay the paired cap and flange measurements")
     args = parser.parse_args()
-    print(json.dumps(compare(args.source), indent=2))
+    print(json.dumps(compare(args.source,steps=args.steps), indent=2, allow_nan=False))

@@ -15280,3 +15280,19 @@ triangle-count controls for a matched-budget step comparison.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Required displacement headroom and matched step controls
+
+2026-12-16 KST. A 0.01 µm reserve against the 20.10971 µm ceiling
+raises the lowest verified grade from 90,000 to 95,000 N/mm in the
+101 N example. Next evaluate the inverse load limit at this reserve
+for each catalog candidate.
+
+Offline [step controls](pai-2-compression.md#step-height-at-matched-counts)
+preserved the sampled step with 814 profile triangles. The quadric
+control targeting 814 returned 1,126 and increased the step by
+993 to 2,384 µm. Next combine step error and bore clearance for
+the same local and WEB outputs to evaluate the design trade-off.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

@@ -4014,3 +4014,36 @@ def test_isolated_bushing_step_control_matches_frozen_workcell_angles():
     assert [a for a,v in zip(angles,scene) if v<=-200]==[45,90,292.5]
     assert angles[alone.argmin()]==67.5 and abs(alone.min()+17.313)<.001
     assert abs(alone.max()-64.899)<.001 and abs(scene.min()+340.032)<.001
+
+
+def test_bushing_triangle_controls_replay_profile_steps_and_keep_quadric_count():
+    import hashlib
+    import json
+    from scripts.compare_bushing_triangle_counts import preserve_profile
+    from scripts.scan_step_angles import measure_steps
+
+    data = REFERENCE.parent
+    report = json.loads((data/"bushing-web-415-step-counts.json").read_text())
+    raw = (data/"bushing-web-415-step-control.json").read_bytes()
+    assert report.pop("paired_sha256")==hashlib.sha256(raw).hexdigest()
+    paired = json.loads(raw)
+    target = report.pop("site")
+    angles = report.pop("angles_deg")
+    assert target==paired["site"] and angles==paired["angles_deg"]
+    mesh = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    def ref(key):
+        return json.loads((data/f"workcell-web-400-{key}.json").read_text())
+    centers = {r["site"]:np.array(r["source_center_xz_m"]) for r in ref("rim-sites")["rows"]}
+    for row in report["samples"]:
+        values = np.array(row.pop("step_change_um"))
+        assert values.shape==(16,) and np.isfinite(values).all()
+        if row["method"]=="profile":
+            parts = {"workcell.glb":[(target,mesh)],"decoded.glb":[(target,preserve_profile(mesh,row["actual"]))]}
+            replay,_ = measure_steps(parts,target,centers,ref("cap-registration"),ref("flange-registration"),
+                                     .0005,256,angles)
+            assert np.max(abs(replay-values))<1e-6 and np.max(abs(values))<1e-6
+        elif row["requested"]==814:
+            assert row["actual"]==1126 and values.min()>993 and values.max()>2384
+        else:
+            assert row["actual"]==2638 and np.max(abs(values))<.004
+    assert report==json.loads((data/"bushing-web-415-count-controls.json").read_text())

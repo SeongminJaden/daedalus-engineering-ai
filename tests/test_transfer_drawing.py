@@ -1864,3 +1864,23 @@ def test_catalog_continuous_displacement_margin_includes_interpolation_error():
         offset = first+(last-first)*i/16
         row = drawing._offset_pin_screen(*args[:5],F("149.95"),offset,(95000,85500),bound=True)
         assert F(margin["lower_bound_um"])<=F(20.10971)-row["upper_um"]
+
+
+def test_requested_displacement_margin_changes_verified_grade_and_rounds_inward():
+    from fractions import Fraction as F
+    args = (13.876,.01,101,200,(15,20.10971),F("149.9"),F(".05"),(100000,50000))
+    kwargs = dict(shortfall=.05,catalog=[85000,90000,95000],left_shortfall=.05,search_range=10,shared_budget=5)
+    plain = drawing._installed_right_support_sizing(*args,**kwargs)["catalog"]
+    screened = drawing._installed_right_support_sizing(*args,**kwargs,range_margin_um=.01)["catalog"]
+    assert plain["load_range_selection"]["lowest_verified_nominal_n_mm"]==90000
+    selected = screened["load_range_selection"]
+    assert selected["lowest_verified_nominal_n_mm"]==95000
+    assert selected["witnessed_failures_n_mm"]==[85000,90000]
+    limit = selected["displacement_requirement"]
+    exact = F(limit["original_limit_um"])-F(limit["required_margin_um"])
+    assert F(limit["adjusted_limit_um"])<=exact==F(limit["adjusted_limit_exact_um"])
+    bounds = screened["candidates"][-1]["certified_range_displacement_margin"]
+    assert F(bounds["lower_bound_um"])<=F(bounds["above_requested_margin_um"])+F(.01)
+    assert bounds["lower_bound_um"]>=.01
+    with pytest.raises(ValueError,match="range margin"):
+        drawing._installed_right_support_sizing(*args,**kwargs,range_margin_um=21)
