@@ -4883,6 +4883,31 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Four-direction step fit
+
+Can a uniform step change plus a linear height gradient reproduce all
+four observations? Rotate the [opposing pair](#opposite-step-heights)
+by 90° about each source center, keeping the camera fixed. Apply
+the same first-return and source-plane checks to [the third strip](workcell-web-400-perpendicular-steps.json)
+and [the fourth strip](workcell-web-400-cross-steps.json).
+
+For decoded minus source step changes A, B, C and D around the two
+opposing axes, a linear model predicts equal opposite-pair means.
+The least-squares fit has one common intercept and two slope terms.
+The absolute residual at each position is |A + B − C − D| / 4.
+An independent least-squares regression checks this expression.
+
+Across 36 sites the residual ranges from 0.382 to 265.964 µm with
+a median of 63.666 µm. Seven exceed 100 µm. At `bushing-1-1`,
+the original pair averages −255.043 µm and the perpendicular pair
+averages +276.885 µm. A single linear gradient cannot reconcile
+those readings. The residual does not identify a processing cause.
+Four locations leave the intervening surface unsampled.
+
+Run `python -m scripts.check_workcell_steps --perpendicular` for C
+and append `--opposite` for D and the residuals. The latter uses
+the archived opposite pair and perpendicular measurements.
+
 ### Opposite step heights
 
 Rotate the [cap and flange footprints](#step-height-across-all-bushings)

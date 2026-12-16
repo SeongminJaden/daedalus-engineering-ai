@@ -3432,3 +3432,33 @@ def test_opposite_bushing_steps_separate_common_and_directional_changes():
     assert ((abs(a)>100)&(abs(b)>100)).sum()==8
     assert ((abs(a)>100)|(abs(b)>100)).sum()==25
     assert (a*b<0).sum()==17
+
+
+def test_four_bushing_steps_bound_the_error_of_a_common_linear_gradient():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    reports = []
+    for key in ("steps","opposite-steps","perpendicular-steps","cross-steps"):
+        report = json.loads((data/f"workcell-web-400-{key}.json").read_text())
+        for source,digest in report["inputs"].items():
+            assert hashlib.sha256((data/f"workcell-web-400-{source}.json").read_bytes()).hexdigest() == digest
+        reports.append(report["rows"])
+    design = np.array([[1,1,0],[1,-1,0],[1,0,1],[1,0,-1]])
+    residuals = []
+    for points in zip(*reports,strict=True):
+        assert len({r["site"] for r in points})==1
+        changes = []
+        for point in points:
+            cap,flange = (point["median_mm"][key] for key in ("cap","flange"))
+            raw,web = (cap[k]-flange[k] for k in ("workcell.glb","decoded.glb"))
+            assert abs(raw-34)<.0002
+            changes.append(1000*(web-raw))
+        fit = np.linalg.lstsq(design,changes,rcond=None)[0]
+        error = abs(changes-design@fit)
+        assert np.allclose(error,points[-1]["plane_residual_um"],atol=1e-8,rtol=0)
+        residuals.append(max(error))
+    assert len(residuals)==36 and sum(v>100 for v in residuals)==7
+    assert reports[0][np.argmax(residuals)]["site"] == "bushing-1-1"
+    assert abs(max(residuals)-265.964)<.001

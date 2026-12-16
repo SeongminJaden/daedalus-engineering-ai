@@ -1493,3 +1493,21 @@ def test_pin_full_span_load_limit_forward_replay(limits,expected):
     zero = beam(0,(0,0))["full_span_load_screen"]
     assert zero["allowable_load_n"]==0 and zero["passes"]
     assert zero["next_load_violations"]==["stress","full_span_deflection"]
+
+
+def test_full_span_grid_replays_selected_and_next_nominal_endpoints():
+    from fractions import Fraction
+    def beam(span,load=100,limits=(15,20.133),size=False):
+        return drawing._solid_pin_bending(13.878,.01,load,span,200,limits=limits,size_span=size,
+                                          span_drawing=(.1,.05),support_stiffness_n_mm=(100000,50000))
+    sizing = beam(150,size=True)["support_span_sizing"]
+    grid = sizing["full_span_drawing_grid"]
+    assert sizing["drawing_grid"]["selected"]["nominal_span_mm"]==150
+    assert grid["selected"]["nominal_span_mm"]==149.9
+    for row in (grid["selected"],grid["next_step"]):
+        endpoints = [beam(Fraction(str(x))) for x in row["installed_span_mm"]]
+        assert [r["full_span_load_screen"]["violations"] for r in endpoints]==row["endpoint_violations"]
+    assert grid["next_step"]["endpoint_violations"]==[[],["full_span_deflection"]]
+    assert beam(150,load=0,size=True)["support_span_sizing"]["full_span_drawing_grid"]["status"]=="unbounded_zero_load"
+    blocked = beam(150,limits=(15,.9),size=True)["support_span_sizing"]["full_span_drawing_grid"]
+    assert blocked["status"]=="no_passing_grid_span"

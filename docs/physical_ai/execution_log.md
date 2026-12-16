@@ -14991,3 +14991,16 @@ show changes above 100 µm in magnitude on at least one side at
 linear gradient hypothesis. Chrome unavailable. Guide and replies
 unchecked. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Whole-span spacing and four-direction height model
+
+2026-12-16 KST. With 100 N, 15 MPa, 20.133 µm and unequal
+support stiffnesses, the midpoint permits 150.0 ±0.05 mm.
+The whole-span criterion selects 149.9 ±0.05 mm. Next apply
+the peak criterion to pin diameter and clearance selection.
+
+[Four-direction step fitting](pai-2-compression.md#four-direction-step-fit)
+leaves over 100 µm of residual at seven of 36 sites. Next test
+the fitted model on diagonal positions held out of the fit.
+Chrome unavailable. Guide and replies unchecked. Last observed
+13 pending reports and 43 credits. No upload, report or credit use.

@@ -1348,6 +1348,18 @@ def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,si
         if size_span:
             result["support_span_sizing"] = _pin_span_sizing(
                 span_mm,force*stress_per_n,force*bending_per_n,limits,span_drawing,force*settlement_per_n)
+            if support_pair and span_drawing is not None:
+                def span_failures(installed_mm):
+                    scale = installed_mm/Fraction(span_mm)
+                    failed = []
+                    if force*stress_per_n*scale>Fraction(limits[0]):
+                        failed.append("stress")
+                    if not _span_displacement(*ends_m,beam_m*scale**3,installed_mm/1000,limit_m,verdict_only=True):
+                        failed.append("full_span_deflection")
+                    return failed
+                whole_grid = (_pin_span_grid(span_drawing,span_failures) if force else
+                              dict(status="unbounded_zero_load",maximum_nominal_span_mm=None))
+                result["support_span_sizing"]["full_span_drawing_grid"] = whole_grid
     return result
 
 
@@ -1378,32 +1390,40 @@ def _pin_span_sizing(span_mm,stress,deflection,limits,span_drawing=None,settleme
         result["support_settlement_um"] = float(settlement)
         result["settlement_exhausts_displacement_limit"] = settlement>=deflection_limit
     if span_drawing is not None:
-        step,tolerance = (Fraction(str(v)) for v in span_drawing)
-        def replay(index):
-            nominal = index*step
-            ends = [nominal-tolerance,nominal+tolerance]
-            violations = [failures(x) if x>0 else ["nonpositive_span"] for x in ends]
-            return dict(nominal_span_mm=float(nominal),installed_span_mm=list(map(float,ends)),
-                        endpoint_violations=violations,passes=not any(violations))
-        # Lower endpoint must remain positive. Beyond this first grid index,
-        # both demands increase monotonically with nominal span.
-        first = tolerance//step+1
-        grid = dict(step_mm=float(step),installed_tolerance_mm=float(tolerance))
-        if replay(first)["passes"]:
-            low,high = first,2*first
-            while not failures(high*step+tolerance):
-                low,high = high,2*high
-            while high-low>1:
-                mid = (low+high)//2
-                if failures(mid*step+tolerance):
-                    high = mid
-                else:
-                    low = mid
-            grid.update(status="feasible",selected=replay(low),next_step=replay(high))
-        else:
-            grid.update(status="no_passing_grid_span",first_positive_interval=replay(first))
-        result["drawing_grid"] = grid
+        result["drawing_grid"] = _pin_span_grid(span_drawing,failures)
     return result
+
+
+def _pin_span_grid(span_drawing,failures):
+    """Select the largest positive nominal whose installed interval passes."""
+    from fractions import Fraction
+
+    step,tolerance = (Fraction(str(v)) for v in span_drawing)
+    def replay(index):
+        nominal = index*step
+        ends = [nominal-tolerance,nominal+tolerance]
+        violations = [failures(x) if x>0 else ["nonpositive_span"] for x in ends]
+        return dict(nominal_span_mm=float(nominal),installed_span_mm=list(map(float,ends)),
+                    endpoint_violations=violations,passes=not any(violations))
+    # Lower endpoint must remain positive. Beyond this first grid index,
+    # both demands increase monotonically with nominal span.
+    first = tolerance//step+1
+    grid = dict(step_mm=float(step),installed_tolerance_mm=float(tolerance))
+    if replay(first)["passes"]:
+        low,high = first,2*first
+        while not failures(high*step+tolerance):
+            low,high = high,2*high
+        while high-low>1:
+            mid = (low+high)//2
+            if failures(mid*step+tolerance):
+                high = mid
+            else:
+                low = mid
+        grid.update(status="feasible",selected=replay(low),next_step=replay(high))
+    else:
+        grid.update(status="no_passing_grid_span",first_positive_interval=replay(first))
+    return grid
+
 
 
 def _bending_limited_reserve(pin,housing,ptol,htol,step,end_margins,cos_pin,loading,limits,support_stiffness_n_mm=None):
