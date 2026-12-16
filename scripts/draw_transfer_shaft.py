@@ -1248,7 +1248,7 @@ def _diameter_grid_repair(side,nominal,tolerance,step,residuals,cos_pin):
     return result
 
 
-def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,size_span=False,span_drawing=None,support_stiffness_n_mm=None):
+def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,size_span=False,span_drawing=None,support_stiffness_n_mm=None,size_support=False):
     """Simply supported solid round pin under a transverse midspan point load."""
     from fractions import Fraction
 
@@ -1279,6 +1279,31 @@ def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,si
             allowable_load_by_constraint_n={k:inward(v) for k,v in capacities.items()},
             allowable_load_n=inward(capacity),governing_constraints=[k for k,v in capacities.items() if v==capacity],
             remaining_load_n=float(capacity-force),passes=force<=capacity)
+        if size_support:
+            available = Fraction(limits[1])-force*bending_per_n
+            sizing = dict(minimum_stiffness_per_end_n_mm=None,
+                          rigid_deflection_headroom_um=float(available))
+            if not force:
+                sizing["status"] = "any_positive_stiffness_zero_load"
+            elif force*stress_per_n>Fraction(limits[0]):
+                sizing["status"] = "stress_exceeds_limit"
+            elif available<=0:
+                sizing["status"] = "rigid_support_only" if available==0 else "rigid_deflection_exceeds_limit"
+            else:
+                import sys
+                threshold = 500*force/available
+                if threshold>Fraction(sys.float_info.max):
+                    sizing["status"] = "exceeds_finite_stiffness_range"
+                else:
+                    k = float(threshold)
+                    if Fraction(k)<threshold:
+                        k = math.nextafter(k,math.inf)
+                    lower = math.nextafter(k,0.)
+                    sizing.update(status="feasible",minimum_stiffness_per_end_n_mm=k,
+                                  deflection_margin_um=float(available-500*force/Fraction(k)),
+                                  next_lower_stiffness_n_mm=lower,
+                                  next_lower_deflection_margin_um=float(available-500*force/Fraction(lower)) if lower else None)
+            result["support_stiffness_sizing"] = sizing
         if size_span:
             result["support_span_sizing"] = _pin_span_sizing(
                 span_mm,force*stress_per_n,force*bending_per_n,limits,span_drawing,force*settlement_per_n)
@@ -1392,7 +1417,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         pivot_bracket_overhangs_mm=None, pivot_overhang_oversize_mm=None, pivot_service_clearance_mm=None, size_pivot_service_clearance=False,
                         size_pivot_location_tolerance=False, pivot_shop_tolerances_mm=None, size_shop_keepout_tolerances=False,
                         pivot_channel_shop_tolerances_mm=None, shop_additional_service_margin_mm=None, size_shop_additional_margin=False,
-                        shop_angular_headroom_deg=None, shop_grid_origin_tolerance_mm=None, size_shop_grid_origin_tolerance=False,shop_datum_grades_mm=None,shop_revision_caps_mm=None,diameter_repair_step_mm=None,diameter_pivot_tolerance_mm=None,diameter_repair_reserve_mm=None,pin_bending=None,pin_bending_limits=None,pin_span_drawing_mm=None,pin_support_stiffness_n_mm=None):
+                        shop_angular_headroom_deg=None, shop_grid_origin_tolerance_mm=None, size_shop_grid_origin_tolerance=False,shop_datum_grades_mm=None,shop_revision_caps_mm=None,diameter_repair_step_mm=None,diameter_pivot_tolerance_mm=None,diameter_repair_reserve_mm=None,pin_bending=None,pin_bending_limits=None,pin_span_drawing_mm=None,pin_support_stiffness_n_mm=None,size_pin_support_at_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -1411,6 +1436,12 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             type(diameter_pivot_tolerance_mm) not in (int,float) or not math.isfinite(diameter_pivot_tolerance_mm)
             or diameter_pivot_tolerance_mm<0):
         raise ValueError("Specify a finite nonnegative pivot half-width with the diameter repair grid")
+    if size_pin_support_at_mm is not None and (
+            pin_bending_limits is None or diameter_repair_reserve_mm is None or
+            not isinstance(size_pin_support_at_mm,(tuple,list)) or len(size_pin_support_at_mm)!=2 or
+            any(type(v) not in (int,float) or not math.isfinite(v) for v in size_pin_support_at_mm) or
+            not 0<=size_pin_support_at_mm[1]<size_pin_support_at_mm[0]):
+        raise ValueError("Pin support sizing requires a positive span interval, nonnegative tolerance, bending limits and reserve repair")
     if pin_support_stiffness_n_mm is not None and (pin_bending is None or
             type(pin_support_stiffness_n_mm) not in (int,float) or
             not math.isfinite(pin_support_stiffness_n_mm) or pin_support_stiffness_n_mm<=0):
@@ -1873,6 +1904,22 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                                           size_span=key=="reserved_repair",span_drawing=pin_span_drawing_mm,
                                                           support_stiffness_n_mm=pin_support_stiffness_n_mm)
                                         if pin["feasible"] else None)
+                if size_pin_support_at_mm is not None:
+                    nominal,tol = map(lambda x: Fraction(str(x)),size_pin_support_at_mm)
+                    selected = reserved["pin"]
+                    installed = dict(nominal_span_mm=float(nominal),installed_span_mm=[float(nominal-tol),float(nominal+tol)])
+                    if selected["feasible"]:
+                        upper = _solid_pin_bending(selected["diameter_mm"],pin_diameter_tolerance_mm,
+                            pin_bending[0],nominal+tol,pin_bending[2],limits=pin_bending_limits,size_support=True)
+                        installed.update(upper["support_stiffness_sizing"])
+                        stiffness = installed["minimum_stiffness_per_end_n_mm"]
+                        if stiffness is not None:
+                            installed["endpoint_screens"] = [_solid_pin_bending(selected["diameter_mm"],pin_diameter_tolerance_mm,
+                                pin_bending[0],end,pin_bending[2],limits=pin_bending_limits,support_stiffness_n_mm=stiffness)
+                                ["static_load_screen"] for end in (nominal-tol,nominal+tol)]
+                    else:
+                        installed["status"] = "no_reserved_pin"
+                    bending["installed_span_support_sizing"] = installed
                 if pin_bending_limits is not None:
                     bending["reserve_capacity"] = _bending_limited_reserve(pin_diameter_mm,housing_bore_mm,ptol,htol,
                         step,end_margins,cos_pin,pin_bending,pin_bending_limits,pin_support_stiffness_n_mm)
@@ -2021,8 +2068,10 @@ if __name__ == "__main__":
                         help="Size reserve-repaired pin support spacing with a zero-origin grid and symmetric installation tolerance")
     parser.add_argument("--pin-support-stiffness-n-mm",type=float,
                         help="Equal vertical stiffness in N/mm for each pin support")
+    parser.add_argument("--size-pin-support-at-mm",type=float,nargs=2,metavar=("SPAN","TOLERANCE"),
+                        help="Size equal per-end pin support stiffness at the specified nominal span and symmetric tolerance")
     args = parser.parse_args()
-    if (args.pin_support_stiffness_n_mm is not None or args.pin_span_drawing_mm is not None or args.pin_bending_limits is not None or args.pin_bending is not None or args.diameter_repair_reserve_mm is not None or args.diameter_repair_step_mm is not None or args.diameter_pivot_tolerance_mm is not None) and not args.check_collision_fit:
+    if (args.size_pin_support_at_mm is not None or args.pin_support_stiffness_n_mm is not None or args.pin_span_drawing_mm is not None or args.pin_bending_limits is not None or args.pin_bending is not None or args.diameter_repair_reserve_mm is not None or args.diameter_repair_step_mm is not None or args.diameter_pivot_tolerance_mm is not None) and not args.check_collision_fit:
         parser.error("Diameter repair options require --check-collision-fit")
     if (args.shop_revision_caps_mm is not None or args.shop_datum_grades_mm is not None or args.size_shop_grid_origin_tolerance or args.shop_grid_origin_tolerance_mm is not None or args.shop_angular_headroom_deg is not None or args.size_shop_additional_margin or args.shop_additional_service_margin_mm is not None or args.pivot_channel_shop_tolerances_mm is not None or args.size_shop_keepout_tolerances or args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepout_tolerances_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm,args.pivot_overhang_oversize_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
@@ -2084,7 +2133,7 @@ if __name__ == "__main__":
                                              size_shop_additional_margin=args.size_shop_additional_margin,
                                              shop_angular_headroom_deg=args.shop_angular_headroom_deg,shop_grid_origin_tolerance_mm=args.shop_grid_origin_tolerance_mm,
                                              size_shop_grid_origin_tolerance=args.size_shop_grid_origin_tolerance,shop_datum_grades_mm=args.shop_datum_grades_mm,shop_revision_caps_mm=args.shop_revision_caps_mm,diameter_repair_step_mm=args.diameter_repair_step_mm,
-                                             diameter_pivot_tolerance_mm=args.diameter_pivot_tolerance_mm,diameter_repair_reserve_mm=args.diameter_repair_reserve_mm,pin_bending=args.pin_bending,pin_bending_limits=args.pin_bending_limits,pin_span_drawing_mm=args.pin_span_drawing_mm,pin_support_stiffness_n_mm=args.pin_support_stiffness_n_mm),indent=2,allow_nan=False))
+                                             diameter_pivot_tolerance_mm=args.diameter_pivot_tolerance_mm,diameter_repair_reserve_mm=args.diameter_repair_reserve_mm,pin_bending=args.pin_bending,pin_bending_limits=args.pin_bending_limits,pin_span_drawing_mm=args.pin_span_drawing_mm,pin_support_stiffness_n_mm=args.pin_support_stiffness_n_mm,size_pin_support_at_mm=args.size_pin_support_at_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

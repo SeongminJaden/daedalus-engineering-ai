@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Camera position at the control pixel
+
+The [11.2 mm drop](#height-error-without-a-threshold-crossing) is
+sensitive to camera position. Translate the same 500 µm square on
+both meshes. Hold the camera orientation and mesh registration fixed.
+Sample zero and offsets of ±1, ±2, ±5, ±10, ±25 and ±50 µm along
+one axis at a time. Every first return still belongs to `bushing-1-3`.
+
+| X shift (µm), Z fixed | Source median (mm) | Decoded median (mm) | Source minus decoded (mm) |
+| ---: | ---: | ---: | ---: |
+| 0 | 786.001 | 774.821 | +11.181 |
+| +1 | 786.000 | 774.646 | +11.354 |
+| +2 | 753.999 | 774.465 | −20.466 |
+| +25 | 753.976 | 753.773 | +0.204 |
+
+The table uses 512 × 512 rays per footprint. The two adjacent
+positive shifts at +1 and +2 µm bracket a source median transition
+across Y = 770 mm. The decoded median stays above the plane at both
+positions. Across all 25 placements, the differences measured on
+256 × 256 and 512 × 512 grids agree within 0.007 mm. Refining the
+grid alone cannot remove sensitivity to where this footprint falls.
+A single signed difference at this edge cannot establish a fixed
+surface displacement.
+
+Run `python -m scripts.check_rim_registration` to reproduce the
+[paired camera shifts](workcell-web-400-rim-registration.json).
+The zero shifts are checked against the earlier control medians.
+
 ### Height error without a threshold crossing
 
 The [four-strip scan](#quarter-turn-inspection) left one site with

@@ -14933,3 +14933,18 @@ At 512 × 512 it drops 11.181 mm. Next compare the sensitivity
 of this location to lateral camera registration. Chrome unavailable.
 Guide and replies unchecked. Last observed 13 pending reports
 and 43 credits. No upload, report or credit use.
+
+### Support stiffness requirement and camera registration
+
+2026-12-16 KST. To keep the 148.6 ±0.05 mm spacing at 100 N,
+the reserved pin needs at least 103,112.481 N/mm per support
+(rounded upward). The upper endpoint governs the 19.33 µm
+displacement limit. Next examine unequal support stiffness and
+the resulting rotation of the support line.
+
+The [job 400 registration sweep](pai-2-compression.md#camera-position-at-the-control-pixel)
+changes the sign of the median difference between +1 and +2 µm
+in X. The source switches layers. Next compare a fixed interior
+footprint away from the rim as a control. Chrome unavailable.
+Guide and replies unchecked. Last observed 13 pending reports
+and 43 credits. No upload, report or credit use.

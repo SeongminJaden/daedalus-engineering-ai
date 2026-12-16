@@ -3334,3 +3334,26 @@ def test_rim_non_crossing_control_retains_large_continuous_depth_change():
             assert 11.1 < drop < 11.3
         if n == 128:
             assert abs(drop-control["drop_mm"]) < 1e-6
+
+
+def test_common_camera_shift_flips_source_median_before_decoded_median():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-rim-registration.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest() == digest
+    assert report["site"] == "bushing-1-3" and report["pitch_um"] == 500
+    results = {}
+    for n in (256,512):
+        rows = {tuple(r["shift_um"]):r for r in report["rows"] if r["n"]==n}
+        assert len(rows) == 25
+        assert 11.17 < rows[0,0]["drop_mm"] < 11.19
+        assert rows[1,0]["drop_mm"] > 11 and rows[2,0]["drop_mm"] < -20
+        assert rows[1,0]["median_mm"]["workcell.glb"] > 770 > rows[2,0]["median_mm"]["workcell.glb"]
+        assert rows[2,0]["median_mm"]["decoded.glb"] > 770
+        for r in rows.values():
+            assert r["drop_mm"] == r["median_mm"]["workcell.glb"]-r["median_mm"]["decoded.glb"]
+        results[n] = rows
+    assert max(abs(r["drop_mm"]-results[512][key]["drop_mm"]) for key,r in results[256].items()) < .007

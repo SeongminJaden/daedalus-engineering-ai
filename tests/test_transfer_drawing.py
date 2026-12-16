@@ -1405,3 +1405,24 @@ def test_equal_pin_support_settlement_capacity_span_and_grid():
     for value in (0,-1,float("inf")):
         with pytest.raises(ValueError,match="stiffness"):
             drawing.check_collision_fit(None,20,13,pin_bending=(100,150,200),pin_support_stiffness_n_mm=value)
+
+
+def test_inverse_pin_support_sizing_replays_adjacent_stiffness_and_unattainable_cases():
+    from fractions import Fraction
+    def beam(load=100,limits=(15,19.33),stiffness=None):
+        return drawing._solid_pin_bending(13.878,.01,load,Fraction("148.65"),200,
+            limits=limits,size_support=True,support_stiffness_n_mm=stiffness)
+    result = beam()["support_stiffness_sizing"]
+    minimum = result["minimum_stiffness_per_end_n_mm"]
+    assert minimum==pytest.approx(103112.48099048)
+    assert beam(stiffness=minimum)["static_load_screen"]["passes"]
+    assert not beam(stiffness=math.nextafter(minimum,0))["static_load_screen"]["passes"]
+    assert result["next_lower_deflection_margin_um"]<0
+    assert beam(load=0,limits=(0,0))["support_stiffness_sizing"]["status"]=="any_positive_stiffness_zero_load"
+    assert beam(limits=(1,20))["support_stiffness_sizing"]["status"]=="stress_exceeds_limit"
+    assert beam(limits=(15,1))["support_stiffness_sizing"]["status"]=="rigid_deflection_exceeds_limit"
+    rigid = 100*Fraction("0.14865")**3*10**6/(48*200*10**9*
+        (Fraction(math.pi)*((Fraction(13.878)-Fraction(.01))/1000)**4/64))
+    assert beam(limits=(15,rigid))["support_stiffness_sizing"]["status"]=="rigid_support_only"
+    with pytest.raises(ValueError,match="support sizing"):
+        drawing.check_collision_fit(None,20,13,size_pin_support_at_mm=(1,1))
