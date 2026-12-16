@@ -12,7 +12,7 @@ from scripts.check_bushing_silhouette import edges
 from scripts.select_clearance_mesh import minimum_radius
 
 
-def compare(data):
+def load_control(data):
     raw = (data/"bushing-web-415-staggered.json").read_bytes()
     plan = json.loads(raw)
     path = data/"isolated-bushing-415-source.glb"
@@ -25,6 +25,11 @@ def compare(data):
     part = trimesh.load_scene(io.BytesIO(blob),file_type="glb",process=False).to_mesh()
     if not part.is_volume or len(part.faces)!=2820:
         raise ValueError("Changed topology")
+    return raw,plan,source,part,blob
+
+
+def compare(data):
+    raw,plan,source,part,blob = load_control(data)
     triangles = (part.triangles[:,:,[0,2]]-[.8,-.55])*1e6
     radius = 9980
     angles = np.arange(256)*180/256

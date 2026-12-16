@@ -1,0 +1,296 @@
+{
+  "plan_sha256": "1f79573939e705b8af90c6dcf9d71ed86e2d0f2cd1dab87a80964aabff45b15a",
+  "glb_sha256": "979886d8ae0863c2f65cc193d6583c197a3c8e9471286e18a0004647e7547416",
+  "views": 128,
+  "phases_per_camera": 8,
+  "rows": [
+    {
+      "band": "shoulder_bevel",
+      "model": "source",
+      "pitch_um": 5,
+      "min_gap_um": 13.85204065034668,
+      "interferences": 0,
+      "worst_indices": [
+        52,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "shoulder_bevel",
+      "model": "source",
+      "pitch_um": 10,
+      "min_gap_um": 10.759379483433804,
+      "interferences": 0,
+      "worst_indices": [
+        52,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "shoulder_bevel",
+      "model": "source",
+      "pitch_um": 25,
+      "min_gap_um": 1.4782068422628072,
+      "interferences": 0,
+      "worst_indices": [
+        53,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "shoulder_bevel",
+      "model": "source",
+      "pitch_um": 50,
+      "min_gap_um": -13.988591115326926,
+      "interferences": 4224,
+      "worst_indices": [
+        53,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "shoulder_bevel",
+      "model": "reduced",
+      "pitch_um": 5,
+      "min_gap_um": -1.1694564460849506,
+      "interferences": 403,
+      "worst_indices": [
+        76,
+        4,
+        4
+      ]
+    },
+    {
+      "band": "shoulder_bevel",
+      "model": "reduced",
+      "pitch_um": 10,
+      "min_gap_um": -3.3785001367359655,
+      "interferences": 558,
+      "worst_indices": [
+        76,
+        7,
+        7
+      ]
+    },
+    {
+      "band": "shoulder_bevel",
+      "model": "reduced",
+      "pitch_um": 25,
+      "min_gap_um": -11.772866161212733,
+      "interferences": 1041,
+      "worst_indices": [
+        76,
+        6,
+        6
+      ]
+    },
+    {
+      "band": "shoulder_bevel",
+      "model": "reduced",
+      "pitch_um": 50,
+      "min_gap_um": -13.988591115326926,
+      "interferences": 3092,
+      "worst_indices": [
+        75,
+        7,
+        7
+      ]
+    },
+    {
+      "band": "top_bevel",
+      "model": "source",
+      "pitch_um": 5,
+      "min_gap_um": 13.856497209068039,
+      "interferences": 0,
+      "worst_indices": [
+        28,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "top_bevel",
+      "model": "source",
+      "pitch_um": 10,
+      "min_gap_um": 10.762322339283855,
+      "interferences": 0,
+      "worst_indices": [
+        30,
+        4,
+        3
+      ]
+    },
+    {
+      "band": "top_bevel",
+      "model": "source",
+      "pitch_um": 25,
+      "min_gap_um": 1.4823790263362753,
+      "interferences": 0,
+      "worst_indices": [
+        75,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "top_bevel",
+      "model": "source",
+      "pitch_um": 50,
+      "min_gap_um": -13.984416109964513,
+      "interferences": 4224,
+      "worst_indices": [
+        75,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "top_bevel",
+      "model": "reduced",
+      "pitch_um": 5,
+      "min_gap_um": -0.281381652903292,
+      "interferences": 31,
+      "worst_indices": [
+        100,
+        7,
+        7
+      ]
+    },
+    {
+      "band": "top_bevel",
+      "model": "reduced",
+      "pitch_um": 10,
+      "min_gap_um": -3.3740426539588952,
+      "interferences": 374,
+      "worst_indices": [
+        100,
+        7,
+        7
+      ]
+    },
+    {
+      "band": "top_bevel",
+      "model": "reduced",
+      "pitch_um": 25,
+      "min_gap_um": -11.768408228253975,
+      "interferences": 1041,
+      "worst_indices": [
+        100,
+        6,
+        6
+      ]
+    },
+    {
+      "band": "top_bevel",
+      "model": "reduced",
+      "pitch_um": 50,
+      "min_gap_um": -13.984416109960875,
+      "interferences": 2683,
+      "worst_indices": [
+        53,
+        7,
+        7
+      ]
+    },
+    {
+      "band": "barrel",
+      "model": "source",
+      "pitch_um": 5,
+      "min_gap_um": 13.852040650343042,
+      "interferences": 0,
+      "worst_indices": [
+        52,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "barrel",
+      "model": "source",
+      "pitch_um": 10,
+      "min_gap_um": 10.759379483431985,
+      "interferences": 0,
+      "worst_indices": [
+        52,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "barrel",
+      "model": "source",
+      "pitch_um": 25,
+      "min_gap_um": 1.4782068422609882,
+      "interferences": 0,
+      "worst_indices": [
+        53,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "barrel",
+      "model": "source",
+      "pitch_um": 50,
+      "min_gap_um": -13.988591115328745,
+      "interferences": 4224,
+      "worst_indices": [
+        53,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "barrel",
+      "model": "reduced",
+      "pitch_um": 5,
+      "min_gap_um": 13.852040650343042,
+      "interferences": 0,
+      "worst_indices": [
+        52,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "barrel",
+      "model": "reduced",
+      "pitch_um": 10,
+      "min_gap_um": 10.759379483431985,
+      "interferences": 0,
+      "worst_indices": [
+        52,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "barrel",
+      "model": "reduced",
+      "pitch_um": 25,
+      "min_gap_um": 1.4782068422609882,
+      "interferences": 0,
+      "worst_indices": [
+        53,
+        0,
+        7
+      ]
+    },
+    {
+      "band": "barrel",
+      "model": "reduced",
+      "pitch_um": 50,
+      "min_gap_um": -13.988591115328745,
+      "interferences": 4224,
+      "worst_indices": [
+        53,
+        0,
+        7
+      ]
+    }
+  ]
+}

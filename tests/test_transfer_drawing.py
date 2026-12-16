@@ -2058,3 +2058,19 @@ def test_unsorted_catalog_replacements_use_verified_overload_only():
     assert missing["next_verified_nominal_n_mm"] is None
     assert missing["verified_minus_failed_nominal_n_mm"] is None
     assert missing["verified_minus_nearest_unresolved_nominal_n_mm"] is None
+
+
+def test_stress_limited_overload_witness_without_stiffer_replacement():
+    from fractions import Fraction as F
+    catalog = drawing._installed_right_support_sizing(13.876,.01,101,200,(14.47,25),F("149.9"),
+        F(".05"),(100000,50000),catalog=[94000,96000],shortfall=.05,left_shortfall=.05,
+        search_range=10,overload_factor=1.000275,shared_budget=0)["catalog"]
+    for row in catalog["overload_selection"]["replacements_for_failed_grades"]:
+        witness = row["failed_grade_witness_comparison"]
+        site = witness["failed_grade"]
+        assert witness["upper_constraint"] == "stress" and witness["verified_grade"] is None
+        assert site["load_offset_mm"] == 0 and site["displacement_passes"] and not site["stress_passes"]
+        expected = 8*101.027775*149.95/(math.pi*(13.876-.01)**3)
+        assert witness["bending_stress_limit_mpa"] == 14.47
+        assert site["local_bending_stress_margin_mpa"] == pytest.approx(14.47-expected,abs=1e-12)
+    assert len(catalog["overload_selection"]["failed"]) == 2

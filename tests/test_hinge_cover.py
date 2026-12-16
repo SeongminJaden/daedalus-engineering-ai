@@ -4364,3 +4364,27 @@ def test_camera_midpoint_bias_against_bore_half_planes():
         assert abs(row["min_gap_um"]-reference["min_gap_um"])<1e-6
         assert row["interferences"]==0
     assert report["rows"][-1]["max_offset_um"]==0
+
+
+def test_pixel_fit_against_explicit_foreground_centers():
+    import json
+    from scripts.check_bushing_pixel_fit import compare,midpoints
+
+    bounds = np.array([[-47.5,55.3],[-30.625,30.625]])
+    for i,(lo,hi) in enumerate(bounds):
+        for j,phase in enumerate((np.arange(8)+.5)/8):
+            centers = (np.arange(-10,11)+phase)*10
+            expected = centers[(centers>=lo)&(centers<=hi)].mean()
+            assert midpoints(bounds,10)[i,j]==expected
+    report = compare(REFERENCE.parent)
+    saved = json.loads((REFERENCE.parent/"bushing-web-415-pixel-fit.json").read_text())
+    assert report["views"]*report["phases_per_camera"]**2==8192
+    for row,ref in zip(report["rows"],saved["rows"],strict=True):
+        assert row["interferences"]==ref["interferences"]
+        assert abs(row["min_gap_um"]-ref["min_gap_um"])<1e-6
+    counts = {(r["band"],r["model"],r["pitch_um"]):r["interferences"] for r in report["rows"]}
+    assert counts["shoulder_bevel","source",5]==0
+    assert counts["shoulder_bevel","reduced",5]==403
+    for model in ("source","reduced"):
+        assert counts["barrel",model,25]==0
+        assert counts["barrel",model,50]==4224

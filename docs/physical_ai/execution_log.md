@@ -15436,3 +15436,11 @@ Authenticated WEB access restored. Jobs listed 19 entries with job 415 latest an
 [Camera-guided insertion](pai-2-compression.md#camera-guided-insertion) yielded 0.770 µm minimum clearance using the shoulder and 16.958 µm using the barrel in the offline simulation. Next, test sensitivity to finite pixel sampling and image registration phase.
 
 WEB Jobs listed 19 entries, latest #415 completed. All 13 reports remained New without replies. The first changelog entry covered alpha preservation in 2.0.16. No relevant fix identified. Balance 43 credits. No upload, report or credit use.
+
+### Stress-controlled overload and pixel sampling
+
+2026-12-16 KST. A 101.027775 N centered load on a 149.95 mm span exceeded the illustrative 14.47 MPa limit by 0.000175 MPa for both support grades. The static report retains each failed load case even when no replacement qualifies. Transfer and hinge suites passed (105 and 192 tests). Next, size the pin diameter for a stress-controlled case and replay both constraints.
+
+The [offline pixel model](pai-2-compression.md#pixel-sampling) found 403 interferences in 8,192 reduced shoulder cases at 5 µm/pixel and zero on the source. Both barrel controls passed at this pitch. Next, test whether subpixel edge estimates recover the remaining clearance under the same phases.
+
+WEB listed 19 jobs and 43 credits. All 13 issue rows remained New without replies. The latest visible optimizer release entry remained 2.0.16. No upload, report or credit use.

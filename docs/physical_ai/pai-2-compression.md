@@ -4883,6 +4883,23 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Pixel sampling
+
+The continuous shoulder silhouette left only 0.77 µm at the tightest orientation. We repeated the same paired-camera calculation with a binary foreground mask. Each camera reported the midpoint of the first and last pixel centers inside the silhouette. Calibration used the continuous source midpoint. The reference and reduced meshes shared the same bore and camera grid.
+
+For each of 128 camera orientations we independently shifted each horizontal pixel grid by (k + 0.5)/8 pixels for k from 0 to 7. Each cell below counts negative radial gaps among 8,192 combinations. The counts describe this deterministic grid. They do not estimate real failure rates.
+
+| Object-space pitch (µm/pixel) | Source shoulder | Reduced shoulder | Source top bevel | Reduced top bevel | Barrel, each model |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 0 | 403 | 0 | 31 | 0 |
+| 10 | 0 | 558 | 0 | 374 | 0 |
+| 25 | 0 | 1,041 | 0 | 1,041 | 0 |
+| 50 | 4,224 | 3,092 | 4,224 | 2,683 | 4,224 |
+
+At 5 µm/pixel the minimum shoulder clearance changed from +13.852 µm on the source to −1.169 µm on the reduced mesh. At 50 µm/pixel even the source failed, so the coarse grid cannot isolate mesh reduction as the cause. The preserved barrel gave the same result on both meshes at every tested pitch.
+
+Run `python -m scripts.check_bushing_pixel_fit` for the [offline results](bushing-web-415-pixel-fit.json). Each minimum from the convex bore planes was checked against the full triangle projection. The model holds scanline height fixed and excludes blur, noise, occlusion and subpixel edge fitting. No WEB job or physical camera was used.
+
 ### Camera-guided insertion
 
 Which feature should a vision system use to center the pin? We calibrated two perpendicular orthographic views against the job 415 source. Each view measured the change in silhouette midpoint after local reduction to 2,820 faces. We combined the two signed shifts along the image axes and moved the 19.96 mm pin by that vector. The minimum distance to projected triangles over the vertical stroke, less the pin radius, gives radial clearance.

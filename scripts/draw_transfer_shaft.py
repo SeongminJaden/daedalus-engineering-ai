@@ -1961,23 +1961,22 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                         nearest_unresolved_grade=overload_peak(nearest_unknown) if nearest_unknown is not None else None,
                         reduction_from_failed_um=failed_peak["peak_displacement_um"] - verified_peak["peak_displacement_um"])
                 replacements[-1]["centered_load_deflection_comparison"] = comparison
-                witness = None
-                if next_verified is not None:
-                    bounds = by_grade[failed_rating]["range_capacity_bounds"]
-                    span = next(end for end in ends if float(end)==bounds["upper_limiting_span_mm"])
-                    offset = bounds["upper_witness_offset_mm"]
-                    def at_witness(rating):
-                        site = _offset_pin_screen(pin,ptol,overload_demand,young,(limits[0],adjusted_limit),
-                                                  span,offset,(retained_left,Fraction(rating)*retention))
-                        site.update(nominal_n_mm=rating,
-                            local_displacement_margin_um=float(adjusted_limit-Fraction(site["peak_displacement_um"])),
-                            full_range_overload_status=by_grade[rating]["overload_screen"]["status"])
-                        return site
-                    witness = dict(load_exact_n=str(overload_demand),source_nominal_n_mm=failed_rating,
-                        adjusted_displacement_limit_um=float(adjusted_limit),
-                        upper_constraint=bounds["upper_constraint"],failed_grade=at_witness(failed_rating),
-                        verified_grade=at_witness(next_verified),
-                        nearest_unresolved_grade=None if nearest_unknown is None else at_witness(nearest_unknown))
+                bounds = by_grade[failed_rating]["range_capacity_bounds"]
+                span = next(end for end in ends if float(end)==bounds["upper_limiting_span_mm"])
+                offset = bounds["upper_witness_offset_mm"]
+                def at_witness(rating):
+                    site = _offset_pin_screen(pin,ptol,overload_demand,young,(limits[0],adjusted_limit),
+                                              span,offset,(retained_left,Fraction(rating)*retention))
+                    site.update(nominal_n_mm=rating,
+                        local_displacement_margin_um=float(adjusted_limit-Fraction(site["peak_displacement_um"])),
+                        local_bending_stress_margin_mpa=float(Fraction(limits[0])-Fraction(site["peak_stress_mpa"])),
+                        full_range_overload_status=by_grade[rating]["overload_screen"]["status"])
+                    return site
+                witness = dict(load_exact_n=str(overload_demand),source_nominal_n_mm=failed_rating,
+                    adjusted_displacement_limit_um=float(adjusted_limit),bending_stress_limit_mpa=float(limits[0]),
+                    upper_constraint=bounds["upper_constraint"],failed_grade=at_witness(failed_rating),
+                    verified_grade=None if next_verified is None else at_witness(next_verified),
+                    nearest_unresolved_grade=None if nearest_unknown is None else at_witness(nearest_unknown))
                 replacements[-1]["failed_grade_witness_comparison"] = witness
             result["catalog"]["overload_selection"] = dict(grades,
                 lowest_verified_nominal_n_mm=min(grades["verified"],default=None),
