@@ -1313,3 +1313,28 @@ def test_pin_static_load_limits_with_zero_load_and_capacity_boundary():
     assert not check(1,(0,0))["passes"]
     with pytest.raises(ValueError):
         drawing.check_collision_fit(None,20,13,pin_bending_limits=(10,-1))
+
+
+def test_bending_limited_reserve_replays_both_pivots_and_neighboring_diameters():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    options = dict(housing_axis_tilt_deg=.0031,pin_axis_tilt_deg=.0031,
+                   housing_diameter_tolerance_mm=.005,pin_diameter_tolerance_mm=.01)
+    base = drawing.check_collision_fit(path,19.4,13.5,.08,mating_axis_pivot_x_mm=92,
+        diameter_pivot_tolerance_mm=1.35,diameter_repair_step_mm=.001,
+        pin_bending=(100,150,200),pin_bending_limits=(18,25),**options)
+    shop = base["diameter_fit"]["shop_repair"]
+    result = shop["solid_pin_bending"]["reserve_capacity"]
+    assert result["feasible"] and result["pin"]["passes"] and not result["next_smaller_pin"]["passes"]
+    bore = result["minimum_matching_bore"]["diameter_mm"]
+    pin = result["pin"]["diameter_mm"]
+    def margins(bore,pivot):
+        return drawing.check_collision_fit(path,bore,pin,.08,mating_axis_pivot_x_mm=pivot,
+                                           **options)["remaining_radial_margin_mm"]
+    replays = [margins(bore,p) for p in shop["pivot_endpoints_mm"]]
+    capacity = result["maximum_additional_reserve_mm"]
+    assert min(r["pin"] for r in replays)==pytest.approx(capacity,abs=1e-14)
+    assert min(r["housing"] for r in replays)>=capacity-1e-14
+    assert min(margins(bore-.001,p)["housing"] for p in shop["pivot_endpoints_mm"])<capacity
+    blocked = drawing.check_collision_fit(path,19.4,13.5,.08,mating_axis_pivot_x_mm=92,
+        diameter_repair_step_mm=.001,pin_bending=(100,150,200),pin_bending_limits=(0,0),**options)
+    assert blocked["diameter_fit"]["shop_repair"]["solid_pin_bending"]["reserve_capacity"]["status"]=="original_pin_fails_bending"

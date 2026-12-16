@@ -1275,6 +1275,45 @@ def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None):
     return result
 
 
+def _bending_limited_reserve(pin,housing,ptol,htol,step,end_margins,cos_pin,loading,limits):
+    """A smaller pin increases radial clearance and raises bending demand monotonically."""
+    from fractions import Fraction
+
+    start = Fraction(str(pin))
+    def assess(index):
+        diameter = float(start-index*step)
+        if Fraction(diameter)<=ptol:
+            return dict(diameter_mm=diameter,passes=False,status="nonpositive_minimum_diameter")
+        beam = _solid_pin_bending(diameter,ptol,*loading,limits=limits)
+        return dict(diameter_mm=diameter,passes=beam["static_load_screen"]["passes"],
+                    status="bending_evaluated",bending=beam)
+    if not assess(0)["passes"]:
+        return dict(feasible=False,status="original_pin_fails_bending")
+    low,high = 0,math.ceil(start/step)
+    while high-low>1:
+        mid = (low+high)//2
+        if assess(mid)["passes"]:
+            low = mid
+        else:
+            high = mid
+    best = assess(low)
+    change = (Fraction(pin)-Fraction(best["diameter_mm"]))/(2*cos_pin)
+    margins = [m+change for m in end_margins["pin"]]
+    maximum = min(margins)
+    result = dict(feasible=False,pin_increments=low,pin=best,next_smaller_pin=assess(low+1),
+                  pin_endpoint_reserves_mm=list(map(float,margins)))
+    if maximum<0:
+        return dict(result,status="insufficient_baseline_clearance")
+    bore = _diameter_grid_repair("housing",housing,htol,step,[m-maximum for m in end_margins["housing"]],cos_pin)
+    if not bore["feasible"]:
+        return dict(result,status="no_matching_bore")
+    limit = float(maximum)
+    if Fraction(limit)>maximum:
+        limit = math.nextafter(limit,0.)
+    return dict(result,feasible=True,status="feasible",maximum_additional_reserve_mm=limit,
+                maximum_additional_reserve_exact_mm=str(maximum),minimum_matching_bore=bore)
+
+
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
                         pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None, size_end_relief=False,
                         relief_step_mm=None, max_left_relief_mm=None, max_right_relief_mm=None,
@@ -1728,10 +1767,11 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             step = Fraction(str(diameter_repair_step_mm))
             uncertainty = Fraction(str(diameter_pivot_tolerance_mm or 0))
             endpoints = sorted({pivot-uncertainty,pivot+uncertainty})
-            diameters,reserved = {},{}
+            diameters,reserved,end_margins = {},{},{}
             for side,nom,tol,angle,d0 in zip(("housing","pin"),(housing_bore_mm,pin_diameter_mm),
                                              (htol,ptol),angles,(housing_drift,pin_drift)):
                 residuals = [worst[side]+d0-drift(angle,max(xmax-x,x-xmin)) for x in endpoints]
+                end_margins[side] = residuals
                 diameters[side] = _diameter_grid_repair(side,nom,tol,step,residuals,cos_pin)
                 if diameter_repair_reserve_mm is not None:
                     extra = Fraction(diameter_repair_reserve_mm)
@@ -1755,6 +1795,9 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         pin = study["pin"]
                         bending[key] = (_solid_pin_bending(pin["diameter_mm"],pin_diameter_tolerance_mm,*pin_bending,limits=pin_bending_limits)
                                         if pin["feasible"] else None)
+                if pin_bending_limits is not None:
+                    bending["reserve_capacity"] = _bending_limited_reserve(pin_diameter_mm,housing_bore_mm,ptol,htol,
+                        step,end_margins,cos_pin,pin_bending,pin_bending_limits)
                 report["diameter_fit"]["shop_repair"]["solid_pin_bending"] = bending
         if any(v is not None for v in mate_offsets):
             report["diameter_fit"]["mating_axis_offset_bounds_mm"] = dict(housing=float(hoff),pin=float(poff))

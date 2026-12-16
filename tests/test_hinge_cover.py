@@ -3225,3 +3225,28 @@ def test_reverse_rim_sections_place_the_edge_on_opposite_sides_of_pixel_center()
         assert a["upper"] > 8192 > b["upper"] == 8064
         assert a["center_mm"] > report["threshold_mm"] > b["center_mm"]
         assert abs(b["median_mm"]-a["median_mm"]-reverse[tuple(r["xz_um"])]) < 1e-6
+
+
+def test_rim_median_changes_transfer_to_other_bushing_sites_without_recentering():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-rim-sites.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest() == digest
+    reference = json.loads((data/"workcell-web-400-rim-section.json").read_text())
+    assert report["offsets_um"] == [r["xz_um"] for r in reference["rows"]]
+    assert report["n"] == 128 and report["pitch_um"] == 500
+    rows = report["rows"]
+    assert len({tuple(r["source_center_xz_m"]) for r in rows}) == len(rows) == 36
+    control, = [r for r in rows if r["site"] == report["reference"]]
+    for name,values in control["median_mm"].items():
+        expected = [r["sections"][name]["median_mm"] for r in reference["rows"]]
+        assert np.allclose(values,expected,atol=1e-6,rtol=0)
+    source,decoded = [np.array([r["median_mm"][name] for r in rows if r!=control])
+                      for name in ("workcell.glb","decoded.glb")]
+    assert source.shape == (35,11) and np.all(source>770)
+    crossed = decoded<=770
+    assert crossed.sum()==183 and crossed.any(axis=1).sum()==22
+    assert (source-decoded>25).sum()==142

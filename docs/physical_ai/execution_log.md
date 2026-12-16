@@ -14871,3 +14871,19 @@ pixel center in the two meshes. Next check whether the effect
 persists across other bushing sites with the same camera settings.
 Chrome unavailable. No guide or reply refresh. Last observed 13
 pending reports and 43 credits. No upload, report or credit use.
+
+### Bending-limited clearance and cross-site depth replay
+
+2026-12-16 KST. At 100 N, with the illustrative 15 MPa and
+19.33 µm limits, the 1 µm diameter grid permits 2.184224 µm
+of common radial reserve above 0.080 mm. The 13.884 mm pin
+and 19.727 mm bore meet the model limits. The 13.883 mm pin
+fails deflection. Next check how shortening the support span
+affects the feasibility of the requested 5 µm reserve.
+
+The [job 400 cross-site replay](pai-2-compression.md#fixed-inspection-pixels-across-bushings)
+shows downward crossings on 22 of 35 other sites. Of 385
+overlapping footprints, 142 drop by more than 25 mm. Next check
+a mirrored rim pattern to assess orientation dependence. Chrome
+unavailable. Guide and replies remain unchecked. Last observed
+13 pending reports and 43 credits. No upload, report or credit use.

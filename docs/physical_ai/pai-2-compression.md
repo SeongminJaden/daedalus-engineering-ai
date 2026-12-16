@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Fixed inspection pixels across bushings
+
+Do the [eleven downward crossings](#sections-through-downward-median-crossings)
+on `bushing-3-4` occur elsewhere? Retain the pixel centers relative
+to the source bushing's XZ bounding-box center and translate the
+pattern to all other source centers, rounded to the nearest micrometre.
+Use the same world coordinates for each decoded view. Registration
+is fixed by the source alone. Each 0.5 mm square contains 128 × 128
+orthographic rays. All first returns belong to the intended bushing
+in both views.
+
+| Population | Sites | Pixels | Downward crossings at Y = 770 mm | Median drop over 25 mm |
+| --- | ---: | ---: | ---: | ---: |
+| Selection site | 1 | 11 | 11 | 11 |
+| Other sites | 35 | 385 | 183 | 142 |
+
+At least one crossing occurs on 22 of the 35 other bushings. The
+remaining 13 have none at these locations. Every source median is
+above 770 mm, which prevents this pattern from testing upward
+crossings. The pixels overlap and target an edge selected for its
+response in one scene. These counts cannot estimate a failure rate
+for arbitrary pixels or independent WEB jobs.
+
+Run `python -m scripts.check_rim_sites` to reproduce the
+[per-site median heights](workcell-web-400-rim-sites.json).
+The program checks both mesh hashes and replays the original eleven
+medians before comparison. The result measures changes of visible
+surfaces under synthetic sampling. It does not measure part motion.
+
 ### Sections through downward median crossings
 
 All eleven downward changes in the [neighborhood scan](#median-height-across-the-rim-neighborhood)
