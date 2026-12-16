@@ -14703,3 +14703,16 @@ resolves the ±4.9° budget at both prior leads. Next, locate the
 remaining transition between 4.9° and 5° at the fixed leads.
 WEB guide checked. Sign-in prevents refreshing the last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Largest drawing change and fixed-lead tracking bracket
+
+2026-12-16 KST. The static revision comparison now limits the
+largest reduction on one dimension. At ±1.31/±0.31 mm, two
+0.09 mm reductions yield a 3.030 mm gap at X = 92 mm.
+
+The [job 400 tracking bracket](pai-2-compression.md#tracking-transition-at-fixed-leads)
+narrows the model transition to 0.006°. The failing pose misses
+by only 1.9 nm. Next, compare the decision with the mesh coordinate
+quantization scale before interpreting the boundary. WEB guide
+checked. Sign-in prevents refreshing the last observed 13 pending
+reports and 43 credits. No upload, report or credit use.

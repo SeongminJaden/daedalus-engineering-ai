@@ -1,0 +1,51 @@
+{
+  "inputs": {
+    "launch-corner": "4ea1c89b4b3d1dc18f5c4086ba2984413ac8a8c0e185e0ef2cb2c821955ff39b",
+    "launch-witness": "47874771fbad1192ab1c12b05eeb5696af9142b2c4d3957a87335c5a21bd35b4",
+    "route-witness": "778db9f49045a33d3b0d46c96157242549533a774c6f2fa794dc5d1be86cb837",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "bands": 128,
+  "resolved_deg": 4.948,
+  "witness_deg": 4.954,
+  "drift_um": [
+    199.999,
+    -199.999
+  ],
+  "fraction": 0.3862214926450839,
+  "time_s": 0.1273701483278031,
+  "cases": [
+    {
+      "speed_deg_s": 90,
+      "lead_ms": 253.9642108365494,
+      "cells": 6940,
+      "control_gap_um": 100.029180945137,
+      "command_deg": 68.06286998570758,
+      "vertex_local_um": [
+        -3999.962148766197,
+        -99.9981161883945,
+        3990.5961246939846
+      ],
+      "gaps_um": {
+        "workcell.glb": 682.9943542617136,
+        "decoded.glb": 99.9981161883945
+      }
+    },
+    {
+      "speed_deg_s": 135,
+      "lead_ms": 241.33664653234385,
+      "cells": 6790,
+      "control_gap_um": 100.029180945137,
+      "command_deg": 68.06286998570758,
+      "vertex_local_um": [
+        -3999.962148766197,
+        -99.9981161883945,
+        3990.5961246939846
+      ],
+      "gaps_um": {
+        "workcell.glb": 682.9943542617136,
+        "decoded.glb": 99.9981161883945
+      }
+    }
+  ]
+}

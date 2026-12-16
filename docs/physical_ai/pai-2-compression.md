@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Tracking transition at fixed leads
+
+With 128 height bands, the [corner enclosure](#resolving-the-49-degree-tracking-case)
+preserves the 100 µm reserve throughout the fourth leg for yaw errors
+up to ±4.948°. This result holds for the same two launch leads at
+90°/s and 135°/s. A counterexample at +4.954° places the transition
+within a 0.006° interval under the archived geometric model.
+
+At 38.62215% of translation, shift the head by +199.999 µm along X,
+−199.999 µm along Z and −50 µm vertically. Tilt the normal 2° toward
+the limiting vertex. The commanded yaw is 68.06287° for both cases.
+
+| Tracking error | Decoded gap at this pose (µm) |
+| ---: | ---: |
+| +4.948° | 100.029181 |
+| +4.954° | 99.998116 |
+
+The source gap at +4.954° is 682.994354 µm. The decoded shortfall
+is approximately 1.9 nm. These digits support numerical replay of
+the stored triangles only. Neither mesh fidelity nor physical
+measurement accuracy has been established at this scale. Do not
+derive a controller specification from this interval.
+
+Run `python -m scripts.check_launch_transition` for the [fixed-lead
+enclosures and paired pose](workcell-web-400-launch-transition.json).
+
 ### Resolving the 4.9 degree tracking case
 
 The previous launch bounds left ±4.9° unresolved. With the same

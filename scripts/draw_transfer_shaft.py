@@ -757,6 +757,7 @@ def _grade_alternatives(rows,verify,reserve):
             rejected["recovery_status"] = "feasible" if alternatives else "no_single_offered_change"
         if rejected["recovery_status"]!="grade_below_requested_datum_reserve":
             best_cost = None
+            best_peak = best
             pairs = []
             for alt in rows:
                 s,c = alt["shop_tolerance_mm"],alt["common_channel_tolerance_mm"]
@@ -765,21 +766,26 @@ def _grade_alternatives(rows,verify,reserve):
                     continue
                 ds,dc = decimal(shop)-decimal(s),decimal(channel)-decimal(c)
                 cost = ds+dc
-                if best_cost is None or cost<best_cost:
-                    best_cost,pairs = cost,[]
-                if cost==best_cost:
-                    pairs.append((s,c,ds,dc))
+                best_cost = cost if best_cost is None else min(cost,best_cost)
+                peak = max(ds,dc)
+                best_peak = peak if best_peak is None else min(peak,best_peak)
+                pairs.append((s,c,ds,dc))
             joint = []
-            # With an available single edit, a more costly joint alternative
-            # cannot win either objective.
-            if best is not None and best_cost is not None and best_cost>best:
-                pairs = []
+            peak_options = list(alternatives) if best_peak==best else []
             for s,c,ds,dc in pairs:
+                wins_sum = ds+dc==best_cost and (best is None or best_cost<=best)
+                wins_peak = max(ds,dc)==best_peak
+                if not (wins_sum or wins_peak):
+                    continue
                 evidence = verify(s,c,grade)
                 if not evidence["feasible"]:
                     raise ArithmeticError("Joint tolerance change failed forward verification")
-                joint.append(dict(shop_tolerance_mm=s,common_channel_tolerance_mm=c,shop_tightening_mm=float(ds),
-                                  channel_tightening_mm=float(dc),total_tightening_mm=float(ds+dc),verified_grade=evidence))
+                option = dict(shop_tolerance_mm=s,common_channel_tolerance_mm=c,shop_tightening_mm=float(ds),
+                              channel_tightening_mm=float(dc),total_tightening_mm=float(ds+dc),verified_grade=evidence)
+                if wins_sum:
+                    joint.append(option)
+                if wins_peak:
+                    peak_options.append(option)
             if not alternatives:
                 rejected["nearest_joint_changes"] = joint
                 rejected["joint_recovery_status"] = "feasible" if joint else "no_joint_offered_change"
@@ -797,7 +803,8 @@ def _grade_alternatives(rows,verify,reserve):
                 rejected["recovery_objectives"] = dict(fewest_edits=1 if alternatives else 2,
                     fewest_edit_total_tightening_mm=float(fewest_cost),fewest_edit_options=list(map(compact,fewest)),
                     minimum_total_tightening_mm=float(minimum),minimum_total_options=list(map(compact,min_options)),
-                    tightening_saved_mm=float(fewest_cost-minimum))
+                    tightening_saved_mm=float(fewest_cost-minimum),minimum_largest_tightening_mm=float(best_peak),
+                    minimum_largest_options=list(map(compact,peak_options)))
 
 
 def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False,angular_headroom=None,origin_tolerance=None,size_datum=False,datum_grades=None):

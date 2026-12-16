@@ -1113,3 +1113,15 @@ def test_tied_recovery_cost_retains_single_and_double_drawing_edits():
     assert decision["tightening_saved_mm"]==0 and decision["minimum_total_tightening_mm"]==.2
     assert [r["drawing_edits"] for r in decision["minimum_total_options"]]==[1,2]
     assert len(decision["fewest_edit_options"])==1
+
+
+def test_minimum_largest_revision_can_require_a_greater_total_and_retains_ties():
+    def row(s,c,cap):
+        return dict(shop_tolerance_mm=s,common_channel_tolerance_mm=c,grid_origin_sizing=dict(feasible=True,maximum_total_datum_tolerance_mm=cap))
+    rows = [row(1.4,.4,.01),row(1.2,.4,.05),row(1.30,.34,.05),row(1.31,.31,.05),row(1.31,.32,.05)]
+    failed = rows[0]["first_rejected_datum_grade"] = dict(datum_grade_mm=.05)
+    drawing._grade_alternatives(rows,lambda s,c,g:dict(feasible=True,point=[s,c,g]),.05)
+    decision = failed["recovery_objectives"]
+    assert decision["fewest_edits"]==1 and decision["minimum_total_tightening_mm"]==.16
+    assert decision["minimum_largest_tightening_mm"]==.09
+    assert [r["verified_grade"]["point"] for r in decision["minimum_largest_options"]]==[[1.31,.31,.05],[1.31,.32,.05]]

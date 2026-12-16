@@ -43,12 +43,12 @@ def high_vertices(triangles,floor):
     return np.array(points)[:,[0,2]]
 
 
-def enclose(triangles,a,b,case,error):
+def enclose(triangles,a,b,case,error,*,bands=16):
     tilt = math.radians(2)
     bottom = 880-100*math.cos(tilt)-math.hypot(4000,4000)*math.sin(tilt)
     # Each band uses its upper edge for the allowable corner region and
     # a superset of its mesh points (all geometry above the lower edge).
-    edges = np.linspace(bottom,triangles[:,:,1].max(),17)
+    edges = np.linspace(bottom,triangles[:,:,1].max(),bands+1)
     total = 0
     for floor,peak in zip(edges,edges[1:]):
         result = band(high_vertices(triangles,floor),peak,a,b,case,error)

@@ -2932,3 +2932,40 @@ def test_tilted_corner_envelope_contains_actual_near_contact_and_resolves_49():
                     actual = point-direction*(proj*(1-np.cos(theta))+100*np.sin(theta))
                     assert sum(point)>=4000+inner and np.linalg.norm(actual-scale*point)<=pad
     assert tested>10
+
+
+def test_launch_transition_independent_projection_and_boundary_control():
+    import hashlib
+    import json
+    from scripts.check_field_travel import center
+    from scripts.check_return_contact import position
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-launch-transition.json").read_text())
+    inputs = {}
+    for key,digest in report["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        inputs[key] = json.loads(raw)
+    a,b = np.array([center(270,250),center(303.75,1000)])*1000
+    v = np.array(inputs["route-witness"]["vertex_um"])
+    distance = np.linalg.norm(b-a)/1000
+    f = position(report["time_s"],distance,50,500)/distance
+    assert np.isclose(f,report["fraction"]) and max(map(abs,report["drift_um"]))<200
+    x,z = v[[0,2]]-a-f*(b-a)-report["drift_um"]
+    tilt = np.deg2rad(2)
+    drop = 880-v[1]
+    radial = np.hypot(x,z)
+    gap = drop*np.cos(tilt)-radial*np.sin(tilt)
+    assert report["resolved_deg"]==4.948 and report["witness_deg"]==4.954
+    for row,prior in zip(report["cases"],inputs["launch-witness"]["cases"],strict=True):
+        assert row["lead_ms"]==prior["witness_lead_ms"]
+        t = report["time_s"]+row["lead_ms"]/1000
+        command = 45+position(t,33.75,row["speed_deg_s"],360)
+        azimuth = np.arctan2(z,x)-np.deg2rad(command+report["witness_deg"])
+        projection = radial*np.cos(tilt)+drop*np.sin(tilt)
+        local = [projection*np.cos(azimuth),-gap,projection*np.sin(azimuth)]
+        assert np.allclose(local,row["vertex_local_um"],atol=1e-8,rtol=0)
+        assert max(abs(local[0]),abs(local[2]))<4000
+        assert abs(gap-row["gaps_um"]["decoded.glb"])<1e-8
+        assert 99.998<gap<100<=row["control_gap_um"]<row["gaps_um"]["workcell.glb"]
