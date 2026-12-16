@@ -49,6 +49,18 @@ def scan(root,data,*,angles=None,pitch_um=None,planes=None,density=1,site=None,c
         if name not in cache:
             cache[name] = trimesh.load_scene(path,process=False)
         parts[name] = local_parts(cache[name],origin,.025)
+    changes,heights = measure_steps(parts,target,centers,cap,flange,pitch,n,angles,planes)
+    if angles is not None:
+        return hashes,target,changes,heights
+    previous = coverage["changes_um"][coverage["sites"].index(target)]
+    if not np.allclose(changes[::45],previous,rtol=0,atol=1e-6):
+        raise ValueError("Eight-direction replay changed")
+    return dict(inputs=hashes,site=target,n=n,pitch_um=base["pitch_um"],angle_step_deg=1,
+                step_change_um=changes.tolist())
+
+
+def measure_steps(parts,target,centers,cap,flange,pitch,n,angles,planes=None):
+    origin = centers[target]
     grid = ((np.arange(n)+.5)/n-.5)*pitch
     heights = {}
     for label,ref,level in (("cap",cap,.787),("flange",flange,.753)):
@@ -82,13 +94,36 @@ def scan(root,data,*,angles=None,pitch_um=None,planes=None,density=1,site=None,c
     source,decoded = (np.subtract(heights["cap"][k],heights["flange"][k])
                       for k in ("workcell.glb","decoded.glb"))
     changes = (decoded-source)*1000
-    if angles is not None:
-        return hashes,target,changes,heights
-    previous = coverage["changes_um"][coverage["sites"].index(target)]
-    if not np.allclose(changes[::45],previous,rtol=0,atol=1e-6):
-        raise ValueError("Eight-direction replay changed")
-    return dict(inputs=hashes,site=target,n=n,pitch_um=base["pitch_um"],angle_step_deg=1,
-                step_change_um=changes.tolist())
+    return changes,heights
+
+
+def isolated_control(root,data):
+    """Use the unchanged workcell sampling geometry on the isolated job 415 part."""
+    keys = ["bushing-web-415-context"]+["workcell-web-400-"+k for k in
+        ("rim-sites","cap-registration","flange-registration","steps","step-coverage","midpoint-screen")]
+    raw = {k:(data/(k+".json")).read_bytes() for k in keys}
+    context,sites,cap,flange,steps,base,mid = map(json.loads,raw.values())
+    hashes = {k:hashlib.sha256(v).hexdigest() for k,v in raw.items()}
+    if any(steps["inputs"][k]!=hashes["workcell-web-400-"+k] for k in ("rim-sites","cap-registration","flange-registration")):
+        raise ValueError("Changed registration")
+    target = "bushing-3-0"
+    centers = {r["site"]:np.array(r["source_center_xz_m"]) for r in sites["rows"]}
+    parts = {}
+    for name,key,file in (("workcell.glb","source","bushing-3-0.glb"),
+                          ("decoded.glb","isolated","bushing-3-0_glb.low.glb")):
+        path = root.parent/"bushing-control-001"/file
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=context[key]["sha256"]:
+            raise ValueError("Changed isolated input")
+        parts[name] = [(target,trimesh.load_scene(path,process=False).to_mesh())]
+    angles = np.arange(16)*22.5
+    isolated,_ = measure_steps(parts,target,centers,cap,flange,.0005,256,angles)
+    actual = scan(root,data,site=target,pitch_um=500,angles=angles)[2]
+    extra, = [r for r in mid["rows"] if r["site"]==target]
+    expected = np.column_stack((base["changes_um"][base["sites"].index(target)],extra["midpoint_changes_um"])).ravel()
+    if not np.allclose(actual,expected,atol=1e-6,rtol=0) or not np.isfinite(isolated).all():
+        raise ValueError("Invalid paired measurements")
+    return dict(inputs=hashes,site=target,pitch_um=500,n=256,angles_deg=angles.tolist(),
+                workcell_change_um=actual.tolist(),isolated_change_um=isolated.tolist())
 
 
 def refine(root,data,*,components=False,fit=False,interleave=False):
@@ -217,10 +252,13 @@ if __name__=="__main__":
     parser.add_argument("--interleave",action="store_true",help="Check the fixed inspection window on unseen midpoints")
     parser.add_argument("--transfer",action="store_true",help="Apply the fixed center to all bushing sites")
     parser.add_argument("--midpoint-screen",action="store_true",help="Check fixed directions against intermediate azimuths")
+    parser.add_argument("--isolated",action="store_true",help="Replay all sixteen angles on job 415")
     args = parser.parse_args()
     root = Path("artifacts/beta/complex-workcell-001")
     data = Path("docs/physical_ai")
-    if args.midpoint_screen:
+    if args.isolated:
+        report = isolated_control(root,data)
+    elif args.midpoint_screen:
         report = midpoint_screen(root,data)
     elif args.transfer:
         report = transfer(root,data)

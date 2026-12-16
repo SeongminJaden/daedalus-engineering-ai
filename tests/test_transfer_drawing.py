@@ -1844,3 +1844,23 @@ def test_catalog_shared_refinement_spends_only_to_resolve_lower_candidates():
     assert select(5,1)["shared_refinement"]["used"]==1
     with pytest.raises(ValueError,match="Shared refinements"):
         drawing.check_collision_fit(None,20,13,pin_shared_refinements=-1)
+
+
+def test_catalog_continuous_displacement_margin_includes_interpolation_error():
+    from fractions import Fraction as F
+    args = (13.876,.01,101,200,(15,20.10971),F("149.9"),F(".05"),(100000,50000))
+    def grades(budget):
+        report = drawing._installed_right_support_sizing(*args,shortfall=.05,catalog=[85000,90000,95000],
+            left_shortfall=.05,search_range=10,shared_budget=budget)
+        return report["catalog"]["candidates"]
+    failed,selected,higher = grades(5)
+    margin = selected["certified_range_displacement_margin"]
+    assert failed["certified_range_displacement_margin"] is None
+    assert grades(1)[1]["certified_range_displacement_margin"] is None
+    assert margin["interval_mm"]==[0,.078125] and margin["installed_span_mm"]==149.95
+    assert 0<margin["lower_bound_um"]<higher["certified_range_displacement_margin"]["lower_bound_um"]
+    first,last = map(lambda x:F(str(x)),margin["interval_mm"])
+    for i in range(17):
+        offset = first+(last-first)*i/16
+        row = drawing._offset_pin_screen(*args[:5],F("149.95"),offset,(95000,85500),bound=True)
+        assert F(margin["lower_bound_um"])<=F(20.10971)-row["upper_um"]

@@ -3990,3 +3990,27 @@ def test_missed_loss_severity_replays_every_phase_and_site():
                 assert missed[site]["reference_loss_um"]==v.max()
                 assert missed[site]["sampled_loss_um"]==measured
     assert abs(max(m["reference_loss_um"] for r in report["rows"] for m in r["misses"])-420.179)<.001
+
+
+def test_isolated_bushing_step_control_matches_frozen_workcell_angles():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"bushing-web-415-step-control.json").read_text())
+    for name,digest in report["inputs"].items():
+        assert hashlib.sha256((data/(name+".json")).read_bytes()).hexdigest()==digest
+    base = json.loads((data/"workcell-web-400-step-coverage.json").read_text())
+    mid = json.loads((data/"workcell-web-400-midpoint-screen.json").read_text())
+    site = report["site"]
+    assert site=="bushing-3-0" and report["n"]==256 and report["pitch_um"]==500
+    angles = report["angles_deg"]
+    assert angles[::2]==base["angles_deg"] and angles[1::2]==mid["midpoint_angles_deg"]
+    scene,alone = (np.array(report[k+"_change_um"]) for k in ("workcell","isolated"))
+    row, = [r for r in mid["rows"] if r["site"]==site]
+    assert np.allclose(scene[::2],base["changes_um"][base["sites"].index(site)],rtol=0,atol=1e-6)
+    assert np.allclose(scene[1::2],row["midpoint_changes_um"],rtol=0,atol=1e-6)
+    assert alone.shape==(16,) and np.all(np.isfinite(alone))
+    assert [a for a,v in zip(angles,scene) if v<=-200]==[45,90,292.5]
+    assert angles[alone.argmin()]==67.5 and abs(alone.min()+17.313)<.001
+    assert abs(alone.max()-64.899)<.001 and abs(scene.min()+340.032)<.001

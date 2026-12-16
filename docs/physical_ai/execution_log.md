@@ -15264,3 +15264,19 @@ offers independent comparable geometry before tuning any angle.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Displacement headroom and isolated bushing control
+
+2026-12-16 KST. At the 20.10971 µm example ceiling, the modeled
+lower bounds on displacement margin are 0.000005885 and 0.0154487 µm
+for the 90,000 and 95,000 N/mm grades. Next allow a specified minimum
+margin to drive selection instead of accepting any nonnegative value.
+
+No independent comparable workcell was located in the local WEB archive.
+The [job 415 paired control](pai-2-compression.md#isolated-step-control)
+shows 17.313 µm maximum loss versus 340.032 µm in job 400 on the same
+part. Keep the inspection pattern frozen. Next assess the existing
+triangle-count controls for a matched-budget step comparison.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

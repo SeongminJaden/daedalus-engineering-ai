@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Isolated step control
+
+The archived [isolated bushing](#isolated-bushing-versus-the-full-industrial-workcell)
+provides a paired control for `bushing-3-0`. Replay the same sixteen
+azimuths, source datum, cap and flange sampling offsets, 0.5 mm
+footprints and 256 × 256 rays on jobs 400 and 415. Each signed change
+subtracts the corresponding source step from the decoded step.
+All sixteen workcell changes reproduce the previous measurements
+within 0.000001 µm.
+
+| Export | Part triangles | Largest sampled loss | Angle | Angles losing at least 200 µm |
+| --- | ---: | ---: | ---: | ---: |
+| Workcell 400 | 814 | 340.032 µm | 90° | 3 |
+| Isolated 415 | 2,638 | 17.313 µm | 67.5° | 0 |
+
+At 90° the isolated part loses 16.253 µm. The workcell also crosses
+the illustrative threshold at 45° and 292.5°. Automatic reduction
+retained different triangle counts. These observations cannot separate
+scene context from triangle allocation. The isolated export reuses
+the original geometry and cannot validate direction selection on an
+independent workcell.
+
+Run `python -m scripts.scan_step_angles --isolated` with the archived
+`complex-workcell-001` and `bushing-control-001` directories under
+`artifacts/beta` to reproduce the [paired measurements](bushing-web-415-step-control.json).
+
 ### Missed step losses
 
 At the illustrative 200 µm loss threshold, the selected pattern

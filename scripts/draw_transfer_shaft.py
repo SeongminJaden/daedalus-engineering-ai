@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 
 from projects.manipulator.drive_mount_gravity import _span_displacement
+from projects.manipulator.startup_torque import _speed_bound
 from scripts.check_transfer_holding import overload_study, redesign_study, robust_fit_study
 
 
@@ -1556,7 +1557,7 @@ def _installed_support_sizing(pin,ptol,force,young,limits,nominal,tolerance):
     return installed
 
 
-def _offset_pin_screen(pin,ptol,load,young,limits,span,offset,supports):
+def _offset_pin_screen(pin,ptol,load,young,limits,span,offset,supports,*,bound=False):
     """Pinned beam, point load, linear vertical end springs. Lengths in mm."""
     from fractions import Fraction
     length = Fraction(span)
@@ -1572,6 +1573,7 @@ def _offset_pin_screen(pin,ptol,load,young,limits,span,offset,supports):
     stress = force*a*b/length*diameter/(2*inertia)
     limit = Fraction(limits[1])/1000
     candidates = []
+    upper = Fraction(0)
     passes = True
     # Parameter u runs from either support toward the load as a fraction of span.
     # Each side has displacement near + linear*u - cubic*u**3.
@@ -1582,19 +1584,26 @@ def _offset_pin_screen(pin,ptol,load,young,limits,span,offset,supports):
         for u in (0,extent):
             value = near+linear*u-cubic*u**3
             candidates.append((float(value),float(u if from_left else 1-u)))
+            if bound:
+                upper = max(upper,value)
             passes &= value<=limit
         if cubic and 0<linear<3*cubic*extent**2:
             square = linear/(3*cubic)
             u = math.sqrt(float(square))
             extra_squared = 4*cubic**2*square**3
             candidates.append((float(near)+math.sqrt(float(extra_squared)),u if from_left else 1-u))
+            if bound:
+                upper = max(upper,near+Fraction(_speed_bound(extra_squared,lower=True)))
             passes &= limit>=near and (limit-near)**2>=extra_squared
     peak,position = max(candidates,key=lambda point:point[0])
-    return dict(load_offset_mm=offset,installed_span_mm=float(length),load_position_from_left_mm=float(a),
+    result = dict(load_offset_mm=offset,installed_span_mm=float(length),load_position_from_left_mm=float(a),
                 reactions_left_right_n=list(map(float,reactions)),peak_stress_mpa=float(stress),
                 peak_displacement_um=peak*1000,peak_position_from_left_mm=position*float(length),
                 stress_passes=stress<=Fraction(limits[0]),displacement_passes=passes,
                 passes=passes and stress<=Fraction(limits[0]))
+    if bound:
+        result["upper_um"] = upper*1000
+    return result
 
 
 def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,supports,refine_budget=0):
@@ -1610,11 +1619,11 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
     # load position has |curvature| <= F L/(4 EI). Spring settlement is affine.
     error_um = Fraction(force)*span*step**2/(32*Fraction(young)*inertia)
     adjusted = (limits[0],Fraction(limits[1])-error_um)
-    def evaluate(offset,criteria):
-        return _offset_pin_screen(pin,ptol,force,young,criteria,span,offset,supports)
+    def evaluate(offset,criteria,*,bound=False):
+        return _offset_pin_screen(pin,ptol,force,young,criteria,span,offset,supports,bound=bound)
 
     offsets = [-radius+i*step for i in range(cells+1)]
-    samples = [evaluate(x,adjusted) for x in offsets]
+    samples = [evaluate(x,adjusted,bound=True) for x in offsets]
     peak_index = max(range(len(samples)),key=lambda i:samples[i]["peak_displacement_um"])
     low,high = offsets[max(0,peak_index-1)],offsets[min(cells,peak_index+1)]
     for _ in range(3):
@@ -1624,8 +1633,19 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
         low,high = local[max(0,i-1)],local[min(8,i+1)]
     witness = evaluate(local[i],limits)
     from collections import deque
-    pending = deque((offsets[j],offsets[j+1],error_um) for j in range(cells)
-                    if not(samples[j]["passes"] and samples[j+1]["passes"]))
+    pending = deque()
+    limiting = None
+    def record(left,right,error,first,last):
+        nonlocal limiting
+        if not(first["passes"] and last["passes"]):
+            pending.append((left,right,error))
+            return
+        # Exact adjusted-limit checks already establish a nonnegative residual.
+        margin = max(Fraction(0),Fraction(limits[1])-max(first["upper_um"],last["upper_um"])-error)
+        if limiting is None or margin<limiting[0]:
+            limiting = (margin,left,right,error)
+    for j in range(cells):
+        record(offsets[j],offsets[j+1],error_um,samples[j],samples[j+1])
     for j,row in enumerate(samples):
         if not row["passes"] and witness["passes"]:
             trial = evaluate(offsets[j],limits)
@@ -1640,15 +1660,21 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
         if not trial["passes"] or trial["peak_displacement_um"]>witness["peak_displacement_um"]:
             witness = trial
         threshold = (limits[0],Fraction(limits[1])-error/4)
-        left_ok,mid_ok,right_ok = [evaluate(x,threshold)["passes"] for x in (left,middle,right)]
-        if not (left_ok and mid_ok):
-            pending.append((left,middle,error/4))
-        if not (mid_ok and right_ok):
-            pending.append((middle,right,error/4))
+        first,mid,last = [evaluate(x,threshold,bound=True) for x in (left,middle,right)]
+        record(left,middle,error/4,first,mid)
+        record(middle,right,error/4,mid,last)
+    certified = None
+    if witness["passes"] and not pending:
+        margin,left,right,error = limiting
+        rounded = float(margin)
+        if Fraction(rounded)>margin:
+            rounded = math.nextafter(rounded,0.)
+        certified = dict(lower_bound_um=rounded,interval_mm=[float(left),float(right)],
+                         interpolation_allowance_um=float(error))
     position = float(witness["load_offset_mm"])
     return dict(installed_span_mm=float(span),offset_range_mm=[-half_range,half_range],grid_intervals=cells,
                 interpolation_allowance_um=float(error_um),estimated_critical_offset_mm=position,
-                witness=dict(witness,load_offset_mm=position),refinement_budget=refine_budget,
+                certified_displacement_margin=certified,witness=dict(witness,load_offset_mm=position),refinement_budget=refine_budget,
                 bisections_used=used,unresolved_intervals=len(pending),
                 status="witnessed_violation" if not witness["passes"] else "inconclusive" if pending else "bounded_pass")
 
@@ -1731,6 +1757,11 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                                 break
                 have_verified |= all(item["status"]=="bounded_pass" for item in searches)
                 options[-1]["load_position_search"] = searches
+                options[-1]["certified_range_displacement_margin"] = None
+                if all(item["status"]=="bounded_pass" for item in searches):
+                    worst = min(searches,key=lambda item:item["certified_displacement_margin"]["lower_bound_um"])
+                    options[-1]["certified_range_displacement_margin"] = dict(
+                        worst["certified_displacement_margin"],installed_span_mm=worst["installed_span_mm"])
         result["catalog"] = dict(shortfall_fraction=shortfall or 0,left_shortfall_fraction=left_shortfall or 0,
             retained_left_nominal_n_mm=supports[0],retained_left_guaranteed_n_mm=float(retained_left),candidates=options,
             lowest_passing_nominal_n_mm=next((row["nominal_n_mm"] for row in options if row["passes"]),None))
