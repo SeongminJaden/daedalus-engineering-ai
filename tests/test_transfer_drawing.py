@@ -1531,3 +1531,23 @@ def test_full_span_reserve_selects_next_thicker_pin_and_replays_endpoints():
     assert reserve==min(residuals["pin"])+(F(13.89)-F(13.879))/2
     bore = full["minimum_matching_bore"]
     assert min(bore["endpoint_radial_margins_mm"])>=0 and min(bore["previous_endpoint_radial_margins_mm"])<0
+
+
+def test_installed_span_reserve_replays_upper_and_lower_stock_boundary():
+    from fractions import Fraction as F
+    gaps = {"pin":[F("-.0008"),F("-.0006")],"housing":[F("-.001"),F("-.0005")]}
+    args = (13.89,19.72,F(.01),F(.005),F(".001"),gaps,F(1),(100,150,200),(15,20.1133),(100000,50000))
+    result = drawing._installed_span_reserve(*args,.05)
+    assert result["installed_span_mm"]==[149.95,150.05]
+    assert result["pin"]["diameter_mm"]==13.882
+    assert result["next_smaller_pin"]["diameter_mm"]==13.881
+    for name,statuses in (("pin",[True,True]),("next_smaller_pin",[True,False])):
+        rows = result["endpoint_replay"][name]["endpoints"]
+        assert [r["passes"] for r in rows]==statuses
+        for row in rows:
+            check = drawing._solid_pin_bending(result[name]["diameter_mm"],.01,100,F(str(row["span_mm"])),200,
+                                               limits=args[-2],support_stiffness_n_mm=args[-1])
+            assert check["full_span_displacement"]==row["peak"]
+    fixed = drawing._bending_limited_reserve(*args,full_span=True)
+    assert drawing._installed_span_reserve(*args,0)["maximum_additional_reserve_mm"]==fixed["maximum_additional_reserve_mm"]
+    assert drawing._installed_span_reserve(*args,150)["status"]=="nonpositive_installed_span"

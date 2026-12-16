@@ -15018,3 +15018,18 @@ change. Next evaluate whether direct eight-direction sampling
 changes the observed worst step relative to four directions.
 Chrome unavailable. Guide and replies unchecked. Last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Installed-span reserve and directional coverage
+
+2026-12-16 KST. The 150 ±0.05 mm span, 100 N load and 20.1133 µm
+peak limit require a 13.882 mm nominal pin and 19.729 mm minimum
+bore. The maximum extra radial reserve is 3.184224 µm. Next find
+the largest installed spacing compatible with a user-selected
+reserve while checking both the bore and the pin.
+
+[Job 400 subset comparison](pai-2-compression.md#four-versus-eight-inspection-directions)
+finds one more site above 100 µm and 13 larger peaks when expanding
+from four to eight directions. Next check intermediate angles on
+the site with the greatest shortfall. Chrome unavailable. Guide
+and replies unchecked. Last observed 13 pending reports and
+43 credits. No upload, report or credit use.

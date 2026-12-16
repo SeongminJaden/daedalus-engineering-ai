@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Four versus eight inspection directions
+
+Combine the four original step measurements and four [held-out
+observations](#diagonal-step-predictions) per bushing. For each site,
+take the largest absolute change among the eight measurements as a
+reference. A subset's shortfall is the difference between this value
+and the largest absolute change sampled by that subset.
+
+| Directions | Sites above 100 µm | Sites matching the eight-direction maximum | Mean shortfall (µm) | Largest shortfall (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| 0°, 90°, 180°, 270° | 33 | 23 | 40.960 | 316.772 |
+| 45°, 135°, 225°, 315° | 32 | 13 | 52.878 | 188.783 |
+| All eight | 34 | 36 | 0 | 0 |
+
+The original pattern misses the threshold crossing at `bushing-0-5`.
+It also understates the largest sampled change at 12 other sites.
+At `bushing-3-1` the original maximum is 305.687 µm. The 315° sample
+reaches 622.459 µm.
+
+Across all 70 four-direction subsets, threshold counts range from
+29 to 34 sites. Even the subset with the most exact matches recovers
+only 26 of 36 sampled maxima. The eight directions provide a lower
+bound on the continuous maximum around each rim. The comparison
+uses one archived scene and does not establish a universal sample count.
+
+Run `python -m scripts.compare_step_coverage` to regenerate the
+[subset comparison](workcell-web-400-step-coverage.json) from measured
+step changes. No predicted values enter the comparison.
+
 ### Diagonal step predictions
 
 Hold the [four-direction fit](#four-direction-step-fit) fixed for each

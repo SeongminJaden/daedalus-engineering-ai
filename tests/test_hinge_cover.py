@@ -3490,3 +3490,34 @@ def test_diagonal_steps_are_held_out_of_the_gradient_fit():
     assert absolute.shape==(36,4) and (absolute>100).sum()==93
     assert (absolute.max(axis=1)>100).sum()==33
     assert abs(absolute.max()-693.646)<.001
+
+
+def test_four_direction_subsets_can_match_site_counts_while_missing_step_peaks():
+    import hashlib
+    from itertools import combinations
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-step-coverage.json").read_text())
+    measured = {}
+    for key,angle in zip(("steps","perpendicular-steps","opposite-steps","cross-steps","step-predictions"),
+                         (0,90,180,270,None),strict=True):
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == report["inputs"][key]
+        for row in json.loads(raw)["rows"]:
+            item = measured.setdefault(row["site"],{})
+            if angle is None:
+                item.update(zip((45,135,225,315),row["observed_um"],strict=True))
+            else:
+                item[angle] = row["step_change_um"]
+    assert len(measured) == 36
+    peaks = {k:max(map(abs,v.values())) for k,v in measured.items()}
+    assert sum(p>100 for p in peaks.values()) == report["above_100"] == 34
+    for subset,angles in zip(report["subsets"],combinations(range(0,360,45),4),strict=True):
+        assert subset["angles_deg"] == list(angles)
+        found = {k:max(abs(v[a]) for a in angles) for k,v in measured.items()}
+        assert subset["above_100"] == sum(p>100 for p in found.values())
+        assert subset["missed"] == [k for k in peaks if found[k]<=100<peaks[k]]
+        assert subset["peak_recovered"] == sum(found[k]==peaks[k] for k in peaks)
+        assert subset["worst_shortfall_um"] == max(peaks[k]-found[k] for k in peaks)
+    assert max(r["peak_recovered"] for r in report["subsets"]) == 26

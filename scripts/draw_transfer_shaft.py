@@ -1466,6 +1466,36 @@ def _bending_limited_reserve(pin,housing,ptol,htol,step,end_margins,cos_pin,load
                 maximum_additional_reserve_exact_mm=str(maximum),minimum_matching_bore=bore)
 
 
+def _installed_span_reserve(pin,housing,ptol,htol,step,end_margins,cos_pin,loading,limits,supports,tolerance):
+    from fractions import Fraction
+
+    force,nominal,young = loading
+    center,half_width = Fraction(str(nominal)),Fraction(str(tolerance))
+    ends = (center-half_width,center+half_width)
+    result = dict(nominal_span_mm=nominal,installed_span_mm=list(map(float,ends)))
+    if ends[0]<=0:
+        return dict(result,feasible=False,status="nonpositive_installed_span")
+    # At fixed fractional position, support settlement stays fixed while the
+    # bending displacement grows with span cubed and peak stress grows linearly.
+    capacity = _bending_limited_reserve(pin,housing,ptol,htol,step,end_margins,cos_pin,
+        (force,ends[1],young),limits,supports,full_span=True)
+    result.update(capacity)
+    candidates = {"original":pin}
+    for key in ("pin","next_smaller_pin"):
+        if key in capacity and capacity[key]["diameter_mm"]>ptol:
+            candidates[key] = capacity[key]["diameter_mm"]
+    replay = {}
+    for name,diameter in candidates.items():
+        rows = []
+        for span in ends:
+            beam = _solid_pin_bending(diameter,ptol,force,span,young,limits=limits,support_stiffness_n_mm=supports)
+            screen = beam["full_span_load_screen"]
+            rows.append(dict(span_mm=float(span),passes=screen["passes"],violations=screen["violations"],
+                             peak_stress_mpa=beam["peak_bending_stress_mpa"],peak=beam["full_span_displacement"]))
+        replay[name] = dict(nominal_diameter_mm=diameter,endpoints=rows)
+    return dict(result,endpoint_replay=replay)
+
+
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
                         pocket_x_mm=None, end_clearance_mm=None, axial_step_mm=None, axial_uncertainty_mm=None, axial_stroke_mm=None, size_end_relief=False,
                         relief_step_mm=None, max_left_relief_mm=None, max_right_relief_mm=None,
@@ -1991,6 +2021,10 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         bending["full_span_reserve_capacity"] = _bending_limited_reserve(
                             pin_diameter_mm,housing_bore_mm,ptol,htol,step,end_margins,cos_pin,
                             pin_bending,pin_bending_limits,pin_support_stiffness_n_mm,full_span=True)
+                        if pin_span_drawing_mm is not None:
+                            bending["installed_span_full_span_reserve_capacity"] = _installed_span_reserve(
+                                pin_diameter_mm,housing_bore_mm,ptol,htol,step,end_margins,cos_pin,
+                                pin_bending,pin_bending_limits,pin_support_stiffness_n_mm,pin_span_drawing_mm[1])
                 report["diameter_fit"]["shop_repair"]["solid_pin_bending"] = bending
         if any(v is not None for v in mate_offsets):
             report["diameter_fit"]["mating_axis_offset_bounds_mm"] = dict(housing=float(hoff),pin=float(poff))

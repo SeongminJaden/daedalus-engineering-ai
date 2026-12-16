@@ -1,0 +1,1613 @@
+{
+  "inputs": {
+    "steps": "bd7ade61d334db3a17eb5da9000e3d54dc4633790c61356e63c9c86848f7e3d1",
+    "opposite-steps": "17d261dadd963438c31ddcad62ccebac60abb5a4faf735eae3f2048bd5e9aeaa",
+    "perpendicular-steps": "6ebac50ddbd7b586fc8ace119707fee706325ff7ac6adb59e495cf31709a09b5",
+    "cross-steps": "e3351361cec216d760b9b85f8439926ab128ad33d61c5c5310fd296980ec433e",
+    "step-predictions": "a6f6a6c3e99ec9365d5c0fb426f139bdcc0365ce3e6b40cc1be38f7e01e20fb3"
+  },
+  "angles_deg": [
+    0,
+    45,
+    90,
+    135,
+    180,
+    225,
+    270,
+    315
+  ],
+  "sites": [
+    "bushing-0-0",
+    "bushing-0-1",
+    "bushing-0-2",
+    "bushing-0-3",
+    "bushing-0-4",
+    "bushing-0-5",
+    "bushing-0-6",
+    "bushing-0-7",
+    "bushing-0-8",
+    "bushing-1-0",
+    "bushing-1-1",
+    "bushing-1-2",
+    "bushing-1-3",
+    "bushing-1-4",
+    "bushing-1-5",
+    "bushing-1-6",
+    "bushing-1-7",
+    "bushing-1-8",
+    "bushing-2-0",
+    "bushing-2-1",
+    "bushing-2-2",
+    "bushing-2-3",
+    "bushing-2-4",
+    "bushing-2-5",
+    "bushing-2-6",
+    "bushing-2-7",
+    "bushing-2-8",
+    "bushing-3-0",
+    "bushing-3-1",
+    "bushing-3-2",
+    "bushing-3-3",
+    "bushing-3-4",
+    "bushing-3-5",
+    "bushing-3-6",
+    "bushing-3-7",
+    "bushing-3-8"
+  ],
+  "changes_um": [
+    [
+      1.0728836059570312,
+      1.0728836059570312,
+      1.0728836059570312,
+      19.99060201615066,
+      27.593649155846833,
+      0.481622799611614,
+      1.0728836059570312,
+      1.0728836059570312
+    ],
+    [
+      1.0728836059570312,
+      -32.3642859972324,
+      -23.264623283012043,
+      -46.302731753485205,
+      -6.3543004813482185,
+      -89.83329813509044,
+      -166.51155674799156,
+      45.85644297662839
+    ],
+    [
+      174.77280710818377,
+      11.414459544425881,
+      101.53024474197991,
+      -110.64628859901404,
+      -0.2065413700620411,
+      4.634651344986196,
+      -239.564593026671,
+      -120.41907549280495
+    ],
+    [
+      1.0728836059570312,
+      1.0728836059570312,
+      1.0728836059570312,
+      6.8008241599955,
+      -33.01202126613134,
+      1.0728836059570312,
+      1.0728836059570312,
+      1.0728836059570312
+    ],
+    [
+      1.0728836059570312,
+      -46.935754860669476,
+      -7.434877347805013,
+      -32.06372258944157,
+      -21.45863778025614,
+      29.853303595018588,
+      -210.13249418695068,
+      53.890767374696225
+    ],
+    [
+      -5.0054862579145265,
+      -70.10204439461631,
+      -27.188655413965535,
+      -45.767087443209675,
+      73.73957311347112,
+      -167.86339112502446,
+      94.39487806230318,
+      28.833582707761707
+    ],
+    [
+      1.0728836059570312,
+      1.0728836059570312,
+      1.0728836059570312,
+      -33.190515306159796,
+      -59.24571454966099,
+      -176.18456464106202,
+      104.02288039631458,
+      -222.64603231633373
+    ],
+    [
+      -79.89899143706225,
+      76.08708428824684,
+      0.972483635109711,
+      -135.98761695755002,
+      -13.529766656574793,
+      -22.90245521135148,
+      -250.0765491764696,
+      14.748804371947699
+    ],
+    [
+      44.26237693883195,
+      25.361731370253437,
+      120.49257395153745,
+      -18.317680430300243,
+      -63.06327036963921,
+      -74.04779677835904,
+      131.24515321999297,
+      -209.98060390093087
+    ],
+    [
+      -156.70141719544972,
+      161.7459626307891,
+      94.36357127663086,
+      130.88082419290004,
+      -263.5193211344813,
+      94.165377970171,
+      21.56286902766169,
+      -184.61226888746296
+    ],
+    [
+      -99.84401524866371,
+      239.03323050558356,
+      94.10038335249737,
+      270.88706094025383,
+      -410.2420657152379,
+      -163.00914416569867,
+      459.67024073092944,
+      -179.25867290614406
+    ],
+    [
+      -378.9289317252269,
+      -135.47007595195737,
+      -153.84002716962186,
+      116.42066976151,
+      -95.25715871200191,
+      -15.373831796523518,
+      -138.09933921709217,
+      -193.55591812529838
+    ],
+    [
+      99.46740257055353,
+      -242.23644800235888,
+      -250.55583834500794,
+      -209.5489782795994,
+      2.9310358522707247,
+      -110.43908235683375,
+      -4.395199267719363,
+      -231.5973122226751
+    ],
+    [
+      -74.03162087473447,
+      -326.06006226717454,
+      98.90413779351093,
+      -217.60520099235237,
+      -46.31847865641703,
+      -138.75493612579248,
+      -222.72654998175767,
+      399.12610779560964
+    ],
+    [
+      -63.818922739528716,
+      120.14220038656731,
+      43.027048412682234,
+      -55.92614315492028,
+      -244.57469524031694,
+      -212.1783496536409,
+      -210.931210615513,
+      -158.10592713444294
+    ],
+    [
+      -473.7880718598717,
+      71.35923382713827,
+      -84.45956687887701,
+      -101.40689764193667,
+      27.25142815847903,
+      -89.14518274445982,
+      -54.94439653602967,
+      -434.3033455921841
+    ],
+    [
+      -154.73706672003118,
+      431.4761930978648,
+      -10.764735184238816,
+      -58.207645439210864,
+      66.01587587033464,
+      75.92344260240225,
+      200.68700442436693,
+      80.92829413669733
+    ],
+    [
+      -218.89499224471365,
+      180.52946639556922,
+      -174.66989112483589,
+      -50.898919500809825,
+      56.047850260824816,
+      -154.5095988523144,
+      -226.96999183665412,
+      32.06176583353226
+    ],
+    [
+      26.47540752286659,
+      -420.1788928073711,
+      -29.284850115573136,
+      202.49614586862208,
+      450.83664228684484,
+      56.37191949188036,
+      139.1505710603269,
+      -103.98091150432265
+    ],
+    [
+      -15.188236166522984,
+      308.57925500095007,
+      -297.6275181683832,
+      120.13731518447912,
+      -243.26751592548135,
+      -178.17821098174136,
+      50.042640085735,
+      -65.62786252118258
+    ],
+    [
+      -300.17607056140605,
+      -126.36855345783715,
+      69.76078650916406,
+      -139.4525848156718,
+      -108.12344569637844,
+      -185.4908769720396,
+      -51.956724615934036,
+      -48.643023786212325
+    ],
+    [
+      -16.648707185254352,
+      59.102739274635496,
+      -235.83949786041103,
+      56.73670801024855,
+      -128.49634859696835,
+      -241.43274012249094,
+      -206.7352728303149,
+      114.70030650025365
+    ],
+    [
+      -26.064995218689546,
+      8.547628298970267,
+      237.57538759866748,
+      -150.09324362733878,
+      -304.22310919470874,
+      -67.60204787963175,
+      -190.78455362557634,
+      227.73882957073965
+    ],
+    [
+      245.2506097549758,
+      128.33051467077894,
+      268.43321011324406,
+      199.63247672376383,
+      242.65339032467637,
+      -101.40512606756147,
+      -18.960607736971724,
+      -418.84855780574526
+    ],
+    [
+      -345.88332237251507,
+      -210.0382519536197,
+      -27.700114255708286,
+      -200.6834013890284,
+      178.21181372050887,
+      -265.6416978910556,
+      -358.9243896191192,
+      -204.64986982540267
+    ],
+    [
+      -43.051122060774105,
+      -283.81818976481554,
+      -193.68908971750898,
+      5.3792078011838385,
+      83.0257863025281,
+      -91.97970484206053,
+      19.74101472910661,
+      -267.21734145201026
+    ],
+    [
+      117.49631728105214,
+      122.25810067536713,
+      -247.54835638236727,
+      -157.66095254582524,
+      -81.74932187523609,
+      -43.648280921388505,
+      -238.1564378490566,
+      -150.7307898897352
+    ],
+    [
+      -92.25837479186794,
+      -302.3144513211946,
+      -340.0319972259922,
+      97.08341917678354,
+      247.09472352026296,
+      1.0728836059570312,
+      174.12387652791494,
+      139.8894119902252
+    ],
+    [
+      -135.9438202448473,
+      -125.13305360880622,
+      58.06757791231121,
+      -328.56111473756755,
+      -305.6872536374158,
+      89.95292752979367,
+      211.40476837945243,
+      -622.4590068665066
+    ],
+    [
+      -217.3797346366655,
+      63.593745378057065,
+      -60.218030528858435,
+      451.603868504435,
+      378.2734667524892,
+      404.81725299446225,
+      30.283661001817563,
+      -118.08049575563473
+    ],
+    [
+      -20.29577923656234,
+      101.27957368160878,
+      -194.34855914141735,
+      -157.89527458423436,
+      180.12755856625517,
+      230.82912545419276,
+      -23.32212441899628,
+      -40.153290754346926
+    ],
+    [
+      -302.0973458829985,
+      -38.94428230739777,
+      -69.92706201663168,
+      -336.32309217216516,
+      -182.5733006687642,
+      72.70135777855558,
+      498.3845825940989,
+      388.074952786269
+    ],
+    [
+      -124.71702978041321,
+      -49.00020026354923,
+      36.609186507803315,
+      -124.3240714438798,
+      46.71381895093418,
+      -27.78611402129627,
+      -276.75867700088475,
+      17.577060720554982
+    ],
+    [
+      160.64325303830174,
+      217.84856238252814,
+      -172.7496113695679,
+      -30.82676951294161,
+      130.31248972458798,
+      285.6239398507796,
+      -128.42406317031418,
+      -0.10243701876788691
+    ],
+    [
+      78.29158155175264,
+      2.5017111610168286,
+      111.7286203606227,
+      25.501086134113393,
+      251.77544525399753,
+      158.13493599534922,
+      -172.78401214321093,
+      116.90850695231347
+    ],
+    [
+      -38.79592160694756,
+      -295.55474021367445,
+      -234.96782088363943,
+      238.7509360128206,
+      -320.4021596560551,
+      221.79963789199064,
+      100.51969295932395,
+      -60.56489004561172
+    ]
+  ],
+  "above_100": 34,
+  "subsets": [
+    {
+      "angles_deg": [
+        0,
+        45,
+        90,
+        135
+      ],
+      "above_100": 30,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-6"
+      ],
+      "peak_recovered": 10,
+      "mean_shortfall_um": 69.79005124520339,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 293.897892128939
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        90,
+        180
+      ],
+      "above_100": 29,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-6",
+        "bushing-0-7"
+      ],
+      "peak_recovered": 17,
+      "mean_shortfall_um": 56.15642720815117,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 316.7717532290908
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        90,
+        225
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-7"
+      ],
+      "peak_recovered": 13,
+      "mean_shortfall_um": 65.7245000735208,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 486.51518662165927
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        90,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 18,
+      "mean_shortfall_um": 45.67936492360521,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 411.05423848705414
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        90,
+        315
+      ],
+      "above_100": 30,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-7"
+      ],
+      "peak_recovered": 14,
+      "mean_shortfall_um": 53.851687704375685,
+      "worst_site": "bushing-3-2",
+      "worst_shortfall_um": 234.22413386776952
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        135,
+        180
+      ],
+      "above_100": 29,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-6",
+        "bushing-0-8"
+      ],
+      "peak_recovered": 15,
+      "mean_shortfall_um": 59.9798525816166,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 293.897892128939
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        135,
+        225
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-8"
+      ],
+      "peak_recovered": 11,
+      "mean_shortfall_um": 63.13605813950731,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 293.897892128939
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        135,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 16,
+      "mean_shortfall_um": 40.53863324330741,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 293.897892128939
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        135,
+        315
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5"
+      ],
+      "peak_recovered": 12,
+      "mean_shortfall_um": 52.63209982841014,
+      "worst_site": "bushing-1-1",
+      "worst_shortfall_um": 188.7831797906756
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        180,
+        225
+      ],
+      "above_100": 30,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-7",
+        "bushing-0-8"
+      ],
+      "peak_recovered": 18,
+      "mean_shortfall_um": 51.60170267926232,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 316.7717532290908
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        180,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 23,
+      "mean_shortfall_um": 31.00545918480672,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 316.7717532290908
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        180,
+        315
+      ],
+      "above_100": 30,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-7"
+      ],
+      "peak_recovered": 19,
+      "mean_shortfall_um": 38.51343781970387,
+      "worst_site": "bushing-0-7",
+      "worst_shortfall_um": 170.17755773940735
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        225,
+        270
+      ],
+      "above_100": 34,
+      "missed": [],
+      "peak_recovered": 19,
+      "mean_shortfall_um": 36.82487182265012,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 411.05423848705414
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        225,
+        315
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-7"
+      ],
+      "peak_recovered": 15,
+      "mean_shortfall_um": 43.25077945204233,
+      "worst_site": "bushing-1-1",
+      "worst_shortfall_um": 220.63701022534588
+    },
+    {
+      "angles_deg": [
+        0,
+        45,
+        270,
+        315
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 20,
+      "mean_shortfall_um": 27.142644999521004,
+      "worst_site": "bushing-3-2",
+      "worst_shortfall_um": 234.22413386776952
+    },
+    {
+      "angles_deg": [
+        0,
+        90,
+        135,
+        180
+      ],
+      "above_100": 30,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-6"
+      ],
+      "peak_recovered": 15,
+      "mean_shortfall_um": 65.76166963589318,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 293.897892128939
+    },
+    {
+      "angles_deg": [
+        0,
+        90,
+        135,
+        225
+      ],
+      "above_100": 32,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4"
+      ],
+      "peak_recovered": 11,
+      "mean_shortfall_um": 76.68172735594996,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 293.897892128939
+    },
+    {
+      "angles_deg": [
+        0,
+        90,
+        135,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 16,
+      "mean_shortfall_um": 56.34068287462115,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 293.897892128939
+    },
+    {
+      "angles_deg": [
+        0,
+        90,
+        135,
+        315
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5"
+      ],
+      "peak_recovered": 12,
+      "mean_shortfall_um": 62.21151084501899,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 276.7391263778336
+    },
+    {
+      "angles_deg": [
+        0,
+        90,
+        180,
+        225
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-7"
+      ],
+      "peak_recovered": 18,
+      "mean_shortfall_um": 61.08095187867472,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 316.7717532290908
+    },
+    {
+      "angles_deg": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 23,
+      "mean_shortfall_um": 40.96006496556962,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 316.7717532290908
+    },
+    {
+      "angles_deg": [
+        0,
+        90,
+        180,
+        315
+      ],
+      "above_100": 30,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-7"
+      ],
+      "peak_recovered": 19,
+      "mean_shortfall_um": 40.87377142963393,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 276.7391263778336
+    },
+    {
+      "angles_deg": [
+        0,
+        90,
+        225,
+        270
+      ],
+      "above_100": 34,
+      "missed": [],
+      "peak_recovered": 19,
+      "mean_shortfall_um": 55.05990057929151,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 411.05423848705414
+    },
+    {
+      "angles_deg": [
+        0,
+        90,
+        225,
+        315
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-7"
+      ],
+      "peak_recovered": 15,
+      "mean_shortfall_um": 59.58856025725683,
+      "worst_site": "bushing-2-0",
+      "worst_shortfall_um": 346.8557307825222
+    },
+    {
+      "angles_deg": [
+        0,
+        90,
+        270,
+        315
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 20,
+      "mean_shortfall_um": 39.85423784980766,
+      "worst_site": "bushing-2-0",
+      "worst_shortfall_um": 311.6860712265179
+    },
+    {
+      "angles_deg": [
+        0,
+        135,
+        180,
+        225
+      ],
+      "above_100": 30,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-8",
+        "bushing-2-7"
+      ],
+      "peak_recovered": 16,
+      "mean_shortfall_um": 66.87241771136125,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 293.897892128939
+    },
+    {
+      "angles_deg": [
+        0,
+        135,
+        180,
+        270
+      ],
+      "above_100": 32,
+      "missed": [
+        "bushing-0-5",
+        "bushing-2-7"
+      ],
+      "peak_recovered": 21,
+      "mean_shortfall_um": 49.03698939348702,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 293.897892128939
+    },
+    {
+      "angles_deg": [
+        0,
+        135,
+        180,
+        315
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5"
+      ],
+      "peak_recovered": 17,
+      "mean_shortfall_um": 48.094560263747454,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 276.7391263778336
+    },
+    {
+      "angles_deg": [
+        0,
+        135,
+        225,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-2-7"
+      ],
+      "peak_recovered": 17,
+      "mean_shortfall_um": 62.05217043819289,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 293.897892128939
+    },
+    {
+      "angles_deg": [
+        0,
+        135,
+        225,
+        315
+      ],
+      "above_100": 32,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4"
+      ],
+      "peak_recovered": 13,
+      "mean_shortfall_um": 62.833747559671515,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 276.7391263778336
+    },
+    {
+      "angles_deg": [
+        0,
+        135,
+        270,
+        315
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 18,
+      "mean_shortfall_um": 43.55564650299155,
+      "worst_site": "bushing-2-0",
+      "worst_shortfall_um": 248.34049641822276
+    },
+    {
+      "angles_deg": [
+        0,
+        180,
+        225,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-2-7"
+      ],
+      "peak_recovered": 24,
+      "mean_shortfall_um": 43.587170940523066,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 316.7717532290908
+    },
+    {
+      "angles_deg": [
+        0,
+        180,
+        225,
+        315
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-7"
+      ],
+      "peak_recovered": 20,
+      "mean_shortfall_um": 39.30379287673228,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 276.7391263778336
+    },
+    {
+      "angles_deg": [
+        0,
+        180,
+        270,
+        315
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 25,
+      "mean_shortfall_um": 21.97689250640009,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 230.78918867349785
+    },
+    {
+      "angles_deg": [
+        0,
+        225,
+        270,
+        315
+      ],
+      "above_100": 34,
+      "missed": [],
+      "peak_recovered": 21,
+      "mean_shortfall_um": 37.621218573286164,
+      "worst_site": "bushing-2-0",
+      "worst_shortfall_um": 311.6860712265179
+    },
+    {
+      "angles_deg": [
+        45,
+        90,
+        135,
+        180
+      ],
+      "above_100": 30,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-6"
+      ],
+      "peak_recovered": 15,
+      "mean_shortfall_um": 78.28049824190151,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 372.38117421793504
+    },
+    {
+      "angles_deg": [
+        45,
+        90,
+        135,
+        225
+      ],
+      "above_100": 32,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4"
+      ],
+      "peak_recovered": 11,
+      "mean_shortfall_um": 79.86517030485314,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 372.38117421793504
+    },
+    {
+      "angles_deg": [
+        45,
+        90,
+        135,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 16,
+      "mean_shortfall_um": 56.295126738304035,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 372.38117421793504
+    },
+    {
+      "angles_deg": [
+        45,
+        90,
+        135,
+        315
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5"
+      ],
+      "peak_recovered": 12,
+      "mean_shortfall_um": 61.276131434078074,
+      "worst_site": "bushing-1-1",
+      "worst_shortfall_um": 188.7831797906756
+    },
+    {
+      "angles_deg": [
+        45,
+        90,
+        180,
+        225
+      ],
+      "above_100": 29,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-7",
+        "bushing-1-6",
+        "bushing-3-5"
+      ],
+      "peak_recovered": 18,
+      "mean_shortfall_um": 75.88961691124041,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 384.6428891154119
+    },
+    {
+      "angles_deg": [
+        45,
+        90,
+        180,
+        270
+      ],
+      "above_100": 32,
+      "missed": [
+        "bushing-0-5",
+        "bushing-1-6"
+      ],
+      "peak_recovered": 23,
+      "mean_shortfall_um": 49.513466015247964,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 389.3285049809947
+    },
+    {
+      "angles_deg": [
+        45,
+        90,
+        180,
+        315
+      ],
+      "above_100": 29,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-7",
+        "bushing-3-5"
+      ],
+      "peak_recovered": 19,
+      "mean_shortfall_um": 50.80065084585941,
+      "worst_site": "bushing-3-5",
+      "worst_shortfall_um": 227.7584767373355
+    },
+    {
+      "angles_deg": [
+        45,
+        90,
+        225,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-1-6"
+      ],
+      "peak_recovered": 19,
+      "mean_shortfall_um": 53.4641689934353,
+      "worst_site": "bushing-3-1",
+      "worst_shortfall_um": 411.05423848705414
+    },
+    {
+      "angles_deg": [
+        45,
+        90,
+        225,
+        315
+      ],
+      "above_100": 30,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-7",
+        "bushing-3-5"
+      ],
+      "peak_recovered": 15,
+      "mean_shortfall_um": 55.45470976594894,
+      "worst_site": "bushing-3-5",
+      "worst_shortfall_um": 227.7584767373355
+    },
+    {
+      "angles_deg": [
+        45,
+        90,
+        270,
+        315
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 20,
+      "mean_shortfall_um": 35.76836368156617,
+      "worst_site": "bushing-3-2",
+      "worst_shortfall_um": 333.5233727488003
+    },
+    {
+      "angles_deg": [
+        45,
+        135,
+        180,
+        225
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-8"
+      ],
+      "peak_recovered": 16,
+      "mean_shortfall_um": 71.62590739862178,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 372.38117421793504
+    },
+    {
+      "angles_deg": [
+        45,
+        135,
+        180,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 21,
+      "mean_shortfall_um": 49.90343721397355,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 372.38117421793504
+    },
+    {
+      "angles_deg": [
+        45,
+        135,
+        180,
+        315
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5"
+      ],
+      "peak_recovered": 17,
+      "mean_shortfall_um": 51.78407762881281,
+      "worst_site": "bushing-1-2",
+      "worst_shortfall_um": 185.37301359992853
+    },
+    {
+      "angles_deg": [
+        45,
+        135,
+        225,
+        270
+      ],
+      "above_100": 34,
+      "missed": [],
+      "peak_recovered": 17,
+      "mean_shortfall_um": 53.07280161471479,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 372.38117421793504
+    },
+    {
+      "angles_deg": [
+        45,
+        135,
+        225,
+        315
+      ],
+      "above_100": 32,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4"
+      ],
+      "peak_recovered": 13,
+      "mean_shortfall_um": 52.87833169243249,
+      "worst_site": "bushing-1-1",
+      "worst_shortfall_um": 188.7831797906756
+    },
+    {
+      "angles_deg": [
+        45,
+        135,
+        270,
+        315
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 18,
+      "mean_shortfall_um": 29.08974866281887,
+      "worst_site": "bushing-1-2",
+      "worst_shortfall_um": 185.37301359992853
+    },
+    {
+      "angles_deg": [
+        45,
+        180,
+        225,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-1-6"
+      ],
+      "peak_recovered": 24,
+      "mean_shortfall_um": 42.60008416940132,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 384.6428891154119
+    },
+    {
+      "angles_deg": [
+        45,
+        180,
+        225,
+        315
+      ],
+      "above_100": 30,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-7",
+        "bushing-3-5"
+      ],
+      "peak_recovered": 20,
+      "mean_shortfall_um": 43.95718106345233,
+      "worst_site": "bushing-3-5",
+      "worst_shortfall_um": 227.7584767373355
+    },
+    {
+      "angles_deg": [
+        45,
+        180,
+        270,
+        315
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 25,
+      "mean_shortfall_um": 20.946317728193737,
+      "worst_site": "bushing-1-2",
+      "worst_shortfall_um": 185.37301359992853
+    },
+    {
+      "angles_deg": [
+        45,
+        225,
+        270,
+        315
+      ],
+      "above_100": 34,
+      "missed": [],
+      "peak_recovered": 21,
+      "mean_shortfall_um": 22.847294068002256,
+      "worst_site": "bushing-1-2",
+      "worst_shortfall_um": 185.37301359992853
+    },
+    {
+      "angles_deg": [
+        90,
+        135,
+        180,
+        225
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-1-7"
+      ],
+      "peak_recovered": 16,
+      "mean_shortfall_um": 81.60649539664178,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 372.38117421793504
+    },
+    {
+      "angles_deg": [
+        90,
+        135,
+        180,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 21,
+      "mean_shortfall_um": 59.34865667854675,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 372.38117421793504
+    },
+    {
+      "angles_deg": [
+        90,
+        135,
+        180,
+        315
+      ],
+      "above_100": 30,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-1-7"
+      ],
+      "peak_recovered": 17,
+      "mean_shortfall_um": 56.69960270091994,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 350.54789896116745
+    },
+    {
+      "angles_deg": [
+        90,
+        135,
+        225,
+        270
+      ],
+      "above_100": 34,
+      "missed": [],
+      "peak_recovered": 17,
+      "mean_shortfall_um": 68.45597154028206,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 372.38117421793504
+    },
+    {
+      "angles_deg": [
+        90,
+        135,
+        225,
+        315
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-1-7"
+      ],
+      "peak_recovered": 13,
+      "mean_shortfall_um": 67.11960148145914,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 350.54789896116745
+    },
+    {
+      "angles_deg": [
+        90,
+        135,
+        270,
+        315
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 18,
+      "mean_shortfall_um": 41.509314039915225,
+      "worst_site": "bushing-2-0",
+      "worst_shortfall_um": 248.34049641822276
+    },
+    {
+      "angles_deg": [
+        90,
+        180,
+        225,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-1-6"
+      ],
+      "peak_recovered": 24,
+      "mean_shortfall_um": 51.996033483760584,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 384.6428891154119
+    },
+    {
+      "angles_deg": [
+        90,
+        180,
+        225,
+        315
+      ],
+      "above_100": 29,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-7",
+        "bushing-1-7",
+        "bushing-3-5"
+      ],
+      "peak_recovered": 20,
+      "mean_shortfall_um": 52.19541903641635,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 350.54789896116745
+    },
+    {
+      "angles_deg": [
+        90,
+        180,
+        270,
+        315
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 25,
+      "mean_shortfall_um": 27.138866400618,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 230.78918867349785
+    },
+    {
+      "angles_deg": [
+        90,
+        225,
+        270,
+        315
+      ],
+      "above_100": 34,
+      "missed": [],
+      "peak_recovered": 21,
+      "mean_shortfall_um": 37.69983857042626,
+      "worst_site": "bushing-2-0",
+      "worst_shortfall_um": 311.6860712265179
+    },
+    {
+      "angles_deg": [
+        135,
+        180,
+        225,
+        270
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-2-7"
+      ],
+      "peak_recovered": 22,
+      "mean_shortfall_um": 59.190582251990996,
+      "worst_site": "bushing-1-6",
+      "worst_shortfall_um": 372.38117421793504
+    },
+    {
+      "angles_deg": [
+        135,
+        180,
+        225,
+        315
+      ],
+      "above_100": 31,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-1-7"
+      ],
+      "peak_recovered": 18,
+      "mean_shortfall_um": 53.273793159497195,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 350.54789896116745
+    },
+    {
+      "angles_deg": [
+        135,
+        180,
+        270,
+        315
+      ],
+      "above_100": 33,
+      "missed": [
+        "bushing-0-5"
+      ],
+      "peak_recovered": 23,
+      "mean_shortfall_um": 31.493047705708932,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 230.78918867349785
+    },
+    {
+      "angles_deg": [
+        135,
+        225,
+        270,
+        315
+      ],
+      "above_100": 34,
+      "missed": [],
+      "peak_recovered": 19,
+      "mean_shortfall_um": 42.83826818588763,
+      "worst_site": "bushing-2-0",
+      "worst_shortfall_um": 248.34049641822276
+    },
+    {
+      "angles_deg": [
+        180,
+        225,
+        270,
+        315
+      ],
+      "above_100": 34,
+      "missed": [],
+      "peak_recovered": 26,
+      "mean_shortfall_um": 22.786640094169442,
+      "worst_site": "bushing-1-7",
+      "worst_shortfall_um": 230.78918867349785
+    }
+  ]
+}
