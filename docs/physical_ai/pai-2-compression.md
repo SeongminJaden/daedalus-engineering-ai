@@ -4883,6 +4883,37 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### One-degree step scan
+
+The [four-direction comparison](#four-versus-eight-inspection-directions)
+identified `bushing-3-1` as the largest shortfall. Rotate the cap
+and flange sampling centers in 1° increments at this site. Keep the
+pixel axes fixed. Every ray must return the named bushing, and each
+source footprint must stay on its specified plane. The eight shared
+angles reproduce the archived changes within 0.000001 µm.
+
+The largest sampled decrease is 637.298 µm at 314°. The largest
+increase is 281.406 µm at 256°. With a 0° start, eight directions
+capture 622.459 µm at 315°. Moving the start changes that result
+substantially.
+
+| Uniform directions | Starting angles tested | Smallest maximum magnitude (µm) | Starts recovering at least 95% of sampled peak |
+| ---: | ---: | ---: | ---: |
+| 4 | 90 | 39.326 | 4 |
+| 8 | 45 | 139.679 | 4 |
+| 12 | 30 | 246.504 | 4 |
+| 24 | 15 | 390.106 | 4 |
+
+Each row enumerates all distinct integer starts within one angular
+interval. The initial eight-direction result depends on alignment
+with a local extremum. The 1° scan provides a sampled reference at
+a deliberately selected site. A continuous maximum and the behavior
+of other bushings remain unknown.
+
+Run `python -m scripts.scan_step_angles` to regenerate the
+[360 signed step changes](workcell-web-400-angle-scan.json) in
+degrees 0 through 359. Positive change means a taller decoded step.
+
 ### Four versus eight inspection directions
 
 Combine the four original step measurements and four [held-out

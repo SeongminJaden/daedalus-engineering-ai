@@ -15033,3 +15033,18 @@ from four to eight directions. Next check intermediate angles on
 the site with the greatest shortfall. Chrome unavailable. Guide
 and replies unchecked. Last observed 13 pending reports and
 43 credits. No upload, report or credit use.
+
+### Integrated reserve design and angular sampling
+
+2026-12-16 KST. At 100 N the 5 µm reserve design selects a
+13.878 mm pin, 19.732 mm bore and 149.9 ±0.05 mm spacing.
+Peak displacement is 20.094391 µm at 149.95 mm. The housing
+has 1.247 nm above target at the limiting pivot. Next screen
+the design for a minimum excess radial margin on both interfaces.
+
+The [job 400 angular scan](pai-2-compression.md#one-degree-step-scan)
+finds a 637.298 µm decrease at 314°. Four of 45 eight-direction
+starts recover at least 95% of that magnitude. Next check the
+local extremum at finer angular spacing and a second sample pitch.
+Chrome unavailable. Guide and replies unchecked. Last observed
+13 pending reports and 43 credits. No upload, report or credit use.

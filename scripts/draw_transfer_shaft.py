@@ -1403,7 +1403,7 @@ def _pin_span_grid(span_drawing,failures):
         nominal = index*step
         ends = [nominal-tolerance,nominal+tolerance]
         violations = [failures(x) if x>0 else ["nonpositive_span"] for x in ends]
-        return dict(nominal_span_mm=float(nominal),installed_span_mm=list(map(float,ends)),
+        return dict(grid_index=index,nominal_span_mm=float(nominal),installed_span_mm=list(map(float,ends)),
                     endpoint_violations=violations,passes=not any(violations))
     # Lower endpoint must remain positive. Beyond this first grid index,
     # both demands increase monotonically with nominal span.
@@ -1494,6 +1494,44 @@ def _installed_span_reserve(pin,housing,ptol,htol,step,end_margins,cos_pin,loadi
                              peak_stress_mpa=beam["peak_bending_stress_mpa"],peak=beam["full_span_displacement"]))
         replay[name] = dict(nominal_diameter_mm=diameter,endpoints=rows)
     return dict(result,endpoint_replay=replay)
+
+
+def _requested_reserve_design(repairs,beam,pivots,reserve,ptol,loading,limits,supports,span_drawing):
+    from fractions import Fraction
+
+    reasons = [f"{side}_diameter_grid_infeasible" for side,repair in repairs.items() if not repair["feasible"]]
+    result = dict(feasible=False,additional_radial_reserve_mm=reserve,rejection_reasons=reasons)
+    if reasons:
+        return result
+    result["pivot_replay"] = [dict(pivot_x_mm=float(p),remaining_radial_margin_mm={
+        side:repair["endpoint_radial_margins_mm"][i] for side,repair in repairs.items()})
+        for i,p in enumerate(pivots)]
+    grid = beam["support_span_sizing"]["full_span_drawing_grid"]
+    force,reference,young = loading
+    step,tolerance = (Fraction(str(v)) for v in span_drawing)
+    if grid["status"]=="no_passing_grid_span":
+        failed = grid["first_positive_interval"]
+        reasons.extend(sorted(set(v for row in failed["endpoint_violations"] for v in row)))
+        result["first_positive_spacing"] = failed
+        return result
+    if grid["status"]=="unbounded_zero_load":
+        # Choose a concrete drawing near the reference when strength imposes no upper bound.
+        index = max(tolerance//step+1,round(Fraction(str(reference))/step))
+    else:
+        index = grid["selected"]["grid_index"]
+    nominal = index*step
+    pin = repairs["pin"]["diameter_mm"]
+    endpoints = []
+    for span in (nominal-tolerance,nominal+tolerance):
+        row = _solid_pin_bending(pin,ptol,force,span,young,limits=limits,support_stiffness_n_mm=supports)
+        screen = row["full_span_load_screen"]
+        endpoints.append(dict(installed_span_mm=float(span),peak_stress_mpa=row["peak_bending_stress_mpa"],
+                              peak_displacement=row["full_span_displacement"],passes=screen["passes"]))
+        reasons.extend(v for v in screen["violations"] if v not in reasons)
+    result.update(feasible=not reasons,nominal_pin_mm=pin,nominal_housing_bore_mm=repairs["housing"]["diameter_mm"],
+                  nominal_support_span_mm=float(nominal),installed_span_tolerance_mm=float(tolerance),
+                  spacing_status=grid["status"],spacing_replay=endpoints)
+    return result
 
 
 def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance_mm=0., *,
@@ -2025,6 +2063,9 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                             bending["installed_span_full_span_reserve_capacity"] = _installed_span_reserve(
                                 pin_diameter_mm,housing_bore_mm,ptol,htol,step,end_margins,cos_pin,
                                 pin_bending,pin_bending_limits,pin_support_stiffness_n_mm,pin_span_drawing_mm[1])
+                            bending["requested_reserve_design"] = _requested_reserve_design(
+                                reserved,bending["reserved_repair"],endpoints,diameter_repair_reserve_mm,
+                                ptol,pin_bending,pin_bending_limits,pin_support_stiffness_n_mm,pin_span_drawing_mm)
                 report["diameter_fit"]["shop_repair"]["solid_pin_bending"] = bending
         if any(v is not None for v in mate_offsets):
             report["diameter_fit"]["mating_axis_offset_bounds_mm"] = dict(housing=float(hoff),pin=float(poff))

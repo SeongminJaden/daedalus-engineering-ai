@@ -3521,3 +3521,24 @@ def test_four_direction_subsets_can_match_site_counts_while_missing_step_peaks()
         assert subset["peak_recovered"] == sum(found[k]==peaks[k] for k in peaks)
         assert subset["worst_shortfall_um"] == max(peaks[k]-found[k] for k in peaks)
     assert max(r["peak_recovered"] for r in report["subsets"]) == 26
+
+
+def test_dense_step_scan_replays_eight_angles_and_checks_start_angle_bias():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-angle-scan.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest() == digest
+    archive = json.loads((data/"workcell-web-400-step-coverage.json").read_text())
+    subset, = [s for s in archive["subsets"] if s["angles_deg"]==[0,90,180,270]]
+    assert report["site"] == subset["worst_site"] == "bushing-3-1"
+    values = np.array(report["step_change_um"])
+    assert report["angle_step_deg"]==1 and values.shape==(360,)
+    reference = archive["changes_um"][archive["sites"].index(report["site"])]
+    assert np.allclose(values[::45],reference,rtol=0,atol=1e-6)
+    assert abs(values).argmax()==314 and abs(values[314]+637.298)<.001
+    peaks = np.array([max(abs(values[i::45])) for i in range(45)])
+    assert (peaks>=.95*max(abs(values))).sum()==4
+    assert abs(peaks.min()-139.679)<.001

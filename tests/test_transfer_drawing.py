@@ -1551,3 +1551,27 @@ def test_installed_span_reserve_replays_upper_and_lower_stock_boundary():
     fixed = drawing._bending_limited_reserve(*args,full_span=True)
     assert drawing._installed_span_reserve(*args,0)["maximum_additional_reserve_mm"]==fixed["maximum_additional_reserve_mm"]
     assert drawing._installed_span_reserve(*args,150)["status"]=="nonpositive_installed_span"
+
+
+def test_requested_reserve_design_integrates_shop_pivot_and_installed_spacing():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    def screen(limits,reserve=.005,load=100):
+        report = drawing.check_collision_fit(path,19.72,13.89,.08,mating_axis_pivot_x_mm=92,
+            housing_axis_tilt_deg=.0031,pin_axis_tilt_deg=.0031,diameter_pivot_tolerance_mm=1.35,
+            housing_diameter_tolerance_mm=.005,pin_diameter_tolerance_mm=.01,diameter_repair_step_mm=.001,
+            diameter_repair_reserve_mm=reserve,pin_bending=(load,150,200),pin_bending_limits=limits,
+            pin_span_drawing_mm=(.1,.05),pin_support_stiffness_n_mm=(100000,50000))
+        return report["diameter_fit"]["shop_repair"]["solid_pin_bending"]["requested_reserve_design"]
+    design = screen((15,20.1133))
+    assert design["feasible"] and not design["rejection_reasons"]
+    assert all(row["passes"] for row in design["spacing_replay"])
+    for row in design["pivot_replay"]:
+        fit = drawing.check_collision_fit(path,design["nominal_housing_bore_mm"],design["nominal_pin_mm"],.085,
+            mating_axis_pivot_x_mm=row["pivot_x_mm"],housing_axis_tilt_deg=.0031,pin_axis_tilt_deg=.0031,
+            housing_diameter_tolerance_mm=.005,pin_diameter_tolerance_mm=.01)
+        assert fit["passes"]
+        assert fit["remaining_radial_margin_mm"]==pytest.approx(row["remaining_radial_margin_mm"],abs=1e-13)
+    assert screen((15,.9))["rejection_reasons"]==["full_span_deflection"]
+    assert screen((15,20),reserve=20)["rejection_reasons"]==["pin_diameter_grid_infeasible"]
+    unloaded = screen((0,0),load=0)
+    assert unloaded["feasible"] and unloaded["nominal_support_span_mm"]==150
