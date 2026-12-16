@@ -1426,3 +1426,23 @@ def test_inverse_pin_support_sizing_replays_adjacent_stiffness_and_unattainable_
     assert beam(limits=(15,rigid))["support_stiffness_sizing"]["status"]=="rigid_support_only"
     with pytest.raises(ValueError,match="support sizing"):
         drawing.check_collision_fit(None,20,13,size_pin_support_at_mm=(1,1))
+
+
+def test_unequal_pin_supports_swapping_and_symmetric_limit():
+    def beam(k):
+        return drawing._solid_pin_bending(13.878,.01,100,150,200,limits=(15,19.33),
+                                          size_span=True,support_stiffness_n_mm=k)
+    left,right = beam((100000,50000)),beam((50000,100000))
+    assert left["reaction_per_support_n"]==50
+    assert left["support_settlement_left_right_um"]==[.5,1]
+    assert right["support_settlement_left_right_um"]==[1,.5]
+    assert left["support_chord_rotation_rad"]==pytest.approx(math.atan(.0005/150))
+    assert right["support_chord_rotation_rad"]==-left["support_chord_rotation_rad"]
+    assert left["midspan_deflection_um"]==pytest.approx(left["beam_bending_um"]+.75)
+    for key in ("midspan_deflection_um","peak_bending_stress_mpa","static_load_screen","support_span_sizing"):
+        assert left[key]==right[key]
+        assert beam(100000)[key]==beam((100000,100000))[key]
+    assert beam((100000,100000))["support_chord_rotation_rad"]==0
+    for invalid in ([],[1],[1,2,3],(1,-1),(math.inf,1)):
+        with pytest.raises(ValueError,match="support stiffness"):
+            drawing.check_collision_fit(None,20,13,pin_bending=(100,150,200),pin_support_stiffness_n_mm=invalid)

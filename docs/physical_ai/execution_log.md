@@ -14948,3 +14948,18 @@ in X. The source switches layers. Next compare a fixed interior
 footprint away from the rim as a control. Chrome unavailable.
 Guide and replies unchecked. Last observed 13 pending reports
 and 43 credits. No upload, report or credit use.
+
+### Unequal supports and flat surface controls
+
+2026-12-16 KST. Under the example 100 N load, 100,000 and
+50,000 N/mm supports rotate the support line by 3.333 µrad
+at 150 mm. The midpoint displacement reaches 20.113 µm.
+Next locate the off-center peak displacement and compare it
+against the midpoint criterion.
+
+[Job 400 flat controls](pai-2-compression.md#registration-on-adjacent-flat-surfaces)
+show 1.239 µm variation at the cap and zero at the flange, despite
+a 17.822 µm flange bias. Next check whether the flat surface bias
+is consistent across the other sites. Chrome unavailable. Guide
+and replies unchecked. Last observed 13 pending reports and 43
+credits. No upload, report or credit use.

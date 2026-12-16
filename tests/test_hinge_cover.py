@@ -3357,3 +3357,28 @@ def test_common_camera_shift_flips_source_median_before_decoded_median():
             assert r["drop_mm"] == r["median_mm"]["workcell.glb"]-r["median_mm"]["decoded.glb"]
         results[n] = rows
     assert max(abs(r["drop_mm"]-results[512][key]["drop_mm"]) for key,r in results[256].items()) < .007
+
+
+def test_flat_bushing_controls_separate_height_bias_from_registration_spread():
+    import json
+
+    def read(surface):
+        return json.loads((REFERENCE.parent/f"workcell-web-400-{surface}-registration.json").read_text())
+    rim = read("rim")
+    for surface,offset,level in (("cap",-.004,787),("flange",.004,753)):
+        report = read(surface)
+        for key in ("site","pitch_um","inputs"):
+            assert report[key] == rim[key]
+        assert np.allclose(np.subtract(report["center_xz_m"],rim["center_xz_m"]),[offset,0],rtol=0,atol=1e-12)
+        for r,ref in zip(report["rows"],rim["rows"],strict=True):
+            assert (r["n"],r["shift_um"]) == (ref["n"],ref["shift_um"])
+            values = r["median_mm"]
+            assert abs(values["workcell.glb"]-level)<.0001
+            assert r["drop_mm"] == values["workcell.glb"]-values["decoded.glb"]
+        for n in (256,512):
+            change = [r["drop_mm"] for r in report["rows"] if r["n"]==n]
+            assert len(change)==25 and max(change)<0
+            if surface=="cap":
+                assert .00123 < np.ptp(change) < .00125 and -.118 < min(change) < -.117
+            else:
+                assert np.ptp(change)<1e-10 and -.018 < min(change) < -.017

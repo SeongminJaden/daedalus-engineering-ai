@@ -1258,15 +1258,25 @@ def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,si
     second = Fraction(math.pi)*d**4/64
     stress_per_n = span*d/(8*second*10**6)
     bending_per_n = span**3*10**6/(48*Fraction(young_gpa)*10**9*second)
-    settlement_per_n = (Fraction(500)/Fraction(support_stiffness_n_mm)
-                        if support_stiffness_n_mm is not None else 0)
+    settlement_per_n = 0
+    support_pair = isinstance(support_stiffness_n_mm,(list,tuple))
+    if support_stiffness_n_mm is not None:
+        left,right = support_stiffness_n_mm if support_pair else (support_stiffness_n_mm,)*2
+        left_per_n,right_per_n = Fraction(500)/Fraction(left),Fraction(500)/Fraction(right)
+        settlement_per_n = (left_per_n+right_per_n)/2
     deflection_per_n = bending_per_n+settlement_per_n
     result = dict(nominal_diameter_mm=nominal,minimum_diameter_mm=float(d*1000),
                   peak_bending_stress_mpa=float(force*stress_per_n),midspan_deflection_um=float(force*deflection_per_n))
     if support_stiffness_n_mm is not None:
-        result.update(support_stiffness_per_end_n_mm=support_stiffness_n_mm,
-                      reaction_per_support_n=float(force/2),support_settlement_um=float(force*settlement_per_n),
+        result.update(reaction_per_support_n=float(force/2),support_settlement_um=float(force*settlement_per_n),
                       beam_bending_um=float(force*bending_per_n))
+        if support_pair:
+            result.update(support_stiffness_left_right_n_mm=[left,right],
+                          support_settlement_left_right_um=[float(force*k) for k in (left_per_n,right_per_n)],
+                          support_chord_rotation_rad=math.atan(float(force*(right_per_n-left_per_n)/(1000*Fraction(span_mm)))),
+                          displacement_check_location="midspan")
+        else:
+            result["support_stiffness_per_end_n_mm"] = support_stiffness_n_mm
     if limits is not None:
         capacities = dict(stress=Fraction(limits[0])/stress_per_n,deflection=Fraction(limits[1])/deflection_per_n)
         capacity = min(capacities.values())
@@ -1442,10 +1452,12 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             any(type(v) not in (int,float) or not math.isfinite(v) for v in size_pin_support_at_mm) or
             not 0<=size_pin_support_at_mm[1]<size_pin_support_at_mm[0]):
         raise ValueError("Pin support sizing requires a positive span interval, nonnegative tolerance, bending limits and reserve repair")
-    if pin_support_stiffness_n_mm is not None and (pin_bending is None or
-            type(pin_support_stiffness_n_mm) not in (int,float) or
-            not math.isfinite(pin_support_stiffness_n_mm) or pin_support_stiffness_n_mm<=0):
-        raise ValueError("Pin support stiffness requires a pin bending study and finite positive N/mm per support")
+    if pin_support_stiffness_n_mm is not None:
+        pair = isinstance(pin_support_stiffness_n_mm,(list,tuple))
+        values = pin_support_stiffness_n_mm if pair else [pin_support_stiffness_n_mm]
+        if (pin_bending is None or (pair and len(values)!=2) or
+                any(type(v) not in (int,float) or not math.isfinite(v) or v<=0 for v in values)):
+            raise ValueError("Pin support stiffness requires one common value or a left/right pair in positive finite N/mm")
     if pin_span_drawing_mm is not None and (
             pin_bending_limits is None or diameter_repair_reserve_mm is None or
             not isinstance(pin_span_drawing_mm,(tuple,list)) or len(pin_span_drawing_mm)!=2 or
@@ -1907,7 +1919,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                 if size_pin_support_at_mm is not None:
                     nominal,tol = map(lambda x: Fraction(str(x)),size_pin_support_at_mm)
                     selected = reserved["pin"]
-                    installed = dict(nominal_span_mm=float(nominal),installed_span_mm=[float(nominal-tol),float(nominal+tol)])
+                    installed = dict(sizing_assumption="equal_stiffness_replacement_pair",nominal_span_mm=float(nominal),installed_span_mm=[float(nominal-tol),float(nominal+tol)])
                     if selected["feasible"]:
                         upper = _solid_pin_bending(selected["diameter_mm"],pin_diameter_tolerance_mm,
                             pin_bending[0],nominal+tol,pin_bending[2],limits=pin_bending_limits,size_support=True)
@@ -2066,11 +2078,13 @@ if __name__ == "__main__":
                         help="Maximum permissible bending stress and midspan deflection for the pin load case")
     parser.add_argument("--pin-span-drawing-mm",type=float,nargs=2,metavar=("STEP","TOLERANCE"),
                         help="Size reserve-repaired pin support spacing with a zero-origin grid and symmetric installation tolerance")
-    parser.add_argument("--pin-support-stiffness-n-mm",type=float,
-                        help="Equal vertical stiffness in N/mm for each pin support")
+    parser.add_argument("--pin-support-stiffness-n-mm",type=float,nargs="+",metavar="K",
+                        help="Vertical support stiffness in N/mm, one common value or two values in left/right order")
     parser.add_argument("--size-pin-support-at-mm",type=float,nargs=2,metavar=("SPAN","TOLERANCE"),
                         help="Size equal per-end pin support stiffness at the specified nominal span and symmetric tolerance")
     args = parser.parse_args()
+    if args.pin_support_stiffness_n_mm is not None and len(args.pin_support_stiffness_n_mm)==1:
+        args.pin_support_stiffness_n_mm = args.pin_support_stiffness_n_mm[0]
     if (args.size_pin_support_at_mm is not None or args.pin_support_stiffness_n_mm is not None or args.pin_span_drawing_mm is not None or args.pin_bending_limits is not None or args.pin_bending is not None or args.diameter_repair_reserve_mm is not None or args.diameter_repair_step_mm is not None or args.diameter_pivot_tolerance_mm is not None) and not args.check_collision_fit:
         parser.error("Diameter repair options require --check-collision-fit")
     if (args.shop_revision_caps_mm is not None or args.shop_datum_grades_mm is not None or args.size_shop_grid_origin_tolerance or args.shop_grid_origin_tolerance_mm is not None or args.shop_angular_headroom_deg is not None or args.size_shop_additional_margin or args.shop_additional_service_margin_mm is not None or args.pivot_channel_shop_tolerances_mm is not None or args.size_shop_keepout_tolerances or args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepout_tolerances_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm,args.pivot_overhang_oversize_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:

@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Registration on adjacent flat surfaces
+
+Move the [rim sweep](#camera-position-at-the-control-pixel) 4 mm in
+each direction along X on the same bushing. All 25 translations,
+the 500 µm pixel width and the overhead view remain fixed. Check
+each source return against the nominal plane within 0.1 µm and
+verify that the same named part supplies every return in both files.
+
+| Location | Source Y (mm) | Nominal difference (µm) | Range across shifts (µm) |
+| --- | ---: | ---: | ---: |
+| [Cap, −4 mm](workcell-web-400-cap-registration.json) | 787 | −117.289 | 1.239 |
+| [Rim](workcell-web-400-rim-registration.json) | Mixed | +11,180.649 | 32,068.207 |
+| [Flange, +4 mm](workcell-web-400-flange-registration.json) | 753 | −17.822 | 0.000 |
+
+The table uses 512 × 512 samples. Differences subtract decoded
+median height from source median height. Range means maximum minus
+minimum across camera positions. The flange has a consistent bias
+despite its zero range. Both flat surfaces reproduce their differences
+within 0.001 µm on the 256 × 256 grid. The large change of sign
+observed at the rim is absent on both neighboring planes.
+
+Run `python -m scripts.check_rim_registration --surface cap` and
+repeat with `--surface flange`. Omitting the option retains the
+original rim replay. These are synthetic first returns at three
+specific locations. No physical depth camera was used.
+
 ### Camera position at the control pixel
 
 The [11.2 mm drop](#height-error-without-a-threshold-crossing) is
