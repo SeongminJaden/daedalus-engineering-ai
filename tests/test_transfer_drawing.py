@@ -2102,3 +2102,18 @@ def test_rounded_stress_repair_can_lose_reserved_pin_clearance():
     assert original_margin+(F(.01)-F(math.nextafter(maximum,math.inf)))/2 < 0
     assert not replay([F("-.02"),F(0)])["symmetric_pin_tolerance_repair"]["feasible_at_zero_tolerance"]
     assert replay([F(0),F(0)])["verified"]
+
+
+def test_compare_repaired_pin_reuses_known_grade(monkeypatch):
+    from fractions import Fraction as F
+    calls = []
+    original = drawing._pin_load_position_search
+    def trace(*args):
+        calls.append(args[-1][1])
+        return original(*args)
+    monkeypatch.setattr(drawing,"_pin_load_position_search",trace)
+    rows = drawing._compare_repaired_pins({(13.877,.009):([.000184,.000330],{96000:["bounded_pass"]*2})},
+        [96000,94000],F("101.027775"),200,(14.47,F("20.09971")),(F("149.85"),F("149.95")),
+        10,95000,F(".95"))
+    assert calls == [89300,89300]
+    assert rows[0]["lowest_verified_nominal_n_mm"] == 94000

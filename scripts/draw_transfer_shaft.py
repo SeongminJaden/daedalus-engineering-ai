@@ -1815,6 +1815,25 @@ def _rounded_pin_replay(minimum,original,step,ptol,end_margins,cos_pin,reserve,p
                 pin_clearance_passes=min(margins)>=0,verified=structural=="verified" and min(margins)>=0)
 
 
+def _compare_repaired_pins(drawings,grades,load,young,limits,spans,search_range,left,right_retention):
+    """Group identical repaired drawings and reuse prior structural replays by grade."""
+    from fractions import Fraction
+    comparisons = []
+    for (diameter,tolerance), (margins, evaluated) in drawings.items():
+        options = []
+        for grade in sorted(grades):
+            states = evaluated.get(grade)
+            if states is None:
+                states = [_pin_load_position_search(diameter,tolerance,load,young,limits,span,search_range,
+                          (left,right_retention*Fraction(grade)))["status"] for span in spans]
+            verified = min(margins)>=0 and all(state=="bounded_pass" for state in states)
+            options.append(dict(nominal_support_n_mm=grade,span_statuses=states,verified=verified))
+        comparisons.append(dict(nominal_pin_mm=diameter,diameter_tolerance_mm=tolerance,
+            installed_spans_mm=list(map(float,spans)),pin_clearance_margins_mm=margins,candidates=options,
+            lowest_verified_nominal_n_mm=next((o["nominal_support_n_mm"] for o in options if o["verified"]),None)))
+    return comparisons
+
+
 def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,tolerance,supports,shortfall=None,catalog=None,left_shortfall=None,load_offsets=None,search_range=None,refine_budget=0,shared_budget=None,range_margin_um=None,width_target=None,overload_factor=None):
     from fractions import Fraction
     ends = (nominal-tolerance,nominal+tolerance)
@@ -2730,6 +2749,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                         pin_bending[2],pin_bending_limits,nominal,Fraction(str(pin_span_drawing_mm[1])),
                                         pin_support_stiffness_n_mm,pin_right_support_shortfall,pin_right_support_catalog,pin_left_support_shortfall,pin_load_offsets_mm,pin_load_search_mm,pin_load_refinements,pin_shared_refinements,pin_range_margin_um,pin_capacity_width_n,pin_overload_factor)
                                     cat = bending["load_reserved_right_support_design"].get("catalog",{})
+                                    repaired_drawings = {}
                                     for repair in cat.get("overload_selection",{}).get("replacements_for_failed_grades",[]):
                                         witness = repair["failed_grade_witness_comparison"]
                                         sizing = witness.get("local_stress_diameter_sizing",{})
@@ -2742,6 +2762,17 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                                 cos_pin,diameter_repair_reserve_mm,endpoints,Fraction(witness["load_exact_n"]),
                                                 pin_bending[2],(pin_bending_limits[0],Fraction(pin_bending_limits[1])-Fraction(pin_range_margin_um or 0)),
                                                 (nominal-tol,nominal+tol),pin_load_search_mm,(left,support))
+                                            replay = sizing["shop_grid_replay"]
+                                            correction = replay["symmetric_pin_tolerance_repair"]
+                                            if correction and correction["drawing_tolerance_mm"] is not None:
+                                                key = (replay["nominal_diameter_mm"],correction["drawing_tolerance_mm"])
+                                                _, evaluated = repaired_drawings.setdefault(key,(correction["pin_clearance_margins_mm"],{}))
+                                                evaluated[repair["failed_nominal_n_mm"]] = correction["span_statuses"]
+                                    if repaired_drawings:
+                                        cat["repaired_pin_comparisons"] = _compare_repaired_pins(
+                                            repaired_drawings,pin_right_support_catalog,Fraction(witness["load_exact_n"]),
+                                            pin_bending[2],(pin_bending_limits[0],Fraction(pin_bending_limits[1])-Fraction(pin_range_margin_um or 0)),
+                                            (nominal-tol,nominal+tol),pin_load_search_mm,left,1-Fraction(str(pin_right_support_shortfall or 0)))
                                 else:
                                     bending["load_reserved_right_support_design"] = dict(
                                         feasible=False,status="no_baseline_design",rejection_reasons=baseline["rejection_reasons"])

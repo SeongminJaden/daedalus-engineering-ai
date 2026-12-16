@@ -15468,3 +15468,11 @@ WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. 
 [Assembled visibility](pai-2-compression.md#assembled-barrel-visibility) rejected every sampled horizontal direction at 770 mm on two sites in both job 400 meshes. Isolated controls passed all 360 directions. Next, evaluate elevated viewpoints with the full assembly before selecting a camera position.
 
 WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
+
+### Shared drawing across support grades and elevated inspection
+
+2026-12-16 KST. The same 13.877 ±0.009 mm pin passes the modeled overload and reserved fit checks on 94,000 and 96,000 N/mm supports. The lower grade is the least stiff verified option offered. Transfer and hinge suites passed (107 and 196 tests). Next, quantify available load headroom for the revised drawing across grades.
+
+[Elevated cameras](pai-2-compression.md#elevated-workcell-cameras) at 30° and azimuths 180° and 270° cleared both targets on both job 400 meshes. At 280° the isolated decoded 3-0 part blocked a near-edge ray. Next, use identical world-space rays and compare first-hit positions before assessing a distinct failure mechanism.
+
+WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.

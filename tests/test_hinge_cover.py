@@ -4464,3 +4464,24 @@ def test_assembled_barrels_against_isolated_visibility_control():
         wall = np.array([[[-2.,2.],[2.,2.]]])
         one_wall = visible({name:cuts[name],"wall":wall},name)
         assert 0 not in one_wall["visible_deg"] and 180 in one_wall["visible_deg"]
+
+
+def test_elevated_barrel_views_with_wall_and_full_assembly():
+    import json
+    from scripts.check_workcell_elevation import clear_angles,compare
+
+    # At z=0.1 m a 50 mm wall above the probe cuts off elevations below atan(0.5).
+    segments = np.array([[[-.019,0],[.019,0]]])
+    wall = np.array([[[-1.,.7,.1],[1.,.7,.1],[1.,.82,.1]],
+                     [[-1.,.7,.1],[1.,.82,.1],[-1.,.82,.1]]])
+    assert clear_angles(wall,segments,0,[0,26,27,60]).tolist()==[False,False,True,True]
+    data = REFERENCE.parent
+    saved = json.loads((data/"workcell-web-400-elevation.json").read_text())
+    report = compare(data)["workcell.glb"]
+    assert report==saved["workcell.glb"]
+    for site,rows in report["sites"].items():
+        assert rows[0]["views"]==0
+        for row in rows:
+            if row["elevation_deg"]==30:
+                assert 180 in row["pair_starts_deg"]
+                assert 190 in row["pair_starts_deg"]

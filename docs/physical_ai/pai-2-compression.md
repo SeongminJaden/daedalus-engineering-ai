@@ -4883,6 +4883,22 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Elevated workcell cameras
+
+We raised the sightlines through the two near-edge probes at Y = 770 mm. For each mesh, the starting points are the frontmost section intersections 25 µm inside its own horizontal extrema. The azimuth convention places 0° on +Z and 90° on −X. A vertical slice through each ray tests all triangles for intervening surfaces, including the target itself. Each pair has equal elevation and a 90° difference in azimuth. Its optical axes cease to be perpendicular above the horizontal plane.
+
+| Elevation | Site 3-0 source / WEB pairs | Site 1-4 source / WEB pairs |
+|---:|---:|---:|
+| 0°, 5°, 10° or 15° | 0 / 0 | 0 / 0 |
+| 20° | 3 / 3 | 0 / 0 |
+| 30° | 7 / 6 | 72 / 72 |
+| 45° | 11 / 10 | 72 / 72 |
+| 60° | 72 / 68 | 72 / 72 |
+
+At 30° elevation, the 180° and 270° pair passed at both sites in both meshes. Rotating to 190° and 280° lost visibility at 280° for site 3-0 in the archived WEB output. The same direction failed on the isolated decoded part, so external occluders are unnecessary to reproduce it. The probes follow each mesh's own contour. This test does not establish a fixed-coordinate discrepancy, a product defect or a usable image resolution.
+
+Run `python -m scripts.check_workcell_elevation` for the source. Supply `--decoded artifacts/beta/complex-workcell-001/decoded.glb` to reproduce the [paired results and isolated controls](workcell-web-400-elevation.json) from the archived output. A wall of known height checks the transition between blocked and clear rays.
+
 ### Assembled barrel visibility
 
 The isolated job 415 control favored alignment from the barrel. We tested whether an external camera could observe that feature after assembly. For job 400 we intersected all transformed meshes with the horizontal plane at Y = 770 mm. At each integer azimuth we placed two orthographic rays 25 µm inside the projected extrema of the target section. A direction qualifies only if the target is the first opaque hit on both rays. We also counted qualifying pairs separated by 90°.
