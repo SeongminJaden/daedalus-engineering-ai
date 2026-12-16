@@ -1185,3 +1185,25 @@ def test_axis_drift_allowance_uses_same_station_and_signed_tangent_difference():
     assert drawing._axis_drift_reserve_mm(lever,low,high)==pytest.approx(-actual)
     assert drawing._axis_drift_reserve_mm(lever,high,high)==0
     assert drawing._axis_drift_reserve_mm(lever,high,Fraction(90)) is None
+
+
+def test_full_radial_replay_at_shop_grade_accounts_for_actual_offset_and_inclined_pin():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(pocket_x_mm=(-1,201),housing_axis_tilt_deg=.01,pin_axis_tilt_deg=.02,
+                housing_axis_offset_mm=.003,pin_axis_offset_mm=.004,housing_diameter_tolerance_mm=.005,
+                pin_diameter_tolerance_mm=.01)
+    result = drawing.check_collision_fit(path,20,13,.08,**spec,mating_axis_pivot_x_mm=100,
+        mating_pivot_window_mm=(80,120),size_mating_pivot_interval=True,pivot_grid_step_mm=100,
+        pivot_keepouts_mm=[(105,110)],pivot_shop_tolerances_mm=[1],pivot_channel_shop_tolerances_mm=[.5],
+        shop_grid_origin_tolerance_mm=.25,shop_angular_headroom_deg=.001)
+    point = result["mating_axis_tilt"]["pivot_design"]["placement"]["joint_shop_tolerance_comparison"]["candidates"][0]
+    ifaces = point["angular_alignment"]["interfaces"]
+    for side in ("housing","pin"):
+        check = ifaces[side]["radial_fit_at_required_tilt"]
+        forward = drawing.check_collision_fit(path,20,13,.08,**(spec|{side+"_axis_tilt_deg":check["evaluated_deg"]}),
+                                               mating_axis_pivot_x_mm=98.75)
+        assert check["remaining_margin_mm"]==forward["remaining_radial_margin_mm"][side]
+        extra = .001
+        altered = drawing.check_collision_fit(path,20,13,.08,**(spec|{side+"_axis_tilt_deg":check["evaluated_deg"],
+                                                side+"_axis_offset_mm":check["total_axis_offset_mm"]+extra}),mating_axis_pivot_x_mm=98.75)
+        assert altered["remaining_radial_margin_mm"][side]==pytest.approx(check["remaining_margin_mm"]-extra)

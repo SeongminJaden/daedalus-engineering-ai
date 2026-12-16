@@ -14777,3 +14777,18 @@ whether a localized rim change can alter an inspection depth image
 at the existing camera resolution. Chrome remains inaccessible.
 Guide updates and replies remain unchecked. Last observed 13 pending
 reports and 43 credits. No upload, report or credit use.
+
+### Radial fit and overhead rim sampling
+
+2026-12-16 KST. Adding 1 nm to the 0.003 mm housing offset at
+0.0031° leaves 0.247 nm above the required radial gap for the
+±1.30/±0.34 mm drawing and a 0.294 nm deficit for ±1.31/±0.31 mm.
+This is a static sensitivity check. Next compare practical micrometre
+registration budgets and identify the limiting design parameter.
+
+The [job 400 depth replay](pai-2-compression.md#overhead-depth-at-the-bushing-rim)
+finds at least two source cap samples rising over 0.5 mm at all
+16 grid phases. Next identify the surfaces behind the five larger
+off-cap peaks. Chrome unavailable. No guide or reply refresh.
+Last observed 13 pending reports and 43 credits. No new WEB job,
+report or credit use.

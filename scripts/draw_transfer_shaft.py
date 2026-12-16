@@ -1454,9 +1454,14 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                 open_radius = Fraction(report["open_diameter_mm"])/2
                 pin_radius = (Fraction(pin_diameter_mm)+ptol)/2
                 clearance = Fraction(radial_clearance_mm)
+                def radial_margin(side,angle,length):
+                    axis_drift = drift(angle,length)
+                    if side=="housing":
+                        return housing_gap-clearance-hoff-axis_drift
+                    return open_radius-clearance-poff-axis_drift-pin_radius/cosine(angle)
                 def size_at(length):
-                    return dict(housing=_largest_passing_tilt(lambda angle: housing_gap-clearance-hoff-drift(angle,length)),
-                                pin=_largest_passing_tilt(lambda angle: open_radius-clearance-poff-drift(angle,length)-pin_radius/cosine(angle)))
+                    return {side:_largest_passing_tilt(lambda angle: radial_margin(side,angle,length))
+                            for side in ("housing","pin")}
                 report["mating_axis_tilt"]["sizing"] = size_at(lever)
                 if has_window:
                     left,right = (Fraction(str(v)) for v in mating_pivot_window_mm)
@@ -1533,6 +1538,19 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                         maximum = limits[side]["maximum_supported_deg"]
                                         data[side] = dict(required_deg=required_angle,maximum_supported_deg=maximum,
                                                           headroom_deg=maximum-required_angle)
+                                        requested = Fraction(required_angle)+Fraction(shop_angular_headroom_deg or 0)
+                                        target = float(requested) if requested<90 else 90.
+                                        if requested<90 and Fraction(target)<requested:
+                                            target = math.nextafter(target,math.inf)
+                                        if target<90:
+                                            residual = radial_margin(side,target,length)
+                                            data[side]["radial_fit_at_required_tilt"] = dict(
+                                                evaluated_deg=target,total_axis_offset_mm=float(hoff if side=="housing" else poff),
+                                                required_clearance_mm=float(clearance),available_clearance_mm=float(clearance+residual),
+                                                remaining_margin_mm=float(residual),passes=residual>=0)
+                                        else:
+                                            data[side]["radial_fit_at_required_tilt"] = dict(evaluated_deg=target,passes=False,
+                                                                                           remaining_margin_mm=None)
                                     least = min(item["headroom_deg"] for item in data.values())
                                     return dict(worst_lever_mm=float(length),worst_lever_exact_mm=str(length),interfaces=data,minimum_headroom_deg=least,
                                                 limiting_interfaces=[side for side,item in data.items() if item["headroom_deg"]==least])

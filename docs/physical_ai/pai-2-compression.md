@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Overhead depth at the bushing rim
+
+Can the existing overhead camera sample the [limiting rim point](#bushing-rim-at-the-launch-pose)
+without deliberate alignment to a pixel centre? The [depth replay](workcell-web-400-rim-depth.json)
+uses the pin inspection model (48 × 32 orthographic rays, 0.5 mm pitch,
+looking down from +Y). Centre the grid on the decoded witness and shift
+it by 0, 125, 250 or 375 µm independently along X and Z. Keep the scene
+fixed and compare first returns inside a 2 mm radius around the witness.
+
+All 16 grids see the same named bushing in both meshes throughout the
+disk. Restricting source hits to 787 mm elevation within 0.1 µm isolates
+the nominal cap. Between 28 and 33 rays per grid meet this criterion.
+Two to four of those rays rise by more than 500 µm in each decoded
+view. The largest cap rise per grid ranges from 526.554 to 582.874 µm.
+A ray through the vertex reproduces the upper end of this interval.
+
+Using only the part name gives a misleading peak. Five grids include
+a rise above 25 mm on a ray whose source hit lies away from the cap.
+A change of visible surface can dominate this statistic. The cap mask
+requires the source geometry. The 500 µm threshold is descriptive.
+These noiseless samples establish neither sensor accuracy nor the
+probability of detecting a defect on hardware.
+
+Run `python -m scripts.check_rim_depth` with the archived job 400 pair.
+Positive differences mean that the decoded surface lies closer to the
+overhead observer. The tilted head clearance uses a separate direction.
+
 ### Bushing rim at the launch pose
 
 Which surface limits clearance in the [paired sweep](#matched-bushing-offsets)?

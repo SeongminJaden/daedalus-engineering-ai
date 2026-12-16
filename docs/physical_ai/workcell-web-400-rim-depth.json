@@ -1,0 +1,293 @@
+{
+  "inputs": {
+    "surfaces": "453796ac79fa41dd678f474f8c7016d68daa49d5ab97d06bd806cf3ae54cef1d",
+    "route-witness": "778db9f49045a33d3b0d46c96157242549533a774c6f2fa794dc5d1be86cb837",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "target": "bushing-3-4",
+  "vertex_m": [
+    0.86913001537323,
+    0.7875828742980957,
+    -0.6376053094863892
+  ],
+  "pitch_um": 500,
+  "resolution": [
+    48,
+    32
+  ],
+  "radius_um": 2000,
+  "rows": [
+    {
+      "phase_um": [
+        0,
+        0
+      ],
+      "rays": 52,
+      "common": 52,
+      "maximum_rise_um": 534.0612624394892,
+      "at_xz_um": [
+        -250.0,
+        250.0
+      ],
+      "source_cap_rays": 33,
+      "cap_max_um": 534.0612624394892,
+      "cap_above_500_um": 3,
+      "above_500_um": 3
+    },
+    {
+      "phase_um": [
+        0,
+        125
+      ],
+      "rays": 50,
+      "common": 50,
+      "maximum_rise_um": 526.5536778024104,
+      "at_xz_um": [
+        -250.0,
+        375.0
+      ],
+      "source_cap_rays": 32,
+      "cap_max_um": 526.5536778024104,
+      "cap_above_500_um": 2,
+      "above_500_um": 2
+    },
+    {
+      "phase_um": [
+        0,
+        250
+      ],
+      "rays": 48,
+      "common": 48,
+      "maximum_rise_um": 545.3485180736405,
+      "at_xz_um": [
+        250.0,
+        0.0
+      ],
+      "source_cap_rays": 28,
+      "cap_max_um": 545.3485180736405,
+      "cap_above_500_um": 4,
+      "above_500_um": 4
+    },
+    {
+      "phase_um": [
+        0,
+        375
+      ],
+      "rays": 50,
+      "common": 50,
+      "maximum_rise_um": 29794.112724175535,
+      "at_xz_um": [
+        -750.0,
+        -1375.0
+      ],
+      "source_cap_rays": 29,
+      "cap_max_um": 541.5688470764568,
+      "cap_above_500_um": 3,
+      "above_500_um": 5
+    },
+    {
+      "phase_um": [
+        125,
+        0
+      ],
+      "rays": 50,
+      "common": 50,
+      "maximum_rise_um": 550.9599572118829,
+      "at_xz_um": [
+        -125.0,
+        250.0
+      ],
+      "source_cap_rays": 32,
+      "cap_max_um": 550.9599572118829,
+      "cap_above_500_um": 3,
+      "above_500_um": 3
+    },
+    {
+      "phase_um": [
+        125,
+        125
+      ],
+      "rays": 52,
+      "common": 52,
+      "maximum_rise_um": 543.4523725748041,
+      "at_xz_um": [
+        -125.0,
+        375.0
+      ],
+      "source_cap_rays": 32,
+      "cap_max_um": 543.4523725748041,
+      "cap_above_500_um": 2,
+      "above_500_um": 2
+    },
+    {
+      "phase_um": [
+        125,
+        250
+      ],
+      "rays": 48,
+      "common": 48,
+      "maximum_rise_um": 555.6751730758647,
+      "at_xz_um": [
+        -125.0,
+        0.0
+      ],
+      "source_cap_rays": 28,
+      "cap_max_um": 555.6751730758647,
+      "cap_above_500_um": 4,
+      "above_500_um": 4
+    },
+    {
+      "phase_um": [
+        125,
+        375
+      ],
+      "rays": 52,
+      "common": 52,
+      "maximum_rise_um": 26111.905807915115,
+      "at_xz_um": [
+        -1125.0,
+        -1375.0
+      ],
+      "source_cap_rays": 31,
+      "cap_max_um": 558.4675418489616,
+      "cap_above_500_um": 3,
+      "above_500_um": 4
+    },
+    {
+      "phase_um": [
+        250,
+        0
+      ],
+      "rays": 48,
+      "common": 48,
+      "maximum_rise_um": 31401.595822905027,
+      "at_xz_um": [
+        -1500.0,
+        -1250.0
+      ],
+      "source_cap_rays": 30,
+      "cap_max_um": 566.8569455300476,
+      "cap_above_500_um": 4,
+      "above_500_um": 5
+    },
+    {
+      "phase_um": [
+        250,
+        125
+      ],
+      "rays": 48,
+      "common": 48,
+      "maximum_rise_um": 558.8485076657435,
+      "at_xz_um": [
+        0.0,
+        375.0
+      ],
+      "source_cap_rays": 29,
+      "cap_max_um": 558.8485076657435,
+      "cap_above_500_um": 2,
+      "above_500_um": 2
+    },
+    {
+      "phase_um": [
+        250,
+        250
+      ],
+      "rays": 49,
+      "common": 49,
+      "maximum_rise_um": 582.8738212585449,
+      "at_xz_um": [
+        0.0,
+        0.0
+      ],
+      "source_cap_rays": 29,
+      "cap_max_um": 582.8738212585449,
+      "cap_above_500_um": 4,
+      "above_500_um": 4
+    },
+    {
+      "phase_um": [
+        250,
+        375
+      ],
+      "rays": 48,
+      "common": 48,
+      "maximum_rise_um": 27335.242963022145,
+      "at_xz_um": [
+        -1000.0,
+        -1375.0
+      ],
+      "source_cap_rays": 29,
+      "cap_max_um": 574.8653833942408,
+      "cap_above_500_um": 4,
+      "above_500_um": 5
+    },
+    {
+      "phase_um": [
+        375,
+        0
+      ],
+      "rays": 50,
+      "common": 50,
+      "maximum_rise_um": 544.7891744329025,
+      "at_xz_um": [
+        125.0,
+        250.0
+      ],
+      "source_cap_rays": 31,
+      "cap_max_um": 544.7891744329025,
+      "cap_above_500_um": 3,
+      "above_500_um": 3
+    },
+    {
+      "phase_um": [
+        375,
+        125
+      ],
+      "rays": 52,
+      "common": 52,
+      "maximum_rise_um": 535.1851296548915,
+      "at_xz_um": [
+        125.0,
+        375.0
+      ],
+      "source_cap_rays": 32,
+      "cap_max_um": 535.1851296548915,
+      "cap_above_500_um": 3,
+      "above_500_um": 3
+    },
+    {
+      "phase_um": [
+        375,
+        250
+      ],
+      "rays": 48,
+      "common": 48,
+      "maximum_rise_um": 564.1111696660372,
+      "at_xz_um": [
+        125.0,
+        0.0
+      ],
+      "source_cap_rays": 28,
+      "cap_max_um": 564.1111696660372,
+      "cap_above_500_um": 4,
+      "above_500_um": 4
+    },
+    {
+      "phase_um": [
+        375,
+        375
+      ],
+      "rays": 52,
+      "common": 52,
+      "maximum_rise_um": 28564.663844519055,
+      "at_xz_um": [
+        -875.0,
+        -1375.0
+      ],
+      "source_cap_rays": 32,
+      "cap_max_um": 554.4501720494699,
+      "cap_above_500_um": 3,
+      "above_500_um": 5
+    }
+  ]
+}

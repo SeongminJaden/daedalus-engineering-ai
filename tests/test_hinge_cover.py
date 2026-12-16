@@ -3070,3 +3070,26 @@ def test_bushing_rim_ties_and_clipped_cap_reproduce_whole_scene():
     result = face_gaps(np.array([[[-9000.,-7,0],[9000,-7,0],[0,-7,9000]]]), [[0,1,0]])
     assert result["cap"]["gap_um"] == 7
     assert result["wall"] == {"gap_um":None,"witnesses":[]}
+
+
+def test_overhead_rim_depth_separates_source_cap_from_deeper_returns():
+    import hashlib
+    from itertools import product
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-rim-depth.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest() == digest
+    rows = report["rows"]
+    assert [tuple(r["phase_um"]) for r in rows] == list(product(range(0,500,125),repeat=2))
+    assert report["resolution"] == [48,32] and report["pitch_um"] == 500
+    assert sum(r["maximum_rise_um"] > 25000 for r in rows) == 5
+    for r in rows:
+        assert r["rays"] == r["common"] > r["source_cap_rays"] >= 28
+        assert 2 <= r["cap_above_500_um"] <= 4
+        assert 526 < r["cap_max_um"] < 583
+        assert r["maximum_rise_um"] >= r["cap_max_um"]
+    aligned, = [r for r in rows if r["phase_um"] == [250,250]]
+    assert aligned["at_xz_um"] == [0,0]
+    assert abs(aligned["cap_max_um"]-(report["vertex_m"][1]-np.float32(.787).item())*1e6) < 1e-6
