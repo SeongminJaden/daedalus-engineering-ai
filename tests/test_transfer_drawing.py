@@ -1917,3 +1917,18 @@ def test_active_leaves_tighten_capacity_before_binary_pass_verdict():
             assert drawing._offset_pin_screen(args[0],args[1],bound["safe_load_n"],args[3],args[4],end,offset,springs)["passes"]
         above = math.nextafter(bound["upper_load_n"],math.inf)
         assert not drawing._offset_pin_screen(args[0],args[1],above,args[3],args[4],end,bound["upper_witness_offset_mm"],springs)["passes"]
+
+
+def test_capacity_width_target_spends_only_available_bisections_after_pass():
+    from fractions import Fraction as F
+    args = (13.876,.01,101,200,(15,F(20.10971)-F(.01)),F("149.95"),10,(95000,90250))
+    reports = [drawing._pin_load_position_search(*args,refine_budget=n,width_target=1e-5) for n in (0,1,32)]
+    assert all(row["status"]=="bounded_pass" for row in reports)
+    assert [row["capacity_bounds"]["width_status"] for row in reports]==["unresolved","unresolved","achieved"]
+    assert [row["bisections_used"] for row in reports]==[0,1,6]
+    final = reports[-1]["capacity_bounds"]
+    assert F(final["upper_load_n"])-F(final["safe_load_n"])<=F(final["achieved_width_n"])<=F(1e-5)
+    assert reports[0]["capacity_bounds"]["safe_load_n"]<=final["safe_load_n"]
+    assert final["upper_load_n"]<=reports[0]["capacity_bounds"]["upper_load_n"]
+    with pytest.raises(ValueError,match="capacity width"):
+        drawing.check_collision_fit(None,20,13,pin_capacity_width_n=0)

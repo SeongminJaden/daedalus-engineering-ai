@@ -1,4 +1,5 @@
 """Full-depth alignment limits for the job 415 source and reduced profile."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -6,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-from scripts.compare_bushing_triangle_counts import preserve_profile
+from scripts.compare_bushing_triangle_counts import connect_meridians, preserve_profile
 from scripts.select_clearance_mesh import minimum_radius
 
 
@@ -57,5 +58,50 @@ def compare(data):
                 source=alignment(mesh,axis,radius),profile=profile)
 
 
+def profile_search(data):
+    """Shortest ordered source-meridian cycle through seam zero for a ±6 µm box."""
+    from scripts.scan_step_angles import measure_steps
+
+    baseline = compare(data)
+    mesh = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    axis,radius = baseline["axis_xz_m"],baseline["pin_radius_um"]
+    bore = (mesh.vertices.reshape(128,12,3)[:,10,[0,2]]-axis)*1e6
+    winding = np.sign(np.linalg.det(bore[:2]))
+    paths = [[0]]
+    for end in range(1,129):
+        start = np.arange(max(0,end-63),end)
+        edges = bore[end%128]-bore[start]
+        normal = winding*np.column_stack((edges[:,1],-edges[:,0]))
+        normal /= np.linalg.norm(normal,axis=1)[:,None]
+        slack = (normal*bore[start]).sum(axis=1)-6*abs(normal).sum(axis=1)-radius
+        paths.append(min((paths[j]+[end] for j in start[slack>0]),key=len))
+    indices = paths[-1][:-1]
+    uniform = next(n for n in range(64,129) if all(
+        np.sum(a*normal)>radius+6*abs(normal).sum()
+        for a,normal in facets(bore[np.arange(n)*128//n],winding)))
+    part = connect_meridians(mesh,indices)
+    selected = alignment(part,axis,radius)
+    regular = alignment(preserve_profile(mesh,24*uniform-2),axis,radius)
+    if min(selected["six_um_gap"],regular["six_um_gap"])<=0:
+        raise ValueError("Full-depth verification failed")
+    def ref(key):
+        return json.loads((data/f"workcell-web-400-{key}.json").read_text())
+    centers = {r["site"]:np.array(r["source_center_xz_m"]) for r in ref("rim-sites")["rows"]}
+    site = "bushing-3-0"
+    changes,_ = measure_steps({"workcell.glb":[(site,mesh)],"decoded.glb":[(site,part)]},
+        site,centers,ref("cap-registration"),ref("flange-registration"),.0005,256,np.arange(16)*22.5)
+    return dict(fit_sha256=baseline["fit_sha256"],half_width_um=6,indices=indices,
+                selected=selected,uniform=regular,step_change_um=changes.tolist())
+
+
+def facets(ring,winding):
+    edges = np.roll(ring,-1,axis=0)-ring
+    normals = winding*np.column_stack((edges[:,1],-edges[:,0]))
+    return zip(ring,normals/np.linalg.norm(normals,axis=1)[:,None])
+
+
 if __name__=="__main__":
-    print(json.dumps(compare(Path("docs/physical_ai")),indent=2,allow_nan=False))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--profile-search",action="store_true",help="Select meridians for ±6 µm alignment")
+    run = profile_search if parser.parse_args().profile_search else compare
+    print(json.dumps(run(Path("docs/physical_ai")),indent=2,allow_nan=False))

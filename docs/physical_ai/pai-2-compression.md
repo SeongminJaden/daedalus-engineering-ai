@@ -4883,6 +4883,37 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Bushing profile selection
+
+Require a 19.96 mm pin to clear every center in the [±6 µm square](#pin-alignment-budget).
+Keep the original seam, select an ordered subset of 128 source
+meridians and use the same bottom edge collapse as the earlier profile
+controls. For each possible bore chord with outward unit normal
+`(nx, nz)`, its distance from the nominal axis must exceed
+`9980 + 6 (|nx| + |nz|)` µm. Chords spanning half a turn or more
+cannot enclose the required disk.
+
+A shortest path from the seam to its next copy minimizes the number
+of retained meridians subject to these chord constraints. Recheck the
+result against every projected triangle. For comparison, the uniform
+rule takes source indices floor(128 i / n) starting at zero.
+
+| Local geometry | Meridians | Faces | Worst radial gap at ±6 µm |
+| --- | ---: | ---: | ---: |
+| Previous profile | 64 | 1,534 | −0.521 µm |
+| Shortest feasible path | 93 | 2,230 | +0.101 µm |
+| First passing uniform selection | 124 | 2,974 | +1.642 µm |
+| Original source | 128 | 3,072 | +8.498 µm |
+
+The selected profile saves 744 faces relative to the uniform control
+and preserves the step at all sixteen inspection angles. Its small
+remaining gap excludes any allowance for tilt or pin size variation.
+The minimum applies only to this seam and connectivity rule. These
+are local calculations on the job 415 input.
+
+Run `python -m scripts.check_bushing_axis_budget --profile-search`
+to reproduce the [selected indices and fit checks](bushing-web-415-profile-search.json).
+
 ### Pin alignment budget
 
 Keep the 19.96 mm pin parallel to the bore. Allow independent X and Z

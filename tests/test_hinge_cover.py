@@ -4109,3 +4109,34 @@ def test_bushing_axis_budget_matches_independent_bore_half_planes():
         assert row["remaining_um"]>0>row["next_nm_gap_um"]
         for half,key in ((5,"five_um_gap"),(6,"six_um_gap")):
             assert abs(min(slack-half*support)-row[key])<1e-7
+
+
+def test_profile_search_matches_independent_corner_reachability():
+    import json
+    from scripts.check_bushing_axis_budget import profile_search
+
+    data = REFERENCE.parent
+    report = profile_search(data)
+    assert report==json.loads((data/"bushing-web-415-profile-search.json").read_text())
+    mesh = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    ring = (mesh.vertices.reshape(128,12,3)[:,10,[0,2]]-[.8,-.55])*1e6
+    corners = np.array([[x,z] for x in (-6,6) for z in (-6,6)])
+    a,b = np.triu_indices(129,1)
+    edge = ring[b%128]-ring[a]
+    shift = corners-ring[a,None]
+    area = shift[:,:,0]*edge[:,None,1]-shift[:,:,1]*edge[:,None,0]
+    valid = (b-a<64) & (abs(area).min(axis=1)>9980*np.linalg.norm(edge,axis=1))
+    links = np.zeros((129,129),dtype=bool)
+    links[a[valid],b[valid]] = True
+    reached = np.arange(129)==0
+    for _ in range(92):
+        reached |= reached@links
+    assert not reached[-1] and (reached@links)[-1]
+    path = report["indices"]+[128]
+    assert len(path)==94 and path[0]==0 and links[path[:-1],path[1:]].all()
+    for count in range(64,125):
+        ids = np.arange(count+1)*128//count
+        assert links[ids[:-1],ids[1:]].all()==(count==124)
+    assert report["selected"]["triangles"]==2230 and report["uniform"]["triangles"]==2974
+    assert 0<report["selected"]["six_um_gap"]<report["uniform"]["six_um_gap"]
+    assert report["step_change_um"]==[0.]*16

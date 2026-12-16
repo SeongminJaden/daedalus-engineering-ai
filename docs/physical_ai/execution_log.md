@@ -15326,3 +15326,19 @@ size that retains ±6 µm of position tolerance on both axes.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Target capacity precision and profile selection
+
+2026-12-16 KST. At 0.01 µm reserve, six splits per installed endpoint
+narrow the 95,000 N/mm grade capacity width to 0.000006852 N. The
+101 N static verdict passes before the width target is reached.
+Next check how a shared budget trades candidate selection against
+precision on the selected grade.
+
+The offline [profile selection](pai-2-compression.md#bushing-profile-selection)
+retains 93 meridians for ±6 µm placement, with just 0.101 µm radial
+clearance. Next quantify the face cost of allowing additional pin
+radius variation at the same placement bound.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

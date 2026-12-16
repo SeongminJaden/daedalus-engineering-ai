@@ -14,9 +14,16 @@ def preserve_profile(mesh, count):
     # The frozen source stores 12 profile vertices on each of 128 meridians.
     # Each selected meridian contributes 24 faces. Collapse one bottom-ring
     # edge (two faces) to reach 814 or 2638 without changing the top face.
-    rings = mesh.vertices.reshape(128, 12, 3)
     sectors = (count+2)//24
-    vertices = rings[np.arange(sectors)*128//sectors].reshape(-1, 3)
+    if 24*sectors-2!=count:
+        raise ValueError("Unsupported profile count")
+    return connect_meridians(mesh,np.arange(sectors)*128//sectors)
+
+
+def connect_meridians(mesh,indices):
+    sectors = len(indices)
+    count = 24*sectors-2
+    vertices = mesh.vertices.reshape(128,12,3)[indices].reshape(-1,3)
     faces = np.vstack([((mesh.faces[:24]+12*i) % len(vertices)) for i in range(sectors)])
     faces[faces == 12] = 0
     faces = faces[np.all(np.diff(np.sort(faces, axis=1), axis=1) != 0, axis=1)]

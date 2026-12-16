@@ -1608,7 +1608,15 @@ def _offset_pin_screen(pin,ptol,load,young,limits,span,offset,supports,*,bound=F
     return result
 
 
-def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,supports,refine_budget=0):
+def _capacity_width(bounds,target):
+    from fractions import Fraction
+    width = Fraction(bounds["upper_load_n"])-Fraction(bounds["safe_load_n"])
+    rounded = float(width)
+    return dict(target_width_n=target,achieved_width_n=math.nextafter(rounded,math.inf) if Fraction(rounded)<width else rounded,
+                width_status="achieved" if width<=Fraction(target) else "unresolved")
+
+
+def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,supports,refine_budget=0,width_target=None):
     """Uniform coverage certificate and a locally refined numerical witness."""
     from fractions import Fraction
     radius = Fraction(str(half_range))
@@ -1679,7 +1687,7 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
             rounded = math.nextafter(rounded,0.)
         certified = dict(lower_bound_um=rounded,interval_mm=[float(left),float(right)],
                          interpolation_allowance_um=float(error))
-    if force:
+    def capacity_bounds():
         upper_peak = max(leaf_upper.values())
         if certified is not None:
             upper_peak = min(upper_peak,Fraction(limits[1])-Fraction(certified["lower_bound_um"]))
@@ -1688,13 +1696,32 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
         low = min(allowable_stress,displacement_limit/upper_peak)
         high = min(allowable_stress,displacement_limit/observed["lower_um"])
         safe,ceiling = float(low),float(high)
-        capacity = dict(
+        return dict(
             safe_load_n=math.nextafter(safe,0.) if Fraction(safe)>low else safe,
             upper_load_n=math.nextafter(ceiling,math.inf) if Fraction(ceiling)<high else ceiling,
             upper_constraint="stress" if high==allowable_stress else "displacement",
             upper_witness_offset_mm=0. if high==allowable_stress else float(observed["load_offset_mm"]))
+    if force:
+        capacity = capacity_bounds()
+        while (width_target is not None and certified is not None and used<refine_budget and
+               Fraction(capacity["upper_load_n"])-Fraction(capacity["safe_load_n"])>Fraction(width_target)):
+            left,right = max(leaf_upper,key=leaf_upper.get)
+            parent = leaf_upper.pop((left,right))
+            middle = (left+right)/2
+            child_error = error_um*((right-left)/(2*step))**2
+            first,mid,last = [evaluate(x,limits,bound=True) for x in (left,middle,right)]
+            for a,b,start,finish in ((left,middle,first,mid),(middle,right,mid,last)):
+                leaf_upper[a,b] = min(parent,max(start["upper_um"],finish["upper_um"])+child_error)
+            observed = max((observed,mid),key=lambda row:row["lower_um"])
+            used += 1
+            capacity = capacity_bounds()
     else:
-        capacity = _pin_load_position_search(pin,ptol,1,young,limits,span,half_range,supports)["capacity_bounds"]
+        unit = _pin_load_position_search(pin,ptol,1,young,limits,span,half_range,supports,
+                                         refine_budget if width_target is not None else 0,width_target)
+        capacity = unit["capacity_bounds"]
+        used = unit["bisections_used"]
+    if width_target is not None:
+        capacity.update(_capacity_width(capacity,width_target))
     position = float(witness["load_offset_mm"])
     return dict(installed_span_mm=float(span),offset_range_mm=[-half_range,half_range],grid_intervals=cells,
                 interpolation_allowance_um=float(error_um),estimated_critical_offset_mm=position,
@@ -1703,7 +1730,7 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
                 status="witnessed_violation" if not witness["passes"] else "inconclusive" if pending else "bounded_pass")
 
 
-def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,tolerance,supports,shortfall=None,catalog=None,left_shortfall=None,load_offsets=None,search_range=None,refine_budget=0,shared_budget=None,range_margin_um=None):
+def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,tolerance,supports,shortfall=None,catalog=None,left_shortfall=None,load_offsets=None,search_range=None,refine_budget=0,shared_budget=None,range_margin_um=None,width_target=None):
     from fractions import Fraction
     ends = (nominal-tolerance,nominal+tolerance)
     upper = _solid_pin_bending(pin,ptol,force,ends[1],young,limits=limits,support_stiffness_n_mm=supports,size_right=True)
@@ -1769,12 +1796,13 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
             if search_range is not None:
                 def search(end,budget):
                     return _pin_load_position_search(pin,ptol,force,young,(limits[0],adjusted_limit),end,
-                        search_range,(retained_left,effective),budget)
+                        search_range,(retained_left,effective),budget,width_target)
                 searches = [search(end,refine_budget if shared_budget is None else 0) for end in ends]
                 if shared_budget is not None and not have_verified and not any(
                         item["status"]=="witnessed_violation" for item in searches):
                     for i,item in enumerate(searches):
-                        if remaining_budget and item["status"]=="inconclusive":
+                        needs_width = item["capacity_bounds"].get("width_status")=="unresolved"
+                        if remaining_budget and (item["status"]=="inconclusive" or needs_width):
                             budget = min(remaining_budget,refine_budget) if refine_budget else remaining_budget
                             searches[i] = search(ends[i],budget)
                             used = searches[i]["bisections_used"]
@@ -1791,6 +1819,9 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                     upper_load_n=upper_end["capacity_bounds"]["upper_load_n"],upper_limiting_span_mm=upper_end["installed_span_mm"],
                     upper_constraint=upper_end["capacity_bounds"]["upper_constraint"],
                     upper_witness_offset_mm=upper_end["capacity_bounds"]["upper_witness_offset_mm"])
+                if width_target is not None:
+                    bounds = options[-1]["range_capacity_bounds"]
+                    bounds.update(_capacity_width(bounds,width_target))
                 options[-1]["certified_range_displacement_margin"] = None
                 if all(item["status"]=="bounded_pass" for item in searches):
                     worst = min(searches,key=lambda item:item["certified_displacement_margin"]["lower_bound_um"])
@@ -1925,7 +1956,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         pivot_bracket_overhangs_mm=None, pivot_overhang_oversize_mm=None, pivot_service_clearance_mm=None, size_pivot_service_clearance=False,
                         size_pivot_location_tolerance=False, pivot_shop_tolerances_mm=None, size_shop_keepout_tolerances=False,
                         pivot_channel_shop_tolerances_mm=None, shop_additional_service_margin_mm=None, size_shop_additional_margin=False,
-                        shop_angular_headroom_deg=None, shop_grid_origin_tolerance_mm=None, size_shop_grid_origin_tolerance=False,shop_datum_grades_mm=None,shop_revision_caps_mm=None,diameter_repair_step_mm=None,diameter_pivot_tolerance_mm=None,diameter_repair_reserve_mm=None,pin_bending=None,pin_bending_limits=None,pin_span_drawing_mm=None,pin_support_stiffness_n_mm=None,size_pin_support_at_mm=None,pin_load_reserve_n=None,pin_right_support_shortfall=None,pin_right_support_catalog=None,pin_left_support_shortfall=None,pin_load_offsets_mm=None,pin_load_search_mm=None,pin_load_refinements=0,pin_shared_refinements=None,pin_range_margin_um=None):
+                        shop_angular_headroom_deg=None, shop_grid_origin_tolerance_mm=None, size_shop_grid_origin_tolerance=False,shop_datum_grades_mm=None,shop_revision_caps_mm=None,diameter_repair_step_mm=None,diameter_pivot_tolerance_mm=None,diameter_repair_reserve_mm=None,pin_bending=None,pin_bending_limits=None,pin_span_drawing_mm=None,pin_support_stiffness_n_mm=None,size_pin_support_at_mm=None,pin_load_reserve_n=None,pin_right_support_shortfall=None,pin_right_support_catalog=None,pin_left_support_shortfall=None,pin_load_offsets_mm=None,pin_load_search_mm=None,pin_load_refinements=0,pin_shared_refinements=None,pin_range_margin_um=None,pin_capacity_width_n=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -1944,6 +1975,9 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             type(diameter_pivot_tolerance_mm) not in (int,float) or not math.isfinite(diameter_pivot_tolerance_mm)
             or diameter_pivot_tolerance_mm<0):
         raise ValueError("Specify a finite nonnegative pivot half-width with the diameter repair grid")
+    if pin_capacity_width_n is not None and (type(pin_capacity_width_n) not in (int,float) or
+            not math.isfinite(pin_capacity_width_n) or pin_capacity_width_n<=0 or pin_load_search_mm is None):
+        raise ValueError("Pin capacity width requires positive finite newtons and a pin load search")
     if pin_range_margin_um is not None and (type(pin_range_margin_um) not in (int,float) or
             not math.isfinite(pin_range_margin_um) or pin_range_margin_um<0 or pin_load_search_mm is None):
         raise ValueError("Pin range margin requires finite nonnegative micrometers and a pin load search")
@@ -2491,7 +2525,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                     bending["load_reserved_right_support_design"] = _installed_right_support_sizing(
                                         baseline["nominal_pin_mm"],ptol,bending["load_reserved_design"]["qualification_load_n"],
                                         pin_bending[2],pin_bending_limits,nominal,Fraction(str(pin_span_drawing_mm[1])),
-                                        pin_support_stiffness_n_mm,pin_right_support_shortfall,pin_right_support_catalog,pin_left_support_shortfall,pin_load_offsets_mm,pin_load_search_mm,pin_load_refinements,pin_shared_refinements,pin_range_margin_um)
+                                        pin_support_stiffness_n_mm,pin_right_support_shortfall,pin_right_support_catalog,pin_left_support_shortfall,pin_load_offsets_mm,pin_load_search_mm,pin_load_refinements,pin_shared_refinements,pin_range_margin_um,pin_capacity_width_n)
                                 else:
                                     bending["load_reserved_right_support_design"] = dict(
                                         feasible=False,status="no_baseline_design",rejection_reasons=baseline["rejection_reasons"])
@@ -2662,10 +2696,12 @@ if __name__ == "__main__":
                         help="Total extra bisections across grades and spans to establish the lowest qualifying grade")
     parser.add_argument("--pin-range-margin-um",type=float,metavar="UM",
                         help="Required displacement margin below the ceiling for continuous load-position screening")
+    parser.add_argument("--pin-capacity-width-n",type=float,metavar="N",
+                        help="Target maximum load-capacity bracket width for a passing position-range search")
     args = parser.parse_args()
     if args.pin_support_stiffness_n_mm is not None and len(args.pin_support_stiffness_n_mm)==1:
         args.pin_support_stiffness_n_mm = args.pin_support_stiffness_n_mm[0]
-    if (args.pin_range_margin_um is not None or args.pin_shared_refinements is not None or args.pin_load_refinements or args.pin_load_search_mm is not None or args.pin_load_offsets_mm is not None or args.pin_left_support_shortfall is not None or args.pin_right_support_catalog is not None or args.pin_right_support_shortfall is not None or args.pin_load_reserve_n is not None or args.size_pin_support_at_mm is not None or args.pin_support_stiffness_n_mm is not None or args.pin_span_drawing_mm is not None or args.pin_bending_limits is not None or args.pin_bending is not None or args.diameter_repair_reserve_mm is not None or args.diameter_repair_step_mm is not None or args.diameter_pivot_tolerance_mm is not None) and not args.check_collision_fit:
+    if (args.pin_capacity_width_n is not None or args.pin_range_margin_um is not None or args.pin_shared_refinements is not None or args.pin_load_refinements or args.pin_load_search_mm is not None or args.pin_load_offsets_mm is not None or args.pin_left_support_shortfall is not None or args.pin_right_support_catalog is not None or args.pin_right_support_shortfall is not None or args.pin_load_reserve_n is not None or args.size_pin_support_at_mm is not None or args.pin_support_stiffness_n_mm is not None or args.pin_span_drawing_mm is not None or args.pin_bending_limits is not None or args.pin_bending is not None or args.diameter_repair_reserve_mm is not None or args.diameter_repair_step_mm is not None or args.diameter_pivot_tolerance_mm is not None) and not args.check_collision_fit:
         parser.error("Diameter repair options require --check-collision-fit")
     if (args.shop_revision_caps_mm is not None or args.shop_datum_grades_mm is not None or args.size_shop_grid_origin_tolerance or args.shop_grid_origin_tolerance_mm is not None or args.shop_angular_headroom_deg is not None or args.size_shop_additional_margin or args.shop_additional_service_margin_mm is not None or args.pivot_channel_shop_tolerances_mm is not None or args.size_shop_keepout_tolerances or args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepout_tolerances_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm,args.pivot_overhang_oversize_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
@@ -2727,7 +2763,7 @@ if __name__ == "__main__":
                                              size_shop_additional_margin=args.size_shop_additional_margin,
                                              shop_angular_headroom_deg=args.shop_angular_headroom_deg,shop_grid_origin_tolerance_mm=args.shop_grid_origin_tolerance_mm,
                                              size_shop_grid_origin_tolerance=args.size_shop_grid_origin_tolerance,shop_datum_grades_mm=args.shop_datum_grades_mm,shop_revision_caps_mm=args.shop_revision_caps_mm,diameter_repair_step_mm=args.diameter_repair_step_mm,
-                                             diameter_pivot_tolerance_mm=args.diameter_pivot_tolerance_mm,diameter_repair_reserve_mm=args.diameter_repair_reserve_mm,pin_bending=args.pin_bending,pin_bending_limits=args.pin_bending_limits,pin_span_drawing_mm=args.pin_span_drawing_mm,pin_support_stiffness_n_mm=args.pin_support_stiffness_n_mm,size_pin_support_at_mm=args.size_pin_support_at_mm,pin_load_reserve_n=args.pin_load_reserve_n,pin_right_support_shortfall=args.pin_right_support_shortfall,pin_right_support_catalog=args.pin_right_support_catalog,pin_left_support_shortfall=args.pin_left_support_shortfall,pin_load_offsets_mm=args.pin_load_offsets_mm,pin_load_search_mm=args.pin_load_search_mm,pin_load_refinements=args.pin_load_refinements,pin_shared_refinements=args.pin_shared_refinements,pin_range_margin_um=args.pin_range_margin_um),indent=2,allow_nan=False))
+                                             diameter_pivot_tolerance_mm=args.diameter_pivot_tolerance_mm,diameter_repair_reserve_mm=args.diameter_repair_reserve_mm,pin_bending=args.pin_bending,pin_bending_limits=args.pin_bending_limits,pin_span_drawing_mm=args.pin_span_drawing_mm,pin_support_stiffness_n_mm=args.pin_support_stiffness_n_mm,size_pin_support_at_mm=args.size_pin_support_at_mm,pin_load_reserve_n=args.pin_load_reserve_n,pin_right_support_shortfall=args.pin_right_support_shortfall,pin_right_support_catalog=args.pin_right_support_catalog,pin_left_support_shortfall=args.pin_left_support_shortfall,pin_load_offsets_mm=args.pin_load_offsets_mm,pin_load_search_mm=args.pin_load_search_mm,pin_load_refinements=args.pin_load_refinements,pin_shared_refinements=args.pin_shared_refinements,pin_range_margin_um=args.pin_range_margin_um,pin_capacity_width_n=args.pin_capacity_width_n),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,
