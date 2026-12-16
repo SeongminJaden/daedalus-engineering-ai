@@ -4883,6 +4883,20 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Camera-guided insertion
+
+Which feature should a vision system use to center the pin? We calibrated two perpendicular orthographic views against the job 415 source. Each view measured the change in silhouette midpoint after local reduction to 2,820 faces. We combined the two signed shifts along the image axes and moved the 19.96 mm pin by that vector. The minimum distance to projected triangles over the vertical stroke, less the pin radius, gives radial clearance.
+
+| Scanline | Maximum axis offset (µm) | Minimum clearance (µm) | Pairs below 5 µm out of 128 |
+|---|---:|---:|---:|
+| Shoulder bevel | 16.200 | 0.770 | 31 |
+| Top bevel | 14.587 | 2.381 | 31 |
+| Barrel wall | 0 | 16.958 | 0 |
+
+The first camera rotated in 0.703125° steps over a quarter turn. Each scanline came from the largest sampled width error in its band, using the first line for ties. All sampled strokes cleared the bore. The 5 µm reserve is an illustrative screening threshold. For this mesh, use the barrel wall to estimate the axis. The model assumes continuous silhouettes, perfect calibration and no occlusion. It excludes sensor noise and physical deformation.
+
+Run `python -m scripts.check_bushing_camera_fit` to reproduce the [offline measurements](bushing-web-415-camera-fit.json). An independent bore facet calculation checks the lowest clearance in each row.
+
 ### Staggered bevels
 
 The 2,816-face control omitted both ends of the same diameters. We changed the two reduced rings at the shoulder and top bevel to retain even indices from 0 through 64 and odd indices from 65 through 127. Every omitted vertex now has its diametrically opposite partner. The extra seam vertex on each ring limits the angular gap to two index steps.

@@ -15428,3 +15428,11 @@ Browser access unavailable. WEB guide, jobs and replies remain unchecked. No org
 The [staggered bevel control](pai-2-compression.md#staggered-bevels) passed all 15,360 width samples and 256 mechanical locator checks offline. Next, propagate the observed midpoint bias into a camera-guided insertion model.
 
 Authenticated WEB access restored. Jobs listed 19 entries with job 415 latest and completed. Reports listed 19 completed jobs. All 13 issue reports showed New with no reply. Balance 43 credits. The Korean WEB guide showed a pre-run credit warning. No relevant fix or challenge extension confirmed. The profile entitlement through February 6 UTC does not establish a submission deadline. Retain January 30 KST. No upload, report or credit use.
+
+### Local displacement margins and camera alignment
+
+2026-12-16 KST. The support report pairs signed local displacement margin with full-range overload status. The 95,000 N/mm example has +0.000047 µm locally but remains unresolved across the load range at zero splits. Transfer and hinge suites passed (104 and 191 tests). Next, compare the stress margin and displacement margin at the same load point.
+
+[Camera-guided insertion](pai-2-compression.md#camera-guided-insertion) yielded 0.770 µm minimum clearance using the shoulder and 16.958 µm using the barrel in the offline simulation. Next, test sensitivity to finite pixel sampling and image registration phase.
+
+WEB Jobs listed 19 entries, latest #415 completed. All 13 reports remained New without replies. The first changelog entry covered alpha preservation in 2.0.16. No relevant fix identified. Balance 43 credits. No upload, report or credit use.

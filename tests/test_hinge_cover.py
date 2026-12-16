@@ -4342,3 +4342,25 @@ def test_staggered_bevel_width_and_center_tradeoff():
         for key in ("peak_abs_um","peak_center_um"):
             assert abs(band[key]-saved["bands"][name][key])<1e-6
     assert row["bands"]["shoulder_bevel"]["peak_center_um"]>11
+
+
+def test_camera_midpoint_bias_against_bore_half_planes():
+    import json
+    from scripts.check_bushing_camera_fit import compare
+
+    data = REFERENCE.parent
+    report = compare(data)
+    saved = json.loads((data/"bushing-web-415-camera-fit.json").read_text())
+    assert report["view_pairs"]==128
+    assert [r["below_5_um"] for r in report["rows"]]==[31,31,0]
+    source = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    bore = (source.vertices.reshape(128,12,3)[:,10,[0,2]]-[.8,-.55])*1e6
+    edges = np.roll(bore,-1,axis=0)-bore
+    normals = np.column_stack((edges[:,1],-edges[:,0]))
+    normals /= np.linalg.norm(normals,axis=1)[:,None]
+    for row,reference in zip(report["rows"],saved["rows"],strict=True):
+        separation = abs(((bore-row["shift_xz_um"])*normals).sum(axis=1)).min()-9980
+        assert abs(separation-row["min_gap_um"])<1e-6
+        assert abs(row["min_gap_um"]-reference["min_gap_um"])<1e-6
+        assert row["interferences"]==0
+    assert report["rows"][-1]["max_offset_um"]==0

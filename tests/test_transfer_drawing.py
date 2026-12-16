@@ -2037,6 +2037,12 @@ def test_unsorted_catalog_replacements_use_verified_overload_only():
     for key in ("installed_span_mm","load_offset_mm","load_position_from_left_mm"):
         assert witness["failed_grade"][key] == witness["verified_grade"][key]
     assert witness["failed_grade"]["load_offset_mm"] != 0
+    assert witness["adjusted_displacement_limit_um"] == pytest.approx(20.09971)
+    for key, status, margin in (("failed_grade","failed",-.0029327781),
+                                ("nearest_unresolved_grade","unresolved",.0000470148),
+                                ("verified_grade","verified",.0029645822)):
+        assert witness[key]["full_range_overload_status"] == status
+        assert witness[key]["local_displacement_margin_um"] == pytest.approx(margin,abs=1e-10)
     assert recommendation(shuffled) == dict(failed_grade_witness_comparison=witness,centered_load_deflection_comparison=comparison,failed_nominal_n_mm=94000,next_verified_nominal_n_mm=96000,
                                             nearest_intervening_unresolved_n_mm=95000,
                                             verified_minus_failed_nominal_n_mm=2000,
