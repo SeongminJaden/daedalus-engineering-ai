@@ -3623,3 +3623,34 @@ def test_plane_fit_changes_314_degree_threshold_at_widest_footprint():
         if row["pitch_um"]==1000:
             assert abs(fit[i]+593.729)<.001
             assert abs(np.max(abs(fit-row["step_change_um"]))-43.875)<.001
+
+
+def test_step_thresholds_match_direct_enumeration_at_all_breakpoints():
+    import json
+    from scripts.compare_step_thresholds import summarize
+
+    raw = (REFERENCE.parent/"workcell-web-400-angle-planes.json").read_bytes()
+    report = summarize(raw)
+    assert report==json.loads((REFERENCE.parent/"workcell-web-400-angle-thresholds.json").read_text())
+    data = json.loads(raw)
+    for row,src in zip(report["rows"],data["rows"],strict=True):
+        m,p = (-np.array(src[k]) for k in ("step_change_um","plane_step_change_um"))
+        counts = {t:np.count_nonzero((m>=t)^(p>=t)) for t in np.union1d(m,p)}
+        assert max(counts.values())==row["max_disagreements"]==counts[row["example_threshold_um"]]
+        assert row["plane_only"]==[]
+        observed = [x for group in row["median_only"] for x in data["angles_deg"]
+                    if group["first_deg"]<=x<=group["last_deg"]]
+        assert observed==np.array(data["angles_deg"])[(m>=600)^(p>=600)].tolist()
+        assert len(observed)=={250:0,500:4,1000:17}[row["pitch_um"]]
+
+
+def test_step_threshold_boundary_ties_and_reversed_disagreement():
+    from scripts.compare_step_thresholds import compare
+
+    row = compare([0,1,2],[600,599,601],[599,600,600],600)
+    assert row["median_only"]==[dict(first_deg=0,last_deg=0,samples=1)]
+    assert row["plane_only"]==[dict(first_deg=1,last_deg=1,samples=1)]
+    assert row["max_disagreements"]==2 and row["example_threshold_um"]==600
+    assert compare([0],[600],[600],600)["example_threshold_um"] is None
+    with np.testing.assert_raises(ValueError):
+        compare([0,1],[600],[599,600],600)

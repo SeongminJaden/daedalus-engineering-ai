@@ -15092,3 +15092,18 @@ median. Next quantify the angular range of threshold disagreement.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Fixed spacing and angular disagreement
+
+2026-12-16 KST. At 101 N the 149.9 ±0.05 mm span passes both
+installed endpoints with equal replacement springs of 89,422.375 N/mm
+each (rounded up). Next evaluate retaining the original 100,000 N/mm
+support and replacing only the 50,000 N/mm support.
+
+Offline [job 400 threshold sweep](pai-2-compression.md#angular-disagreement)
+found 0, 4 and 17 differing decisions per 81 angles at 600 µm for
+0.25, 0.50 and 1.00 mm footprints. Next check how a bounded camera
+orientation error affects a nominal 314° inspection.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

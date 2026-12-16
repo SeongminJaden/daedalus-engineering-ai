@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Angular disagreement
+
+Flag a sample when the decoded step loses at least 600 µm relative
+to the source. This illustrative threshold tests how the choice of
+[depth estimator](#plane-fit-sensitivity) affects a screening decision.
+Each width uses the same 81 orientations from 312° through 316°.
+All disagreements at this threshold occur when the median flags the
+sample and the fitted plane does not.
+
+| Width (mm) | Median flags | Plane flags | Median only | Inclusive sampled runs (degrees) |
+| ---: | ---: | ---: | ---: | --- |
+| 0.25 | 39 | 39 | 0 | None |
+| 0.50 | 38 | 34 | 4 | 313.60–313.65 and 315.40–315.45 |
+| 1.00 | 28 | 11 | 17 | 313.70–314.15 and 314.75–315.05 |
+
+For an inspection near 314°, record the footprint width and estimator
+alongside the decision. The runs describe sampled angles at 0.05°
+spacing. They do not establish continuous boundaries or field error rates.
+
+To check dependence on the threshold, each pair contributes one
+disagreement above its smaller loss through its larger loss, inclusive
+only at the upper bound. Sweeping those endpoints gives maxima of
+5, 12 and 24 disagreements for widths of 0.25, 0.50 and 1.00 mm,
+respectively. Each maximum permits a different threshold.
+Run `python -m scripts.compare_step_thresholds` to reproduce the
+[paired counts and example thresholds](workcell-web-400-angle-thresholds.json)
+from the archived simulated depth estimates.
+
 ### Plane fit sensitivity
 
 At 314° on `bushing-3-1`, a 1 mm square footprint gives a step loss

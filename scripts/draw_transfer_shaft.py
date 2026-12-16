@@ -1504,6 +1504,26 @@ def _installed_span_reserve(pin,housing,ptol,htol,step,end_margins,cos_pin,loadi
     return dict(result,endpoint_replay=replay)
 
 
+def _installed_support_sizing(pin,ptol,force,young,limits,nominal,tolerance):
+    ends = (nominal-tolerance,nominal+tolerance)
+    installed = dict(sizing_assumption="equal_stiffness_replacement_pair",nominal_span_mm=float(nominal),
+                     installed_span_mm=list(map(float,ends)),qualification_load_n=force)
+    upper = _solid_pin_bending(pin,ptol,force,ends[1],young,limits=limits,size_support=True)
+    installed.update(upper["support_stiffness_sizing"])
+    stiffness = installed["minimum_stiffness_per_end_n_mm"]
+    if stiffness is None and force==0:
+        stiffness = 1.0
+        installed["zero_load_replay_stiffness_n_mm"] = stiffness
+    installed["feasible"] = False
+    if stiffness is not None:
+        rows = [_solid_pin_bending(pin,ptol,force,end,young,limits=limits,support_stiffness_n_mm=(stiffness,stiffness))
+                for end in ends]
+        installed["endpoint_screens"] = [row["static_load_screen"] for row in rows]
+        installed["whole_span_endpoint_screens"] = [row["full_span_load_screen"] for row in rows]
+        installed["feasible"] = all(row["full_span_load_screen"]["passes"] for row in rows)
+    return installed
+
+
 def _requested_reserve_design(repairs,beam,pivots,reserve,ptol,loading,limits,supports,span_drawing,extra_load=None):
     from fractions import Fraction
 
@@ -1569,7 +1589,7 @@ def _requested_reserve_design(repairs,beam,pivots,reserve,ptol,loading,limits,su
             next_load_violations=row["load_screen"]["next_load_violations"]) for row in governing])
     result.update(feasible=not reasons,nominal_pin_mm=pin,nominal_housing_bore_mm=repairs["housing"]["diameter_mm"],
                   nominal_support_span_mm=float(nominal),installed_span_tolerance_mm=float(tolerance),
-                  spacing_status=grid["status"],spacing_replay=endpoints)
+                  spacing_grid_index=index,spacing_status=grid["status"],spacing_replay=endpoints)
     return result
 
 
@@ -2083,18 +2103,12 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                 if size_pin_support_at_mm is not None:
                     nominal,tol = map(lambda x: Fraction(str(x)),size_pin_support_at_mm)
                     selected = reserved["pin"]
-                    installed = dict(sizing_assumption="equal_stiffness_replacement_pair",nominal_span_mm=float(nominal),installed_span_mm=[float(nominal-tol),float(nominal+tol)])
                     if selected["feasible"]:
-                        upper = _solid_pin_bending(selected["diameter_mm"],pin_diameter_tolerance_mm,
-                            pin_bending[0],nominal+tol,pin_bending[2],limits=pin_bending_limits,size_support=True)
-                        installed.update(upper["support_stiffness_sizing"])
-                        stiffness = installed["minimum_stiffness_per_end_n_mm"]
-                        if stiffness is not None:
-                            installed["endpoint_screens"] = [_solid_pin_bending(selected["diameter_mm"],pin_diameter_tolerance_mm,
-                                pin_bending[0],end,pin_bending[2],limits=pin_bending_limits,support_stiffness_n_mm=stiffness)
-                                ["static_load_screen"] for end in (nominal-tol,nominal+tol)]
+                        installed = _installed_support_sizing(selected["diameter_mm"],ptol,pin_bending[0],pin_bending[2],
+                                                              pin_bending_limits,nominal,tol)
                     else:
-                        installed["status"] = "no_reserved_pin"
+                        installed = dict(status="no_reserved_pin",feasible=False,sizing_assumption="equal_stiffness_replacement_pair",
+                                         nominal_span_mm=float(nominal),installed_span_mm=[float(nominal-tol),float(nominal+tol)])
                     bending["installed_span_support_sizing"] = installed
                 if pin_bending_limits is not None:
                     bending["reserve_capacity"] = _bending_limited_reserve(pin_diameter_mm,housing_bore_mm,ptol,htol,
@@ -2118,6 +2132,15 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                     reserved,bending["reserved_repair"],endpoints,diameter_repair_reserve_mm,
                                     ptol,pin_bending,pin_bending_limits,pin_support_stiffness_n_mm,pin_span_drawing_mm,
                                     extra_load=pin_load_reserve_n)
+                                baseline = bending["requested_reserve_design"]
+                                if baseline["feasible"]:
+                                    nominal = baseline["spacing_grid_index"]*Fraction(str(pin_span_drawing_mm[0]))
+                                    bending["load_reserved_support_design"] = _installed_support_sizing(
+                                        baseline["nominal_pin_mm"],ptol,bending["load_reserved_design"]["qualification_load_n"],
+                                        pin_bending[2],pin_bending_limits,nominal,Fraction(str(pin_span_drawing_mm[1])))
+                                else:
+                                    bending["load_reserved_support_design"] = dict(
+                                        feasible=False,status="no_baseline_design",rejection_reasons=baseline["rejection_reasons"])
                 report["diameter_fit"]["shop_repair"]["solid_pin_bending"] = bending
         if any(v is not None for v in mate_offsets):
             report["diameter_fit"]["mating_axis_offset_bounds_mm"] = dict(housing=float(hoff),pin=float(poff))

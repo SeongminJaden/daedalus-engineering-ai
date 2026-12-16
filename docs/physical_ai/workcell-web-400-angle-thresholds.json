@@ -1,0 +1,57 @@
+{
+  "planes_sha256": "05b11d93cebc59e5a8f54ecc6d70d24fc52b155fdeb893e51fc6b82a3d56e999",
+  "site": "bushing-3-1",
+  "samples_per_width": 81,
+  "threshold_um": 600,
+  "rows": [
+    {
+      "pitch_um": 500,
+      "median_count": 38,
+      "plane_count": 34,
+      "median_only": [
+        {
+          "first_deg": 313.6,
+          "last_deg": 313.65,
+          "samples": 2
+        },
+        {
+          "first_deg": 315.4,
+          "last_deg": 315.45,
+          "samples": 2
+        }
+      ],
+      "plane_only": [],
+      "max_disagreements": 12,
+      "example_threshold_um": 638.0927824662876
+    },
+    {
+      "pitch_um": 250.0,
+      "median_count": 39,
+      "plane_count": 39,
+      "median_only": [],
+      "plane_only": [],
+      "max_disagreements": 5,
+      "example_threshold_um": 651.6786739282452
+    },
+    {
+      "pitch_um": 1000,
+      "median_count": 28,
+      "plane_count": 11,
+      "median_only": [
+        {
+          "first_deg": 313.7,
+          "last_deg": 314.15,
+          "samples": 10
+        },
+        {
+          "first_deg": 314.75,
+          "last_deg": 315.05,
+          "samples": 7
+        }
+      ],
+      "plane_only": [],
+      "max_disagreements": 24,
+      "example_threshold_um": 605.1854801839909
+    }
+  ]
+}

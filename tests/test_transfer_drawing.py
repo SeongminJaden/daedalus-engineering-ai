@@ -1644,6 +1644,19 @@ def test_requested_force_margin_reselects_spacing_and_replays_at_target():
             assert forward["full_span_load_screen"]["passes"]
     assert design["installed_static_load_capacity"]["remaining_load_n"]>=1
     assert not design["next_spacing_at_qualification_load"]["passes"]
+    supports = result["load_reserved_support_design"]
+    assert supports["feasible"] and supports["nominal_span_mm"]==base["nominal_support_span_mm"]
+    assert supports["qualification_load_n"]==101
+    minimum = supports["minimum_stiffness_per_end_n_mm"]
+    for span in supports["installed_span_mm"]:
+        replay = drawing._solid_pin_bending(base["nominal_pin_mm"],.01,101,Fraction(str(span)),200,
+            limits=(15,20.1133),support_stiffness_n_mm=(minimum,minimum))
+        assert replay["full_span_load_screen"]["passes"]
+    weaker = math.nextafter(minimum,0.)
+    replay = drawing._solid_pin_bending(base["nominal_pin_mm"],.01,101,Fraction(str(max(supports["installed_span_mm"]))),
+        200,limits=(15,20.1133),support_stiffness_n_mm=(weaker,weaker))
+    assert not replay["full_span_load_screen"]["passes"]
+    assert not select(10000)["load_reserved_support_design"]["feasible"]
     assert select(0)["load_reserved_design"]["nominal_support_span_mm"]==base["nominal_support_span_mm"]
     assert not select(10000)["load_reserved_design"]["feasible"]
     with pytest.raises(ValueError,match="Pin load reserve"):
