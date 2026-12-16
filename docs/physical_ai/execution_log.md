@@ -15460,3 +15460,11 @@ WEB listed 19 jobs and 43 credits. All 13 issue rows remained New without replie
 The [offline edge sensitivity check](pai-2-compression.md#edge-error-tolerance) found a minimum shoulder contact threshold of 0.235 µm at 50 µm/pixel versus 11.638 µm on the barrel. Next, assess whether the barrel remains visible in the assembled workcell before using it for alignment.
 
 WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
+
+### Symmetric pin tolerance and assembled sightlines
+
+2026-12-16 KST. The 13.877 mm drawing with ±0.009 mm tolerance passes both modeled checks on the 96,000 N/mm support, leaving 0.184 and 0.330 µm radial margin. Manufacturing capability remains unverified. Next, check whether the same drawing works across alternative support grades. Transfer and hinge suites passed (106 and 195 tests).
+
+[Assembled visibility](pai-2-compression.md#assembled-barrel-visibility) rejected every sampled horizontal direction at 770 mm on two sites in both job 400 meshes. Isolated controls passed all 360 directions. Next, evaluate elevated viewpoints with the full assembly before selecting a camera position.
+
+WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.

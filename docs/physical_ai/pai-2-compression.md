@@ -4883,6 +4883,19 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Assembled barrel visibility
+
+The isolated job 415 control favored alignment from the barrel. We tested whether an external camera could observe that feature after assembly. For job 400 we intersected all transformed meshes with the horizontal plane at Y = 770 mm. At each integer azimuth we placed two orthographic rays 25 µm inside the projected extrema of the target section. A direction qualifies only if the target is the first opaque hit on both rays. We also counted qualifying pairs separated by 90°.
+
+| Site | Isolated source directions | Assembled source directions | Assembled WEB directions |
+|---|---:|---:|---:|
+| bushing-3-0 | 360 | 0 | 0 |
+| bushing-1-4 | 360 | 0 | 0 |
+
+Neither assembled mesh provided a qualifying pair. At bushing-3-0, rail-0 was the first blocker in 83 source directions. At bushing-1-4, rim-z-1-1 accounted for 87. Each direction records only the first failed ray. The result limits the horizontal camera proposal at this height. It does not establish visibility at other elevations or imply a service regression.
+
+Run `python -m scripts.check_workcell_barrel_views` for the public source. Add `--decoded artifacts/beta/complex-workcell-001/decoded.glb` with the archived job 400 output to reproduce the [paired observations](workcell-web-400-barrel-views.json). The script verifies both file hashes. No new WEB run or physical camera was used.
+
 ### Edge error tolerance
 
 How much additional error can each reconstructed edge tolerate? In the six-bit model, allow each edge to move independently by up to e in either direction. The midpoint of each camera can then move by the same amount. For a bore facet with outward unit normal n and camera axes u and v, the worst loss of clearance is e times (|n·u| + |n·v|). Dividing each remaining facet gap by this coefficient and taking the minimum gives first contact across the sampled orientations and pixel phases.

@@ -2093,4 +2093,12 @@ def test_rounded_stress_repair_can_lose_reserved_pin_clearance():
     assert failed["nominal_diameter_mm"] == 13.877 and failed["structural_status"] == "verified"
     assert min(failed["pin_clearance_margins_mm"]) == pytest.approx(-.0005)
     assert not failed["verified"]
+    repair = failed["symmetric_pin_tolerance_repair"]
+    assert repair["verified"] and repair["drawing_tolerance_mm"] == .008
+    assert min(repair["pin_clearance_margins_mm"]) >= 0
+    maximum = repair["maximum_tolerance_mm"]
+    original_margin = F("-.002")-(F(13.877)-F(13.89))/2-F(.005)
+    assert original_margin+(F(.01)-F(maximum))/2 >= 0
+    assert original_margin+(F(.01)-F(math.nextafter(maximum,math.inf)))/2 < 0
+    assert not replay([F("-.02"),F(0)])["symmetric_pin_tolerance_repair"]["feasible_at_zero_tolerance"]
     assert replay([F(0),F(0)])["verified"]

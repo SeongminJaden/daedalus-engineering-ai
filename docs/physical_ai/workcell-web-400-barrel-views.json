@@ -1,0 +1,112 @@
+{
+  "workcell.glb": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "sites": {
+      "bushing-3-0": {
+        "first_blockers": {
+          "rail-0": 83,
+          "rim-x-3-1": 60,
+          "rim-z-3-1": 58,
+          "roller-23": 34,
+          "rim-z-2-1": 32,
+          "roller-00": 23,
+          "rim-x-0-0": 16,
+          "rim-x-3-0": 10,
+          "rim-z-1-1": 9,
+          "rail-1": 6,
+          "rim-z-3-0": 6,
+          "terminal-1": 5,
+          "terminal-0": 4,
+          "rim-z-0-1": 4,
+          "rim-z-1-0": 3,
+          "rim-x-2-0": 3,
+          "rim-z-0-0": 2,
+          "rim-x-1-0": 1,
+          "rim-x-2-1": 1
+        },
+        "visible_deg": [],
+        "pairs_deg": []
+      },
+      "bushing-1-4": {
+        "first_blockers": {
+          "rim-z-1-1": 87,
+          "rail-0": 74,
+          "rim-x-0-0": 35,
+          "roller-00": 27,
+          "rim-z-2-1": 23,
+          "roller-23": 22,
+          "rim-x-3-1": 21,
+          "rim-z-0-1": 18,
+          "rim-z-0-0": 10,
+          "rim-x-1-1": 9,
+          "rim-x-1-0": 7,
+          "rail-1": 6,
+          "rim-z-3-1": 6,
+          "terminal-0": 5,
+          "terminal-1": 4,
+          "rim-z-3-0": 3,
+          "rim-x-2-1": 2,
+          "rim-x-2-0": 1
+        },
+        "visible_deg": [],
+        "pairs_deg": []
+      }
+    }
+  },
+  "decoded.glb": {
+    "sha256": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "sites": {
+      "bushing-3-0": {
+        "first_blockers": {
+          "rail-0": 82,
+          "rim-x-3-1": 60,
+          "rim-z-3-1": 58,
+          "roller-23": 34,
+          "rim-z-2-1": 32,
+          "roller-00": 23,
+          "rim-x-0-0": 16,
+          "rim-x-3-0": 10,
+          "rim-z-1-1": 9,
+          "rail-1_c3d482": 6,
+          "rim-z-3-0": 6,
+          "terminal-1_ce3a8b": 5,
+          "terminal-0": 4,
+          "rim-z-0-1": 4,
+          "rim-z-1-0": 3,
+          "rim-x-2-0": 3,
+          "rim-z-0-0": 2,
+          "cable-1": 1,
+          "rim-x-1-0": 1,
+          "rim-x-2-1": 1
+        },
+        "visible_deg": [],
+        "pairs_deg": []
+      },
+      "bushing-1-4": {
+        "first_blockers": {
+          "rim-z-1-1": 87,
+          "rail-0": 72,
+          "rim-x-0-0": 35,
+          "roller-00": 26,
+          "rim-z-2-1": 23,
+          "roller-23": 22,
+          "rim-x-3-1": 21,
+          "rim-z-0-1": 18,
+          "rim-z-0-0": 10,
+          "rim-x-1-1": 9,
+          "rail-1_c3d482": 7,
+          "rim-x-1-0": 7,
+          "rim-z-3-1": 6,
+          "terminal-0": 5,
+          "terminal-1_ce3a8b": 4,
+          "rim-z-3-0": 3,
+          "rim-x-2-1": 2,
+          "cable-2": 2,
+          "rim-x-2-0": 1
+        },
+        "visible_deg": [],
+        "pairs_deg": []
+      }
+    }
+  }
+}

@@ -4446,3 +4446,21 @@ def test_camera_edge_budget_against_four_corner_sweep():
         return min(minimum_radius(triangles-np.linalg.solve(basis,bias+[x,z]))-9980
                    for x in (-e,e) for z in (-e,e))
     assert corner_gap(.234)>0>corner_gap(.235)
+
+
+def test_assembled_barrels_against_isolated_visibility_control():
+    import json
+    from scripts.check_workcell_barrel_views import compare,section,visible
+
+    data = REFERENCE.parent
+    report = compare(data)["workcell.glb"]
+    saved = json.loads((data/"workcell-web-400-barrel-views.json").read_text())
+    assert report==saved["workcell.glb"]
+    cuts = section(trimesh.load_scene(data/"complex-workcell-001.glb",process=False))
+    for name,result in report["sites"].items():
+        assert not result["visible_deg"] and sum(result["first_blockers"].values())==360
+        isolated = visible({name:cuts[name]},name)
+        assert isolated["pairs_deg"]==list(range(360))
+        wall = np.array([[[-2.,2.],[2.,2.]]])
+        one_wall = visible({name:cuts[name],"wall":wall},name)
+        assert 0 not in one_wall["visible_deg"] and 180 in one_wall["visible_deg"]

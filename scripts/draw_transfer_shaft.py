@@ -1789,7 +1789,27 @@ def _rounded_pin_replay(minimum,original,step,ptol,end_margins,cos_pin,reserve,p
     states = [row["status"] for row in rows]
     structural = ("failed" if "witnessed_violation" in states else "verified"
                   if all(state=="bounded_pass" for state in states) else "unresolved")
+    recovery = None
+    if min(margins)<0:
+        limit = Fraction(ptol)+2*cos_pin*min(margins)
+        recovery = dict(feasible_at_zero_tolerance=limit>=0,maximum_tolerance_mm=None,
+                        drawing_tolerance_mm=None,verified=False)
+        if limit>=0:
+            maximum = float(limit)
+            if Fraction(maximum)>limit:
+                maximum = math.nextafter(maximum,0.)
+            index = math.floor(limit/step)
+            drawing = float(index*step)
+            if Fraction(drawing)>limit:
+                drawing = float((index-1)*step)
+            repaired_margins = [m+(Fraction(ptol)-Fraction(drawing))/(2*cos_pin) for m in margins]
+            checks = [_pin_load_position_search(diameter,drawing,load,young,limits,span,search_range,supports)["status"]
+                      for span in spans]
+            recovery.update(maximum_tolerance_mm=maximum,drawing_tolerance_mm=drawing,
+                pin_clearance_margins_mm=list(map(float,repaired_margins)),span_statuses=checks,
+                verified=min(repaired_margins)>=0 and all(state=="bounded_pass" for state in checks))
     return dict(nominal_diameter_mm=diameter,structural_status=structural,
+                symmetric_pin_tolerance_repair=recovery,
                 installed_span_checks=[dict(span_mm=float(span),status=state) for span,state in zip(spans,states)],
                 pivot_endpoints_mm=list(map(float,pivots)),pin_clearance_margins_mm=list(map(float,margins)),
                 pin_clearance_passes=min(margins)>=0,verified=structural=="verified" and min(margins)>=0)
