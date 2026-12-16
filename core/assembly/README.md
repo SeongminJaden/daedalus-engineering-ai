@@ -10225,3 +10225,15 @@ Both offsets increase by 0.001 mm from the earlier 0.003/0.002 mm inputs. The ho
 For available diameter changes in 1 µm increments, use the preceding loaded-shaft command with `--mating-axis-pivot-x-mm 92 --diameter-pivot-tolerance-mm 1.35 --diameter-repair-step-mm .001`. The half-width combines the ±1.30 mm bracket and ±0.05 mm datum errors for this drawing. The first passing increments give a **19.722 mm bore** and a **13.888 mm pin**, each two steps from its input nominal. At X=90.65 and 93.35 mm the housing radial margins are respectively 0.001247 and 0.147331 µm; the pin margins are 0.184224 and 0.330308 µm. One step on either part fails. The grid is anchored to each original nominal diameter, and tolerances stay fixed. The two endpoint checks cover intermediate pivots because the worst axial lever is the maximum distance to either end of the swept shaft.
 
 Append `--diameter-repair-reserve-mm .005` to the 1 µm diameter-grid example to compare repairs at 0.080 and 0.085 mm required radial clearance. Both interfaces need ten additional 1 µm diameter increments beyond the two-step baseline: the 19.732 mm housing bore and 13.878 mm pin use twelve steps apiece from the original drawing. At X=90.65/93.35 mm, the housing has 0.001247/0.147331 µm remaining above **0.085 mm**, and the pin has 0.184224/0.330308 µm remaining. These residuals exclude the deliberately reserved 5 µm. The baseline and raised-target interface records include the preceding grid increment so the minimum choice can be checked.
+
+### Static bending of the mating pin after clearance repair
+
+Append `--pin-bending 100 150 200` to the 1 µm grid / 5 µm reserve example, retaining `--pin-diameter-tolerance-mm .01`. These illustrative pin inputs describe a separate 100 N transverse point load at midspan, a 150 mm simply supported span and a 200 GPa Young modulus. The shaft envelope still represents its own 105 N case. For the solid, uniform circular pin, the model evaluates the minimum manufactured diameter and uses the Euler–Bernoulli center-load solution with rigid supports.
+
+| Pin condition | Minimum diameter (mm) | Peak bending stress (MPa) | Midspan deflection (µm) |
+|---|---:|---:|---:|
+| Original | 13.880 | 14.2844 | 19.2963 |
+| Baseline shop repair | 13.878 | 14.2906 | 19.3075 |
+| With 5 µm additional clearance | 13.868 | 14.3215 | 19.3632 |
+
+The comparison quantifies stress and displacement changes for the stated load. Strength acceptance requires a material allowable. A loaded clearance calculation would also need the pin deflection direction and contact/support geometry.

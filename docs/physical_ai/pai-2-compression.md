@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Median height across the rim neighborhood
+
+The [five peak pixels](#pixel-height-statistics-at-the-rim) were selected
+for large positive changes. To check the effect of that selection,
+evaluate every pixel centered within 2 mm of the witness across all
+16 grid phases. This gives 797 distinct centers. The 0.5 mm squares
+overlap across phases, so these observations are correlated.
+
+| Rays per pixel | Selected crossings | Other crossings | Downward crossings, all centers | Absolute median shift above 25 mm |
+| --- | ---: | ---: | ---: | ---: |
+| 32 × 32 | 5 | 15 | 11 | 7 |
+| 64 × 64 | 5 | 14 | 11 | 17 |
+| 128 × 128 | 5 | 14 | 11 | 17 |
+
+A crossing means that the two pixel medians lie on opposite sides
+of Y = 770 mm, with equality assigned to the lower group. Both
+finer grids identify the same 19 crossing locations. Of 792 centers
+outside the selected set, three cross upward and eleven downward.
+At 128 × 128 the latter drop by 32.022–32.125 mm. Among the five
+selected centers every change was upward. Extrapolating their sign
+to the local neighborhood would miss the dominant direction among
+the other crossings.
+
+Run `python -m scripts.check_rim_neighborhood` to regenerate the
+[location records](workcell-web-400-rim-neighborhood.json).
+A common lattice supplies each phase with matching subpixel rays.
+The five selected medians are checked against the individual renders.
+Counts describe this synthetic neighborhood only.
+
 ### Pixel height statistics at the rim
 
 Does a pixel report the same change when a camera reduces its returns

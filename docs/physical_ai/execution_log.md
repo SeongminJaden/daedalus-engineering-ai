@@ -14840,3 +14840,19 @@ Next check how often this layer change occurs outside the five
 selected maxima. Chrome unavailable. Guide and replies unchecked.
 Last observed 13 pending reports and 43 credits. No WEB upload,
 report or credit use.
+
+### Mating pin bending and neighborhood depth changes
+
+2026-12-16 KST. For a separate 100 N midspan pin load, 150 mm
+simply supported span and 200 GPa modulus, the 5 µm reserve
+revision raises peak stress from 14.2844 to 14.3215 MPa and
+deflection from 19.2963 to 19.3632 µm. These are static estimates.
+Next compare the admissible load under explicit stress and
+deflection limits.
+
+The [job 400 neighborhood](pai-2-compression.md#median-height-across-the-rim-neighborhood)
+has 14 further median crossings among 792 other centers, including
+11 downward changes. Both finer grids identify the same 19 locations
+overall. Next isolate the reverse crossings with a cross-section.
+Chrome unavailable. Guide and replies remain unchecked. Last observed
+13 pending reports and 43 credits. No upload, report or credit use.

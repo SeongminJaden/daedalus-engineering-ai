@@ -1273,3 +1273,27 @@ def test_shop_radial_reserve_keeps_baseline_and_full_forward_replay():
     assert all(q["increments_above_baseline"]==0 for q in size(0)["with_additional_reserve"]["interfaces"].values())
     with pytest.raises(ValueError):
         size(-1)
+
+
+def test_solid_pin_repair_bending_worst_diameter_and_scaling():
+    d = drawing._solid_pin_bending(11,1,100,100,200)
+    assert d["minimum_diameter_mm"]==10
+    assert d["peak_bending_stress_mpa"]==pytest.approx(8*100*100/(math.pi*10**3))
+    assert d["midspan_deflection_um"]==pytest.approx(1000*100*100**3/(48*200000*(math.pi*10**4/64)))
+    twice = drawing._solid_pin_bending(21,1,100,100,200)
+    assert twice["peak_bending_stress_mpa"]==pytest.approx(d["peak_bending_stress_mpa"]/8)
+    assert twice["midspan_deflection_um"]==pytest.approx(d["midspan_deflection_um"]/16)
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    for invalid in ((-1,100,200),(1,0,200),(1,100,float("nan"))):
+        with pytest.raises(ValueError):
+            drawing.check_collision_fit(path,20,13,mating_axis_pivot_x_mm=100,housing_axis_tilt_deg=0,
+                                       diameter_repair_step_mm=.001,pin_diameter_tolerance_mm=.01,pin_bending=invalid)
+    fit = drawing.check_collision_fit(path,20,15,.08,mating_axis_pivot_x_mm=100,
+        housing_axis_tilt_deg=0,diameter_repair_step_mm=.001,pin_diameter_tolerance_mm=.01,
+        diameter_repair_reserve_mm=.005,pin_bending=(100,150,200))
+    shop = fit["diameter_fit"]["shop_repair"]
+    bend = shop["solid_pin_bending"]
+    for key,study in (("baseline_repair",shop),("reserved_repair",shop["with_additional_reserve"])):
+        diameter = study["interfaces"]["pin"]["diameter_mm"]
+        assert bend[key] == drawing._solid_pin_bending(diameter,.01,100,150,200)
+    assert bend["reserved_repair"]["midspan_deflection_um"] > bend["original"]["midspan_deflection_um"]

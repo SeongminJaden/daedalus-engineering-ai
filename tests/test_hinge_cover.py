@@ -3178,3 +3178,28 @@ def test_rim_pixel_medians_switch_layers_despite_small_paired_median():
     assert pixel_change(src,dst)["paired_median"] == 0
     with pytest.raises(ValueError):
         pixel_change(src,np.array([.75,-np.inf,.78]))
+
+
+def test_neighborhood_medians_include_reverse_changes_outside_selected_peaks():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-rim-neighborhood.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest() == digest
+    depth = json.loads((data/"workcell-web-400-rim-depth.json").read_text())
+    peaks = {tuple(r["at_xz_um"]) for r in depth["rows"] if r["maximum_rise_um"]>25000}
+    centers = sum(r["rays"] for r in depth["rows"])
+    assert centers == 797 and report["threshold_mm"] == 770
+    locations = []
+    for row,n,total,large in zip(report["rows"],(32,64,128),(20,19,19),(7,17,17),strict=True):
+        assert row["n"] == n
+        assert row["counts"] == dict(all_centers=centers,selected=5,other=total-5,reverse=11,large=large)
+        points = row["switches"]
+        locations.append({tuple(p["xz_um"]) for p in points})
+        assert len(locations[-1]) == len(points) == total
+        assert {tuple(p["xz_um"]) for p in points if p["peak"]} == peaks
+        assert sum(abs(p["change_mm"])>25 for p in points) == large
+        assert sum(p["change_mm"]<0 and not p["peak"] for p in points) == 11
+    assert locations[1] == locations[2]
