@@ -3773,3 +3773,37 @@ def test_fixed_loss_screen_and_minimal_supplementary_directions():
             if a<=b.union(*(by_angle[k] for k in angles)):
                 valid.append(angles)
         assert sorted(c for c in valid if len(c)==min(map(len,valid)))==row["minimum_additions_deg"]
+
+
+def test_direction_selection_holds_out_whole_trays_and_breaks_ties_before_scoring():
+    import json
+    from scripts.compare_step_coverage import tray_validation
+
+    data = REFERENCE.parent
+    report = tray_validation(data)
+    assert report==json.loads((data/"workcell-web-400-tray-validation.json").read_text())
+    base = json.loads((data/"workcell-web-400-step-coverage.json").read_text())
+    assert len(report["rows"])==12
+    for row in report["rows"]:
+        threshold,tray = row["threshold_um"],row["held_tray"]
+        flags = {angle:{s for s,v in zip(base["sites"],column) if v<=-threshold}
+                 for angle,column in zip(base["angles_deg"],zip(*base["changes_um"]))}
+        reference = set.union(*flags.values())
+        held = reference & {f"bushing-{tray}-{j}" for j in range(9)}
+        assert len(held)==row["held_flags"] and len(reference-held)==row["training_flags"]
+        valid = {}
+        for mask in range(256):
+            angles = tuple(a for i,a in enumerate(flags) if mask & (1<<i))
+            covered = set().union(*(flags[a] for a in angles))
+            if reference-held<=covered:
+                valid[angles] = held-covered
+        size = min(map(len,valid))
+        choices = sorted(c for c in valid if len(c)==size)
+        assert len(choices)==row["minimum_sets"] and list(choices[0])==row["chosen_deg"]
+        assert valid[choices[0]]==set(row["missed"])
+        counts = [len(valid[c]) for c in choices]
+        assert [min(counts),max(counts)]==row["miss_range"]
+    at200 = [r for r in report["rows"] if r["threshold_um"]==200]
+    assert sum(r["held_flags"] for r in at200)==28
+    assert all(r["chosen_deg"]==[0,45,180,270,315] and not r["missed"] for r in at200)
+    assert max(r["miss_range"][1] for r in at200)==1

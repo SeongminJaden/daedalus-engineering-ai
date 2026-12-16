@@ -1257,7 +1257,7 @@ def _diameter_grid_repair(side,nominal,tolerance,step,residuals,cos_pin,*,regist
     return result
 
 
-def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,size_span=False,span_drawing=None,support_stiffness_n_mm=None,size_support=False,size_right=False,right_retention=1):
+def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,size_span=False,span_drawing=None,support_stiffness_n_mm=None,size_support=False,size_right=False,right_retention=1,size_left_shortfall=False):
     """Simply supported solid round pin under a transverse midspan point load."""
     from fractions import Fraction
 
@@ -1309,6 +1309,18 @@ def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,si
                     return failed
 
                 safe,next_load = _last_passing_float(lambda f: not violations(f),math.inf)
+                if size_left_shortfall:
+                    def left_passes(fraction):
+                        retained = 1-Fraction(str(fraction))
+                        return force*stress_per_n<=Fraction(limits[0]) and _span_displacement(
+                            ends_m[0]/retained,ends_m[1],beam_m,span,limit_m,verdict_only=True)
+                    if left_passes(0.):
+                        maximum,following = _last_passing_float(left_passes,1.)
+                        budget = dict(status="feasible",maximum_fraction=maximum,
+                                      next_fraction=following if following<1 else None)
+                    else:
+                        budget = dict(status="fails_at_nominal_left",maximum_fraction=None,next_fraction=None)
+                    result["left_shortfall_budget"] = budget
                 if size_right:
                     fixed_left = ends_m[0]
                     def right_passes(k):
@@ -1582,13 +1594,20 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
         for rating in sorted(catalog):
             effective = Fraction(rating)*retention
             rows = replay(effective,retained_left)
+            sizing = _solid_pin_bending(pin,ptol,force,ends[1],young,limits=limits,
+                support_stiffness_n_mm=(supports[0],effective),size_left_shortfall=True)["left_shortfall_budget"]
+            maximum = sizing["maximum_fraction"]
+            boundary = maximum if maximum is not None else 0.
+            sizing["endpoint_replay"] = replay(effective,Fraction(supports[0])*(1-Fraction(str(boundary))))
+            if sizing["next_fraction"] is not None:
+                sizing["next_endpoint_replay"] = replay(effective,Fraction(supports[0])*(1-Fraction(str(sizing["next_fraction"]))))
             capacity = min(row["load_screen"]["allowable_load_n"] for row in rows)
             headroom = Fraction(capacity)-Fraction(force)
             margin = float(headroom)
             if Fraction(margin)>headroom:
                 margin = math.nextafter(margin,-math.inf)
             options.append(dict(nominal_n_mm=rating,guaranteed_stiffness_n_mm=float(effective),
-                                allowable_load_n=capacity,headroom_at_qualification_n=margin,endpoint_replay=rows,
+                                allowable_load_n=capacity,headroom_at_qualification_n=margin,endpoint_replay=rows,left_shortfall_budget=sizing,
                                 passes=all(row["passes"] for row in rows)))
         result["catalog"] = dict(shortfall_fraction=shortfall or 0,left_shortfall_fraction=left_shortfall or 0,
             retained_left_nominal_n_mm=supports[0],retained_left_guaranteed_n_mm=float(retained_left),candidates=options,

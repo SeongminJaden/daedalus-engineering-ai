@@ -1732,3 +1732,22 @@ def test_catalog_with_two_support_shortfalls_replays_combined_extremes():
     for invalid in (-.05,1,float("inf")):
         with pytest.raises(ValueError,match="Left support shortfall"):
             drawing.check_collision_fit(None,20,13,pin_right_support_catalog=[90000],pin_left_support_shortfall=invalid)
+
+
+def test_catalog_inverse_left_shortfall_replays_last_passing_float_and_neighbor():
+    from fractions import Fraction as F
+    supports = (100000,50000)
+    ends = (F("149.85"),F("149.95"))
+    args = (13.876,.01,101,200,(15,20.1133),F("149.9"),F(".05"),supports)
+    rows = drawing._installed_right_support_sizing(*args,shortfall=.05,catalog=[85000,86000,90000])["catalog"]["candidates"]
+    assert rows[0]["left_shortfall_budget"]["status"]=="fails_at_nominal_left"
+    for row,expected in zip(rows[1:],(.01233610435,.06276072774)):
+        budget = row["left_shortfall_budget"]
+        maximum = budget["maximum_fraction"]
+        assert maximum==pytest.approx(expected)
+        assert budget["next_fraction"]==math.nextafter(maximum,1.)
+        for trial,passed in ((maximum,True),(budget["next_fraction"],False)):
+            pair = (F(supports[0])*(1-F(str(trial))),F(row["nominal_n_mm"])*F(".95"))
+            forwards = [drawing._solid_pin_bending(13.876,.01,101,end,200,limits=args[4],
+                        support_stiffness_n_mm=pair)["full_span_load_screen"]["passes"] for end in ends]
+            assert all(forwards)==passed and forwards[0]

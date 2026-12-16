@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Held-out trays
+
+The workcell contains four trays with nine bushings each. Hold out
+one tray at a time. On the other three, find the smallest subset of
+the eight 45°-spaced directions that flags every site with a sampled
+step loss at or above the threshold. Choose the lexicographically
+first angle list when several subsets qualify. Score the chosen list
+on the withheld tray. Exclude 314.45° because its selection already
+used one of the sites. Use 0.5 mm footprints and median heights.
+
+| Loss threshold (µm) | Directions per fold | Held-out flags recovered | Misses |
+| ---: | ---: | ---: | ---: |
+| 100 | 4–5 | 30 of 34 | 4 |
+| 200 | 5 | 28 of 28 | 0 |
+| 300 | 3–4 | 12 of 13 | 1 |
+
+At 200 µm, each fold selects 0°, 45°, 180°, 270° and 315°.
+That reduces the number of sampled directions by 37.5% relative
+to eight. With tray 2 withheld, another equally small training
+solution misses one site. At 300 µm, tray 0 has no positive sites
+and contributes no evidence about recovery of losses.
+
+The reference is the eight-direction sample of the same decoded
+scene. These counts do not establish coverage between sampled angles
+or on another mesh. Run `python -m scripts.compare_step_coverage --tray-validation`
+to reproduce the [fold results and tie ranges](workcell-web-400-tray-validation.json).
+
 ### Directional loss screening
 
 How often does the [fixed inspection](#transfer-across-bushings)

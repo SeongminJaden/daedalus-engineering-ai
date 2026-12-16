@@ -15169,3 +15169,19 @@ pattern selected on three rows transfers to the fourth bushing row.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Retained support limits and tray validation
+
+2026-12-16 KST. At 101 N with 5% right shortfall, the 86,000 and
+90,000 N/mm candidates allow approximately 1.234% and 6.276% left
+stiffness loss. Next compare these static margins under a bounded
+shift of the applied load away from midspan.
+
+The fixture has four 3 × 3 trays. Offline [job 400 validation](pai-2-compression.md#held-out-trays)
+withheld each tray in turn. At 200 µm the selected five directions
+recover 28 of 28 flags. At 100 and 300 µm the selected patterns
+miss four and one respectively. Next evaluate the frozen five
+directions against intermediate azimuths on the same mesh.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.
