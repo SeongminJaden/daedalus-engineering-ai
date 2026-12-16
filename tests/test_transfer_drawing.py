@@ -2006,3 +2006,24 @@ def test_shared_overload_plus_width_prioritizes_grade_selection_then_precision()
         assert [(r["nominal_n_mm"],r["purpose"],r["bisections"]) for r in summary["allocations"]]==expected
         assert summary["remaining"]==budget-2-precision
         assert (chosen["range_capacity_bounds"]["width_status"]=="achieved")== (budget==8)
+
+
+def test_unsorted_catalog_replacements_use_verified_overload_only():
+    from fractions import Fraction as F
+
+    def run(grades, budget):
+        return drawing._installed_right_support_sizing(13.876,.01,101,200,(15,20.10971),
+            F("149.9"),F(".05"),(100000,50000),shortfall=.05,catalog=grades,left_shortfall=.05,
+            search_range=10,range_margin_um=.01,overload_factor=1.000275,
+            shared_budget=budget,width_target=.00001)["catalog"]
+
+    shuffled = run([96000,94000,95000], 0)
+    assert shuffled == run([94000,95000,96000], 0)
+    def recommendation(cat):
+        return cat["overload_selection"]["replacements_for_failed_grades"][0]
+    assert recommendation(shuffled) == dict(failed_nominal_n_mm=94000,next_verified_nominal_n_mm=96000,
+                                            nearest_intervening_unresolved_n_mm=95000)
+    resolved = run([95000,96000,94000], 8)
+    assert recommendation(resolved)["next_verified_nominal_n_mm"] == 95000
+    assert recommendation(resolved)["nearest_intervening_unresolved_n_mm"] is None
+    assert recommendation(run([95000,94000],0))["next_verified_nominal_n_mm"] is None

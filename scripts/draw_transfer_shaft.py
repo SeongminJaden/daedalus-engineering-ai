@@ -1926,7 +1926,22 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
         if overload_factor is not None:
             grades = {key:[row["nominal_n_mm"] for row in options if row["overload_screen"]["status"]==key]
                       for key in ("verified","unresolved","failed")}
-            result["catalog"]["overload_selection"] = dict(grades,lowest_verified_nominal_n_mm=min(grades["verified"],default=None))
+            from bisect import bisect_right
+            replacements = []
+            for failed_rating in grades["failed"]:
+                index = bisect_right(grades["verified"], failed_rating)
+                next_verified = grades["verified"][index] if index < len(grades["verified"]) else None
+                first_unknown = bisect_right(grades["unresolved"], failed_rating)
+                nearest_unknown = (grades["unresolved"][first_unknown]
+                                   if first_unknown < len(grades["unresolved"]) else None)
+                if next_verified is not None and nearest_unknown is not None and nearest_unknown > next_verified:
+                    nearest_unknown = None
+                replacements.append(dict(failed_nominal_n_mm=failed_rating,
+                    next_verified_nominal_n_mm=next_verified,
+                    nearest_intervening_unresolved_n_mm=nearest_unknown))
+            result["catalog"]["overload_selection"] = dict(grades,
+                lowest_verified_nominal_n_mm=min(grades["verified"],default=None),
+                replacements_for_failed_grades=replacements)
         if load_offsets is not None:
             result["catalog"]["lowest_passing_at_specified_offsets_n_mm"] = next(
                 (row["nominal_n_mm"] for row in options if row["specified_load_offsets"]["passes"]),None)

@@ -1,0 +1,47 @@
+{
+  "entry_sha256": "1f68975ab159c52ae2eb734c128d51bccce460c5d6e5fc7ba7e437947cb7666c",
+  "rows": [
+    {
+      "exterior_meridians": 64,
+      "matched_paths": 30,
+      "paths": 30,
+      "max_flange_chord_error_um": 0.0,
+      "max_abs_step_um": 0.0,
+      "fit": {
+        "triangles": 2304,
+        "radial_contact_um": 16.95787914000175,
+        "square_half_width_nm": 12011,
+        "remaining_um": 0.00017287381888309028,
+        "next_nm_gap_um": -0.0012409131977619836,
+        "five_um_gap": 9.912233649145492,
+        "six_um_gap": 8.498446632267587
+      },
+      "source_bytes": 62468,
+      "baseline_bytes": 62508,
+      "glb_bytes": 47148,
+      "glb_sha256": "40abb6d26858a1f9651a7185c7134f43e37d8660c7fa7308c72b4966b20bfc44",
+      "step_changes_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orientations": 256,
+      "max_shift_um": 0.0,
+      "interferences": 0,
+      "min_gap_um": 16.95787914000175
+    }
+  ]
+}

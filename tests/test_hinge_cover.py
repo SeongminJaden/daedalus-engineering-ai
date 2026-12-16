@@ -4252,3 +4252,24 @@ def test_two_stop_location_cross_checks_bore_facets_and_flange_restoration():
         expected = ((bore+shift)*normals).sum(axis=1).min()-9980
         assert abs(gap-expected)<1e-6
     assert fixed["max_shift_um"]==0 and min(fixed["clearance_um"])>16.95
+
+
+def test_flange_preserving_glb_roundtrip():
+    import json
+    from scripts.check_bushing_selective_rings import compare
+
+    data = REFERENCE.parent
+    report = compare(data,roundtrip=True)
+    row, = report["rows"]
+    assert row["matched_paths"]==row["paths"]==30
+    assert row["step_changes_um"]==[0.0]*16
+    assert row["orientations"]==256 and row["interferences"]==0
+    assert row["max_shift_um"]==row["max_flange_chord_error_um"]==0
+    assert row["min_gap_um"]==row["fit"]["radial_contact_um"]>16.95
+    assert row["glb_bytes"]<row["baseline_bytes"]
+    # Exporter metadata and binary ordering can vary across trimesh versions.
+    saved = json.loads((data/"bushing-web-415-roundtrip.json").read_text())
+    for item in (report,saved):
+        for key in ("glb_sha256","glb_bytes","baseline_bytes"):
+            item["rows"][0].pop(key)
+    assert report==saved

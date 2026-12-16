@@ -15396,3 +15396,11 @@ No new organizer email found. Last observed 13 pending reports and
 Offline [two-stop location](pai-2-compression.md#two-stop-location) on the job 415 source found interference in 64/256 orientations at 2,048 triangles and 0/256 at 2,304 with full flange rings. Next, verify the latter after GLB serialization against the 30 entry cases, sixteen steps and locator sweep.
 
 Chrome access was unavailable. WEB guide updates, issue replies and fixes remain unchecked. No new organizer email found. Last observed 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Replacement support grades and GLB replay
+
+2026-12-16 KST. The static catalog now identifies a verified stiffer replacement for each overload failure and flags the nearest intervening unresolved grade. Permuting the input left the result unchanged. At 101.027775 N, the replacement for 94,000 N/mm changed from 96,000 to 95,000 N/mm after refinement. Transfer drawing and hinge suites passed (104 and 187 tests). Next, quantify the stiffness premium of choosing a verified substitute while a closer grade remains unresolved.
+
+The [offline GLB replay](pai-2-compression.md#flange-preserving-glb) retained vertex colors, matched 30 entry paths and 16 steps, and produced no interference in 256 orientations. The file was 24.6% smaller than the same-exporter baseline. Next, measure side-view silhouette changes at the reduced outer rings before extending the control to multiple workcell sites.
+
+Browser access remained unavailable. WEB guide, job list, replies and fixes were unverified. No new organizer email in the past day. Last observed 13 pending reports and 43 credits. No upload, report or credit use.

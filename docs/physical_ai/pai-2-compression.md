@@ -4883,6 +4883,14 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Flange-preserving GLB
+
+We exported the 2,304-triangle variant with vertex colors and mesh metadata, reloaded the GLB without mesh processing and repeated the contact and depth checks. The reference and reduced meshes used the same exporter. The original file occupied 62,468 bytes. The re-exported reference occupied 62,508 bytes and the reduced file 47,148 bytes, a 24.6% reduction. An earlier geometry-only export omitted vertex colors and was excluded from the comparison.
+
+The reloaded mesh retained its closed volume and Euler characteristic of zero. All 30 entry brackets matched the reference. The 16 sampled cap-to-flange step differences were zero. Across 256 two-stop orientations the minimum radial clearance was +16.958 µm with no interference. These samples constrain the tested interfaces only. The remaining exterior rings have lower angular resolution.
+
+Run `python -m scripts.check_bushing_selective_rings --roundtrip` for the [offline measurements and file digest](bushing-web-415-roundtrip.json). Exporter versions can change binary encoding. This local control uses the archived job 415 input and does not measure WEB performance.
+
 ### Two-stop location
 
 Does a centered insertion check predict fit when the fixture locates the bushing by its flange? We used the 3,072-triangle source from job 415 and generated four local variants with identical bore and entry geometry. Two perpendicular planes touch the source flange. At each orientation we held yaw fixed and translated each variant into contact with both planes. Along each plane normal, the displacement equals the difference between the maximum projected source and variant vertex coordinates. We projected the translated triangles onto XZ and subtracted the 9,980 µm pin radius from the minimum distance to the original pin axis over the full stroke.
