@@ -4295,3 +4295,32 @@ def test_side_view_bushing_width_matches_direct_barrel_projection():
     for row,reference in zip(report["rows"],saved["rows"],strict=True):
         for key in ("peak_edge_um","peak_center_um","peak_width_loss_um"):
             assert abs(row[key]-reference[key])<1e-6
+
+
+def test_chamfer_width_independent_edge_intersection():
+    import json
+    from scripts.check_bushing_chamfers import compare
+    from scripts.check_bushing_selective_rings import selective_mesh
+
+    data = REFERENCE.parent
+    report = compare(data)
+    saved = json.loads((data/"bushing-web-415-chamfers.json").read_text())
+    for row,expected in zip(report["rows"],saved["rows"],strict=True):
+        assert row["faces"]==expected["faces"]
+        for name,band in row["bands"].items():
+            assert abs(band["peak_abs_um"]-expected["bands"][name]["peak_abs_um"])<1e-6
+            assert band["over_25_um"]==expected["bands"][name]["over_25_um"]
+    first,second = (r["bands"] for r in report["rows"])
+    assert [sum(b["over_25_um"] for b in bands.values()) for bands in (first,second)]==[1088,288]
+    source = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    reduced = selective_mesh(source,list(range(0,128,2)),retain_flange=True,retain_barrel=True)
+    for band in first.values():
+        y = band["height_m"]
+        t = np.deg2rad(band["angle_deg"])
+        def width(mesh):
+            a,b = mesh.vertices[mesh.edges_unique].transpose(1,0,2)
+            hit = (a[:,1]<y)!=(b[:,1]<y)
+            a,b = a[hit],b[hit]
+            points = a+(b-a)*((y-a[:,1])/(b[:,1]-a[:,1]))[:,None]
+            return np.ptp(points@[np.cos(t),0,np.sin(t)])*1e6
+        assert abs(width(source)-width(reduced)-band["signed_loss_um"])<1e-6

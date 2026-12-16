@@ -2021,7 +2021,18 @@ def test_unsorted_catalog_replacements_use_verified_overload_only():
     assert shuffled == run([94000,95000,96000], 0)
     def recommendation(cat):
         return cat["overload_selection"]["replacements_for_failed_grades"][0]
-    assert recommendation(shuffled) == dict(failed_nominal_n_mm=94000,next_verified_nominal_n_mm=96000,
+    comparison = recommendation(shuffled)["centered_load_deflection_comparison"]
+    assert comparison["installed_span_mm"] == 149.95
+    assert comparison["load_offset_from_midspan_mm"] == 0
+    assert F(comparison["load_exact_n"]) == F("101.027775")
+    for field in ("failed_grade", "verified_grade", "nearest_unresolved_grade"):
+        peak = comparison[field]
+        oracle = drawing._offset_pin_screen(13.876,.01,F("101.027775"),200,(15,20.10971),
+            F("149.95"),0,(95000,F(peak["nominal_n_mm"])*F(".95")))
+        assert peak["peak_displacement_um"] == pytest.approx(oracle["peak_displacement_um"],abs=1e-10)
+        assert peak["position_from_left_mm"] == pytest.approx(oracle["peak_position_from_left_mm"],abs=1e-10)
+    assert comparison["reduction_from_failed_um"] > 0
+    assert recommendation(shuffled) == dict(centered_load_deflection_comparison=comparison,failed_nominal_n_mm=94000,next_verified_nominal_n_mm=96000,
                                             nearest_intervening_unresolved_n_mm=95000,
                                             verified_minus_failed_nominal_n_mm=2000,
                                             verified_minus_nearest_unresolved_nominal_n_mm=1000)
@@ -2032,6 +2043,7 @@ def test_unsorted_catalog_replacements_use_verified_overload_only():
     assert recommendation(resolved)["verified_minus_nearest_unresolved_nominal_n_mm"] is None
     missing = recommendation(run([95000,94000],0))
     assert missing["nearest_intervening_unresolved_n_mm"] == 95000
+    assert missing["centered_load_deflection_comparison"] is None
     assert missing["next_verified_nominal_n_mm"] is None
     assert missing["verified_minus_failed_nominal_n_mm"] is None
     assert missing["verified_minus_nearest_unresolved_nominal_n_mm"] is None

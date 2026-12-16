@@ -1,0 +1,103 @@
+{
+  "source_sha256": "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c",
+  "views": 256,
+  "lines_per_band": 10,
+  "rows": [
+    {
+      "faces": 2560,
+      "glb_bytes": 52268,
+      "bands": {
+        "lower_flange_bevel": {
+          "peak_abs_um": 59.523724709310045,
+          "signed_loss_um": 59.523724709310045,
+          "height_m": 0.7460499912500381,
+          "angle_deg": 8.4375,
+          "over_25_um": 320
+        },
+        "flange": {
+          "peak_abs_um": 0.0,
+          "signed_loss_um": 0.0,
+          "height_m": 0.7472499787807465,
+          "angle_deg": 0.0,
+          "over_25_um": 0
+        },
+        "upper_flange_bevel": {
+          "peak_abs_um": 59.53930222662166,
+          "signed_loss_um": 59.53930222662166,
+          "height_m": 0.7529500186443329,
+          "angle_deg": 81.5625,
+          "over_25_um": 480
+        },
+        "shoulder_bevel": {
+          "peak_abs_um": 45.81808482114866,
+          "signed_loss_um": 45.81808482114866,
+          "height_m": 0.7530500203371048,
+          "angle_deg": 47.8125,
+          "over_25_um": 160
+        },
+        "barrel": {
+          "peak_abs_um": 0.0,
+          "signed_loss_um": 0.0,
+          "height_m": 0.7556000083684922,
+          "angle_deg": 0.0,
+          "over_25_um": 0
+        },
+        "top_bevel": {
+          "peak_abs_um": 41.255165926297195,
+          "signed_loss_um": 41.255165926297195,
+          "height_m": 0.7869500011205673,
+          "angle_deg": 19.6875,
+          "over_25_um": 128
+        }
+      }
+    },
+    {
+      "faces": 2816,
+      "glb_bytes": 57388,
+      "bands": {
+        "lower_flange_bevel": {
+          "peak_abs_um": 0.0,
+          "signed_loss_um": 0.0,
+          "height_m": 0.7460499912500381,
+          "angle_deg": 0.0,
+          "over_25_um": 0
+        },
+        "flange": {
+          "peak_abs_um": 0.0,
+          "signed_loss_um": 0.0,
+          "height_m": 0.7472499787807465,
+          "angle_deg": 0.0,
+          "over_25_um": 0
+        },
+        "upper_flange_bevel": {
+          "peak_abs_um": 0.0,
+          "signed_loss_um": 0.0,
+          "height_m": 0.7520499765872956,
+          "angle_deg": 0.0,
+          "over_25_um": 0
+        },
+        "shoulder_bevel": {
+          "peak_abs_um": 45.81808482114866,
+          "signed_loss_um": 45.81808482114866,
+          "height_m": 0.7530500203371048,
+          "angle_deg": 47.8125,
+          "over_25_um": 160
+        },
+        "barrel": {
+          "peak_abs_um": 0.0,
+          "signed_loss_um": 0.0,
+          "height_m": 0.7556000083684922,
+          "angle_deg": 0.0,
+          "over_25_um": 0
+        },
+        "top_bevel": {
+          "peak_abs_um": 41.255165926297195,
+          "signed_loss_um": 41.255165926297195,
+          "height_m": 0.7869500011205673,
+          "angle_deg": 19.6875,
+          "over_25_um": 128
+        }
+      }
+    }
+  ]
+}

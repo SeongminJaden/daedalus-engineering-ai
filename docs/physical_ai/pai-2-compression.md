@@ -4883,6 +4883,23 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Chamfer scan
+
+The two cylindrical sections passed the earlier width check. To test the sloped surfaces, we divided each of six exterior bands into ten equal axial intervals and sampled their midpoints at 256 orthographic orientations. Each local GLB contributed 15,360 width comparisons against the archived job 415 source. The grid gives each band equal weight regardless of its physical height. Horizontal ledges and exact seams are excluded.
+
+| Surface | Peak absolute width error at 2,560 faces (µm) | At 2,816 faces (µm) |
+|---|---:|---:|
+| Lower flange bevel | 59.524 | 0 |
+| Flange wall | 0 | 0 |
+| Upper flange bevel | 59.539 | 0 |
+| Shoulder bevel | 45.818 | 45.818 |
+| Barrel wall | 0 | 0 |
+| Top bevel | 41.255 | 41.255 |
+
+Restoring the two outer flange bevel rings increased the file from 52,268 to 57,388 bytes. The number of absolute width errors above 25 µm fell from 1,088 to 288. The remaining errors occur at the shoulder and top bevel. For inspection across all six bands at this tolerance, keep the source until a reduced mesh meets the limit.
+
+Run `python -m scripts.check_bushing_chamfers` for the [sampled extrema](bushing-web-415-chamfers.json). The regression independently intersects mesh edges at each first-model extremum. This local geometric simulation excludes sensor noise and other workcell parts.
+
 ### Side-view width
 
 Can a mesh that passes the pin and fixture checks still bias optical inspection? We intersected the job 415 source and two local GLB exports with horizontal planes through the flange (Y = 749 mm) and barrel (Y = 770 mm). For each of 256 orthographic views spaced 0.703125° over a half turn, we projected the section endpoints onto the horizontal image axis. The two extrema define the apparent width and midpoint.

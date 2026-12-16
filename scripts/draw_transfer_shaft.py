@@ -1927,6 +1927,15 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
             grades = {key:[row["nominal_n_mm"] for row in options if row["overload_screen"]["status"]==key]
                       for key in ("verified","unresolved","failed")}
             from bisect import bisect_right
+            # Linear response under a centered load: scaling the force preserves
+            # each grade's peak location. Compare everyone at the longer span.
+            peaks = {row["nominal_n_mm"]: row["endpoint_replay"][-1]["peak"] for row in options}
+            def overload_peak(rating):
+                peak = peaks[rating]
+                return dict(nominal_n_mm=rating, position_from_left_mm=peak["position_from_left_mm"],
+                            peak_displacement_um=float(Fraction(peak["maximum_displacement_m_upper_bound"])
+                                                       * Fraction(str(overload_factor)) * 10**6))
+
             replacements = []
             for failed_rating in grades["failed"]:
                 index = bisect_right(grades["verified"], failed_rating)
@@ -1943,6 +1952,14 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                         None if next_verified is None else next_verified - failed_rating),
                     verified_minus_nearest_unresolved_nominal_n_mm=(
                         None if next_verified is None or nearest_unknown is None else next_verified - nearest_unknown)))
+                comparison = None
+                if next_verified is not None:
+                    failed_peak, verified_peak = overload_peak(failed_rating), overload_peak(next_verified)
+                    comparison = dict(load_exact_n=str(overload_demand), load_offset_from_midspan_mm=0,
+                        installed_span_mm=float(ends[1]), failed_grade=failed_peak, verified_grade=verified_peak,
+                        nearest_unresolved_grade=overload_peak(nearest_unknown) if nearest_unknown is not None else None,
+                        reduction_from_failed_um=failed_peak["peak_displacement_um"] - verified_peak["peak_displacement_um"])
+                replacements[-1]["centered_load_deflection_comparison"] = comparison
             result["catalog"]["overload_selection"] = dict(grades,
                 lowest_verified_nominal_n_mm=min(grades["verified"],default=None),
                 replacements_for_failed_grades=replacements)

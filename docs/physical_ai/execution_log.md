@@ -15412,3 +15412,11 @@ Browser access remained unavailable. WEB guide, job list, replies and fixes were
 Offline [side-view width](pai-2-compression.md#side-view-width) found a 45.791 µm peak width loss despite a midpoint shift below 0.043 µm. Preserving two barrel rings removed the sampled error at 5,120 additional bytes. Next, evaluate the remaining chamfer regions across the full side profile.
 
 Browser access unavailable. WEB guide, jobs and issue replies remain unverified. No organizer mail found in the past day. Last observed 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Centered overload displacement and bevel widths
+
+2026-12-16 KST. At 101.027775 N centered on a 149.95 mm span, the static model predicts 20.102638 and 20.096744 µm peak displacement for nominal right supports of 94,000 and 96,000 N/mm. The 0.005894 µm difference is a model estimate. Next, compare the same alternatives at the limiting off-center load positions. Transfer drawing and hinge suites passed (104 and 189 tests).
+
+The offline [chamfer scan](pai-2-compression.md#chamfer-scan) found 1,088 of 15,360 widths outside 25 µm at 2,560 faces and 288 at 2,816 faces. Next, evaluate whether a reduced profile can meet the width tolerance across all six bands while retaining pin fit.
+
+Browser access unavailable. WEB guide, jobs and replies remain unchecked. No organizer mail found in the past day. Last observed 13 pending reports and 43 credits. No upload, report or credit use.
