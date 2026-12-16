@@ -11,7 +11,20 @@ from scripts.measure_roller_visibility import first_hits
 from scripts.measure_workcell_pin_depth_map import local_parts
 
 
-def scan(root,data,*,angles=None,pitch_um=None):
+def fit_plane(image,grid):
+    """OLS on a complete centered square grid. Return height (mm), tilt (deg), RMS (µm)."""
+    if image.shape!=(len(grid),len(grid)) or not np.isfinite(image).all():
+        raise ValueError("Incomplete depth grid")
+    mean = image.mean()
+    centered = image-mean
+    norm = grid@grid
+    dx = centered.mean(axis=0)@grid/norm
+    dz = centered.mean(axis=1)@grid/norm
+    residual = centered-dx*grid-dz*grid[:,None]
+    return mean*1000,np.degrees(np.arctan(np.hypot(dx,dz))),np.sqrt(np.mean(residual**2))*1e6
+
+
+def scan(root,data,*,angles=None,pitch_um=None,planes=None):
     keys = ("step-coverage","steps","rim-sites","cap-registration","flange-registration","diagonal")
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes() for k in keys}
     hashes = {k:hashlib.sha256(v).hexdigest() for k,v in raw.items()}
@@ -40,6 +53,8 @@ def scan(root,data,*,angles=None,pitch_um=None):
         for name,items in parts.items():
             triangles = [(key,m.triangles,m.triangles[:,:,[0,2]]) for key,m in items]
             medians = []
+            if planes is not None:
+                planes[label,name] = []
             for angle in (range(360) if angles is None else angles):
                 t = np.deg2rad(angle)
                 c,s = np.cos(t),np.sin(t)
@@ -56,6 +71,8 @@ def scan(root,data,*,angles=None,pitch_um=None):
                     raise ValueError("Unexpected owner")
                 if name=="workcell.glb" and not np.allclose(image,level,rtol=0,atol=1e-7):
                     raise ValueError("Source plane changed")
+                if planes is not None:
+                    planes[label,name].append(fit_plane(image,grid))
                 medians.append(float(np.median(image)*1000))
             heights[label][name] = medians
     source,decoded = (np.subtract(heights["cap"][k],heights["flange"][k])
@@ -70,7 +87,7 @@ def scan(root,data,*,angles=None,pitch_um=None):
                 step_change_um=changes.tolist())
 
 
-def refine(root,data,*,components=False):
+def refine(root,data,*,components=False,fit=False):
     raw = (data/"workcell-web-400-angle-scan.json").read_bytes()
     reference = json.loads(raw)
     peak = int(np.argmax(np.abs(reference["step_change_um"])))
@@ -78,7 +95,8 @@ def refine(root,data,*,components=False):
     rows = []
     for factor in (1,.5,2):
         pitch = reference["pitch_um"]*factor
-        hashes,target,values,heights = scan(root,data,angles=angles,pitch_um=pitch)
+        planes = {} if fit else None
+        hashes,target,values,heights = scan(root,data,angles=angles,pitch_um=pitch,planes=planes)
         if hashes!=reference["inputs"] or target!=reference["site"]:
             raise ValueError("Changed coarse scan inputs")
         if factor==1:
@@ -90,6 +108,14 @@ def refine(root,data,*,components=False):
             for label,pair in heights.items():
                 change = np.subtract(pair["decoded.glb"],pair["workcell.glb"])*1000
                 row[label+"_change_um"] = change.tolist()
+        if fit:
+            changes = {}
+            for label in heights:
+                source,decoded = (np.array(planes[label,name]) for name in ("workcell.glb","decoded.glb"))
+                changes[label] = (decoded[:,0]-source[:,0])*1000
+                row[label+"_max_tilt_deg"] = decoded[:,1].max()
+                row[label+"_max_rms_um"] = decoded[:,2].max()
+            row["plane_step_change_um"] = (changes["cap"]-changes["flange"]).tolist()
         rows.append(row)
     return dict(scan_sha256=hashlib.sha256(raw).hexdigest(),site=reference["site"],
                 n=reference["n"],angles_deg=angles.tolist(),rows=rows)
@@ -99,8 +125,12 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--refine",action="store_true",help="Resample the strongest recorded change at three footprint widths")
     parser.add_argument("--components",action="store_true",help="Include cap and flange changes in the refined scan")
+    parser.add_argument("--planes",action="store_true",help="Compare fitted planes with the refined median scan")
     args = parser.parse_args()
-    run = refine if args.refine or args.components else scan
-    print(json.dumps(run(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),
-                         **({"components":True} if args.components else {})),
-                     indent=2,allow_nan=False))
+    root = Path("artifacts/beta/complex-workcell-001")
+    data = Path("docs/physical_ai")
+    if args.refine or args.components or args.planes:
+        report = refine(root,data,components=args.components,fit=args.planes)
+    else:
+        report = scan(root,data)
+    print(json.dumps(report,indent=2,allow_nan=False))

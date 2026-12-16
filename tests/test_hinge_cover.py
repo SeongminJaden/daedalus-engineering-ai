@@ -3583,3 +3583,43 @@ def test_cap_and_flange_reconstruct_every_archived_step_change():
             peak = components["angles_deg"].index(314.35)
             assert abs(cap[peak]+281.836)<.001 and abs(flange[peak]-360.507)<.001
     assert components==report("refinement")
+
+
+def test_centered_plane_matches_general_least_squares():
+    from scripts.scan_step_angles import fit_plane
+
+    grid = (np.arange(8)-3.5)*.0001
+    x,z = np.meshgrid(grid,grid)
+    depth = .787+.2*x-.1*z+30*x*z
+    matrix = np.column_stack((np.ones(depth.size),x.ravel(),z.ravel()))
+    coeff = np.linalg.lstsq(matrix,depth.ravel(),rcond=None)[0]
+    rms = np.sqrt(np.mean((depth.ravel()-matrix@coeff)**2))*1e6
+    expected = coeff[0]*1000,np.degrees(np.arctan(np.linalg.norm(coeff[1:]))),rms
+    assert np.allclose(fit_plane(depth,grid),expected,rtol=0,atol=1e-8)
+    depth[1,1] = np.nan
+    with np.testing.assert_raises(ValueError):
+        fit_plane(depth,grid)
+
+
+def test_plane_fit_changes_314_degree_threshold_at_widest_footprint():
+    import json
+
+    def report(name):
+        return json.loads((REFERENCE.parent/f"workcell-web-400-angle-{name}.json").read_text())
+
+    planes,base = report("planes"),report("refinement")
+    for key in ("scan_sha256","site","n","angles_deg"):
+        assert planes[key]==base[key]
+    i = planes["angles_deg"].index(314)
+    assert len(planes["rows"])==3
+    for row,old in zip(planes["rows"],base["rows"],strict=True):
+        assert all(row[key]==old[key] for key in old)
+        fit = np.array(row["plane_step_change_um"])
+        assert fit.shape==(81,) and fit.min() < -600 and fit.max()<0
+        assert row["step_change_um"][i]<-600
+        assert (fit[i]>-600)==(row["pitch_um"]==1000)
+        assert 0<row["flange_max_tilt_deg"]<row["cap_max_tilt_deg"]<21
+        assert 0<row["flange_max_rms_um"]<row["cap_max_rms_um"]<54
+        if row["pitch_um"]==1000:
+            assert abs(fit[i]+593.729)<.001
+            assert abs(np.max(abs(fit-row["step_change_um"]))-43.875)<.001

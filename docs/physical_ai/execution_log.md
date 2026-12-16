@@ -15078,3 +15078,17 @@ fell 281.836 µm and the flange rose 360.507 µm. Next compare a local
 plane fit with the median to test sensitivity to facet slope.
 Chrome unavailable. Guide, replies and fixes unchecked. Last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Static load reserve and depth estimator sensitivity
+
+2026-12-16 KST. A 1 N reserve above 100 N reduces the selected pin
+support spacing from 149.9 to 149.4 ±0.05 mm with unchanged diameters.
+The 101 N static replay passes at both endpoints. Next evaluate
+whether stiffer supports can retain the original spacing at 101 N.
+
+The offline [job 400 plane fits](pai-2-compression.md#plane-fit-sensitivity)
+give 593.729 µm loss at 314° and 1 mm width versus 611.049 µm by
+median. Next quantify the angular range of threshold disagreement.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

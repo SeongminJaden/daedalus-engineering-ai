@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Plane fit sensitivity
+
+At 314° on `bushing-3-1`, a 1 mm square footprint gives a step loss
+of 611.049 µm by median depth and 593.729 µm by fitted center height.
+A 600 µm screening threshold therefore changes the classification
+at this angle. This threshold illustrates estimator sensitivity.
+It is not a specified part tolerance.
+
+| Width (mm) | Fitted loss at 314° (µm) | Largest fitted loss (µm) | Angle | Max absolute difference from median (µm) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.25 | 642.962 | 650.783 | 314.25° | 12.922 |
+| 0.50 | 627.291 | 638.057 | 314.40° | 24.633 |
+| 1.00 | 593.729 | 603.827 | 314.45° | 43.875 |
+
+Fit height as an affine function of horizontal position independently
+on each cap and flange footprint in the source and decoded meshes.
+On the complete symmetric grid the least-squares intercept equals
+the mean height. A planar slope alone gives the same median and mean.
+At 1 mm width, the largest decoded RMS residuals are 53.29 µm on
+the cap and 18.70 µm on the flange. The simulated depth samples thus
+depart from a single plane. The peak loss exceeds 600 µm at every
+width under both estimators, although the peak angles differ.
+
+Run `python -m scripts.scan_step_angles --planes` with the archived
+job 400 meshes to reproduce the [paired estimates](workcell-web-400-angle-planes.json).
+
 ### Cap and flange contributions
 
 At each [refined angle](#local-step-refinement), subtract the source

@@ -1621,3 +1621,30 @@ def test_integrated_extra_registration_budget_rounds_inward_and_replays():
             replay = drawing.check_collision_fit(path,design["nominal_housing_bore_mm"],design["nominal_pin_mm"],
                 clearance+reserve,mating_axis_pivot_x_mm=interface["limiting_pivots_mm"][0],**kwargs,**offsets)
             assert replay["passes"]== (not exceed)
+
+
+def test_requested_force_margin_reselects_spacing_and_replays_at_target():
+    from fractions import Fraction
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    def select(extra):
+        report = drawing.check_collision_fit(path,19.72,13.89,.08,mating_axis_pivot_x_mm=92,
+            housing_axis_tilt_deg=.0031,pin_axis_tilt_deg=.0031,diameter_pivot_tolerance_mm=1.35,
+            housing_diameter_tolerance_mm=.005,pin_diameter_tolerance_mm=.01,diameter_repair_step_mm=.001,
+            diameter_repair_reserve_mm=.005,pin_bending=(100,150,200),pin_bending_limits=(15,20.1133),
+            pin_span_drawing_mm=(.1,.05),pin_support_stiffness_n_mm=(100000,50000),pin_load_reserve_n=extra)
+        return report["diameter_fit"]["shop_repair"]["solid_pin_bending"]
+    result = select(1)
+    base,design = result["requested_reserve_design"],result["load_reserved_design"]
+    assert design["feasible"] and design["nominal_support_span_mm"]<base["nominal_support_span_mm"]
+    assert design["nominal_pin_mm"]==base["nominal_pin_mm"]
+    for row in design["spacing_replay"]:
+        for applied in (100,101):
+            forward = drawing._solid_pin_bending(design["nominal_pin_mm"],.01,applied,Fraction(str(row["installed_span_mm"])),
+                200,limits=(15,20.1133),support_stiffness_n_mm=(100000,50000))
+            assert forward["full_span_load_screen"]["passes"]
+    assert design["installed_static_load_capacity"]["remaining_load_n"]>=1
+    assert not design["next_spacing_at_qualification_load"]["passes"]
+    assert select(0)["load_reserved_design"]["nominal_support_span_mm"]==base["nominal_support_span_mm"]
+    assert not select(10000)["load_reserved_design"]["feasible"]
+    with pytest.raises(ValueError,match="Pin load reserve"):
+        select(-1)
