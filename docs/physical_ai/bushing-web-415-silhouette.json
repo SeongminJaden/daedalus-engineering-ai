@@ -1,0 +1,59 @@
+{
+  "source_sha256": "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c",
+  "views": 256,
+  "angle_step_deg": 0.703125,
+  "rows": [
+    {
+      "faces": 2304,
+      "glb_bytes": 47148,
+      "height_m": 0.749,
+      "peak_edge_um": 0.0,
+      "peak_width_loss_um": 0.0,
+      "peak_center_um": 0.0,
+      "width_loss_ge_one_pixel": {
+        "10": 0,
+        "25": 0,
+        "50": 0
+      }
+    },
+    {
+      "faces": 2304,
+      "glb_bytes": 47148,
+      "height_m": 0.77,
+      "peak_edge_um": 22.915359617716604,
+      "peak_width_loss_um": 45.791093729636486,
+      "peak_center_um": 0.042118289156860556,
+      "width_loss_ge_one_pixel": {
+        "10": 96,
+        "25": 32,
+        "50": 0
+      }
+    },
+    {
+      "faces": 2560,
+      "glb_bytes": 52268,
+      "height_m": 0.749,
+      "peak_edge_um": 0.0,
+      "peak_width_loss_um": 0.0,
+      "peak_center_um": 0.0,
+      "width_loss_ge_one_pixel": {
+        "10": 0,
+        "25": 0,
+        "50": 0
+      }
+    },
+    {
+      "faces": 2560,
+      "glb_bytes": 52268,
+      "height_m": 0.77,
+      "peak_edge_um": 0.0,
+      "peak_width_loss_um": 0.0,
+      "peak_center_um": 0.0,
+      "width_loss_ge_one_pixel": {
+        "10": 0,
+        "25": 0,
+        "50": 0
+      }
+    }
+  ]
+}

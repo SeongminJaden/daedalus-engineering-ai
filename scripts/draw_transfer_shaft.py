@@ -1938,7 +1938,11 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                     nearest_unknown = None
                 replacements.append(dict(failed_nominal_n_mm=failed_rating,
                     next_verified_nominal_n_mm=next_verified,
-                    nearest_intervening_unresolved_n_mm=nearest_unknown))
+                    nearest_intervening_unresolved_n_mm=nearest_unknown,
+                    verified_minus_failed_nominal_n_mm=(
+                        None if next_verified is None else next_verified - failed_rating),
+                    verified_minus_nearest_unresolved_nominal_n_mm=(
+                        None if next_verified is None or nearest_unknown is None else next_verified - nearest_unknown)))
             result["catalog"]["overload_selection"] = dict(grades,
                 lowest_verified_nominal_n_mm=min(grades["verified"],default=None),
                 replacements_for_failed_grades=replacements)

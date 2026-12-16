@@ -4883,6 +4883,19 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Side-view width
+
+Can a mesh that passes the pin and fixture checks still bias optical inspection? We intersected the job 415 source and two local GLB exports with horizontal planes through the flange (Y = 749 mm) and barrel (Y = 770 mm). For each of 256 orthographic views spaced 0.703125° over a half turn, we projected the section endpoints onto the horizontal image axis. The two extrema define the apparent width and midpoint.
+
+| Local GLB | File bytes | Peak barrel width loss | Views losing at least one pixel at 10 / 25 / 50 µm per pixel |
+|---|---:|---:|---:|
+| 2,304 triangles | 47,148 | 45.791 µm | 96 / 32 / 0 |
+| 2,560 triangles | 52,268 | 0 µm | 0 / 0 / 0 |
+
+The 2,304-triangle barrel midpoint moved by at most 0.043 µm. Its opposite edges moved inward, so center tracking alone missed the diameter error. Restoring both ends of the cylindrical wall cost 5,120 bytes. Both variants matched the flange scanline. For a 25 µm width tolerance on this grid, retain the barrel rings as well as the flange.
+
+Pixel equivalents use continuous projected widths. Raster sampling, optics, occlusion by other parts and chamfer scanlines remain untested. This offline simulation uses archived source geometry. Run `python -m scripts.check_bushing_silhouette` to reproduce the [measurements](bushing-web-415-silhouette.json).
+
 ### Flange-preserving GLB
 
 We exported the 2,304-triangle variant with vertex colors and mesh metadata, reloaded the GLB without mesh processing and repeated the contact and depth checks. The reference and reduced meshes used the same exporter. The original file occupied 62,468 bytes. The re-exported reference occupied 62,508 bytes and the reduced file 47,148 bytes, a 24.6% reduction. An earlier geometry-only export omitted vertex colors and was excluded from the comparison.

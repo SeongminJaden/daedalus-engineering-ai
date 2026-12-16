@@ -15404,3 +15404,11 @@ Chrome access was unavailable. WEB guide updates, issue replies and fixes remain
 The [offline GLB replay](pai-2-compression.md#flange-preserving-glb) retained vertex colors, matched 30 entry paths and 16 steps, and produced no interference in 256 orientations. The file was 24.6% smaller than the same-exporter baseline. Next, measure side-view silhouette changes at the reduced outer rings before extending the control to multiple workcell sites.
 
 Browser access remained unavailable. WEB guide, job list, replies and fixes were unverified. No new organizer email in the past day. Last observed 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Support stiffness differences and optical width
+
+2026-12-16 KST. At 101.027775 N, the static catalog example showed a 2,000 N/mm increase over the failed support before refinement and 1,000 N/mm after resolving the intermediate grade. The report leaves unavailable comparisons null. Transfer drawing and hinge suites passed (104 and 188 tests). Next, compare predicted deflection at the same load for the verified alternatives.
+
+Offline [side-view width](pai-2-compression.md#side-view-width) found a 45.791 µm peak width loss despite a midpoint shift below 0.043 µm. Preserving two barrel rings removed the sampled error at 5,120 additional bytes. Next, evaluate the remaining chamfer regions across the full side profile.
+
+Browser access unavailable. WEB guide, jobs and issue replies remain unverified. No organizer mail found in the past day. Last observed 13 pending reports and 43 credits. No upload, report or credit use.

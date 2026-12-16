@@ -4273,3 +4273,25 @@ def test_flange_preserving_glb_roundtrip():
         for key in ("glb_sha256","glb_bytes","baseline_bytes"):
             item["rows"][0].pop(key)
     assert report==saved
+
+
+def test_side_view_bushing_width_matches_direct_barrel_projection():
+    import json
+    from scripts.check_bushing_silhouette import compare
+
+    data = REFERENCE.parent
+    report = compare(data)
+    saved = json.loads((data/"bushing-web-415-silhouette.json").read_text())
+    assert report["views"]==256
+    flange,barrel,*restored = report["rows"]
+    assert [r["peak_edge_um"] for r in [flange,*restored]]==[0,0,0]
+    source = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    ring = source.vertices.reshape(128,12,3)[:,6,[0,2]]
+    angles = np.arange(256)*np.pi/256
+    projections = ring@np.array([np.cos(angles),np.sin(angles)])
+    loss = (np.ptp(projections,axis=0)-np.ptp(projections[::2],axis=0))*1e6
+    assert abs(barrel["peak_width_loss_um"]-loss.max())<1e-6
+    assert barrel["width_loss_ge_one_pixel"]=={"10":96,"25":32,"50":0}
+    for row,reference in zip(report["rows"],saved["rows"],strict=True):
+        for key in ("peak_edge_um","peak_center_um","peak_width_loss_um"):
+            assert abs(row[key]-reference[key])<1e-6

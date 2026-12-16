@@ -13,12 +13,14 @@ from scripts.measure_bushing_entry_depth import entry_bracket
 from scripts.scan_step_angles import measure_steps
 
 
-def selective_mesh(source,exterior,*,retain_flange=False):
+def selective_mesh(source,exterior,*,retain_flange=False,retain_barrel=False):
     """Stitch consecutive rings in angular order using the original seam."""
     full = list(range(128))
     if not exterior or exterior[0]!=0 or sorted(set(exterior))!=exterior or exterior[-1]>=128:
         raise ValueError("Expected increasing meridian indices starting at zero")
     fixed = (0,2,3,9,10,11) if retain_flange else (0,9,10,11)
+    if retain_barrel:
+        fixed += (6,7)
     rings = [full if i in fixed else exterior for i in range(12)]
     faces = []
     for k,first in enumerate(rings):

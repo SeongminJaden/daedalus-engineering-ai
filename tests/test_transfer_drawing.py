@@ -2022,8 +2022,16 @@ def test_unsorted_catalog_replacements_use_verified_overload_only():
     def recommendation(cat):
         return cat["overload_selection"]["replacements_for_failed_grades"][0]
     assert recommendation(shuffled) == dict(failed_nominal_n_mm=94000,next_verified_nominal_n_mm=96000,
-                                            nearest_intervening_unresolved_n_mm=95000)
+                                            nearest_intervening_unresolved_n_mm=95000,
+                                            verified_minus_failed_nominal_n_mm=2000,
+                                            verified_minus_nearest_unresolved_nominal_n_mm=1000)
     resolved = run([95000,96000,94000], 8)
     assert recommendation(resolved)["next_verified_nominal_n_mm"] == 95000
     assert recommendation(resolved)["nearest_intervening_unresolved_n_mm"] is None
-    assert recommendation(run([95000,94000],0))["next_verified_nominal_n_mm"] is None
+    assert recommendation(resolved)["verified_minus_failed_nominal_n_mm"] == 1000
+    assert recommendation(resolved)["verified_minus_nearest_unresolved_nominal_n_mm"] is None
+    missing = recommendation(run([95000,94000],0))
+    assert missing["nearest_intervening_unresolved_n_mm"] == 95000
+    assert missing["next_verified_nominal_n_mm"] is None
+    assert missing["verified_minus_failed_nominal_n_mm"] is None
+    assert missing["verified_minus_nearest_unresolved_nominal_n_mm"] is None
