@@ -4416,3 +4416,33 @@ def test_subpixel_coverage_fit_with_independent_box_integrals():
         if row["bits"]>=6:
             assert row["min_gap_um"]>.33
     assert any(r["bits"]==4 and r["interferences"]>0 for r in report["rows"])
+
+
+def test_camera_edge_budget_against_four_corner_sweep():
+    import json
+    from scripts.check_bushing_pixel_fit import compare,coverage_midpoints
+    from scripts.check_bushing_camera_fit import load_control
+    from scripts.check_bushing_silhouette import edges
+    from scripts.select_clearance_mesh import minimum_radius
+
+    data = REFERENCE.parent
+    report = compare(data,robust=True)
+    saved = json.loads((data/"bushing-web-415-edge-budget.json").read_text())
+    for row,ref in zip(report["rows"],saved["rows"],strict=True):
+        assert abs(row["contact_um"]-ref["contact_um"])<1e-6
+        assert row["vulnerable_at_one_um"]==ref["vulnerable_at_one_um"]
+    worst = min(report["rows"],key=lambda r:r["contact_um"])
+    assert (worst["model"],worst["band"],worst["pitch_um"])==("reduced","shoulder_bevel",50)
+    assert worst["vulnerable_at_one_um"]==1984
+    _,plan,source,part,_ = load_control(data)
+    a,b,c,_ = worst["indices"]
+    angles = np.array([a*180/256,a*180/256+90])
+    y = plan["rows"][0]["bands"]["shoulder_bevel"]["height_m"]
+    measured = coverage_midpoints(edges(part,y,angles),50,6)[[0,1],[b,c]]
+    bias = measured-edges(source,y,angles).mean(axis=1)
+    basis = np.column_stack((np.cos(np.deg2rad(angles)),np.sin(np.deg2rad(angles))))
+    triangles = (part.triangles[:,:,[0,2]]-[.8,-.55])*1e6
+    def corner_gap(e):
+        return min(minimum_radius(triangles-np.linalg.solve(basis,bias+[x,z]))-9980
+                   for x in (-e,e) for z in (-e,e))
+    assert corner_gap(.234)>0>corner_gap(.235)

@@ -15452,3 +15452,11 @@ WEB listed 19 jobs and 43 credits. All 13 issue rows remained New without replie
 [Offline subpixel alignment](pai-2-compression.md#subpixel-alignment) eliminated sampled interference at six coverage bits but retained just 0.332 µm minimum clearance. Next, test sensitivity to edge measurement error at fixed registration phases.
 
 WEB listed 19 jobs and 43 credits. All 13 issue rows remained New without replies. The first optimizer release entry remained 2.0.16. No upload, report or credit use.
+
+### Rounded pin fit and bounded edge error
+
+2026-12-16 KST. With the 96,000 N/mm support the rounded 13.877 mm pin passes the static overload search over ±10 mm at both installed spans. At the two pivot limits the reserved pin clearance falls short by 0.316 and 0.170 µm. Reject the combined design. Next, determine the mating change needed to retain the requested clearance reserve. Transfer and hinge suites passed (106 and 194 tests).
+
+The [offline edge sensitivity check](pai-2-compression.md#edge-error-tolerance) found a minimum shoulder contact threshold of 0.235 µm at 50 µm/pixel versus 11.638 µm on the barrel. Next, assess whether the barrel remains visible in the assembled workcell before using it for alignment.
+
+WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.

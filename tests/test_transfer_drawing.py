@@ -2081,3 +2081,16 @@ def test_stress_limited_overload_witness_without_stiffer_replacement():
         assert witness["bending_stress_limit_mpa"] == 14.47
         assert site["local_bending_stress_margin_mpa"] == pytest.approx(14.47-expected,abs=1e-12)
     assert len(catalog["overload_selection"]["failed"]) == 2
+
+
+def test_rounded_stress_repair_can_lose_reserved_pin_clearance():
+    from fractions import Fraction as F
+    args = (13.876055916407132,13.89,F(".001"),.01)
+    def replay(margins):
+        return drawing._rounded_pin_replay(*args,margins,F(1),.005,[91,93],F("101.027775"),
+            200,(14.47,25),[F("149.85"),F("149.95")],10,(95000,89300))
+    failed = replay([F("-.002"),F("-.001")])
+    assert failed["nominal_diameter_mm"] == 13.877 and failed["structural_status"] == "verified"
+    assert min(failed["pin_clearance_margins_mm"]) == pytest.approx(-.0005)
+    assert not failed["verified"]
+    assert replay([F(0),F(0)])["verified"]

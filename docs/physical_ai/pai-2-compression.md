@@ -4883,6 +4883,21 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Edge error tolerance
+
+How much additional error can each reconstructed edge tolerate? In the six-bit model, allow each edge to move independently by up to e in either direction. The midpoint of each camera can then move by the same amount. For a bore facet with outward unit normal n and camera axes u and v, the worst loss of clearance is e times (|n·u| + |n·v|). Dividing each remaining facet gap by this coefficient and taking the minimum gives first contact across the sampled orientations and pixel phases.
+
+| Pitch (µm/pixel) | Shoulder contact (µm) | Top bevel contact (µm) | Barrel contact (µm) |
+|---:|---:|---:|---:|
+| 5 | 0.520 | 1.666 | 11.958 |
+| 10 | 0.478 | 1.627 | 11.923 |
+| 25 | 0.417 | 1.529 | 11.812 |
+| 50 | 0.235 | 1.324 | 11.638 |
+
+The table describes the 2,820-face local control. At each pitch, a 1 µm per-edge bound admitted an interfering combination in 1,984 of 8,192 shoulder cases and none on the other two lines. These are worst-case possibilities. The model assigns no error probabilities. The barrel offers the largest alignment margin on this grid.
+
+Run `python -m scripts.check_bushing_pixel_fit --robust` for the [source and reduced results](bushing-web-415-edge-budget.json). A full triangle replay brackets each predicted contact at ±0.001 µm. The regression enumerates all four midpoint error corners at the tightest case. No physical sensor data entered the calculation.
+
 ### Subpixel alignment
 
 Can the two cameras recover clearance by estimating edges inside pixels? We retained the binary experiment's 128 view pairs and eight independent grid phases per camera. At each silhouette boundary we integrated the fraction of a horizontal pixel interval inside the silhouette, rounded the result to the nearest of 2^b equally spaced levels including zero and one, then inverted the fractional coverage to estimate the edge coordinate. The two reconstructed edges define the midpoint.

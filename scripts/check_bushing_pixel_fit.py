@@ -34,7 +34,24 @@ def coverage_midpoints(bounds,pitch,bits):
     return (reconstructed.mean(axis=1)+phase-.5)*pitch
 
 
-def compare(data,*,coverage=False):
+def edge_budget(shift,u,v,normals,distance,triangles):
+    # Independent edge errors of ±e permit the same interval for each midpoint.
+    # Each half-plane loses at most e*(|n.u|+|n.v|), attained at a box corner.
+    pu,pv = u@normals.T,v@normals.T
+    remaining = distance-shift@normals.T-9980
+    budget = remaining/(abs(pu)+abs(pv))
+    a,b,c,k = map(int,np.unravel_index(budget.argmin(),budget.shape))
+    limit = float(budget[a,b,c,k])
+    direction = np.sign(pu[a,0,0,k])*u[a,0,0]+np.sign(pv[a,0,0,k])*v[a,0,0]
+    def gap(error):
+        return minimum_radius(triangles-shift[a,b,c]-error*direction)-9980
+    if limit<=0 or not gap(limit-.001)>0>gap(limit+.001):
+        raise ValueError("Contact threshold failed triangle replay")
+    return dict(contact_um=limit,indices=[a,b,c,k],direction_xz=direction.tolist(),
+                vulnerable_at_one_um=int((budget.min(axis=-1)<1).sum()))
+
+
+def compare(data,*,coverage=False,robust=False):
     raw,plan,source,part,blob = load_control(data)
     axis = np.array([.8,-.55])
     triangles = (part.triangles[:,:,[0,2]]-axis)*1e6
@@ -53,8 +70,9 @@ def compare(data,*,coverage=False):
         height = plan["rows"][0]["bands"][name]["height_m"]
         original = edges(source,height,angles)
         for label,bounds in (("source",original),("reduced",edges(part,height,angles))):
-            for pitch,bits in product((5,10,25,50),(2,4,6,8) if coverage else (0,)):
-                estimate = coverage_midpoints(bounds,pitch,bits) if coverage else midpoints(bounds,pitch)
+            depths = (6,) if robust else ((2,4,6,8) if coverage else (0,))
+            for pitch,bits in product((5,10,25,50),depths):
+                estimate = coverage_midpoints(bounds,pitch,bits) if bits else midpoints(bounds,pitch)
                 bias = estimate-original.mean(axis=1)[:,None]
                 shift = u*bias[:128,:,None,None]+v*bias[128:,None,:,None]
                 gaps = (distance-shift@normals.T).min(axis=-1)-9980
@@ -64,7 +82,9 @@ def compare(data,*,coverage=False):
                     raise ValueError("Bore support and triangle projection disagree")
                 rows.append(dict(band=name,model=label,pitch_um=pitch,min_gap_um=float(gaps[index]),
                                  interferences=int((gaps<0).sum()),worst_indices=list(map(int,index))))
-                if coverage:
+                if robust:
+                    rows[-1].update(edge_budget(shift,u,v,normals,distance,triangles))
+                if bits:
                     rows[-1]["bits"] = bits
     return dict(plan_sha256=hashlib.sha256(raw).hexdigest(),glb_sha256=hashlib.sha256(blob).hexdigest(),
                 views=128,phases_per_camera=8,rows=rows)
@@ -72,5 +92,7 @@ def compare(data,*,coverage=False):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--coverage",action="store_true")
-    print(json.dumps(compare(Path("docs/physical_ai"),coverage=parser.parse_args().coverage),indent=2,allow_nan=False))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--coverage",action="store_true")
+    mode.add_argument("--robust",action="store_true",help="Bound additive edge errors at six coverage bits")
+    print(json.dumps(compare(Path("docs/physical_ai"),**vars(parser.parse_args())),indent=2,allow_nan=False))

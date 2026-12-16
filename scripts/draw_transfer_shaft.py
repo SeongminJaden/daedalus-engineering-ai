@@ -1775,6 +1775,26 @@ def _overload_screen(reference,factor,bounds):
                 required_load_exact_n=str(demand),required_load_rounded_up_n=rounded)
 
 
+def _rounded_pin_replay(minimum,original,step,ptol,end_margins,cos_pin,reserve,pivots,
+                        load,young,limits,spans,search_range,supports):
+    """Replay a larger drawing pin on the original shop grid at unchanged support settings."""
+    from fractions import Fraction
+    origin = Fraction(str(original))
+    index = math.ceil((Fraction(minimum)-origin)/step)
+    diameter = float(origin+index*step)
+    change = (Fraction(diameter)-Fraction(original))/(2*cos_pin)
+    margins = [r-change-Fraction(reserve) for r in end_margins]
+    rows = [_pin_load_position_search(diameter,ptol,load,young,limits,span,search_range,supports)
+            for span in spans]
+    states = [row["status"] for row in rows]
+    structural = ("failed" if "witnessed_violation" in states else "verified"
+                  if all(state=="bounded_pass" for state in states) else "unresolved")
+    return dict(nominal_diameter_mm=diameter,structural_status=structural,
+                installed_span_checks=[dict(span_mm=float(span),status=state) for span,state in zip(spans,states)],
+                pivot_endpoints_mm=list(map(float,pivots)),pin_clearance_margins_mm=list(map(float,margins)),
+                pin_clearance_passes=min(margins)>=0,verified=structural=="verified" and min(margins)>=0)
+
+
 def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,tolerance,supports,shortfall=None,catalog=None,left_shortfall=None,load_offsets=None,search_range=None,refine_budget=0,shared_budget=None,range_margin_um=None,width_target=None,overload_factor=None):
     from fractions import Fraction
     ends = (nominal-tolerance,nominal+tolerance)
@@ -1985,7 +2005,7 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                     def undersized(diameter):
                         actual = Fraction(diameter)-Fraction(ptol)
                         return actual<=0 or Fraction(math.pi)*Fraction(limits[0])*actual**3 < 32*moment
-                    sizing = dict(minimum_nominal_mm=None,diameter_tolerance_mm=ptol,replay=None)
+                    sizing = dict(minimum_nominal_mm=None,diameter_tolerance_mm=float(ptol),replay=None)
                     if not undersized(sys.float_info.max):
                         previous, nominal_d = _last_passing_float(undersized,sys.float_info.max)
                         trial = _offset_pin_screen(nominal_d,ptol,overload_demand,young,(limits[0],adjusted_limit),
@@ -2689,6 +2709,19 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                         baseline["nominal_pin_mm"],ptol,bending["load_reserved_design"]["qualification_load_n"],
                                         pin_bending[2],pin_bending_limits,nominal,Fraction(str(pin_span_drawing_mm[1])),
                                         pin_support_stiffness_n_mm,pin_right_support_shortfall,pin_right_support_catalog,pin_left_support_shortfall,pin_load_offsets_mm,pin_load_search_mm,pin_load_refinements,pin_shared_refinements,pin_range_margin_um,pin_capacity_width_n,pin_overload_factor)
+                                    cat = bending["load_reserved_right_support_design"].get("catalog",{})
+                                    for repair in cat.get("overload_selection",{}).get("replacements_for_failed_grades",[]):
+                                        witness = repair["failed_grade_witness_comparison"]
+                                        sizing = witness.get("local_stress_diameter_sizing",{})
+                                        if sizing.get("minimum_nominal_mm") is not None:
+                                            support = Fraction(repair["failed_nominal_n_mm"])*(1-Fraction(str(pin_right_support_shortfall or 0)))
+                                            left = Fraction(pin_support_stiffness_n_mm[0])*(1-Fraction(str(pin_left_support_shortfall or 0)))
+                                            tol = Fraction(str(pin_span_drawing_mm[1]))
+                                            sizing["shop_grid_replay"] = _rounded_pin_replay(
+                                                sizing["minimum_nominal_mm"],pin_diameter_mm,step,ptol,end_margins["pin"],
+                                                cos_pin,diameter_repair_reserve_mm,endpoints,Fraction(witness["load_exact_n"]),
+                                                pin_bending[2],(pin_bending_limits[0],Fraction(pin_bending_limits[1])-Fraction(pin_range_margin_um or 0)),
+                                                (nominal-tol,nominal+tol),pin_load_search_mm,(left,support))
                                 else:
                                     bending["load_reserved_right_support_design"] = dict(
                                         feasible=False,status="no_baseline_design",rejection_reasons=baseline["rejection_reasons"])
