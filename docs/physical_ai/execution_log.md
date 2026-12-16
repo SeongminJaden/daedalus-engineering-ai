@@ -15296,3 +15296,18 @@ the same local and WEB outputs to evaluate the design trade-off.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Continuous load bounds and joint geometry checks
+
+2026-12-16 KST. At 0.01 µm reserve the 95,000 N/mm grade brackets
+static capacity between 101.027387 and 101.028011 N across the
+searched load positions at both installed span endpoints. Next
+tighten load bounds where they straddle a required load.
+
+The offline [step and bore comparison](pai-2-compression.md#step-and-bore-fit)
+shows interference at 814 profile faces despite zero sampled step error.
+The first clear profile in the sweep has 1,534 faces. Next check how
+much transverse pin misalignment that profile tolerates.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

@@ -1884,3 +1884,18 @@ def test_requested_displacement_margin_changes_verified_grade_and_rounds_inward(
     assert bounds["lower_bound_um"]>=.01
     with pytest.raises(ValueError,match="range margin"):
         drawing._installed_right_support_sizing(*args,**kwargs,range_margin_um=21)
+
+
+def test_continuous_load_capacity_bounds_replay_lower_and_violate_above_upper():
+    from fractions import Fraction as F
+    end,pin,supports = F("149.95"),13.876,(95000,90250)
+    for limits,criterion in (((15,F(20.10971)-F(.01)),"displacement"),((1,100),"stress")):
+        result = drawing._pin_load_position_search(pin,.01,101,200,limits,end,10,supports)
+        bound = result["capacity_bounds"]
+        assert bound["safe_load_n"]<=bound["upper_load_n"] and bound["upper_constraint"]==criterion
+        for position in (-10,-5,0,bound["upper_witness_offset_mm"],5,10):
+            assert drawing._offset_pin_screen(pin,.01,bound["safe_load_n"],200,limits,end,position,supports)["passes"]
+        above = math.nextafter(bound["upper_load_n"],math.inf)
+        assert not drawing._offset_pin_screen(pin,.01,above,200,limits,end,bound["upper_witness_offset_mm"],supports)["passes"]
+    zero = drawing._pin_load_position_search(pin,.01,0,200,(15,20),end,10,supports)
+    assert zero["capacity_bounds"]["safe_load_n"]>0

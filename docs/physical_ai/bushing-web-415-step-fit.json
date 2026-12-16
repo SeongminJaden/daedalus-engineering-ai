@@ -1,0 +1,310 @@
+{
+  "source_sha256": "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c",
+  "fast_simplification": "0.1.12",
+  "samples": [
+    {
+      "method": "profile",
+      "requested": 814,
+      "actual": 814,
+      "watertight": true,
+      "peak_deg": 0.0,
+      "above_5_deg": 0,
+      "step_change_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "method": "quadric",
+      "requested": 814,
+      "actual": 1126,
+      "watertight": true,
+      "peak_deg": 25.340405894924807,
+      "above_5_deg": 16,
+      "step_change_um": [
+        2384.2455007891203,
+        1658.5012585439927,
+        1604.8580170928517,
+        1770.9053261455665,
+        2362.312118940622,
+        1621.5446740418429,
+        1822.2498955118454,
+        1637.3854183542562,
+        1647.6979548813233,
+        1850.9273543727431,
+        993.7050407555716,
+        1649.9353089607212,
+        993.4624134862133,
+        1167.2382637548253,
+        1431.3299875545908,
+        2138.620721948314
+      ]
+    },
+    {
+      "method": "profile",
+      "requested": 2638,
+      "actual": 2638,
+      "watertight": true,
+      "peak_deg": 0.0,
+      "above_5_deg": 0,
+      "step_change_um": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "method": "quadric",
+      "requested": 2638,
+      "actual": 2638,
+      "watertight": true,
+      "peak_deg": 4.3852277557441494e-05,
+      "above_5_deg": 0,
+      "step_change_um": [
+        -0.002986065624099865,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0029566117518697865,
+        -0.003003406845891732,
+        -0.002995972522512602,
+        -0.0029493596684915246,
+        -0.0029669996592929238,
+        -0.0029838855652997154
+      ]
+    }
+  ],
+  "paired_sha256": "2d4cb7a05a81e259c0d4a769eaa94137ccefe42f1aeb1a21b23066107a3337fc",
+  "site": "bushing-3-0",
+  "angles_deg": [
+    0.0,
+    22.5,
+    45.0,
+    67.5,
+    90.0,
+    112.5,
+    135.0,
+    157.5,
+    180.0,
+    202.5,
+    225.0,
+    247.5,
+    270.0,
+    292.5,
+    315.0,
+    337.5
+  ],
+  "depth_sha256": "56fcd57565128aa9517953255eb2a250fc87b53c215158c04a4c1908fe24b942",
+  "pin_diameter_mm": 19.96,
+  "max_error_um": 200,
+  "profile_sweep": [
+    {
+      "sectors": 34,
+      "clearance_um": -28.17478612277391
+    },
+    {
+      "sectors": 35,
+      "clearance_um": -28.184977171338943
+    },
+    {
+      "sectors": 36,
+      "clearance_um": -28.172051873236015
+    },
+    {
+      "sectors": 37,
+      "clearance_um": -28.176243994289862
+    },
+    {
+      "sectors": 38,
+      "clearance_um": -28.174089615673026
+    },
+    {
+      "sectors": 39,
+      "clearance_um": -28.17478612277391
+    },
+    {
+      "sectors": 40,
+      "clearance_um": -28.159770899936376
+    },
+    {
+      "sectors": 41,
+      "clearance_um": -28.16625913992965
+    },
+    {
+      "sectors": 42,
+      "clearance_um": -28.159770899936376
+    },
+    {
+      "sectors": 43,
+      "clearance_um": -7.1260045531182925
+    },
+    {
+      "sectors": 44,
+      "clearance_um": -7.1260045531182925
+    },
+    {
+      "sectors": 45,
+      "clearance_um": -7.1260045531182925
+    },
+    {
+      "sectors": 46,
+      "clearance_um": -7.120146340175992
+    },
+    {
+      "sectors": 47,
+      "clearance_um": -7.125064036102913
+    },
+    {
+      "sectors": 48,
+      "clearance_um": -7.1260045531182925
+    },
+    {
+      "sectors": 49,
+      "clearance_um": -7.1260045531182925
+    },
+    {
+      "sectors": 50,
+      "clearance_um": -7.120146340175992
+    },
+    {
+      "sectors": 51,
+      "clearance_um": -7.11811350798186
+    },
+    {
+      "sectors": 52,
+      "clearance_um": -7.1260045531182925
+    },
+    {
+      "sectors": 53,
+      "clearance_um": -7.120146340175992
+    },
+    {
+      "sectors": 54,
+      "clearance_um": -7.1260045531182925
+    },
+    {
+      "sectors": 55,
+      "clearance_um": -7.11811350798186
+    },
+    {
+      "sectors": 56,
+      "clearance_um": -7.121900391485525
+    },
+    {
+      "sectors": 57,
+      "clearance_um": -7.125064036102913
+    },
+    {
+      "sectors": 58,
+      "clearance_um": -7.120146340175992
+    },
+    {
+      "sectors": 59,
+      "clearance_um": -7.1260045531182925
+    },
+    {
+      "sectors": 60,
+      "clearance_um": -7.121900391485525
+    },
+    {
+      "sectors": 61,
+      "clearance_um": -7.11811350798186
+    },
+    {
+      "sectors": 62,
+      "clearance_um": -7.120146340175992
+    },
+    {
+      "sectors": 63,
+      "clearance_um": -7.11811350798186
+    },
+    {
+      "sectors": 64,
+      "clearance_um": 7.9282209626772016
+    }
+  ],
+  "comparison": [
+    {
+      "mesh": "job_400",
+      "triangles": 814,
+      "clearance_um": -245.22322010941087,
+      "max_abs_step_error_um": 340.0319972259922,
+      "passes": false
+    },
+    {
+      "mesh": "job_415",
+      "triangles": 2638,
+      "clearance_um": -24.078171111884927,
+      "max_abs_step_error_um": 64.89918746569856,
+      "passes": false
+    },
+    {
+      "mesh": "profile",
+      "triangles": 814,
+      "clearance_um": -28.17478612277391,
+      "max_abs_step_error_um": 0.0,
+      "passes": false
+    },
+    {
+      "mesh": "quadric",
+      "triangles": 1126,
+      "clearance_um": 16.957879140001353,
+      "max_abs_step_error_um": 2384.2455007891203,
+      "passes": false
+    },
+    {
+      "mesh": "profile",
+      "triangles": 2638,
+      "clearance_um": 7.927729102304326,
+      "max_abs_step_error_um": 0.0,
+      "passes": true
+    },
+    {
+      "mesh": "quadric",
+      "triangles": 2638,
+      "clearance_um": 16.957879140001353,
+      "max_abs_step_error_um": 0.003003406845891732,
+      "passes": true
+    },
+    {
+      "mesh": "first_clear_profile",
+      "triangles": 1534,
+      "clearance_um": 7.9282209626772016,
+      "max_abs_step_error_um": 0.0,
+      "passes": true
+    }
+  ]
+}

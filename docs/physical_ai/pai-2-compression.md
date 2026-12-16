@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Step and bore fit
+
+Require positive radial clearance for a 19.96 mm cylindrical pin
+through the entire bore at the source axis, and at most 200 µm
+absolute step change at each of the [sixteen inspection angles](#step-height-at-matched-counts).
+The step limit is illustrative. The bore check takes the distance
+from the axis to the nearest filled triangle projected onto XZ.
+
+| Mesh | Faces | Clearance (µm) | Largest absolute step error (µm) | Both pass |
+| --- | ---: | ---: | ---: | --- |
+| WEB 400 | 814 | −245.223 | 340.032 | No |
+| WEB 415 | 2,638 | −24.078 | 64.899 | No |
+| Local profile | 814 | −28.175 | 0 | No |
+| Local quadric | 1,126 | +16.958 | 2,384.246 | No |
+| Local profile | 1,534 | +7.928 | 0 | Yes |
+| Local profile | 2,638 | +7.928 | 0 | Yes |
+| Local quadric | 2,638 | +16.958 | 0.003 | Yes |
+
+Starting at 34 meridians, increase the profile count by one until
+the pin clears. The 63-meridian profile still has 7.118 µm interference.
+At 64 meridians, every second source meridian is retained. The resulting
+1,534 faces pass both checks. This is the first passing count in this
+construction from 34 onward. The calculation assumes a concentric rigid
+pin and excludes manufacturing tolerances, friction and deformation.
+
+Run `python -m scripts.compare_bushing_triangle_counts docs/physical_ai/isolated-bushing-415-source.glb --fit`
+with `fast-simplification==0.1.12` to reproduce the [sweep and comparison](bushing-web-415-step-fit.json).
+
 ### Step height at matched counts
 
 Apply the [paired inspection](#isolated-step-control) to the same

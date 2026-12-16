@@ -1573,7 +1573,7 @@ def _offset_pin_screen(pin,ptol,load,young,limits,span,offset,supports,*,bound=F
     stress = force*a*b/length*diameter/(2*inertia)
     limit = Fraction(limits[1])/1000
     candidates = []
-    upper = Fraction(0)
+    upper = lower = Fraction(0)
     passes = True
     # Parameter u runs from either support toward the load as a fraction of span.
     # Each side has displacement near + linear*u - cubic*u**3.
@@ -1586,6 +1586,7 @@ def _offset_pin_screen(pin,ptol,load,young,limits,span,offset,supports,*,bound=F
             candidates.append((float(value),float(u if from_left else 1-u)))
             if bound:
                 upper = max(upper,value)
+                lower = max(lower,value)
             passes &= value<=limit
         if cubic and 0<linear<3*cubic*extent**2:
             square = linear/(3*cubic)
@@ -1594,6 +1595,7 @@ def _offset_pin_screen(pin,ptol,load,young,limits,span,offset,supports,*,bound=F
             candidates.append((float(near)+math.sqrt(float(extra_squared)),u if from_left else 1-u))
             if bound:
                 upper = max(upper,near+Fraction(_speed_bound(extra_squared,lower=True)))
+                lower = max(lower,near+Fraction(_speed_bound(extra_squared,lower=False)))
             passes &= limit>=near and (limit-near)**2>=extra_squared
     peak,position = max(candidates,key=lambda point:point[0])
     result = dict(load_offset_mm=offset,installed_span_mm=float(length),load_position_from_left_mm=float(a),
@@ -1602,7 +1604,7 @@ def _offset_pin_screen(pin,ptol,load,young,limits,span,offset,supports,*,bound=F
                 stress_passes=stress<=Fraction(limits[0]),displacement_passes=passes,
                 passes=passes and stress<=Fraction(limits[0]))
     if bound:
-        result["upper_um"] = upper*1000
+        result.update(upper_um=upper*1000,lower_um=lower*1000)
     return result
 
 
@@ -1671,10 +1673,28 @@ def _pin_load_position_search(pin,ptol,force,young,limits,span,half_range,suppor
             rounded = math.nextafter(rounded,0.)
         certified = dict(lower_bound_um=rounded,interval_mm=[float(left),float(right)],
                          interpolation_allowance_um=float(error))
+    if force:
+        upper_peak = max(sample["upper_um"] for sample in samples)+error_um
+        if certified is not None:
+            upper_peak = min(upper_peak,Fraction(limits[1])-Fraction(certified["lower_bound_um"]))
+        trial = evaluate(witness["load_offset_mm"],limits,bound=True)
+        observed = max([*samples,trial],key=lambda row:row["lower_um"])
+        allowable_stress = Fraction(limits[0])*8*inertia/(span*(Fraction(pin)-Fraction(ptol)))
+        displacement_limit = Fraction(limits[1])*Fraction(force)
+        low = min(allowable_stress,displacement_limit/upper_peak)
+        high = min(allowable_stress,displacement_limit/observed["lower_um"])
+        safe,ceiling = float(low),float(high)
+        capacity = dict(
+            safe_load_n=math.nextafter(safe,0.) if Fraction(safe)>low else safe,
+            upper_load_n=math.nextafter(ceiling,math.inf) if Fraction(ceiling)<high else ceiling,
+            upper_constraint="stress" if high==allowable_stress else "displacement",
+            upper_witness_offset_mm=0. if high==allowable_stress else float(observed["load_offset_mm"]))
+    else:
+        capacity = _pin_load_position_search(pin,ptol,1,young,limits,span,half_range,supports)["capacity_bounds"]
     position = float(witness["load_offset_mm"])
     return dict(installed_span_mm=float(span),offset_range_mm=[-half_range,half_range],grid_intervals=cells,
                 interpolation_allowance_um=float(error_um),estimated_critical_offset_mm=position,
-                certified_displacement_margin=certified,witness=dict(witness,load_offset_mm=position),refinement_budget=refine_budget,
+                capacity_bounds=capacity,certified_displacement_margin=certified,witness=dict(witness,load_offset_mm=position),refinement_budget=refine_budget,
                 bisections_used=used,unresolved_intervals=len(pending),
                 status="witnessed_violation" if not witness["passes"] else "inconclusive" if pending else "bounded_pass")
 
@@ -1760,6 +1780,13 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                                 break
                 have_verified |= all(item["status"]=="bounded_pass" for item in searches)
                 options[-1]["load_position_search"] = searches
+                lower_end = min(searches,key=lambda end:end["capacity_bounds"]["safe_load_n"])
+                upper_end = min(searches,key=lambda end:end["capacity_bounds"]["upper_load_n"])
+                options[-1]["range_capacity_bounds"] = dict(
+                    safe_load_n=lower_end["capacity_bounds"]["safe_load_n"],safe_limiting_span_mm=lower_end["installed_span_mm"],
+                    upper_load_n=upper_end["capacity_bounds"]["upper_load_n"],upper_limiting_span_mm=upper_end["installed_span_mm"],
+                    upper_constraint=upper_end["capacity_bounds"]["upper_constraint"],
+                    upper_witness_offset_mm=upper_end["capacity_bounds"]["upper_witness_offset_mm"])
                 options[-1]["certified_range_displacement_margin"] = None
                 if all(item["status"]=="bounded_pass" for item in searches):
                     worst = min(searches,key=lambda item:item["certified_displacement_margin"]["lower_bound_um"])

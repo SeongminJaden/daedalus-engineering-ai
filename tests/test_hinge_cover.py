@@ -4047,3 +4047,41 @@ def test_bushing_triangle_controls_replay_profile_steps_and_keep_quadric_count()
         else:
             assert row["actual"]==2638 and np.max(abs(values))<.004
     assert report==json.loads((data/"bushing-web-415-count-controls.json").read_text())
+
+
+def test_step_and_full_depth_fit_require_different_geometry():
+    import hashlib
+    import json
+    from scripts.compare_bushing_triangle_counts import preserve_profile
+    from scripts.select_clearance_mesh import minimum_radius
+    from scripts.scan_step_angles import measure_steps
+
+    data = REFERENCE.parent
+    report = json.loads((data/"bushing-web-415-step-fit.json").read_text())
+    raw = (data/"bushing-web-415-full-depth.json").read_bytes()
+    assert report.pop("depth_sha256")==hashlib.sha256(raw).hexdigest()
+    depth = json.loads(raw)
+    assert report.pop("pin_diameter_mm")==19.96 and report.pop("max_error_um")==200
+    rows = report.pop("comparison")
+    assert [r["passes"] for r in rows]==[False,False,False,False,True,True,True]
+    for r in rows:
+        assert r["passes"]==(r["clearance_um"]>0 and r["max_abs_step_error_um"]<=200)
+    for r in rows[:2]:
+        assert r["clearance_um"]==depth["results"][r["mesh"]]["full_depth_fixed_radial_clearance_um"]
+    mesh = trimesh.load_scene(data/"isolated-bushing-415-source.glb",process=False).to_mesh()
+    sweep = report.pop("profile_sweep")
+    assert [r["sectors"] for r in sweep]==list(range(34,65))
+    for row in sweep:
+        part = preserve_profile(mesh,24*row["sectors"]-2)
+        gap = (minimum_radius(part.triangles[:,:,[0,2]]-depth["axis_xz_m"])*1000-9.98)*1000
+        assert abs(gap-row["clearance_um"])<1e-6 and (gap>0)==(row["sectors"]==64)
+    assert rows[-1]["triangles"]==len(part.faces)==1534
+    def ref(key):
+        return json.loads((data/f"workcell-web-400-{key}.json").read_text())
+    centers = {r["site"]:np.array(r["source_center_xz_m"]) for r in ref("rim-sites")["rows"]}
+    site = report["site"]
+    changes,_ = measure_steps({"workcell.glb":[(site,mesh)],"decoded.glb":[(site,part)]},
+                              site,centers,ref("cap-registration"),ref("flange-registration"),
+                              .0005,256,report["angles_deg"])
+    assert max(abs(changes))==rows[-1]["max_abs_step_error_um"]==0
+    assert report==json.loads((data/"bushing-web-415-step-counts.json").read_text())
