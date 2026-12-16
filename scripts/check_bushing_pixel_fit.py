@@ -1,6 +1,8 @@
 """Quantize two calibrated silhouette scanlines at independent pixel phases."""
+import argparse
 import hashlib
 import json
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -18,7 +20,21 @@ def midpoints(bounds,pitch):
     return ((lo+hi)/2+phase)*pitch
 
 
-def compare(data):
+def coverage_midpoints(bounds,pitch,bits):
+    """Invert linear edge-pixel coverage for two separated edges."""
+    phase = (np.arange(8)+.5)/8
+    levels = 2**bits-1
+    # Pixel boundaries lie half a pitch before each pixel center.
+    x = bounds[:,:,None]/pitch-phase+.5
+    left = np.floor(x)
+    fraction = x-left
+    coverage = np.stack((1-fraction[:,0],fraction[:,1]),axis=1)
+    measured = np.rint(coverage*levels)/levels
+    reconstructed = left+np.stack((1-measured[:,0],measured[:,1]),axis=1)
+    return (reconstructed.mean(axis=1)+phase-.5)*pitch
+
+
+def compare(data,*,coverage=False):
     raw,plan,source,part,blob = load_control(data)
     axis = np.array([.8,-.55])
     triangles = (part.triangles[:,:,[0,2]]-axis)*1e6
@@ -37,8 +53,9 @@ def compare(data):
         height = plan["rows"][0]["bands"][name]["height_m"]
         original = edges(source,height,angles)
         for label,bounds in (("source",original),("reduced",edges(part,height,angles))):
-            for pitch in (5,10,25,50):
-                bias = midpoints(bounds,pitch)-original.mean(axis=1)[:,None]
+            for pitch,bits in product((5,10,25,50),(2,4,6,8) if coverage else (0,)):
+                estimate = coverage_midpoints(bounds,pitch,bits) if coverage else midpoints(bounds,pitch)
+                bias = estimate-original.mean(axis=1)[:,None]
                 shift = u*bias[:128,:,None,None]+v*bias[128:,None,:,None]
                 gaps = (distance-shift@normals.T).min(axis=-1)-9980
                 index = np.unravel_index(gaps.argmin(),gaps.shape)
@@ -47,9 +64,13 @@ def compare(data):
                     raise ValueError("Bore support and triangle projection disagree")
                 rows.append(dict(band=name,model=label,pitch_um=pitch,min_gap_um=float(gaps[index]),
                                  interferences=int((gaps<0).sum()),worst_indices=list(map(int,index))))
+                if coverage:
+                    rows[-1]["bits"] = bits
     return dict(plan_sha256=hashlib.sha256(raw).hexdigest(),glb_sha256=hashlib.sha256(blob).hexdigest(),
                 views=128,phases_per_camera=8,rows=rows)
 
 
 if __name__=="__main__":
-    print(json.dumps(compare(Path("docs/physical_ai")),indent=2,allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--coverage",action="store_true")
+    print(json.dumps(compare(Path("docs/physical_ai"),coverage=parser.parse_args().coverage),indent=2,allow_nan=False))

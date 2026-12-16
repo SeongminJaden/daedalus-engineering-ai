@@ -15444,3 +15444,11 @@ WEB Jobs listed 19 entries, latest #415 completed. All 13 reports remained New w
 The [offline pixel model](pai-2-compression.md#pixel-sampling) found 403 interferences in 8,192 reduced shoulder cases at 5 µm/pixel and zero on the source. Both barrel controls passed at this pitch. Next, test whether subpixel edge estimates recover the remaining clearance under the same phases.
 
 WEB listed 19 jobs and 43 credits. All 13 issue rows remained New without replies. The latest visible optimizer release entry remained 2.0.16. No upload, report or credit use.
+
+### Stress-driven pin sizing and subpixel alignment
+
+2026-12-16 KST. For the 14.47 MPa stress limit and 0.01 mm shortfall, the local static calculation requires a nominal diameter of 13.876055916407132 mm. The 94,000 N/mm support replay passed stress and displacement at that diameter. Next, check the rounded 13.877 mm drawing against mating clearance and the full load range. Transfer and hinge suites passed (105 and 193 tests).
+
+[Offline subpixel alignment](pai-2-compression.md#subpixel-alignment) eliminated sampled interference at six coverage bits but retained just 0.332 µm minimum clearance. Next, test sensitivity to edge measurement error at fixed registration phases.
+
+WEB listed 19 jobs and 43 credits. All 13 issue rows remained New without replies. The first optimizer release entry remained 2.0.16. No upload, report or credit use.

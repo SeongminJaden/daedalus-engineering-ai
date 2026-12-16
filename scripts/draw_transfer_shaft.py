@@ -1977,6 +1977,22 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                     upper_constraint=bounds["upper_constraint"],failed_grade=at_witness(failed_rating),
                     verified_grade=None if next_verified is None else at_witness(next_verified),
                     nearest_unresolved_grade=None if nearest_unknown is None else at_witness(nearest_unknown))
+                if bounds["upper_constraint"] == "stress" and not witness["failed_grade"]["stress_passes"]:
+                    import sys
+                    a = span/2 + Fraction(str(offset))
+                    moment = overload_demand*a*(span-a)/span
+                    # For a solid circular section, sigma = 32 M / (pi d^3).
+                    def undersized(diameter):
+                        actual = Fraction(diameter)-Fraction(ptol)
+                        return actual<=0 or Fraction(math.pi)*Fraction(limits[0])*actual**3 < 32*moment
+                    sizing = dict(minimum_nominal_mm=None,diameter_tolerance_mm=ptol,replay=None)
+                    if not undersized(sys.float_info.max):
+                        previous, nominal_d = _last_passing_float(undersized,sys.float_info.max)
+                        trial = _offset_pin_screen(nominal_d,ptol,overload_demand,young,(limits[0],adjusted_limit),
+                            span,offset,(retained_left,Fraction(failed_rating)*retention))
+                        sizing.update(minimum_nominal_mm=nominal_d,previous_failing_nominal_mm=previous,
+                                      replay=trial)
+                    witness["local_stress_diameter_sizing"] = sizing
                 replacements[-1]["failed_grade_witness_comparison"] = witness
             result["catalog"]["overload_selection"] = dict(grades,
                 lowest_verified_nominal_n_mm=min(grades["verified"],default=None),

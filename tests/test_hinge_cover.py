@@ -4388,3 +4388,31 @@ def test_pixel_fit_against_explicit_foreground_centers():
     for model in ("source","reduced"):
         assert counts["barrel",model,25]==0
         assert counts["barrel",model,50]==4224
+
+
+def test_subpixel_coverage_fit_with_independent_box_integrals():
+    import json
+    from scripts.check_bushing_pixel_fit import compare,coverage_midpoints
+
+    bounds = np.array([[-47.52,55.31],[-30.625,30.625]])
+    for bits in (2,4,6,8):
+        levels = 2**bits-1
+        estimates = coverage_midpoints(bounds,10,bits)
+        for i,(lo,hi) in enumerate(bounds):
+            for j,phase in enumerate((np.arange(8)+.5)/8):
+                centers = (np.arange(-10,11)+phase)*10
+                overlap = np.maximum(0,np.minimum(hi,centers+5)-np.maximum(lo,centers-5))
+                measured = np.rint(overlap/10*levels)/levels
+                a,b = np.flatnonzero(measured)[[0,-1]]
+                expected = (centers[a]+centers[b]+10*(measured[b]-measured[a]))/2
+                assert abs(estimates[i,j]-expected)<1e-10
+    data = REFERENCE.parent
+    report = compare(data,coverage=True)
+    saved = json.loads((data/"bushing-web-415-coverage-fit.json").read_text())
+    assert len(report["rows"])==96
+    for row,ref in zip(report["rows"],saved["rows"],strict=True):
+        assert row["interferences"]==ref["interferences"]
+        assert abs(row["min_gap_um"]-ref["min_gap_um"])<1e-6
+        if row["bits"]>=6:
+            assert row["min_gap_um"]>.33
+    assert any(r["bits"]==4 and r["interferences"]>0 for r in report["rows"])

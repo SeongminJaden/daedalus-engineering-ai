@@ -4883,6 +4883,21 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Subpixel alignment
+
+Can the two cameras recover clearance by estimating edges inside pixels? We retained the binary experiment's 128 view pairs and eight independent grid phases per camera. At each silhouette boundary we integrated the fraction of a horizontal pixel interval inside the silhouette, rounded the result to the nearest of 2^b equally spaced levels including zero and one, then inverted the fractional coverage to estimate the edge coordinate. The two reconstructed edges define the midpoint.
+
+| Pitch (µm/pixel) | Binary conflicts | 2-bit | 4-bit | 6-bit | 8-bit | Minimum 6-bit gap (µm) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 403 | 0 | 0 | 0 | 0 | 0.736 |
+| 10 | 558 | 372 | 0 | 0 | 0 | 0.675 |
+| 25 | 1,041 | 664 | 0 | 0 | 0 | 0.589 |
+| 50 | 3,092 | 839 | 372 | 0 | 0 | 0.332 |
+
+Each count covers 8,192 reduced shoulder cases. At 25 µm/pixel the four-bit model retained only 0.009 µm in its worst case. Six and eight bits cleared every sampled combination on all three scanlines of both meshes. Even perfect sampling would retain the shoulder's geometric midpoint bias. The barrel remains preferable for alignment.
+
+These offline controls assume linear fractional coverage, isolated edges and no noise or optical blur. The bit count describes the quantized coverage estimate. It cannot specify the required sensor bit depth. Run `python -m scripts.check_bushing_pixel_fit --coverage` for the [results](bushing-web-415-coverage-fit.json). An independent test integrates explicit pixel intervals and verifies the midpoint calculation.
+
 ### Pixel sampling
 
 The continuous shoulder silhouette left only 0.77 µm at the tightest orientation. We repeated the same paired-camera calculation with a binary foreground mask. Each camera reported the midpoint of the first and last pixel centers inside the silhouette. Calibration used the continuous source midpoint. The reference and reduced meshes shared the same bore and camera grid.

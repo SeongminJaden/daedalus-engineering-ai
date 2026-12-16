@@ -2071,6 +2071,13 @@ def test_stress_limited_overload_witness_without_stiffer_replacement():
         assert witness["upper_constraint"] == "stress" and witness["verified_grade"] is None
         assert site["load_offset_mm"] == 0 and site["displacement_passes"] and not site["stress_passes"]
         expected = 8*101.027775*149.95/(math.pi*(13.876-.01)**3)
+        sizing = witness["local_stress_diameter_sizing"]
+        nominal = sizing["minimum_nominal_mm"]
+        assert nominal == pytest.approx((8*101.027775*149.95/(math.pi*14.47))**(1/3)+.01)
+        assert sizing["replay"]["passes"]
+        lower = drawing._offset_pin_screen(math.nextafter(nominal,0),.01,F("101.027775"),200,
+            (14.47,25),F("149.95"),0,(95000,F(site["nominal_n_mm"])*F(".95")))
+        assert not lower["stress_passes"]
         assert witness["bending_stress_limit_mpa"] == 14.47
         assert site["local_bending_stress_margin_mpa"] == pytest.approx(14.47-expected,abs=1e-12)
     assert len(catalog["overload_selection"]["failed"]) == 2
