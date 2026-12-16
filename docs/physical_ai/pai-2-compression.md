@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Sensitivity to stored vertex precision
+
+The [1.9 nm shortfall](#tracking-transition-at-fixed-leads) changes
+sign under a one-step decrease of the limiting vertex's Y coordinate.
+The raw decoded GLB stores two matching positions at indices 263 and
+681 of binary32 accessor 414. At this location adjacent representable
+coordinates are 59.605 nm apart on all three axes. This spacing describes
+coordinate storage alone. Scanner accuracy remains unknown.
+
+We held each head pose fixed and applied the same displacement to
+all eight coincident triangle corners in memory. The Cartesian product
+of previous, stored and next representable values gives 27 cases.
+We recomputed the nearest surface over the footprint after each change.
+
+| Pose | Original gap (µm) | Gap range (µm) | Cases meeting 100 µm |
+| --- | ---: | ---: | ---: |
+| Transition +4.948° | 100.029181 | 99.965403 to 100.092958 | 18/27 |
+| Transition +4.954° | 99.998116 | 99.936713 to 100.060499 | 10/27 |
+| Earlier +5° witness | 99.779994 | 99.717612 to 99.842377 | 0/27 |
+
+The earlier +5° pose is the stronger reproduction case for these
+local perturbations. The transition remains useful for testing
+numerical sensitivity. The counts are deterministic comparisons
+and carry no probability interpretation. The third row uses its
+own archived pose. No stored mesh was modified.
+
+Run `python -m scripts.check_launch_precision` for the [accessor
+readback and all displaced-vertex results](workcell-web-400-launch-precision.json).
+
 ### Tracking transition at fixed leads
 
 With 128 height bands, the [corner enclosure](#resolving-the-49-degree-tracking-case)

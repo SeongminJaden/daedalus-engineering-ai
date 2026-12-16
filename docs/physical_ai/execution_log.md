@@ -14716,3 +14716,18 @@ by only 1.9 nm. Next, compare the decision with the mesh coordinate
 quantization scale before interpreting the boundary. WEB guide
 checked. Sign-in prevents refreshing the last observed 13 pending
 reports and 43 credits. No upload, report or credit use.
+
+### Drawing revision limits and coordinate sensitivity
+
+2026-12-16 KST. With both drawing reductions capped at 0.09 mm,
+the static ±1.31/±0.31 mm revision passes at X = 92 mm with
+a 3.030 mm service gap. The unrestricted minimum-sum change
+exceeds the bracket cap.
+
+The [job 400 coordinate replay](pai-2-compression.md#sensitivity-to-stored-vertex-precision)
+finds the +4.954° decision sensitive to one binary32 Y step.
+The earlier +5° witness remains below 100 µm for all 27 variants.
+Next, check whether a coherent shift of the full bushing yields
+the same conclusion. WEB guide checked. Sign-in prevents refreshing
+the last observed 13 pending reports and 43 credits. No upload,
+report or credit use.

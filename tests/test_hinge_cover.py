@@ -2969,3 +2969,30 @@ def test_launch_transition_independent_projection_and_boundary_control():
         assert max(abs(local[0]),abs(local[2]))<4000
         assert abs(gap-row["gaps_um"]["decoded.glb"])<1e-8
         assert 99.998<gap<100<=row["control_gap_um"]<row["gaps_um"]["workcell.glb"]
+
+
+def test_launch_decision_changes_with_one_binary32_step_but_control_survives():
+    import hashlib
+    import json
+    from itertools import product
+
+    data = REFERENCE.parent
+    r = json.loads((data/"workcell-web-400-launch-precision.json").read_text())
+    inputs = {}
+    for key,digest in r["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==digest
+        inputs[key] = json.loads(raw)
+    point = np.array(r["stored_m"])
+    assert np.array_equal(point.astype(np.float32),point)
+    assert np.array_equal(point*1e6-[870000,787000,-620000],inputs["route-witness"]["vertex_um"])
+    assert len(r["position_indices"])==2 and r["corner_count"]==8
+    cases = {tuple(row["steps"]):row for row in r["perturbations"]}
+    assert set(cases)==set(product((-1,0,1),repeat=3))-{(0,0,0)}
+    for steps,row in cases.items():
+        assert np.allclose(row["delta_nm"],np.array(steps)*2**-24*1e9)
+    assert r["original_um"][0]>100>r["original_um"][1]
+    assert cases[0,1,0]["gaps_um"][0]<100<cases[0,-1,0]["gaps_um"][1]
+    gaps = np.array([r["original_um"]]+[row["gaps_um"] for row in cases.values()])
+    assert (gaps>=100).sum(axis=0).tolist()==[18,10,0]
+    assert gaps[:,2].max()<99.85

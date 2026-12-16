@@ -708,14 +708,11 @@ def _assess_offered_grade(shop,grade,place,swept,required,alignment,headroom,win
     return result
 
 
-def _grade_alternatives(rows,verify,reserve):
-    from fractions import Fraction
-
-    def decimal(v):
-        return Fraction(str(v))
-
+def _grade_alternatives(rows,verify,reserve,revision_caps=None):
     from collections import defaultdict
+    from fractions import Fraction
     from itertools import chain
+
     by_shop,by_channel = defaultdict(list),defaultdict(list)
     for row in rows:
         by_shop[row["shop_tolerance_mm"]].append(row)
@@ -724,90 +721,110 @@ def _grade_alternatives(rows,verify,reserve):
         rejected = row.get("first_rejected_datum_grade")
         if rejected is None:
             continue
-        for key in ("recovery_objectives","nearest_joint_changes","joint_recovery_status"):
+        for key in ("recovery_objectives","nearest_joint_changes","joint_recovery_status","with_tightening_caps"):
             rejected.pop(key,None)
-        grade = rejected["datum_grade_mm"]
-        choices = []
-        shop,channel = row["shop_tolerance_mm"],row["common_channel_tolerance_mm"]
-        if reserve is None or grade>=reserve:
-            for alt in chain(by_shop[shop],by_channel[channel]):
-                other_shop,other_channel = alt["shop_tolerance_mm"],alt["common_channel_tolerance_mm"]
-                if shop==other_shop and other_channel<channel:
-                    axis,cost = "channel",decimal(channel)-decimal(other_channel)
-                elif channel==other_channel and other_shop<shop:
-                    axis,cost = "bracket",decimal(shop)-decimal(other_shop)
-                else:
-                    continue
-                cap = alt["grid_origin_sizing"]
-                if cap["feasible"] and grade<=cap["maximum_total_datum_tolerance_mm"]:
-                    choices.append((cost,axis,other_shop,other_channel))
-        best = min((item[0] for item in choices),default=None)
-        alternatives = []
-        for cost,axis,s,c in choices:
-            if cost==best:
-                evidence = verify(s,c,grade)
-                if not evidence["feasible"]:
-                    raise ArithmeticError("Alternative for rejected grade failed forward verification")
-                alternatives.append(dict(changed_tolerance=axis,tightening_mm=float(cost),shop_tolerance_mm=s,
-                                         common_channel_tolerance_mm=c,verified_grade=evidence))
-        rejected["nearest_single_changes"] = alternatives
-        if reserve is not None and grade<reserve:
-            rejected["recovery_status"] = "grade_below_requested_datum_reserve"
-        else:
-            rejected["recovery_status"] = "feasible" if alternatives else "no_single_offered_change"
-        if rejected["recovery_status"]!="grade_below_requested_datum_reserve":
-            best_cost = None
-            best_peak = best
-            pairs = []
-            for alt in rows:
-                s,c = alt["shop_tolerance_mm"],alt["common_channel_tolerance_mm"]
-                cap = alt["grid_origin_sizing"]
-                if s>=shop or c>=channel or not cap["feasible"] or cap["maximum_total_datum_tolerance_mm"]<grade:
-                    continue
-                ds,dc = decimal(shop)-decimal(s),decimal(channel)-decimal(c)
-                cost = ds+dc
-                best_cost = cost if best_cost is None else min(cost,best_cost)
-                peak = max(ds,dc)
-                best_peak = peak if best_peak is None else min(peak,best_peak)
-                pairs.append((s,c,ds,dc))
-            joint = []
-            peak_options = list(alternatives) if best_peak==best else []
-            for s,c,ds,dc in pairs:
-                wins_sum = ds+dc==best_cost and (best is None or best_cost<=best)
-                wins_peak = max(ds,dc)==best_peak
-                if not (wins_sum or wins_peak):
-                    continue
-                evidence = verify(s,c,grade)
-                if not evidence["feasible"]:
-                    raise ArithmeticError("Joint tolerance change failed forward verification")
-                option = dict(shop_tolerance_mm=s,common_channel_tolerance_mm=c,shop_tightening_mm=float(ds),
-                              channel_tightening_mm=float(dc),total_tightening_mm=float(ds+dc),verified_grade=evidence)
-                if wins_sum:
-                    joint.append(option)
-                if wins_peak:
-                    peak_options.append(option)
-            if not alternatives:
-                rejected["nearest_joint_changes"] = joint
-                rejected["joint_recovery_status"] = "feasible" if joint else "no_joint_offered_change"
-            fewest = alternatives or joint
-            costs = [c for c in (best,best_cost) if c is not None]
-            if costs:
-                minimum = min(costs)
-                min_options = (alternatives if best==minimum else [])+(joint if best_cost==minimum else [])
-                fewest_cost = best if alternatives else best_cost
-                def compact(option):
-                    return dict(shop_tolerance_mm=option["shop_tolerance_mm"],
-                                common_channel_tolerance_mm=option["common_channel_tolerance_mm"],
-                                drawing_edits=1 if "changed_tolerance" in option else 2,
-                                verified_grade=option["verified_grade"])
-                rejected["recovery_objectives"] = dict(fewest_edits=1 if alternatives else 2,
-                    fewest_edit_total_tightening_mm=float(fewest_cost),fewest_edit_options=list(map(compact,fewest)),
-                    minimum_total_tightening_mm=float(minimum),minimum_total_options=list(map(compact,min_options)),
-                    tightening_saved_mm=float(fewest_cost-minimum),minimum_largest_tightening_mm=float(best_peak),
-                    minimum_largest_options=list(map(compact,peak_options)))
+        s,c = row["shop_tolerance_mm"],row["common_channel_tolerance_mm"]
+        singles = chain(by_shop[s],by_channel[c])
+        _compare_revisions(row,rejected,rows,singles,verify,reserve)
+        if revision_caps is not None:
+            ds,dc = (Fraction(str(v)) for v in revision_caps)
+            lo_s,lo_c = Fraction(str(s))-ds,Fraction(str(c))-dc
+            permitted = [alt for alt in rows if lo_s<=Fraction(str(alt["shop_tolerance_mm"]))<=Fraction(str(s))
+                         and lo_c<=Fraction(str(alt["common_channel_tolerance_mm"]))<=Fraction(str(c))]
+            capped = dict(datum_grade_mm=rejected["datum_grade_mm"],bracket_cap_mm=revision_caps[0],channel_cap_mm=revision_caps[1])
+            _compare_revisions(row,capped,permitted,permitted,verify,reserve)
+            capped["feasible"] = "recovery_objectives" in capped
+            rejected["with_tightening_caps"] = capped
 
 
-def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False,angular_headroom=None,origin_tolerance=None,size_datum=False,datum_grades=None):
+def _compare_revisions(row,rejected,rows,single_candidates,verify,reserve):
+    from fractions import Fraction
+
+    def decimal(v):
+        return Fraction(str(v))
+
+    grade = rejected["datum_grade_mm"]
+    choices = []
+    shop,channel = row["shop_tolerance_mm"],row["common_channel_tolerance_mm"]
+    if reserve is None or grade>=reserve:
+        for alt in single_candidates:
+            other_shop,other_channel = alt["shop_tolerance_mm"],alt["common_channel_tolerance_mm"]
+            if shop==other_shop and other_channel<channel:
+                axis,cost = "channel",decimal(channel)-decimal(other_channel)
+            elif channel==other_channel and other_shop<shop:
+                axis,cost = "bracket",decimal(shop)-decimal(other_shop)
+            else:
+                continue
+            cap = alt["grid_origin_sizing"]
+            if cap["feasible"] and grade<=cap["maximum_total_datum_tolerance_mm"]:
+                choices.append((cost,axis,other_shop,other_channel))
+    best = min((item[0] for item in choices),default=None)
+    alternatives = []
+    for cost,axis,s,c in choices:
+        if cost==best:
+            evidence = verify(s,c,grade)
+            if not evidence["feasible"]:
+                raise ArithmeticError("Alternative for rejected grade failed forward verification")
+            alternatives.append(dict(changed_tolerance=axis,tightening_mm=float(cost),shop_tolerance_mm=s,
+                                     common_channel_tolerance_mm=c,verified_grade=evidence))
+    rejected["nearest_single_changes"] = alternatives
+    if reserve is not None and grade<reserve:
+        rejected["recovery_status"] = "grade_below_requested_datum_reserve"
+    else:
+        rejected["recovery_status"] = "feasible" if alternatives else "no_single_offered_change"
+    if rejected["recovery_status"]!="grade_below_requested_datum_reserve":
+        best_cost = None
+        best_peak = best
+        pairs = []
+        for alt in rows:
+            s,c = alt["shop_tolerance_mm"],alt["common_channel_tolerance_mm"]
+            cap = alt["grid_origin_sizing"]
+            if s>=shop or c>=channel or not cap["feasible"] or cap["maximum_total_datum_tolerance_mm"]<grade:
+                continue
+            ds,dc = decimal(shop)-decimal(s),decimal(channel)-decimal(c)
+            cost = ds+dc
+            best_cost = cost if best_cost is None else min(cost,best_cost)
+            peak = max(ds,dc)
+            best_peak = peak if best_peak is None else min(peak,best_peak)
+            pairs.append((s,c,ds,dc))
+        joint = []
+        peak_options = list(alternatives) if best_peak==best else []
+        for s,c,ds,dc in pairs:
+            wins_sum = ds+dc==best_cost and (best is None or best_cost<=best)
+            wins_peak = max(ds,dc)==best_peak
+            if not (wins_sum or wins_peak):
+                continue
+            evidence = verify(s,c,grade)
+            if not evidence["feasible"]:
+                raise ArithmeticError("Joint tolerance change failed forward verification")
+            option = dict(shop_tolerance_mm=s,common_channel_tolerance_mm=c,shop_tightening_mm=float(ds),
+                          channel_tightening_mm=float(dc),total_tightening_mm=float(ds+dc),verified_grade=evidence)
+            if wins_sum:
+                joint.append(option)
+            if wins_peak:
+                peak_options.append(option)
+        if not alternatives:
+            rejected["nearest_joint_changes"] = joint
+            rejected["joint_recovery_status"] = "feasible" if joint else "no_joint_offered_change"
+        fewest = alternatives or joint
+        costs = [c for c in (best,best_cost) if c is not None]
+        if costs:
+            minimum = min(costs)
+            min_options = (alternatives if best==minimum else [])+(joint if best_cost==minimum else [])
+            fewest_cost = best if alternatives else best_cost
+            def compact(option):
+                return dict(shop_tolerance_mm=option["shop_tolerance_mm"],
+                            common_channel_tolerance_mm=option["common_channel_tolerance_mm"],
+                            drawing_edits=1 if "changed_tolerance" in option else 2,
+                            verified_grade=option["verified_grade"])
+            rejected["recovery_objectives"] = dict(fewest_edits=1 if alternatives else 2,
+                fewest_edit_total_tightening_mm=float(fewest_cost),fewest_edit_options=list(map(compact,fewest)),
+                minimum_total_tightening_mm=float(minimum),minimum_total_options=list(map(compact,min_options)),
+                tightening_saved_mm=float(fewest_cost-minimum),minimum_largest_tightening_mm=float(best_peak),
+                minimum_largest_options=list(map(compact,peak_options)))
+
+
+def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,overhangs,required,alignment,size_margin=False,angular_headroom=None,origin_tolerance=None,size_datum=False,datum_grades=None,revision_caps=None):
     from fractions import Fraction
 
     candidates,frontier = [],[]
@@ -911,7 +928,7 @@ def _shop_tolerance_pairs(shop_options,channel_options,channels,place,window,ove
             errors = [channel]*len(channels)
             return _assess_offered_grade(shop,grade,place,_swept_channels(channels,errors),required,alignment,
                                          angular_headroom or 0.,window,overhangs,errors,origin_tolerance)
-        _grade_alternatives(candidates,verify,origin_tolerance)
+        _grade_alternatives(candidates,verify,origin_tolerance,revision_caps)
     result = dict(candidates=candidates,frontier=frontier)
     if angular_headroom is not None:
         result["with_angular_headroom"] = dict(required_additional_deg=angular_headroom,frontier=angular_frontier)
@@ -1110,7 +1127,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         pivot_bracket_overhangs_mm=None, pivot_overhang_oversize_mm=None, pivot_service_clearance_mm=None, size_pivot_service_clearance=False,
                         size_pivot_location_tolerance=False, pivot_shop_tolerances_mm=None, size_shop_keepout_tolerances=False,
                         pivot_channel_shop_tolerances_mm=None, shop_additional_service_margin_mm=None, size_shop_additional_margin=False,
-                        shop_angular_headroom_deg=None, shop_grid_origin_tolerance_mm=None, size_shop_grid_origin_tolerance=False,shop_datum_grades_mm=None):
+                        shop_angular_headroom_deg=None, shop_grid_origin_tolerance_mm=None, size_shop_grid_origin_tolerance=False,shop_datum_grades_mm=None,shop_revision_caps_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -1129,6 +1146,10 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
         raise ValueError("Specify two ordered finite pivot mounting window coordinates")
     if size_mating_pivot_interval and (not has_window or any(v is None for v in angles)):
         raise ValueError("Pivot interval sizing requires a mounting window and both required tilt magnitudes")
+    if shop_revision_caps_mm is not None and (shop_datum_grades_mm is None or
+            not isinstance(shop_revision_caps_mm,(tuple,list)) or len(shop_revision_caps_mm)!=2 or
+            any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in shop_revision_caps_mm)):
+        raise ValueError("Specify finite nonnegative bracket and channel revision caps with offered datum grades")
     if shop_datum_grades_mm is not None and (pivot_channel_shop_tolerances_mm is None or
             not isinstance(shop_datum_grades_mm,(list,tuple)) or not shop_datum_grades_mm or
             any(type(v) not in (int,float) or not math.isfinite(v) or v<0 for v in shop_datum_grades_mm)):
@@ -1457,7 +1478,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                     return alignment_at_lever(reach(x)+Fraction(str(shop)))
                                 placed["joint_shop_tolerance_comparison"] = _shop_tolerance_pairs(
                                     pivot_shop_tolerances_mm,pivot_channel_shop_tolerances_mm,pivot_keepouts_mm,place,
-                                    mating_pivot_window_mm,actual_overhangs,pivot_service_clearance_mm,alignment,size_shop_additional_margin,shop_angular_headroom_deg,shop_grid_origin_tolerance_mm,size_shop_grid_origin_tolerance,shop_datum_grades_mm)
+                                    mating_pivot_window_mm,actual_overhangs,pivot_service_clearance_mm,alignment,size_shop_additional_margin,shop_angular_headroom_deg,shop_grid_origin_tolerance_mm,size_shop_grid_origin_tolerance,shop_datum_grades_mm,shop_revision_caps_mm)
                                 if shop_additional_service_margin_mm is not None:
                                     base = Fraction(str(pivot_service_clearance_mm or 0))
                                     extra = Fraction(str(shop_additional_service_margin_mm))
@@ -1467,7 +1488,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                                         raise ValueError("Combined shop service clearance exceeds the representable range")
                                     comparison = _shop_tolerance_pairs(pivot_shop_tolerances_mm,pivot_channel_shop_tolerances_mm,
                                         pivot_keepouts_mm,place,mating_pivot_window_mm,actual_overhangs,target,alignment,
-                                        size_shop_additional_margin,shop_angular_headroom_deg,shop_grid_origin_tolerance_mm,size_shop_grid_origin_tolerance,shop_datum_grades_mm)
+                                        size_shop_additional_margin,shop_angular_headroom_deg,shop_grid_origin_tolerance_mm,size_shop_grid_origin_tolerance,shop_datum_grades_mm,shop_revision_caps_mm)
                                     comparison.update(base_service_clearance_mm=float(base),
                                         additional_margin_mm=float(extra),total_required_clearance_mm=float(target))
                                     placed["joint_shop_tolerance_comparison"]["with_additional_margin"] = comparison
@@ -1628,8 +1649,10 @@ if __name__ == "__main__":
     parser.add_argument("--shop-grid-origin-tolerance-mm",type=float,help="Independent axial datum error half-width in joint shop comparisons")
     parser.add_argument("--size-shop-grid-origin-tolerance",action="store_true",help="Size each pair's total grid datum tolerance over all mounts at the specified service and angular requirements")
     parser.add_argument("--shop-datum-grades-mm",nargs="+",type=float,help="Compare available symmetric datum tolerance grades with bracket and channel options")
+    parser.add_argument("--shop-revision-caps-mm",nargs=2,type=float,metavar=("BRACKET","CHANNEL"),
+                        help="Maximum allowed tightening of each drawing half-width during grade recovery")
     args = parser.parse_args()
-    if (args.shop_datum_grades_mm is not None or args.size_shop_grid_origin_tolerance or args.shop_grid_origin_tolerance_mm is not None or args.shop_angular_headroom_deg is not None or args.size_shop_additional_margin or args.shop_additional_service_margin_mm is not None or args.pivot_channel_shop_tolerances_mm is not None or args.size_shop_keepout_tolerances or args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepout_tolerances_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm,args.pivot_overhang_oversize_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
+    if (args.shop_revision_caps_mm is not None or args.shop_datum_grades_mm is not None or args.size_shop_grid_origin_tolerance or args.shop_grid_origin_tolerance_mm is not None or args.shop_angular_headroom_deg is not None or args.size_shop_additional_margin or args.shop_additional_service_margin_mm is not None or args.pivot_channel_shop_tolerances_mm is not None or args.size_shop_keepout_tolerances or args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepout_tolerances_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm,args.pivot_overhang_oversize_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
     if (args.housing_axis_offset_mm is not None or args.pin_axis_offset_mm is not None) and not args.check_collision_fit:
         parser.error("Mating-axis offsets require --check-collision-fit")
@@ -1688,7 +1711,7 @@ if __name__ == "__main__":
                                              shop_additional_service_margin_mm=args.shop_additional_service_margin_mm,
                                              size_shop_additional_margin=args.size_shop_additional_margin,
                                              shop_angular_headroom_deg=args.shop_angular_headroom_deg,shop_grid_origin_tolerance_mm=args.shop_grid_origin_tolerance_mm,
-                                             size_shop_grid_origin_tolerance=args.size_shop_grid_origin_tolerance,shop_datum_grades_mm=args.shop_datum_grades_mm),indent=2,allow_nan=False))
+                                             size_shop_grid_origin_tolerance=args.size_shop_grid_origin_tolerance,shop_datum_grades_mm=args.shop_datum_grades_mm,shop_revision_caps_mm=args.shop_revision_caps_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

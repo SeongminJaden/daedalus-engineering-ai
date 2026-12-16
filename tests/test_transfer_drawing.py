@@ -1125,3 +1125,21 @@ def test_minimum_largest_revision_can_require_a_greater_total_and_retains_ties()
     assert decision["fewest_edits"]==1 and decision["minimum_total_tightening_mm"]==.16
     assert decision["minimum_largest_tightening_mm"]==.09
     assert [r["verified_grade"]["point"] for r in decision["minimum_largest_options"]]==[[1.31,.31,.05],[1.31,.32,.05]]
+
+
+def test_drawing_caps_find_previously_dominated_stock_and_respect_exact_boundaries():
+    def row(s,c,cap):
+        return dict(shop_tolerance_mm=s,common_channel_tolerance_mm=c,grid_origin_sizing=dict(feasible=True,maximum_total_datum_tolerance_mm=cap))
+    rows = [row(1.4,.4,.01),row(1.2,.4,.05),row(1.30,.34,.05),row(1.31,.31,.05),row(1.32,.29,.05)]
+    rejected = rows[0]["first_rejected_datum_grade"] = dict(datum_grade_mm=.05)
+    def verified(s,c,g):
+        return dict(feasible=True,point=(s,c,g))
+    drawing._grade_alternatives(rows,verified,.05,(.08,.11))
+    assert rejected["recovery_objectives"]["minimum_total_tightening_mm"]==.16
+    constrained = rejected["with_tightening_caps"]
+    chosen, = constrained["recovery_objectives"]["minimum_total_options"]
+    assert chosen["verified_grade"]["point"]==(1.32,.29,.05)
+    assert constrained["recovery_objectives"]["minimum_total_tightening_mm"]==.19
+    drawing._grade_alternatives(rows,verified,.05,(math.nextafter(.08,0.),.11))
+    assert not rejected["with_tightening_caps"]["feasible"]
+    assert rejected["recovery_objectives"]["minimum_total_tightening_mm"]==.16
