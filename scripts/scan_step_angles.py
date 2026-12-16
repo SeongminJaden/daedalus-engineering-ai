@@ -24,7 +24,7 @@ def fit_plane(image,grid):
     return mean*1000,np.degrees(np.arctan(np.hypot(dx,dz))),np.sqrt(np.mean(residual**2))*1e6
 
 
-def scan(root,data,*,angles=None,pitch_um=None,planes=None):
+def scan(root,data,*,angles=None,pitch_um=None,planes=None,density=1):
     keys = ("step-coverage","steps","rim-sites","cap-registration","flange-registration","diagonal")
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes() for k in keys}
     hashes = {k:hashlib.sha256(v).hexdigest() for k,v in raw.items()}
@@ -38,7 +38,7 @@ def scan(root,data,*,angles=None,pitch_um=None,planes=None):
     if pitch_um is None:
         pitch_um = base["pitch_um"]
     pitch = pitch_um*1e-6
-    n = base["n"]
+    n = base["n"]*density
     parts = {}
     for name,digest in manifest["sha256"].items():
         path = root/name
@@ -87,11 +87,28 @@ def scan(root,data,*,angles=None,pitch_um=None,planes=None):
                 step_change_um=changes.tolist())
 
 
-def refine(root,data,*,components=False,fit=False):
+def refine(root,data,*,components=False,fit=False,interleave=False):
     raw = (data/"workcell-web-400-angle-scan.json").read_bytes()
     reference = json.loads(raw)
     peak = int(np.argmax(np.abs(reference["step_change_um"])))
     angles = peak + np.arange(-40,41)/20
+    metadata = {}
+    if interleave:
+        fit = True
+        selection = (data/"workcell-web-400-angle-placement.json").read_bytes()
+        plan = json.loads(selection)
+        original = (data/"workcell-web-400-angle-planes.json").read_bytes()
+        if (plan["planes_sha256"]!=hashlib.sha256(original).hexdigest() or
+                json.loads(original)["scan_sha256"]!=hashlib.sha256(raw).hexdigest()):
+            raise ValueError("Changed placement inputs")
+        window, = [r for r in plan["rows"] if r["radius_deg"]==.25]
+        center = window["best_center_deg"]
+        if center!=314.45 or plan["site"]!=reference["site"] or plan["threshold_um"]!=600:
+            raise ValueError("Changed inspection plan")
+        # Ten interior midpoints plus the first midpoint beyond each boundary.
+        angles = (round(center*40)+np.arange(-11,12,2))/40
+        metadata = dict(placement_sha256=hashlib.sha256(selection).hexdigest(),
+                        center_deg=center,radius_deg=window["radius_deg"],threshold_um=plan["threshold_um"])
     rows = []
     for factor in (1,.5,2):
         pitch = reference["pitch_um"]*factor
@@ -99,7 +116,7 @@ def refine(root,data,*,components=False,fit=False):
         hashes,target,values,heights = scan(root,data,angles=angles,pitch_um=pitch,planes=planes)
         if hashes!=reference["inputs"] or target!=reference["site"]:
             raise ValueError("Changed coarse scan inputs")
-        if factor==1:
+        if factor==1 and not interleave:
             old = np.array(reference["step_change_um"])[angles[::20].astype(int)%360]
             if not np.allclose(values[::20],old,rtol=0,atol=1e-6):
                 raise ValueError("Coarse samples changed")
@@ -117,8 +134,17 @@ def refine(root,data,*,components=False,fit=False):
                 row[label+"_max_rms_um"] = decoded[:,2].max()
             row["plane_step_change_um"] = (changes["cap"]-changes["flange"]).tolist()
         rows.append(row)
+    if interleave:
+        planes = {}
+        hashes,target,_,_ = scan(root,data,angles=angles,pitch_um=1000,planes=planes,density=2)
+        if hashes!=reference["inputs"] or target!=reference["site"]:
+            raise ValueError("Changed density control inputs")
+        def step(name):
+            return np.array(planes["cap",name])[:,0]-np.array(planes["flange",name])[:,0]
+        metadata["density_control"] = dict(n=2*reference["n"],pitch_um=1000,
+            plane_step_change_um=((step("decoded.glb")-step("workcell.glb"))*1000).tolist())
     return dict(scan_sha256=hashlib.sha256(raw).hexdigest(),site=reference["site"],
-                n=reference["n"],angles_deg=angles.tolist(),rows=rows)
+                n=reference["n"],angles_deg=angles.tolist(),rows=rows,**metadata)
 
 
 if __name__=="__main__":
@@ -126,11 +152,12 @@ if __name__=="__main__":
     parser.add_argument("--refine",action="store_true",help="Resample the strongest recorded change at three footprint widths")
     parser.add_argument("--components",action="store_true",help="Include cap and flange changes in the refined scan")
     parser.add_argument("--planes",action="store_true",help="Compare fitted planes with the refined median scan")
+    parser.add_argument("--interleave",action="store_true",help="Check the fixed inspection window on unseen midpoints")
     args = parser.parse_args()
     root = Path("artifacts/beta/complex-workcell-001")
     data = Path("docs/physical_ai")
-    if args.refine or args.components or args.planes:
-        report = refine(root,data,components=args.components,fit=args.planes)
+    if args.refine or args.components or args.planes or args.interleave:
+        report = refine(root,data,components=args.components,fit=args.planes,interleave=args.interleave)
     else:
         report = scan(root,data)
     print(json.dumps(report,indent=2,allow_nan=False))

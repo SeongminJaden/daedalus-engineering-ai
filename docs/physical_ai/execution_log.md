@@ -15122,3 +15122,19 @@ Next test the selected window on interleaved angles without reselection.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Supplier allowance and interleaved inspection
+
+2026-12-16 KST. Assuming a 5% right support stiffness shortfall,
+the 101 N retrofit needs 85,132.938 N/mm nominal (rounded up).
+The static check passes at both installed endpoints. Next compare
+discrete catalog ratings and report the resulting load headroom.
+
+Offline [job 400 interleaved measurements](pai-2-compression.md#interleaved-inspection)
+gave 601.143 µm minimum interior loss. Of the two exterior controls,
+only the lower angle falls below 600 µm. Doubling ray density on
+each axis preserves the 1 mm plane decisions. Next test transfer of
+the frozen inspection coordinates to other bushings without tuning.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

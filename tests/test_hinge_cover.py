@@ -3678,3 +3678,33 @@ def test_angular_placement_uses_every_estimator_and_complete_windows():
     data["rows"][0]["step_change_um"].pop()
     with np.testing.assert_raises(ValueError):
         placement(json.dumps(data).encode())
+
+
+def test_fixed_inspection_window_on_interleaved_rays_and_double_density():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-angle-interleave.json").read_text())
+    raw = (data/"workcell-web-400-angle-placement.json").read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==report["placement_sha256"]
+    plan = json.loads(raw)
+    window, = [r for r in plan["rows"] if r["radius_deg"]==report["radius_deg"]==.25]
+    assert report["center_deg"]==window["best_center_deg"]==314.45
+    base = json.loads((data/"workcell-web-400-angle-planes.json").read_text())
+    assert report["scan_sha256"]==base["scan_sha256"]
+    assert report["site"]==plan["site"]==base["site"]
+    angles = report["angles_deg"]
+    assert angles==[(12578+i)/40 for i in range(-11,12,2)]
+    assert set(angles).isdisjoint(base["angles_deg"])
+    assert sorted(r["pitch_um"] for r in report["rows"])==[250,500,1000]
+    losses = -np.array([r[k] for r in report["rows"] for k in ("step_change_um","plane_step_change_um")])
+    assert losses.shape==(6,12) and report["threshold_um"]==600
+    assert abs(losses[:,1:-1].min()-601.143)<.001
+    assert (losses[:,0]<600).sum()==1 and np.all(losses[:,-1]>=600)
+    control = report["density_control"]
+    assert control["n"]==2*report["n"]==512
+    row, = [r for r in report["rows"] if r["pitch_um"]==control["pitch_um"]==1000]
+    fine = -np.array(control["plane_step_change_um"])
+    assert np.max(abs(fine+row["plane_step_change_um"]))<.00051
+    assert fine[0]<600 and np.all(fine[1:]>=600)

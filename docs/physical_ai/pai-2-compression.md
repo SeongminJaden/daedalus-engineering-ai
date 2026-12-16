@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Interleaved inspection
+
+Freeze the [selected center](#inspection-placement) at 314.45° and the
+radius at 0.25°. Cast new overhead rays at the ten midpoints between
+the original eleven angles, plus one exterior midpoint on each side.
+The source and decoded meshes remain unchanged. These samples test
+angular interpolation risk within one scene.
+
+| Width (mm) | Minimum interior median loss (µm) | Minimum interior plane loss (µm) |
+| ---: | ---: | ---: |
+| 0.25 | 637.563 | 637.517 |
+| 0.50 | 635.406 | 634.301 |
+| 1.00 | 611.833 | 601.143 |
+
+At 256 × 256 rays, all 60 interior comparisons exceed the illustrative
+600 µm threshold. The 1 mm plane fit gives the smallest interior loss
+at 314.225°. At the exterior controls it gives 599.899 µm at 314.175°
+and 600.568 µm at 314.725°. The two sides therefore have different
+margins. Repeating that fit with 512 × 512 rays changes the loss by
+less than 0.00051 µm at all twelve angles and preserves each decision.
+This numerical agreement gives no bound on camera noise or the
+unsampled angles.
+
+Run `python -m scripts.scan_step_angles --interleave` with the archived
+job 400 meshes to reproduce the [midpoints and density control](workcell-web-400-angle-interleave.json).
+
 ### Inspection placement
 
 Where should an overhead inspection sample the step on `bushing-3-1`

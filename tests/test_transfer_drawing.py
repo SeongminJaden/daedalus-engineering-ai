@@ -1677,3 +1677,21 @@ def test_installed_right_support_replacement_retains_left_and_replays_boundary()
     assert drawing._installed_right_support_sizing(*args,(1,50000))["status"]=="infeasible_with_rigid_right_support"
     zero = drawing._installed_right_support_sizing(13.876,.01,0,200,(0,0),F("149.9"),F(".05"),(1,50000))
     assert zero["feasible"] and zero["minimum_right_stiffness_n_mm"] is None
+
+
+def test_right_support_supplier_tolerance_and_adjacent_nominal_rating():
+    from fractions import Fraction as F
+    args = (13.876,.01,101,200,(15,20.1133),F("149.9"),F(".05"),(100000,50000))
+    design = drawing._installed_right_support_sizing(*args,shortfall=.05)
+    supplier = design["supplier_rating"]
+    k = supplier["minimum_nominal_n_mm"]
+    assert supplier["feasible"] and k==pytest.approx(85132.93728946404)
+    assert F(supplier["lower_stiffness_exact_n_mm"])==F(k)*F(".95")
+    for candidate,expected in ((k,True),(math.nextafter(k,0.),False)):
+        score = drawing._solid_pin_bending(13.876,.01,101,F("149.95"),200,limits=args[4],
+            support_stiffness_n_mm=(100000,F(candidate)*F(".95")))
+        assert score["full_span_load_screen"]["passes"]==expected
+    assert drawing._installed_right_support_sizing(*args,shortfall=0)["supplier_rating"]["minimum_nominal_n_mm"]==design["minimum_right_stiffness_n_mm"]
+    for invalid in (-.01,1,float("nan")):
+        with pytest.raises(ValueError,match="shortfall"):
+            drawing.check_collision_fit(None,20,13,pin_load_reserve_n=1,pin_right_support_shortfall=invalid)
