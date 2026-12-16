@@ -3708,3 +3708,37 @@ def test_fixed_inspection_window_on_interleaved_rays_and_double_density():
     fine = -np.array(control["plane_step_change_um"])
     assert np.max(abs(fine+row["plane_step_change_um"]))<.00051
     assert fine[0]<600 and np.all(fine[1:]>=600)
+
+
+def test_frozen_angle_is_local_to_selection_bushing():
+    import hashlib
+    import json
+
+    def raw(key):
+        return (REFERENCE.parent/f"workcell-web-400-{key}.json").read_bytes()
+
+    report = json.loads(raw("angle-transfer"))
+    assert report["placement_sha256"]==hashlib.sha256(raw("angle-placement")).hexdigest()
+    plan = json.loads(raw("angle-placement"))
+    selection, = [r for r in plan["rows"] if r["radius_deg"]==.25]
+    assert report["angle_deg"]==selection["best_center_deg"]==314.45
+    base = json.loads(raw("angle-planes"))
+    index = base["angles_deg"].index(report["angle_deg"])
+    assert report["selection_site"]==base["site"] and report["n"]==base["n"]
+    sites = [r["site"] for r in report["rows"]]
+    assert sites==json.loads(raw("step-coverage"))["sites"] and len(set(sites))==36
+    others = []
+    for row in report["rows"]:
+        assert [s["pitch_um"] for s in row["samples"]]==[250,500,1000]
+        values = [s[k] for s in row["samples"] for k in ("median_change_um","plane_change_um")]
+        if row["site"]==base["site"]:
+            expected = [r[k][index] for r in sorted(base["rows"],key=lambda r:r["pitch_um"])
+                        for k in ("step_change_um","plane_step_change_um")]
+            assert np.allclose(values,expected,rtol=0,atol=1e-6) and max(values)<-600
+        else:
+            others.append(values)
+    changes = np.array(others)
+    assert changes.shape==(35,6)
+    assert np.all(changes<0,axis=1).sum()==19
+    assert np.all(changes>0,axis=1).sum()==16
+    assert abs(changes.min()+418.423)<.001 and abs(changes.max()-418.886)<.001

@@ -1695,3 +1695,21 @@ def test_right_support_supplier_tolerance_and_adjacent_nominal_rating():
     for invalid in (-.01,1,float("nan")):
         with pytest.raises(ValueError,match="shortfall"):
             drawing.check_collision_fit(None,20,13,pin_load_reserve_n=1,pin_right_support_shortfall=invalid)
+
+
+def test_right_support_catalog_screens_weakest_stock_at_both_span_limits():
+    from fractions import Fraction as F
+    args = (13.876,.01,101,200,(15,20.1133),F("149.9"),F(".05"),(100000,50000))
+    catalog = drawing._installed_right_support_sizing(*args,shortfall=.05,catalog=[90000,85000,86000])["catalog"]
+    assert catalog["lowest_passing_nominal_n_mm"]==86000
+    assert [row["passes"] for row in catalog["candidates"]]==[False,True,True]
+    for row in catalog["candidates"]:
+        effective = F(row["nominal_n_mm"])*F(".95")
+        loads = [drawing._solid_pin_bending(13.876,.01,101,end,200,limits=args[4],support_stiffness_n_mm=(100000,effective))
+                 ["full_span_load_screen"]["allowable_load_n"] for end in (F("149.85"),F("149.95"))]
+        assert row["allowable_load_n"]==min(loads)
+        assert row["headroom_at_qualification_n"]==min(loads)-101
+    assert drawing._installed_right_support_sizing(*args,shortfall=.05,catalog=[85000])["catalog"]["lowest_passing_nominal_n_mm"] is None
+    for invalid in ([],[0],[1,1],[math.nan],[-1]):
+        with pytest.raises(ValueError,match="catalog"):
+            drawing.check_collision_fit(None,20,13,pin_load_reserve_n=1,pin_right_support_catalog=invalid)

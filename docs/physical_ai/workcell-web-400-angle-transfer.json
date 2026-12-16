@@ -1,0 +1,728 @@
+{
+  "placement_sha256": "43ef60dc43d7f4c486469c8844e4c12b394e1a7aba50abb3dca7cba93db6e955",
+  "selection_site": "bushing-3-1",
+  "angle_deg": 314.45,
+  "n": 256,
+  "rows": [
+    {
+      "site": "bushing-0-0",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 1.0728836059570312,
+          "plane_change_um": 1.0728836059570312
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 1.0728836059570312,
+          "plane_change_um": 1.0728836059570312
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 1.0728836059570312,
+          "plane_change_um": 1.0728836059570312
+        }
+      ]
+    },
+    {
+      "site": "bushing-0-1",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 46.28444692093581,
+          "plane_change_um": 46.35495006311885
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 46.039542066296235,
+          "plane_change_um": 46.183062463910574
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 45.54802157906579,
+          "plane_change_um": 45.83429947285822
+        }
+      ]
+    },
+    {
+      "site": "bushing-0-2",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -124.96319190836402,
+          "plane_change_um": -124.96319190847771
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -124.96319190847771,
+          "plane_change_um": -124.96319319006943
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -125.35357126103008,
+          "plane_change_um": -125.26672602496092
+        }
+      ]
+    },
+    {
+      "site": "bushing-0-3",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 1.0728836059570312,
+          "plane_change_um": 1.0728836059570312
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 1.0728836059570312,
+          "plane_change_um": 1.0728836059570312
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 1.0728836059570312,
+          "plane_change_um": 1.0728836059570312
+        }
+      ]
+    },
+    {
+      "site": "bushing-0-4",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 54.02297418117996,
+          "plane_change_um": 54.022974181066274
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 54.02297418117996,
+          "plane_change_um": 54.02297418117996
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 54.022974181066274,
+          "plane_change_um": 54.02297418117996
+        }
+      ]
+    },
+    {
+      "site": "bushing-0-5",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 34.05012411269581,
+          "plane_change_um": 34.05012411269581
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 34.05012411246844,
+          "plane_change_um": 34.050124112582125
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 34.03875738752049,
+          "plane_change_um": 33.904272039649186
+        }
+      ]
+    },
+    {
+      "site": "bushing-0-6",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -222.44958759551992,
+          "plane_change_um": -222.44958759551992
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -222.4495875956336,
+          "plane_change_um": -222.4495875956336
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -222.4495875956336,
+          "plane_change_um": -222.4495875956336
+        }
+      ]
+    },
+    {
+      "site": "bushing-0-7",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 14.558380566199958,
+          "plane_change_um": 14.558380566313645
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 14.518896449317253,
+          "plane_change_um": 14.482625231039492
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 13.498913863941198,
+          "plane_change_um": 13.6662690480307
+        }
+      ]
+    },
+    {
+      "site": "bushing-0-8",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -209.55770844693689,
+          "plane_change_um": -204.8172685612144
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -194.00514682502035,
+          "plane_change_um": -176.40545705853583
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -162.40389109725584,
+          "plane_change_um": -122.04643134157322
+        }
+      ]
+    },
+    {
+      "site": "bushing-1-0",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -174.43769981446167,
+          "plane_change_um": -174.43769981446167
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -174.43769981434798,
+          "plane_change_um": -174.43769981446167
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -174.21256548823294,
+          "plane_change_um": -174.30146424703707
+        }
+      ]
+    },
+    {
+      "site": "bushing-1-1",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -212.87999159437732,
+          "plane_change_um": -212.87999159437732
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -212.87999159437732,
+          "plane_change_um": -212.87999159437732
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -212.87999159437732,
+          "plane_change_um": -212.08084452109688
+        }
+      ]
+    },
+    {
+      "site": "bushing-1-2",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -148.0210868710401,
+          "plane_change_um": -145.9221636030179
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -148.0210868710401,
+          "plane_change_um": -135.05442419943847
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -149.0965256321033,
+          "plane_change_um": -118.80020534670166
+        }
+      ]
+    },
+    {
+      "site": "bushing-1-3",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -224.95203169182787,
+          "plane_change_um": -224.95203169182787
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -224.95203169194156,
+          "plane_change_um": -224.95203169182787
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -224.95203169171418,
+          "plane_change_um": -224.95203169182787
+        }
+      ]
+    },
+    {
+      "site": "bushing-1-4",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 377.06368132990065,
+          "plane_change_um": 377.06368132990065
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 376.5829335562785,
+          "plane_change_um": 376.76993223078625
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 368.4316171328419,
+          "plane_change_um": 378.1997061732909
+        }
+      ]
+    },
+    {
+      "site": "bushing-1-5",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -174.33244025266958,
+          "plane_change_um": -172.5053023538976
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -160.4109467203898,
+          "plane_change_um": -156.40226590915063
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -132.01548438541977,
+          "plane_change_um": -120.01318639818237
+        }
+      ]
+    },
+    {
+      "site": "bushing-1-6",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -414.1028754296485,
+          "plane_change_um": -413.0453247589685
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -406.9921099110161,
+          "plane_change_um": -406.44084971631855
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -391.9719460925535,
+          "plane_change_um": -392.3553996994542
+        }
+      ]
+    },
+    {
+      "site": "bushing-1-7",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 43.439346421791925,
+          "plane_change_um": 43.43956874686228
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 43.43934642190561,
+          "plane_change_um": 44.41636041462971
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 46.256624257011936,
+          "plane_change_um": 48.48881277428063
+        }
+      ]
+    },
+    {
+      "site": "bushing-1-8",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 36.82089530923349,
+          "plane_change_um": 36.81571726315269
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 36.84191679246851,
+          "plane_change_um": 36.83155593114407
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 36.88509613562019,
+          "plane_change_um": 37.144007199231055
+        }
+      ]
+    },
+    {
+      "site": "bushing-2-0",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -149.1641878901646,
+          "plane_change_um": -149.56337008368337
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -149.255989528001,
+          "plane_change_um": -149.79172821472275
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -144.07684354875983,
+          "plane_change_um": -147.50988481671357
+        }
+      ]
+    },
+    {
+      "site": "bushing-2-1",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -26.739793387491773,
+          "plane_change_um": -28.862465750080446
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -26.27427358015666,
+          "plane_change_um": -31.4677604183089
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -32.70542083021155,
+          "plane_change_um": -37.66577624821821
+        }
+      ]
+    },
+    {
+      "site": "bushing-2-2",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 18.152843504140037,
+          "plane_change_um": 18.15284350402635
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 18.15284350402635,
+          "plane_change_um": 18.15284350402635
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 18.152843504140037,
+          "plane_change_um": 17.78857620411145
+        }
+      ]
+    },
+    {
+      "site": "bushing-2-3",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 132.68216974574898,
+          "plane_change_um": 132.68216974586267
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 132.68216974574898,
+          "plane_change_um": 132.68216974586267
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 132.67636386694903,
+          "plane_change_um": 132.31046723137752
+        }
+      ]
+    },
+    {
+      "site": "bushing-2-4",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 252.48632078569244,
+          "plane_change_um": 251.9755599950031
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 252.07761724209377,
+          "plane_change_um": 251.05307445630842
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 249.15707730292525,
+          "plane_change_um": 247.04751294120797
+        }
+      ]
+    },
+    {
+      "site": "bushing-2-5",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -418.38102413237266,
+          "plane_change_um": -418.4225902462231
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -418.25517664995004,
+          "plane_change_um": -418.33419349131873
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -415.0382685548948,
+          "plane_change_um": -394.40053043688295
+        }
+      ]
+    },
+    {
+      "site": "bushing-2-6",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -152.10233341394996,
+          "plane_change_um": -148.036005810809
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -128.11176843354133,
+          "plane_change_um": -122.55069936941254
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -79.35135155639728,
+          "plane_change_um": -80.75477440604573
+        }
+      ]
+    },
+    {
+      "site": "bushing-2-7",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -283.86131602621845,
+          "plane_change_um": -283.86131602621845
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -283.86131602621845,
+          "plane_change_um": -283.86131602621845
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -283.4316047416223,
+          "plane_change_um": -283.48058244580443
+        }
+      ]
+    },
+    {
+      "site": "bushing-2-8",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -282.0064212928628,
+          "plane_change_um": -282.0079670731275
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -282.0064212928628,
+          "plane_change_um": -286.0977996846259
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -282.0064212927491,
+          "plane_change_um": -299.99167244397995
+        }
+      ]
+    },
+    {
+      "site": "bushing-3-0",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 200.099399875171,
+          "plane_change_um": 193.53360667537345
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 191.35493890883026,
+          "plane_change_um": 179.35372571173502
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 173.77759936948678,
+          "plane_change_um": 156.78702805291778
+        }
+      ]
+    },
+    {
+      "site": "bushing-3-1",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -646.575682586672,
+          "plane_change_um": -646.6313196171996
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -641.6870238469983,
+          "plane_change_um": -637.9288487861459
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -613.896492967342,
+          "plane_change_um": -603.8265858636578
+        }
+      ]
+    },
+    {
+      "site": "bushing-3-2",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -132.59923438158694,
+          "plane_change_um": -130.3678535770132
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -123.83143747138092,
+          "plane_change_um": -120.40052376687527
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -104.71927061769293,
+          "plane_change_um": -99.00663099949725
+        }
+      ]
+    },
+    {
+      "site": "bushing-3-3",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -14.800570254465129,
+          "plane_change_um": -14.801098013549563
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -13.72497661077432,
+          "plane_change_um": -14.548680990401408
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -11.448186250618164,
+          "plane_change_um": -12.714956417767098
+        }
+      ]
+    },
+    {
+      "site": "bushing-3-4",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 418.88646026757215,
+          "plane_change_um": 417.54684883278514
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 415.27443612596926,
+          "plane_change_um": 412.6046270311008
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 408.0537141644527,
+          "plane_change_um": 399.1978021222167
+        }
+      ]
+    },
+    {
+      "site": "bushing-3-5",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 8.619142226166332,
+          "plane_change_um": 8.619142226166332
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 8.304385028282013,
+          "plane_change_um": 8.50193599103477
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 6.1281406343596245,
+          "plane_change_um": 6.692272973850777
+        }
+      ]
+    },
+    {
+      "site": "bushing-3-6",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -38.16366391458814,
+          "plane_change_um": -37.02066851167274
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -38.16366391470183,
+          "plane_change_um": -35.36179039235776
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -38.16366391470183,
+          "plane_change_um": -33.27867184907518
+        }
+      ]
+    },
+    {
+      "site": "bushing-3-7",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": 116.69907878490449,
+          "plane_change_um": 116.69907878501817
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": 116.53036070197231,
+          "plane_change_um": 116.63309344498884
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": 113.67543907635991,
+          "plane_change_um": 113.23307132965965
+        }
+      ]
+    },
+    {
+      "site": "bushing-3-8",
+      "samples": [
+        {
+          "pitch_um": 250,
+          "median_change_um": -8.208680571101468,
+          "plane_change_um": -8.208680571101468
+        },
+        {
+          "pitch_um": 500,
+          "median_change_um": -8.208680571101468,
+          "plane_change_um": -8.209530464455383
+        },
+        {
+          "pitch_um": 1000,
+          "median_change_um": -8.207025411138602,
+          "plane_change_um": -9.752574333674602
+        }
+      ]
+    }
+  ]
+}

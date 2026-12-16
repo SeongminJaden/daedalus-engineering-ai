@@ -4883,6 +4883,30 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Transfer across bushings
+
+Apply the [selected angle](#inspection-placement) of 314.45° to all
+36 source bushing centers. Translate the same cap and flange offsets
+to each datum without fitting the angle to that site. Require every
+overhead ray to hit the intended bushing in both meshes. For each
+site, compare the decoded step with its source using two estimators
+and three square widths at 256 × 256 rays per footprint.
+
+| Sites | Count | Signed step change across all six checks (µm) |
+| --- | ---: | ---: |
+| Original selection, `bushing-3-1` | 1 | −646.631 to −603.827 |
+| Other locations | 35 | −418.423 to +418.886 |
+
+All six measurements agree on the sign at each location. Among the
+35 other bushings, 19 steps decrease and 16 increase. The largest
+decrease in that group occurs on `bushing-2-5` with the 0.25 mm plane
+fit. A 600 µm loss screen at this angle isolates the original site.
+This result cannot exclude larger errors elsewhere on each rim.
+All sites share one decoded workcell.
+
+Run `python -m scripts.scan_step_angles --transfer` on the archived
+job 400 meshes to reproduce the [216 paired changes](workcell-web-400-angle-transfer.json).
+
 ### Interleaved inspection
 
 Freeze the [selected center](#inspection-placement) at 314.45° and the

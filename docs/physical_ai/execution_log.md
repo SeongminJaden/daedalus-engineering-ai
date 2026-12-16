@@ -15138,3 +15138,19 @@ the frozen inspection coordinates to other bushings without tuning.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Discrete support ratings and site transfer
+
+2026-12-16 KST. With 5% shortfall the illustrative 85,000 N/mm
+support misses 101 N by 0.002454 N. The 86,000 N/mm candidate
+passes with 0.015824 N static headroom. Next examine which
+candidate survives uncertainty in the retained left support.
+
+The [job 400 site comparison](pai-2-compression.md#transfer-across-bushings)
+reproduced the selected site and measured 35 other bushings at
+314.45°. None of the other sites reached 600 µm loss. Next compare
+fixed-angle screening with the existing eight directions to quantify
+missed local changes at a range of thresholds.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

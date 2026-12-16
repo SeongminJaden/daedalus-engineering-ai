@@ -24,7 +24,7 @@ def fit_plane(image,grid):
     return mean*1000,np.degrees(np.arctan(np.hypot(dx,dz))),np.sqrt(np.mean(residual**2))*1e6
 
 
-def scan(root,data,*,angles=None,pitch_um=None,planes=None,density=1):
+def scan(root,data,*,angles=None,pitch_um=None,planes=None,density=1,site=None,cache=None):
     keys = ("step-coverage","steps","rim-sites","cap-registration","flange-registration","diagonal")
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes() for k in keys}
     hashes = {k:hashlib.sha256(v).hexdigest() for k,v in raw.items()}
@@ -32,7 +32,7 @@ def scan(root,data,*,angles=None,pitch_um=None,planes=None,density=1):
     if coverage["inputs"]["steps"]!=hashes["steps"] or base["inputs"]!={k:hashes[k] for k in keys[2:]}:
         raise ValueError("Changed scan inputs")
     subset, = [r for r in coverage["subsets"] if r["angles_deg"]==[0,90,180,270]]
-    target = subset["worst_site"]
+    target = site or subset["worst_site"]
     centers = {r["site"]:np.array(r["source_center_xz_m"]) for r in sites["rows"]}
     origin = centers[target]
     if pitch_um is None:
@@ -44,7 +44,11 @@ def scan(root,data,*,angles=None,pitch_um=None,planes=None,density=1):
         path = root/name
         if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
             raise ValueError("Changed mesh")
-        parts[name] = local_parts(trimesh.load_scene(path,process=False),origin,.025)
+        if cache is None:
+            cache = {}
+        if name not in cache:
+            cache[name] = trimesh.load_scene(path,process=False)
+        parts[name] = local_parts(cache[name],origin,.025)
     grid = ((np.arange(n)+.5)/n-.5)*pitch
     heights = {}
     for label,ref,level in (("cap",cap,.787),("flange",flange,.753)):
@@ -147,16 +151,50 @@ def refine(root,data,*,components=False,fit=False,interleave=False):
                 n=reference["n"],angles_deg=angles.tolist(),rows=rows,**metadata)
 
 
+def transfer(root,data):
+    """Apply one fixed angle at every source datum, without optimizing per site."""
+    raw = (data/"workcell-web-400-angle-placement.json").read_bytes()
+    plan = json.loads(raw)
+    original = (data/"workcell-web-400-angle-planes.json").read_bytes()
+    coarse = (data/"workcell-web-400-angle-scan.json").read_bytes()
+    if (plan["planes_sha256"]!=hashlib.sha256(original).hexdigest() or
+            json.loads(original)["scan_sha256"]!=hashlib.sha256(coarse).hexdigest()):
+        raise ValueError("Changed transfer inputs")
+    window, = [r for r in plan["rows"] if r["radius_deg"]==.25]
+    angle = window["best_center_deg"]
+    reference = json.loads(coarse)
+    coverage = json.loads((data/"workcell-web-400-step-coverage.json").read_bytes())
+    rows = []
+    cache = {}
+    for site in coverage["sites"]:
+        samples = []
+        for pitch in (250,500,1000):
+            planes = {}
+            hashes,_,values,_ = scan(root,data,angles=[angle],pitch_um=pitch,planes=planes,site=site,cache=cache)
+            if hashes!=reference["inputs"]:
+                raise ValueError("Changed scan inputs")
+            def step(name):
+                return planes["cap",name][0][0]-planes["flange",name][0][0]
+            samples.append(dict(pitch_um=pitch,median_change_um=values[0],
+                                plane_change_um=(step("decoded.glb")-step("workcell.glb"))*1000))
+        rows.append(dict(site=site,samples=samples))
+    return dict(placement_sha256=hashlib.sha256(raw).hexdigest(),selection_site=plan["site"],
+                angle_deg=angle,n=reference["n"],rows=rows)
+
+
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--refine",action="store_true",help="Resample the strongest recorded change at three footprint widths")
     parser.add_argument("--components",action="store_true",help="Include cap and flange changes in the refined scan")
     parser.add_argument("--planes",action="store_true",help="Compare fitted planes with the refined median scan")
     parser.add_argument("--interleave",action="store_true",help="Check the fixed inspection window on unseen midpoints")
+    parser.add_argument("--transfer",action="store_true",help="Apply the fixed center to all bushing sites")
     args = parser.parse_args()
     root = Path("artifacts/beta/complex-workcell-001")
     data = Path("docs/physical_ai")
-    if args.refine or args.components or args.planes or args.interleave:
+    if args.transfer:
+        report = transfer(root,data)
+    elif args.refine or args.components or args.planes or args.interleave:
         report = refine(root,data,components=args.components,fit=args.planes,interleave=args.interleave)
     else:
         report = scan(root,data)
