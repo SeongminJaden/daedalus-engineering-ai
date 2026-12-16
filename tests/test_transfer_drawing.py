@@ -1249,3 +1249,27 @@ def test_shop_diameter_steps_cover_both_pivot_endpoints_and_previous_steps_fail(
     assert not run(19.72,13.89,92,diameter_repair_step_mm=20)["diameter_fit"]["shop_repair"]["interfaces"]["pin"]["feasible"]
     with pytest.raises(ValueError):
         run(19.72,13.89,92,diameter_repair_step_mm=0)
+
+
+def test_shop_radial_reserve_keeps_baseline_and_full_forward_replay():
+    path = Path(__file__).resolve().parents[1]/"docs/physical_ai/transfer-shaft-collision.urdf"
+    spec = dict(pocket_x_mm=(-1,201),housing_axis_tilt_deg=.1,pin_axis_tilt_deg=.2,
+                housing_axis_offset_mm=.004,pin_axis_offset_mm=.003,housing_diameter_tolerance_mm=.005,
+                pin_diameter_tolerance_mm=.01)
+    def size(reserve):
+        return drawing.check_collision_fit(path,19.72,13.89,.08,**spec,mating_axis_pivot_x_mm=92,
+            diameter_repair_step_mm=.001,diameter_pivot_tolerance_mm=1.35,diameter_repair_reserve_mm=reserve)["diameter_fit"]["shop_repair"]
+    result = size(.005)
+    baseline = size(None)
+    assert baseline["interfaces"]==result["interfaces"]
+    repairs = result["with_additional_reserve"]["interfaces"]
+    for i,x in enumerate(result["pivot_endpoints_mm"]):
+        direct = drawing.check_collision_fit(path,repairs["housing"]["diameter_mm"],repairs["pin"]["diameter_mm"],
+                                            .085,**spec,mating_axis_pivot_x_mm=x)
+        for side in repairs:
+            repair = repairs[side]
+            assert repair["endpoint_radial_margins_mm"][i]==pytest.approx(direct["remaining_radial_margin_mm"][side],abs=1e-16)
+            assert repair["increments_above_baseline"]==repair["increments"]-baseline["interfaces"][side]["increments"]
+    assert all(q["increments_above_baseline"]==0 for q in size(0)["with_additional_reserve"]["interfaces"].values())
+    with pytest.raises(ValueError):
+        size(-1)

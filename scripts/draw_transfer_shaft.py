@@ -1261,7 +1261,7 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                         pivot_bracket_overhangs_mm=None, pivot_overhang_oversize_mm=None, pivot_service_clearance_mm=None, size_pivot_service_clearance=False,
                         size_pivot_location_tolerance=False, pivot_shop_tolerances_mm=None, size_shop_keepout_tolerances=False,
                         pivot_channel_shop_tolerances_mm=None, shop_additional_service_margin_mm=None, size_shop_additional_margin=False,
-                        shop_angular_headroom_deg=None, shop_grid_origin_tolerance_mm=None, size_shop_grid_origin_tolerance=False,shop_datum_grades_mm=None,shop_revision_caps_mm=None,diameter_repair_step_mm=None,diameter_pivot_tolerance_mm=None):
+                        shop_angular_headroom_deg=None, shop_grid_origin_tolerance_mm=None, size_shop_grid_origin_tolerance=False,shop_datum_grades_mm=None,shop_revision_caps_mm=None,diameter_repair_step_mm=None,diameter_pivot_tolerance_mm=None,diameter_repair_reserve_mm=None):
     """Check coaxial cylindrical counterparts against the emitted axial box compound."""
     from xml.etree import ElementTree as ET
 
@@ -1272,6 +1272,10 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
     if diameter_repair_step_mm is not None and (type(diameter_repair_step_mm) not in (int,float) or
             not math.isfinite(diameter_repair_step_mm) or diameter_repair_step_mm<=0 or mating_axis_pivot_x_mm is None):
         raise ValueError("Diameter grid sizing requires a positive finite step and mating pivot")
+    if diameter_repair_reserve_mm is not None and (diameter_repair_step_mm is None or
+            type(diameter_repair_reserve_mm) not in (int,float) or not math.isfinite(diameter_repair_reserve_mm)
+            or diameter_repair_reserve_mm<0):
+        raise ValueError("Additional radial reserve must be finite and nonnegative and requires diameter grid sizing")
     if diameter_pivot_tolerance_mm is not None and (diameter_repair_step_mm is None or
             type(diameter_pivot_tolerance_mm) not in (int,float) or not math.isfinite(diameter_pivot_tolerance_mm)
             or diameter_pivot_tolerance_mm<0):
@@ -1688,13 +1692,24 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
             step = Fraction(str(diameter_repair_step_mm))
             uncertainty = Fraction(str(diameter_pivot_tolerance_mm or 0))
             endpoints = sorted({pivot-uncertainty,pivot+uncertainty})
-            diameters = {}
+            diameters,reserved = {},{}
             for side,nom,tol,angle,d0 in zip(("housing","pin"),(housing_bore_mm,pin_diameter_mm),
                                              (htol,ptol),angles,(housing_drift,pin_drift)):
                 residuals = [worst[side]+d0-drift(angle,max(xmax-x,x-xmin)) for x in endpoints]
                 diameters[side] = _diameter_grid_repair(side,nom,tol,step,residuals,cos_pin)
+                if diameter_repair_reserve_mm is not None:
+                    extra = Fraction(diameter_repair_reserve_mm)
+                    repair = _diameter_grid_repair(side,nom,tol,step,[r-extra for r in residuals],cos_pin)
+                    if repair["feasible"]:
+                        repair["increments_above_baseline"] = repair["increments"]-diameters[side]["increments"]
+                    reserved[side] = repair
             report["diameter_fit"]["shop_repair"] = dict(step_mm=diameter_repair_step_mm,pivot_endpoints_mm=list(map(float,endpoints)),
                 feasible=all(d["feasible"] for d in diameters.values()),interfaces=diameters)
+            if diameter_repair_reserve_mm is not None:
+                report["diameter_fit"]["shop_repair"]["with_additional_reserve"] = dict(
+                    additional_radial_reserve_mm=diameter_repair_reserve_mm,
+                    total_required_clearance_mm=radial_clearance_mm+diameter_repair_reserve_mm,
+                    feasible=all(d["feasible"] for d in reserved.values()),interfaces=reserved)
         if any(v is not None for v in mate_offsets):
             report["diameter_fit"]["mating_axis_offset_bounds_mm"] = dict(housing=float(hoff),pin=float(poff))
             report["diameter_fit"]["concentric_worst_diameter_margins_mm"] = dict(
@@ -1830,8 +1845,9 @@ if __name__ == "__main__":
                         help="Maximum allowed tightening of each drawing half-width during grade recovery")
     parser.add_argument("--diameter-repair-step-mm",type=float,help="Whole nominal diameter change increment for both mating parts")
     parser.add_argument("--diameter-pivot-tolerance-mm",type=float,help="Symmetric pivot location tolerance for diameter repair")
+    parser.add_argument("--diameter-repair-reserve-mm",type=float,help="Compare additional radial reserve to the existing required clearance on the same diameter grid")
     args = parser.parse_args()
-    if (args.diameter_repair_step_mm is not None or args.diameter_pivot_tolerance_mm is not None) and not args.check_collision_fit:
+    if (args.diameter_repair_reserve_mm is not None or args.diameter_repair_step_mm is not None or args.diameter_pivot_tolerance_mm is not None) and not args.check_collision_fit:
         parser.error("Diameter repair options require --check-collision-fit")
     if (args.shop_revision_caps_mm is not None or args.shop_datum_grades_mm is not None or args.size_shop_grid_origin_tolerance or args.shop_grid_origin_tolerance_mm is not None or args.shop_angular_headroom_deg is not None or args.size_shop_additional_margin or args.shop_additional_service_margin_mm is not None or args.pivot_channel_shop_tolerances_mm is not None or args.size_shop_keepout_tolerances or args.pivot_shop_tolerances_mm is not None or args.size_pivot_location_tolerance or args.size_pivot_service_clearance or any(v is not None for v in (args.pivot_location_tolerance_mm,args.pivot_grid_step_mm,args.pivot_grid_origin_mm,args.pivot_keepout_tolerances_mm,args.pivot_keepouts_mm,args.pivot_bracket_overhangs_mm,args.pivot_service_clearance_mm,args.pivot_overhang_oversize_mm)) or args.size_mating_pivot_interval or args.mating_pivot_window_mm is not None or args.size_mating_axis_tilts or any(v is not None for v in (args.housing_axis_tilt_deg,args.pin_axis_tilt_deg,args.mating_axis_pivot_x_mm))) and not args.check_collision_fit:
         parser.error("Mating-axis tilt requires --check-collision-fit")
@@ -1893,7 +1909,7 @@ if __name__ == "__main__":
                                              size_shop_additional_margin=args.size_shop_additional_margin,
                                              shop_angular_headroom_deg=args.shop_angular_headroom_deg,shop_grid_origin_tolerance_mm=args.shop_grid_origin_tolerance_mm,
                                              size_shop_grid_origin_tolerance=args.size_shop_grid_origin_tolerance,shop_datum_grades_mm=args.shop_datum_grades_mm,shop_revision_caps_mm=args.shop_revision_caps_mm,diameter_repair_step_mm=args.diameter_repair_step_mm,
-                                             diameter_pivot_tolerance_mm=args.diameter_pivot_tolerance_mm),indent=2,allow_nan=False))
+                                             diameter_pivot_tolerance_mm=args.diameter_pivot_tolerance_mm,diameter_repair_reserve_mm=args.diameter_repair_reserve_mm),indent=2,allow_nan=False))
     elif args.collision_urdf:
         export_collision_urdf(root/"docs/physical_ai",args.collision_urdf,max_error_um=args.max_diametral_error_um,
                               manufacturing_envelope=args.manufacturing_envelope,center_offset_um=args.center_offset_um or 0.,

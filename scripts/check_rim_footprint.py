@@ -1,4 +1,5 @@
 """Measure projected triangle coverage and first returns in five job 400 pixels."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -21,7 +22,18 @@ def projected_fraction(triangle, center, pitch):
     return float(abs(x@np.roll(z,1)-z@np.roll(x,1))/2)
 
 
-def study(root, data):
+def pixel_change(source, decoded):
+    """Pool each height map before subtraction and retain the paired-ray control."""
+    if source.shape != decoded.shape or not source.size or not (
+            np.isfinite(source).all() and np.isfinite(decoded).all()):
+        raise ValueError("Expected complete matched footprints")
+    change = {name:float((fn(decoded)-fn(source))*1000)
+              for name,fn in (("mean",np.mean),("median",np.median),("nearest",np.max))}
+    change["paired_median"] = float(np.median(decoded-source)*1000)
+    return change
+
+
+def study(root, data, aggregate=False):
     keys = ("rim-peaks","rim-depth","diagonal")
     raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes() for k in keys}
     hashes = {k:hashlib.sha256(v).hexdigest() for k,v in raw.items()}
@@ -58,11 +70,16 @@ def study(root, data):
             large[valid] = decoded[valid]-source[valid] > .025
             samples.append(dict(n=n,paired=int(valid.sum()),visible=int(visible.sum()),
                                 large=int(large.sum()),large_on_face=int((large & visible).sum())))
+            if aggregate:
+                samples[-1]["change_mm"] = pixel_change(source,decoded)
+                samples[-1]["above_770_mm"] = [int((a>.770).sum()) for a in (source,decoded)]
         rows.append(dict(phase_um=ray["phase_um"],face=face,
                          projected_fraction=projected_fraction(triangle,center,pitch),samples=samples))
     return dict(inputs=hashes,pitch_um=depth["pitch_um"],rows=rows)
 
 
 if __name__ == "__main__":
-    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai")),
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--aggregate",action="store_true",help="Compare per-pixel height reductions")
+    print(json.dumps(study(Path("artifacts/beta/complex-workcell-001"),Path("docs/physical_ai"),parser.parse_args().aggregate),
                      indent=2,allow_nan=False))

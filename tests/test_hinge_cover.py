@@ -3152,3 +3152,29 @@ def test_steep_wall_is_a_minority_of_each_peak_pixel():
     assert projected_fraction(tri,[0,0],1) == .5
     assert projected_fraction(tri[::-1],[0,0],1) == .5
     assert projected_fraction(tri,[3,3],1) == 0
+
+
+def test_rim_pixel_medians_switch_layers_despite_small_paired_median():
+    import pytest
+    import json
+    from scripts.check_rim_footprint import pixel_change
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-pixel-change.json").read_text())
+    for row in report["rows"]:
+        for sample in row["samples"]:
+            source,decoded = sample.pop("above_770_mm")
+            assert source < sample["paired"]/2 < decoded
+            change = sample.pop("change_mm")
+            assert 25 < change["median"] < 32
+            assert 3 < change["mean"] < 10
+            assert 0 < change["nearest"] < .04
+            assert abs(change["paired_median"]) < .016
+    assert report == json.loads((data/"workcell-web-400-rim-footprint.json").read_text())
+    # One switched return moves the pixel median but leaves most paired rays unchanged.
+    src = np.array([.75,.75,.78])
+    dst = np.array([.75,.78,.78])
+    assert pixel_change(src,dst)["median"] == pytest.approx(30)
+    assert pixel_change(src,dst)["paired_median"] == 0
+    with pytest.raises(ValueError):
+        pixel_change(src,np.array([.75,-np.inf,.78]))

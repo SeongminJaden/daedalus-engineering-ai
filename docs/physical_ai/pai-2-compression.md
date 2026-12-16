@@ -4883,6 +4883,39 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Pixel height statistics at the rim
+
+Does a pixel report the same change when a camera reduces its returns
+to one value before comparison? Using the [five selected footprints](#area-coverage-of-the-five-peak-pixels),
+pool source and decoded heights separately and subtract source from
+decoded. A positive value means the surface appears closer to the
+overhead observer. The nearest return has the largest Y coordinate.
+A fourth calculation subtracts the matched rays first.
+
+| Phase X, Z (µm) | Mean difference (mm) | Difference of medians (mm) | Nearest difference (mm) | Median of differences (mm) |
+| --- | ---: | ---: | ---: | ---: |
+| 0, 375 | 3.871 | 28.530 | 0.039 | +0.006 |
+| 125, 375 | 6.982 | 26.016 | 0.010 | −0.016 |
+| 250, 0 | 9.922 | 31.402 | 0.009 | −0.004 |
+| 250, 375 | 5.935 | 27.048 | 0.020 | −0.011 |
+| 375, 375 | 4.890 | 27.914 | 0.030 | −0.004 |
+
+Each row uses 128 × 128 rays. At phase (0, 375), 6,426 of 16,384
+source returns lie above Y = 770 mm. The decoded count is 8,500.
+Crossing half the sample moves the median to the upper layer. The
+same majority change occurs in every pixel on all three grids. The
+770 mm plane separates the two height groups for this diagnostic.
+
+For example, changing heights [750, 750, 780] mm to [750, 780, 780] mm
+moves the median by 30 mm while two paired returns stay fixed. The
+median paired change is zero. A comparison of depth images should
+therefore record the reduction order. These simulations cover five
+selected pixels and make no assumptions about a device's firmware.
+
+Run `python -m scripts.check_rim_footprint --aggregate` to reproduce
+the [three sampling densities](workcell-web-400-pixel-change.json).
+The calculation rejects incomplete or unmatched grids.
+
 ### Area coverage of the five peak pixels
 
 A centre ray intersects decoded face 264 in each of the [five peak

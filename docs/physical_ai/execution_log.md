@@ -14824,3 +14824,19 @@ above 25 mm. Next test the sensitivity of the depth statistic
 to the chosen pixel aggregation rule. Chrome unavailable.
 Last recorded 13 pending reports and 43 credits. No guide or
 reply refresh, upload, report or credit use.
+
+### Added radial reserve and depth aggregation order
+
+2026-12-16 KST. Raising the radial target from 0.080 to 0.085 mm
+requires ten more 1 µm diameter changes on each mating part in
+the static loaded example. The 19.732 mm bore and 13.878 mm pin
+pass at both pivot endpoints. Next assess the structural penalty
+of reducing pin diameter before recommending a drawing change.
+
+[Job 400 pixel statistics](pai-2-compression.md#pixel-height-statistics-at-the-rim)
+show a 26.016–31.402 mm shift of independently computed medians
+at 128 × 128 sampling. The median paired shift stays within 16 µm.
+Next check how often this layer change occurs outside the five
+selected maxima. Chrome unavailable. Guide and replies unchecked.
+Last observed 13 pending reports and 43 credits. No WEB upload,
+report or credit use.
