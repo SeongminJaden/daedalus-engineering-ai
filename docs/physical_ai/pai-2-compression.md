@@ -4883,6 +4883,33 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Opposite rim inspection
+
+Reflect each [inspection pixel](#fixed-inspection-pixels-across-bushings)
+in Z about the same source bushing center. Keep X, camera direction,
+pixel pitch and sampling density fixed. Exclude the selection site
+from both sets. Across the 385 pairs of pixel locations the source
+medians differ by less than 0.025 µm. All remain above Y = 770 mm.
+
+| Downward median crossing in the decoded view | Sites |
+| --- | ---: |
+| Both sides | 9 |
+| Original side only | 13 |
+| Opposite side only | 8 |
+| Neither side | 5 |
+
+The original pattern detects a crossing at 183 locations and the
+reflection at 132. Only 55 paired locations cross on both sides.
+Adding the second view increases site coverage from 22 to 30 of
+35. A single strip can miss a localized change even on a nominally
+symmetric part. The two strips leave most of each circumference
+unsampled. These counts concern one archived scene.
+
+Run `python -m scripts.check_rim_sites --mirror` to reproduce the
+[opposite rim measurements](workcell-web-400-rim-mirror.json).
+Compare by site name and pixel index against the
+[original strip](workcell-web-400-rim-sites.json).
+
 ### Fixed inspection pixels across bushings
 
 Do the [eleven downward crossings](#sections-through-downward-median-crossings)

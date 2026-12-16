@@ -14887,3 +14887,19 @@ overlapping footprints, 142 drop by more than 25 mm. Next check
 a mirrored rim pattern to assess orientation dependence. Chrome
 unavailable. Guide and replies remain unchecked. Last observed
 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Installed support span and opposite rim inspection
+
+2026-12-16 KST. For the 5 µm reserve repair at 100 N the maximum
+modeled support span is 149.914200 mm. At 149.9 mm the pin reaches
+14.3120 MPa and 19.32451 µm under the assumed midspan load.
+Next size nominal spacing against explicit installation tolerances.
+The static result excludes support compliance.
+
+The [opposite rim replay](pai-2-compression.md#opposite-rim-inspection)
+adds eight sites to the 22 identified by the original pattern,
+for 30 of 35 comparison bushings. Nine show changes on both sides.
+Next rotate the strips by 90 degrees to inspect the five other
+sites under the same geometry and threshold. Chrome unavailable.
+Guide and replies unchecked. Last observed 13 pending reports
+and 43 credits. No new upload, report or credit use.

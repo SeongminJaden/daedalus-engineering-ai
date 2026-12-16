@@ -1248,7 +1248,7 @@ def _diameter_grid_repair(side,nominal,tolerance,step,residuals,cos_pin):
     return result
 
 
-def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None):
+def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,size_span=False):
     """Simply supported solid round pin under a transverse midspan point load."""
     from fractions import Fraction
 
@@ -1272,7 +1272,31 @@ def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None):
             allowable_load_by_constraint_n={k:inward(v) for k,v in capacities.items()},
             allowable_load_n=inward(capacity),governing_constraints=[k for k,v in capacities.items() if v==capacity],
             remaining_load_n=float(capacity-force),passes=force<=capacity)
+        if size_span:
+            result["support_span_sizing"] = _pin_span_sizing(
+                span_mm,force*stress_per_n,force*deflection_per_n,limits)
     return result
+
+
+def _pin_span_sizing(span_mm,stress,deflection,limits):
+    """Stress scales with span and deflection with its cube at fixed midspan load."""
+    from fractions import Fraction
+
+    if stress==0 and deflection==0:
+        return dict(status="unbounded_zero_load",maximum_span_mm=None,required_reduction_mm=0.)
+    stress_limit,deflection_limit = map(Fraction,limits)
+    def failures(candidate):
+        scale = Fraction(candidate)/Fraction(span_mm)
+        return [key for key,failed in (("stress",stress*scale>stress_limit),
+                                       ("deflection",deflection*scale**3>deflection_limit)) if failed]
+
+    maximum,following = _last_passing_float(lambda candidate: not failures(candidate),math.inf)
+    if maximum==0:
+        return dict(status="no_positive_span",maximum_span_mm=0.,required_reduction_mm=None,
+                    next_span_mm=following,next_span_violations=failures(following))
+    return dict(status="feasible",maximum_span_mm=maximum,required_reduction_mm=max(0.,span_mm-maximum),
+                next_span_mm=following if math.isfinite(following) else None,
+                next_span_violations=failures(following) if math.isfinite(following) else [])
 
 
 def _bending_limited_reserve(pin,housing,ptol,htol,step,end_margins,cos_pin,loading,limits):
@@ -1793,7 +1817,8 @@ def check_collision_fit(path, housing_bore_mm, pin_diameter_mm, radial_clearance
                 for key,study in (("baseline_repair",diameters),("reserved_repair",reserved)):
                     if study:
                         pin = study["pin"]
-                        bending[key] = (_solid_pin_bending(pin["diameter_mm"],pin_diameter_tolerance_mm,*pin_bending,limits=pin_bending_limits)
+                        bending[key] = (_solid_pin_bending(pin["diameter_mm"],pin_diameter_tolerance_mm,*pin_bending,limits=pin_bending_limits,
+                                                          size_span=key=="reserved_repair")
                                         if pin["feasible"] else None)
                 if pin_bending_limits is not None:
                     bending["reserve_capacity"] = _bending_limited_reserve(pin_diameter_mm,housing_bore_mm,ptol,htol,

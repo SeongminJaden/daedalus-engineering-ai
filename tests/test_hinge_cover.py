@@ -3250,3 +3250,29 @@ def test_rim_median_changes_transfer_to_other_bushing_sites_without_recentering(
     crossed = decoded<=770
     assert crossed.sum()==183 and crossed.any(axis=1).sum()==22
     assert (source-decoded>25).sum()==142
+
+
+def test_opposite_rim_inspection_preserves_source_heights_and_adds_eight_sites():
+    import json
+
+    data = REFERENCE.parent
+    original,mirror = [json.loads((data/f"workcell-web-400-rim-{k}.json").read_text())
+                       for k in ("sites","mirror")]
+    for key in ("inputs","reference","n","pitch_um","threshold_mm"):
+        assert original[key] == mirror[key]
+    for key in ("anchor_xz_m","offsets_um"):
+        assert np.array_equal(np.array(original[key])*[1,-1],mirror[key])
+    flags = []
+    for a,b in zip(original["rows"],mirror["rows"],strict=True):
+        assert a["site"] == b["site"] and a["source_center_xz_m"] == b["source_center_xz_m"]
+        if a["site"] == original["reference"]:
+            continue
+        source = np.array([r["median_mm"]["workcell.glb"] for r in (a,b)])
+        decoded = np.array([r["median_mm"]["decoded.glb"] for r in (a,b)])
+        assert np.all(source>770) and np.max(abs(source[0]-source[1])) < .000025
+        assert np.isfinite(decoded).all()
+        flags.append(decoded<=770)
+    first,second = np.array(flags).transpose(1,0,2)
+    assert (first.sum(),second.sum(),(first&second).sum()) == (183,132,55)
+    left,right = first.any(axis=1),second.any(axis=1)
+    assert ((left&right).sum(),(left&~right).sum(),(~left&right).sum(),(~left&~right).sum()) == (9,13,8,5)

@@ -1338,3 +1338,27 @@ def test_bending_limited_reserve_replays_both_pivots_and_neighboring_diameters()
     blocked = drawing.check_collision_fit(path,19.4,13.5,.08,mating_axis_pivot_x_mm=92,
         diameter_repair_step_mm=.001,pin_bending=(100,150,200),pin_bending_limits=(0,0),**options)
     assert blocked["diameter_fit"]["shop_repair"]["solid_pin_bending"]["reserve_capacity"]["status"]=="original_pin_fails_bending"
+
+
+@pytest.mark.parametrize("limits,governs", [((15,19.33),"deflection"),((12,100),"stress")])
+def test_pin_support_span_forward_boundary(limits,governs):
+    def beam(span):
+        return drawing._solid_pin_bending(13.878,.01,100,span,200,limits=limits)
+    sizing = drawing._solid_pin_bending(13.878,.01,100,150,200,limits=limits,size_span=True)["support_span_sizing"]
+    span = sizing["maximum_span_mm"]
+    assert sizing["required_reduction_mm"]==150-span
+    assert beam(span)["static_load_screen"]["passes"]
+    assert sizing["next_span_mm"]==math.nextafter(span,math.inf)
+    assert not beam(sizing["next_span_mm"])["static_load_screen"]["passes"]
+    assert sizing["next_span_violations"]==[governs]
+    if governs=="deflection":
+        assert beam(149.9)["static_load_screen"]["passes"] and not beam(150)["static_load_screen"]["passes"]
+
+
+def test_pin_support_span_zero_load_and_zero_allowables():
+    def size(load,limits):
+        return drawing._solid_pin_bending(13.878,.01,load,150,200,limits=limits,size_span=True)["support_span_sizing"]
+    assert size(0,(0,0))["status"]=="unbounded_zero_load"
+    for limits in ((0,10),(10,0),(0,0)):
+        result = size(100,limits)
+        assert result["status"]=="no_positive_span" and result["required_reduction_mm"] is None
