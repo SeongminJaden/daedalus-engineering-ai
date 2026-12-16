@@ -4883,6 +4883,14 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Asymmetric contour control
+
+Can a profile-preserving reduction reproduce the specific three missed rays? For each of the 128 cyclic starting offsets we allowed each of 34 meridians to move by one source step (2.8125°) in either direction or stay fixed. The initial gaps span at least three steps, so the ordering is preserved. Each candidate vertex contributes a bit for every probe whose horizontal projection it reaches on the outward side. A dynamic program aggregates these bits by union, retaining the number of paths and a minimum-change example per mask. It counts polygon configurations without constructing every triangle mesh.
+
+At 60 offsets the polygon model admitted the archived mask `10011110`. The fewest changes were three. At offset 1 we constructed an 814-face closed solid from one such choice and independently replayed the eight rays against its triangles. The same three rays missed, with signed margins of −66.49, −66.49 and −18.21 µm compared with −40.74, −23.56 and −14.43 µm in job 400.
+
+The control was fitted to the eight observations. Matching their hit pattern establishes a possible geometric explanation. It does not identify the optimizer algorithm or predict unseen views. Run `python -m scripts.check_workcell_asymmetric` for the [selected steps and triangle replay](workcell-web-400-asymmetric.json).
+
 ### Equal-count contour controls
 
 We kept the source profile and sampled 34 or 110 of its 128 meridians. For each count we shifted the retained index sequence by every integer offset modulo 128. Collapsing one bottom edge removed two triangles to match the archived face counts. All controls were closed solids. Each received the same eight world-space rays at 25 µm inset.

@@ -2149,3 +2149,16 @@ def test_required_capacity_gain_uses_both_opposing_bounds():
     assert statuses(4.01)[0][-1] == "failed"
     with pytest.raises(ValueError,match="capacity gain"):
         drawing.check_collision_fit(None,20,13,pin_min_capacity_gain_n=-1)
+
+
+def test_repaired_pin_gain_refinement_resolves_or_preserves_uncertainty():
+    from fractions import Fraction as F
+    for budget,status in ((1,"unresolved"),(8,"failed")):
+        report = drawing._compare_repaired_pins({(13.877,.009):([.000184,.000330],{})},
+            [94000,96000],F("101.027775"),200,(14.47,F("20.09971")),(F("149.85"),F("149.95")),
+            10,95000,F(".95"),.001,budget)[0]["capacity_order"]["upgrade_gain"]
+        row = report["candidates"][0]
+        initial = report["refinement"]["initial_candidates"][0]
+        assert initial["status"] == "unresolved" and row["status"] == status
+        assert initial["gain_lower_n"] <= row["gain_lower_n"] <= row["gain_upper_n"] <= initial["gain_upper_n"]
+        assert report["refinement"]["grades"] == [dict(nominal_support_n_mm=94000,bisections_by_span=[budget]*2)]

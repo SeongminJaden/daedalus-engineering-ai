@@ -15500,3 +15500,11 @@ WEB guide and issue list checked. The existing title covers flat-face tilt. The 
 [Equal-count controls](pai-2-compression.md#equal-count-contour-controls) reproduced barrel misses at 814 faces without reproducing the asymmetric WEB pattern. The evidence does not isolate a separate defect. Next, test an asymmetric sampling control at fixed count.
 
 WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
+
+### Refined upgrade decision and asymmetric contour control
+
+2026-12-16 KST. Eight splits per span on the 94,000 N/mm reference narrowed the gain to 0.0005384 through 0.0005401 N. The 0.001 N improvement target fails. Transfer and hinge suites passed (110 and 200 tests). Next, stop refinement when the requested gain is decided and report the saved evaluations.
+
+The [asymmetric control](pai-2-compression.md#asymmetric-contour-control) matched the eight-ray pattern at 814 faces after three meridian shifts. Signed distances differed. Next, test held-out angles without refitting the control.
+
+WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No separate defect established. No upload, report or credit use.

@@ -4557,3 +4557,27 @@ def test_equal_triangle_count_does_not_fix_barrel_visibility():
             projected = polygon@right
             mask += "1" if projected.min()<=x<=projected.max() else "0"
         assert mask==mixed["masks"][phase]
+
+
+def test_asymmetric_polygon_count_and_triangle_replay():
+    import json
+    from collections import Counter
+    from itertools import product
+    from scripts.check_workcell_asymmetric import compare,mask_counts
+
+    bits = [1,2,4,8,4,1,8,2,1]
+    expected = Counter()
+    for a,b,c in product((-1,0,1),repeat=3):
+        expected[bits[a]|bits[b+3]|bits[c+6]] += 1
+    states = mask_counts(bits,[0,3,6])
+    assert {key:n for key,(n,_) in states.items()}==expected
+    data = REFERENCE.parent
+    row = compare(data)
+    saved = json.loads((data/"workcell-web-400-asymmetric.json").read_text())
+    assert row["matching_phases"]==60
+    assert row["phase"]==1 and row["changes"]==3 and row["faces"]==814
+    assert row["target"]==row["triangle_mask"]=="10011110"
+    assert row["steps"]==saved["steps"]
+    assert row["matching_polygon_masks"]==saved["matching_polygon_masks"]
+    for bit,probe in zip(row["target"],row["probes"],strict=True):
+        assert (probe["margin_um"]>0)==(bit=="1")
