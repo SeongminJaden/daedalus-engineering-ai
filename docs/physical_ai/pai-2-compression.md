@@ -4883,6 +4883,32 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Matched direction counts
+
+For each withheld tray, keep the number of directions chosen by
+[redundant selection](#redundant-directions). Space that many
+directions evenly around the circle, then round each to the nearest
+22.5° grid point, breaking ties toward the higher angle. Rotate the
+pattern in 22.5° steps. Use the same rotation for all four folds
+before summing recovered sites. The zero-phase control starts at 0°.
+
+| Loss (µm) | Reference sites | Selected | Zero phase | Mean over rotations | Range |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 100 | 35 | 33 | 32 | 32.125 | 31–33 |
+| 200 | 31 | 29 | 29 | 29.250 | 27–31 |
+| 300 | 19 | 17 | 14 | 14.438 | 12–18 |
+
+At 200 µm, the earlier improvement from 26 to 29 detections also
+occurs with the zero-phase control at the larger sampling budget.
+These measurements do not isolate a benefit from requiring a second
+training hit. The best rotation is a retrospective comparison.
+Symmetric patterns can repeat across phases, and all observations
+come from one mesh pair. Matching direction count controls sample
+count only. It does not establish equal inspection time.
+
+Run `python -m scripts.compare_step_coverage --matched-rotations`
+to reproduce the [per-tray phase counts](workcell-web-400-matched-rotations.json).
+
 ### Redundant directions
 
 For each training site flagged by the [sixteen-direction reference](#sixteen-direction-validation),

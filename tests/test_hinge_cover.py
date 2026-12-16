@@ -3922,3 +3922,38 @@ def test_redundant_tray_patterns_and_equal_cost_controls():
                 if m.bit_count()==size:
                     hist[(once[-1]^once[m]).bit_count()]+=1
             assert hist==row["equal_size_miss_histogram"] and sum(hist)==row["equal_size_single_cover_sets"]
+
+
+def test_equal_direction_budget_rotations_replay_all_withheld_trays():
+    import json
+    from scripts.compare_step_coverage import matched_rotations
+
+    data = REFERENCE.parent
+    def archive(name):
+        return json.loads((data/f"workcell-web-400-{name}.json").read_text())
+
+    report = matched_rotations(data)
+    assert report==archive("matched-rotations")
+    base,mid = archive("step-coverage"),archive("midpoint-screen")
+    angles = base["angles_deg"]+mid["midpoint_angles_deg"]
+    assert sorted(angles)==report["phase_deg"]
+    for row,fold in zip(report["rows"],archive("redundant")["rows"],strict=True):
+        k = len(fold["chosen_deg"])
+        assert k==row["directions"]
+        assert row["held_tray"]==fold["held_tray"]
+        assert row["threshold_um"]==fold["threshold_um"]
+        assert row["selected"]==fold["held_flags"]-len(fold["missed"])
+        pattern = [int(i*16/k+.5)*22.5 for i in range(k)]
+        assert pattern==row["zero_phase_deg"] and len(set(pattern))==k
+        for phase,count in zip(report["phase_deg"],row["fixed_by_phase"],strict=True):
+            selected = {(a+phase)%360 for a in pattern}
+            recovered = 0
+            for i,site in enumerate(base["sites"]):
+                if site.startswith(f'bushing-{row["held_tray"]}-'):
+                    changes = base["changes_um"][i]+mid["rows"][i]["midpoint_changes_um"]
+                    recovered += min(v for a,v in zip(angles,changes) if a in selected)<=-row["threshold_um"]
+            assert recovered==count
+    rows = [r for r in report["rows"] if r["threshold_um"]==200]
+    totals = np.sum([r["fixed_by_phase"] for r in rows],axis=0)
+    assert (totals.min(),totals.mean(),totals.max())==(27,29.25,31)
+    assert sum(r["selected"] for r in rows)==totals[0]==29

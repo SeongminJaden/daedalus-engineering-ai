@@ -141,14 +141,46 @@ def tray_validation(data,*,dense=False,redundant=False):
     return dict(**hashes,rows=rows)
 
 
+def matched_rotations(data):
+    """Compare fixed grid rotations at each archived fold's direction count."""
+    raw = (data/"workcell-web-400-redundant.json").read_bytes()
+    archive = json.loads(raw)
+    if archive!=tray_validation(data,dense=True,redundant=True):
+        raise ValueError("Changed selection results")
+    base = json.loads((data/"workcell-web-400-step-coverage.json").read_bytes())
+    mid = json.loads((data/"workcell-web-400-midpoint-screen.json").read_bytes())
+    values = np.stack((base["changes_um"],[r["midpoint_changes_um"] for r in mid["rows"]]),
+                      axis=2).reshape(len(base["sites"]),16)
+    rows = []
+    for fold in archive["rows"]:
+        k = len(fold["chosen_deg"])
+        # Round to the nearest available angle, breaking exact ties upward.
+        indices = (32*np.arange(k)+k)//(2*k)
+        rotations = (indices+np.arange(16)[:,None])%16
+        tray = fold["held_tray"]
+        held = [site.startswith(f"bushing-{tray}-") for site in base["sites"]]
+        hits = values[held]<=-fold["threshold_um"]
+        counts = hits[:,rotations].any(axis=2).sum(axis=0)
+        rows.append(dict(held_tray=tray,threshold_um=fold["threshold_um"],directions=k,
+                         zero_phase_deg=(indices*22.5).tolist(),reference=fold["held_flags"],
+                         selected=fold["held_flags"]-len(fold["missed"]),fixed_by_phase=counts.tolist()))
+    return dict(redundant_sha256=hashlib.sha256(raw).hexdigest(),phase_deg=(np.arange(16)*22.5).tolist(),rows=rows)
+
+
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--loss-screen",action="store_true",help="Compare fixed and eight-direction step losses")
     parser.add_argument("--tray-validation",action="store_true",help="Hold out each tray when selecting directions")
     parser.add_argument("--dense-trays",action="store_true",help="Select and score directions on the sixteen-angle grid")
     parser.add_argument("--redundant",action="store_true",help="Require two training hits wherever available on the sixteen-angle grid")
+    parser.add_argument("--matched-rotations",action="store_true",help="Compare near-uniform patterns at the same direction counts")
     args = parser.parse_args()
     run = tray_validation if args.tray_validation else loss_screen if args.loss_screen else compare
     data = Path("docs/physical_ai")
-    report = tray_validation(data,dense=True,redundant=args.redundant) if args.dense_trays or args.redundant else run(data)
+    if args.matched_rotations:
+        report = matched_rotations(data)
+    elif args.dense_trays or args.redundant:
+        report = tray_validation(data,dense=True,redundant=args.redundant)
+    else:
+        report = run(data)
     print(json.dumps(report,indent=2,allow_nan=False))

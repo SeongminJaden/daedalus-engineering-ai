@@ -1807,3 +1807,20 @@ def test_adaptive_load_search_resolves_only_ambiguous_cells_within_budget():
     assert study(20.10969,32)["status"]=="witnessed_violation"
     with pytest.raises(ValueError,match="refinements"):
         drawing.check_collision_fit(None,20,13,pin_load_refinements=-1)
+
+
+def test_position_range_catalog_preserves_unresolved_lower_grade():
+    from fractions import Fraction as F
+    def select(grades,budget):
+        result = drawing._installed_right_support_sizing(13.876,.01,101,200,(15,20.10971),F("149.9"),F(".05"),
+            (100000,50000),shortfall=.05,catalog=grades,left_shortfall=.05,search_range=10,refine_budget=budget)
+        return result["catalog"]["load_range_selection"]
+    grades = [95000,85000,90000]
+    limited = select(grades,1)
+    assert limited["status"]=="lower_grades_unresolved" and limited["lowest_verified_nominal_n_mm"]==95000
+    assert limited["unresolved_below_selected_n_mm"]==[90000] and limited["witnessed_failures_n_mm"]==[85000]
+    proven = select(grades,32)
+    assert proven["status"]=="lowest_verified" and proven["lowest_verified_nominal_n_mm"]==90000
+    assert proven["verified_n_mm"]==[90000,95000] and not proven["unresolved_n_mm"]
+    assert select([85000],32)["status"]=="all_grades_failed"
+    assert select([85000,90000],1)["status"]=="inconclusive"

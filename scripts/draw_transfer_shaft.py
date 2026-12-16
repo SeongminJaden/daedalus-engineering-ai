@@ -1719,6 +1719,27 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
         if load_offsets is not None:
             result["catalog"]["lowest_passing_at_specified_offsets_n_mm"] = next(
                 (row["nominal_n_mm"] for row in options if row["specified_load_offsets"]["passes"]),None)
+        if search_range is not None:
+            verified,unresolved,failed = [],[],[]
+            for row in options:
+                statuses = [end["status"] for end in row["load_position_search"]]
+                if "witnessed_violation" in statuses:
+                    failed.append(row["nominal_n_mm"])
+                elif all(status=="bounded_pass" for status in statuses):
+                    verified.append(row["nominal_n_mm"])
+                else:
+                    unresolved.append(row["nominal_n_mm"])
+            lowest = min(verified,default=None)
+            unresolved_below = [grade for grade in unresolved if lowest is None or grade<lowest]
+            if lowest is None:
+                status = "inconclusive" if unresolved else "all_grades_failed"
+            else:
+                status = "lower_grades_unresolved" if unresolved_below else "lowest_verified"
+            result["catalog"]["load_range_selection"] = dict(
+                status=status,lowest_verified_nominal_n_mm=lowest,verified_n_mm=verified,
+                unresolved_n_mm=unresolved,witnessed_failures_n_mm=failed,
+                unresolved_below_selected_n_mm=unresolved_below if lowest is not None else [])
+
     return result
 
 

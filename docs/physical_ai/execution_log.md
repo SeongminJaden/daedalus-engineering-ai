@@ -15232,3 +15232,19 @@ patterns at matched inspection cost to separate count from selection.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Range-based catalog selection and matched direction counts
+
+2026-12-16 KST. At 20.10971 µm and ±10 mm, one allowed split
+verifies the 95,000 N/mm grade and leaves 90,000 unresolved.
+With 32 available splits the lower grade passes. The 85,000 grade
+has a witnessed violation. Next allocate refinement work first to
+unresolved grades below the lowest verified candidate.
+
+Offline [job 400 matched controls](pai-2-compression.md#matched-direction-counts)
+at 200 µm recovered 27 to 31 sites over rotations. The zero-phase
+pattern matched the selected 29 of 31. Next evaluate the severity
+of missed losses at matched counts, including the worst missed site.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.
