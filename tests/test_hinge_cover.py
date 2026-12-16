@@ -3405,3 +3405,30 @@ def test_workcell_flat_step_changes_survive_common_height_correction():
     assert (abs(change)>100).sum() == 15 and (change>0).sum() == 13
     assert rows[change.argmin()]["site"] == "bushing-1-6"
     assert np.allclose(np.percentile(change,[0,50,100]),[-473.788,-32.430,245.251],rtol=0,atol=.001)
+
+
+def test_opposite_bushing_steps_separate_common_and_directional_changes():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-opposite-steps.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest() == digest
+    baseline = json.loads((data/"workcell-web-400-steps.json").read_text())
+    pairs = []
+    for first,second in zip(baseline["rows"],report["rows"],strict=True):
+        assert first["site"] == second["site"]
+        cap,flange = (second["median_mm"][k] for k in ("cap","flange"))
+        source,decoded = (cap[k]-flange[k] for k in ("workcell.glb","decoded.glb"))
+        assert abs(source-34)<.0002
+        a,b = first["step_change_um"],second["step_change_um"]
+        assert abs(b-(decoded-source)*1000)<1e-8
+        assert second["common_um"] == (a+b)/2
+        assert second["directional_um"] == (a-b)/2
+        pairs.append((a,b))
+    a,b = np.array(pairs).T
+    assert (abs(a+b)>200).sum()==15 and (abs(a-b)>200).sum()==13
+    assert ((abs(a)>100)&(abs(b)>100)).sum()==8
+    assert ((abs(a)>100)|(abs(b)>100)).sum()==25
+    assert (a*b<0).sum()==17

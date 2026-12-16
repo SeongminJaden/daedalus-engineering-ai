@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Opposite step heights
+
+Rotate the [cap and flange footprints](#step-height-across-all-bushings)
+by 180° about each source center in XZ. Keep the same overhead
+view and 256 × 256 rays per footprint. Let A and B denote the
+decoded minus source step change on the original and opposite sides.
+
+| Step change (µm) | Minimum | Median | Maximum | Sites above 100 µm in magnitude |
+| --- | ---: | ---: | ---: | ---: |
+| Original A | −473.788 | −32.430 | +245.251 | 15 |
+| Opposite B | −410.242 | −9.942 | +450.837 | 18 |
+| Mean (A + B) / 2 | −255.043 | −34.044 | +243.952 | 15 |
+| Half-difference (A − B) / 2 | −297.827 | −5.981 | +155.199 | 13 |
+
+At 25 of 36 sites at least one side exceeds 100 µm in magnitude.
+Eight exceed it on both sides. At 17 sites the changes have opposite
+signs. For example, at `bushing-1-6` the original step falls by
+473.788 µm while the opposite step rises by 27.251 µm.
+
+A linear height gradient shared by the two planes contributes equal
+and opposite terms to these steps, cancelling in their mean. Local
+surface changes can also contribute to the half-difference. Two
+samples cannot uniquely identify tilt.
+
+Run `python -m scripts.check_workcell_steps --opposite` to reproduce
+the [opposite measurements and paired statistics](workcell-web-400-opposite-steps.json).
+The archived original measurements are included in the input hashes.
+
 ### Step height across all bushings
 
 Transfer the two [flat footprints](#registration-on-adjacent-flat-surfaces)

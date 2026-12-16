@@ -1474,3 +1474,22 @@ def test_pin_full_span_peak_midpoint_interior_and_support():
     assert endpoint["position_from_left_mm"]==0
     assert endpoint["maximum_displacement_m_upper_bound"]==pytest.approx(.0005)
     assert peak(case(100000,50000,0))["all_positions_tied"]
+
+
+@pytest.mark.parametrize("limits,expected", [((15,20.1133),"full_span_deflection"),((10,30),"stress")])
+def test_pin_full_span_load_limit_forward_replay(limits,expected):
+    def beam(load,limits=limits):
+        return drawing._solid_pin_bending(13.878,.01,load,150,200,limits=limits,
+                                          support_stiffness_n_mm=(100000,50000))
+    screen = beam(0)["full_span_load_screen"]
+    safe,next_load = screen["allowable_load_n"],screen["next_load_n"]
+    assert next_load==math.nextafter(safe,math.inf)
+    assert screen["next_load_violations"]==[expected]
+    for force,passes in ((safe,True),(next_load,False)):
+        row = beam(force)
+        forward = row["full_span_displacement"]["meets_midpoint_limit_everywhere"]
+        assert (forward and row["static_load_screen"]["stress_margin_mpa"]>=0)==passes
+        assert row["full_span_load_screen"]["passes"]==passes
+    zero = beam(0,(0,0))["full_span_load_screen"]
+    assert zero["allowable_load_n"]==0 and zero["passes"]
+    assert zero["next_load_violations"]==["stress","full_span_deflection"]

@@ -14977,3 +14977,17 @@ Next compare opposite-side steps to separate tilt from a common
 step change. Chrome unavailable. Guide and replies unchecked.
 Last observed 13 pending reports and 43 credits. No upload,
 report or credit use.
+
+### Whole-span load and opposing step measurements
+
+2026-12-16 KST. At the illustrative 20.1133 µm displacement limit
+and 15 MPa stress limit, the unequal-support pin permits 99.997778 N
+across its span versus 100.000457 N at midspan. Next apply this
+whole-span check to the installed support spacing endpoints.
+
+[Job 400 opposing step measurements](pai-2-compression.md#opposite-step-heights)
+show changes above 100 µm in magnitude on at least one side at
+25 of 36 sites. Next measure the perpendicular pair to check the
+linear gradient hypothesis. Chrome unavailable. Guide and replies
+unchecked. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

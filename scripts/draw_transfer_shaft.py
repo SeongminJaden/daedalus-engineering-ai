@@ -1286,6 +1286,26 @@ def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,si
                 span_fraction=peak["span_fraction"],all_positions_tied=not bool(force))
             if limits is not None:
                 result["full_span_displacement"]["meets_midpoint_limit_everywhere"] = peak["passes"]
+                # The normalized beam shape is independent of the positive load.
+                # Compare the exact unit-load solution to the displacement budget per newton.
+                def violations(applied_n):
+                    applied = Fraction(applied_n)
+                    if not applied:
+                        return []
+                    failed = []
+                    if applied*stress_per_n>Fraction(limits[0]):
+                        failed.append("stress")
+                    if not _span_displacement(left_per_n,right_per_n,bending_per_n,span,
+                                              Fraction(limits[1])/applied,verdict_only=True):
+                        failed.append("full_span_deflection")
+                    return failed
+
+                safe,next_load = _last_passing_float(lambda f: not violations(f),math.inf)
+                failed = violations(load)
+                result["full_span_load_screen"] = dict(
+                    allowable_load_n=safe,passes=not failed,violations=failed,
+                    next_load_n=next_load if math.isfinite(next_load) else None,
+                    next_load_violations=violations(next_load) if math.isfinite(next_load) else [])
         else:
             result["support_stiffness_per_end_n_mm"] = support_stiffness_n_mm
     if limits is not None:
