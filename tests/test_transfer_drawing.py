@@ -1446,3 +1446,31 @@ def test_unequal_pin_supports_swapping_and_symmetric_limit():
     for invalid in ([],[1],[1,2,3],(1,-1),(math.inf,1)):
         with pytest.raises(ValueError,match="support stiffness"):
             drawing.check_collision_fit(None,20,13,pin_bending=(100,150,200),pin_support_stiffness_n_mm=invalid)
+
+
+def test_pin_full_span_peak_midpoint_interior_and_support():
+    def case(left,right,load=100):
+        return drawing._solid_pin_bending(13.878,.01,load,150,200,limits=(15,20.1133),
+                                          support_stiffness_n_mm=(left,right))
+    def peak(row):
+        return row["full_span_displacement"]
+    row = case(100000,50000)
+    site = peak(row)
+    assert row["static_load_screen"]["passes"] and not site["meets_midpoint_limit_everywhere"]
+    fraction = site["span_fraction"]
+    assert .5<fraction<1
+    # Independent reconstruction of the piecewise cubic from its midspan value.
+    left,right = row["support_settlement_left_right_um"]
+    beam = row["beam_bending_um"]
+    def displacement(t):
+        u = min(t,1-t)
+        return (1-t)*left+t*right+beam*(3*u-4*u**3)
+    expected = displacement(fraction)
+    assert expected>max(displacement(fraction-.001),displacement(fraction+.001))
+    assert site["maximum_displacement_m_upper_bound"]==pytest.approx(expected*1e-6,abs=1e-16)
+    assert peak(case(50000,100000))["position_from_left_mm"]==pytest.approx(150-site["position_from_left_mm"])
+    assert peak(case(100000,100000))["position_from_left_mm"]==75
+    endpoint = peak(case(100,100000))
+    assert endpoint["position_from_left_mm"]==0
+    assert endpoint["maximum_displacement_m_upper_bound"]==pytest.approx(.0005)
+    assert peak(case(100000,50000,0))["all_positions_tied"]

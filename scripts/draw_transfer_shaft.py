@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 import math
 from pathlib import Path
 
+from projects.manipulator.drive_mount_gravity import _span_displacement
 from scripts.check_transfer_holding import overload_study, redesign_study, robust_fit_study
 
 
@@ -1275,6 +1276,16 @@ def _solid_pin_bending(nominal,tolerance,load,span_mm,young_gpa,*,limits=None,si
                           support_settlement_left_right_um=[float(force*k) for k in (left_per_n,right_per_n)],
                           support_chord_rotation_rad=math.atan(float(force*(right_per_n-left_per_n)/(1000*Fraction(span_mm)))),
                           displacement_check_location="midspan")
+            beam_m = force*bending_per_n/10**6
+            ends_m = [force*k/10**6 for k in (left_per_n,right_per_n)]
+            limit_m = Fraction(limits[1])/10**6 if limits is not None else max(ends_m)+beam_m
+            peak = _span_displacement(*ends_m,beam_m,span,limit_m)
+            result["full_span_displacement"] = dict(
+                maximum_displacement_m_upper_bound=peak["absolute_upper_bound_m"],
+                position_from_left_mm=peak["position_from_left_m"]*1000,
+                span_fraction=peak["span_fraction"],all_positions_tied=not bool(force))
+            if limits is not None:
+                result["full_span_displacement"]["meets_midpoint_limit_everywhere"] = peak["passes"]
         else:
             result["support_stiffness_per_end_n_mm"] = support_stiffness_n_mm
     if limits is not None:

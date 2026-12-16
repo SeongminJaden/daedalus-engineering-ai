@@ -14963,3 +14963,17 @@ a 17.822 µm flange bias. Next check whether the flat surface bias
 is consistent across the other sites. Chrome unavailable. Guide
 and replies unchecked. Last observed 13 pending reports and 43
 credits. No upload, report or credit use.
+
+### Off-center displacement and bushing step height
+
+2026-12-16 KST. Under the example 100 N load the pin peaks
+75.323475 mm from the left support at 20.113747 µm. The midpoint
+reaches 20.113208 µm. Existing sizing uses the midpoint criterion.
+Next size the allowable load to the entire span.
+
+[Job 400 step measurements](pai-2-compression.md#step-height-across-all-bushings)
+show more than 100 µm of absolute change at 15 of 36 sites.
+Next compare opposite-side steps to separate tilt from a common
+step change. Chrome unavailable. Guide and replies unchecked.
+Last observed 13 pending reports and 43 credits. No upload,
+report or credit use.

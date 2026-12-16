@@ -1,0 +1,660 @@
+{
+  "inputs": {
+    "rim-sites": "ce3b341c2c504df534b020e0ad268bb0ce69fe8954606df35e044657270516c8",
+    "cap-registration": "831bb8aa1b618eaacfa5bf67c6230fd7f64e93ee00be876114e9fefc066748f2",
+    "flange-registration": "80a1823128841ac805117c60eb95e0ff74280300a4a4370b320b0a0cf530ce9f",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "n": 256,
+  "pitch_um": 500,
+  "rows": [
+    {
+      "site": "bushing-0-0",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.018895149231
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0178427696228
+        }
+      },
+      "change_um": {
+        "cap": 18.894672393798828,
+        "flange": 17.821788787841797
+      },
+      "step_change_um": 1.0728836059570312
+    },
+    {
+      "site": "bushing-0-1",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.018895149231
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0178427696228
+        }
+      },
+      "change_um": {
+        "cap": 18.894672393798828,
+        "flange": 17.821788787841797
+      },
+      "step_change_um": 1.0728836059570312
+    },
+    {
+      "site": "bushing-0-2",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.2174478019687
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0426954988583
+        }
+      },
+      "change_um": {
+        "cap": 217.4473251315021,
+        "flange": 42.67451802331834
+      },
+      "step_change_um": 174.77280710818377
+    },
+    {
+      "site": "bushing-0-3",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.018895149231
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0178427696228
+        }
+      },
+      "change_um": {
+        "cap": 18.894672393798828,
+        "flange": 17.821788787841797
+      },
+      "step_change_um": 1.0728836059570312
+    },
+    {
+      "site": "bushing-0-4",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.018895149231
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0178427696228
+        }
+      },
+      "change_um": {
+        "cap": 18.894672393798828,
+        "flange": 17.821788787841797
+      },
+      "step_change_um": 1.0728836059570312
+    },
+    {
+      "site": "bushing-0-5",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.0248430248218
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0298690150776
+        }
+      },
+      "change_um": {
+        "cap": 24.8425479846901,
+        "flange": 29.848034242604626
+      },
+      "step_change_um": -5.0054862579145265
+    },
+    {
+      "site": "bushing-0-6",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.018895149231
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0178427696228
+        }
+      },
+      "change_um": {
+        "cap": 18.894672393798828,
+        "flange": 17.821788787841797
+      },
+      "step_change_um": 1.0728836059570312
+    },
+    {
+      "site": "bushing-0-7",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8961303699817
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.9760498654166
+        }
+      },
+      "change_um": {
+        "cap": -103.87010685542464,
+        "flange": -23.971115418362388
+      },
+      "step_change_um": -79.89899143706225
+    },
+    {
+      "site": "bushing-0-8",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.1136310313909
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0693891584499
+        }
+      },
+      "change_um": {
+        "cap": 113.63055455376525,
+        "flange": 69.3681776149333
+      },
+      "step_change_um": 44.26237693883195
+    },
+    {
+      "site": "bushing-1-0",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.018895149231
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.1756170704242
+        }
+      },
+      "change_um": {
+        "cap": 18.894672393798828,
+        "flange": 175.59608958924855
+      },
+      "step_change_um": -156.70141719544972
+    },
+    {
+      "site": "bushing-1-1",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.0382792194672
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.1381437387137
+        }
+      },
+      "change_um": {
+        "cap": 38.27874263004105,
+        "flange": 138.12275787870476
+      },
+      "step_change_um": -99.84401524866371
+    },
+    {
+      "site": "bushing-1-2",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8501179354131
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.2290673711361
+        }
+      },
+      "change_um": {
+        "cap": -149.88254142406277,
+        "flange": 229.04639030116414
+      },
+      "step_change_um": -378.9289317252269
+    },
+    {
+      "site": "bushing-1-3",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.1172896681956
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0178427696228
+        }
+      },
+      "change_um": {
+        "cap": 117.28919135839533,
+        "flange": 17.821788787841797
+      },
+      "step_change_um": 99.46740257055353
+    },
+    {
+      "site": "bushing-1-4",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.0686042321648
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.1426563570374
+        }
+      },
+      "change_um": {
+        "cap": 68.60375532767193,
+        "flange": 142.6353762024064
+      },
+      "step_change_um": -74.03162087473447
+    },
+    {
+      "site": "bushing-1-5",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.9540033428855
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0178427696228
+        }
+      },
+      "change_um": {
+        "cap": -45.99713395168692,
+        "flange": 17.821788787841797
+      },
+      "step_change_um": -63.818922739528716
+    },
+    {
+      "site": "bushing-1-6",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.678706813321
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.1525153891787
+        }
+      },
+      "change_um": {
+        "cap": -321.2936635161441,
+        "flange": 152.49440834372763
+      },
+      "step_change_um": -473.7880718598717
+    },
+    {
+      "site": "bushing-1-7",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.0161374195081
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.170894990226
+        }
+      },
+      "change_um": {
+        "cap": 16.136942670982535,
+        "flange": 170.87400939101371
+      },
+      "step_change_um": -154.73706672003118
+    },
+    {
+      "site": "bushing-1-8",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.9917812024804
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.2106966987229
+        }
+      },
+      "change_um": {
+        "cap": -8.219274356747519,
+        "flange": 210.67571788796613
+      },
+      "step_change_um": -218.89499224471365
+    },
+    {
+      "site": "bushing-2-0",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.9289344495505
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.9024795460255
+        }
+      },
+      "change_um": {
+        "cap": -71.06602728663347,
+        "flange": -97.54143480950006
+      },
+      "step_change_um": 26.47540752286659
+    },
+    {
+      "site": "bushing-2-1",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8440017346217
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.859210474786
+        }
+      },
+      "change_um": {
+        "cap": -155.9987422155018,
+        "flange": -140.81050604897882
+      },
+      "step_change_um": -15.188236166522984
+    },
+    {
+      "site": "bushing-2-2",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.9022587022667
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.202455276826
+        }
+      },
+      "change_um": {
+        "cap": -97.74177457040878,
+        "flange": 202.43429599099727
+      },
+      "step_change_um": -300.17607056140605
+    },
+    {
+      "site": "bushing-2-3",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8133417828587
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.8300109940418
+        }
+      },
+      "change_um": {
+        "cap": -186.6586939784156,
+        "flange": -170.00998679316126
+      },
+      "step_change_um": -16.648707185254352
+    },
+    {
+      "site": "bushing-2-4",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8746168252716
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.9007023244881
+        }
+      },
+      "change_um": {
+        "cap": -125.38365156558484,
+        "flange": -99.3186563468953
+      },
+      "step_change_um": -26.064995218689546
+    },
+    {
+      "site": "bushing-2-5",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.26307287538
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0178427696228
+        }
+      },
+      "change_um": {
+        "cap": 263.0723985428176,
+        "flange": 17.821788787841797
+      },
+      "step_change_um": 245.2506097549758
+    },
+    {
+      "site": "bushing-2-6",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.9285950643596
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.2744988907299
+        }
+      },
+      "change_um": {
+        "cap": -71.40541247758847,
+        "flange": 274.4779098949266
+      },
+      "step_change_um": -345.88332237251507
+    },
+    {
+      "site": "bushing-2-7",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8109682455478
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.8540398716063
+        }
+      },
+      "change_um": {
+        "cap": -189.03223128938862,
+        "flange": -145.9811092286145
+      },
+      "step_change_um": -43.051122060774105
+    },
+    {
+      "site": "bushing-2-8",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.051556890502
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.9340810772187
+        }
+      },
+      "change_um": {
+        "cap": 51.55641366479813,
+        "flange": -65.93990361625401
+      },
+      "step_change_um": 117.49631728105214
+    },
+    {
+      "site": "bushing-3-0",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8269725289558
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.9192514077455
+        }
+      },
+      "change_um": {
+        "cap": -173.02794788133724,
+        "flange": -80.7695730894693
+      },
+      "step_change_um": -92.25837479186794
+    },
+    {
+      "site": "bushing-3-1",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8630400389709
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.9990043632135
+        }
+      },
+      "change_um": {
+        "cap": -136.96043786626433,
+        "flange": -1.0166176214170264
+      },
+      "step_change_um": -135.9438202448473
+    },
+    {
+      "site": "bushing-3-2",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8443128160932
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0617130547276
+        }
+      },
+      "change_um": {
+        "cap": -155.687660743979,
+        "flange": 61.692073892686494
+      },
+      "step_change_um": -217.3797346366655
+    },
+    {
+      "site": "bushing-3-3",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.9975264863884
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0178427696228
+        }
+      },
+      "change_um": {
+        "cap": -2.473990448720542,
+        "flange": 17.821788787841797
+      },
+      "step_change_um": -20.29577923656234
+    },
+    {
+      "site": "bushing-3-4",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.903584431477
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.2057022813578
+        }
+      },
+      "change_um": {
+        "cap": -96.41604536011528,
+        "flange": 205.68130052288325
+      },
+      "step_change_um": -302.0973458829985
+    },
+    {
+      "site": "bushing-3-5",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8909054786116
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 753.0156430123898
+        }
+      },
+      "change_um": {
+        "cap": -109.09499822560065,
+        "flange": 15.622031554812565
+      },
+      "step_change_um": -124.71702978041321
+    },
+    {
+      "site": "bushing-3-6",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 787.0445347407344
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.8839119916939
+        }
+      },
+      "change_um": {
+        "cap": 44.534263897276105,
+        "flange": -116.10898914102563
+      },
+      "step_change_um": 160.64325303830174
+    },
+    {
+      "site": "bushing-3-7",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8478510663472
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.7695799887932
+        }
+      },
+      "change_um": {
+        "cap": -152.14941048998298,
+        "flange": -230.44099204173563
+      },
+      "step_change_um": 78.29158155175264
+    },
+    {
+      "site": "bushing-3-8",
+      "median_mm": {
+        "cap": {
+          "workcell.glb": 787.0000004768372,
+          "decoded.glb": 786.8104270054903
+        },
+        "flange": {
+          "workcell.glb": 753.000020980835,
+          "decoded.glb": 752.849243431095
+        }
+      },
+      "change_um": {
+        "cap": -189.57347134687552,
+        "flange": -150.77754973992796
+      },
+      "step_change_um": -38.79592160694756
+    }
+  ]
+}

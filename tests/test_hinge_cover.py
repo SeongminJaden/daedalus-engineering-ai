@@ -3382,3 +3382,26 @@ def test_flat_bushing_controls_separate_height_bias_from_registration_spread():
                 assert .00123 < np.ptp(change) < .00125 and -.118 < min(change) < -.117
             else:
                 assert np.ptp(change)<1e-10 and -.018 < min(change) < -.017
+
+
+def test_workcell_flat_step_changes_survive_common_height_correction():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    report = json.loads((data/"workcell-web-400-steps.json").read_text())
+    for key,digest in report["inputs"].items():
+        assert hashlib.sha256((data/f"workcell-web-400-{key}.json").read_bytes()).hexdigest() == digest
+    rows = report["rows"]
+    assert len({r["site"] for r in rows}) == len(rows) == 36
+    for row in rows:
+        cap,flange = (row["median_mm"][k] for k in ("cap","flange"))
+        source,decoded = (cap[k]-flange[k] for k in ("workcell.glb","decoded.glb"))
+        assert abs(source-34)<.0002
+        assert abs((decoded-source)*1000-row["step_change_um"]) < 1e-8
+        for surface,values in row["median_mm"].items():
+            assert row["change_um"][surface] == 1000*(values["decoded.glb"]-values["workcell.glb"])
+    change = np.array([r["step_change_um"] for r in rows])
+    assert (abs(change)>100).sum() == 15 and (change>0).sum() == 13
+    assert rows[change.argmin()]["site"] == "bushing-1-6"
+    assert np.allclose(np.percentile(change,[0,50,100]),[-473.788,-32.430,245.251],rtol=0,atol=.001)

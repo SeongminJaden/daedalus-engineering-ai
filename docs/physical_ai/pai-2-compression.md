@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Step height across all bushings
+
+Transfer the two [flat footprints](#registration-on-adjacent-flat-surfaces)
+from the control bushing to all 36 source centers. Use the same world
+coordinates in both scenes. Each 0.5 mm square contains 256 × 256
+overhead rays. Every source ray lies within 0.1 µm of its intended
+plane. The same named bushing supplies every first return.
+
+Subtract the flange median from the cap median within each mesh.
+The source step is 34 mm. The table gives decoded minus source.
+
+| Quantity | Minimum (µm) | Median (µm) | Maximum (µm) |
+| --- | ---: | ---: | ---: |
+| Cap height change | −321.294 | −27.108 | +263.072 |
+| Flange height change | −230.441 | +17.822 | +274.478 |
+| Step change | −473.788 | −32.430 | +245.251 |
+
+The absolute step change exceeds 100 µm at 15 sites. This threshold
+summarizes the distribution. At `bushing-1-6` the cap falls 321.294 µm
+while the flange rises 152.494 µm. A common vertical translation
+cancels from the step. Local slope and shape changes can still affect
+the two medians.
+
+Run `python -m scripts.check_workcell_steps` to reproduce the
+[paired heights](workcell-web-400-steps.json). The script checks both
+GLB hashes and replays the original zero-shift control. These are
+sampled surface heights from one WEB job.
+
 ### Registration on adjacent flat surfaces
 
 Move the [rim sweep](#camera-position-at-the-control-pixel) 4 mm in
