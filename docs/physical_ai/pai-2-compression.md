@@ -4883,6 +4883,14 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Staggered bevels
+
+The 2,816-face control omitted both ends of the same diameters. We changed the two reduced rings at the shoulder and top bevel to retain even indices from 0 through 64 and odd indices from 65 through 127. Every omitted vertex now has its diametrically opposite partner. The extra seam vertex on each ring limits the angular gap to two index steps.
+
+After GLB export and reload, the 2,820-face mesh occupied 57,468 bytes. Across the same 15,360 samples, the number of absolute width errors above 25 µm fell from 288 to zero. Maximum width error reached 22.933 µm at the shoulder and 20.652 µm at the top. The other four bands matched the reference. The two-stop simulation retained a minimum radial clearance of 16.958 µm for the 19.96 mm pin over 256 orientations.
+
+The asymmetric reduction shifted the projected midpoint by up to 11.466 µm. A camera using this midpoint for alignment would exceed a hypothetical 10 µm centering allowance. The two-stop result assumes mechanical location independent of the camera. These discrete simulations do not establish continuous bounds or physical fit. Run `python -m scripts.check_bushing_chamfers --staggered` for the [offline results](bushing-web-415-staggered.json).
+
 ### Chamfer scan
 
 The two cylindrical sections passed the earlier width check. To test the sloped surfaces, we divided each of six exterior bands into ten equal axial intervals and sampled their midpoints at 256 orthographic orientations. Each local GLB contributed 15,360 width comparisons against the archived job 415 source. The grid gives each band equal weight regardless of its physical height. Horizontal ledges and exact seams are excluded.
@@ -4896,7 +4904,7 @@ The two cylindrical sections passed the earlier width check. To test the sloped 
 | Barrel wall | 0 | 0 |
 | Top bevel | 41.255 | 41.255 |
 
-Restoring the two outer flange bevel rings increased the file from 52,268 to 57,388 bytes. The number of absolute width errors above 25 µm fell from 1,088 to 288. The remaining errors occur at the shoulder and top bevel. For inspection across all six bands at this tolerance, keep the source until a reduced mesh meets the limit.
+Restoring the two outer flange bevel rings increased the file from 52,268 to 57,388 bytes. The number of absolute width errors above 25 µm fell from 1,088 to 288. The remaining errors occur at the shoulder and top bevel. Neither of these symmetric reductions meets the width tolerance across all six bands.
 
 Run `python -m scripts.check_bushing_chamfers` for the [sampled extrema](bushing-web-415-chamfers.json). The regression independently intersects mesh edges at each first-model extremum. This local geometric simulation excludes sensor noise and other workcell parts.
 

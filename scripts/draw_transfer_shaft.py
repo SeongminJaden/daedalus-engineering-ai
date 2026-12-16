@@ -1936,6 +1936,7 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                             peak_displacement_um=float(Fraction(peak["maximum_displacement_m_upper_bound"])
                                                        * Fraction(str(overload_factor)) * 10**6))
 
+            bounds_by_grade = {row["nominal_n_mm"]:row["range_capacity_bounds"] for row in options}
             replacements = []
             for failed_rating in grades["failed"]:
                 index = bisect_right(grades["verified"], failed_rating)
@@ -1960,6 +1961,19 @@ def _installed_right_support_sizing(pin,ptol,force,young,limits,nominal,toleranc
                         nearest_unresolved_grade=overload_peak(nearest_unknown) if nearest_unknown is not None else None,
                         reduction_from_failed_um=failed_peak["peak_displacement_um"] - verified_peak["peak_displacement_um"])
                 replacements[-1]["centered_load_deflection_comparison"] = comparison
+                witness = None
+                if next_verified is not None:
+                    bounds = bounds_by_grade[failed_rating]
+                    span = next(end for end in ends if float(end)==bounds["upper_limiting_span_mm"])
+                    offset = bounds["upper_witness_offset_mm"]
+                    def at_witness(rating):
+                        return _offset_pin_screen(pin,ptol,overload_demand,young,(limits[0],adjusted_limit),
+                                                  span,offset,(retained_left,Fraction(rating)*retention))
+                    witness = dict(load_exact_n=str(overload_demand),source_nominal_n_mm=failed_rating,
+                        upper_constraint=bounds["upper_constraint"],failed_grade=at_witness(failed_rating),
+                        verified_grade=at_witness(next_verified),
+                        nearest_unresolved_grade=None if nearest_unknown is None else at_witness(nearest_unknown))
+                replacements[-1]["failed_grade_witness_comparison"] = witness
             result["catalog"]["overload_selection"] = dict(grades,
                 lowest_verified_nominal_n_mm=min(grades["verified"],default=None),
                 replacements_for_failed_grades=replacements)

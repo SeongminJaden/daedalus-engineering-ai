@@ -2032,7 +2032,12 @@ def test_unsorted_catalog_replacements_use_verified_overload_only():
         assert peak["peak_displacement_um"] == pytest.approx(oracle["peak_displacement_um"],abs=1e-10)
         assert peak["position_from_left_mm"] == pytest.approx(oracle["peak_position_from_left_mm"],abs=1e-10)
     assert comparison["reduction_from_failed_um"] > 0
-    assert recommendation(shuffled) == dict(centered_load_deflection_comparison=comparison,failed_nominal_n_mm=94000,next_verified_nominal_n_mm=96000,
+    witness = recommendation(shuffled)["failed_grade_witness_comparison"]
+    assert not witness["failed_grade"]["passes"] and witness["verified_grade"]["passes"]
+    for key in ("installed_span_mm","load_offset_mm","load_position_from_left_mm"):
+        assert witness["failed_grade"][key] == witness["verified_grade"][key]
+    assert witness["failed_grade"]["load_offset_mm"] != 0
+    assert recommendation(shuffled) == dict(failed_grade_witness_comparison=witness,centered_load_deflection_comparison=comparison,failed_nominal_n_mm=94000,next_verified_nominal_n_mm=96000,
                                             nearest_intervening_unresolved_n_mm=95000,
                                             verified_minus_failed_nominal_n_mm=2000,
                                             verified_minus_nearest_unresolved_nominal_n_mm=1000)

@@ -4324,3 +4324,21 @@ def test_chamfer_width_independent_edge_intersection():
             points = a+(b-a)*((y-a[:,1])/(b[:,1]-a[:,1]))[:,None]
             return np.ptp(points@[np.cos(t),0,np.sin(t)])*1e6
         assert abs(width(source)-width(reduced)-band["signed_loss_um"])<1e-6
+
+
+def test_staggered_bevel_width_and_center_tradeoff():
+    import json
+    from scripts.check_bushing_chamfers import compare
+
+    data = REFERENCE.parent
+    report = compare(data,staggered=True)
+    row, = report["rows"]
+    saved, = json.loads((data/"bushing-web-415-staggered.json").read_text())["rows"]
+    assert row["faces"]==2820 and row["locator_views"]==256
+    assert row["interferences"]==0 and row["min_gap_um"]>16.95
+    assert len(row["bands"])*report["lines_per_band"]*report["views"]==15360
+    for name,band in row["bands"].items():
+        assert band["over_25_um"]==0 and band["peak_abs_um"]<25
+        for key in ("peak_abs_um","peak_center_um"):
+            assert abs(band[key]-saved["bands"][name][key])<1e-6
+    assert row["bands"]["shoulder_bevel"]["peak_center_um"]>11

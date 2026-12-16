@@ -15420,3 +15420,11 @@ Browser access unavailable. WEB guide, jobs and issue replies remain unverified.
 The offline [chamfer scan](pai-2-compression.md#chamfer-scan) found 1,088 of 15,360 widths outside 25 µm at 2,560 faces and 288 at 2,816 faces. Next, evaluate whether a reduced profile can meet the width tolerance across all six bands while retaining pin fit.
 
 Browser access unavailable. WEB guide, jobs and replies remain unchecked. No organizer mail found in the past day. Last observed 13 pending reports and 43 credits. No upload, report or credit use.
+
+### Off-center support comparison and staggered bevels
+
+2026-12-16 KST. At the failed grade's limiting offset of +0.0341797 mm, the 95,000 N/mm support passes the local static screen but remains unresolved across the full range at zero splits. The 96,000 grade passes both checks. Transfer drawing and hinge suites passed (104 and 190 tests). Next, report local margin relative to the adjusted limit alongside the full-range status.
+
+The [staggered bevel control](pai-2-compression.md#staggered-bevels) passed all 15,360 width samples and 256 mechanical locator checks offline. Next, propagate the observed midpoint bias into a camera-guided insertion model.
+
+Authenticated WEB access restored. Jobs listed 19 entries with job 415 latest and completed. Reports listed 19 completed jobs. All 13 issue reports showed New with no reply. Balance 43 credits. The Korean WEB guide showed a pre-run credit warning. No relevant fix or challenge extension confirmed. The profile entitlement through February 6 UTC does not establish a submission deadline. Retain January 30 KST. No upload, report or credit use.
