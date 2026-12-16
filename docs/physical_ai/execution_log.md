@@ -15154,3 +15154,18 @@ missed local changes at a range of thresholds.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
 organizer email found. Last observed 13 pending reports and 43 credits.
 No upload, report or credit use.
+
+### Combined support uncertainty and directional loss screening
+
+2026-12-16 KST. At 5% stiffness shortfall on both sides, the 86,000
+N/mm right support permits 100.949171 N. The 90,000 N/mm grade
+permits 101.018167 N. Next determine the maximum retained support
+shortfall for each candidate at the required 101 N.
+
+Offline [job 400 loss screening](pai-2-compression.md#directional-loss-screening)
+found that the 314.45° sample misses 20 of 28 sites at 200 µm.
+Five added directions recover all 28. Next check whether a reduced
+pattern selected on three rows transfers to the fourth bushing row.
+Chrome unavailable. WEB guide, replies and fixes unchecked. No new
+organizer email found. Last observed 13 pending reports and 43 credits.
+No upload, report or credit use.

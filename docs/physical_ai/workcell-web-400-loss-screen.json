@@ -1,0 +1,155 @@
+{
+  "inputs": {
+    "step-coverage": "a935b1f1dc8dbc01a352182ab26a360ede6c0419c145063701885444a16b219a",
+    "angle-transfer": "c249ac8c8c9928526c5364ae6208356a3969449daf724c865d47d51954ad69a1",
+    "steps": "bd7ade61d334db3a17eb5da9000e3d54dc4633790c61356e63c9c86848f7e3d1"
+  },
+  "fixed_deg": 314.45,
+  "pitch_um": 500,
+  "largest_gap": {
+    "site": "bushing-3-4",
+    "fixed_change_um": 415.27443612596926,
+    "lowest_change_um": -336.32309217216516,
+    "angle_deg": 135
+  },
+  "rows": [
+    {
+      "threshold_um": 100,
+      "eight_count": 34,
+      "fixed_count": 16,
+      "missed": [
+        "bushing-0-1",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-7",
+        "bushing-1-4",
+        "bushing-1-7",
+        "bushing-1-8",
+        "bushing-2-1",
+        "bushing-2-2",
+        "bushing-2-3",
+        "bushing-2-4",
+        "bushing-3-0",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-5",
+        "bushing-3-6",
+        "bushing-3-7",
+        "bushing-3-8"
+      ],
+      "fixed_only": [],
+      "increases_at_missed_sites": 14,
+      "minimum_additions_deg": [
+        [
+          0,
+          90,
+          225,
+          270
+        ]
+      ]
+    },
+    {
+      "threshold_um": 200,
+      "eight_count": 28,
+      "fixed_count": 8,
+      "missed": [
+        "bushing-0-2",
+        "bushing-0-4",
+        "bushing-0-7",
+        "bushing-0-8",
+        "bushing-1-0",
+        "bushing-1-2",
+        "bushing-1-4",
+        "bushing-1-5",
+        "bushing-1-8",
+        "bushing-2-0",
+        "bushing-2-1",
+        "bushing-2-2",
+        "bushing-2-3",
+        "bushing-2-4",
+        "bushing-2-6",
+        "bushing-3-0",
+        "bushing-3-2",
+        "bushing-3-4",
+        "bushing-3-5",
+        "bushing-3-8"
+      ],
+      "fixed_only": [],
+      "increases_at_missed_sites": 10,
+      "minimum_additions_deg": [
+        [
+          0,
+          45,
+          180,
+          270,
+          315
+        ]
+      ]
+    },
+    {
+      "threshold_um": 300,
+      "eight_count": 13,
+      "fixed_count": 3,
+      "missed": [
+        "bushing-1-1",
+        "bushing-1-2",
+        "bushing-1-4",
+        "bushing-2-0",
+        "bushing-2-2",
+        "bushing-2-4",
+        "bushing-2-6",
+        "bushing-3-0",
+        "bushing-3-4",
+        "bushing-3-8"
+      ],
+      "fixed_only": [],
+      "increases_at_missed_sites": 5,
+      "minimum_additions_deg": [
+        [
+          0,
+          45,
+          180
+        ]
+      ]
+    },
+    {
+      "threshold_um": 400,
+      "eight_count": 5,
+      "fixed_count": 3,
+      "missed": [
+        "bushing-1-1",
+        "bushing-2-0"
+      ],
+      "fixed_only": [],
+      "increases_at_missed_sites": 0,
+      "minimum_additions_deg": [
+        [
+          45,
+          180
+        ]
+      ]
+    },
+    {
+      "threshold_um": 500,
+      "eight_count": 1,
+      "fixed_count": 1,
+      "missed": [],
+      "fixed_only": [],
+      "increases_at_missed_sites": 0,
+      "minimum_additions_deg": [
+        []
+      ]
+    },
+    {
+      "threshold_um": 600,
+      "eight_count": 1,
+      "fixed_count": 1,
+      "missed": [],
+      "fixed_only": [],
+      "increases_at_missed_sites": 0,
+      "minimum_additions_deg": [
+        []
+      ]
+    }
+  ]
+}

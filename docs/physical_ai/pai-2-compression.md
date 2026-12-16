@@ -4883,6 +4883,35 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Directional loss screening
+
+How often does the [fixed inspection](#transfer-across-bushings)
+miss a loss recorded elsewhere on a bushing? Use the 0.5 mm median
+at 314.45° and compare with the lowest signed change among the
+[eight reference directions](#four-versus-eight-inspection-directions).
+Flag a site if its step decreases by at least the stated amount.
+A positive change does not trigger this screen.
+
+| Loss (µm) | Eight directions | Fixed | Missed | Smallest additions to 314.45° (degrees) |
+| ---: | ---: | ---: | ---: | --- |
+| 100 | 34 | 16 | 18 | 0, 90, 225, 270 |
+| 200 | 28 | 8 | 20 | 0, 45, 180, 270, 315 |
+| 300 | 13 | 3 | 10 | 0, 45, 180 |
+| 400 | 5 | 3 | 2 | 45, 180 |
+| 500 | 1 | 1 | 0 | None |
+| 600 | 1 | 1 | 0 | None |
+
+At 200 µm, ten of the twenty missed sites show an increase at the
+fixed angle. On `bushing-3-4`, the step rises 415.274 µm at 314.45°
+and falls 336.323 µm at 135°. The fixed angle adds no unique flags
+at the six thresholds. Enumerating subsets of the eight directions
+gives the shortest additions that recover every reference flag for
+each threshold separately. These are in-sample counts for a single
+mesh pair. Eight directions can still miss changes between samples.
+
+Run `python -m scripts.compare_step_coverage --loss-screen` to
+reproduce the [site lists and direction sets](workcell-web-400-loss-screen.json).
+
 ### Transfer across bushings
 
 Apply the [selected angle](#inspection-placement) of 314.45° to all

@@ -1,4 +1,5 @@
 """Compare every four-direction subset with the eight archived job 400 measurements."""
+import argparse
 import hashlib
 from itertools import combinations
 import json
@@ -40,5 +41,51 @@ def compare(data):
                 above_100=int((peak>100).sum()),subsets=rows)
 
 
+def loss_screen(data):
+    raw = {k:(data/f"workcell-web-400-{k}.json").read_bytes()
+           for k in ("step-coverage","angle-transfer","steps")}
+    base,transfer,steps = map(json.loads,raw.values())
+    hashes = {k:hashlib.sha256(v).hexdigest() for k,v in raw.items()}
+    if base!=compare(data) or steps["pitch_um"]!=500 or steps["n"]!=transfer["n"]:
+        raise ValueError("Inconsistent inspection settings")
+    sites = base["sites"]
+    if sites!=[r["site"] for r in transfer["rows"]] or len(sites)!=36:
+        raise ValueError("Mismatched transfer sites")
+    fixed = []
+    for row in transfer["rows"]:
+        sample, = [r for r in row["samples"] if r["pitch_um"]==500]
+        fixed.append(sample["median_change_um"])
+    fixed = np.array(fixed)
+    if not np.isfinite(fixed).all():
+        raise ValueError("Missing transfer sample")
+    values = np.array(base["changes_um"])
+    lowest = values.min(axis=1)
+    worst = int(np.argmax(fixed-lowest))
+    rows = []
+    for threshold in range(100,601,100):
+        flagged = values<=-threshold
+        baseline = flagged.any(axis=1)
+        single = fixed<=-threshold
+        missed = baseline & ~single
+        # Keep the fixed direction and enumerate the smallest additions covering all misses.
+        for size in range(9):
+            choices = [list(combo) for combo in combinations(range(8),size)
+                       if flagged[missed][:,combo].any(axis=1).all()]
+            if choices:
+                break
+        rows.append(dict(threshold_um=threshold,eight_count=int(baseline.sum()),fixed_count=int(single.sum()),
+                         missed=[sites[i] for i in np.flatnonzero(missed)],
+                         fixed_only=[sites[i] for i in np.flatnonzero(single & ~baseline)],
+                         increases_at_missed_sites=int((missed & (fixed>0)).sum()),
+                         minimum_additions_deg=[[base["angles_deg"][j] for j in c] for c in choices]))
+    return dict(inputs=hashes,fixed_deg=transfer["angle_deg"],pitch_um=500,
+                largest_gap=dict(site=sites[worst],fixed_change_um=fixed[worst],
+                                 lowest_change_um=lowest[worst],
+                                 angle_deg=base["angles_deg"][int(values[worst].argmin())]),rows=rows)
+
+
 if __name__=="__main__":
-    print(json.dumps(compare(Path("docs/physical_ai")),indent=2,allow_nan=False))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--loss-screen",action="store_true",help="Compare fixed and eight-direction step losses")
+    run = loss_screen if parser.parse_args().loss_screen else compare
+    print(json.dumps(run(Path("docs/physical_ai")),indent=2,allow_nan=False))

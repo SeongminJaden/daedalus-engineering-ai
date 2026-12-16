@@ -3742,3 +3742,34 @@ def test_frozen_angle_is_local_to_selection_bushing():
     assert np.all(changes<0,axis=1).sum()==19
     assert np.all(changes>0,axis=1).sum()==16
     assert abs(changes.min()+418.423)<.001 and abs(changes.max()-418.886)<.001
+
+
+def test_fixed_loss_screen_and_minimal_supplementary_directions():
+    import json
+    from scripts.compare_step_coverage import loss_screen
+
+    def archive(name):
+        return json.loads((REFERENCE.parent/f"workcell-web-400-{name}.json").read_text())
+
+    report = loss_screen(REFERENCE.parent)
+    assert report==archive("loss-screen")
+    base = archive("step-coverage")
+    fixed = {r["site"]:next(s["median_change_um"] for s in r["samples"] if s["pitch_um"]==500)
+             for r in archive("angle-transfer")["rows"]}
+    assert report["fixed_deg"]==314.45 and report["largest_gap"]["site"]=="bushing-3-4"
+    assert [len(row["missed"]) for row in report["rows"]]==[18,20,10,2,0,0]
+    for row in report["rows"]:
+        limit = -row["threshold_um"]
+        by_angle = {angle:{site for site,v in zip(base["sites"],column) if v<=limit}
+                    for angle,column in zip(base["angles_deg"],zip(*base["changes_um"]))}
+        a = set.union(*by_angle.values())
+        b = {site for site,v in fixed.items() if v<=limit}
+        assert row["eight_count"]==len(a) and row["fixed_count"]==len(b)
+        assert set(row["missed"])==a-b and set(row["fixed_only"])==b-a
+        assert row["increases_at_missed_sites"]==sum(fixed[s]>0 for s in a-b)
+        valid = []
+        for mask in range(256):
+            angles = [angle for i,angle in enumerate(by_angle) if mask & (1<<i)]
+            if a<=b.union(*(by_angle[k] for k in angles)):
+                valid.append(angles)
+        assert sorted(c for c in valid if len(c)==min(map(len,valid)))==row["minimum_additions_deg"]

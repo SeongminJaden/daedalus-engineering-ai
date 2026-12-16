@@ -1713,3 +1713,22 @@ def test_right_support_catalog_screens_weakest_stock_at_both_span_limits():
     for invalid in ([],[0],[1,1],[math.nan],[-1]):
         with pytest.raises(ValueError,match="catalog"):
             drawing.check_collision_fit(None,20,13,pin_load_reserve_n=1,pin_right_support_catalog=invalid)
+
+
+def test_catalog_with_two_support_shortfalls_replays_combined_extremes():
+    from fractions import Fraction as F
+    args = (13.876,.01,101,200,(15,20.1133),F("149.9"),F(".05"),(100000,50000))
+    options = dict(shortfall=.05,catalog=[85000,86000,90000])
+    fixed = drawing._installed_right_support_sizing(*args,**options)["catalog"]
+    both = drawing._installed_right_support_sizing(*args,**options,left_shortfall=.05)["catalog"]
+    assert fixed["lowest_passing_nominal_n_mm"]==86000
+    assert both["retained_left_guaranteed_n_mm"]==95000 and both["lowest_passing_nominal_n_mm"]==90000
+    for candidate in both["candidates"]:
+        effective = F(candidate["nominal_n_mm"])*F(".95")
+        for row in candidate["endpoint_replay"]:
+            expected = drawing._solid_pin_bending(13.876,.01,101,F(str(row["installed_span_mm"])),200,
+                limits=args[4],support_stiffness_n_mm=(95000,effective))
+            assert expected["full_span_load_screen"]==row["load_screen"]
+    for invalid in (-.05,1,float("inf")):
+        with pytest.raises(ValueError,match="Left support shortfall"):
+            drawing.check_collision_fit(None,20,13,pin_right_support_catalog=[90000],pin_left_support_shortfall=invalid)
