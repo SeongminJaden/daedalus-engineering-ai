@@ -3015,3 +3015,27 @@ def test_rigid_bushing_translation_changes_five_degree_decision_at_four_steps():
     assert sweep[0].tolist() == rigid["original_um"]
     assert np.all(np.diff(sweep,axis=0)>0)
     assert (sweep[:,2]>=100).tolist() == [False]*4+[True]*2
+
+
+def test_matched_bushing_offsets_preserve_gap_loss_across_reserve_crossing():
+    import hashlib
+    import json
+
+    data = REFERENCE.parent
+    study = json.loads((data/"workcell-web-400-placement.json").read_text())
+    for key, digest in study["inputs"].items():
+        raw = (data/f"workcell-web-400-{key}.json").read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == digest
+    launch = json.loads((data/"workcell-web-400-launch-witness.json").read_text())
+    assert study["target"] == launch["target"]
+    assert study["faces"] == {"workcell.glb": 3072, "decoded.glb": 958}
+    assert study["tracking_error_deg"] == launch["cases"][0]["tracking_error_deg"] == 5
+    rows = study["rows"]
+    assert [r["y_um"] for r in rows] == [-50,-10,-1,-.25,-.2,0,.2,.25,1,10,50]
+    for name, gap in launch["cases"][0]["normal_gap_um"].items():
+        assert abs(rows[5][name]-gap) < 1e-8
+        assert np.all(np.diff([r[name] for r in rows]) < 0)
+    assert rows[3]["decoded.glb"] > 100 > rows[4]["decoded.glb"]
+    for row in rows:
+        assert row["workcell.glb"] > 632
+        assert 583 < row["loss_um"] == row["workcell.glb"]-row["decoded.glb"] < 583.23

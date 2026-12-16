@@ -14747,3 +14747,18 @@ a differential gap change. Chrome access unavailable in this chat.
 Guide changes, replies, jobs and balance remain unverified since the
 last observation of 13 pending reports and 43 credits. Offline only.
 No submission or credit use.
+
+### Matched placement and drawing margin comparison
+
+2026-12-16 KST. Among the two minimum cap increases, the first
+drawing retains 0.009 mm service clearance above requirement and
+0.648 microdegrees of angular reserve. The second retains 0.029 mm
+and 0.367 microdegrees. Both are nondominated in the static model.
+These small angular differences have no hardware confirmation.
+
+[Job 400 paired offsets](pai-2-compression.md#matched-bushing-offsets)
+show a 583.005–583.226 µm reduction in gap across 11 samples.
+Next isolate which contact surface controls the largest difference
+by comparing top and side faces at the same pose. Chrome unavailable.
+Guide, replies and credits could not be refreshed. Last recorded
+13 pending reports and 43 credits. No upload, report or spending.

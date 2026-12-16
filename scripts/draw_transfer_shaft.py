@@ -708,6 +708,22 @@ def _assess_offered_grade(shop,grade,place,swept,required,alignment,headroom,win
     return result
 
 
+def _label_relaxation_margins(options):
+    """Compare service and worst-interface angular residuals among equal-cost repairs."""
+    points = []
+    for option in options:
+        evidence = option["verified_grade"]
+        linear = evidence["service_gap_verification"]["remaining_margin_mm"]
+        angles = evidence["angular_margin_after_requirement_deg"]
+        angle = min(angles.values())
+        points.append((linear,angle))
+        option["performance_margins"] = dict(service_mm=linear,worst_angular_deg=angle,
+                                             limiting_interfaces=[k for k,v in angles.items() if v==angle])
+    for option,(linear,angle) in zip(options,points,strict=True):
+        option["performance_margins"]["nondominated"] = not any(
+            a>=linear and b>=angle and (a>linear or b>angle) for a,b in points)
+
+
 def _grade_alternatives(rows,verify,reserve,revision_caps=None):
     from collections import defaultdict
     from fractions import Fraction
@@ -765,6 +781,7 @@ def _grade_alternatives(rows,verify,reserve,revision_caps=None):
                             bracket_cap_increase_mm=float(incr_s),channel_cap_increase_mm=float(incr_c),
                             revised_bracket_cap_mm=upper_cap(ds+incr_s),revised_channel_cap_mm=upper_cap(dc+incr_c),verified_grade=evidence))
                     if picks:
+                        _label_relaxation_margins(relief["options"])
                         relief.update(feasible=True,minimum_total_increase_mm=float(best),minimum_total_increase_exact_mm=str(best))
             rejected["with_tightening_caps"] = capped
 

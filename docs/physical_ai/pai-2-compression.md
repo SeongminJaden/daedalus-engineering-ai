@@ -4883,6 +4883,34 @@ height. An identity check alone would miss these deviations. The
 with the archived inputs. The discrete offsets do not establish a
 continuous alignment tolerance.
 
+### Matched bushing offsets
+
+At the +5° launch pose, how much of the clearance difference persists
+when the bushing is misplaced by the same amount in both scenes?
+The [paired sweep](workcell-web-400-placement.json) holds the head
+frame fixed and translates only `bushing-3-4` along world Y.
+Each scene contributes its entire stationary mesh and its own moving
+part (3,072 source triangles and 958 decoded triangles).
+
+| Y shift (µm) | Source gap (µm) | Decoded gap (µm) | Difference (µm) |
+| ---: | ---: | ---: | ---: |
+| −50 | 733.025 | 150.020 | 583.005 |
+| −0.25 | 683.244 | 100.030 | 583.215 |
+| −0.20 | 683.194 | 99.980 | 583.214 |
+| 0 | 682.994 | 99.780 | 583.214 |
+| +50 | 632.964 | 49.810 | 583.153 |
+
+The source meets the 100 µm reserve at all 11 sampled offsets.
+The decoded scene meets it at four. The gap difference spans only
+0.222 µm across the samples despite the change in classification.
+All gaps remain positive. This comparison measures geometric sensitivity
+at a fixed pose. It does not establish physical contact, a manufacturing
+tolerance distribution or a cause within the compression pipeline.
+
+Run `python -m scripts.check_bushing_placement` with both archived
+job 400 GLBs. The script checks both mesh hashes and replays the
+nominal gaps before publishing the comparison.
+
 ### Rigid bushing translation
 
 Does the decision depend on deforming a single vertex? The

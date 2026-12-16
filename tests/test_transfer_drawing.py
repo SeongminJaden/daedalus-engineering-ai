@@ -1133,7 +1133,8 @@ def test_drawing_caps_find_previously_dominated_stock_and_respect_exact_boundari
     rows = [row(1.4,.4,.01),row(1.2,.4,.05),row(1.30,.34,.05),row(1.31,.31,.05),row(1.32,.29,.05)]
     rejected = rows[0]["first_rejected_datum_grade"] = dict(datum_grade_mm=.05)
     def verified(s,c,g):
-        return dict(feasible=True,point=(s,c,g))
+        return dict(feasible=True,point=(s,c,g),service_gap_verification=dict(remaining_margin_mm=.01),
+                    angular_margin_after_requirement_deg={"housing":.001,"pin":.002})
     drawing._grade_alternatives(rows,verified,.05,(.08,.11))
     assert rejected["recovery_objectives"]["minimum_total_tightening_mm"]==.16
     constrained = rejected["with_tightening_caps"]
@@ -1151,7 +1152,8 @@ def test_minimum_cap_relaxation_reports_tied_repairs_with_forward_replay():
     rows = [row(1.4,.4,.01),row(1.2,.4,.05),row(1.30,.34,.05),row(1.31,.31,.05)]
     rejected = rows[0]["first_rejected_datum_grade"] = dict(datum_grade_mm=.05)
     def verify(s,c,g):
-        return dict(feasible=True,point=(s,c,g))
+        return dict(feasible=True,point=(s,c,g),service_gap_verification=dict(remaining_margin_mm=.01),
+                    angular_margin_after_requirement_deg={"housing":.001,"pin":.002})
     drawing._grade_alternatives(rows,verify,.05,(.08,.08))
     r = rejected["with_tightening_caps"]["cap_relaxation"]
     assert r["minimum_total_increase_exact_mm"]=="1/50"
@@ -1163,3 +1165,13 @@ def test_minimum_cap_relaxation_reports_tied_repairs_with_forward_replay():
         assert p["verified_grade"]["point"]==(p["shop_tolerance_mm"],p["common_channel_tolerance_mm"],.05)
     drawing._grade_alternatives(rows,verify,.1,(.08,.08))
     assert not rejected["with_tightening_caps"]["cap_relaxation"]["feasible"]
+
+
+def test_equal_relaxation_margin_labels_retain_dominated_and_equal_drawings():
+    options = [dict(verified_grade=dict(service_gap_verification=dict(remaining_margin_mm=gap),
+                                        angular_margin_after_requirement_deg={"housing":a,"pin":b}))
+               for gap,a,b in [(1,3,2),(2,1,1),(1,2,1),(.5,2,2),(1,2,2)]]
+    drawing._label_relaxation_margins(options)
+    assert [v["performance_margins"]["nondominated"] for v in options]==[True,True,False,False,True]
+    assert options[0]["performance_margins"]["limiting_interfaces"]==["pin"]
+    assert options[1]["performance_margins"]["limiting_interfaces"]==["housing","pin"]

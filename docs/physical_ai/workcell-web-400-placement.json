@@ -1,0 +1,81 @@
+{
+  "inputs": {
+    "launch-witness": "47874771fbad1192ab1c12b05eeb5696af9142b2c4d3957a87335c5a21bd35b4",
+    "route-witness": "778db9f49045a33d3b0d46c96157242549533a774c6f2fa794dc5d1be86cb837",
+    "diagonal": "7d8cd463731f2d7ccfc451f9afe947e39ad2958d6ede85adaabe66fa87300bbb"
+  },
+  "target": "bushing-3-4",
+  "faces": {
+    "workcell.glb": 3072,
+    "decoded.glb": 958
+  },
+  "tracking_error_deg": 5,
+  "rows": [
+    {
+      "y_um": -50,
+      "workcell.glb": 733.0246957751559,
+      "decoded.glb": 150.0198007943335,
+      "loss_um": 583.0048949808224
+    },
+    {
+      "y_um": -10,
+      "workcell.glb": 693.000314003203,
+      "decoded.glb": 109.77390260417545,
+      "loss_um": 583.2264113990276
+    },
+    {
+      "y_um": -1,
+      "workcell.glb": 683.9948281045135,
+      "decoded.glb": 100.77938516100359,
+      "loss_um": 583.21544294351
+    },
+    {
+      "y_um": -0.25,
+      "workcell.glb": 683.2443709462895,
+      "decoded.glb": 100.02984204073927,
+      "loss_um": 583.2145289055502
+    },
+    {
+      "y_um": -0.2,
+      "workcell.glb": 683.1943404690745,
+      "decoded.glb": 99.9798724993883,
+      "loss_um": 583.2144679696862
+    },
+    {
+      "y_um": 0,
+      "workcell.glb": 682.9942185602148,
+      "decoded.glb": 99.77999433398449,
+      "loss_um": 583.2142242262303
+    },
+    {
+      "y_um": 0.2,
+      "workcell.glb": 682.7940966513551,
+      "decoded.glb": 99.58011616858067,
+      "loss_um": 583.2139804827743
+    },
+    {
+      "y_um": 0.25,
+      "workcell.glb": 682.7440661741401,
+      "decoded.glb": 99.53014662722971,
+      "loss_um": 583.2139195469105
+    },
+    {
+      "y_um": 1,
+      "workcell.glb": 681.9936090159159,
+      "decoded.glb": 98.78060350696539,
+      "loss_um": 583.2130055089506
+    },
+    {
+      "y_um": 10,
+      "workcell.glb": 672.9881231172265,
+      "decoded.glb": 89.78608606379353,
+      "loss_um": 583.202037053433
+    },
+    {
+      "y_um": 50,
+      "workcell.glb": 632.9637413452737,
+      "decoded.glb": 49.8104529830297,
+      "loss_um": 583.153288362244
+    }
+  ]
+}
