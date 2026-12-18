@@ -1,0 +1,47 @@
+{
+  "schema": "daedalus.synthetic_cartesian_demo.v1",
+  "demo_id": "vertical_approach-02",
+  "frame": "arm_base",
+  "units": {
+    "position": "m",
+    "time": "s"
+  },
+  "split": "held_out",
+  "provenance": {
+    "kind": "synthetic",
+    "creator": "Daedalus Engineering AI",
+    "method": "Prescribed Cartesian waypoints from vertical_approach template v1"
+  },
+  "permitted_use": [
+    "static_evaluation",
+    "kinematic_rollout",
+    "redistribution"
+  ],
+  "samples": [
+    {
+      "t": 0.0,
+      "xyz": [
+        0.45,
+        0.26,
+        0.05
+      ]
+    },
+    {
+      "t": 0.7,
+      "xyz": [
+        0.45,
+        0.21,
+        0.05
+      ]
+    },
+    {
+      "t": 1.4,
+      "xyz": [
+        0.45,
+        0.16,
+        0.05
+      ]
+    }
+  ],
+  "content_sha256": "ec22ddfd10fb6fe75fbbc657893b18ce5f8d5edce6cca1c2a6ca3ea892eb42da"
+}

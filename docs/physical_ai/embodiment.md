@@ -274,3 +274,23 @@ At the reference length with braking, reducing wall thickness reduced forearm ma
 | 4 mm | 0.400 kg | 3.481 N·m | 4.133 N·m | 4.773 µm |
 
 Three of eighteen combinations passed the combined screen. The short 4 mm arm passed with both strategies and the reference 4 mm arm passed with braking. The short 3 mm arm met the deflection threshold at 4.478 µm but exceeded the bending threshold at 1.088 MPa. Criteria are illustrative and the results cover one synthetic return. Joint motion follows kinematic commands, so changing inertia affects estimated loads without changing the tracking path at fixed length. Dynamic tracking under actuator saturation remains untested.
+
+## Development transfers
+
+Does the choice of controller change which forearms remain feasible across two lateral transfers? The [manifest](embodiment-tasks-v1/manifest.json) assigns both transfers to development. Two vertical approaches share a separate template and remain reserved. The earlier return informed the screen and stays outside both families.
+
+```sh
+python -m projects.manipulator.embodiment_tasks audit
+python -m projects.manipulator.embodiment_tasks development
+```
+
+The [36 records](embodiment-development-v1.jsonl) retain all failures. Each transfer uses the nine designs, two synthetic control strategies and thresholds from the matched wall experiment.
+
+| Strategy | Transfer 01 | Transfer 02 | Same designs passing both |
+|---|---:|---:|---|
+| Without braking | 0/9 | 1/9 | None |
+| With braking | 2/9 | 2/9 | Reference and 20 mm shorter, both 4 mm |
+
+Only two of eighteen design and control combinations satisfied every screen on both tasks. The templates are deterministic and the two transfers share a lineage. These counts do not estimate a population success rate. The independent static load case and sampled inverse dynamics leave actuator saturation and loaded tracking unresolved.
+
+For selection, require complete coverage and a pass on every development transfer. Minimize forearm mass among eligible combinations, breaking exact ties by worst final position error and then design digest and braking flag. Freeze the selected combination, control baseline, policy digest and thresholds before scoring any vertical approach. Report failure if the eligible set is empty.

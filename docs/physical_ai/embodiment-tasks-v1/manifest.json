@@ -1,0 +1,33 @@
+{
+  "schema": "daedalus.task_families.v1",
+  "tasks": [
+    {
+      "demo_id": "lateral_transfer-01",
+      "family": "lateral_transfer",
+      "lineage": "lateral_transfer-template-v1",
+      "split": "development",
+      "content_sha256": "b3c1fdd9b9181508abc6b33827c13913cacfdc89a22814b669b4a86ad59ad250"
+    },
+    {
+      "demo_id": "lateral_transfer-02",
+      "family": "lateral_transfer",
+      "lineage": "lateral_transfer-template-v1",
+      "split": "development",
+      "content_sha256": "fe3ed523069aea374dc758d5873cf355108bcd8756a1ebd4491be91c3d6bead1"
+    },
+    {
+      "demo_id": "vertical_approach-01",
+      "family": "vertical_approach",
+      "lineage": "vertical_approach-template-v1",
+      "split": "held_out",
+      "content_sha256": "4be42947657643dc986fbf6d59225a6ada5d3d29c7a0d57fa8f4074168a62f4a"
+    },
+    {
+      "demo_id": "vertical_approach-02",
+      "family": "vertical_approach",
+      "lineage": "vertical_approach-template-v1",
+      "split": "held_out",
+      "content_sha256": "ec22ddfd10fb6fe75fbbc657893b18ce5f8d5edce6cca1c2a6ca3ea892eb42da"
+    }
+  ]
+}

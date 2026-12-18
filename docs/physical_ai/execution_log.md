@@ -15610,3 +15610,11 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New 
 [Job 613 twist poses](pai-2-compression.md#chain-extension-under-twist) retained 80.328–80.357 µm of lost travel at five fixed angles. No distinct defect established. Close the chain study pending a relevant change. Next, consider a different assembly mechanism with a measurable robotics consequence and a local negative control before any new quote.
 
 WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No upload, report or credit use. The embodiment and chain suites passed 52 tests and the site build check passed.
+
+### Development task partition and optical encoder control
+
+2026-12-18 KST. [Development transfers](embodiment.md#development-transfers) produced 36 distinct records reproduced byte for byte. The reference and shorter 4 mm forearms with braking passed both synthetic transfers. Two vertical approaches remain unevaluated. Next, implement the documented development selection rule, reject incomplete pairs and freeze the baseline and candidate before any reserved run.
+
+[Encoder disk](pai-2-compression.md#optical-encoder-disk) matched the analytic mask on both tracks. A deliberately closed slot lost four of 2,048 counts with zero invalid transitions. This is a local control only. Next, verify the source hash, guide, job list, balance and quote for one WEB comparison. Check registration and decode the export before drawing conclusions.
+
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No upload, report or credit use. The embodiment, chain and encoder suites passed 60 tests. Site build check passed.

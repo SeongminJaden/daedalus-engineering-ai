@@ -11250,3 +11250,21 @@ This experiment explains the limits of using tray geometry after marker
 loss. The source and export share the pose ambiguity. To evaluate a change
 to marker preservation, use the [isolated marker retest](#retesting-the-two-reported-job-400-failures)
 and compare recovered IDs at the frozen image sizes.
+
+## Optical encoder disk
+
+Can mesh simplification alter a robot joint reading without triggering an invalid quadrature transition? The [synthetic disk](encoder-disk-001.glb) contains 512 through slots, one index aperture and a shaft bore. The 60 mm diameter source has 100,356 triangles and SHA-256 `c49f3a9f4b1aa7d60e963edde97d3b2c3739543d3d7b0c75bce943d8ebdeb447`.
+
+```sh
+python -m scripts.check_encoder_disk docs/physical_ai/encoder-disk-001.glb
+python -m pytest -q tests/test_encoder_disk.py
+```
+
+Sample one turn at 16,384 half-step angles. Project along Y at radii of 27.5 mm for A and B and 22 mm for the index. B lags A by eight samples. Count transitions across the wrap boundary. The source masks agree with the analytic aperture pattern at every sample.
+
+| Local control | A pulses | Index pulses | Signed counts | Reverse | Invalid |
+|---|---:|---:|---:|---:|---:|
+| Source GLB | 512 | 1 | 2048 | 0 | 0 |
+| First slot filled deliberately | 511 | 1 | 2044 | 0 | 0 |
+
+Four lost counts imply 0.703125° of accumulated error per turn before index correction. This geometric test assumes opaque surfaces and ideal point detectors. It excludes beam width, electronics and timing jitter. No WEB export has been measured. Check frame, scale and angular registration before interpreting a service comparison.

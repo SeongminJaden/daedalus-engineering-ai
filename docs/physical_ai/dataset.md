@@ -756,3 +756,9 @@ key after a 0.1 µm inset. The +100 µm row changes from zero to 85.401 mm².
 This label describes a geometric intrusion at a fixed pose. All four records
 share a CAD case and optimizer job. Keep them together when splitting by
 case to prevent the same geometry appearing in training and evaluation.
+
+### Task family partition
+
+The [v1 manifest](embodiment-tasks-v1/manifest.json) binds each synthetic demonstration to a family, template lineage, split and content digest. The audit groups identical frame, units and samples independently of labels. It rejects duplicates, reuse of the exploratory demonstrations and declared lineages spanning splits. Near-duplicates with altered samples require separate review.
+
+In the [development archive](embodiment-development-v1.jsonl), join on manifest digest, task content digest, design digest and braking flag. The evaluation row ID identifies the individual result. Keep all 18 combinations per task. No held-out scores enter this archive.
