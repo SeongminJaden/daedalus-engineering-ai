@@ -56,10 +56,17 @@ def source():
 
 def case(role):
     prior = source()[role]
+    return extended_hold(prior, prior["fit"]["mass_kg"])
+
+
+def extended_hold(prior, mass):
+    """Extend a verified first-second control using the supplied hold mass."""
+    role = prior["role"]
+    if mass is None or not np.isfinite(mass) or mass < 0:
+        raise ValueError("Expected a finite fitted mass")
     _,choice,arm,design = next(r for r in qualified_designs() if r[0]==role)
     if choice["design_sha256"]!=prior["design_sha256"]:
         raise ValueError("Frozen arm mismatch")
-    mass = prior["fit"]["mass_kg"]
     run = replay(arm,design,16,10.,plant_substeps=2,integrator="rk4",observation_delay_updates=1,
                  predictor=predict,actual_payload_kg=.55,terminal_hold_updates=192,hold_model_payload_kg=mass)
     trace = run["control_trace"]

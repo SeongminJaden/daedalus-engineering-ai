@@ -653,3 +653,20 @@ At 3 s both tools met the position limit while moving too fast. Both first met t
 Both transfer summaries and first-second hold summaries matched the prior replay. Neither arm clipped torque or exceeded sampled travel limits. This criterion excludes orientation and cannot certify behavior between samples or beyond the trace.
 
 Run `python -m projects.manipulator.embodiment_hold_dwell` to reproduce the [97 samples per design and dwell intervals](embodiment-hold-dwell-v1.json).
+
+### Dwell across velocity grid origins
+
+We extended the zero-origin pair to the same four-second horizon and reused the half-step traces. The common task required 13 consecutive samples spanning 250 ms with position error at most 0.5 mm and tool speed at most 1 mm/s. The velocity grid moved only in the payload estimator. All four transfers and first hold seconds matched their respective archives.
+
+![Position error in the last second for each arm and grid setting](embodiment-phase-dwell.svg)
+
+| Arm | Velocity offset | Error at 4 s | Lowest peak error within a speed-qualified 250 ms window | First confirmation |
+|---|---|---:|---:|---:|
+| Candidate | Zero | 0.5071 mm | 0.5132 mm | None by 4 s |
+| Baseline | Zero | 0.2014 mm | 0.2079 mm | 3.375 s |
+| Candidate | Half step | 0.2460 mm | 0.2074 mm | 3.375 s |
+| Baseline | Half step | 0.4788 mm | 0.4386 mm | 3.375 s |
+
+The zero-origin candidate missed the position limit by 7.1 µm at the endpoint. Even its best speed-qualified window, from 3.75 to 4 s, exceeded that limit by 13.2 µm at the start. Its error was still decreasing at the end of the record. The baseline met the criterion at both settings. These are two selected conditions on a single simulated path. Their counts do not estimate a population success rate.
+
+Run `python -m projects.manipulator.embodiment_phase_dwell` to reproduce the [phase comparison](embodiment-phase-dwell-v1.json). Run `python -m scripts.plot_phase_dwell` to regenerate the figure and compute the best windows from both archives.

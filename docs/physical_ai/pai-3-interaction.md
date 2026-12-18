@@ -131,3 +131,5 @@ The [crossed estimator study](embodiment.md#separating-position-and-velocity-res
 [Half-step hold replay](embodiment.md#hold-replay-with-a-half-step-velocity-offset) reversed the terminal position ranking while preserving the lower full-hold RMS of the baseline arm. The grid offset was selected after examining mass estimates.
 
 [Sampled dwell](embodiment.md#sampled-dwell-after-transfer) required 250 ms within position and speed limits. Both designs qualified at 3.375 s while their endpoint position margins differed.
+
+[Four-second replays](embodiment.md#dwell-across-velocity-grid-origins) gave the baseline a qualifying dwell at both estimator origins. The zero-origin candidate completed without clipping yet missed the position limit. Preserve this case when comparing controller changes.

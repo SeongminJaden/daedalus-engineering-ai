@@ -792,3 +792,5 @@ The [grid origin archive](embodiment-encoder-origin-v1.json) stores two simulate
 The [shifted holds](embodiment-origin-hold-v1.json) use a velocity offset selected from the earlier grid study. Label them as within-trajectory sensitivity cases. Preserve the shared path split and distinguish the terminal observation from the full-hold RMS.
 
 The [two-second dwell trace](embodiment-hold-dwell-v1.json) extends each shifted hold. Keep the first second with the existing episode and index observations by absolute tick. First entry, first confirmed residence, subsequent exits and residence at the final sample are distinct labels. A missing tick breaks the observed interval.
+
+The [dwell comparison](embodiment-phase-dwell-v1.json) adds two zero-origin extensions. The half-step rows reference the preceding archive. The zero-origin candidate completed the simulation but missed the sampled task criterion. Preserve both labels, the four-second horizon and the paired path split.

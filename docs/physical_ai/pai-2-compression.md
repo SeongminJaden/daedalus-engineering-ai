@@ -11592,3 +11592,19 @@ All 1,152 source rays reached the cap at 50 mm range. In the archived export, 72
 This geometric check reproduces the [triangle-ownership result](#workbench-leg-caps-during-virtual-disassembly) without matching exported labels. The 705 mm range difference describes a virtual disassembly with ideal rays. No physical depth sensor or service renderer was involved.
 
 Run `python -m scripts.workcell_leg_scan artifacts/beta/complex-workcell-001 --figure scan.svg` to regenerate the plot and [hit counts](workcell-web-400-leg-scan.json).
+
+### Carrier yaw under a tolerance stack
+
+A yaw error turns the two gauge centers about their shared midpoint. This differs from spinning each pin about its own axis. The fixture has 60.000 mm bore spacing, 60.080 mm pin spacing and 50 µm nominal radial clearance per bore. We tested an illustrative stack of ±10 µm pin spacing, ±2 µm bore spacing, 2 µm radial clearance loss and a common planar translation bounded by a 1 µm disk. These are engineering assumptions for a sensitivity test. No manufacturing distribution was measured.
+
+For circular bores, we enumerated pitch corners and evaluated the maximum center distance over both yaw directions. For each convex mesh wall, we maximized the projection of the pin center over the yaw interval, including any direction aligned with the wall normal. A positive minimum slack covers both pins throughout that interval. The analysis assumes upright, rigid round gauges and the straight extrusions in the fixture archive.
+
+| Pitch and allowances | Circular yaw limit | Fine mesh yaw limit | Circular margin at ±0.020° | Fine mesh margin at ±0.020° |
+|---|---:|---:|---:|---:|
+| 60.080 mm, nominal | 0.05726° | 0.05600° | +8.65 µm | +8.26 µm |
+| 60.080 mm, stacked | 0.01840° | 0.01432° | −0.18 µm | −0.57 µm |
+| 60.075 mm, stacked | 0.03397° | 0.03194° | +2.26 µm | +1.86 µm |
+
+With the stated bounds, a centered insertion at 60.080 mm retained positive clearance but the ±0.020° interval did not. Reducing the gauge pitch by 5 µm restored positive worst-case clearance in both models. This is a virtual carrier adjustment on the same plate. The coarse input already failed at zero yaw in all three cases.
+
+Run `python -m scripts.dowel_yaw_budget` to reproduce the [angular brackets and margins](dowel-yaw-v1.json). The brackets are narrower than 0.0000001° in the numerical model. For a future service output, verify extrusion and convexity first. A deformed wall needs the depth-resolved check.

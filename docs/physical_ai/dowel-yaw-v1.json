@@ -1,0 +1,95 @@
+{
+  "allowances_mm": {
+    "bore_pitch": 0.002,
+    "pin_pitch": 0.01,
+    "radial_loss": 0.002,
+    "translation": 0.001
+  },
+  "analytic": {
+    "nominal": {
+      "at_002_deg_um": 8.650169,
+      "pin_pitch_mm": 60.08,
+      "straight_um": 10.0,
+      "yaw_limit_bracket_deg": [
+        0.05725755691528321,
+        0.05725765228271486
+      ]
+    },
+    "reduced_pitch": {
+      "at_002_deg_um": 2.255571,
+      "pin_pitch_mm": 60.075,
+      "straight_um": 3.5,
+      "yaw_limit_bracket_deg": [
+        0.03396711349487305,
+        0.03396720886230469
+      ]
+    },
+    "stack": {
+      "at_002_deg_um": -0.17863,
+      "pin_pitch_mm": 60.08,
+      "straight_um": 1.0,
+      "yaw_limit_bracket_deg": [
+        0.018404483795166023,
+        0.018404579162597662
+      ]
+    }
+  },
+  "meshes": {
+    "coarse": {
+      "scenarios": {
+        "nominal": {
+          "at_002_deg_um": -47.733829,
+          "pin_pitch_mm": 60.08,
+          "straight_um": -46.292923,
+          "yaw_limit_bracket_deg": null
+        },
+        "reduced_pitch": {
+          "at_002_deg_um": -54.146271,
+          "pin_pitch_mm": 60.075,
+          "straight_um": -52.783137,
+          "yaw_limit_bracket_deg": null
+        },
+        "stack": {
+          "at_002_deg_um": -56.583785,
+          "pin_pitch_mm": 60.08,
+          "straight_um": -55.276146,
+          "yaw_limit_bracket_deg": null
+        }
+      },
+      "sha256": "0c77dc1440ed4bc11e3a10f9ad2e22046525baaa1c4b79e9990335126f00e751"
+    },
+    "fine": {
+      "scenarios": {
+        "nominal": {
+          "at_002_deg_um": 8.258127,
+          "pin_pitch_mm": 60.08,
+          "straight_um": 9.610469,
+          "yaw_limit_bracket_deg": [
+            0.05600175857543946,
+            0.056001853942871105
+          ]
+        },
+        "reduced_pitch": {
+          "at_002_deg_um": 1.863207,
+          "pin_pitch_mm": 60.075,
+          "straight_um": 3.110742,
+          "yaw_limit_bracket_deg": [
+            0.03193798065185546,
+            0.03193807601928711
+          ]
+        },
+        "stack": {
+          "at_002_deg_um": -0.567195,
+          "pin_pitch_mm": 60.08,
+          "straight_um": 0.610936,
+          "yaw_limit_bracket_deg": [
+            0.014316654205322266,
+            0.014316749572753907
+          ]
+        }
+      },
+      "sha256": "91460a8936d0774e098050624a569c27f959223e5aad7becec749f943340e7d2"
+    }
+  },
+  "schema": "daedalus.dowel_yaw.v1"
+}
