@@ -11487,3 +11487,15 @@ A front-facing orthographic camera registers each target to a square field. We i
 At 32 pixels across the target, the aligned source recovered 961 junctions. Shifting both axes by half a pixel gave zero alternating junctions among 900 resolved sites, with 61 unresolved at the boundary. Sampling alone can therefore erase the source pattern. At 64, 96 and 128 pixels across, all 961 source junctions survived each tested offset (0, 0.25 and 0.5 pixels). The registered job 348 export recovered zero at every one of those nine settings. This is a simulated sampling comparison on a prior export.
 
 Run `python -m scripts.checker_camera /path/to/inspection-stage_glb.low.glb` to reproduce the [footprint results](inspection-stage-web-348-camera.json).
+
+### Two-dowel geometry control
+
+[The paired plate](app-field-study.md#two-dowel-registration) isolates a fit decision that can change before compression. We measured distance from each gauge center at the plate midplane to the nearest decoded plate triangle and subtracted the ideal 5 mm radius. The axial half-thickness of 7 mm exceeds the bore radius. The generated bore walls are straight extrusions. This midplane test does not certify the complete insertion path of a distorted export.
+
+| Offline representation | Plate triangles | Left and right radial margin | At 60.12 mm gauge pitch |
+|---|---:|---:|---:|
+| Analytic cylinders | — | +10.00 µm | −10.00 µm |
+| Fine GLB | 2,036 | +9.61 µm | −10.39 µm |
+| Coarse GLB | 188 | −46.29 µm | −66.24 µm |
+
+Both GLBs came from the same STEP file. Only the fine input preserved the nominal fit decision. If tested on WEB, compare the output with its own input first. An interference already present in the coarse mesh cannot be attributed to the service. Neither GLB has been submitted.

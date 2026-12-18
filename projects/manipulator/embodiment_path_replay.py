@@ -34,9 +34,12 @@ def rk4_step(q, v, h, initial_acceleration, acceleration):
     return q + h*(v + 2*v2 + 2*v3 + v4)/6, v + h*(k1 + 2*k2 + 2*k3 + k4)/6
 
 
-def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None, actual_payload_kg=.5, terminal_hold_updates=0, hold_model_payload_kg=None):
+def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None, actual_payload_kg=.5, terminal_hold_updates=0, hold_model_payload_kg=None, hold_mass_estimator=None):
     if type(terminal_hold_updates) is not int or terminal_hold_updates < 0:
         raise ValueError("Terminal hold updates must be a nonnegative integer")
+    if hold_mass_estimator is not None and (not callable(hold_mass_estimator) or not terminal_hold_updates
+            or observation_delay_updates != 1 or plant_substeps is None or hold_model_payload_kg is not None):
+        raise ValueError("Hold mass estimation requires a traced delayed hold without an explicit mass update")
     if hold_model_payload_kg is not None and (not terminal_hold_updates or
             not np.isfinite(hold_model_payload_kg) or hold_model_payload_kg < 0):
         raise ValueError("Hold model payload requires a hold and finite nonnegative mass")
@@ -89,6 +92,11 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
     for i in range(steps):
         if hold_model_payload_kg is not None and i == steps-terminal_hold_updates:
             controller_payload = hold_model_payload_kg
+        if hold_mass_estimator is not None and i == steps-terminal_hold_updates:
+            # At update i the latest observation is the end of interval i-2.
+            controller_payload = hold_mass_estimator(trace[:-1])
+            if not np.isfinite(controller_payload) or controller_payload < 0:
+                raise ValueError("Invalid inferred payload mass")
         goal,goal_v,goal_a = commands[i*count]
         inertia, bias = plant_terms(q, v)
         if observation_delay_updates:

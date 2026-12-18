@@ -59,9 +59,8 @@ Reviewed 18 December 2026. The desktop study will use a cloud workstation. The c
 
 | Priority | Workstation | Hardware | Selection rationale |
 |---|---|---|---|
-| 1 | [AWS EC2 g7e.8xlarge](https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html) | 32 vCPU, 16 cores, 256 GiB RAM, one RTX PRO 6000 Blackwell Server Edition, 96 GiB | [Seoul and Tokyo](https://aws.amazon.com/about-aws/whats-new/2026/07/amazon-g7e-additional-regions/). Test Ubuntu 24.04 with [NVIDIA GRID](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-nvidia-driver.html) and [Amazon DCV](https://docs.aws.amazon.com/dcv/latest/adminguide/servers.html). Attach 1.5 TiB of encrypted EBS workspace. |
+| 1 | [Azure NC RTX PRO 6000 BSE v6](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-rtxpro6000-bse-v6-series) | NC36ds_xl has 36 vCPU, 132 GiB and a 24 GB quarter GPU. NC144ds_xl has 144 vCPU, 516 GiB and a full 96 GB GPU. | Check Korea Central quota, [Ubuntu 24.04 GRID](https://learn.microsoft.com/azure/virtual-machines/linux/n-series-driver-setup) and fractional GPU acceptance. Keep results off ephemeral NVMe. |
 | 2 | [Google Cloud g4-standard-48](https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines) | 48 vCPU, 180 GB RAM, one RTX PRO 6000 Blackwell, 96 GB | [Seoul asia-northeast3-a or Tokyo asia-northeast1-b](https://docs.cloud.google.com/compute/docs/regions-zones/gpu-regions-zones). Check RTX virtual workstation licensing, Ubuntu image and [regional and global GPU quota](https://docs.cloud.google.com/compute/resource-usage). Use supported Hyperdisk storage. Local SSD is temporary. |
-| 3 | [AWS EC2 g6e.8xlarge](https://aws.amazon.com/ec2/instance-types/accelerated-computing/) | 32 vCPU, 256 GiB RAM, one L40S, 48 GB | [Seoul fallback](https://aws.amazon.com/about-aws/whats-new/2025/03/amazon-ec2-g6e-instances-seoul-region/). Confirm device acceptance and compare a current quote when G7e capacity is unavailable. |
 
 ### Cloud credit candidates
 
@@ -69,9 +68,9 @@ Cloud billing is independent of AeroPyle test credits. No unconditional free GPU
 
 | Program | Eligibility screen and limits |
 |---|---|
-| [AWS Activate Founders](https://aws.amazon.com/startups/credits/) | Self-funded startups start at USD 1,000 if accepted. Selected participants may reach USD 5,000. Check pre-Series B status, incorporation within ten years, paid-tier account and previous awards. With an eligible provider ID, evaluate Portfolio separately. [EC2 is an eligible service example](https://aws.amazon.com/aws-startups/learn/everything-you-need-to-know-about-aws-activate-credits/). Verify the actual award covers the selected GPU, disk and region. |
+| [Microsoft for Startups](https://learn.microsoft.com/startups/microsoft-for-startups/mfs-faqs) | New Azure customers without an investor referral can receive USD 200 for 90 days and an additional USD 4,800 for 180 days after business verification. Verify GPU eligibility and quota. Sponsorship can convert automatically to paid usage. |
+| [Nebius Builder](https://dev.nebius.com/builders) | USD 25 in AI Cloud credits for GPU trials. Check workstation graphics and interruption risk before committing a license to a Spot VM. |
 | [Google for Startups Start](https://cloud.google.com/startup/benefits) | Up to USD 2,000 for one year. Check formation within 24 months, working MVP, fundraising plans and no previous cloud credits beyond trial. Evaluate Scale separately for qualifying funded companies. Check accelerator coverage and quota before selecting G4. |
-| [AWS research credits](https://aws.amazon.com/government-education/research-and-technical-computing/cloud-credit-for-research/faqs/) and [Google Cloud for Researchers](https://cloud.google.com/edu/researchers) | Conditional academic path only. Establish an eligible institution, qualifying principal investigator and permitted scientific use. Exclude prize-oriented beta activity unless covered by the award. |
 | [Google Cloud trial](https://docs.cloud.google.com/free/docs/free-cloud-features) | Excluded as a standalone GPU offer. Free Trial billing restricts GPU creation. A paid upgrade entails potential charges even if trial credit remains. |
 
 Before any launch, check approved credits, expiry, quotas, capacity and an itemized hourly estimate including virtual graphics licensing, disk, snapshots, network transfer and taxes. Require explicit authorization and a time limit. Confirm at least 1 TB free workspace, Ubuntu 24.04 LTS, an eligible NVIDIA driver, interactive GPU rendering and a private remote session. Begin with one conveyor control, verify the report and observed debit, then compare a matched workcell and a CAD assembly. Record the build, GPU, driver, preset and input hashes. Save results and release the license before retiring the workstation. Check residual storage charges.
@@ -85,3 +84,9 @@ The [offline panel record](inspection-stage-web-348-junctions.json) is a referen
 ### Pixel footprint control
 
 The unprocessed inspection-grid-4 panel retained all 961 polarity-correct junctions at 64, 96 and 128 pixels across the panel for each of three simulated offsets. At 32 pixels a half-pixel shift erased the pattern even before optimization. For the first desktop comparison, retain the aligned and shifted source images at 64 pixels or higher as controls. [Sampling protocol](pai-2-compression.md#checker-sampling-under-finite-pixel-footprints). The desktop optimizer has not run on this input.
+
+### Two-dowel registration
+
+The [offline input bundle](dowel-pair.zip) contains one STEP assembly, two GLB tessellations and a manifest. Generate it with `python -m scripts.paired_dowel_plate OUTPUT_DIRECTORY` using build123d 0.13.0. STEP reimport checks the three solids, aggregate volume, cylindrical radii, axis directions and placements. The 14 mm plate has two 10.10 mm bores 60.00 mm apart. A rigid pair of 10.00 mm dowels has a 60.08 mm pitch. With the pair centered, each axis is displaced by 40 µm and the exact radial clearance is 10 µm.
+
+For the desktop CAD control, first compare the packaged tessellation with the original STEP axes. Then vary the asset optimization tolerance, retaining part names and transforms for inspection. Measure the returned plate against the same ideal cylindrical gauges. The control excludes pin faceting from the bore measurement. This is a planned desktop protocol with no APP output.

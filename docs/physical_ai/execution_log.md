@@ -15768,3 +15768,7 @@ The [job 348 archive](pai-2-compression.md#two-dimensional-checker-junctions) lo
 WEB authentication restored. All 16 reports still New without replies. Optimizer 2.0.16 remained visible. Both guides reviewed. APP approval and shared billing remain unverified. No service run, submission or provisioning. [Finite pixel footprints](pai-2-compression.md#checker-sampling-under-finite-pixel-footprints) established a sampling control for job 348 and a separate offline desktop panel. Close the checker study pending replies. Next, review the CAD input pipeline for a paired mechanical assembly with measurable downstream fit and a reproducible offline reference.
 
 33 focused tests passed. The camera archive reproduced exactly. Both hold records covered 96 updates without clipping. Site check passed.
+
+## 2026-12-18 KST — Payload identification and paired dowels
+
+The delayed estimator recovered the simulated mass under matched dynamics. Next, quantize encoder readings and measure the change in terminal error. The offline two-dowel control gave +9.61 µm and −46.29 µm at fixed axes for fine and coarse meshes from one STEP file. Repeat with mesh-derived centers before comparing service outputs. No service jobs or cloud instances ran in this comparison.

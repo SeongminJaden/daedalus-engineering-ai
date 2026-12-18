@@ -545,3 +545,11 @@ At the two-second boundary we supplied the known 0.55 kg mass to the controller 
 The corrected arm approached the target while still moving at the end of the one-second window. No torque command clipped during either hold. This is a simulation with externally supplied mass. It establishes a reference for future estimation from sensor history.
 
 Run `python -m projects.manipulator.embodiment_hold_correction` to reproduce the [matched comparison](embodiment-hold-correction-v1.json).
+
+### Estimating payload before the hold
+
+Can a controller recover the known-mass result from delayed measurements? At 2 s we fitted one mass parameter to 24 complete intervals of joint history (1.740–1.990 s). The fit uses midpoint states, finite differences of velocity and the applied torques after clipping. We bounded mass to 0–2 kg and held the estimate fixed for the remaining second.
+
+The fit returned 0.550000 kg for a simulated 0.55 kg payload. At 3 s, tool position error was 0.32416 mm with the estimate, 0.32413 mm with known mass and 20.363 mm without correction. The tool still moved at 1.925 mm/s. The estimator and simulator share a frictionless rigid model and a known lever arm. Noiseless joint histories make this a numerical consistency test. Encoder quantization remains untested.
+
+Run `python -m projects.manipulator.embodiment_payload_estimate` to reproduce the [simulation record](embodiment-payload-estimate-v1.json).
