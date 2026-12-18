@@ -14,14 +14,18 @@ INTERVALS = 48
 
 def case(role):
     pair = source()[role]
+    return evaluate_window(role,pair,pair["estimation"],lambda rows:quantize(rows,2*math.pi/4096,.01))
+
+
+def evaluate_window(role,pair,archived_fit,measure):
     _,choice,arm,design = next(r for r in qualified_designs() if r[0]==role)
     if choice["design_sha256"]!=pair["design_sha256"]:
         raise ValueError("Frozen arm identity mismatch")
     fits = {}
     def infer(history):
-        measured = quantize(history[-(INTERVALS+1):],2*math.pi/4096,.01)
+        measured = measure(history[-(INTERVALS+1):])
         fits["control"] = estimate(arm,measured)
-        if not equivalent(fits["control"],pair["estimation"]):
+        if not equivalent(fits["control"],archived_fit):
             raise ValueError("Last 24 intervals do not reproduce archived fit")
         fits["longer"] = estimate(arm,measured,intervals=INTERVALS)
         mass = fits["longer"]["mass_kg"]

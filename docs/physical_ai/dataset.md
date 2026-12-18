@@ -796,3 +796,5 @@ The [two-second dwell trace](embodiment-hold-dwell-v1.json) extends each shifted
 The [dwell comparison](embodiment-phase-dwell-v1.json) adds two zero-origin extensions. The half-step rows reference the preceding archive. The zero-origin candidate completed the simulation but missed the sampled task criterion. Preserve both labels, the four-second horizon and the paired path split.
 
 The [history window comparison](embodiment-history-window-v1.json) adds two 48-interval holds. Join each to the zero-origin control by design digest and the last delivered measurement time. The repeated 24-interval fit is a consistency check. Keep the failed control and successful intervention together.
+
+The [window-by-origin comparison](embodiment-window-phase-v1.json) contributes two half-step, 48-interval holds. It references all shorter controls and the zero-origin longer holds. Index by design, grid origin and window length, preserving the same path split. Do not count the four summary rows as additional trials.

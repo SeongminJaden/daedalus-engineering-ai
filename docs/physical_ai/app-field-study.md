@@ -114,3 +114,5 @@ The [offline radius sweep](surface-radius-388.json) compares the 384- and 768-ce
 ### Two-class cable sorting
 
 [Two offline controls](jacket-controls.zip) contain the same eight straight 200 mm jackets, with 6 mm diameters and 9 mm spacing. The alternating fixture preserves the source classes. The grouped control deliberately assigns the first four jackets one color and the remaining four another. Both fixtures contain two codes, yet the best lookup of the original alternating classes scores 8/8 and 4/8 respectively. Use the alternating fixture for a future authorized desktop trial. Reserve the grouped fixture for detector calibration. [Archived WEB comparison](pai-2-compression.md#cable-identification-by-jacket-color).
+
+The [first-hit control](pai-2-compression.md#cable-classes-from-spatial-first-hits) checked 39 longitudinal stations on each short offline fixture. The alternating control retained 936 of 936 class labels under the best color-only lookup. The grouped control retained 468. Test the raw spatial hits before using any exported node labels to diagnose occlusion or reassignment.

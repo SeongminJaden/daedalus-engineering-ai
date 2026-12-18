@@ -685,3 +685,18 @@ Both arms first met the position and speed limits at 3.125 s and confirmed 250 m
 The longer window recovered the missed candidate dwell on this simulated path with a constant 550 g payload. A longer history could include stale observations when the payload changes. The zero-origin pair alone cannot establish an optimal window or generalization to other trajectories.
 
 Run `python -m projects.manipulator.embodiment_history_window` to reproduce the [control fits, interventions and hold traces](embodiment-history-window-v1.json).
+
+### Estimator window across both grid origins
+
+We applied the same 48-interval estimator at the half-step velocity offset and joined those runs to the zero-origin pair. All four reproduced the shorter fit on the last 24 intervals and matched the archived transfer summaries. The arm, controller and simulated load stayed fixed within each comparison.
+
+| Arm | Velocity origin | Error at 4 s, 24 intervals | Error at 4 s, 48 intervals | Dwell with 24 / 48 |
+|---|---|---:|---:|---|
+| Candidate | Zero | 0.5071 mm | 0.0225 mm | Miss / pass |
+| Baseline | Zero | 0.2014 mm | 0.0247 mm | Pass / pass |
+| Candidate | Half step | 0.2460 mm | 0.2407 mm | Pass / pass |
+| Baseline | Half step | 0.4788 mm | 0.0480 mm | Pass / pass |
+
+All four longer-window trials confirmed the 250 ms dwell at 3.375 s and remained within the sampled limits through 4 s. None clipped torque or violated sampled joint travel. The effect depended on the pairing. At the half-step offset, the candidate improved by just 5.3 µm while the baseline improved by 430.8 µm. The largest endpoint error across the two tested origins was 0.2407 mm for the candidate and 0.0480 mm for the baseline with 48 intervals. This comparison covers one trajectory and two selected grid settings.
+
+Run `python -m projects.manipulator.embodiment_window_phase` to reproduce the [paired outcomes and shifted traces](embodiment-window-phase-v1.json).

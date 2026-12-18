@@ -11623,3 +11623,13 @@ The input permits 8/8 correct assignments. The output retains two codes but perm
 This calculation uses equality of stored codes within each file. It does not compare distances between linear vertex values and encoded image values. A classifier using position, geometry or node identity could exploit additional cues. The finding supplements the existing texture report. No additional optimizer run was needed.
 
 Run `python -m scripts.workcell_cable_codes artifacts/beta/complex-workcell-001` to reproduce the [per-strand codes and lookup counts](workcell-web-400-jacket-codes.json).
+
+### Cable classes from spatial first hits
+
+We tested whether the [color lookup result](#cable-identification-by-jacket-color) depended on selecting cables by name. The scan considered every scene primitive along each downward ray. At 229 stations from X = 5 to 1,145 mm in 5 mm steps, we sampled each nominal jacket center and offsets of ±2 mm along Z. We recorded the highest intersection. Only afterward did we compare the owner to the expected cable name. A tie between different codes counts as ambiguous.
+
+![Observed cable colors by lateral position before and after job 400](workcell-web-400-jacket-scan.svg)
+
+All 5,496 rays on each mesh resolved without ambiguous colors, unknown codes or unexpected owners. The input lookup correctly separated all samples. On the export, one code covered 2,061 rays from each class and the other covered 687 from each. Even the best color-only lookup recovered just 2,748 of 5,496 labels. Repeated rays check spatial coverage. They describe eight jackets in one scene and cannot be treated as independent test objects.
+
+The plot converts the input’s normalized linear vertex colors to sRGB for display and uses the output’s decoded base-color texels. It omits lighting and sensor response. Run `python -m scripts.workcell_jacket_scan artifacts/beta/complex-workcell-001 --figure scan.svg` to regenerate the figure and [per-position evidence](workcell-web-400-jacket-scan.json).
