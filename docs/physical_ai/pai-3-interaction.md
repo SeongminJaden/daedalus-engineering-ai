@@ -283,3 +283,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [The four matched combinations](embodiment.md#arm-and-hold-update-interaction) reduced position error by 0.203 mm on the baseline and 0.095 mm on the candidate when replacing the early estimate at hold onset. Both arms met dwell with either update.
 
 [Four paired comparisons](embodiment.md#update-effects-across-stations-and-origins) showed a reversal of the preferred hold update on row 02 when the velocity origin shifted. The rigid endpoint comparison supplies no additional stress or deflection samples.
+
+[The half-step candidate replay](embodiment.md#candidate-loads-at-a-half-step-origin) reproduced the reversal in position error. The modeled peak stress and bending effects also changed sign. The displacement differences were below one nanometer.

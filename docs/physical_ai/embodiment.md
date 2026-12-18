@@ -1428,3 +1428,16 @@ Run `python -m projects.manipulator.embodiment_fixture_update_interactions` for 
 | 02 | 0.5 | +0.1049 | +0.1245 | +0.0196 |
 
 Full replacement improved both arms on row 02 at zero origin and worsened both at half a step. The difference between the arms' update effects stayed positive for position and angle across all four comparisons. The speed difference changed sign at both stations. Only row 02 at zero origin has the complete structural comparison.
+
+### Candidate loads at a half-step origin
+
+Run `python -m projects.manipulator.embodiment_fixture_tracked_half` for the [row 02 half-step replay](embodiment-fixture-tracked-half-v1.json). Both updates used identical early and late estimates. The simulations reproduced the archived rigid outcomes and matched across all 384 pre-hold samples. Both confirmed dwell.
+
+| Full replacement minus equal weights | Zero origin | Half-step origin |
+| --- | ---: | ---: |
+| Final position error (mm) | −0.0951 | +0.1245 |
+| Final angular error (mrad) | −0.7497 | +0.9820 |
+| Peak hold root stress (Pa) | +54.38 | −19.74 |
+| Peak hold tool displacement (nm) | +0.658 | −0.292 |
+
+At the half-step origin, replacement increased position error from 0.0892 to 0.2137 mm. Each effect in the table reversed sign. The modeled change in bending remained below one nanometer at both origins. These differences in sampled estimates do not establish a measurable change in hardware.

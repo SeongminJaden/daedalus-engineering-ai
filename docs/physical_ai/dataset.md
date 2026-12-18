@@ -918,3 +918,5 @@ The [hold update comparison](embodiment-fixture-tracked-update-v1.json) identifi
 The [tracked factorial record](embodiment-fixture-tracked-factorial-v1.json) adds one reconstructed baseline blend to three archived cases. Compute replacement minus blend within each arm, then subtract the baseline effect from the candidate effect. The interaction concerns one station and velocity origin.
 
 The [update interaction record](embodiment-fixture-update-interactions-v1.json) groups rigid outcomes by station and velocity origin. Each group needs two arms and two update rules. A missing metric leaves that contrast null. Retain its dwell outcome when available. No new episode was generated.
+
+The [half-step replay](embodiment-fixture-tracked-half-v1.json) stores two trace digests, a common pre-hold digest, separate structural peak states and frozen endpoint references. Preserve the time of each maximum. Stress and tool bend can peak at different samples.

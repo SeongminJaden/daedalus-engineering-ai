@@ -12291,3 +12291,17 @@ Run `python -m scripts.workcell_diagonal_policy WEB_400.glb` for the [bounded tr
 | 20 | 0 | 0 | 0 |
 
 Each entry counts targets that remain clear over the entire range. Initially blocked targets stay in the denominator. The source and export favored different diagonals on three of four trays. Selecting on the export restored all 20 targets through 5 µm in this model. This offline calculation uses known collision geometry. It does not demonstrate selection from camera observations alone.
+
+### Choosing markers from length alone
+
+Run `python -m scripts.workcell_length_rule WEB_400.glb` for the [length residual experiment](workcell-length-rule-v1.json). Select the corner pair whose corrected visual length has the smallest absolute difference from the nominal diagonal. Freeze the decision before evaluating collision geometry. Exact ties use markers 0 and 8.
+
+| Maximum shift (µm) | Source, length rule | Export, length rule | Export, geometric selection |
+| ---: | ---: | ---: | ---: |
+| 0 | 20 | 16 | 20 |
+| 5 | 20 | 14 | 20 |
+| 10 | 20 | 10 | 16 |
+| 15 | 20 | 8 | 12 |
+| 20 | 0 | 0 | 0 |
+
+On the export the rule disagreed with geometric selection on trays 0 and 1. On the source it disagreed on all four trays, yet still cleared all 20 targets through 15 µm. A rotated marker pair can preserve length exactly. These synthetic observations show why length alone cannot establish alignment.

@@ -1,0 +1,188 @@
+{
+  "schema": "daedalus.workcell_length_rule.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "decisions": {
+    "source": {
+      "0": {
+        "signed_errors_um": [
+          4.189849751201624,
+          4.785628311410051
+        ],
+        "choice": 0
+      },
+      "1": {
+        "signed_errors_um": [
+          5.3245238930410554,
+          4.009889729678084
+        ],
+        "choice": 1
+      },
+      "2": {
+        "signed_errors_um": [
+          1.992652031129749,
+          3.4431157141801005
+        ],
+        "choice": 0
+      },
+      "3": {
+        "signed_errors_um": [
+          6.728759684521135,
+          6.030143388707776
+        ],
+        "choice": 1
+      }
+    },
+    "visual": {
+      "0": {
+        "signed_errors_um": [
+          -31.94214366378234,
+          -18.615337978533653
+        ],
+        "choice": 1
+      },
+      "1": {
+        "signed_errors_um": [
+          22.351251530938754,
+          57.87829877654249
+        ],
+        "choice": 0
+      },
+      "2": {
+        "signed_errors_um": [
+          6.317568462865797,
+          54.4810227360304
+        ],
+        "choice": 0
+      },
+      "3": {
+        "signed_errors_um": [
+          4.016260037820185,
+          -61.81234916971534
+        ],
+        "choice": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "limit_um": 0,
+      "source": {
+        "always_clear": 20,
+        "minimum_um": 15.240205947564256,
+        "disagree": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "geometric_clear": 20
+      },
+      "visual": {
+        "always_clear": 16,
+        "minimum_um": -4.556075025441767,
+        "disagree": [
+          "0",
+          "1"
+        ],
+        "geometric_clear": 20
+      }
+    },
+    {
+      "limit_um": 5,
+      "source": {
+        "always_clear": 20,
+        "minimum_um": 10.24107209677905,
+        "disagree": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "geometric_clear": 20
+      },
+      "visual": {
+        "always_clear": 14,
+        "minimum_um": -9.555414420213317,
+        "disagree": [
+          "0",
+          "1"
+        ],
+        "geometric_clear": 20
+      }
+    },
+    {
+      "limit_um": 10,
+      "source": {
+        "always_clear": 20,
+        "minimum_um": 5.241731873491258,
+        "disagree": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "geometric_clear": 20
+      },
+      "visual": {
+        "always_clear": 10,
+        "minimum_um": -14.55475464350111,
+        "disagree": [
+          "0",
+          "1"
+        ],
+        "geometric_clear": 16
+      }
+    },
+    {
+      "limit_um": 15,
+      "source": {
+        "always_clear": 20,
+        "minimum_um": 0.2423908220769917,
+        "disagree": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "geometric_clear": 20
+      },
+      "visual": {
+        "always_clear": 8,
+        "minimum_um": -19.554095694915375,
+        "disagree": [
+          "0",
+          "1"
+        ],
+        "geometric_clear": 12
+      }
+    },
+    {
+      "limit_um": 20,
+      "source": {
+        "always_clear": 0,
+        "minimum_um": -4.756951057073996,
+        "disagree": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "geometric_clear": 0
+      },
+      "visual": {
+        "always_clear": 0,
+        "minimum_um": -24.553437574066365,
+        "disagree": [
+          "0",
+          "1"
+        ],
+        "geometric_clear": 0
+      }
+    }
+  ],
+  "scope": "Smallest absolute diagonal length residual from nominal and corrected visual markers. Index zero denotes 0-8, index one denotes 2-6. Exact ties use zero. Collision information enters only after selection. Bounds include zero translation and both directions."
+}

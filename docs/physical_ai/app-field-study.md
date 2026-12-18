@@ -315,3 +315,5 @@ Use `python -m scripts.workcell_first_contact docs/physical_ai/complex-workcell-
 Run `python -m scripts.workcell_diagonal_swap docs/physical_ai/complex-workcell-001.glb --candidate` as an identity control. Keep the first-contact offset fixed when changing the marker pair. Check the smallest remaining clearance across the five targets before interpreting a recovered insertion.
 
 Run `python -m scripts.workcell_diagonal_policy docs/physical_ai/complex-workcell-001.glb --candidate` for the source control. Confirm identical choices and counts for each bound. When comparing a future export, retain the source choices as a separate control and keep all 20 targets in the denominator.
+
+Run `python -m scripts.workcell_length_rule docs/physical_ai/complex-workcell-001.glb --candidate` to verify identical decisions before scoring. Keep the nominal and observed marker inputs separate from the collision evaluator. Record marker disagreement even when total clearance counts match.

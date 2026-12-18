@@ -16192,3 +16192,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Row 02](embodiment.md#update-effects-across-stations-and-origins) favored averaging on both arms at half a velocity step. Next verify that reversal with tracked structural estimates for the candidate half-step blend and full replacement. Match transfer histories and preserve peak witnesses.
 
 [Per-tray selection](pai-2-compression.md#selecting-a-diagonal-before-translation) kept all 20 export targets clear through 5 µm using known collision geometry. Next test whether a rule based on observed diagonal length residual alone selects the same markers without reading the collision layer. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Half-step candidate loads and marker length — 2026-12-19 KST
+
+[Candidate half-step tracking](embodiment.md#candidate-loads-at-a-half-step-origin) reversed the update effects for endpoint errors and modeled structural peaks. Next complete the baseline half-step pair on row 02. Compare both arms under identical origin and update choices and preserve the distinction between sample extrema and physical measurements.
+
+[Length-only selection](pai-2-compression.md#choosing-markers-from-length-alone) cleared 14 of 20 export targets through 5 µm. Next test rotation consistency against a separately observed tray edge using only marker observations and the nominal layout before scoring. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
