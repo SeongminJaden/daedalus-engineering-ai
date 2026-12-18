@@ -225,3 +225,5 @@ The [dynamic forearm wrench](embodiment.md#dynamic-forearm-wrench) recovered all
 [Forearm bending during prescribed motion](embodiment.md#forearm-bending-during-prescribed-motion) was checked against nested Gauss quadrature at 864 samples and against the archived gravity solution at 104 stationary knots. Differences stayed below 4 × 10⁻²¹ rad and 5 × 10⁻²² m. These values quantify numerical agreement within the beam model.
 
 Across 864 [paired tool displacement samples](embodiment.md#tool-motion-under-forearm-loading), linear propagation and a finite rotation agreed within 8.86 pm. This bound concerns the propagation approximation only. A cancellation test checks the sign of the rotation contribution when lever motion opposes translation.
+
+The [target-frame comparison](embodiment.md#loaded-position-in-the-target-frame) uses 864 sampled states and replays the frozen nominal residual at the original knots. The 0.1 µm IK tolerance diagnoses numerical convergence. Applying it to loaded positions is a sensitivity analysis and leaves the separate 0.5 mm hold criterion unchanged.

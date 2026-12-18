@@ -1,0 +1,154 @@
+{
+  "schema": "daedalus.workcell_fit_components.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "target": "bushing-0-3",
+  "corrupt": "bushing-0-6",
+  "replacements": [
+    "bushing-0-2",
+    "bushing-1-7"
+  ],
+  "offset_xz_um": [
+    0,
+    -120
+  ],
+  "diameter_mm": 19.96,
+  "global_fit": {
+    "visible": [
+      "bushing-0-0",
+      "bushing-0-1",
+      "bushing-0-2",
+      "bushing-0-4",
+      "bushing-0-5",
+      "bushing-0-6",
+      "bushing-0-7",
+      "bushing-0-8",
+      "bushing-1-0",
+      "bushing-1-1",
+      "bushing-1-2",
+      "bushing-1-3",
+      "bushing-1-4",
+      "bushing-1-5",
+      "bushing-1-6",
+      "bushing-1-7",
+      "bushing-1-8",
+      "bushing-2-0",
+      "bushing-2-1",
+      "bushing-2-2",
+      "bushing-2-3",
+      "bushing-2-4",
+      "bushing-2-5",
+      "bushing-2-6",
+      "bushing-2-7",
+      "bushing-2-8",
+      "bushing-3-0",
+      "bushing-3-1",
+      "bushing-3-2",
+      "bushing-3-3",
+      "bushing-3-4",
+      "bushing-3-5",
+      "bushing-3-6",
+      "bushing-3-7",
+      "bushing-3-8"
+    ],
+    "source": {
+      "centroid_shift_um": [
+        -0.0011190819937390017,
+        -3.422788829476886
+      ],
+      "turn_at_target_um": [
+        7.787706210999597e-05,
+        -8.723365427451425
+      ],
+      "gap_um": 4.845641565779518,
+      "centroid_only_gap_um": 13.566380077252235,
+      "new_shift_source_turn_gap_um": 4.845641565779518,
+      "source_shift_new_turn_gap_um": 4.845641565779518
+    },
+    "mixed": {
+      "centroid_shift_um": [
+        1.3922757458595392,
+        -5.415550463072627
+      ],
+      "turn_at_target_um": [
+        0.00014176985616055145,
+        -11.769853717783489
+      ],
+      "gap_um": -0.2570155355000048,
+      "centroid_only_gap_um": 11.385345293461398,
+      "new_shift_source_turn_gap_um": 2.7750651410331924,
+      "source_shift_new_turn_gap_um": 1.8000715817471924
+    },
+    "visual": {
+      "centroid_shift_um": [
+        1.6210794281379393,
+        -6.829575327715887
+      ],
+      "turn_at_target_um": [
+        0.00014273151834108612,
+        -11.809706985562874
+      ],
+      "gap_um": -1.7237894651689345,
+      "centroid_only_gap_um": 9.9555447266534,
+      "new_shift_source_turn_gap_um": 1.343666457476883,
+      "source_shift_new_turn_gap_um": 1.7602303300501276
+    }
+  },
+  "tray_fit": {
+    "visible": [
+      "bushing-0-0",
+      "bushing-0-1",
+      "bushing-0-2",
+      "bushing-0-4",
+      "bushing-0-5",
+      "bushing-0-6",
+      "bushing-0-7",
+      "bushing-0-8"
+    ],
+    "source": {
+      "centroid_shift_um": [
+        -0.000712356312826401,
+        -14.994266001377987
+      ],
+      "turn_at_target_um": [
+        0.0012379419504740532,
+        -13.963375416528956
+      ],
+      "gap_um": -11.960774090919932,
+      "centroid_only_gap_um": 1.9983949322895795,
+      "new_shift_source_turn_gap_um": -11.960774090919932,
+      "source_shift_new_turn_gap_um": -11.960774090919932
+    },
+    "mixed": {
+      "centroid_shift_um": [
+        0.9510688893932251,
+        -19.84721531067546
+      ],
+      "turn_at_target_um": [
+        0.000592795992319372,
+        -9.662575752532307
+      ],
+      "gap_um": -12.536089376128517,
+      "centroid_only_gap_um": -2.8791298097140956,
+      "new_shift_source_turn_gap_um": -16.835610683715167,
+      "source_shift_new_turn_gap_um": -7.6612586490682615
+    },
+    "visual": {
+      "centroid_shift_um": [
+        5.3156315252822495,
+        -24.62712631290387
+      ],
+      "turn_at_target_um": [
+        0.00037369045642113324,
+        -7.671782549847173
+      ],
+      "gap_um": -15.759203557065907,
+      "centroid_only_gap_um": -8.21905253109434,
+      "new_shift_source_turn_gap_um": -21.97303487004934,
+      "source_shift_new_turn_gap_um": -5.671069883960225
+    }
+  },
+  "scope": "Fixed visible sets without rejection. Each fit rotates around its own nominal centroid. Hybrid gaps exchange either centroid shift or rotational displacement with the source. All offsets and centre substitutions are synthetic."
+}

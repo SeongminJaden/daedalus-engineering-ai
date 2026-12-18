@@ -11940,3 +11940,15 @@ At the 120 µm probe, [replace one or two observed centres](workcell-centre-exch
 | Job 400 | 5 of 35 | 129 of 595 |
 
 All three pairs that blocked the source used the exported centre at 0-2, together with 0-0, 1-7 or 2-3. The 0-2 and 1-7 pair gave −0.257 µm. Replacing only 0-2 on the export with its source observation restored +1.328 µm. These synthetic mixtures isolate sensitivity of the estimator. The results do not establish a defective mesh at 0-2.
+
+### Translation and rotation in fixture registration
+
+[Decompose the target command](workcell-fit-components-v1.json) into translation of the visible centroid and rotation about that centroid. At the 120 µm probe, exchange each term independently with the source fit while keeping the same 35 observations visible. Gaps below are in µm.
+
+| Observations | New translation only | New rotation only | Both terms |
+| --- | ---: | ---: | ---: |
+| Source | +4.85 | +4.85 | +4.85 |
+| Exported 0-2 and 1-7 only | +2.78 | +1.80 | −0.26 |
+| Job 400 | +1.34 | +1.76 | −1.72 |
+
+Both changes were needed to reverse clearance for this command. Restricting registration to the eight visible sites on tray 0 already gave −11.96 µm on the source. That fit excludes 1-7 and therefore cannot isolate the effect of the two replacements. All fits use fixed observation sets without rejection.

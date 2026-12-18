@@ -1098,3 +1098,14 @@ Run `python -m projects.manipulator.embodiment_fixture_tool_motion` to reproduce
 | Baseline | 2.6693 | 2.6671 | 30.17 |
 
 The largest displacements occur at the start of row 01. The largest motion-induced changes occur on row 02 at 1/3 s, where both displacement magnitudes decrease. The downstream links move rigidly with the forearm end. This equivalent static model excludes joint compliance, vibration and feedback correction.
+
+### Loaded position in the target frame
+
+Run `python -m projects.manipulator.embodiment_fixture_projection` for the [development comparison](embodiment-fixture-projection-v1.json). Add the signed forearm displacement to the nominal tool position error at each prescribed time. Express the sum in the moving target frame. Local +Z defines the normal for this analysis because the task manifest provides no measured panel normal.
+
+| Arm | Peak absolute Z displacement (µm) | Peak XY displacement (µm) | Peak loaded path error (µm) |
+| --- | ---: | ---: | ---: |
+| Candidate | 0.444 | 2.086 | 26.564 |
+| Baseline | 0.525 | 2.633 | 26.457 |
+
+All 104 development knot and payload combinations met the 0.1 µm numerical IK tolerance before bending. None met it after adding predicted deflection. The smallest loaded knot error was 1.674 µm. This comparison shows why solver convergence alone cannot certify placement accuracy. The path maxima include interpolation error between knots. Closed-loop dwell performance requires a separate test.

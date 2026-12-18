@@ -257,3 +257,5 @@ For a paired identity check run `python -m scripts.workcell_paired_commands docs
 Run `python -m scripts.workcell_transition docs/physical_ai/complex-workcell-001.glb --candidate` for the offline identity control. Both profiles must agree at every transition. For a future export, record first interference separately from recovery by observation rejection. The sweep changes measured centres only and leaves the collision layer fixed.
 
 The source control for `python -m scripts.workcell_centre_exchange docs/physical_ai/complex-workcell-001.glb --candidate` gives identical gaps for all 35 single and 595 paired substitutions in each direction. Keep these synthetic substitutions separate from any future APP export.
+
+Run `python -m scripts.workcell_fit_components docs/physical_ai/complex-workcell-001.glb --candidate` to verify the offline control. The source alone predicts clearance with 35 visible observations and interference with eight on the target tray. Compare exports using identical visible sites and the same centroid convention.

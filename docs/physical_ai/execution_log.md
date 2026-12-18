@@ -16018,3 +16018,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Predicted tool displacement](embodiment.md#tool-motion-under-forearm-loading) peaked at 2.1246 µm for the candidate and 2.6693 µm for the baseline. Next project displacement onto the task normal and tangent plane at matching development targets, combine it with signed nominal residuals where frames and timing match, and check for task classification changes. Preserve reserved outcomes.
 
 [Centre substitutions](pai-2-compression.md#exchanging-flange-observations) isolated three blocking pairs on source geometry. Each included 0-2. Next separate translation and rotation contributions for the 0-2 and 1-7 pair and test whether a local tray fit shares the failure. The offline identity control had no changes. No new organizer email. Authenticated replies and APP eligibility remain unverified. No login retry, upload, debit or cloud launch.
+
+### Loaded targets and registration components — 2026-12-19 KST
+
+[Predicted bending](embodiment.md#loaded-position-in-the-target-frame) exceeded the numerical IK threshold in all 104 development knot comparisons. Next evaluate a single feedforward correction using stationary gravity at the nominal knots, then replay the corrected path under prescribed motion and check position residuals and feasibility. Keep reserved outcomes and task thresholds fixed.
+
+[Breaking down registration](pai-2-compression.md#translation-and-rotation-in-fixture-registration) showed that neither centroid translation nor rotation alone reversed clearance. The tray-only fit failed on the source control. Next test a wider range of target sites with imposed rigid tray motion to quantify the cost of suppressing rotation. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
