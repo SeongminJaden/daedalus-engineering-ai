@@ -1441,3 +1441,16 @@ Run `python -m projects.manipulator.embodiment_fixture_tracked_half` for the [ro
 | Peak hold tool displacement (nm) | +0.658 | −0.292 |
 
 At the half-step origin, replacement increased position error from 0.0892 to 0.2137 mm. Each effect in the table reversed sign. The modeled change in bending remained below one nanometer at both origins. These differences in sampled estimates do not establish a measurable change in hardware.
+
+### Comparing both arms at a half-step origin
+
+Run `python -m projects.manipulator.embodiment_fixture_tracked_baseline` for the [row 02 comparison](embodiment-fixture-tracked-baseline-v1.json). The baseline replays reproduced the frozen outcomes and agreed at all 384 transfer samples. Both updates confirmed dwell on both arms.
+
+| Full replacement minus equal weights | Baseline | Candidate |
+| --- | ---: | ---: |
+| Final position error (mm) | +0.1049 | +0.1245 |
+| Final angular error (mrad) | +0.8250 | +0.9820 |
+| Peak hold root stress (Pa) | −24.65 | −19.74 |
+| Peak hold tool displacement (nm) | −0.343 | −0.292 |
+
+The baseline position error rose from 0.01636 to 0.12125 mm. On both arms the more accurate update had slightly higher modeled structural peaks. These subnanometer displacement differences come from the sampled equivalent static model. Physical significance remains unverified.

@@ -16198,3 +16198,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Candidate half-step tracking](embodiment.md#candidate-loads-at-a-half-step-origin) reversed the update effects for endpoint errors and modeled structural peaks. Next complete the baseline half-step pair on row 02. Compare both arms under identical origin and update choices and preserve the distinction between sample extrema and physical measurements.
 
 [Length-only selection](pai-2-compression.md#choosing-markers-from-length-alone) cleared 14 of 20 export targets through 5 µm. Next test rotation consistency against a separately observed tray edge using only marker observations and the nominal layout before scoring. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Baseline half-step loads and edge rotation — 2026-12-19 KST
+
+[The baseline half-step pair](embodiment.md#comparing-both-arms-at-a-half-step-origin) completed the row 02 structural comparisons. Next evaluate the effect of sampling resolution on modeled peaks using the candidate zero-origin blend archive. Compare 192 Hz against all phases of 96 and 48 Hz sampling before interpreting small peak differences.
+
+[Edge rotation agreement](pai-2-compression.md#rotation-agreement-with-a-tray-edge) matched the four geometric selections on WEB 400. Next test sensitivity to endpoint perturbations at the smallest angular decision margin. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

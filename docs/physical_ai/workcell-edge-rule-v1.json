@@ -1,0 +1,203 @@
+{
+  "schema": "daedalus.workcell_edge_rule.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "decisions": {
+    "source": {
+      "0": {
+        "edge_turn_urad": 8.549675713953809,
+        "signed_errors_urad": [
+          8.21978709269632,
+          -24.293900944606726
+        ],
+        "choice": 0,
+        "association_um": [
+          0.0,
+          0.0
+        ]
+      },
+      "1": {
+        "edge_turn_urad": -18.61398112480562,
+        "signed_errors_urad": [
+          7.422835635189963,
+          29.834297057140855
+        ],
+        "choice": 0,
+        "association_um": [
+          0.0,
+          0.0
+        ]
+      },
+      "2": {
+        "edge_turn_urad": 20.24380574423744,
+        "signed_errors_urad": [
+          -36.08787371782059,
+          -4.457271552707382
+        ],
+        "choice": 1,
+        "association_um": [
+          0.0,
+          0.0
+        ]
+      },
+      "3": {
+        "edge_turn_urad": -6.983167022264418,
+        "signed_errors_urad": [
+          30.477883961892577,
+          -17.792370645151436
+        ],
+        "choice": 1,
+        "association_um": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "visual": {
+      "0": {
+        "edge_turn_urad": 8.549023828007726,
+        "signed_errors_urad": [
+          -33.465319626987515,
+          -316.21914274892737
+        ],
+        "choice": 0,
+        "association_um": [
+          21.44350648953321,
+          14.756882575378889
+        ]
+      },
+      "1": {
+        "edge_turn_urad": -18.614605012558346,
+        "signed_errors_urad": [
+          224.08365446961355,
+          170.81205396616494
+        ],
+        "choice": 1,
+        "association_um": [
+          26.404386714240648,
+          13.906799579085869
+        ]
+      },
+      "2": {
+        "edge_turn_urad": 20.242844461223928,
+        "signed_errors_urad": [
+          -40.28368472874016,
+          345.01527863970784
+        ],
+        "choice": 0,
+        "association_um": [
+          31.766158290060233,
+          15.628924347895783
+        ]
+      },
+      "3": {
+        "edge_turn_urad": -6.984101296363711,
+        "signed_errors_urad": [
+          148.2095867659632,
+          -160.4215331456845
+        ],
+        "choice": 0,
+        "association_um": [
+          37.358230464503436,
+          19.248609218549415
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "limit_um": 0,
+      "source": {
+        "always_clear": 20,
+        "minimum_um": 15.240205947564256,
+        "disagree": [
+          "0",
+          "3"
+        ],
+        "geometric_clear": 20
+      },
+      "visual": {
+        "always_clear": 20,
+        "minimum_um": 6.323576433934358,
+        "disagree": [],
+        "geometric_clear": 20
+      }
+    },
+    {
+      "limit_um": 5,
+      "source": {
+        "always_clear": 20,
+        "minimum_um": 10.24107209677905,
+        "disagree": [
+          "0",
+          "3"
+        ],
+        "geometric_clear": 20
+      },
+      "visual": {
+        "always_clear": 20,
+        "minimum_um": 1.3247216648634872,
+        "disagree": [],
+        "geometric_clear": 20
+      }
+    },
+    {
+      "limit_um": 10,
+      "source": {
+        "always_clear": 20,
+        "minimum_um": 5.241731873491258,
+        "disagree": [
+          "0",
+          "3"
+        ],
+        "geometric_clear": 20
+      },
+      "visual": {
+        "always_clear": 16,
+        "minimum_um": -3.6746185584243047,
+        "disagree": [],
+        "geometric_clear": 16
+      }
+    },
+    {
+      "limit_um": 15,
+      "source": {
+        "always_clear": 20,
+        "minimum_um": 0.2423908220769917,
+        "disagree": [
+          "0",
+          "3"
+        ],
+        "geometric_clear": 20
+      },
+      "visual": {
+        "always_clear": 12,
+        "minimum_um": -8.67395960983857,
+        "disagree": [],
+        "geometric_clear": 12
+      }
+    },
+    {
+      "limit_um": 20,
+      "source": {
+        "always_clear": 0,
+        "minimum_um": -4.756951057073996,
+        "disagree": [
+          "0",
+          "3"
+        ],
+        "geometric_clear": 0
+      },
+      "visual": {
+        "always_clear": 0,
+        "minimum_um": -13.673301488989559,
+        "disagree": [],
+        "geometric_clear": 0
+      }
+    }
+  ],
+  "scope": "Use the top surface edge at minimum Z. Nearest visual vertices within 1 mm of nominal corners. Select by smallest rotation disagreement before collision scoring. Exact ties use 0-8 over 2-6."
+}

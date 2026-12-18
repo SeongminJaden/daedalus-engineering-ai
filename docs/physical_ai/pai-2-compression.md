@@ -12305,3 +12305,17 @@ Run `python -m scripts.workcell_length_rule WEB_400.glb` for the [length residua
 | 20 | 0 | 0 | 0 |
 
 On the export the rule disagreed with geometric selection on trays 0 and 1. On the source it disagreed on all four trays, yet still cleared all 20 targets through 15 µm. A rotated marker pair can preserve length exactly. These synthetic observations show why length alone cannot establish alignment.
+
+### Rotation agreement with a tray edge
+
+Run `python -m scripts.workcell_edge_rule WEB_400.glb` for the [edge comparison](workcell-edge-rule-v1.json). Locate the two endpoints of the top edge at minimum Z by nearest visual vertex within 1 mm of each nominal corner. Apply the same synthetic camera distortion and correction to edge and marker observations. Select the diagonal with the smaller angular disagreement relative to the observed edge before scoring against the collision layer.
+
+| Maximum shift (µm) | Export, length rule | Export, edge rule | Export, geometric selection |
+| ---: | ---: | ---: | ---: |
+| 0 | 16 | 20 | 20 |
+| 5 | 14 | 20 | 20 |
+| 10 | 10 | 16 | 16 |
+| 15 | 8 | 12 | 12 |
+| 20 | 0 | 0 | 0 |
+
+The edge rule matched geometric selection on all four export trays. The smallest remaining gap at 5 µm was 1.325 µm. The closest decision was on tray 3, where the absolute angular discrepancies differed by 12.21 µrad. Both observations came from one mesh. This result assumes known corner correspondences and does not establish robustness to noisy edge detection.

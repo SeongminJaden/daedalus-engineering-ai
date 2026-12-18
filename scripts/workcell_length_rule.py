@@ -32,10 +32,7 @@ def select(source, visual):
     return {str(g):choose(nominal[groups==g], observed[groups==g]) for g in np.unique(groups)}
 
 
-def study(visual, *, candidate=False):
-    source = (ROOT/"complex-workcell-001.glb").read_bytes()
-    decisions = {k:select(source, raw) for k, raw in (("source",source),("visual",visual))}
-    reference = evaluate(visual, candidate=candidate)
+def score(reference, decisions):
     cases = []
     for case in reference["cases"]:
         result = dict(limit_um=case["limit_um"])
@@ -48,6 +45,14 @@ def study(visual, *, candidate=False):
                                  disagree=[r["tray"] for r,i in zip(rows,indices,strict=True) if i not in r["selected"]],
                                  geometric_clear=case[label+"_clear"])
         cases.append(result)
+    return cases
+
+
+def study(visual, *, candidate=False):
+    source = (ROOT/"complex-workcell-001.glb").read_bytes()
+    decisions = {k:select(source, raw) for k, raw in (("source",source),("visual",visual))}
+    reference = evaluate(visual, candidate=candidate)
+    cases = score(reference, decisions)
     metadata = {k:reference[k] for k in ("source_sha256","visual_sha256","collision_sha256","matches_web_400","diameter_mm")}
     return dict(schema="daedalus.workcell_length_rule.v1", **metadata, decisions=decisions, cases=cases,
                 scope="Smallest absolute diagonal length residual from nominal and corrected visual markers. "

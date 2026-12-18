@@ -920,3 +920,5 @@ The [tracked factorial record](embodiment-fixture-tracked-factorial-v1.json) add
 The [update interaction record](embodiment-fixture-update-interactions-v1.json) groups rigid outcomes by station and velocity origin. Each group needs two arms and two update rules. A missing metric leaves that contrast null. Retain its dwell outcome when available. No new episode was generated.
 
 The [half-step replay](embodiment-fixture-tracked-half-v1.json) stores two trace digests, a common pre-hold digest, separate structural peak states and frozen endpoint references. Preserve the time of each maximum. Stress and tool bend can peak at different samples.
+
+The [baseline half-step record](embodiment-fixture-tracked-baseline-v1.json) joins its two replays to the frozen candidate archive by digest. Compare replacement minus averaging within each arm before subtracting the baseline effect from the candidate effect.
