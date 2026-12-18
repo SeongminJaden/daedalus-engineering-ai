@@ -757,6 +757,21 @@ Both arms reached all 13 tool poses on each panel transfer. The solver started f
 | 02 | Candidate | 0.539 | 1.139 |
 | 02 | Baseline | 0.560 | 1.195 |
 
-The extrema cover each joint cubic, including both one-sided accelerations at internal knots. Limits were 2 rad/s and 8 rad/s². Cartesian accuracy between knots, loaded torques and closed-loop tracking remain open.
+The extrema cover each joint cubic, including both one-sided accelerations at internal knots. Limits were 2 rad/s and 8 rad/s². The load screen below examines the interpolated reference. Closed-loop tracking remains open.
 
 Run `python -m projects.manipulator.embodiment_fixture_ik` to reproduce the [development archive](embodiment-fixture-ik-v1.json).
+
+## Panel transfer loads
+
+The shoulder set the peak absolute joint torque in all eight sampled cases. The smallest margin was 5.374 N·m against the 10 N·m limit on the baseline arm in row 02. Neither design had lower peak torque on both rows.
+
+| Row | Arm | 0.50 kg peak (N·m) | 0.55 kg peak (N·m) |
+|---|---|---:|---:|
+| 01 | Candidate | 4.3117 | 4.5297 |
+| 01 | Baseline | 4.3100 | 4.5280 |
+| 02 | Candidate | 4.3963 | 4.6147 |
+| 02 | Baseline | 4.4076 | 4.6261 |
+
+Each transfer used 97 distinct times. Evaluating both one-sided accelerations at the 11 interior knots gave 108 inverse dynamics evaluations per load. The largest sampled deviations from the prescribed Cartesian path were 27.144 µm in position and 0.131419 mrad in orientation. These estimates cover the interpolated commands before feedback, friction or contact.
+
+Run `python -m projects.manipulator.embodiment_fixture_load` to reproduce the [per-joint peak records](embodiment-fixture-load-v1.json).

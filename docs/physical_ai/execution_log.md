@@ -15862,3 +15862,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [All 52 development knots](embodiment.md#panel-transfer-kinematics) solved and the four interpolated joint paths passed. Next verify the frozen paths under 0.50 and 0.55 kg loads at eight subdivisions per segment with both knot accelerations. Measure the independent Cartesian interpolation errors before replay. Keep reserved slots outside development.
 
 [Local source lookup](app-field-study.md#matched-source-files) now covers 23 WEB jobs through 619. Matched all 22 distinct digests to archived source bytes, including the hub and material spheres. The 27 APP fixtures still share two exact inputs. Thirteen distinct focused tests passed. No new organizer email. No login retry, upload, debit or cloud provisioning. Authenticated replies and APP approval remain unverified.
+
+### Panel loads and annotation transfer — 2026-12-18 KST
+
+[Eight panel load screens](embodiment.md#panel-transfer-loads) passed. Next implement a bounded feedback replay on panel_rows-01 for both arms at the zero velocity origin. Check against independent fixture poses, preserve signed terminal error and use the prescribed Cartesian endpoint for dwell. Leave the second row and half-step for matched follow-up and keep the slot split reserved.
+
+[Job 400 label audit](pai-2-compression.md#overhead-instance-label-transfer) linked 396 wrong background labels to the previously observed pin loss. No duplicate report. The local deletion control affected nine rays. Fifteen focused tests passed in the combined run. An unrelated rail area test skipped because Shapely was unavailable. No new organizer mail, login retry, upload, debit or cloud activity. APP eligibility and authenticated replies remain unverified.

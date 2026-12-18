@@ -157,3 +157,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 ### Panel transfers
 
 [All four development paths](embodiment.md#panel-transfer-kinematics) passed the prescribed joint constraints. Preserve the knots for inverse dynamics. Neither slot task was evaluated.
+
+### Loaded panel paths
+
+[All eight sampled checks](embodiment.md#panel-transfer-loads) passed. The ordering of the two designs by peak torque changed across the panel rows. Retain both arms for feedback simulation.

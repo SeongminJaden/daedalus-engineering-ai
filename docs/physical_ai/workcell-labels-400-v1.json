@@ -1,0 +1,52 @@
+{
+  "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "depth_limit_mm": 0.5,
+  "groups": {
+    "bin": {
+      "both": 36,
+      "depth_pass": 36,
+      "mismatched_owners": {},
+      "name_match": 36,
+      "rays": 36,
+      "sites": 4
+    },
+    "bushing": {
+      "both": 324,
+      "depth_pass": 324,
+      "mismatched_owners": {},
+      "name_match": 324,
+      "rays": 324,
+      "sites": 36
+    },
+    "cable": {
+      "both": 72,
+      "depth_pass": 72,
+      "mismatched_owners": {},
+      "name_match": 72,
+      "rays": 72,
+      "sites": 8
+    },
+    "pin": {
+      "both": 36,
+      "depth_pass": 36,
+      "mismatched_owners": {
+        "bench": 396
+      },
+      "name_match": 36,
+      "rays": 432,
+      "sites": 48
+    },
+    "roller": {
+      "both": 216,
+      "depth_pass": 216,
+      "mismatched_owners": {},
+      "name_match": 216,
+      "rays": 216,
+      "sites": 24
+    }
+  },
+  "matches_job_400": true,
+  "pitch_mm": 1,
+  "schema": "daedalus.workcell_labels.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b"
+}

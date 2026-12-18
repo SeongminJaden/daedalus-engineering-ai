@@ -808,3 +808,5 @@ The [reverse mass intervention](embodiment-reverse-swap-v1.json) adds two diagno
 The [fixture manifest](embodiment-task-family-v1.json) contains four synthetic task definitions and no episodes. Group the two station translations of each template in the same split. Pair designs by task ID, task digest and velocity grid origin. A station shift is a related observation within the fixture family. Keep both staggered slots reserved until the controller and design comparison are fixed.
 
 The [panel IK archive](embodiment-fixture-ik-v1.json) records 52 joint solutions for 26 prescribed poses across two arms. Retain these as four design–task paths with shared Cartesian references. Velocity-grid interventions enter during estimation and do not create additional IK samples.
+
+[Panel load records](embodiment-fixture-load-v1.json) use the same four development paths at two masses. A torque witness includes its segment and boundary side to distinguish coincident timestamps. Keep evaluation payloads and inverse dynamics diagnostics out of the observation stream.

@@ -11655,3 +11655,19 @@ Regenerate with `python -m scripts.louver_sweep --archive source.glb returned.gl
 [Archived WEB job 388](surface-checker-388-v1.json) preserved height more frequently than checker identity. At a 0.10 mm illustrative displacement limit, 256 of 289 positions passed the geometric check. Only 125 passed both that check and a raw blue threshold of 128. The corresponding joint counts at 0.05 and 0.20 mm were 87 and 145.
 
 The threshold recovered 142 of 144 dark sites but only 4 of 145 bright sites. When comparing all bright–dark pairs, the bright site ranked higher in 54.12% of comparisons with half credit for ties. This measures encoded texels sampled at interpolated UVs. Lighting, material factors and camera response are outside the test. The limits are exploratory, and the finding belongs to the existing texture report.
+
+### Overhead instance label transfer
+
+Can a synthetic inspection dataset reuse labels from the original workcell? At 120 authored locations we cast nine vertical rays spaced 1 mm apart from above the entire scene. We required the original first-hit instance name and an absolute height change of at most 0.5 mm. The decoder may append a numeric suffix after an underscore to split primitives. We strip that suffix for the comparison.
+
+| Target | Sites | Rays passing both checks |
+|---|---:|---:|
+| Bin floors through central bores | 4 | 36 / 36 |
+| Bushing shoulders | 36 | 324 / 324 |
+| Cable crowns | 8 | 72 / 72 |
+| Roller centres | 24 | 216 / 216 |
+| Axle pins | 48 | 36 / 432 |
+
+At all 396 mismatched rays, the archived WEB return exposed the bench in place of a pin. The 44 affected pin patches account for the previously observed missing pins. Reusing the original masks would label visible background as hardware. These targeted observations are spatially correlated and do not estimate whole-image accuracy. The name check also depends on how the decoder labels parts.
+
+Run `python -m scripts.workcell_label_transfer workcell_glb.low.glb` to reproduce the [job 400 result](workcell-labels-400-v1.json).

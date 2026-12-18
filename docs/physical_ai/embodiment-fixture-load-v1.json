@@ -1,0 +1,676 @@
+{
+  "density_kg_m3": 2700.0,
+  "ik_sha256": "8ce1b1215032a9c7092cbd4f7faa488e85f07de80c87d35d0edd4fe8309968f3",
+  "limits_nm": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "manifest_sha256": "9ab4b01ea70b0a3da0b987efc58a39dad2f021b7be5b9759596a47eb4336aa20",
+  "payload_center_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "schema": "daedalus.fixture_load.v1",
+  "scope": "Sampled ideal joint-output inverse dynamics and interpolated FK against independent Cartesian targets. Each interior knot contributes both one-sided accelerations. No friction, contact or tracking replay.",
+  "split": "development",
+  "subdivisions_per_segment": 8,
+  "tasks": [
+    {
+      "designs": [
+        {
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "kinematic_status": "pass",
+          "load_screens": [
+            {
+              "joints": [
+                {
+                  "joint": "j1_base_yaw",
+                  "margin_nm": 9.975612721337175,
+                  "segment": 10,
+                  "side": "right",
+                  "signed_torque_nm": 0.024387278662824655,
+                  "subdivision": 0,
+                  "time_s": 1.6666666666666667
+                },
+                {
+                  "joint": "j2_shoulder",
+                  "margin_nm": 5.688319470400671,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 4.311680529599329,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j3_elbow",
+                  "margin_nm": 7.690432134156308,
+                  "segment": 0,
+                  "side": "right",
+                  "signed_torque_nm": 2.3095678658436922,
+                  "subdivision": 0,
+                  "time_s": 0.0
+                },
+                {
+                  "joint": "j4_wrist_roll",
+                  "margin_nm": 9.660560331003808,
+                  "segment": 0,
+                  "side": "interior",
+                  "signed_torque_nm": -0.3394396689961914,
+                  "subdivision": 4,
+                  "time_s": 0.08333333333333333
+                },
+                {
+                  "joint": "j5_wrist_pitch",
+                  "margin_nm": 8.806284302194827,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 1.1937156978051733,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j6_tool_roll",
+                  "margin_nm": 9.97915580751474,
+                  "segment": 11,
+                  "side": "interior",
+                  "signed_torque_nm": -0.020844192485259882,
+                  "subdivision": 1,
+                  "time_s": 1.8541666666666667
+                }
+              ],
+              "limiting_joint": "j2_shoulder",
+              "passes": true,
+              "payload_kg": 0.5
+            },
+            {
+              "joints": [
+                {
+                  "joint": "j1_base_yaw",
+                  "margin_nm": 9.97495746007182,
+                  "segment": 10,
+                  "side": "right",
+                  "signed_torque_nm": 0.02504253992817892,
+                  "subdivision": 0,
+                  "time_s": 1.6666666666666667
+                },
+                {
+                  "joint": "j2_shoulder",
+                  "margin_nm": 5.470251298013082,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 4.529748701986918,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j3_elbow",
+                  "margin_nm": 7.5398554235595645,
+                  "segment": 8,
+                  "side": "left",
+                  "signed_torque_nm": 2.4601445764404355,
+                  "subdivision": 8,
+                  "time_s": 1.5
+                },
+                {
+                  "joint": "j4_wrist_roll",
+                  "margin_nm": 9.63244427831305,
+                  "segment": 0,
+                  "side": "interior",
+                  "signed_torque_nm": -0.36755572168694917,
+                  "subdivision": 4,
+                  "time_s": 0.08333333333333333
+                },
+                {
+                  "joint": "j5_wrist_pitch",
+                  "margin_nm": 8.70729179796675,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 1.29270820203325,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j6_tool_roll",
+                  "margin_nm": 9.977072278477472,
+                  "segment": 11,
+                  "side": "interior",
+                  "signed_torque_nm": -0.022927721522528862,
+                  "subdivision": 1,
+                  "time_s": 1.8541666666666667
+                }
+              ],
+              "limiting_joint": "j2_shoulder",
+              "passes": true,
+              "payload_kg": 0.55
+            }
+          ],
+          "role": "candidate",
+          "sampled_error_maxima": {
+            "orientation_error_rad": {
+              "orientation_error_rad": 0.00013125878049268687,
+              "payload_center_error_m": 2.8681448128921146e-05,
+              "position_error_m": 2.7144289526784112e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            },
+            "payload_center_error_m": {
+              "orientation_error_rad": 0.00013125878049268687,
+              "payload_center_error_m": 2.8681448128921146e-05,
+              "position_error_m": 2.7144289526784112e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            },
+            "position_error_m": {
+              "orientation_error_rad": 0.00013125878049268687,
+              "payload_center_error_m": 2.8681448128921146e-05,
+              "position_error_m": 2.7144289526784112e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            }
+          },
+          "site_count": 108,
+          "status": "pass"
+        },
+        {
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "kinematic_status": "pass",
+          "load_screens": [
+            {
+              "joints": [
+                {
+                  "joint": "j1_base_yaw",
+                  "margin_nm": 9.976022745611424,
+                  "segment": 10,
+                  "side": "right",
+                  "signed_torque_nm": 0.023977254388576365,
+                  "subdivision": 0,
+                  "time_s": 1.6666666666666667
+                },
+                {
+                  "joint": "j2_shoulder",
+                  "margin_nm": 5.690023586178607,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 4.309976413821393,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j3_elbow",
+                  "margin_nm": 7.424384258438601,
+                  "segment": 0,
+                  "side": "right",
+                  "signed_torque_nm": 2.575615741561399,
+                  "subdivision": 0,
+                  "time_s": 0.0
+                },
+                {
+                  "joint": "j4_wrist_roll",
+                  "margin_nm": 9.632655138177194,
+                  "segment": 0,
+                  "side": "interior",
+                  "signed_torque_nm": -0.36734486182280535,
+                  "subdivision": 4,
+                  "time_s": 0.08333333333333333
+                },
+                {
+                  "joint": "j5_wrist_pitch",
+                  "margin_nm": 8.806355229483442,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 1.1936447705165587,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j6_tool_roll",
+                  "margin_nm": 9.979157417701161,
+                  "segment": 11,
+                  "side": "interior",
+                  "signed_torque_nm": -0.02084258229883869,
+                  "subdivision": 1,
+                  "time_s": 1.8541666666666667
+                }
+              ],
+              "limiting_joint": "j2_shoulder",
+              "passes": true,
+              "payload_kg": 0.5
+            },
+            {
+              "joints": [
+                {
+                  "joint": "j1_base_yaw",
+                  "margin_nm": 9.975381965023756,
+                  "segment": 10,
+                  "side": "right",
+                  "signed_torque_nm": 0.02461803497624384,
+                  "subdivision": 0,
+                  "time_s": 1.6666666666666667
+                },
+                {
+                  "joint": "j2_shoulder",
+                  "margin_nm": 5.471953088791226,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 4.528046911208774,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j3_elbow",
+                  "margin_nm": 7.2651890110326285,
+                  "segment": 0,
+                  "side": "right",
+                  "signed_torque_nm": 2.734810988967372,
+                  "subdivision": 0,
+                  "time_s": 0.0
+                },
+                {
+                  "joint": "j4_wrist_roll",
+                  "margin_nm": 9.602225796063054,
+                  "segment": 0,
+                  "side": "interior",
+                  "signed_torque_nm": -0.3977742039369451,
+                  "subdivision": 4,
+                  "time_s": 0.08333333333333333
+                },
+                {
+                  "joint": "j5_wrist_pitch",
+                  "margin_nm": 8.707368627004023,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 1.2926313729959777,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j6_tool_roll",
+                  "margin_nm": 9.977074045505827,
+                  "segment": 11,
+                  "side": "interior",
+                  "signed_torque_nm": -0.022925954494173773,
+                  "subdivision": 1,
+                  "time_s": 1.8541666666666667
+                }
+              ],
+              "limiting_joint": "j2_shoulder",
+              "passes": true,
+              "payload_kg": 0.55
+            }
+          ],
+          "role": "baseline",
+          "sampled_error_maxima": {
+            "orientation_error_rad": {
+              "orientation_error_rad": 0.0001314194815009282,
+              "payload_center_error_m": 2.872341783330772e-05,
+              "position_error_m": 2.71405740149763e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            },
+            "payload_center_error_m": {
+              "orientation_error_rad": 0.0001314194815009282,
+              "payload_center_error_m": 2.872341783330772e-05,
+              "position_error_m": 2.71405740149763e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            },
+            "position_error_m": {
+              "orientation_error_rad": 0.0001314194815009282,
+              "payload_center_error_m": 2.872341783330772e-05,
+              "position_error_m": 2.71405740149763e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            }
+          },
+          "site_count": 108,
+          "status": "pass"
+        }
+      ],
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "designs": [
+        {
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "kinematic_status": "pass",
+          "load_screens": [
+            {
+              "joints": [
+                {
+                  "joint": "j1_base_yaw",
+                  "margin_nm": 9.972773247455843,
+                  "segment": 10,
+                  "side": "right",
+                  "signed_torque_nm": 0.02722675254415806,
+                  "subdivision": 0,
+                  "time_s": 1.6666666666666667
+                },
+                {
+                  "joint": "j2_shoulder",
+                  "margin_nm": 5.6037245842671455,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 4.3962754157328545,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j3_elbow",
+                  "margin_nm": 7.817858264025061,
+                  "segment": 11,
+                  "side": "right",
+                  "signed_torque_nm": 2.182141735974939,
+                  "subdivision": 0,
+                  "time_s": 1.8333333333333333
+                },
+                {
+                  "joint": "j4_wrist_roll",
+                  "margin_nm": 9.666569091286835,
+                  "segment": 0,
+                  "side": "interior",
+                  "signed_torque_nm": -0.3334309087131646,
+                  "subdivision": 4,
+                  "time_s": 0.08333333333333333
+                },
+                {
+                  "joint": "j5_wrist_pitch",
+                  "margin_nm": 8.807634427447883,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 1.1923655725521172,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j6_tool_roll",
+                  "margin_nm": 9.979154040334448,
+                  "segment": 11,
+                  "side": "interior",
+                  "signed_torque_nm": -0.020845959665552576,
+                  "subdivision": 1,
+                  "time_s": 1.8541666666666667
+                }
+              ],
+              "limiting_joint": "j2_shoulder",
+              "passes": true,
+              "payload_kg": 0.5
+            },
+            {
+              "joints": [
+                {
+                  "joint": "j1_base_yaw",
+                  "margin_nm": 9.972025530333458,
+                  "segment": 10,
+                  "side": "right",
+                  "signed_torque_nm": 0.027974469666542687,
+                  "subdivision": 0,
+                  "time_s": 1.6666666666666667
+                },
+                {
+                  "joint": "j2_shoulder",
+                  "margin_nm": 5.38529295461724,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 4.61470704538276,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j3_elbow",
+                  "margin_nm": 7.670337438666147,
+                  "segment": 11,
+                  "side": "right",
+                  "signed_torque_nm": 2.329662561333853,
+                  "subdivision": 0,
+                  "time_s": 1.8333333333333333
+                },
+                {
+                  "joint": "j4_wrist_roll",
+                  "margin_nm": 9.638962267250966,
+                  "segment": 0,
+                  "side": "interior",
+                  "signed_torque_nm": -0.36103773274903506,
+                  "subdivision": 4,
+                  "time_s": 0.08333333333333333
+                },
+                {
+                  "joint": "j5_wrist_pitch",
+                  "margin_nm": 8.708754561037626,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 1.2912454389623749,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j6_tool_roll",
+                  "margin_nm": 9.977070337856428,
+                  "segment": 11,
+                  "side": "interior",
+                  "signed_torque_nm": -0.022929662143572126,
+                  "subdivision": 1,
+                  "time_s": 1.8541666666666667
+                }
+              ],
+              "limiting_joint": "j2_shoulder",
+              "passes": true,
+              "payload_kg": 0.55
+            }
+          ],
+          "role": "candidate",
+          "sampled_error_maxima": {
+            "orientation_error_rad": {
+              "orientation_error_rad": 0.00013118563720168323,
+              "payload_center_error_m": 2.8611268912276413e-05,
+              "position_error_m": 2.712396867566669e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            },
+            "payload_center_error_m": {
+              "orientation_error_rad": 0.00013118563720168323,
+              "payload_center_error_m": 2.8611268912276413e-05,
+              "position_error_m": 2.712396867566669e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            },
+            "position_error_m": {
+              "orientation_error_rad": 0.00013118563720168323,
+              "payload_center_error_m": 2.8611268912276413e-05,
+              "position_error_m": 2.712396867566669e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            }
+          },
+          "site_count": 108,
+          "status": "pass"
+        },
+        {
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "kinematic_status": "pass",
+          "load_screens": [
+            {
+              "joints": [
+                {
+                  "joint": "j1_base_yaw",
+                  "margin_nm": 9.973078665644818,
+                  "segment": 10,
+                  "side": "right",
+                  "signed_torque_nm": 0.026921334355181296,
+                  "subdivision": 0,
+                  "time_s": 1.6666666666666667
+                },
+                {
+                  "joint": "j2_shoulder",
+                  "margin_nm": 5.592380363541325,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 4.407619636458675,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j3_elbow",
+                  "margin_nm": 7.639715901353117,
+                  "segment": 0,
+                  "side": "right",
+                  "signed_torque_nm": 2.360284098646883,
+                  "subdivision": 0,
+                  "time_s": 0.0
+                },
+                {
+                  "joint": "j4_wrist_roll",
+                  "margin_nm": 9.636417899242684,
+                  "segment": 0,
+                  "side": "interior",
+                  "signed_torque_nm": -0.36358210075731545,
+                  "subdivision": 4,
+                  "time_s": 0.08333333333333333
+                },
+                {
+                  "joint": "j5_wrist_pitch",
+                  "margin_nm": 8.807872479939292,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 1.1921275200607075,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j6_tool_roll",
+                  "margin_nm": 9.979155478176134,
+                  "segment": 11,
+                  "side": "interior",
+                  "signed_torque_nm": -0.020844521823866733,
+                  "subdivision": 1,
+                  "time_s": 1.8541666666666667
+                }
+              ],
+              "limiting_joint": "j2_shoulder",
+              "passes": true,
+              "payload_kg": 0.5
+            },
+            {
+              "joints": [
+                {
+                  "joint": "j1_base_yaw",
+                  "margin_nm": 9.972343277147292,
+                  "segment": 10,
+                  "side": "right",
+                  "signed_torque_nm": 0.02765672285270819,
+                  "subdivision": 0,
+                  "time_s": 1.6666666666666667
+                },
+                {
+                  "joint": "j2_shoulder",
+                  "margin_nm": 5.3739464372440775,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 4.6260535627559225,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j3_elbow",
+                  "margin_nm": 7.487189304175865,
+                  "segment": 8,
+                  "side": "left",
+                  "signed_torque_nm": 2.512810695824135,
+                  "subdivision": 8,
+                  "time_s": 1.5
+                },
+                {
+                  "joint": "j4_wrist_roll",
+                  "margin_nm": 9.606312836988149,
+                  "segment": 0,
+                  "side": "interior",
+                  "signed_torque_nm": -0.3936871630118509,
+                  "subdivision": 4,
+                  "time_s": 0.08333333333333333
+                },
+                {
+                  "joint": "j5_wrist_pitch",
+                  "margin_nm": 8.709012407255006,
+                  "segment": 11,
+                  "side": "left",
+                  "signed_torque_nm": 1.2909875927449945,
+                  "subdivision": 8,
+                  "time_s": 2.0
+                },
+                {
+                  "joint": "j6_tool_roll",
+                  "margin_nm": 9.97707191537254,
+                  "segment": 11,
+                  "side": "interior",
+                  "signed_torque_nm": -0.02292808462746044,
+                  "subdivision": 1,
+                  "time_s": 1.8541666666666667
+                }
+              ],
+              "limiting_joint": "j2_shoulder",
+              "passes": true,
+              "payload_kg": 0.55
+            }
+          ],
+          "role": "baseline",
+          "sampled_error_maxima": {
+            "orientation_error_rad": {
+              "orientation_error_rad": 0.00013138269795884028,
+              "payload_center_error_m": 2.8639485265462668e-05,
+              "position_error_m": 2.7112556462257994e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            },
+            "payload_center_error_m": {
+              "orientation_error_rad": 0.00013138269795884028,
+              "payload_center_error_m": 2.8639485265462668e-05,
+              "position_error_m": 2.7112556462257994e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            },
+            "position_error_m": {
+              "orientation_error_rad": 0.00013138269795884028,
+              "payload_center_error_m": 2.8639485265462668e-05,
+              "position_error_m": 2.7112556462257994e-05,
+              "segment": 0,
+              "side": "interior",
+              "subdivision": 5,
+              "time_s": 0.10416666666666667
+            }
+          },
+          "site_count": 108,
+          "status": "pass"
+        }
+      ],
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    }
+  ]
+}

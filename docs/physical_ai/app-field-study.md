@@ -151,3 +151,7 @@ A local tab projecting 0.5 mm beyond the first blade at Y = 180 mm left all mid-
 ### Matched geometry and texture check
 
 Run `python -m scripts.surface_checker_388 surface-128-512.glb candidate.glb` on a single textured mesh with the original UV convention. The source digest must match job 388. Require one triangle per XY probe, sample the nearest raw texel and compare the [same 289 sites](pai-2-compression.md#height-and-checker-labels-at-the-same-sites). An inverted local checker preserved all heights and reversed every label. A constant channel yielded a rank score of 0.5. These controls used no desktop optimizer.
+
+### Workcell annotation control
+
+For an export of the exact [workcell source](complex-workcell-001.glb), use `python -m scripts.workcell_label_transfer candidate.glb` in the original Y-up metre frame. Compare the name and depth columns independently against the [WEB baseline](pai-2-compression.md#overhead-instance-label-transfer). The identity control matched 1,080 rays. Deleting one pin locally exposed the bench at nine rays. A renamed instance can lose label agreement even when its surface depth is unchanged. This is an offline evaluator.
