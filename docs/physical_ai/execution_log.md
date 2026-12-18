@@ -16132,3 +16132,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Two-station refits](embodiment.md#refits-across-two-stations) recovered one failure and increased both endpoint errors in five of eight pairs. Next evaluate whether a fixed equal-weight average of early and late estimates reduces regressions. Start with the recovered baseline and the largest candidate regression, using only delayed observations. Keep the original scores.
 
 [Marker decomposition](pai-2-compression.md#midpoint-shift-and-rotation) found midpoint motion sufficient for 35 of the 38 blocked export commands. Next check whether independent registration of tray centers restores clearance without assuming perfect orientation. No new organizer email. Live reports and APP access remain unverified. No login retry, upload, cloud launch or debit.
+
+### Equal weighting and independent tray centers — 2026-12-19 KST
+
+[Two selected holds](embodiment.md#equal-weight-payload-estimates) both qualified with equal weights. Next complete the other six paired development conditions unchanged, reusing the two verified runs. Report worst error per design, paired regressions and dwell across all three protocols.
+
+[Independent centers](pai-2-compression.md#independent-tray-centers) gave 32 clear export commands at zero bias and at least 25 under a shared 10 µm offset per tray. Next compare the per-tray worst directions against one global frame offset. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

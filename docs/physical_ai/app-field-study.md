@@ -295,3 +295,5 @@ For a local paired check, save the source `--challenge` JSON and pass its path t
 Use `python -m scripts.workcell_marker_swap docs/physical_ai/complex-workcell-001.glb --candidate` as an offline identity control. All four gaps per command must agree. For a later authorized export, preserve the marker order and compare both single replacements with the joint replacement. Verify the candidate digest separately.
 
 Repeat the identity control with `--decompose`. Both displacement vectors must vanish and both isolated gaps must equal the source gap. This checks the offline calculation before comparing a different geometry. Keep observed marker motion separate from any physical movement of the fixture.
+
+Run `python -m scripts.workcell_tray_bias docs/physical_ai/complex-workcell-001.glb --candidate` as a local control. All 40 source commands must clear with an exact synthetic center. Record the direction shared across each tray separately from individual worst-case bounds. The assumed datum is external to the visual mesh.

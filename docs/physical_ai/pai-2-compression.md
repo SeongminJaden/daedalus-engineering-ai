@@ -12166,3 +12166,16 @@ These synthetic commands isolate registration effects against fixed collision ge
 Add `--decompose` to the marker swap command to regenerate the [motion components](workcell-marker-motion-v1.json). Each rigid registration maps the nominal marker midpoint to the observed midpoint. The difference between commands therefore equals the midpoint shift plus the change in the rotated target offset. Apply each displacement separately to the source command and recompute the minimum gap against the fixed collision planes. The gaps themselves need not add.
 
 The midpoint shift alone blocked 35 of 40 commands. Among the six commands that lost clearance only when both marker observations changed, the midpoint shift alone blocked all six. Rotation alone blocked one, at bushing 1-1. There the midpoint shift alone produced −15.72 µm clearance and the combined displacement produced −0.63 µm. The remaining five commands shared tray 2. These are correlated targets on a single synthetic scene.
+
+### Independent tray centers
+
+Run `python -m scripts.workcell_tray_bias WEB_400.glb` to reproduce the [shared bias sweep](workcell-tray-bias-v1.json). A separate synthetic datum supplies each tray center. Each diagonal still determines its own rotation from the corrected export observations. With exact centers, 32 of 40 commands cleared the fixed collision layer, compared with two using both measured midpoint and rotation.
+
+| Bias magnitude (µm) | Minimum clear count with shared direction per tray | Commands clear for every direction |
+| ---: | ---: | ---: |
+| 5 | 30 | 28 |
+| 10 | 25 | 16 |
+| 15 | 21 | 16 |
+| 20 | 5 | 0 |
+
+For each tray, intersect the circle of possible offsets with every limiting half-plane boundary. A blocked direction interval includes its endpoints. Evaluating those endpoints and a reference direction covers the maximum simultaneous blockage. The second column allows each tray a different direction. The third counts individual commands that always clear. These are fixed-radius calculations. Smaller offsets can also block a command.

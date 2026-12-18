@@ -1312,3 +1312,14 @@ Run `python -m projects.manipulator.embodiment_fixture_refit_first` to regenerat
 | Candidate | 0.5 | 0.0490 | 0.4162 |
 
 Across the two stations, the second fit reduced the maximum position error from 0.553 to 0.416 mm and maximum angular error from 4.364 to 3.295 mrad. Both errors increased in five of eight pairs, including every half-step run. The worst case moved from the row 02 baseline to the row 01 candidate. All eight exploratory runs confirmed dwell. The frozen single-fit result remains seven of eight. Keep both protocols separate until an independent comparison can assess the tradeoff.
+
+### Equal weight payload estimates
+
+Run `python -m projects.manipulator.embodiment_fixture_refit_blend` for the [two selected cases](embodiment-fixture-refit-blend-v1.json). At hold onset the controller and predictor adopt the arithmetic mean of the two delayed estimates. A missing estimate leaves the active mass unchanged. The replay verified the original transfer, hold entry and both estimates.
+
+| Development case | Early estimate only (mm) | Equal weights (mm) | Late estimate at hold (mm) |
+| --- | ---: | ---: | ---: |
+| Row 02 baseline, zero origin | 0.5533 | 0.3500 | 0.1470 |
+| Row 01 candidate, half step | 0.0490 | 0.2325 | 0.4162 |
+
+The baseline confirmed dwell at 2.50 s with either update. The candidate confirmed at 2.25 s under all three protocols. Averaging reduced the candidate’s final error relative to full replacement, yet it remained above the original error. The cases were selected for their earlier outcomes. They cannot establish an average benefit.

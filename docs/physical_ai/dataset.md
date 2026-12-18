@@ -898,3 +898,5 @@ The [hold refit](embodiment-fixture-hold-refit-v1.json) pairs a frozen control d
 The [row 02 refit comparison](embodiment-fixture-refit-matrix-v1.json) contains three new continuations and one reused record identified by digest. Pair on role, task and velocity origin. Preserve continuous endpoint errors alongside the dwell transition to capture regressions within the passing set.
 
 The [two-station comparison](embodiment-fixture-refit-first-v1.json) joins four new row 01 continuations to four archived row 02 records. Count each station, role and velocity origin once. Missing endpoints retain their dwell outcomes and null changes. Compare paired changes and worst absolute errors separately.
+
+The [equal-weight comparison](embodiment-fixture-refit-blend-v1.json) stores the late estimate separately from the applied mean. Both cases reuse earlier controls. Preserve the selection history and exclude the pair from held-out estimates of performance.
