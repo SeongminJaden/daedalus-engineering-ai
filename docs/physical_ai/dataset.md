@@ -768,3 +768,5 @@ The [vertical evaluation archive](embodiment-reserved-v1.jsonl) contains four ro
 The [shared position paths](embodiment-shared-v1.json) record one case per frozen design and shoulder cap. The initial state is separate. Sample time marks the end of the integration step, and its clipping mask describes the preceding interval. These synthetic position holds are exploratory and have no held-out status.
 
 In the [pose comparison](embodiment-pose-v1.json), group by target ID and selection digest before pairing by shoulder limit. An empty hold list records an excluded pair. Preserve the initial residuals and report the number of targets meeting the frame and payload criteria separately from tracking errors.
+
+The [path archive](embodiment-path-v1.json) stores the common Cartesian reference once per path. Join designs by path ID, waypoint index and schedule duration. A failed IK solve retains its residual and seed provenance. A schedule with unresolved poses has no interpolated joint extrema.

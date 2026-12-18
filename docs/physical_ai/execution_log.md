@@ -15674,3 +15674,11 @@ WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports
 WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. [Complete grid](pai-2-compression.md#full-stereo-detection-grid) at 20 pixels showed 1,512 lost and 9,227 gained decisions across 321,776 paired observations. Seven sites lost and 103 gained at every phase. No distinct service failure established. No upload, cost or report. Next, close this detector study and review a distinct complex-workcell task involving moving geometry and collision timing against earlier evidence before considering new uploads.
 
 76 focused tests passed. Both archives reproduced byte for byte. Site build check passed.
+
+### Timed full-pose paths and moving cable inspection
+
+2026-12-18 KST. Both arms solved all 13 [transfer waypoints](embodiment.md#timed-pose-path) and passed interpolated joint limits at 2 s. The 0.25 s schedule exceeded both speed and acceleration limits. The distant control retained three unsolved waypoints per arm. Next, check interpolation errors between waypoints and evaluate loaded inverse dynamics over the 2 s path including both sides of each acceleration discontinuity before forward replay.
+
+WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. A [moving inspection tip](pai-2-compression.md#moving-inspection-tip-above-the-harness) intersected the job 400 Real-time Render export on cable 2 for 63.61 ms at +100 µm nominal clearance. Source and seven other export lanes remained clear. No new upload, charge or issue. Next, verify the guide, job list, quote and balance before testing the isolated source cable-sweep-001.glb (SHA-256 839c3a8ef512e5d6c9fb768cfc4d152d90dc743e226153e259df4477611a9790) under Simulation. Check registration before applying the same sweep. Do not repeat job 400.
+
+82 focused tests passed. All four sweep tests passed after adding the isolated fixture regression. Both JSON archives and the GLB reproduced byte for byte. Site build check passed.

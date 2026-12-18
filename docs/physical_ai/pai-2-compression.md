@@ -11364,3 +11364,13 @@ The [full-grid comparison](workcell-web-400-stereo-grid.json) uses all 20,111 or
 At 20 pixels, 274 sites lost at least one phase and 1,351 gained at least one. Gains exceeded losses in all seven cable gaps. An apparent gain may represent a simulated line of sight absent from the source. The same target shifted by a fraction of a pixel supplies correlated observations. Counts are descriptive and do not estimate a hardware error rate.
 
 Run `python -m scripts.workcell_stereo_grid workcell_glb.low.glb`. The scanline calculation checks both original witness locations against the independently projected counts. At 8 × 8 instead of 16 × 16 samples per pixel, the 20-pixel comparison yielded 1,528 losses and 9,278 gains. The direction persisted while individual decisions varied.
+
+## Moving inspection tip above the harness
+
+A rigid 2 × 10 × 4 mm box travels along X from 25 to 1,125 mm at 250 mm/s, centered on each nominal cable lane. Its bottom lies 100 µm above the nominal 770 mm crown. For each mesh triangle, clip against the moving tip's fixed Y and Z bounds. Expand the remaining X interval by the 1 mm axial half-length and merge overlapping intervals. This tests surface intersection continuously along the prescribed translation.
+
+The [sweep records](workcell-web-400-cable-sweep.json) show all eight source lanes clear. The job 400 export intersects the tip only on cable 2 (Z = 85 mm), from 2.170735 to 2.234343 s. The 63.61 ms interval was detectable on both 5 and 20 ms sampling grids starting at time zero. The isolated exported jacket reproduced the full assembly interval exactly. A vertex at (577.543, 770.260, 84.393) mm lies 160 µm above the tip bottom. The isolated intersection persists at 250 µm nominal clearance and disappears at 300 µm.
+
+Both assemblies contact all lanes in the −100 µm control and clear all lanes at +500 µm. Run `python -m scripts.workcell_cable_sweep workcell_glb.low.glb` with the archived job 400 result. These are prescribed rigid sweeps without contact response. Job 400 used Real-time Render. This observation alone does not establish a defect in the Simulation preset.
+
+The [single-jacket control](cable-sweep-001.glb) preserves all 6,188 source triangles in world coordinates. The builder verifies the clear and contact cases after GLB serialization. A future Simulation run on this asset would test whether the effect can occur without other workcell parts. Comparing it with job 400 alone cannot separate preset and scene effects.

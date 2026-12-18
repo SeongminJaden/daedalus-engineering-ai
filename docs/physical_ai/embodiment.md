@@ -389,3 +389,16 @@ The [pose archive](embodiment-pose-v1.json) contains the independently solved tr
 RMS covers the initial state and 40 updates of 2.5 ms under a 2 N·m shoulder limit. The 0.5 kg load centers matched to numerical precision at both solved targets. The shoulder alone saturated for every step. All four 10 N·m controls held their initial poses. The distant control retained both failed solves and no dynamic scores. Failure of a bounded solver from one seed alone cannot establish unreachability.
 
 The reference had lower RMS position error at both solved frames. That difference was below 1 mm in each case. These two synthetic holds leave workspace coverage and sensitivity to controller gains unresolved.
+
+## Timed pose path
+
+The [paired path records](embodiment-path-v1.json) connect the forward and offset tool frames with straight translation and shortest-arc rotation. Both follow the same quintic progress curve. The solver starts from the shared seed and then uses the last successful joint vector. Each arm reached all 13 waypoints, including both endpoints.
+
+| Duration | Shorter peak speed | Reference peak speed | Shorter peak acceleration | Reference peak acceleration |
+|---|---:|---:|---:|---:|
+| 2 s | 0.841 rad/s | 0.854 rad/s | 1.745 rad/s² | 1.769 rad/s² |
+| 0.25 s | 6.728 rad/s | 6.834 rad/s | 111.677 rad/s² | 113.235 rad/s² |
+
+The 2 s schedule passes the illustrative 2 rad/s and 8 rad/s² limits. The faster control violates both limits on both designs. Each joint follows a cubic Hermite spline with zero endpoint velocities and centered interior velocities. Segment extrema include stationary points and both one-sided accelerations at knots. Position and velocity are continuous. Acceleration can jump at a knot.
+
+Run `python -m projects.manipulator.embodiment_path` to regenerate the schedules. The distant control preserves failed solves at zero-based waypoints 2, 3 and 4 on both arms and skips interpolation. Cartesian errors are checked only at the waypoints. The joint screen does not establish intermediate tool accuracy or loaded torque feasibility.
