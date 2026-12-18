@@ -859,3 +859,18 @@ On the second panel row we repeated the two-second transfer with an initial 500 
 Replacing the fitted value with the exact mass at the same tick reduced position RMS by 0.055 and 0.101 mm. Moving the exact update to the start reduced RMS by a further 7.627 and 7.553 mm. Timing had the larger effect in both comparisons. Earlier estimation would also change the available evidence, so its benefit requires a separate replay.
 
 Run `python -m projects.manipulator.embodiment_fixture_delayed_oracle` to reproduce the [delayed diagnostic](embodiment-fixture-delayed-oracle-v1.json).
+
+## Shorter observation window
+
+The second panel transfer used a single update after 12 completed intervals. The most recent observation was at 0.125 s and the controller applied the fitted value at 0.135417 s. The 48-interval reference updated at 0.510417 s. Both used the same delayed, quantized signals and zero grid origin.
+
+| Arm | Intervals | Estimate (g) | Transfer RMS (mm) | Error at 2 s (mm) |
+|---|---:|---:|---:|---:|
+| Candidate | 48 | 549.199 | 8.232 | 0.427 |
+| Candidate | 12 | 548.751 | 2.613 | 0.580 |
+| Baseline | 48 | 548.595 | 8.293 | 0.673 |
+| Baseline | 12 | 547.147 | 2.931 | 1.224 |
+
+The earlier update reduced position RMS on both arms while increasing endpoint error by 0.153 and 0.550 mm respectively. Neither run clipped torque. A second estimate at the start of the hold could address the terminal error. The transfer trials alone do not establish dwell.
+
+Run `python -m projects.manipulator.embodiment_fixture_quarter` to reproduce the [12-interval trial](embodiment-fixture-quarter-v1.json).

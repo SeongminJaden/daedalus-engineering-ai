@@ -15,7 +15,14 @@ def render():
         dependencies = ', '.join(phase['depends_on']) or 'None'
         e = html.escape
         rows.append(f'<details><summary><span class="phase-id">{e(phase["id"])}</span><span class="phase-title">{e(phase["title"])}</span><span class="tag planned">{label}</span><span class="phase-plus" aria-hidden="true">+</span></summary><div class="phase-content"><p>{e(phase["summary"])}</p><p class="dependency">DEPENDS ON: {e(dependencies)}</p><a class="text-link" href="{e(link)}">Development tasks and acceptance criteria</a></div></details>')
-    return (ROOT / 'site/template.html').read_text(encoding='utf-8').replace('{{ROADMAP}}', '\n'.join(rows))
+    report = json.loads((ROOT / 'docs/physical_ai/workcell-comparison-400.json').read_bytes())
+    if not report['matches_web_400'] or report['pin_diameter_mm'] != 19.96:
+        raise ValueError('Unexpected workcell reference')
+    keys = [f'bushing-{tray}-{slot}' for tray in range(4) for slot in range(9)]
+    gaps = [[float(report[role]['bushings']['radial_gap_um'][key]) for key in keys]
+            for role in ('source', 'local', 'candidate')]
+    page = (ROOT / 'site/template.html').read_text(encoding='utf-8')
+    return page.replace('{{ROADMAP}}', '\n'.join(rows)).replace('{{GAPS}}', json.dumps(gaps, allow_nan=False))
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

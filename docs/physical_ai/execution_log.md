@@ -15904,3 +15904,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Matching the update tick](embodiment.md#timing-of-the-payload-update) isolated a 0.055 and 0.101 mm RMS benefit from exact mass. Next test a prespecified quarter-window update with 12 completed intervals at tick 13 on both row-02 arms at zero velocity phase. Retain delayed observations, torque bounds, failed fits and frozen controller settings. Compare transfer RMS and terminal error against the 48-interval causal run.
 
 [One-file workcell comparison](pai-2-compression.md#workcell-comparison-across-representations) reproduced the original WEB labels, tray and solid counts and measured all 36 pin gaps. Twenty focused tests passed. No new organizer email, login retry, service submission, debit or cloud activation. Authenticated issue replies and APP approval remain unverified.
+
+### Earlier adaptation and pin diameter sweep — 2026-12-18 KST
+
+[The 12-interval trial](embodiment.md#shorter-observation-window) cut transfer RMS to 2.613 and 2.931 mm but increased terminal error. Next extend the two row-02 trials through the two-second hold with the initial estimate unchanged. Verify identical transfer scores and histories before comparing a second 48-interval update at hold onset in a subsequent intervention.
+
+[The pin diameter sweep](pai-2-compression.md#pin-diameter-sensitivity) now uses all 108 archived gaps. Local Chrome checks at 390 and 1366 px exercised both extremes, 19.500 mm and reset without panel overflow. No new organizer mail, login retry, service upload, debit or cloud activation. APP eligibility and authenticated replies remain unverified.

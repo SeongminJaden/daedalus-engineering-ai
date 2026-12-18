@@ -195,3 +195,5 @@ For the original workcell, run `python -m scripts.workcell_empty_tray candidate.
 Run `python -m scripts.workcell_comparison candidate.glb` on a decoded export in the original coordinate frame. The [reference table](pai-2-compression.md#workcell-comparison-across-representations) comes from the archived WEB return. The program identifies that return by digest. A different hash alone cannot identify an APP run. Record the build and export settings separately.
 
 Missing or duplicate bushing names, or a bounding-box centre displaced by more than 1 mm, require correspondence review. A displaced object must not pass solely because its triangles have moved away from the probe. A null floor count denotes an unassessed check. Do not replace it with zero.
+
+The [diameter sweep](pai-2-compression.md#pin-diameter-sensitivity) provides a visual baseline for the original three representations. For a new export, use the measured candidate gaps and preserve the original diameter as the primary comparison. A smaller pin changes the test specification.

@@ -11,9 +11,11 @@ ORACLE_SHA256 = "203f6c24cc659a1f81d6359237c270de8af5820976aeefa75198da908f7607f
 HZ = 96
 
 
-def fit_first(arm, history):
+def fit_first(arm, history, *, intervals=INTERVALS):
+    if type(intervals) is not int or intervals < 1:
+        raise ValueError("Expected positive number of complete intervals")
     fields = {"start_s","end_s","q_rad","qd_rad_s","applied_nm"}
-    if len(history)!=INTERVALS+1 or any(set(row)!=fields for row in history):
+    if len(history)!=intervals+1 or any(set(row)!=fields for row in history):
         raise ValueError("Expected only delayed encoders, timestamps and applied commands")
     for i,row in enumerate(history):
         if (abs(row["end_s"]-i/HZ)>1e-12 or abs(row["start_s"]-max(0,i-1)/HZ)>1e-12 or
@@ -26,30 +28,34 @@ def fit_first(arm, history):
             tau=np.asarray(row["applied_nm"])
             if tau.shape!=(6,) or not np.isfinite(tau).all() or np.any(np.abs(tau)>10.):
                 raise ValueError("Expected the six previously applied bounded torques")
-    result=estimate(arm,quantized_history(history,0.,0.),intervals=INTERVALS)
-    return dict(**result,raw_history_sha256=history_digest(history),update_index=INTERVALS+1,
-                update_s=(INTERVALS+1)/HZ)
+    result=estimate(arm,quantized_history(history,0.,0.),intervals=intervals)
+    return dict(**result,raw_history_sha256=history_digest(history),update_index=intervals+1,
+                update_s=(intervals+1)/HZ)
 
 
-def case(role):
+def run_transfer(role, intervals):
     arm,task,design=inputs(role,TASK)
     fit=dict(status="update_not_reached",mass_kg=None)
     def infer(history):
-        fit.update(fit_first(arm,history))
+        fit.update(fit_first(arm,history,intervals=intervals))
         return .5 if fit["mass_kg"] is None else fit["mass_kg"]
     run=replay(arm,design,16,10.,plant_substeps=2,integrator="rk4",observation_delay_updates=1,
-               predictor=predict,actual_payload_kg=.55,early_payload_update=(INTERVALS,infer))
+               predictor=predict,actual_payload_kg=.55,early_payload_update=(intervals,infer))
     scores=score_transfer(arm,task,design,run)
+    return dict(role=role,design_sha256=design["design_sha256"],task_sha256=task["task_sha256"],
+                status=run["status"],clip_counts=run["clip_steps"],peak_requested_nm=run["peak_requested_nm"],
+                stop_joints=run["stop_joints"],elapsed_s=run["elapsed_s"],fit=fit,early=scores)
+
+
+def case(role):
+    row=run_transfer(role,INTERVALS)
     raw=(ROOT/"embodiment-fixture-oracle-v1.json").read_bytes()
     if hashlib.sha256(raw).hexdigest()!=ORACLE_SHA256:
         raise ValueError("Frozen comparison digest mismatch")
     controls=next(c for c in json.loads(raw)["cases"] if c["role"]==role)
-    if controls["design_sha256"]!=design["design_sha256"] or controls["task_sha256"]!=task["task_sha256"]:
+    if controls["design_sha256"]!=row["design_sha256"] or controls["task_sha256"]!=row["task_sha256"]:
         raise ValueError("Mismatched comparison identity")
-    return dict(role=role,design_sha256=design["design_sha256"],task_sha256=task["task_sha256"],
-                status=run["status"],clip_counts=run["clip_steps"],peak_requested_nm=run["peak_requested_nm"],
-                stop_joints=run["stop_joints"],elapsed_s=run["elapsed_s"],fit=fit,early=scores,
-                nominal=controls["nominal"],oracle=controls["oracle"])
+    return dict(**row,nominal=controls["nominal"],oracle=controls["oracle"])
 
 
 def study():

@@ -185,3 +185,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 ### Timing control
 
 [Matched update timing](embodiment.md#timing-of-the-payload-update) showed a larger sensitivity to the delay than to the fitted mass error for both arms. Test an earlier causal update while preserving the existing 48-interval reference.
+
+### Transfer versus endpoint accuracy
+
+[Shortening the initial observation window](embodiment.md#shorter-observation-window) improved the transfer RMS but degraded endpoint accuracy on both designs. Compare a second estimate at hold onset against retaining the initial estimate, with the same early transfer in both conditions.

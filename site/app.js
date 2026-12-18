@@ -21,3 +21,44 @@ for (const tab of tabs) {
     tabs[index].focus();
   });
 }
+
+function pinStudy() {
+  const control = document.getElementById('pin-diameter');
+  const gaps = JSON.parse(document.getElementById('pin-data').textContent);
+  const rows = ['Source', 'Local mesh sharing', 'WEB job 400'].map((name, i) => {
+    const row = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = name;
+    const grid = document.createElement('div');
+    grid.className = 'pin-grid';
+    grid.setAttribute('aria-hidden', 'true');
+    const cells = gaps[i].map(() => grid.appendChild(document.createElement('span')));
+    const summary = document.createElement('span');
+    row.append(title, grid, summary);
+    document.querySelector('.pin-results').append(row);
+    return {cells, summary};
+  });
+  function update() {
+    const diameter = Number(control.value);
+    const label = (diameter / 1000).toFixed(3) + ' mm';
+    document.getElementById('pin-value').textContent = label;
+    control.setAttribute('aria-valuetext', label);
+    rows.forEach(({cells, summary}, i) => {
+      const values = gaps[i].map(gap => gap + (19960 - diameter) / 2);
+      cells.forEach((cell, j) => {
+        cell.classList.toggle('clear', values[j] > 0);
+        cell.title = 'Tray ' + Math.floor(j / 9) + ' · seat ' + j % 9 + ' · ' + values[j].toFixed(3) + ' µm';
+      });
+      summary.textContent = values.filter(v => v > 0).length + ' / 36 clear · minimum ' +
+        Math.min(...values).toFixed(2) + ' µm';
+    });
+  }
+  control.addEventListener('input', update);
+  document.getElementById('pin-reset').addEventListener('click', () => {
+    control.value = control.defaultValue;
+    update();
+  });
+  update();
+  document.querySelector('.pin-panel').hidden = false;
+}
+pinStudy();

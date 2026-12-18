@@ -11740,3 +11740,7 @@ A single command now evaluates the same four handling and inspection checks on t
 We projected each bushing’s triangles onto the plane normal to the source pin axis. At the original bounding-box centres, all WEB radial gaps were negative, from −398.260 to −184.855 µm. The limiting part was bushing-3-4. These are geometric intersections with the returned surfaces. The open meshes cannot support a solid-body force inference. The pin diameter is an illustrative fit check. No service tolerance guarantee is assumed.
 
 The local method used fewer file bytes on this repetitive input. WEB reduced the expanded triangle count. The two methods address different resource costs, and neither count measures rendering time. The camera checks sample different parts and must remain separate from the mechanical checks. These results are evidence from one archived job.
+
+### Pin diameter sensitivity
+
+The [interactive clearance study](https://SeongminJaden.github.io/daedalus-engineering-ai/#pin-study) applies half the diameter change to each archived radial gap. At 19.500 mm, ten of the 36 WEB surfaces clear their original pin axes. At 19.960 mm, none do. Both local representations clear all 36 axes at either diameter. The calculation keeps the axes fixed and treats tangency as contact.
