@@ -311,3 +311,5 @@ Run `python -m scripts.workcell_paired_yaw docs/physical_ai/complex-workcell-001
 Use `python -m scripts.workcell_translation_path docs/physical_ai/complex-workcell-001.glb --candidate` to verify matching source intervals. Compare the first loss only among commands that start clear. Record any initially blocked command that gains clearance separately.
 
 Use `python -m scripts.workcell_first_contact docs/physical_ai/complex-workcell-001.glb --candidate` to verify that the first target, marker diagonal, limiting face and offset agree under source identity. Keep the initially blocked count separate when comparing future exports.
+
+Run `python -m scripts.workcell_diagonal_swap docs/physical_ai/complex-workcell-001.glb --candidate` as an identity control. Keep the first-contact offset fixed when changing the marker pair. Check the smallest remaining clearance across the five targets before interpreting a recovered insertion.

@@ -1402,3 +1402,16 @@ Run `python -m projects.manipulator.embodiment_fixture_tracked_update` for the [
 | Baseline, full replacement | 0.146985 | 171.973 | 2.235625 |
 
 Full replacement reduced the candidate's position error by 95.10 µm in this condition. The equivalent static model predicted an increase of 54.38 Pa in peak root stress and 0.000658 µm in peak tool displacement. Both peaks occurred at 2 s. The digits describe numerical differences within the model. They do not imply physical resolution. The baseline uses its own payload estimates.
+
+### Arm and hold update interaction
+
+Run `python -m projects.manipulator.embodiment_fixture_tracked_factorial` for the [four combinations](embodiment-fixture-tracked-factorial-v1.json). The baseline blend reproduced its archived rigid outcome and the transfer peak states from full replacement. Each arm used its own delayed estimates on row 02 at zero velocity origin. All four combinations confirmed dwell.
+
+| Full replacement minus equal weights | Baseline | Candidate | Candidate effect minus baseline effect |
+| --- | ---: | ---: | ---: |
+| Final position error (mm) | −0.2030 | −0.0951 | +0.1079 |
+| Final angular error (mrad) | −1.5992 | −0.7497 | +0.8495 |
+| Peak hold root stress (Pa) | +120.71 | +54.38 | −66.32 |
+| Peak hold tool displacement (nm) | +1.715 | +0.658 | −1.057 |
+
+The position improvement was 0.108 mm larger on the baseline. Both arms showed small increases in modeled hold stress and bending. The structural differences are numerical estimates from one deterministic condition. The comparison supplies no estimate of physical repeatability.

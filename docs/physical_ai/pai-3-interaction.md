@@ -279,3 +279,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [The tracked pair](embodiment.md#comparing-tracked-forearm-loads) covers two of eight selected conditions. The baseline exceeded the candidate's peak estimated tool displacement by 0.521 µm during transfer and 0.438 µm during hold. Both geometry and the hold update differ.
 
 [The same-arm comparison](embodiment.md#changing-the-hold-update-on-one-arm) isolated the update at hold onset on row 02 with zero velocity origin. Full replacement reduced endpoint error by 95.10 µm. The modeled peak bending difference was below 0.001 µm.
+
+[The four matched combinations](embodiment.md#arm-and-hold-update-interaction) reduced position error by 0.203 mm on the baseline and 0.095 mm on the candidate when replacing the early estimate at hold onset. Both arms met dwell with either update.

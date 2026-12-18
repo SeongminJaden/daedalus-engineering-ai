@@ -1,0 +1,277 @@
+{
+  "schema": "daedalus.workcell_diagonal_swap.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "cases": [
+    {
+      "sign": -1,
+      "source": [
+        {
+          "witness": {
+            "index": 37,
+            "tray": "3",
+            "target": "bushing-3-5",
+            "diagonal": [
+              2,
+              6
+            ],
+            "distance_um": 15.256371432586235,
+            "initial_gap_um": 15.254350619910845,
+            "faces": [
+              30
+            ],
+            "normals_xz": [
+              [
+                -0.024530444045786696,
+                -0.9996990833820528
+              ]
+            ],
+            "shift_xz_um": [
+              -0.6224284510244615,
+              -15.243669246989157
+            ]
+          },
+          "alternate_index": 36,
+          "alternate_diagonal": [
+            0,
+            8
+          ],
+          "alternate_gap_um": 3.37613895903848,
+          "tray_gaps": [
+            {
+              "target": "bushing-3-1",
+              "original_um": 1.6929674287272718,
+              "alternate_um": 1.5601805591898383
+            },
+            {
+              "target": "bushing-3-3",
+              "original_um": 3.4664729804526377,
+              "alternate_um": 0.08993702512436741
+            },
+            {
+              "target": "bushing-3-4",
+              "original_um": 1.7339031850827844,
+              "alternate_um": 1.7339031849665574
+            },
+            {
+              "target": "bushing-3-5",
+              "original_um": 2.62367905179417e-11,
+              "alternate_um": 3.37613895903848
+            },
+            {
+              "target": "bushing-3-7",
+              "original_um": 1.557163804935449,
+              "alternate_um": 1.7120287786736377
+            }
+          ],
+          "gained": [
+            "bushing-3-5"
+          ],
+          "lost": []
+        }
+      ],
+      "visual": [
+        {
+          "witness": {
+            "index": 12,
+            "tray": "1",
+            "target": "bushing-1-3",
+            "diagonal": [
+              0,
+              8
+            ],
+            "distance_um": 2.609989930558179,
+            "initial_gap_um": 2.6096447667094127,
+            "faces": [
+              30
+            ],
+            "normals_xz": [
+              [
+                -0.024530444045786696,
+                -0.9996990833820528
+              ]
+            ],
+            "shift_xz_um": [
+              -0.10644857515580952,
+              -2.6078182717719756
+            ]
+          },
+          "alternate_index": 13,
+          "alternate_diagonal": [
+            2,
+            6
+          ],
+          "alternate_gap_um": 3.7278733785447487,
+          "tray_gaps": [
+            {
+              "target": "bushing-1-1",
+              "original_um": 2.263997366594172,
+              "alternate_um": 5.9118977526732674
+            },
+            {
+              "target": "bushing-1-3",
+              "original_um": -2.461364445593972e-11,
+              "alternate_um": 3.7278733785447487
+            },
+            {
+              "target": "bushing-1-4",
+              "original_um": 14.375513521881492,
+              "alternate_um": 14.375513390118838
+            },
+            {
+              "target": "bushing-1-5",
+              "original_um": 5.20009277546686,
+              "alternate_um": 8.927998739035157
+            },
+            {
+              "target": "bushing-1-7",
+              "original_um": 2.4804664333972144,
+              "alternate_um": 6.124920703333061
+            }
+          ],
+          "gained": [
+            "bushing-1-3"
+          ],
+          "lost": []
+        }
+      ]
+    },
+    {
+      "sign": 1,
+      "source": [
+        {
+          "witness": {
+            "index": 33,
+            "tray": "3",
+            "target": "bushing-3-3",
+            "diagonal": [
+              2,
+              6
+            ],
+            "distance_um": 15.24242274986036,
+            "initial_gap_um": 15.240205947564256,
+            "faces": [
+              94
+            ],
+            "normals_xz": [
+              [
+                0.024530444045786696,
+                0.9996990833820528
+              ]
+            ],
+            "shift_xz_um": [
+              0.6213857998372987,
+              15.229751507249603
+            ]
+          },
+          "alternate_index": 32,
+          "alternate_diagonal": [
+            0,
+            8
+          ],
+          "alternate_gap_um": 3.375777170073235,
+          "tray_gaps": [
+            {
+              "target": "bushing-3-1",
+              "original_um": 1.567281797935383,
+              "alternate_um": 1.7139339088574843
+            },
+            {
+              "target": "bushing-3-3",
+              "original_um": 2.298072843132104e-11,
+              "alternate_um": 3.375777170073235
+            },
+            {
+              "target": "bushing-3-4",
+              "original_um": 1.7339345977627474,
+              "alternate_um": 1.7339345978789744
+            },
+            {
+              "target": "bushing-3-5",
+              "original_um": 3.4661111914873963,
+              "alternate_um": 0.08993702512284507
+            },
+            {
+              "target": "bushing-3-7",
+              "original_um": 1.6948725591331666,
+              "alternate_um": 1.565853451327726
+            }
+          ],
+          "gained": [
+            "bushing-3-3"
+          ],
+          "lost": []
+        }
+      ],
+      "visual": [
+        {
+          "witness": {
+            "index": 16,
+            "tray": "1",
+            "target": "bushing-1-5",
+            "diagonal": [
+              0,
+              8
+            ],
+            "distance_um": 2.596530973185839,
+            "initial_gap_um": 2.59567047036606,
+            "faces": [
+              94
+            ],
+            "normals_xz": [
+              [
+                0.024530444045786696,
+                0.9996990833820528
+              ]
+            ],
+            "shift_xz_um": [
+              0.10588587907841429,
+              2.5943710750798346
+            ]
+          },
+          "alternate_index": 17,
+          "alternate_diagonal": [
+            2,
+            6
+          ],
+          "alternate_gap_um": 3.727873246292845,
+          "tray_gaps": [
+            {
+              "target": "bushing-1-1",
+              "original_um": 2.4760100129338416,
+              "alternate_um": 6.132837793976913
+            },
+            {
+              "target": "bushing-1-3",
+              "original_um": 5.200671203009593,
+              "alternate_um": 8.928577298876576
+            },
+            {
+              "target": "bushing-1-4",
+              "original_um": 14.375597079784349,
+              "alternate_um": 14.375597211547007
+            },
+            {
+              "target": "bushing-1-5",
+              "original_um": 2.2168045177295426e-11,
+              "alternate_um": 3.727873246292845
+            },
+            {
+              "target": "bushing-1-7",
+              "original_um": 2.268792184284975,
+              "alternate_um": 5.926870839175945
+            }
+          ],
+          "gained": [
+            "bushing-1-5"
+          ],
+          "lost": []
+        }
+      ]
+    }
+  ],
+  "scope": "Each geometry uses its own first loss. Keep its offset fixed for both diagonals. Gaps at or below 1e-7 um count as blocked. Retrospective geometric diagnostic."
+}

@@ -12266,3 +12266,14 @@ Run `python -m scripts.workcell_first_contact WEB_400.glb` to recover the [first
 | Positive | bushing-3-3 | 2–6 | bushing-1-5 | 0–8 | 94 |
 
 Reversing direction selected opposite faces and exchanged target positions 3 and 5 on each tray. Within each representation the limiting tray and registration diagonal stayed fixed. The export moved the first contact from tray 3 to tray 1 under both directions. Collision geometry stayed fixed.
+
+### Changing the diagonal at first contact
+
+Run `python -m scripts.workcell_diagonal_swap WEB_400.glb` for the [tray comparison](workcell-diagonal-swap-v1.json). At each representation's own first contact, hold the displacement and bore axis fixed. Replace the two registration markers with the other diagonal and evaluate all five targets on that tray.
+
+| Representation | Diagonal change | Recovered target gap (µm) | Smallest gap among five targets (µm) |
+| --- | --- | ---: | ---: |
+| Source | 2–6 to 0–8 | 3.376 | 0.090 |
+| WEB 400 | 0–8 to 2–6 | 3.728 | 3.728 |
+
+Both directions gave the same rounded results. Each change recovered one target without blocking another. On the source, the opposite target had only 0.090 µm left. This retrospective intervention used knowledge of the failing target. The two representations reached contact at different offsets.

@@ -914,3 +914,5 @@ The [tracked load record](embodiment-fixture-tracked-load-v1.json) augments one 
 The [tracked pair](embodiment-fixture-tracked-pair-v1.json) stores a SHA-256 digest of each ordered 768-state trace encoded as compact JSON with sorted keys. Every peak retains its state. When two metrics peak at the same tick, their witnesses describe one sample.
 
 The [hold update comparison](embodiment-fixture-tracked-update-v1.json) identifies the common transfer by digest. Structural samples end at 767/192 s. The baseline archive retains peak states only, so its last structural sample is null. All three rigid endpoints are available at 4 s.
+
+The [tracked factorial record](embodiment-fixture-tracked-factorial-v1.json) adds one reconstructed baseline blend to three archived cases. Compute replacement minus blend within each arm, then subtract the baseline effect from the candidate effect. The interaction concerns one station and velocity origin.

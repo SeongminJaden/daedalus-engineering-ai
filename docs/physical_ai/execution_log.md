@@ -16180,3 +16180,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The candidate replay](embodiment.md#changing-the-hold-update-on-one-arm) verified equal pre-hold histories. Next complete the row 02 zero-origin factorial comparison with a baseline blend, retaining both hold peaks and endpoint error. Quantify whether the update changes the two arms differently. Keep modeled and measured results separate.
 
 [First contact](pai-2-compression.md#first-contact-by-tray-and-bore-face) moved from tray 3 to tray 1 on the export. Next test whether swapping the registration diagonal on those first-loss targets restores clearance at the original witness offset. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Arm and update interaction and diagonal substitution — 2026-12-19 KST
+
+[The factorial comparison](embodiment.md#arm-and-hold-update-interaction) found a 0.108 mm difference in position improvement across arms. Next compare this interaction across both stations and both velocity origins using archived rigid outcomes. Check for sign reversals before extrapolating structural findings.
+
+[Changing the diagonal](pai-2-compression.md#changing-the-diagonal-at-first-contact) restored the target at each witness, leaving only 0.090 µm elsewhere on the source tray. Next test a single diagonal per tray chosen before observing the direction by maximizing its minimum clearance over the two translation paths. Retain initially blocked targets. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
