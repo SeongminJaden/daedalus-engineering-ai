@@ -794,3 +794,5 @@ The [shifted holds](embodiment-origin-hold-v1.json) use a velocity offset select
 The [two-second dwell trace](embodiment-hold-dwell-v1.json) extends each shifted hold. Keep the first second with the existing episode and index observations by absolute tick. First entry, first confirmed residence, subsequent exits and residence at the final sample are distinct labels. A missing tick breaks the observed interval.
 
 The [dwell comparison](embodiment-phase-dwell-v1.json) adds two zero-origin extensions. The half-step rows reference the preceding archive. The zero-origin candidate completed the simulation but missed the sampled task criterion. Preserve both labels, the four-second horizon and the paired path split.
+
+The [history window comparison](embodiment-history-window-v1.json) adds two 48-interval holds. Join each to the zero-origin control by design digest and the last delivered measurement time. The repeated 24-interval fit is a consistency check. Keep the failed control and successful intervention together.

@@ -110,3 +110,7 @@ The [offline radius sweep](surface-radius-388.json) compares the 384- and 768-ce
 [Spatial checks of the two local fixtures](workcell-web-400-leg-scan.json) ignore scene labels. All 1,152 rays on the intact control reach the displaced caps. Reassigning the last cap changes 288 rays to base hits, or misses with back-face culling. Before comparing a desktop export, verify that each foot identifies a unique node and record the intersection convention.
 
 [Carrier yaw sensitivity](pai-2-compression.md#carrier-yaw-under-a-tolerance-stack) gives a separate offline STEP reference. The illustrative spacing and radial allowances reduce the analytic yaw limit from 0.05726° to 0.01840°. If a future desktop export passes the straight extrusion checks, retain the margin at ±0.020° as well as the centered fit decision. The adjusted pitch is a gauge setting and requires no additional upload.
+
+### Two-class cable sorting
+
+[Two offline controls](jacket-controls.zip) contain the same eight straight 200 mm jackets, with 6 mm diameters and 9 mm spacing. The alternating fixture preserves the source classes. The grouped control deliberately assigns the first four jackets one color and the remaining four another. Both fixtures contain two codes, yet the best lookup of the original alternating classes scores 8/8 and 4/8 respectively. Use the alternating fixture for a future authorized desktop trial. Reserve the grouped fixture for detector calibration. [Archived WEB comparison](pai-2-compression.md#cable-identification-by-jacket-color).

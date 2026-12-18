@@ -69,6 +69,10 @@ def extended_hold(prior, mass):
         raise ValueError("Frozen arm mismatch")
     run = replay(arm,design,16,10.,plant_substeps=2,integrator="rk4",observation_delay_updates=1,
                  predictor=predict,actual_payload_kg=.55,terminal_hold_updates=192,hold_model_payload_kg=mass)
+    return summarize_extended_hold(prior,mass,arm,design,run)
+
+
+def summarize_extended_hold(prior,mass,arm,design,run):
     trace = run["control_trace"]
     first_second = [r for r in trace if r["end_s"]<=3.]
     prior_status = "completed" if run["elapsed_s"]>3. else run["status"]
@@ -82,7 +86,7 @@ def extended_hold(prior, mass):
         q = r["q_rad"]
         samples.append(dict(tick=index//2,time_s=r["end_s"],**signed_pose_error(forward_kinematics(arm,q).tool,goal),
                             speed_m_s=float(np.linalg.norm(position_jacobian(arm,q)@r["qd_rad_s"]))))
-    return dict(role=role,design_sha256=choice["design_sha256"],mass_kg=mass,status=run["status"],
+    return dict(role=prior["role"],design_sha256=design["design_sha256"],mass_kg=mass,status=run["status"],
                 elapsed_s=run["elapsed_s"],stop_joints=run["stop_joints"],clip_counts=run["clip_steps"],
                 minimum_torque_margin_nm=10.-max(run["peak_requested_nm"]),transfer_matches_archive=equivalent(transfer,prior["transfer"]),
                 first_hold_second_matches_archive=equivalent(first_hold,prior["hold"]),samples=samples,criterion=dwell(samples))

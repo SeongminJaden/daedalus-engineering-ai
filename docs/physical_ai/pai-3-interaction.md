@@ -133,3 +133,5 @@ The [crossed estimator study](embodiment.md#separating-position-and-velocity-res
 [Sampled dwell](embodiment.md#sampled-dwell-after-transfer) required 250 ms within position and speed limits. Both designs qualified at 3.375 s while their endpoint position margins differed.
 
 [Four-second replays](embodiment.md#dwell-across-velocity-grid-origins) gave the baseline a qualifying dwell at both estimator origins. The zero-origin candidate completed without clipping yet missed the position limit. Preserve this case when comparing controller changes.
+
+[Extending the estimation history](embodiment.md#extending-the-payload-estimation-window) from 250 to 500 ms recovered the candidate dwell at zero offset. Both arms used the same transfer and controller settings as before.

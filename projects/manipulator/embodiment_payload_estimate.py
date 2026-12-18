@@ -11,10 +11,12 @@ KNOWN_SHA256 = "68611e9f0a8e99b1397675f1c9b9436dc8cb1d6be91a52f4f54e798debeec6ca
 WINDOW = 24
 
 
-def estimate(arm, history):
+def estimate(arm, history, *, intervals=WINDOW):
     """Fit affine inverse-dynamics torque at interval midpoints with known point location."""
-    samples = history[-(WINDOW+1):]
-    if len(samples)<WINDOW+1:
+    if type(intervals) is not int or intervals < 1:
+        raise ValueError("Specify a positive integer count of complete intervals")
+    samples = history[-(intervals+1):]
+    if len(samples)<intervals+1:
         return dict(status="insufficient_history",mass_kg=None)
     observations, slopes = [], []
     for left,right in zip(samples,samples[1:]):
@@ -32,7 +34,7 @@ def estimate(arm, history):
     if not np.isfinite(x).all() or not np.isfinite(y).all():
         raise ValueError("Nonfinite payload estimation evidence")
     sensitivity = float(np.sqrt(np.mean(x*x)))
-    base = dict(intervals=WINDOW,first_sample_s=samples[0]["end_s"],last_sample_s=samples[-1]["end_s"],
+    base = dict(intervals=intervals,first_sample_s=samples[0]["end_s"],last_sample_s=samples[-1]["end_s"],
                 rms_sensitivity_nm_per_kg=sensitivity)
     if sensitivity<1e-3:
         return dict(**base,status="insufficient_torque_sensitivity",mass_kg=None)

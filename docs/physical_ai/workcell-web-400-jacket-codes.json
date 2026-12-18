@@ -1,0 +1,487 @@
+{
+  "cases": {
+    "alternating": {
+      "codes": {
+        "cable-0": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-1": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        },
+        "cable-2": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-3": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        },
+        "cable-4": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-5": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        },
+        "cable-6": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-7": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        }
+      },
+      "lookup": {
+        "best_correct": 8,
+        "classes_per_code": [
+          {
+            "counts": [
+              4
+            ],
+            "rgb": [
+              45,
+              166,
+              160
+            ]
+          },
+          {
+            "counts": [
+              4
+            ],
+            "rgb": [
+              226,
+              110,
+              32
+            ]
+          }
+        ],
+        "distinct_codes": 2
+      },
+      "sha256": "6a1066d1c5b3edc8be425ee5e18f1aa07342eb498f5a0826347dcefe7d9a48cd"
+    },
+    "export": {
+      "codes": {
+        "cable-0": {
+          "encoding": "single_texel",
+          "rgb": [
+            158,
+            188,
+            180
+          ]
+        },
+        "cable-1": {
+          "encoding": "single_texel",
+          "rgb": [
+            201,
+            212,
+            214
+          ]
+        },
+        "cable-2": {
+          "encoding": "single_texel",
+          "rgb": [
+            158,
+            188,
+            180
+          ]
+        },
+        "cable-3": {
+          "encoding": "single_texel",
+          "rgb": [
+            158,
+            188,
+            180
+          ]
+        },
+        "cable-4": {
+          "encoding": "single_texel",
+          "rgb": [
+            158,
+            188,
+            180
+          ]
+        },
+        "cable-5": {
+          "encoding": "single_texel",
+          "rgb": [
+            158,
+            188,
+            180
+          ]
+        },
+        "cable-6": {
+          "encoding": "single_texel",
+          "rgb": [
+            201,
+            212,
+            214
+          ]
+        },
+        "cable-7": {
+          "encoding": "single_texel",
+          "rgb": [
+            158,
+            188,
+            180
+          ]
+        }
+      },
+      "lookup": {
+        "best_correct": 4,
+        "classes_per_code": [
+          {
+            "counts": [
+              3,
+              3
+            ],
+            "rgb": [
+              158,
+              188,
+              180
+            ]
+          },
+          {
+            "counts": [
+              1,
+              1
+            ],
+            "rgb": [
+              201,
+              212,
+              214
+            ]
+          }
+        ],
+        "distinct_codes": 2
+      },
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+    },
+    "grouped": {
+      "codes": {
+        "cable-0": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-1": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-2": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-3": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-4": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        },
+        "cable-5": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        },
+        "cable-6": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        },
+        "cable-7": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        }
+      },
+      "lookup": {
+        "best_correct": 4,
+        "classes_per_code": [
+          {
+            "counts": [
+              2,
+              2
+            ],
+            "rgb": [
+              45,
+              166,
+              160
+            ]
+          },
+          {
+            "counts": [
+              2,
+              2
+            ],
+            "rgb": [
+              226,
+              110,
+              32
+            ]
+          }
+        ],
+        "distinct_codes": 2
+      },
+      "sha256": "2ffee2ad65d5f7de2c6d3992cd9b512feaefceeb1bca699d3af99437766f948f"
+    },
+    "local_decode": {
+      "codes": {
+        "cable-0": {
+          "encoding": "single_texel",
+          "rgb": [
+            160,
+            187,
+            180
+          ]
+        },
+        "cable-1": {
+          "encoding": "single_texel",
+          "rgb": [
+            201,
+            212,
+            214
+          ]
+        },
+        "cable-2": {
+          "encoding": "single_texel",
+          "rgb": [
+            160,
+            187,
+            180
+          ]
+        },
+        "cable-3": {
+          "encoding": "single_texel",
+          "rgb": [
+            160,
+            187,
+            180
+          ]
+        },
+        "cable-4": {
+          "encoding": "single_texel",
+          "rgb": [
+            160,
+            187,
+            180
+          ]
+        },
+        "cable-5": {
+          "encoding": "single_texel",
+          "rgb": [
+            160,
+            187,
+            180
+          ]
+        },
+        "cable-6": {
+          "encoding": "single_texel",
+          "rgb": [
+            201,
+            212,
+            214
+          ]
+        },
+        "cable-7": {
+          "encoding": "single_texel",
+          "rgb": [
+            160,
+            187,
+            180
+          ]
+        }
+      },
+      "lookup": {
+        "best_correct": 4,
+        "classes_per_code": [
+          {
+            "counts": [
+              3,
+              3
+            ],
+            "rgb": [
+              160,
+              187,
+              180
+            ]
+          },
+          {
+            "counts": [
+              1,
+              1
+            ],
+            "rgb": [
+              201,
+              212,
+              214
+            ]
+          }
+        ],
+        "distinct_codes": 2
+      },
+      "sha256": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb"
+    },
+    "source": {
+      "codes": {
+        "cable-0": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-1": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        },
+        "cable-2": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-3": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        },
+        "cable-4": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-5": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        },
+        "cable-6": {
+          "encoding": "vertex",
+          "rgb": [
+            45,
+            166,
+            160
+          ]
+        },
+        "cable-7": {
+          "encoding": "vertex",
+          "rgb": [
+            226,
+            110,
+            32
+          ]
+        }
+      },
+      "lookup": {
+        "best_correct": 8,
+        "classes_per_code": [
+          {
+            "counts": [
+              4
+            ],
+            "rgb": [
+              45,
+              166,
+              160
+            ]
+          },
+          {
+            "counts": [
+              4
+            ],
+            "rgb": [
+              226,
+              110,
+              32
+            ]
+          }
+        ],
+        "distinct_codes": 2
+      },
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b"
+    }
+  },
+  "schema": "daedalus.jacket_codes.v1",
+  "strands": 8
+}

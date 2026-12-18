@@ -11608,3 +11608,18 @@ For circular bores, we enumerated pitch corners and evaluated the maximum center
 With the stated bounds, a centered insertion at 60.080 mm retained positive clearance but the ±0.020° interval did not. Reducing the gauge pitch by 5 µm restored positive worst-case clearance in both models. This is a virtual carrier adjustment on the same plate. The coarse input already failed at zero yaw in all three cases.
 
 Run `python -m scripts.dowel_yaw_budget` to reproduce the [angular brackets and margins](dowel-yaw-v1.json). The brackets are narrower than 0.0000001° in the numerical model. For a future service output, verify extrusion and convexity first. A deformed wall needs the depth-resolved check.
+
+### Cable identification by jacket color
+
+The workcell uses alternating teal and orange vertex colors on eight cables. Can a sorting rule recover those two source classes from the exported base colors alone? We checked the eight names and transverse locations before scoring. Each strand has equal weight. For every distinct observed code we count the larger of its two source-class counts. The sum gives the best possible deterministic lookup on this bundle, even with the correct labels available for calibration.
+
+| Archived job 400 output | Cable indices | Teal source | Orange source | Maximum correct |
+|---|---|---:|---:|---:|
+| RGB (158, 188, 180) | 0, 2, 3, 4, 5, 7 | 3 | 3 | 3 |
+| RGB (201, 212, 214) | 1, 6 | 1 | 1 | 1 |
+
+The input permits 8/8 correct assignments. The output retains two codes but permits only 4/8. Each jacket uses a single-texel base-color texture and lacks a vertex color attribute. We verified the texels directly in the embedded JPEGs. The local decoded derivative changes the first code to (160, 187, 180) while retaining the same grouping and score. The table reports the original service file.
+
+This calculation uses equality of stored codes within each file. It does not compare distances between linear vertex values and encoded image values. A classifier using position, geometry or node identity could exploit additional cues. The finding supplements the existing texture report. No additional optimizer run was needed.
+
+Run `python -m scripts.workcell_cable_codes artifacts/beta/complex-workcell-001` to reproduce the [per-strand codes and lookup counts](workcell-web-400-jacket-codes.json).

@@ -670,3 +670,18 @@ We extended the zero-origin pair to the same four-second horizon and reused the 
 The zero-origin candidate missed the position limit by 7.1 µm at the endpoint. Even its best speed-qualified window, from 3.75 to 4 s, exceeded that limit by 13.2 µm at the start. Its error was still decreasing at the end of the record. The baseline met the criterion at both settings. These are two selected conditions on a single simulated path. Their counts do not estimate a population success rate.
 
 Run `python -m projects.manipulator.embodiment_phase_dwell` to reproduce the [phase comparison](embodiment-phase-dwell-v1.json). Run `python -m scripts.plot_phase_dwell` to regenerate the figure and compute the best windows from both archives.
+
+### Extending the payload estimation window
+
+We fixed a second window of 48 intervals before running the zero-origin comparison. The estimator received 49 delayed samples from 1.489583 to 1.989583 s. Both windows ended at the same observation. The shorter suffix reproduced the earlier 24-interval fit on each arm. The controller used the longer fit at 2 s without changing the transfer, control gains or hold duration.
+
+| Arm | Mass estimate, 24 / 48 intervals | Error at 4 s, 24 / 48 intervals | Dwell, 24 / 48 intervals |
+|---|---:|---:|---|
+| Candidate | 548.682 / 550.064 g | 0.5071 / 0.0225 mm | Miss / pass |
+| Baseline | 549.479 / 549.942 g | 0.2014 / 0.0247 mm | Pass / pass |
+
+Both arms first met the position and speed limits at 3.125 s and confirmed 250 ms of sampled residence at 3.375 s. Neither exceeded the limits again through 4 s. Both transfers matched the original summaries, with no torque clipping or sampled travel violations.
+
+The longer window recovered the missed candidate dwell on this simulated path with a constant 550 g payload. A longer history could include stale observations when the payload changes. The zero-origin pair alone cannot establish an optimal window or generalization to other trajectories.
+
+Run `python -m projects.manipulator.embodiment_history_window` to reproduce the [control fits, interventions and hold traces](embodiment-history-window-v1.json).
