@@ -532,3 +532,16 @@ We continued the shorter arm's 0.55 kg transfer without resetting velocity, dela
 The predicted tool slowed while retaining a −20.352 mm Y displacement. The stale controller still produced substantial motion. A low terminal speed does not establish target accuracy, and this one-second window cannot establish asymptotic stability. Both comparisons use the same nominal 0.50 kg model.
 
 Run `python -m projects.manipulator.embodiment_terminal_hold` for the [49 observations per controller](embodiment-terminal-hold-v1.json).
+
+### Known payload correction
+
+At the two-second boundary we supplied the known 0.55 kg mass to the controller and predictor. The predictor immediately used this mass to integrate the previous held torque from the delayed observation. Both runs carried the same physical payload throughout. The transfer up to the boundary used a 0.50 kg model in both cases. Signed tool errors and speed matched at the start of the hold.
+
+| Model during the hold | Position RMS | Final position error | Final orientation error | Final tool speed |
+|---|---:|---:|---:|---:|
+| 0.50 kg | 20.323 mm | 20.363 mm | 0.20300 rad | 0.197 mm/s |
+| 0.55 kg | 9.252 mm | 0.324 mm | 0.00324 rad | 1.925 mm/s |
+
+The corrected arm approached the target while still moving at the end of the one-second window. No torque command clipped during either hold. This is a simulation with externally supplied mass. It establishes a reference for future estimation from sensor history.
+
+Run `python -m projects.manipulator.embodiment_hold_correction` to reproduce the [matched comparison](embodiment-hold-correction-v1.json).

@@ -11479,3 +11479,11 @@ For a continuous starting angle, every 1° sweep contains at least one complete 
 The [job 348 comparison](inspection-stage-web-348-junctions.json) samples the red channel at one interior location in each of 1,024 cells, repeating the measurement for three offsets. We use world X and Y on the decoded horizontal plane of each target. For a junction to count, the four adjacent cells must alternate about a threshold of 128 on both axes. We also check the expected diagonal polarity. The procedure separates an inverted pattern from a missing one.
 
 All samples resolved in both meshes. Each offset recovered 961 of 961 alternating junctions in the source, with correct polarity, and zero in the returned target. This measures raw texture samples. It cannot establish camera calibration accuracy. The existing report covers the same loss of detail. Reproduce with `python -m scripts.checker_junctions /path/to/inspection-stage_glb.low.glb`.
+
+### Checker sampling under finite pixel footprints
+
+A front-facing orthographic camera registers each target to a square field. We integrate raw red-channel texels by exact pixel overlap in the decoded UV rectangle, including swapped and reversed axes. The sample for each cell is the pixel containing its center. A boundary tie selects the pixel on the positive side. Footprints that leave the target are unresolved. The same offset applies on both axes. This calculation excludes lighting, gamma conversion, noise, lens distortion and occlusion.
+
+At 32 pixels across the target, the aligned source recovered 961 junctions. Shifting both axes by half a pixel gave zero alternating junctions among 900 resolved sites, with 61 unresolved at the boundary. Sampling alone can therefore erase the source pattern. At 64, 96 and 128 pixels across, all 961 source junctions survived each tested offset (0, 0.25 and 0.5 pixels). The registered job 348 export recovered zero at every one of those nine settings. This is a simulated sampling comparison on a prior export.
+
+Run `python -m scripts.checker_camera /path/to/inspection-stage_glb.low.glb` to reproduce the [footprint results](inspection-stage-web-348-camera.json).

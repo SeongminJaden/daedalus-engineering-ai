@@ -15760,3 +15760,11 @@ WEB remains offline pending authenticated access. No upload, charge or feedback 
 The [job 348 archive](pai-2-compression.md#two-dimensional-checker-junctions) lost all 961 checker junctions at each of three sampling offsets, with every cell resolved. This extends the existing report. A separate [offline APP control](app-field-study.md#checker-polarity-control) reproduced the correct polarity at all junctions. No new submission, cloud launch or credit use. Authenticated replies remain unverified pending account access. Next, check a camera sampling baseline for the panel before attributing image-level detection outcomes to the export.
 
 26 focused tests passed. The checker archive reproduced through both CLI entry points. Each hold has 49 samples and matches the archived transfer boundary. Site check passed.
+
+### Hold correction and finite pixel footprints
+
+2026-12-18 KST. [Known payload correction](embodiment.md#known-payload-correction) reduced predicted terminal position error from 20.363 to 0.324 mm after a one-second hold. Next, estimate payload from delayed position and velocity samples and the applied torque history before the hold. Keep the injected plant mass out of the estimator and compare with the known-mass reference.
+
+WEB authentication restored. All 16 reports still New without replies. Optimizer 2.0.16 remained visible. Both guides reviewed. APP approval and shared billing remain unverified. No service run, submission or provisioning. [Finite pixel footprints](pai-2-compression.md#checker-sampling-under-finite-pixel-footprints) established a sampling control for job 348 and a separate offline desktop panel. Close the checker study pending replies. Next, review the CAD input pipeline for a paired mechanical assembly with measurable downstream fit and a reproducible offline reference.
+
+33 focused tests passed. The camera archive reproduced exactly. Both hold records covered 96 updates without clipping. Site check passed.

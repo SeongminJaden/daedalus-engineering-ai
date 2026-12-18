@@ -113,3 +113,5 @@ A [10% payload increase](embodiment.md#payload-mismatch-under-delayed-feedback) 
 [Terminal pose measurements](embodiment.md#terminal-pose-under-excess-load) separate the final observation from preterminal tracking. Truncated trajectories retain their failure without a terminal pose.
 
 The [continuous hold](embodiment.md#one-second-hold-under-excess-load) preserves controller history at the transfer boundary. Prediction reduced final tool speed to 0.197 mm/s while position error remained above 20 mm. Score motion and pose separately.
+
+[Known payload correction](embodiment.md#known-payload-correction) reduced the final position error to 0.324 mm. The tool still moved at 1.925 mm/s. Treat the known payload as privileged information in comparisons with estimated loads.

@@ -34,9 +34,12 @@ def rk4_step(q, v, h, initial_acceleration, acceleration):
     return q + h*(v + 2*v2 + 2*v3 + v4)/6, v + h*(k1 + 2*k2 + 2*k3 + k4)/6
 
 
-def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None, actual_payload_kg=.5, terminal_hold_updates=0):
+def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None, actual_payload_kg=.5, terminal_hold_updates=0, hold_model_payload_kg=None):
     if type(terminal_hold_updates) is not int or terminal_hold_updates < 0:
         raise ValueError("Terminal hold updates must be a nonnegative integer")
+    if hold_model_payload_kg is not None and (not terminal_hold_updates or
+            not np.isfinite(hold_model_payload_kg) or hold_model_payload_kg < 0):
+        raise ValueError("Hold model payload requires a hold and finite nonnegative mass")
     if not np.isfinite(actual_payload_kg) or actual_payload_kg < 0:
         raise ValueError("Actual point payload mass must be finite and nonnegative")
     if type(observation_delay_updates) is not int or observation_delay_updates not in (0,1):
@@ -68,8 +71,10 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
     history = [errors(arm, q, positions[0], reference[0])]
     status = "completed"
     stopped_joints = []
-    def model_terms(q, v, payload_kg=.5):
-        extra_m, g, c = point_terms(arm,q,v,payload_kg,COM)
+    controller_payload = .5
+    def model_terms(q, v, payload_kg=None):
+        mass = controller_payload if payload_kg is None else payload_kg
+        extra_m, g, c = point_terms(arm,q,v,mass,COM)
         return (mass_matrix(arm,q,2700.) + extra_m,
                 inverse_dynamics(arm,q,v,np.zeros(6),2700.) + g + c)
 
@@ -82,6 +87,8 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
     plant_dt = dt/count
     plant_steps = 0
     for i in range(steps):
+        if hold_model_payload_kg is not None and i == steps-terminal_hold_updates:
+            controller_payload = hold_model_payload_kg
         goal,goal_v,goal_a = commands[i*count]
         inertia, bias = plant_terms(q, v)
         if observation_delay_updates:
@@ -92,7 +99,7 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
             controller_m, controller_bias = model_terms(sensed_q,sensed_v)
         else:
             observed_tick, sensed_q, sensed_v = i,q,v
-            controller_m, controller_bias = (inertia,bias) if actual_payload_kg == .5 else model_terms(q,v)
+            controller_m, controller_bias = (inertia,bias) if actual_payload_kg == controller_payload else model_terms(q,v)
         requested = controller_m @ (goal_a + 36*(goal-sensed_q) + 12*(goal_v-sensed_v)) + controller_bias
         applied = np.clip(requested,-limits,limits)
         if predictor is not None:
