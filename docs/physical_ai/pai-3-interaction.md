@@ -125,3 +125,5 @@ The [crossed estimator study](embodiment.md#separating-position-and-velocity-res
 [Paired arm replay](embodiment.md#paired-arm-replay-under-coarse-sensing) separates the transfer from the corrected hold. On this simulated path the baseline had lower terminal error and the candidate had more torque headroom.
 
 [Swapping fitted masses](embodiment.md#swapping-the-fitted-mass-between-arms) reduced the between-arm difference to at most 1.25 µm when both controllers used the same estimate. This result is conditional on the single trajectory and the two observed fits.
+
+[Encoder origin sensitivity](embodiment.md#dependence-on-encoder-grid-origin) reversed the lower absolute mass error in seven of 16 paired settings. Preserve both phase fractions when comparing estimators.

@@ -63,7 +63,7 @@ def probe(blob, digest, radius=.005):
     return np.asarray(heights)
 
 
-def study(root):
+def study(root, radius_mm=5):
     reference = json.loads((DOCS/"surface-web-388.json").read_text())
     cases = json.loads((DOCS/"app-stress-inputs-001.json").read_text())["cases"]
     files = {"source": ("surface-web-001/surface-128-512.glb", reference["source"]["sha256"]),
@@ -71,7 +71,7 @@ def study(root):
     for row in cases:
         if row["pixels"] == 512 and row["cells"] != 128:
             files[f'offline_{row["cells"]}'] = ("app_workcell_stress/"+row["file"], row["sha256"])
-    heights = {key:probe((root/path).read_bytes(), digest) for key,(path,digest) in files.items()}
+    heights = {key:probe((root/path).read_bytes(), digest, radius_mm/1000) for key,(path,digest) in files.items()}
     rows = {}
     for key, values in heights.items():
         delta = (values-heights["source"])*1e6
@@ -89,7 +89,7 @@ def study(root):
     reversals = [dict(index=int(i), point_um=float(point_change[i]), ball_um=float(ball_change[i]))
                  for i in np.flatnonzero(point_change*ball_change < 0)]
     return dict(sign_reversals=reversals, max_change_difference_um=float(abs(ball_change-point_change).max()),
-                schema="daedalus.ball_probe.v1", radius_mm=5, grid=[17,17], offset=[.37,.61],
+                schema="daedalus.ball_probe.v1", radius_mm=radius_mm, grid=[17,17], offset=[.37,.61],
                 order="x outer, y inner", cases=rows)
 
 

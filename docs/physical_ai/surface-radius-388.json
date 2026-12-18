@@ -1,0 +1,295 @@
+{
+  "control_sha256": "0aae50072d3c63a2e2309fdaa3b206e3da3e7509605f85fdf2252fb096d40293",
+  "grid": [
+    17,
+    17
+  ],
+  "offset": [
+    0.37,
+    0.61
+  ],
+  "order": "x outer, y inner",
+  "rows": [
+    {
+      "cases": {
+        "offline_384": {
+          "max_vs_source_um": 32.67036845819651,
+          "min_vs_source_um": -32.760317894777074,
+          "rms_vs_source_um": 14.648641143733192,
+          "sha256": "1ed83ab7d50785b9c35455dab556fa0d6f0fafb4d10afd99b455df26948a74ce"
+        },
+        "offline_768": {
+          "max_vs_source_um": 34.59853699326263,
+          "min_vs_source_um": -35.75213326918042,
+          "rms_vs_source_um": 15.748393756579521,
+          "sha256": "3d7076efdd4061faa3574dd6fc5c9781fde7880e0ee75dcf01f7855eb2b628e6"
+        },
+        "returned": {
+          "max_vs_source_um": 196.47671362286275,
+          "min_vs_source_um": -180.91728823933784,
+          "rms_vs_source_um": 62.19503777103002,
+          "sha256": "8c8bf997beadc80e613a09b21e4388d77edfc836c500340f3a2db4b6934d5cd6"
+        },
+        "source": {
+          "max_vs_source_um": 0.0,
+          "min_vs_source_um": 0.0,
+          "rms_vs_source_um": 0.0,
+          "sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f"
+        }
+      },
+      "max_difference_from_point_um": 13.532724017717868,
+      "radius_mm": 5,
+      "sign_reversals": [
+        {
+          "ball_um": 0.855730925074065,
+          "index": 25,
+          "point_um": -0.1919046699310627
+        },
+        {
+          "ball_um": -7.368806986135685,
+          "index": 79,
+          "point_um": 1.6287127399325492
+        },
+        {
+          "ball_um": -0.08237878558730455,
+          "index": 275,
+          "point_um": 0.296822458988391
+        }
+      ],
+      "versus_previous": null,
+      "witness": {
+        "ball_um": 146.37250999999995,
+        "index": 257,
+        "point_um": 132.8397872360893
+      }
+    },
+    {
+      "cases": {
+        "offline_384": {
+          "max_vs_source_um": 32.53574115009809,
+          "min_vs_source_um": -32.77147077162483,
+          "rms_vs_source_um": 14.65840272127253,
+          "sha256": "1ed83ab7d50785b9c35455dab556fa0d6f0fafb4d10afd99b455df26948a74ce"
+        },
+        "offline_768": {
+          "max_vs_source_um": 33.99611831816744,
+          "min_vs_source_um": -35.810905297013406,
+          "rms_vs_source_um": 15.770926859534034,
+          "sha256": "3d7076efdd4061faa3574dd6fc5c9781fde7880e0ee75dcf01f7855eb2b628e6"
+        },
+        "returned": {
+          "max_vs_source_um": 192.15662095527654,
+          "min_vs_source_um": -174.72749568724598,
+          "rms_vs_source_um": 62.437656697028245,
+          "sha256": "8c8bf997beadc80e613a09b21e4388d77edfc836c500340f3a2db4b6934d5cd6"
+        },
+        "source": {
+          "max_vs_source_um": 0.0,
+          "min_vs_source_um": 0.0,
+          "rms_vs_source_um": 0.0,
+          "sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f"
+        }
+      },
+      "max_difference_from_point_um": 27.065448035438777,
+      "radius_mm": 10,
+      "sign_reversals": [
+        {
+          "ball_um": -3.676114597291058,
+          "index": 9,
+          "point_um": 7.538399767610583
+        },
+        {
+          "ball_um": 1.9033665200791916,
+          "index": 25,
+          "point_um": -0.1919046699310627
+        },
+        {
+          "ball_um": -12.300978957043712,
+          "index": 79,
+          "point_um": 1.6287127399325492
+        },
+        {
+          "ball_um": 7.190972806136661,
+          "index": 140,
+          "point_um": -7.67389650397878
+        },
+        {
+          "ball_um": 9.195389691157851,
+          "index": 149,
+          "point_um": -14.926443691666375
+        },
+        {
+          "ball_um": -0.7163541776902121,
+          "index": 217,
+          "point_um": 6.636581718279418
+        },
+        {
+          "ball_um": -3.0194301681154765,
+          "index": 246,
+          "point_um": 10.49193194152271
+        },
+        {
+          "ball_um": 0.393089828481033,
+          "index": 256,
+          "point_um": -10.080355990838031
+        },
+        {
+          "ball_um": -0.4615800301630002,
+          "index": 275,
+          "point_um": 0.296822458988391
+        }
+      ],
+      "versus_previous": {
+        "offline_384": {
+          "max_abs_change_um": 4.595860000000009,
+          "rms_change_um": 1.5571085281137569
+        },
+        "offline_768": {
+          "max_abs_change_um": 4.950129999999998,
+          "rms_change_um": 1.6136314272643033
+        },
+        "returned": {
+          "max_abs_change_um": 14.599430000000076,
+          "rms_change_um": 3.9521254739613987
+        }
+      },
+      "witness": {
+        "ball_um": 159.90523999999962,
+        "index": 257,
+        "point_um": 132.8397872360893
+      }
+    },
+    {
+      "cases": {
+        "offline_384": {
+          "max_vs_source_um": 32.26648653389952,
+          "min_vs_source_um": -32.793776525321185,
+          "rms_vs_source_um": 14.692328915924293,
+          "sha256": "1ed83ab7d50785b9c35455dab556fa0d6f0fafb4d10afd99b455df26948a74ce"
+        },
+        "offline_768": {
+          "max_vs_source_um": 32.79128096797535,
+          "min_vs_source_um": -35.90465912536519,
+          "rms_vs_source_um": 15.903932404505925,
+          "sha256": "3d7076efdd4061faa3574dd6fc5c9781fde7880e0ee75dcf01f7855eb2b628e6"
+        },
+        "returned": {
+          "max_vs_source_um": 186.97068330696814,
+          "min_vs_source_um": -162.347910583064,
+          "rms_vs_source_um": 63.330722931965475,
+          "sha256": "8c8bf997beadc80e613a09b21e4388d77edfc836c500340f3a2db4b6934d5cd6"
+        },
+        "source": {
+          "max_vs_source_um": 0.0,
+          "min_vs_source_um": 0.0,
+          "rms_vs_source_um": 0.0,
+          "sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f"
+        }
+      },
+      "max_difference_from_point_um": 54.13089607087883,
+      "radius_mm": 20,
+      "sign_reversals": [
+        {
+          "ball_um": -14.890628962194869,
+          "index": 9,
+          "point_um": 7.538399767610583
+        },
+        {
+          "ball_um": -7.561673282065195,
+          "index": 13,
+          "point_um": 10.498057391376651
+        },
+        {
+          "ball_um": 3.99863771008771,
+          "index": 25,
+          "point_um": -0.1919046699310627
+        },
+        {
+          "ball_um": 3.393239776723622,
+          "index": 30,
+          "point_um": -0.7781853738689222
+        },
+        {
+          "ball_um": 0.3943312543233657,
+          "index": 63,
+          "point_um": -11.23017051710422
+        },
+        {
+          "ball_um": -18.546631911524337,
+          "index": 79,
+          "point_um": 1.6287127399325492
+        },
+        {
+          "ball_um": -6.293559366238322,
+          "index": 100,
+          "point_um": 9.120410708681575
+        },
+        {
+          "ball_um": -0.10824221637062426,
+          "index": 109,
+          "point_um": 19.89493365230317
+        },
+        {
+          "ball_um": 9.630973449012426,
+          "index": 138,
+          "point_um": -9.016973856926345
+        },
+        {
+          "ball_um": 22.05584211625866,
+          "index": 140,
+          "point_um": -7.67389650397878
+        },
+        {
+          "ball_um": 38.39424501605668,
+          "index": 149,
+          "point_um": -14.926443691666375
+        },
+        {
+          "ball_um": 1.1811398254873984,
+          "index": 180,
+          "point_um": -14.486221193779842
+        },
+        {
+          "ball_um": 8.690689696937149,
+          "index": 223,
+          "point_um": -12.827970476289586
+        },
+        {
+          "ball_um": -16.53079227775453,
+          "index": 246,
+          "point_um": 10.49193194152271
+        },
+        {
+          "ball_um": 10.866535647798687,
+          "index": 256,
+          "point_um": -10.080355990838031
+        },
+        {
+          "ball_um": -1.2199825193161262,
+          "index": 275,
+          "point_um": 0.296822458988391
+        }
+      ],
+      "versus_previous": {
+        "offline_384": {
+          "max_abs_change_um": 9.006059999999927,
+          "rms_change_um": 2.8839255793896954
+        },
+        "offline_768": {
+          "max_abs_change_um": 9.575339999999997,
+          "rms_change_um": 3.004576188210171
+        },
+        "returned": {
+          "max_abs_change_um": 29.198860000000053,
+          "rms_change_um": 7.690433625597753
+        }
+      },
+      "witness": {
+        "ball_um": 186.97067999999996,
+        "index": 257,
+        "point_um": 132.8397872360893
+      }
+    }
+  ],
+  "schema": "daedalus.surface_radius.v1"
+}

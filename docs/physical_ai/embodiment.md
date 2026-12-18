@@ -608,3 +608,20 @@ The previous pair changed both the arm and the inferred mass. To separate those 
 Using the baseline fit reduced error by 0.2972 mm on the candidate and 0.2970 mm on the baseline. At fixed fitted mass the two arms differed by only 1.02–1.25 µm. The earlier 0.298 mm difference therefore followed the fitted mass almost entirely in this replay. Each arm entered the hold in its own transfer state. The estimates came from arm-specific histories, and this intervention does not account for how those histories produced different estimates. All four runs completed without torque clipping.
 
 Run `python -m projects.manipulator.embodiment_mass_swap` to reproduce the [crossed holds](embodiment-mass-swap-v1.json).
+
+### Dependence on encoder grid origin
+
+The mass swap showed how strongly the final pose depended on the inferred payload. Would the same arm still give the closer mass estimate if the encoder rounding boundaries moved? We retained each arm’s 25 delayed observations and applied torques. We shifted the position and velocity grids independently by fractions of one step. The same two fractions applied to all six axes on both arms. Step sizes remained one turn divided by 4,096 and 0.01 rad/s.
+
+The table gives absolute mass error for the candidate minus absolute mass error for the baseline in grams, against a simulated 550 g payload. Negative values favor the candidate.
+
+| Position offset / velocity offset | 0 | ¼ | ½ | ¾ |
+|---|---:|---:|---:|---:|
+| 0 | +0.797 | +0.651 | −0.612 | +0.065 |
+| ¼ | +0.106 | −0.040 | +0.079 | −0.053 |
+| ½ | −0.375 | −0.521 | +0.564 | −0.136 |
+| ¾ | +0.253 | +0.107 | −0.066 | +0.095 |
+
+The baseline had the smaller error at zero offset. Seven of the 16 paired settings reversed that ordering. All fits were valid and none tied. This deterministic grid has no probability weights. No additional holds were simulated at shifted origins, so a reversal in terminal pose accuracy remains untested.
+
+Run `python -m projects.manipulator.embodiment_encoder_origin` to reproduce the [paired histories and estimates](embodiment-encoder-origin-v1.json).

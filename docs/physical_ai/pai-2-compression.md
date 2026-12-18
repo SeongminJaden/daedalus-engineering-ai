@@ -11551,3 +11551,17 @@ A spherical tip may first touch a neighboring facet. We lowered a rigid ball of 
 Job 388 changed the ball contact height by −180.92 to +196.48 µm relative to the input, with 62.20 µm RMS. Point sampling gave 62.04 µm RMS. The two methods differed by up to 13.53 µm in their estimates of the change. At three positions the sign changed. At zero-based index 79 the point rose 1.63 µm while the ball tip fell 7.37 µm. These small changes have no specified acceptance threshold. No further defect report follows from this comparison.
 
 Run `python -m scripts.surface_ball_probe artifacts/beta` with the two archived WEB files and the offline 512-pixel controls to reproduce the [signed changes and tip heights](surface-ball-388.json). All results describe rigid geometric contact. Probe compliance and force sensing remain unmodeled.
+
+### Probe size and local contact error
+
+We repeated the contact calculation on the archived WEB input and output at the original 289 positions, changing only the ball radius. The signed change is the output tip height minus the input tip height. The last two columns compare that change with the point-height change at the same position.
+
+| Radius | RMS change | Largest absolute change | Largest difference from point sampling | Opposite signs |
+|---:|---:|---:|---:|---:|
+| 5 mm | 62.20 µm | 196.48 µm | 13.53 µm | 3 |
+| 10 mm | 62.44 µm | 192.16 µm | 27.07 µm | 9 |
+| 20 mm | 63.33 µm | 186.97 µm | 54.13 µm | 16 |
+
+At all three radii the largest difference from point sampling occurred at index 257 (column 15, row 2, zero-based). The point-height change was +132.84 µm. A 20 mm ball gave +186.97 µm. An independent nearest-triangle query on the full meshes located the same contact faces at all three radii, with upward unit normal components of 0.995701 on the input and 0.993025 on the return. On an inclined plane the tip rises by radius times (1 / normal Z − 1) relative to the point height. This accounts for the linear difference at this location. Other positions can switch contact faces.
+
+Run `python -m scripts.surface_radius_sweep artifacts/beta` to reproduce the [radius comparison](surface-radius-388.json). The five-millimeter series comes from the original hash-checked archive. Opposite signs can occur for arbitrarily small changes. No task-specific failure threshold has been imposed.

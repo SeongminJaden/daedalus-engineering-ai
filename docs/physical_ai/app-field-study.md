@@ -100,3 +100,5 @@ For the separate offline [depth control](pai-2-compression.md#a-local-constricti
 ### Ball probe reference for the load study
 
 With a 512² texture and a 5 mm radius tip, the 384-cell and 768-cell inputs differed from the 128-cell reference by 14.65 and 15.75 µm RMS across 289 XY positions. These [offline controls](surface-ball-388.json) quantify the effect of changing source tessellation. For a future desktop trial, pair each export with its exact source file. The [WEB comparison](pai-2-compression.md#finite-probe-contact-on-the-archived-web-surface) uses the 128-cell input only.
+
+The [offline radius sweep](surface-radius-388.json) compares the 384- and 768-cell inputs to the same 128-cell reference. As tip radius increased from 5 to 20 mm, RMS differences changed from 14.65 to 14.69 µm and from 15.75 to 15.90 µm respectively. Retain radius and grid registration in the paired record. An aggregate RMS alone can conceal the [local discrepancy measured on the archived WEB pair](pai-2-compression.md#probe-size-and-local-contact-error).

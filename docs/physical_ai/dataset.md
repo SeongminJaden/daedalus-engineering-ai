@@ -786,3 +786,5 @@ The [crossed resolution study](embodiment-encoder-cross-v1.json) adds three simu
 The [paired arm replay](embodiment-encoder-pair-v1.json) joins designs by path digest, timing, payload and estimator settings. Each arm generates its own joint history. Treat the candidate as a reproduction of the coarse crossed condition when counting independent episodes. Missing terminal errors remain null after travel violations.
 
 For [swapped payload estimates](embodiment-mass-swap-v1.json), distinguish the physical arm from the source of the assigned fit. The off-diagonal cells are counterfactual simulation interventions. Only the two off-diagonal holds add new outcomes. Keep all four cells in the same split.
+
+The [grid origin archive](embodiment-encoder-origin-v1.json) stores two simulated input histories and 16 transforms of each. Group by path and history digest before splitting. Join arms by the two phase fractions. These are repeated measurements of two histories, with no new terminal pose labels.

@@ -15796,3 +15796,9 @@ Reviewed both guides and Optimizer 2.0.16. All 16 WEB reports remained New witho
 [Crossed hold simulations](embodiment.md#swapping-the-fitted-mass-between-arms) attributed nearly all of the earlier endpoint gap to the assigned estimate for this transfer. Next, vary the encoder grid origin on the same frozen histories and compare the distribution of fitted mass differences before selecting any controller change.
 
 WEB and APP guides reviewed. Public Optimizer notes still showed 2.0.16. The session expired while opening Issue Reports. No current reply status was verified. Avoid further authenticated checks until the session is restored. No chargeable operation, cloud launch or new report. [Job 388 ball contact](pai-2-compression.md#finite-probe-contact-on-the-archived-web-surface) and two offline APP load controls establish a matched probe reference. Next, check the effect of increasing tip radius on the maximum discrepancy at the same positions. Thirteen focused tests passed.
+
+### Grid origin and probe radius — 2026-12-18 KST
+
+[Grid offsets](embodiment.md#dependence-on-encoder-grid-origin) reversed the absolute mass error ordering in seven of 16 paired comparisons. Next, replay both arms at the half-step velocity offset with zero position offset. This is a selected sensitivity case, not a held-out evaluation. Check the original transfer summaries and report terminal pose and torque margins.
+
+The [radius sweep](pai-2-compression.md#probe-size-and-local-contact-error) reproduced the archived 5 mm series and extended the same 289 positions to 10 and 20 mm on the archived WEB pair and offline APP inputs. Close this surface study pending new evidence. Return to the complex workcell for a distinct assembly-level validation. Authenticated replies remain unverified after session expiry. No service action or spend. Twenty-one focused tests passed.
