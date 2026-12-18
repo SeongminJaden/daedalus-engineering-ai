@@ -15850,3 +15850,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Holding baseline geometry fixed](embodiment.md#reverse-hold-mass-intervention), a 0.596 g change in controller mass restored dwell. Close the direction control here. Next define a new Cartesian task family independent of both previous endpoints and arm geometry. Freeze its targets, orientation, duration, split and evaluation criteria before IK. Preserve failures for both designs and keep diagnostic oracle data outside policy inputs.
 
 [Job 350](pai-2-compression.md#louver-through-stroke) retained all seven passages. A local end tab blocked one passage despite an unchanged central section. Added a conditional Nebius workstation check. No new organizer email found. No login retry, service job, cloud activation or debit. Authenticated replies and APP approval remain unverified. Twenty focused tests passed.
+
+### Independent targets and coupled surface checks — 2026-12-18 KST
+
+[Four fixture-defined tasks](embodiment.md#fixture-defined-cartesian-tasks) were frozen before IK. Next validate the file digest and both design identifiers, solve the 13 knots of each development transfer with both frozen arms and retain failed knots. Leave the staggered slots untouched. Keep the original transfer scoring separate.
+
+[The job 388 replay](pai-2-compression.md#height-and-checker-labels-at-the-same-sites) separated geometric agreement from checker recovery. Prior height records reproduced byte for byte. Fifteen tests passed. No new organizer mail, authenticated retry, submission, debit or cloud action. APP eligibility and authenticated replies remain unverified.

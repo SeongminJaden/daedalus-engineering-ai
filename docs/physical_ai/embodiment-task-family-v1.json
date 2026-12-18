@@ -1,0 +1,271 @@
+{
+  "controller": {
+    "estimation_intervals": 48,
+    "estimator_position_phase": 0.0,
+    "estimator_velocity_phase_levels": [
+      0.0,
+      0.5
+    ],
+    "gain_kd": 12.0,
+    "gain_kp": 36.0,
+    "hz": 96,
+    "inputs": [
+      "declared reference and nominal model",
+      "delayed joint positions and velocities",
+      "past clipped applied output torques"
+    ],
+    "known_payload_center_tool_m": [
+      0.04,
+      0.02,
+      0.0
+    ],
+    "mass_update": "At hold onset fit observed data only. Retain fit failures as unassessed.",
+    "nominal_payload_kg": 0.5,
+    "observation_delay_updates": 1,
+    "plant_rk4_hz": 192,
+    "position_step_rad": "2*pi/4096",
+    "predictor_rk4_hz": 96,
+    "velocity_step_rad_s": 0.01
+  },
+  "designs": {
+    "baseline": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+    "candidate": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+  },
+  "evaluator_only": {
+    "other_hidden_inputs": [
+      "current true plant state",
+      "true mass",
+      "IK or score of the other arm"
+    ],
+    "physical_payload_kg": 0.55
+  },
+  "family": "fixture_datum_transfer_v1",
+  "frame": {
+    "controlled_point": "tool frame origin",
+    "reference": "right-handed robot base frame",
+    "rotation": "Active tool-to-base rotation. Extrinsic rotations about fixed base X then Y then Z in degrees."
+  },
+  "provenance": {
+    "construction": "Explicit fixture origin + station offset + endpoint offset along base axes. No arm models, earlier tool endpoints, sampled arm configurations or IK outputs enter target generation.",
+    "execution": "specification_only",
+    "generator": "projects.manipulator.embodiment_task_family.generate",
+    "permitted_use": "Synthetic simulation and evaluation",
+    "source": "Authored synthetic fixture locations, offsets and rotations on metric drawing grids."
+  },
+  "qualification": {
+    "acceleration_limit_rad_s2": 8.0,
+    "ik_max_nfev_per_knot": 160,
+    "ik_orientation_limit_rad": 1e-07,
+    "ik_position_limit_m": 1e-07,
+    "ik_seed_q_rad": [
+      0.0,
+      -0.25,
+      0.5,
+      0.0,
+      -0.25,
+      0.0
+    ],
+    "ik_warm_start": "Use the last successful knot and retain each failed knot.",
+    "include_both_knot_accelerations": true,
+    "output_limits_nm": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "sampled_load_subdivisions_per_segment": 8,
+    "speed_limit_rad_s": 2.0,
+    "travel": "Use each frozen design's joint limits"
+  },
+  "reference": {
+    "hold_s": 2.0,
+    "ik_intervals": 12,
+    "joint_interpolation": "Piecewise cubic Hermite, centered interior knot velocities, zero endpoint joint velocities.",
+    "orientation": "Shortest quaternion SLERP using s(u), hold final tool frame.",
+    "position": "Straight line between prescribed endpoints.",
+    "progress": "s(u)=10u^3-15u^4+6u^5, u=t/2",
+    "transfer_s": 2.0
+  },
+  "schema": "daedalus.independent_cartesian_tasks.v1",
+  "scoring": {
+    "failure_accounting": "Never discard a failed or unassessed task. Report per design, split and phase over all assigned tasks.",
+    "hold_dwell_s": 0.25,
+    "hold_position_limit_m": 0.0005,
+    "hold_speed_limit_m_s": 0.001,
+    "pairing": "Use identical task ID, task digest and phase to pair designs.",
+    "rate_hz": 48,
+    "rule": "Use actual tool origin versus prescribed final Cartesian position. Both inclusive thresholds must hold for 13 consecutive samples (12 intervals). Score hold from 2 through 4 s including endpoints.",
+    "transfer_metrics": [
+      "position RMS",
+      "orientation RMS",
+      "signed terminal pose error"
+    ],
+    "verdict": "Record IK, kinematic, sampled load, travel, clipping, estimator, completion and dwell status separately. Overall success requires all checks, completion without clipping, and an observed dwell."
+  },
+  "spec_sha256": "e76e16086bc50656e6a1b6c4e06b5f0d5c3850c4f008becccbf390983259d9d9",
+  "split_rule": "Panel rows are development tasks. Staggered slots are reserved. Keep whole fixture lineages together. Reserved tasks remain unscored until design, policy and thresholds are locked. A failed target stays assigned.",
+  "tasks": [
+    {
+      "finish": {
+        "extrinsic_xyz_deg": [
+          12,
+          3,
+          -5
+        ],
+        "position_m": [
+          0.402,
+          0.192,
+          -0.035
+        ]
+      },
+      "fixture_origin_mm": [
+        370,
+        160,
+        -70
+      ],
+      "lineage": "panel_rows-v1",
+      "split": "development",
+      "start": {
+        "extrinsic_xyz_deg": [
+          4,
+          -8,
+          6
+        ],
+        "position_m": [
+          0.346,
+          0.172,
+          -0.052
+        ]
+      },
+      "station_offset_mm": [
+        0,
+        0,
+        0
+      ],
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "finish": {
+        "extrinsic_xyz_deg": [
+          12,
+          3,
+          -5
+        ],
+        "position_m": [
+          0.402,
+          0.212,
+          -0.05
+        ]
+      },
+      "fixture_origin_mm": [
+        370,
+        160,
+        -70
+      ],
+      "lineage": "panel_rows-v1",
+      "split": "development",
+      "start": {
+        "extrinsic_xyz_deg": [
+          4,
+          -8,
+          6
+        ],
+        "position_m": [
+          0.346,
+          0.192,
+          -0.067
+        ]
+      },
+      "station_offset_mm": [
+        0,
+        20,
+        -15
+      ],
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "finish": {
+        "extrinsic_xyz_deg": [
+          8,
+          -4,
+          14
+        ],
+        "position_m": [
+          0.377,
+          0.193,
+          0.062
+        ]
+      },
+      "fixture_origin_mm": [
+        395,
+        205,
+        50
+      ],
+      "lineage": "staggered_slots-v1",
+      "split": "reserved",
+      "start": {
+        "extrinsic_xyz_deg": [
+          -5,
+          7,
+          -9
+        ],
+        "position_m": [
+          0.413,
+          0.225,
+          0.034
+        ]
+      },
+      "station_offset_mm": [
+        0,
+        0,
+        0
+      ],
+      "task_id": "staggered_slots-01",
+      "task_sha256": "f2f0e92365558505e95cb6ed15f6e40e4dc58974a0622b269b7a080e19b144d3"
+    },
+    {
+      "finish": {
+        "extrinsic_xyz_deg": [
+          8,
+          -4,
+          14
+        ],
+        "position_m": [
+          0.362,
+          0.203,
+          0.082
+        ]
+      },
+      "fixture_origin_mm": [
+        395,
+        205,
+        50
+      ],
+      "lineage": "staggered_slots-v1",
+      "split": "reserved",
+      "start": {
+        "extrinsic_xyz_deg": [
+          -5,
+          7,
+          -9
+        ],
+        "position_m": [
+          0.398,
+          0.235,
+          0.054
+        ]
+      },
+      "station_offset_mm": [
+        -15,
+        10,
+        20
+      ],
+      "task_id": "staggered_slots-02",
+      "task_sha256": "cd8c36948f49bb2914e33a0d26070f30b2abc6f9d5985bc8a3ad1fda120acd13"
+    }
+  ]
+}

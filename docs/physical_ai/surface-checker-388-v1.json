@@ -1,0 +1,32 @@
+{
+  "schema": "daedalus.surface_checker.v1",
+  "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+  "candidate_sha256": "8c8bf997beadc80e613a09b21e4388d77edfc836c500340f3a2db4b6934d5cd6",
+  "matches_web_388": true,
+  "blue_threshold": 128,
+  "probes": 289,
+  "bright_count": 145,
+  "dark_count": 144,
+  "mean_blue_bright": 86.77931034482759,
+  "mean_blue_dark": 83.54861111111111,
+  "auc": 0.5411877394636015,
+  "true_bright": 4,
+  "true_dark": 142,
+  "gates": [
+    {
+      "limit_mm": 0.05,
+      "height_pass": 165,
+      "both_pass": 87
+    },
+    {
+      "limit_mm": 0.1,
+      "height_pass": 256,
+      "both_pass": 125
+    },
+    {
+      "limit_mm": 0.2,
+      "height_pass": 288,
+      "both_pass": 145
+    }
+  ]
+}

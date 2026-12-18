@@ -145,3 +145,7 @@ For a local check, passing the original fixture gives zero RMS against the sourc
 Run `python -m scripts.louver_sweep --candidate candidate.glb` in the original metre frame. Compare each slot with the [job 350 reference](louver-sweep-350-v1.json). The fixed 9.5 mm by 80 mm section passes through the entire Y extent at each nominal X centre, at Z = 0. Clipping triangles to the gauge height before projection handles triangles whose vertices all lie outside that band. The lateral margin is the shortest X distance from the centreline to any projected triangle minus the gauge half-width. Contact blocks passage. Missing blades can enlarge a gap, so retain the independent mid-span blade count.
 
 A local tab projecting 0.5 mm beyond the first blade at Y = 180 mm left all mid-span intervals unchanged. It reduced slot zero’s margin from +0.25 to −0.25 mm. Raising the tab centre to Z = 45 mm cleared the gauge. Both perturbations are synthetic controls.
+
+### Matched geometry and texture check
+
+Run `python -m scripts.surface_checker_388 surface-128-512.glb candidate.glb` on a single textured mesh with the original UV convention. The source digest must match job 388. Require one triangle per XY probe, sample the nearest raw texel and compare the [same 289 sites](pai-2-compression.md#height-and-checker-labels-at-the-same-sites). An inverted local checker preserved all heights and reversed every label. A constant channel yielded a rank score of 0.5. These controls used no desktop optimizer.

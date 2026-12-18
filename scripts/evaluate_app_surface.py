@@ -9,35 +9,42 @@ import numpy as np
 import trimesh
 
 
-def sample_residuals(blob):
-    mesh = trimesh.load_scene(io.BytesIO(blob), file_type="glb").to_mesh()
+def probe_hits(mesh):
     triangles = mesh.triangles
     lower = triangles[:, :, :2].min(axis=1)
     upper = triangles[:, :, :2].max(axis=1)
-    residuals = []
-    missing = ambiguous = 0
     # Different offsets avoid systematic sampling along the source diagonals.
     for x in (np.arange(17) + .37) / 17:
         for y in (np.arange(17) + .61) / 17:
             mask = ((lower[:, 0] <= x) & (x <= upper[:, 0]) &
                     (lower[:, 1] <= y) & (y <= upper[:, 1]))
-            heights = []
-            for a, b, c in triangles[mask]:
+            hits = []
+            for index in np.flatnonzero(mask):
+                a, b, c = triangles[index]
                 basis = np.column_stack((b[:2] - a[:2], c[:2] - a[:2]))
                 if abs(np.linalg.det(basis)) < 1e-16:
                     continue
                 u, v = np.linalg.solve(basis, [x - a[0], y - a[1]])
                 if min(u, v, 1 - u - v) >= -1e-12:
-                    heights.append(a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]))
-            if not heights:
-                missing += 1
-                residuals.append(np.nan)
-            elif np.ptp(heights) > 1e-9:
-                ambiguous += 1
-                residuals.append(np.nan)
-            else:
-                reference = .005 * np.sin(8 * np.pi * x) * np.cos(6 * np.pi * y)
-                residuals.append(1000 * (np.mean(heights) - reference))
+                    hits.append((index, (1-u-v, u, v), a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2])))
+            yield x, y, hits
+
+
+def sample_residuals(blob):
+    mesh = trimesh.load_scene(io.BytesIO(blob), file_type="glb").to_mesh()
+    residuals = []
+    missing = ambiguous = 0
+    for x, y, hits in probe_hits(mesh):
+        heights = [hit[2] for hit in hits]
+        if not heights:
+            missing += 1
+            residuals.append(np.nan)
+        elif np.ptp(heights) > 1e-9:
+            ambiguous += 1
+            residuals.append(np.nan)
+        else:
+            reference = .005 * np.sin(8 * np.pi * x) * np.cos(6 * np.pi * y)
+            residuals.append(1000 * (np.mean(heights) - reference))
     return np.asarray(residuals), missing, ambiguous
 
 

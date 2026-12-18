@@ -804,3 +804,5 @@ The [reverse transfer](embodiment-reverse-path-v1.json) retains each original kn
 The [reverse replay](embodiment-reverse-replay-v1.json) retains the failed baseline half-step hold alongside three successful holds. Treat each pair of grid origins as one shared transfer followed by two estimator interventions. The controller, payload and split remain fixed.
 
 The [reverse mass intervention](embodiment-reverse-swap-v1.json) adds two diagnostic holds to the baseline branch. Keep the archived baseline as a reference only. Exclude the known payload and cross-arm fitted mass from autonomous policy inputs. Both depend on information outside the baseline’s eligible measurements.
+
+The [fixture manifest](embodiment-task-family-v1.json) contains four synthetic task definitions and no episodes. Group the two station translations of each template in the same split. Pair designs by task ID, task digest and velocity grid origin. A station shift is a related observation within the fixture family. Keep both staggered slots reserved until the controller and design comparison are fixed.

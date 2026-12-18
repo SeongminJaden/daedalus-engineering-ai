@@ -149,3 +149,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 ### Hold mass as a controlled variable
 
 [Substituting the candidate estimate](embodiment.md#reverse-hold-mass-intervention) restored the reverse baseline dwell with unchanged mechanics. Compare designs with both the deployed estimator and a matched-mass diagnostic before interpreting the source of a performance gap.
+
+### Independent target specification
+
+[Fixture coordinates](embodiment.md#fixture-defined-cartesian-tasks) determine the tool frames for both arms. Start with the two panel-row transfers. Preserve the original target and record the failing knot if a design cannot reach it. The reserved slot family must remain outside model selection.

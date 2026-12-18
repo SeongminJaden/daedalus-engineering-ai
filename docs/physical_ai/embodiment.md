@@ -737,3 +737,11 @@ Could the baseline recover without changing its links? At the start of the rever
 A 0.596 g change in the controller estimate recovered the sampled dwell on the same baseline geometry. Torque headroom remained at least 4.425 N·m. This intervention isolates a sufficient change for this trajectory. It leaves open how the geometry shaped the estimator inputs. The known mass provides an oracle control and the borrowed estimate requires data from the other arm.
 
 Run `python -m projects.manipulator.embodiment_reverse_swap` to reproduce the [paired holds](embodiment-reverse-swap-v1.json).
+
+## Fixture-defined Cartesian tasks
+
+The [task manifest](embodiment-task-family-v1.json) fixes the target frames before either arm attempts inverse kinematics. Each endpoint combines a fixture datum, station translation and local offset along the robot base axes. The generator imports no arm models. Two panel-row transfers share one development template. The two staggered-slot transfers share a different template reserved for evaluation.
+
+Each two-second move follows a straight Cartesian segment with quintic progress and shortest-path orientation interpolation. Score the two-second hold against the prescribed final tool position. A dwell requires 13 consecutive observations at 48 Hz within 0.5 mm and at most 1 mm/s. Record transfer orientation and position errors separately. Retain unreachable poses, torque clipping and unsuccessful mass fits in the assigned denominator.
+
+Run `python -S -m projects.manipulator.embodiment_task_family` to regenerate the specification. All eight target poses differ from the prior endpoints. Reachability and performance remain unmeasured.

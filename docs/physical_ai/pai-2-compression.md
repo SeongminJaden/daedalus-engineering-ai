@@ -11649,3 +11649,9 @@ Rebuild the [probe archive](surface-388-probes-v1.json) with `python -m scripts.
 [Job 350](louver-sweep-350-v1.json) retained all seven straight passages at a minimum lateral margin of 0.250 mm (rounded) for the specified rectangular gauge. The source and archived WEB export agree at each slot despite the increase in file size. This check covers the full travel at fixed orientation. The [off-centre control](app-field-study.md#straight-gauge-through-the-louver) demonstrates an obstruction missed by a single section.
 
 Regenerate with `python -m scripts.louver_sweep --archive source.glb returned.glb`. The command rejects files that do not match the archived digests.
+
+### Height and checker labels at the same sites
+
+[Archived WEB job 388](surface-checker-388-v1.json) preserved height more frequently than checker identity. At a 0.10 mm illustrative displacement limit, 256 of 289 positions passed the geometric check. Only 125 passed both that check and a raw blue threshold of 128. The corresponding joint counts at 0.05 and 0.20 mm were 87 and 145.
+
+The threshold recovered 142 of 144 dark sites but only 4 of 145 bright sites. When comparing all bright–dark pairs, the bright site ranked higher in 54.12% of comparisons with half credit for ties. This measures encoded texels sampled at interpolated UVs. Lighting, material factors and camera response are outside the test. The limits are exploratory, and the finding belongs to the existing texture report.
