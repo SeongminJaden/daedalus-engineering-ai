@@ -243,3 +243,5 @@ The [matched payload control](embodiment.md#matched-payload-control) completed 1
 The [velocity quantization comparison](embodiment.md#velocity-quantization-origin) held the first 48 completed intervals fixed. Both predictions used 97 transfer samples and neither run clipped torque. The terminal translation and orientation changes had opposite signs. Retain both measures in subsequent comparisons.
 
 [Both arms](embodiment.md#paired-arm-comparison-across-encoder-origins) completed the two-second development transfer under both velocity grid origins without torque clipping. Terminal position ranking reversed while angular ranking remained stable. No hold evaluation was performed.
+
+The [second development transfer](embodiment.md#second-development-transfer) completed 192 updates at each velocity origin without torque clipping. The half-step origin reduced terminal translation error by 0.239 mm and increased orientation error by 0.852 mrad. A single endpoint below 0.1 mm does not establish sustained accuracy.

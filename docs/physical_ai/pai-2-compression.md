@@ -12059,3 +12059,17 @@ With a 5 µm radius the source retained all 20 clear decisions. The shared 30 µ
 | 15 | 4 | 0 | 3 | 7 | 13 |
 
 Every evaluated target on the job 400 export had at least one blocked command. At 5 µm the combined decision recovered two targets beyond the reference check alone. The shared offset control still left all 20 unresolved at that radius. These counts describe the selected geometry and provide no estimate of field prevalence.
+
+### Fixed and moving calibration references
+
+The [datum experiment](workcell-datum-v1.json) adds a common 30 µm observation bias along X and independently translates a tray and its collision axes by 0 or ±30 µm. A stationary reference observes the common bias. The negative control treats a reference attached to the moving tray as stationary. Each of 20 targets has two diagonal predictions.
+
+| Input with +30 µm bias | Tray motion | Raw clear commands | Fixed reference | Moving reference |
+| --- | ---: | ---: | ---: | ---: |
+| Source | 0 µm | 0 | 40 | 40 |
+| Source | +30 µm | 0 | 40 | 0 |
+| Job 400 | 0 µm | 7 | 2 | 2 |
+| Job 400 | +30 µm | 7 | 2 | 9 |
+| Job 400 | −30 µm | 7 | 2 | 7 |
+
+The fixed reference recovered the original signed gap of every command on both geometries. On the export, this reduced the number of clear commands because the imposed bias had incidentally cancelled some local errors. A moving reference removed real tray motion as well as sensor bias. Clearance counts alone cannot validate calibration.

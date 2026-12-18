@@ -1199,3 +1199,14 @@ Run `python -m projects.manipulator.embodiment_fixture_paired_phase` to reproduc
 | Baseline | 0.005 | 0.549938 | 8.224 | 0.172 | 3.248 |
 
 At zero shift the candidate had smaller terminal position and orientation errors. At half a step the baseline had 6 µm less terminal position error and 0.497 mrad more angular error. The candidate retained lower position RMS at both origins. The endpoint ranking depends on the estimator grid and the chosen metric. One rigid transfer cannot establish a preferred design.
+
+### Second development transfer
+
+Run `python -m projects.manipulator.embodiment_fixture_second_phase` for the [second candidate path](embodiment-fixture-second-phase-v1.json). The candidate follows the compensated row 02 commands. Both estimator settings receive identical observations and applied torques through 0.500 s. The update occurs at tick 49 with the same 0.55 kg simulated load as on row 01.
+
+| Velocity grid shift (rad/s) | Estimated mass (kg) | Position RMS (mm) | Terminal position (mm) | Terminal angle (mrad) |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 0.549394 | 8.223 | 0.337 | 1.716 |
+| 0.005 | 0.550085 | 8.176 | 0.098 | 2.568 |
+
+The half-step shift reduced terminal position error and increased terminal angular error on both candidate paths. The second estimate slightly exceeded the simulated mass. These two development transfers share the same arm and control model. Neither evaluates terminal hold.

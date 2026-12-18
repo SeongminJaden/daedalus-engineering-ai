@@ -878,3 +878,5 @@ The [slope comparison](embodiment-fixture-slopes-v1.json) pairs finite-differenc
 [Velocity origin records](embodiment-fixture-live-phase-v1.json) store the original and shifted fits, a common digest of the unquantized history and signed differences computed as half-step minus zero. A history or timing mismatch invalidates pairing. A stopped replay retains its status without a terminal difference.
 
 [Paired arm records](embodiment-fixture-paired-phase-v1.json) report baseline minus candidate at each grid origin and half-step minus zero within each design. Compare raw history digests only within an arm. Different arms follow different joint commands for the same Cartesian targets.
+
+The [second candidate transfer](embodiment-fixture-second-phase-v1.json) preserves the first path archive digest and the signed half-step changes on both paths. Pair by arm and estimator setting across tasks. The pre-update history must agree between phases within a path. Do not reuse joint commands across rows.

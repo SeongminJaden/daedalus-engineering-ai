@@ -16072,3 +16072,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Baseline and candidate](embodiment.md#paired-arm-comparison-across-encoder-origins) exchanged terminal position rank at the half-step origin. Next repeat both estimator origins on row 02 for the candidate using its row-specific frozen commands. Retain both terminal components, the raw history digest and the original timing. Keep reserved results fixed.
 
 [Combined registration checks](pai-2-compression.md#combining-diagonal-and-reference-checks) flagged 14 of 20 archived WEB targets at 5 µm. The offline shared offset control still left all 20 unresolved. Next examine whether a common calibration bias can be recovered using an independent datum, with a separate tray drift control. No new organizer email. Live replies and APP eligibility remain unverified. No login retry, upload, debit or cloud launch.
+
+### Second candidate transfer and reference motion — 2026-12-19 KST
+
+[Row 02](embodiment.md#second-development-transfer) replicated the opposing changes in terminal translation and rotation observed on row 01. Next complete the two-arm comparison with both baseline phases on row 02. Report endpoint and path rankings across all four task and phase combinations. Keep reserved outcomes fixed.
+
+[Fixed datum correction](pai-2-compression.md#fixed-and-moving-calibration-references) recovered the unbiased gaps but reduced the archived WEB clear count from seven to two. A moving datum failed the offline tray drift control. Next test whether a fixed two-point calibration recovers both rotation and translation under an imposed camera frame error. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
