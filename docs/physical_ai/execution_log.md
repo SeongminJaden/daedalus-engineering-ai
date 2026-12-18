@@ -15976,3 +15976,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [All eight reserved conditions](embodiment.md#reserved-slot-results) passed without clipping. The selected arm reduced worst transfer RMS but had higher worst terminal error. Keep these results fixed. Next derive a separate path-dependent forearm load screen on development trajectories, starting with gravity, payload and downstream link masses at each knot. Verify the bending moment against an independent static torque calculation before interpreting stress or deflection. Keep the fixed 100 N beam test separate.
 
 [Fixture registration](pai-2-compression.md#estimating-pin-axes-from-neighbouring-seats) recovered 31 of 36 static clearances using the other 35 centres. A single transform failed when one tray moved independently in a synthetic control. No new organizer email, login retry, upload, debit or cloud launch. Authenticated replies and APP access remain unverified.
+
+### Static forearm loads and missing tray observations — 2026-12-19 KST
+
+[Gravity at 104 development poses and loads](embodiment.md#forearm-gravity-loads-at-development-poses) produced peak forearm deflections of 0.584 and 0.807 µm. Next propagate forearm tip translation and bending rotation to the tool frame at the same knots, checking the linearized displacement against an explicit rigid distal transform. Keep the static estimate separate from tracking and held-out qualification.
+
+[Hiding the target tray](pai-2-compression.md#registration-without-the-target-tray) reduced clear commands from 31 to six. The APP identity and one-corrupted-centre controls reproduced the expected loss and recovery. No new organizer email, login retry, upload, debit or cloud launch. Authenticated feedback and APP access remain unverified.

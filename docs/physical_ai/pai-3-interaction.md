@@ -211,3 +211,5 @@ The [second-station hold](embodiment.md#hold-after-early-estimation) separates t
 [Slot 01 replay](embodiment.md#first-reserved-slot-replay) produced four dwell passes under the locked integrated controller. The order of confirmation switched with the velocity grid origin. The second slot used the same frozen protocol.
 
 [Reserved results](embodiment.md#reserved-slot-results) show equal pass counts for both designs, with a trade-off between forearm mass and worst final accuracy. Both paths share one template. Preserve this result when extending the structural model.
+
+[Development pose loads](embodiment.md#forearm-gravity-loads-at-development-poses) link each prescribed configuration to gravity-induced stress and clamped forearm deflection. Keep the held-out rigid-body results unchanged.

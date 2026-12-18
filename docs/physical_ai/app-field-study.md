@@ -239,3 +239,7 @@ For a single-site negative control, translate only the visual mesh of `bushing-0
 ### Registration across trays
 
 Run `python -m scripts.workcell_axis_registration candidate.glb --candidate` for a workcell export with the 36 original bushing names. The [registration study](pai-2-compression.md#estimating-pin-axes-from-neighbouring-seats) compares direct centres, a tray fit and a full-cell fit. An identity candidate passes all three. A separate synthetic control translates one tray with its bores to check the assumption of a common rigid frame. Retain the per-tray counts and worst signed clearance.
+
+### Missing tray observations
+
+Use `python -m scripts.workcell_hidden_tray candidate.glb --candidate` on the same registered fixture. The identity control retained all 36 targets under every observation mask. Moving one visual centre (`bushing-0-1`) by 0.8 mm caused all 27 targets on the other three trays to fail their respective hidden-tray tests. Removing the corrupted observation restored all 27. The [archived WEB masks](pai-2-compression.md#registration-without-the-target-tray) use unmodified visual centres.

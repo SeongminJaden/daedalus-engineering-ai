@@ -45,7 +45,7 @@ def evaluate(keys, nominal, observed, truth, groups, axes, normals, support):
     return methods
 
 
-def study(visual, *, candidate=False):
+def inputs(visual, *, candidate=False):
     ref = json.loads((ROOT/"workcell-bushing-collision-v1.json").read_bytes())
     raw = (ROOT/"complex-workcell-001.glb").read_bytes()
     layer = (ROOT/"workcell-bushing-collision-v1.glb").read_bytes()
@@ -63,6 +63,11 @@ def study(visual, *, candidate=False):
     groups = np.array([n.split("-")[1] for n in keys])
     origin, normals, support = planes(next(iter(collision.geometry.values())))
     axes = np.array([origin + collision.graph[n][0][[0, 2], 3] for n in keys])
+    return ref, digest, keys, nominal, observed, groups, axes, normals, support
+
+
+def study(visual, *, candidate=False):
+    ref, digest, keys, nominal, observed, groups, axes, normals, support = inputs(visual, candidate=candidate)
     methods = evaluate(keys, nominal, observed, nominal, groups, axes, normals, support)
     # A separate ideal sensor control moves tray 3 and its actual bores by +100 µm.
     shift = np.zeros_like(nominal)

@@ -1,0 +1,4981 @@
+{
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "knots": [
+        {
+          "bending_moment_nm": 2.357972258593942,
+          "downstream_link_moment_nm": [
+            0.05807633367246989,
+            -0.08235684111747507,
+            -0.6865710505725892
+          ],
+          "extreme_root_normal_stress_pa": 181945.1881238699,
+          "forearm_self_moment_nm": [
+            -7.00709009493556e-18,
+            9.936608755280243e-18,
+            -0.1446462348925778
+          ],
+          "index": 0,
+          "jacobian_elbow_holding_nm": 2.308393667322025,
+          "maximum_signed_corner_pa": 159053.32707335977,
+          "minimum_signed_corner_pa": -181945.1881238699,
+          "payload_moment_nm": [
+            0.2811081670964882,
+            -0.3986336462793026,
+            -1.4771763818568575
+          ],
+          "projected_elbow_holding_nm": 2.3083936673220244,
+          "root_force_local_n": [
+            -10.25555375062855,
+            -7.232003480656497,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3391845007689581,
+            -0.48099048739677763,
+            -2.3083936673220244
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.033924966471588e-07,
+            2.0987159766391097e-07
+          ],
+          "tip_transverse_deflection_m": 5.453898543121812e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.33918450076895823,
+            -0.48099048739677763,
+            -2.3083936673220244
+          ]
+        },
+        {
+          "bending_moment_nm": 2.357387068612696,
+          "downstream_link_moment_nm": [
+            0.057749964815639515,
+            -0.08207229826072915,
+            -0.6860947033105101
+          ],
+          "extreme_root_normal_stress_pa": 181825.4647769782,
+          "forearm_self_moment_nm": [
+            -4.022814641172584e-18,
+            5.717088211775532e-18,
+            -0.14443616385006974
+          ],
+          "index": 1,
+          "jacobian_elbow_holding_nm": 2.3081181291240167,
+          "maximum_signed_corner_pa": 158917.08916384535,
+          "minimum_signed_corner_pa": -181825.4647769782,
+          "payload_moment_nm": [
+            0.2796080829191009,
+            -0.3973695577253836,
+            -1.4775872619634367
+          ],
+          "projected_elbow_holding_nm": 2.3081181291240163,
+          "root_force_local_n": [
+            -10.262952274683519,
+            -7.221500376225666,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3373580477347404,
+            -0.4794418559861128,
+            -2.3081181291240167
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.0344297094455e-07,
+            2.0919588004191016e-07
+          ],
+          "tip_transverse_deflection_m": 5.45176798130647e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.33735804773474043,
+            -0.4794418559861128,
+            -2.3081181291240167
+          ]
+        },
+        {
+          "bending_moment_nm": 2.3538793908904414,
+          "downstream_link_moment_nm": [
+            0.055812112011268455,
+            -0.0803422139049523,
+            -0.6832798702436411
+          ],
+          "extreme_root_normal_stress_pa": 181096.74445629353,
+          "forearm_self_moment_nm": [
+            9.835110940136324e-18,
+            -1.4157761791416043e-17,
+            -0.1431971582760407
+          ],
+          "index": 2,
+          "jacobian_elbow_holding_nm": 2.306476929998584,
+          "maximum_signed_corner_pa": 158091.69261429005,
+          "minimum_signed_corner_pa": -181096.74445629353,
+          "payload_moment_nm": [
+            0.2706965205694619,
+            -0.38967093297825817,
+            -1.479999901478903
+          ],
+          "projected_elbow_holding_nm": 2.3064769299985843,
+          "root_force_local_n": [
+            -10.30626322521756,
+            -7.15955273804078,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3265086325807304,
+            -0.4700131468832105,
+            -2.306476929998585
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.037365890698983e-07,
+            2.0508183143765576e-07
+          ],
+          "tip_transverse_deflection_m": 5.438833595115764e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.32650863258073026,
+            -0.4700131468832105,
+            -2.306476929998585
+          ]
+        },
+        {
+          "bending_moment_nm": 2.346019980538932,
+          "downstream_link_moment_nm": [
+            0.051558074652454045,
+            -0.07629567826047537,
+            -0.6771964590099919
+          ],
+          "extreme_root_normal_stress_pa": 179389.20834585483,
+          "forearm_self_moment_nm": [
+            7.993747974219005e-18,
+            -1.182915435938046e-17,
+            -0.14053237266914692
+          ],
+          "index": 3,
+          "jacobian_elbow_holding_nm": 2.30287010026782,
+          "maximum_signed_corner_pa": 156180.38596499205,
+          "minimum_signed_corner_pa": -179389.20834585483,
+          "payload_moment_nm": [
+            0.2511062192925767,
+            -0.3715871751514079,
+            -1.4851412685886811
+          ],
+          "projected_elbow_holding_nm": 2.30287010026782,
+          "root_force_local_n": [
+            -10.397552426626516,
+            -7.0263191367751086,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.30266429394503075,
+            -0.4478828534118833,
+            -2.3028701002678202
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.043485215822996e-07,
+            1.9542567363558406e-07
+          ],
+          "tip_transverse_deflection_m": 5.408868875635395e-07,
+          "verification_error_nm": 2.7755575615628914e-16,
+          "virtual_work_moment_nm": [
+            0.302664293945031,
+            -0.4478828534118833,
+            -2.3028701002678202
+          ]
+        },
+        {
+          "bending_moment_nm": 2.3339797182073445,
+          "downstream_link_moment_nm": [
+            0.04514267609774861,
+            -0.06952220497272521,
+            -0.668356587492981
+          ],
+          "extreme_root_normal_stress_pa": 176531.3596982534,
+          "forearm_self_moment_nm": [
+            -2.76600324696423e-18,
+            4.259797187793684e-18,
+            -0.13668783665421572
+          ],
+          "index": 4,
+          "jacobian_elbow_holding_nm": 2.2975726443311295,
+          "maximum_signed_corner_pa": 153038.29980480362,
+          "minimum_signed_corner_pa": -176531.3596982534,
+          "payload_moment_nm": [
+            0.22149403256469044,
+            -0.341112996909057,
+            -1.4925282201839334
+          ],
+          "projected_elbow_holding_nm": 2.2975726443311304,
+          "root_force_local_n": [
+            -10.524890832265497,
+            -6.8341005293420105,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.26663670866243905,
+            -0.4106352018817822,
+            -2.2975726443311304
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.052075387643249e-07,
+            1.7917332698698524e-07
+          ],
+          "tip_transverse_deflection_m": 5.360389335933464e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.26663670866243905,
+            -0.41063520188178215,
+            -2.29757264433113
+          ]
+        },
+        {
+          "bending_moment_nm": 2.319688854912862,
+          "downstream_link_moment_nm": [
+            0.037332468129500036,
+            -0.060133443349563304,
+            -0.6583951269423615
+          ],
+          "extreme_root_normal_stress_pa": 172593.1058207874,
+          "forearm_self_moment_nm": [
+            9.644587671484145e-18,
+            -1.5535063590258674e-17,
+            -0.132384681486958
+          ],
+          "index": 5,
+          "jacobian_elbow_holding_nm": 2.2917926437836025,
+          "maximum_signed_corner_pa": 148795.09904491456,
+          "minimum_signed_corner_pa": -172593.1058207874,
+          "payload_moment_nm": [
+            0.18533843773252331,
+            -0.29853473408789893,
+            -1.501012835354283
+          ],
+          "projected_elbow_holding_nm": 2.291792643783603,
+          "root_force_local_n": [
+            -10.661507035591042,
+            -6.61895194168244,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.22267090586202337,
+            -0.35866817743746227,
+            -2.2917926437836025
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.062069757913876e-07,
+            1.5649844519255163e-07
+          ],
+          "tip_transverse_deflection_m": 5.298464548221008e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.22267090586202332,
+            -0.35866817743746227,
+            -2.2917926437836025
+          ]
+        },
+        {
+          "bending_moment_nm": 2.3064083292842756,
+          "downstream_link_moment_nm": [
+            0.029145217040795007,
+            -0.04890098770098492,
+            -0.6493867072033994
+          ],
+          "extreme_root_normal_stress_pa": 167945.19212728922,
+          "forearm_self_moment_nm": [
+            1.4604572627665001e-18,
+            -2.4504124482721858e-18,
+            -0.12850005613013296
+          ],
+          "index": 6,
+          "jacobian_elbow_holding_nm": 2.2873244171718286,
+          "maximum_signed_corner_pa": 143883.44637127858,
+          "minimum_signed_corner_pa": -167945.19212728922,
+          "payload_moment_nm": [
+            0.14732289089260847,
+            -0.24718412168724327,
+            -1.5094376538382963
+          ],
+          "projected_elbow_holding_nm": 2.2873244171718286,
+          "root_force_local_n": [
+            -10.77966209869276,
+            -6.424728952591371,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.17646810793340348,
+            -0.2960851093882282,
+            -2.2873244171718286
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.072996077142463e-07,
+            1.2919144261691193e-07
+          ],
+          "tip_transverse_deflection_m": 5.234914715947787e-07,
+          "verification_error_nm": 8.326672684688674e-17,
+          "virtual_work_moment_nm": [
+            0.1764681079334034,
+            -0.2960851093882282,
+            -2.2873244171718286
+          ]
+        },
+        {
+          "bending_moment_nm": 2.2971959289596704,
+          "downstream_link_moment_nm": [
+            0.021505065157931963,
+            -0.03717307866073359,
+            -0.6429295711342209
+          ],
+          "extreme_root_normal_stress_pa": 163192.31728936377,
+          "forearm_self_moment_nm": [
+            -4.604831025103178e-18,
+            7.959787364439124e-18,
+            -0.1256849065480179
+          ],
+          "index": 7,
+          "jacobian_elbow_holding_nm": 2.2856180571073854,
+          "maximum_signed_corner_pa": 138946.0787546527,
+          "minimum_signed_corner_pa": -163192.31728936377,
+          "payload_moment_nm": [
+            0.11175275849123903,
+            -0.19317282005149153,
+            -1.5170035794251466
+          ],
+          "projected_elbow_holding_nm": 2.285618057107386,
+          "root_force_local_n": [
+            -10.862314863550562,
+            -6.283977473014011,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.133257823649171,
+            -0.2303458987122251,
+            -2.2856180571073854
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.084804876289533e-07,
+            1.0050731364710969e-07
+          ],
+          "tip_transverse_deflection_m": 5.183185568701323e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.13325782364917105,
+            -0.23034589871222513,
+            -2.2856180571073854
+          ]
+        },
+        {
+          "bending_moment_nm": 2.2931743518619117,
+          "downstream_link_moment_nm": [
+            0.015075335321254043,
+            -0.026497848951037527,
+            -0.6394792257297206
+          ],
+          "extreme_root_normal_stress_pa": 158973.9126528846,
+          "forearm_self_moment_nm": [
+            -1.609561011507531e-18,
+            2.8291181357853807e-18,
+            -0.1241149362462375
+          ],
+          "index": 8,
+          "jacobian_elbow_holding_nm": 2.286849538774888,
+          "maximum_signed_corner_pa": 134627.15310417174,
+          "minimum_signed_corner_pa": -158973.9126528846,
+          "payload_moment_nm": [
+            0.08175558963149714,
+            -0.14370143143046277,
+            -1.52325537679893
+          ],
+          "projected_elbow_holding_nm": 2.2868495387748875,
+          "root_force_local_n": [
+            -10.90734827782337,
+            -6.20548230377967,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.09683092495275118,
+            -0.17019928038150028,
+            -2.286849538774888
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.096935594753443e-07,
+            7.426341233531993e-08
+          ],
+          "tip_transverse_deflection_m": 5.150753138933491e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.09683092495275103,
+            -0.17019928038150028,
+            -2.2868495387748884
+          ]
+        },
+        {
+          "bending_moment_nm": 2.2930960528381075,
+          "downstream_link_moment_nm": [
+            0.010265402983467795,
+            -0.018159000072756788,
+            -0.6383565466879983
+          ],
+          "extreme_root_normal_stress_pa": 155761.32099484841,
+          "forearm_self_moment_nm": [
+            9.32161389545763e-19,
+            -1.6489482943673356e-18,
+            -0.12351690566093776
+          ],
+          "index": 9,
+          "jacobian_elbow_holding_nm": 2.2897934145554792,
+          "maximum_signed_corner_pa": 131376.71124192813,
+          "minimum_signed_corner_pa": -155761.32099484841,
+          "payload_moment_nm": [
+            0.05928253678181192,
+            -0.10486793275118646,
+            -1.5279199622065436
+          ],
+          "projected_elbow_holding_nm": 2.2897934145554792,
+          "root_force_local_n": [
+            -10.924305169308298,
+            -6.17558204901231,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.06954793976527972,
+            -0.12302693282394325,
+            -2.2897934145554797
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.107842412379538e-07,
+            5.368060205762938e-08
+          ],
+          "tip_transverse_deflection_m": 5.135972625845097e-07,
+          "verification_error_nm": 1.249000902703301e-16,
+          "virtual_work_moment_nm": [
+            0.06954793976527984,
+            -0.12302693282394325,
+            -2.2897934145554797
+          ]
+        },
+        {
+          "bending_moment_nm": 2.2945225627184933,
+          "downstream_link_moment_nm": [
+            0.007254284230484867,
+            -0.012845614385345702,
+            -0.6383670700511094
+          ],
+          "extreme_root_normal_stress_pa": 153756.4244329748,
+          "forearm_self_moment_nm": [
+            2.105508974521891e-18,
+            -3.7283563081157514e-18,
+            -0.1234211403477832
+          ],
+          "index": 10,
+          "jacobian_elbow_holding_nm": 2.2926417181789267,
+          "maximum_signed_corner_pa": 129365.77597773798,
+          "minimum_signed_corner_pa": -153756.4244329748,
+          "payload_moment_nm": [
+            0.04520088400110794,
+            -0.08004002976819749,
+            -1.5308535077800345
+          ],
+          "projected_elbow_holding_nm": 2.2926417181789276,
+          "root_force_local_n": [
+            -10.927010507946099,
+            -6.17079398744559,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.052455168231592804,
+            -0.0928856441535432,
+            -2.292641718178927
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.115626320196743e-07,
+            4.0528989760382984e-08
+          ],
+          "tip_transverse_deflection_m": 5.131655926598099e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.0524551682315928,
+            -0.09288564415354317,
+            -2.292641718178927
+          ]
+        },
+        {
+          "bending_moment_nm": 2.295541446704124,
+          "downstream_link_moment_nm": [
+            0.005920809455463676,
+            -0.010481058012833621,
+            -0.638556768720709
+          ],
+          "extreme_root_normal_stress_pa": 152875.54685141897,
+          "forearm_self_moment_nm": [
+            -1.9412712003130385e-18,
+            3.4364517592013466e-18,
+            -0.12345050438649703
+          ],
+          "index": 11,
+          "jacobian_elbow_holding_nm": 2.2941660795648025,
+          "maximum_signed_corner_pa": 128486.74935643602,
+          "minimum_signed_corner_pa": -152875.54685141897,
+          "payload_moment_nm": [
+            0.03896176785392315,
+            -0.068970392009946,
+            -1.5321588064575973
+          ],
+          "projected_elbow_holding_nm": 2.294166079564804,
+          "root_force_local_n": [
+            -10.92618127775236,
+            -6.172262126801883,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.04488257730938682,
+            -0.07945145002277962,
+            -2.2941660795648033
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.119329850813381e-07,
+            3.466721939396684e-08
+          ],
+          "tip_transverse_deflection_m": 5.131054446356996e-07,
+          "verification_error_nm": 1.3322676295501878e-15,
+          "virtual_work_moment_nm": [
+            0.04488257730938683,
+            -0.07945145002277962,
+            -2.2941660795648033
+          ]
+        },
+        {
+          "bending_moment_nm": 2.295735128770933,
+          "downstream_link_moment_nm": [
+            0.005698317560908272,
+            -0.010086203462308822,
+            -0.6385996950747491
+          ],
+          "extreme_root_normal_stress_pa": 152729.1569118934,
+          "forearm_self_moment_nm": [
+            1.5891482259095082e-18,
+            -2.8128429430204624e-18,
+            -0.12345976271658313
+          ],
+          "index": 12,
+          "jacobian_elbow_holding_nm": 2.2944365069467416,
+          "maximum_signed_corner_pa": 128340.94313557689,
+          "minimum_signed_corner_pa": -152729.1569118934,
+          "payload_moment_nm": [
+            0.037920585011715975,
+            -0.06712064249662175,
+            -1.5323770491554098
+          ],
+          "projected_elbow_holding_nm": 2.294436506946742,
+          "root_force_local_n": [
+            -10.9259197717898,
+            -6.1727250235752225,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.04361890257262425,
+            -0.07720684595893057,
+            -2.294436506946742
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.119963652396141e-07,
+            3.368782655076846e-08
+          ],
+          "tip_transverse_deflection_m": 5.131034473439941e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.04361890257262413,
+            -0.07720684595893057,
+            -2.294436506946742
+          ]
+        }
+      ],
+      "payload_kg": 0.5,
+      "role": "candidate",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "knots": [
+        {
+          "bending_moment_nm": 2.5107312640367883,
+          "downstream_link_moment_nm": [
+            0.05807633367246989,
+            -0.08235684111747507,
+            -0.6865710505725892
+          ],
+          "extreme_root_normal_stress_pa": 193958.57105801144,
+          "forearm_self_moment_nm": [
+            -7.00709009493556e-18,
+            9.936608755280243e-18,
+            -0.1446462348925778
+          ],
+          "index": 0,
+          "jacobian_elbow_holding_nm": 2.4561113055077106,
+          "maximum_signed_corner_pa": 170172.24885927356,
+          "minimum_signed_corner_pa": -193958.57105801144,
+          "payload_moment_nm": [
+            0.30921898380613705,
+            -0.4384970109072329,
+            -1.6248940200425435
+          ],
+          "projected_elbow_holding_nm": 2.4561113055077106,
+          "root_force_local_n": [
+            -10.656272345034573,
+            -7.5145819098642335,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.36729531747860694,
+            -0.520853852024708,
+            -2.4561113055077106
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.374329276010524e-07,
+            2.2726526394617439e-07
+          ],
+          "tip_transverse_deflection_m": 5.835097701550183e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3672953174786069,
+            -0.520853852024708,
+            -2.45611130550771
+          ]
+        },
+        {
+          "bending_moment_nm": 2.5101549288992793,
+          "downstream_link_moment_nm": [
+            0.057749964815639515,
+            -0.08207229826072915,
+            -0.6860947033105101
+          ],
+          "extreme_root_normal_stress_pa": 193832.46361370996,
+          "forearm_self_moment_nm": [
+            -4.022814641172584e-18,
+            5.717088211775532e-18,
+            -0.14443616385006974
+          ],
+          "index": 1,
+          "jacobian_elbow_holding_nm": 2.4558768553203607,
+          "maximum_signed_corner_pa": 170028.98157346126,
+          "minimum_signed_corner_pa": -193832.46361370996,
+          "payload_moment_nm": [
+            0.307568891211011,
+            -0.437106513497922,
+            -1.6253459881597805
+          ],
+          "projected_elbow_holding_nm": 2.45587685532036,
+          "root_force_local_n": [
+            -10.663959954031425,
+            -7.503668414210583,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3653188560266505,
+            -0.5191788117586511,
+            -2.4558768553203603
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.374988926692656e-07,
+            2.26534390080682e-07
+          ],
+          "tip_transverse_deflection_m": 5.83286284349215e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.3653188560266505,
+            -0.5191788117586511,
+            -2.4558768553203603
+          ]
+        },
+        {
+          "bending_moment_nm": 2.5066946037414435,
+          "downstream_link_moment_nm": [
+            0.055812112011268455,
+            -0.0803422139049523,
+            -0.6832798702436411
+          ],
+          "extreme_root_normal_stress_pa": 193064.25848561857,
+          "forearm_self_moment_nm": [
+            9.835110940136324e-18,
+            -1.4157761791416043e-17,
+            -0.1431971582760407
+          ],
+          "index": 2,
+          "jacobian_elbow_holding_nm": 2.4544769201464742,
+          "maximum_signed_corner_pa": 169160.32275469782,
+          "minimum_signed_corner_pa": -193064.25848561857,
+          "payload_moment_nm": [
+            0.29776617262640814,
+            -0.42863802627608405,
+            -1.6279998916267933
+          ],
+          "projected_elbow_holding_nm": 2.4544769201464747,
+          "root_force_local_n": [
+            -10.708963207452506,
+            -7.439300275767611,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3535782846376766,
+            -0.5089802401810364,
+            -2.454476920146475
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.378836029399986e-07,
+            2.220844257529715e-07
+          ],
+          "tip_transverse_deflection_m": 5.819280560977802e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3535782846376765,
+            -0.5089802401810364,
+            -2.454476920146475
+          ]
+        },
+        {
+          "bending_moment_nm": 2.498909753178947,
+          "downstream_link_moment_nm": [
+            0.051558074652454045,
+            -0.07629567826047537,
+            -0.6771964590099919
+          ],
+          "extreme_root_normal_stress_pa": 191260.4256114602,
+          "forearm_self_moment_nm": [
+            7.993747974219005e-18,
+            -1.182915435938046e-17,
+            -0.14053237266914692
+          ],
+          "index": 3,
+          "jacobian_elbow_holding_nm": 2.451384227126688,
+          "maximum_signed_corner_pa": 167144.75734899807,
+          "minimum_signed_corner_pa": -191260.4256114602,
+          "payload_moment_nm": [
+            0.2762168412218344,
+            -0.40874589266654865,
+            -1.6336553954475492
+          ],
+          "projected_elbow_holding_nm": 2.4513842271266877,
+          "root_force_local_n": [
+            -10.803819381583029,
+            -7.300860794573362,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3277749158742884,
+            -0.48504157092702405,
+            -2.451384227126688
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.386902422572902e-07,
+            2.1163921551715432e-07
+          ],
+          "tip_transverse_deflection_m": 5.787731288233192e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3277749158742884,
+            -0.48504157092702405,
+            -2.451384227126688
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4869166277617167,
+          "downstream_link_moment_nm": [
+            0.04514267609774861,
+            -0.06952220497272521,
+            -0.668356587492981
+          ],
+          "extreme_root_normal_stress_pa": 188231.63287474014,
+          "forearm_self_moment_nm": [
+            -2.76600324696423e-18,
+            4.259797187793684e-18,
+            -0.13668783665421572
+          ],
+          "index": 4,
+          "jacobian_elbow_holding_nm": 2.446825466349523,
+          "maximum_signed_corner_pa": 163820.62099471697,
+          "minimum_signed_corner_pa": -188231.63287474014,
+          "payload_moment_nm": [
+            0.2436434358211595,
+            -0.3752242965999627,
+            -1.641781042202327
+          ],
+          "projected_elbow_holding_nm": 2.446825466349524,
+          "root_force_local_n": [
+            -10.936133322250377,
+            -7.101131566840063,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.28878611191890813,
+            -0.4447465015726879,
+            -2.446825466349524
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.398293894704017e-07,
+            1.9405718259766237e-07
+          ],
+          "tip_transverse_deflection_m": 5.73649683913213e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.28878611191890813,
+            -0.4447465015726879,
+            -2.4468254663495235
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4726089511796765,
+          "downstream_link_moment_nm": [
+            0.037332468129500036,
+            -0.060133443349563304,
+            -0.6583951269423615
+          ],
+          "extreme_root_normal_stress_pa": 184041.93449328074,
+          "forearm_self_moment_nm": [
+            9.644587671484145e-18,
+            -1.5535063590258674e-17,
+            -0.132384681486958
+          ],
+          "index": 5,
+          "jacobian_elbow_holding_nm": 2.4418939273190308,
+          "maximum_signed_corner_pa": 159314.0604419028,
+          "minimum_signed_corner_pa": -184041.93449328074,
+          "payload_moment_nm": [
+            0.2038722815057757,
+            -0.3283882074966889,
+            -1.6511141188897116
+          ],
+          "projected_elbow_holding_nm": 2.4418939273190308,
+          "root_force_local_n": [
+            -11.078087575017314,
+            -6.877576408289077,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.24120474963527574,
+            -0.38852165084625223,
+            -2.441893927319031
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.411478718404565e-07,
+            1.6952447444737014e-07
+          ],
+          "tip_transverse_deflection_m": 5.670798591328316e-07,
+          "verification_error_nm": 1.3877787807814457e-16,
+          "virtual_work_moment_nm": [
+            0.2412047496352756,
+            -0.38852165084625223,
+            -2.441893927319031
+          ]
+        },
+        {
+          "bending_moment_nm": 2.45928173040557,
+          "downstream_link_moment_nm": [
+            0.029145217040795007,
+            -0.04890098770098492,
+            -0.6493867072033994
+          ],
+          "extreme_root_normal_stress_pa": 179078.10476038614,
+          "forearm_self_moment_nm": [
+            1.4604572627665001e-18,
+            -2.4504124482721858e-18,
+            -0.12850005613013296
+          ],
+          "index": 6,
+          "jacobian_elbow_holding_nm": 2.4382681825556585,
+          "maximum_signed_corner_pa": 154076.18656973614,
+          "minimum_signed_corner_pa": -179078.10476038614,
+          "payload_moment_nm": [
+            0.16205517998186933,
+            -0.27190253385596763,
+            -1.660381419222126
+          ],
+          "projected_elbow_holding_nm": 2.4382681825556585,
+          "root_force_local_n": [
+            -11.200859349411212,
+            -6.675764481039975,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.19120039702266434,
+            -0.3208035215569526,
+            -2.4382681825556585
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.425479604083683e-07,
+            1.3997687972948796e-07
+          ],
+          "tip_transverse_deflection_m": 5.60314033558043e-07,
+          "verification_error_nm": 2.220446049250313e-16,
+          "virtual_work_moment_nm": [
+            0.19120039702266411,
+            -0.3208035215569526,
+            -2.4382681825556585
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4500719908091018,
+          "downstream_link_moment_nm": [
+            0.021505065157931963,
+            -0.03717307866073359,
+            -0.6429295711342209
+          ],
+          "extreme_root_normal_stress_pa": 173983.5099075474,
+          "forearm_self_moment_nm": [
+            -4.604831025103178e-18,
+            7.959787364439124e-18,
+            -0.1256849065480179
+          ],
+          "index": 7,
+          "jacobian_elbow_holding_nm": 2.4373184150499,
+          "maximum_signed_corner_pa": 148789.890191721,
+          "minimum_signed_corner_pa": -173983.5099075474,
+          "payload_moment_nm": [
+            0.12292803434036294,
+            -0.21249010205664068,
+            -1.6687039373676615
+          ],
+          "projected_elbow_holding_nm": 2.4373184150499005,
+          "root_force_local_n": [
+            -11.286741632690244,
+            -6.529513373024379,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.1444330994982949,
+            -0.24966318071737426,
+            -2.4373184150499005
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.439887492466912e-07,
+            1.089360642007576e-07
+          ],
+          "tip_transverse_deflection_m": 5.547889917712239e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.14443309949829497,
+            -0.24966318071737428,
+            -2.4373184150499
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4461481814678305,
+          "downstream_link_moment_nm": [
+            0.015075335321254043,
+            -0.026497848951037527,
+            -0.6394792257297206
+          ],
+          "extreme_root_normal_stress_pa": 169446.781783753,
+          "forearm_self_moment_nm": [
+            -1.609561011507531e-18,
+            2.8291181357853807e-18,
+            -0.1241149362462375
+          ],
+          "index": 8,
+          "jacobian_elbow_holding_nm": 2.439175076454781,
+          "maximum_signed_corner_pa": 144148.71336358073,
+          "minimum_signed_corner_pa": -169446.781783753,
+          "payload_moment_nm": [
+            0.08993114859464686,
+            -0.15807157457350904,
+            -1.6755809144788234
+          ],
+          "projected_elbow_holding_nm": 2.4391750764547813,
+          "root_force_local_n": [
+            -11.33353465223718,
+            -6.447951136457733,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.10500648391590091,
+            -0.18456942352454656,
+            -2.4391750764547817
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.453983917763674e-07,
+            8.053356731574964e-08
+          ],
+          "tip_transverse_deflection_m": 5.513121268545145e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.10500648391590084,
+            -0.18456942352454658,
+            -2.4391750764547813
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4462316742273758,
+          "downstream_link_moment_nm": [
+            0.010265402983467795,
+            -0.018159000072756788,
+            -0.6383565466879983
+          ],
+          "extreme_root_normal_stress_pa": 165982.08535021325,
+          "forearm_self_moment_nm": [
+            9.32161389545763e-19,
+            -1.6489482943673356e-18,
+            -0.12351690566093776
+          ],
+          "index": 9,
+          "jacobian_elbow_holding_nm": 2.4425854107761333,
+          "maximum_signed_corner_pa": 140644.68779246762,
+          "minimum_signed_corner_pa": -165982.08535021325,
+          "payload_moment_nm": [
+            0.0652107904599931,
+            -0.11535472602630512,
+            -1.680711958427198
+          ],
+          "projected_elbow_holding_nm": 2.4425854107761342,
+          "root_force_local_n": [
+            -11.351154105870048,
+            -6.416882579290123,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.0754761934434609,
+            -0.1335137260990619,
+            -2.442585410776134
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.466219437480643e-07,
+            5.8256326768801805e-08
+          ],
+          "tip_transverse_deflection_m": 5.497175174537422e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.0754761934434609,
+            -0.1335137260990619,
+            -2.442585410776134
+          ]
+        },
+        {
+          "bending_moment_nm": 2.447807103659671,
+          "downstream_link_moment_nm": [
+            0.007254284230484867,
+            -0.012845614385345702,
+            -0.6383670700511094
+          ],
+          "extreme_root_normal_stress_pa": 163815.36612550117,
+          "forearm_self_moment_nm": [
+            2.105508974521891e-18,
+            -3.7283563081157514e-18,
+            -0.1234211403477832
+          ],
+          "index": 10,
+          "jacobian_elbow_holding_nm": 2.4457270689569297,
+          "maximum_signed_corner_pa": 138471.69391325512,
+          "minimum_signed_corner_pa": -163815.36612550117,
+          "payload_moment_nm": [
+            0.049720972401218734,
+            -0.08804403274501724,
+            -1.6839388585580382
+          ],
+          "projected_elbow_holding_nm": 2.44572706895693,
+          "root_force_local_n": [
+            -11.353965151086225,
+            -6.411907432233179,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.0569752566317036,
+            -0.10088964713036294,
+            -2.4457270689569306
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.474771513936131e-07,
+            4.4021393324418864e-08
+          ],
+          "tip_transverse_deflection_m": 5.492441300262464e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.05697525663170344,
+            -0.10088964713036297,
+            -2.4457270689569306
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4489047594292694,
+          "downstream_link_moment_nm": [
+            0.005920809455463676,
+            -0.010481058012833621,
+            -0.638556768720709
+          ],
+          "extreme_root_normal_stress_pa": 162862.2348758294,
+          "forearm_self_moment_nm": [
+            -1.9412712003130385e-18,
+            3.4364517592013466e-18,
+            -0.12345050438649703
+          ],
+          "index": 11,
+          "jacobian_elbow_holding_nm": 2.4473819602105626,
+          "maximum_signed_corner_pa": 137520.48594701054,
+          "minimum_signed_corner_pa": -162862.2348758294,
+          "payload_moment_nm": [
+            0.042857944639315464,
+            -0.07586743121094061,
+            -1.6853746871033572
+          ],
+          "projected_elbow_holding_nm": 2.4473819602105635,
+          "root_force_local_n": [
+            -11.353103520110846,
+            -6.413432936677067,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.048778754094779136,
+            -0.08634848922377422,
+            -2.4473819602105635
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.47879952847609e-07,
+            3.767661911015978e-08
+          ],
+          "tip_transverse_deflection_m": 5.491738981050268e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.04877875409477905,
+            -0.08634848922377425,
+            -2.447381960210563
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4491123761285936,
+          "downstream_link_moment_nm": [
+            0.005698317560908272,
+            -0.010086203462308822,
+            -0.6385996950747491
+          ],
+          "extreme_root_normal_stress_pa": 162703.76664163708,
+          "forearm_self_moment_nm": [
+            1.5891482259095082e-18,
+            -2.8128429430204624e-18,
+            -0.12345976271658313
+          ],
+          "index": 12,
+          "jacobian_elbow_holding_nm": 2.447674211862283,
+          "maximum_signed_corner_pa": 137362.62423931435,
+          "minimum_signed_corner_pa": -162703.76664163708,
+          "payload_moment_nm": [
+            0.04171264351288757,
+            -0.07383270674628394,
+            -1.6856147540709507
+          ],
+          "projected_elbow_holding_nm": 2.4476742118622834,
+          "root_force_local_n": [
+            -11.352831796240576,
+            -6.413913920366909,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.047410961073795846,
+            -0.08391891020859277,
+            -2.447674211862283
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.479486536657149e-07,
+            3.661651575483869e-08
+          ],
+          "tip_transverse_deflection_m": 5.491707350907311e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.04741096107379583,
+            -0.08391891020859274,
+            -2.4476742118622834
+          ]
+        }
+      ],
+      "payload_kg": 0.55,
+      "role": "candidate",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "knots": [
+        {
+          "bending_moment_nm": 2.615177599555142,
+          "downstream_link_moment_nm": [
+            0.06285951245339891,
+            -0.0787666903315645,
+            -0.78089354253503
+          ],
+          "extreme_root_normal_stress_pa": 195993.7055734477,
+          "forearm_self_moment_nm": [
+            1.6803057977005386e-18,
+            -2.105522637133567e-18,
+            -0.2025707393026059
+          ],
+          "index": 0,
+          "jacobian_elbow_holding_nm": 2.5743995134075606,
+          "maximum_signed_corner_pa": 173271.94033390709,
+          "minimum_signed_corner_pa": -195993.7055734477,
+          "payload_moment_nm": [
+            0.3042602935303728,
+            -0.3812561597334173,
+            -1.5909352315699252
+          ],
+          "projected_elbow_holding_nm": 2.574399513407561,
+          "root_force_local_n": [
+            -10.179350827314204,
+            -8.123599295635966,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.36711980598377175,
+            -0.46002285006498184,
+            -2.574399513407561
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.099243503989539e-07,
+            2.59713394549919e-07
+          ],
+          "tip_transverse_deflection_m": 7.559389066571574e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3671198059837719,
+            -0.46002285006498184,
+            -2.574399513407561
+          ]
+        },
+        {
+          "bending_moment_nm": 2.6143391938631355,
+          "downstream_link_moment_nm": [
+            0.06250867088206663,
+            -0.07850851318527924,
+            -0.7803034427762127
+          ],
+          "extreme_root_normal_stress_pa": 195867.5044277916,
+          "forearm_self_moment_nm": [
+            -8.695477982028791e-18,
+            1.0921189623314589e-17,
+            -0.2022843335655198
+          ],
+          "index": 1,
+          "jacobian_elbow_holding_nm": 2.5737976028395186,
+          "maximum_signed_corner_pa": 173125.30292419266,
+          "minimum_signed_corner_pa": -195867.5044277916,
+          "payload_moment_nm": [
+            0.30264831653061713,
+            -0.3801147746954137,
+            -1.591209826497786
+          ],
+          "projected_elbow_holding_nm": 2.5737976028395186,
+          "root_force_local_n": [
+            -10.188506273612315,
+            -8.1121137007664,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.36515698741268376,
+            -0.45862328788069295,
+            -2.5737976028395186
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.099190360646483e-07,
+            2.5892324891755746e-07
+          ],
+          "tip_transverse_deflection_m": 7.556628127657089e-07,
+          "verification_error_nm": 1.1102230246251565e-16,
+          "virtual_work_moment_nm": [
+            0.3651569874126839,
+            -0.45862328788069284,
+            -2.5737976028395186
+          ]
+        },
+        {
+          "bending_moment_nm": 2.609290446671076,
+          "downstream_link_moment_nm": [
+            0.06042299132078681,
+            -0.07693455206963656,
+            -0.776797855853049
+          ],
+          "extreme_root_normal_stress_pa": 195097.9787114113,
+          "forearm_self_moment_nm": [
+            -5.7870830834053626e-18,
+            7.36849724052631e-18,
+            -0.20058845221777283
+          ],
+          "index": 2,
+          "jacobian_elbow_holding_nm": 2.5701802590018024,
+          "maximum_signed_corner_pa": 172235.73230480903,
+          "minimum_signed_corner_pa": -195097.9787114113,
+          "payload_moment_nm": [
+            0.2930599277381485,
+            -0.3731432982255887,
+            -1.5927939509309805
+          ],
+          "projected_elbow_holding_nm": 2.570180259001802,
+          "root_force_local_n": [
+            -10.242286390157824,
+            -8.044104566922742,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3534829190589353,
+            -0.4500778502952253,
+            -2.5701802590018024
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.098700586500519e-07,
+            2.5409878290913466e-07
+          ],
+          "tip_transverse_deflection_m": 7.539772487573692e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3534829190589355,
+            -0.4500778502952253,
+            -2.5701802590018024
+          ]
+        },
+        {
+          "bending_moment_nm": 2.5978159450985348,
+          "downstream_link_moment_nm": [
+            0.05582990707093109,
+            -0.07322763863149762,
+            -0.7691045558080272
+          ],
+          "extreme_root_normal_stress_pa": 193286.3885031245,
+          "forearm_self_moment_nm": [
+            1.6966490644726448e-17,
+            -2.2253593297195385e-17,
+            -0.19689938323023723
+          ],
+          "index": 3,
+          "jacobian_elbow_holding_nm": 2.562002621671353,
+          "maximum_signed_corner_pa": 170168.60210583682,
+          "minimum_signed_corner_pa": -193286.3885031245,
+          "payload_moment_nm": [
+            0.2719115673449631,
+            -0.3566447274928092,
+            -1.5959986826330883
+          ],
+          "projected_elbow_holding_nm": 2.5620026216713527,
+          "root_force_local_n": [
+            -10.356768305984888,
+            -7.896163564525901,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3277414744158942,
+            -0.4298723661243068,
+            -2.5620026216713527
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.096620331985821e-07,
+            2.4269144763913095e-07
+          ],
+          "tip_transverse_deflection_m": 7.5001289330299e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.32774147441589396,
+            -0.4298723661243068,
+            -2.5620026216713527
+          ]
+        },
+        {
+          "bending_moment_nm": 2.579688535744761,
+          "downstream_link_moment_nm": [
+            0.048868983905198865,
+            -0.06695536275466021,
+            -0.757587023783495
+          ],
+          "extreme_root_normal_stress_pa": 190231.9754267024,
+          "forearm_self_moment_nm": [
+            1.264440378662968e-17,
+            -1.7324089324069695e-17,
+            -0.1914580544560168
+          ],
+          "index": 4,
+          "jacobian_elbow_holding_nm": 2.5491946192036714,
+          "maximum_signed_corner_pa": 166750.81986448838,
+          "minimum_signed_corner_pa": -190231.9754267024,
+          "payload_moment_nm": [
+            0.23977728500329998,
+            -0.32851870071347183,
+            -1.6001495409641602
+          ],
+          "projected_elbow_holding_nm": 2.5491946192036723,
+          "root_force_local_n": [
+            -10.519557691871874,
+            -7.677952510206012,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.28864626890849887,
+            -0.3954740634681321,
+            -2.549194619203672
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.091099935997899e-07,
+            2.232713254683982e-07
+          ],
+          "tip_transverse_deflection_m": 7.43429262135618e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.28864626890849876,
+            -0.395474063468132,
+            -2.549194619203672
+          ]
+        },
+        {
+          "bending_moment_nm": 2.556886939466766,
+          "downstream_link_moment_nm": [
+            0.04035063355362897,
+            -0.05815127305170134,
+            -0.7439481747942616
+          ],
+          "extreme_root_normal_stress_pa": 185985.7328115062,
+          "forearm_self_moment_nm": [
+            6.353363716741019e-18,
+            -9.156143429518758e-18,
+            -0.18513952834533792
+          ],
+          "index": 5,
+          "jacobian_elbow_holding_nm": 2.5332526633075583,
+          "maximum_signed_corner_pa": 162102.02288747428,
+          "minimum_signed_corner_pa": -185985.7328115062,
+          "payload_moment_nm": [
+            0.2003222331404884,
+            -0.28869417532680725,
+            -1.6041649601679588
+          ],
+          "projected_elbow_holding_nm": 2.5332526633075583,
+          "root_force_local_n": [
+            -10.699902045966303,
+            -7.424563622754249,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.24067286669411736,
+            -0.3468454483785086,
+            -2.5332526633075583
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.081175742058422e-07,
+            1.9581724857764482e-07
+          ],
+          "tip_transverse_deflection_m": 7.346937414594502e-07,
+          "verification_error_nm": 2.220446049250313e-16,
+          "virtual_work_moment_nm": [
+            0.24067286669411758,
+            -0.3468454483785086,
+            -2.5332526633075583
+          ]
+        },
+        {
+          "bending_moment_nm": 2.533325600550956,
+          "downstream_link_moment_nm": [
+            0.03139342035724116,
+            -0.047488982224925855,
+            -0.7305907471921809
+          ],
+          "extreme_root_normal_stress_pa": 180929.75577149267,
+          "forearm_self_moment_nm": [
+            4.142013123568468e-18,
+            -6.265643735604684e-18,
+            -0.1790904476143779
+          ],
+          "index": 6,
+          "jacobian_elbow_holding_nm": 2.5169548686074084,
+          "maximum_signed_corner_pa": 156679.27155091072,
+          "minimum_signed_corner_pa": -180929.75577149267,
+          "payload_moment_nm": [
+            0.15868708184818137,
+            -0.2400467334702325,
+            -1.6072736738008493
+          ],
+          "projected_elbow_holding_nm": 2.516954868607409,
+          "root_force_local_n": [
+            -10.864216930820714,
+            -7.181980176919733,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.19008050220542252,
+            -0.28753571569515834,
+            -2.5169548686074084
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.068271031865726e-07,
+            1.623329727359876e-07
+          ],
+          "tip_transverse_deflection_m": 7.252286176347598e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.19008050220542239,
+            -0.28753571569515834,
+            -2.516954868607408
+          ]
+        },
+        {
+          "bending_moment_nm": 2.5132864882691477,
+          "downstream_link_moment_nm": [
+            0.023043929647325934,
+            -0.03623924545260823,
+            -0.7196482563805149
+          ],
+          "extreme_root_normal_stress_pa": 175717.543065194,
+          "forearm_self_moment_nm": [
+            1.5822435088325821e-18,
+            -2.488260976314593e-18,
+            -0.1742595818414904
+          ],
+          "index": 7,
+          "jacobian_elbow_holding_nm": 2.503234323897845,
+          "maximum_signed_corner_pa": 151186.66805886905,
+          "minimum_signed_corner_pa": -175717.543065194,
+          "payload_moment_nm": [
+            0.11974958855759885,
+            -0.18832008251210963,
+            -1.6093264856758394
+          ],
+          "projected_elbow_holding_nm": 2.5032343238978445,
+          "root_force_local_n": [
+            -10.989832002833591,
+            -6.98825023386356,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.14279351820492478,
+            -0.22455932796471786,
+            -2.5032343238978445
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.055648394103117e-07,
+            1.2677862705151956e-07
+          ],
+          "tip_transverse_deflection_m": 7.168643964441023e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.14279351820492447,
+            -0.2245593279647179,
+            -2.5032343238978445
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4993467727732845,
+          "downstream_link_moment_nm": [
+            0.016057134118867854,
+            -0.02591467109513499,
+            -0.7121588072582481
+          ],
+          "extreme_root_normal_stress_pa": 171058.8355044363,
+          "forearm_self_moment_nm": [
+            2.653891343101435e-18,
+            -4.283125542177937e-18,
+            -0.17104991611832918
+          ],
+          "index": 8,
+          "jacobian_elbow_holding_nm": 2.493797814499527,
+          "maximum_signed_corner_pa": 146347.6091955252,
+          "minimum_signed_corner_pa": -171058.8355044363,
+          "payload_moment_nm": [
+            0.08708001777109818,
+            -0.1405387787628213,
+            -1.6105890911229501
+          ],
+          "projected_elbow_holding_nm": 2.493797814499527,
+          "root_force_local_n": [
+            -11.070629386392177,
+            -6.859534515603042,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.10313715188996604,
+            -0.1664534498579563,
+            -2.493797814499527
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.046208583370615e-07,
+            9.397400692389076e-08
+          ],
+          "tip_transverse_deflection_m": 7.108598089503926e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.10313715188996575,
+            -0.16645344985795632,
+            -2.4937978144995276
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4914875475530707,
+          "downstream_link_moment_nm": [
+            0.010874045130148582,
+            -0.01780120570531295,
+            -0.7079043326252064
+          ],
+          "extreme_root_normal_stress_pa": 167490.23814163316,
+          "forearm_self_moment_nm": [
+            -5.166874141300756e-19,
+            8.458360098924862e-19,
+            -0.16929311437171743
+          ],
+          "index": 9,
+          "jacobian_elbow_holding_nm": 2.488566885684479,
+          "maximum_signed_corner_pa": 142682.26126976818,
+          "minimum_signed_corner_pa": -167490.23814163316,
+          "payload_moment_nm": [
+            0.06279743536939518,
+            -0.10280167604577747,
+            -1.6113694386875557
+          ],
+          "projected_elbow_holding_nm": 2.488566885684479,
+          "root_force_local_n": [
+            -11.113973638595514,
+            -6.789082319592499,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.07367148049954376,
+            -0.12060288175109042,
+            -2.488566885684479
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.040825209223379e-07,
+            6.808832171630968e-08
+          ],
+          "tip_transverse_deflection_m": 7.073671011734274e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.07367148049954353,
+            -0.12060288175109043,
+            -2.4885668856844796
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4879425309323384,
+          "downstream_link_moment_nm": [
+            0.007654940716288305,
+            -0.01261096075894985,
+            -0.705927032848396
+          ],
+          "extreme_root_normal_stress_pa": 165253.46345293836,
+          "forearm_self_moment_nm": [
+            1.5145487156561029e-18,
+            -2.495109384716188e-18,
+            -0.16851345455502192
+          ],
+          "index": 10,
+          "jacobian_elbow_holding_nm": 2.486270826968486,
+          "maximum_signed_corner_pa": 140402.98866836436,
+          "minimum_signed_corner_pa": -165253.46345293836,
+          "payload_moment_nm": [
+            0.04769734357777964,
+            -0.07857792117000025,
+            -1.6118303395650677
+          ],
+          "projected_elbow_holding_nm": 2.486270826968486,
+          "root_force_local_n": [
+            -11.13301270348915,
+            -6.7578159878431645,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.055352284294067945,
+            -0.0911888819289501,
+            -2.486270826968486
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.038519576448539e-07,
+            5.148216891320505e-08
+          ],
+          "tip_transverse_deflection_m": 7.057322381728787e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.05535228429406813,
+            -0.09118888192895008,
+            -2.4862708269684854
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4867456307056512,
+          "downstream_link_moment_nm": [
+            0.0062366400325014615,
+            -0.01029625576507245,
+            -0.7052334119379264
+          ],
+          "extreme_root_normal_stress_pa": 164268.1582831837,
+          "forearm_self_moment_nm": [
+            6.204058183169979e-18,
+            -1.0242465414456136e-17,
+            -0.1682519960252084
+          ],
+          "index": 11,
+          "jacobian_elbow_holding_nm": 2.48552045694095,
+          "maximum_signed_corner_pa": 139403.49196922441,
+          "minimum_signed_corner_pa": -164268.1582831837,
+          "payload_moment_nm": [
+            0.04104008463081028,
+            -0.0677543045256625,
+            -1.6120350489778155
+          ],
+          "projected_elbow_holding_nm": 2.48552045694095,
+          "root_force_local_n": [
+            -11.139370508653764,
+            -6.747330839119591,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.04727672466331175,
+            -0.07805056029073495,
+            -2.48552045694095
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.037810839141591e-07,
+            4.406471538699976e-08
+          ],
+          "tip_transverse_deflection_m": 7.051592112548242e-07,
+          "verification_error_nm": 1.457167719820518e-16,
+          "virtual_work_moment_nm": [
+            0.0472767246633119,
+            -0.07805056029073498,
+            -2.48552045694095
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4865690962502027,
+          "downstream_link_moment_nm": [
+            0.0060004565642655305,
+            -0.009909432089096148,
+            -0.7051288894444814
+          ],
+          "extreme_root_normal_stress_pa": 164104.255427589,
+          "forearm_self_moment_nm": [
+            -4.976240359023428e-18,
+            8.21799397572974e-18,
+            -0.16821350070393454
+          ],
+          "index": 12,
+          "jacobian_elbow_holding_nm": 2.485411854087321,
+          "maximum_signed_corner_pa": 139237.50219670858,
+          "minimum_signed_corner_pa": -164104.255427589,
+          "payload_moment_nm": [
+            0.039931228967532637,
+            -0.06594428231418215,
+            -1.6120694639389055
+          ],
+          "projected_elbow_holding_nm": 2.485411854087322,
+          "root_force_local_n": [
+            -11.140305447434429,
+            -6.745787079315678,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.04593168553179816,
+            -0.07585371440327829,
+            -2.4854118540873213
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.037712656343364e-07,
+            4.28244502509227e-08
+          ],
+          "tip_transverse_deflection_m": 7.050729947117883e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.04593168553179838,
+            -0.07585371440327832,
+            -2.485411854087322
+          ]
+        }
+      ],
+      "payload_kg": 0.5,
+      "role": "baseline",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "knots": [
+        {
+          "bending_moment_nm": 2.7785132850435033,
+          "downstream_link_moment_nm": [
+            0.06285951245339891,
+            -0.0787666903315645,
+            -0.78089354253503
+          ],
+          "extreme_root_normal_stress_pa": 208531.31865491267,
+          "forearm_self_moment_nm": [
+            1.6803057977005386e-18,
+            -2.105522637133567e-18,
+            -0.2025707393026059
+          ],
+          "index": 0,
+          "jacobian_elbow_holding_nm": 2.7334930365645533,
+          "maximum_signed_corner_pa": 184954.0841754138,
+          "minimum_signed_corner_pa": -208531.31865491267,
+          "payload_moment_nm": [
+            0.3346863228834101,
+            -0.4193817757067591,
+            -1.750028754726918
+          ],
+          "projected_elbow_holding_nm": 2.733493036564554,
+          "root_force_local_n": [
+            -10.562601046815505,
+            -8.429450942367605,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.39754583533680904,
+            -0.49814846603832363,
+            -2.733493036564554
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.566666740318216e-07,
+            2.812378321780597e-07
+          ],
+          "tip_transverse_deflection_m": 8.07241707197165e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3975458353368091,
+            -0.4981484660383236,
+            -2.733493036564554
+          ]
+        },
+        {
+          "bending_moment_nm": 2.777677102376607,
+          "downstream_link_moment_nm": [
+            0.06250867088206663,
+            -0.07850851318527924,
+            -0.7803034427762127
+          ],
+          "extreme_root_normal_stress_pa": 208398.87944722126,
+          "forearm_self_moment_nm": [
+            -8.695477982028791e-18,
+            1.0921189623314589e-17,
+            -0.2022843335655198
+          ],
+          "index": 1,
+          "jacobian_elbow_holding_nm": 2.7329185854892977,
+          "maximum_signed_corner_pa": 184800.43928301838,
+          "minimum_signed_corner_pa": -208398.87944722126,
+          "payload_moment_nm": [
+            0.3329131481836789,
+            -0.41812625216495514,
+            -1.750330809147565
+          ],
+          "projected_elbow_holding_nm": 2.7329185854892977,
+          "root_force_local_n": [
+            -10.572101193562881,
+            -8.417532917490512,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.39542181906574553,
+            -0.4966347653502344,
+            -2.7329185854892972
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.566782226928209e-07,
+            2.803832477938695e-07
+          ],
+          "tip_transverse_deflection_m": 8.069552021896908e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3954218190657455,
+            -0.4966347653502344,
+            -2.7329185854892977
+          ]
+        },
+        {
+          "bending_moment_nm": 2.772634332286142,
+          "downstream_link_moment_nm": [
+            0.06042299132078681,
+            -0.07693455206963656,
+            -0.776797855853049
+          ],
+          "extreme_root_normal_stress_pa": 207590.6147766287,
+          "forearm_self_moment_nm": [
+            -5.7870830834053626e-18,
+            7.36849724052631e-18,
+            -0.20058845221777283
+          ],
+          "index": 2,
+          "jacobian_elbow_holding_nm": 2.7294596540949003,
+          "maximum_signed_corner_pa": 183867.6100464099,
+          "minimum_signed_corner_pa": -207590.6147766287,
+          "payload_moment_nm": [
+            0.32236592051196333,
+            -0.41045762804814767,
+            -1.752073346024079
+          ],
+          "projected_elbow_holding_nm": 2.7294596540949008,
+          "root_force_local_n": [
+            -10.627906119138014,
+            -8.346963255385687,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.38278891183275016,
+            -0.48739218011778424,
+            -2.7294596540949008
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.56727720880947e-07,
+            2.7516519572363537e-07
+          ],
+          "tip_transverse_deflection_m": 8.052035323365758e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3827889118327501,
+            -0.4873921801177842,
+            -2.7294596540949003
+          ]
+        },
+        {
+          "bending_moment_nm": 2.7611310475178397,
+          "downstream_link_moment_nm": [
+            0.05582990707093109,
+            -0.07322763863149762,
+            -0.7691045558080272
+          ],
+          "extreme_root_normal_stress_pa": 205683.60684628977,
+          "forearm_self_moment_nm": [
+            1.6966490644726448e-17,
+            -2.2253593297195385e-17,
+            -0.19689938323023723
+          ],
+          "index": 3,
+          "jacobian_elbow_holding_nm": 2.721602489934662,
+          "maximum_signed_corner_pa": 181695.44110345765,
+          "minimum_signed_corner_pa": -205683.60684628977,
+          "payload_moment_nm": [
+            0.2991027240794594,
+            -0.39230920024209015,
+            -1.7555985508963972
+          ],
+          "projected_elbow_holding_nm": 2.7216024899346616,
+          "root_force_local_n": [
+            -10.746698252788786,
+            -8.193452308244463,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.35493263115039053,
+            -0.46553683887358777,
+            -2.7216024899346616
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.567259823709191e-07,
+            2.6282640676396667e-07
+          ],
+          "tip_transverse_deflection_m": 8.010692432540964e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3549326311503904,
+            -0.46553683887358777,
+            -2.7216024899346616
+          ]
+        },
+        {
+          "bending_moment_nm": 2.7428597516831426,
+          "downstream_link_moment_nm": [
+            0.048868983905198865,
+            -0.06695536275466021,
+            -0.757587023783495
+          ],
+          "extreme_root_normal_stress_pa": 202457.4496298488,
+          "forearm_self_moment_nm": [
+            1.264440378662968e-17,
+            -1.7324089324069695e-17,
+            -0.1914580544560168
+          ],
+          "index": 4,
+          "jacobian_elbow_holding_nm": 2.709209573300088,
+          "maximum_signed_corner_pa": 178092.23395653072,
+          "minimum_signed_corner_pa": -202457.4496298488,
+          "payload_moment_nm": [
+            0.26375501350362995,
+            -0.3613705707848191,
+            -1.7601644950605762
+          ],
+          "projected_elbow_holding_nm": 2.7092095733000883,
+          "root_force_local_n": [
+            -10.9156166216465,
+            -7.9670256578728775,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.31262399740882885,
+            -0.42832593353947934,
+            -2.709209573300088
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.564592804024097e-07,
+            2.4181838392937957e-07
+          ],
+          "tip_transverse_deflection_m": 7.941704941088836e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.31262399740882896,
+            -0.42832593353947934,
+            -2.709209573300088
+          ]
+        },
+        {
+          "bending_moment_nm": 2.7197454293300756,
+          "downstream_link_moment_nm": [
+            0.04035063355362897,
+            -0.05815127305170134,
+            -0.7439481747942616
+          ],
+          "extreme_root_normal_stress_pa": 197954.9695376255,
+          "forearm_self_moment_nm": [
+            6.353363716741019e-18,
+            -9.156143429518758e-18,
+            -0.18513952834533792
+          ],
+          "index": 5,
+          "jacobian_elbow_holding_nm": 2.693669159324354,
+          "maximum_signed_corner_pa": 173172.0434232714,
+          "minimum_signed_corner_pa": -197954.9695376255,
+          "payload_moment_nm": [
+            0.22035445645453725,
+            -0.31756359285948804,
+            -1.764581456184755
+          ],
+          "projected_elbow_holding_nm": 2.6936691593243545,
+          "root_force_local_n": [
+            -11.10275089923065,
+            -7.704096737035635,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.2607050900081662,
+            -0.3757148659111894,
+            -2.6936691593243545
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.557717546790111e-07,
+            2.1211594857707387e-07
+          ],
+          "tip_transverse_deflection_m": 7.849739618683814e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.2607050900081662,
+            -0.3757148659111894,
+            -2.6936691593243545
+          ]
+        },
+        {
+          "bending_moment_nm": 2.6957447154594467,
+          "downstream_link_moment_nm": [
+            0.03139342035724116,
+            -0.047488982224925855,
+            -0.7305907471921809
+          ],
+          "extreme_root_normal_stress_pa": 192573.06836550272,
+          "forearm_self_moment_nm": [
+            4.142013123568468e-18,
+            -6.265643735604684e-18,
+            -0.1790904476143779
+          ],
+          "index": 6,
+          "jacobian_elbow_holding_nm": 2.6776822359874934,
+          "maximum_signed_corner_pa": 167409.55898661577,
+          "minimum_signed_corner_pa": -192573.06836550272,
+          "payload_moment_nm": [
+            0.1745557900329995,
+            -0.26405140681725575,
+            -1.7680010411809342
+          ],
+          "projected_elbow_holding_nm": 2.677682235987493,
+          "root_force_local_n": [
+            -11.273252201741364,
+            -7.452380080209512,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.20594921039024067,
+            -0.3115403890421816,
+            -2.677682235987493
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.547490041036078e-07,
+            1.7588520215054108e-07
+          ],
+          "tip_transverse_deflection_m": 7.749720404833483e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.20594921039024072,
+            -0.3115403890421816,
+            -2.677682235987493
+          ]
+        },
+        {
+          "bending_moment_nm": 2.6752616693924693,
+          "downstream_link_moment_nm": [
+            0.023043929647325934,
+            -0.03623924545260823,
+            -0.7196482563805149
+          ],
+          "extreme_root_normal_stress_pa": 187004.87007734252,
+          "forearm_self_moment_nm": [
+            1.5822435088325821e-18,
+            -2.488260976314593e-18,
+            -0.1742595818414904
+          ],
+          "index": 7,
+          "jacobian_elbow_holding_nm": 2.664166972465429,
+          "maximum_signed_corner_pa": 161550.41326406124,
+          "minimum_signed_corner_pa": -187004.87007734252,
+          "payload_moment_nm": [
+            0.13172454741335873,
+            -0.2071520907633206,
+            -1.7702591342434233
+          ],
+          "projected_elbow_holding_nm": 2.6641669724654284,
+          "root_force_local_n": [
+            -11.403596652350018,
+            -7.2513562493151245,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.15476847706068467,
+            -0.24339133621592884,
+            -2.6641669724654284
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.536864181250582e-07,
+            1.3741054411482024e-07
+          ],
+          "tip_transverse_deflection_m": 7.661102234666439e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.15476847706068453,
+            -0.2433913362159288,
+            -2.6641669724654284
+          ]
+        },
+        {
+          "bending_moment_nm": 2.660986117639973,
+          "downstream_link_moment_nm": [
+            0.016057134118867854,
+            -0.02591467109513499,
+            -0.7121588072582481
+          ],
+          "extreme_root_normal_stress_pa": 182012.12125552478,
+          "forearm_self_moment_nm": [
+            2.653891343101435e-18,
+            -4.283125542177937e-18,
+            -0.17104991611832918
+          ],
+          "index": 8,
+          "jacobian_elbow_holding_nm": 2.654856723611822,
+          "maximum_signed_corner_pa": 156370.52295455852,
+          "minimum_signed_corner_pa": -182012.12125552478,
+          "payload_moment_nm": [
+            0.09578801954820801,
+            -0.15459265663910346,
+            -1.7716480002352453
+          ],
+          "projected_elbow_holding_nm": 2.654856723611822,
+          "root_force_local_n": [
+            -11.487436038832884,
+            -7.117794413840114,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.11184515366707587,
+            -0.18050732773423844,
+            -2.6548567236118226
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.528717753621818e-07,
+            1.0190835264024736e-07
+          ],
+          "tip_transverse_deflection_m": 7.597376010668766e-07,
+          "verification_error_nm": 5.551115123125783e-17,
+          "virtual_work_moment_nm": [
+            0.11184515366707592,
+            -0.18050732773423844,
+            -2.6548567236118226
+          ]
+        },
+        {
+          "bending_moment_nm": 2.6529343672540633,
+          "downstream_link_moment_nm": [
+            0.010874045130148582,
+            -0.01780120570531295,
+            -0.7079043326252064
+          ],
+          "extreme_root_normal_stress_pa": 178177.566503415,
+          "forearm_self_moment_nm": [
+            -5.166874141300756e-19,
+            8.458360098924862e-19,
+            -0.16929311437171743
+          ],
+          "index": 9,
+          "jacobian_elbow_holding_nm": 2.6497038295532347,
+          "maximum_signed_corner_pa": 152435.57500303228,
+          "minimum_signed_corner_pa": -178177.566503415,
+          "payload_moment_nm": [
+            0.0690771789063347,
+            -0.11308184365035523,
+            -1.7725063825563114
+          ],
+          "projected_elbow_holding_nm": 2.649703829553235,
+          "root_force_local_n": [
+            -11.532412192171456,
+            -7.04468970883922,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.07995122403648329,
+            -0.1308830493556682,
+            -2.649703829553235
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.52407164589127e-07,
+            7.389215781868994e-08
+          ],
+          "tip_transverse_deflection_m": 7.560268462906274e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.07995122403648303,
+            -0.13088304935566816,
+            -2.649703829553235
+          ]
+        },
+        {
+          "bending_moment_nm": 2.6493059825860463,
+          "downstream_link_moment_nm": [
+            0.007654940716288305,
+            -0.01261096075894985,
+            -0.705927032848396
+          ],
+          "extreme_root_normal_stress_pa": 175769.46714145967,
+          "forearm_self_moment_nm": [
+            1.5145487156561029e-18,
+            -2.495109384716188e-18,
+            -0.16851345455502192
+          ],
+          "index": 10,
+          "jacobian_elbow_holding_nm": 2.6474538609249922,
+          "maximum_signed_corner_pa": 149983.37769172018,
+          "minimum_signed_corner_pa": -175769.46714145967,
+          "payload_moment_nm": [
+            0.05246707793555761,
+            -0.08643571328700027,
+            -1.7730133735215747
+          ],
+          "projected_elbow_holding_nm": 2.6474538609249927,
+          "root_force_local_n": [
+            -11.552168073483287,
+            -7.012246206884317,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.06012201865184592,
+            -0.09904667404595012,
+            -2.6474538609249927
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.522130867285698e-07,
+            5.59184134695035e-08
+          ],
+          "tip_transverse_deflection_m": 7.54288669416868e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.060122018651845854,
+            -0.0990466740459501,
+            -2.6474538609249927
+          ]
+        },
+        {
+          "bending_moment_nm": 2.6480829252266433,
+          "downstream_link_moment_nm": [
+            0.0062366400325014615,
+            -0.01029625576507245,
+            -0.7052334119379264
+          ],
+          "extreme_root_normal_stress_pa": 174707.51343358212,
+          "forearm_self_moment_nm": [
+            6.204058183169979e-18,
+            -1.0242465414456136e-17,
+            -0.1682519960252084
+          ],
+          "index": 11,
+          "jacobian_elbow_holding_nm": 2.6467239618387315,
+          "maximum_signed_corner_pa": 148906.6981466371,
+          "minimum_signed_corner_pa": -174707.51343358212,
+          "payload_moment_nm": [
+            0.04514409309389132,
+            -0.07452973497822875,
+            -1.773238553875597
+          ],
+          "projected_elbow_holding_nm": 2.6467239618387324,
+          "root_force_local_n": [
+            -11.558765248551367,
+            -7.00136629472072,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.05138073312639279,
+            -0.0848259907433012,
+            -2.646723961838732
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.521560964370727e-07,
+            4.788989503215066e-08
+          ],
+          "tip_transverse_deflection_m": 7.536791329562238e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.05138073312639291,
+            -0.08482599074330122,
+            -2.646723961838732
+          ]
+        },
+        {
+          "bending_moment_nm": 2.6479027118239298,
+          "downstream_link_moment_nm": [
+            0.0060004565642655305,
+            -0.009909432089096148,
+            -0.7051288894444814
+          ],
+          "extreme_root_normal_stress_pa": 174530.78840067668,
+          "forearm_self_moment_nm": [
+            -4.976240359023428e-18,
+            8.21799397572974e-18,
+            -0.16821350070393454
+          ],
+          "index": 12,
+          "jacobian_elbow_holding_nm": 2.6466188004812117,
+          "maximum_signed_corner_pa": 148727.807624868,
+          "minimum_signed_corner_pa": -174530.78840067668,
+          "payload_moment_nm": [
+            0.0439243518642859,
+            -0.07253871054560038,
+            -1.7732764103327963
+          ],
+          "projected_elbow_holding_nm": 2.6466188004812126,
+          "root_force_local_n": [
+            -11.55973538756228,
+            -6.999764412714933,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.049924808428551425,
+            -0.08244814263469652,
+            -2.646618800481212
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.521484627554078e-07,
+            4.654744214329397e-08
+          ],
+          "tip_transverse_deflection_m": 7.535874032887004e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.04992480842855129,
+            -0.08244814263469652,
+            -2.646618800481212
+          ]
+        }
+      ],
+      "payload_kg": 0.55,
+      "role": "baseline",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "knots": [
+        {
+          "bending_moment_nm": 2.1880561547003423,
+          "downstream_link_moment_nm": [
+            0.05713752835729406,
+            -0.096806275556314,
+            -0.6192409497358484
+          ],
+          "extreme_root_normal_stress_pa": 177147.69135127883,
+          "forearm_self_moment_nm": [
+            3.3056858462403688e-18,
+            -5.600717149202696e-18,
+            -0.12757713167588444
+          ],
+          "index": 0,
+          "jacobian_elbow_holding_nm": 2.1140070790228376,
+          "maximum_signed_corner_pa": 153024.85478233077,
+          "minimum_signed_corner_pa": -177147.69135127883,
+          "payload_moment_nm": [
+            0.27599431944431196,
+            -0.46760829367748896,
+            -1.367188997611105
+          ],
+          "projected_elbow_holding_nm": 2.1140070790228376,
+          "root_force_local_n": [
+            -10.807030782888742,
+            -6.378584696776725,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.33313184780160604,
+            -0.564414569233803,
+            -2.1140070790228376
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.6380583255259407e-07,
+            2.4627220390778955e-07
+          ],
+          "tip_transverse_deflection_m": 5.251341245124e-07,
+          "verification_error_nm": 2.7755575615628914e-16,
+          "virtual_work_moment_nm": [
+            0.3331318478016063,
+            -0.564414569233803,
+            -2.1140070790228376
+          ]
+        },
+        {
+          "bending_moment_nm": 2.187666945881088,
+          "downstream_link_moment_nm": [
+            0.05684689801379605,
+            -0.09651111399280832,
+            -0.6188505501972142
+          ],
+          "extreme_root_normal_stress_pa": 177039.868380297,
+          "forearm_self_moment_nm": [
+            -7.096994804403087e-18,
+            1.2048834650711962e-17,
+            -0.127383607352353
+          ],
+          "index": 1,
+          "jacobian_elbow_holding_nm": 2.1140313560156527,
+          "maximum_signed_corner_pa": 152904.29728379587,
+          "minimum_signed_corner_pa": -177039.868380297,
+          "payload_moment_nm": [
+            0.2746605589247557,
+            -0.46630154745264074,
+            -1.3677971984660853
+          ],
+          "projected_elbow_holding_nm": 2.1140313560156523,
+          "root_force_local_n": [
+            -10.812735851232514,
+            -6.368908893031056,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.33150745693855177,
+            -0.5628126614454491,
+            -2.1140313560156523
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.639229721787085e-07,
+            2.455732400911211e-07
+          ],
+          "tip_transverse_deflection_m": 5.249102212416693e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.33150745693855166,
+            -0.5628126614454491,
+            -2.1140313560156523
+          ]
+        },
+        {
+          "bending_moment_nm": 2.1853564557068053,
+          "downstream_link_moment_nm": [
+            0.055122099303395455,
+            -0.09471710154724809,
+            -0.6165596586904145
+          ],
+          "extreme_root_normal_stress_pa": 176384.12720771745,
+          "forearm_self_moment_nm": [
+            -4.890096489928955e-18,
+            8.402723620214355e-18,
+            -0.1262458519878042
+          ],
+          "index": 2,
+          "jacobian_elbow_holding_nm": 2.1142148633655173,
+          "maximum_signed_corner_pa": 152174.213189816,
+          "minimum_signed_corner_pa": -176384.12720771745,
+          "payload_moment_nm": [
+            0.2667413927908677,
+            -0.4583455983555169,
+            -1.3714093526872988
+          ],
+          "projected_elbow_holding_nm": 2.1142148633655173,
+          "root_force_local_n": [
+            -10.846041480019867,
+            -6.312023549539998,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3218634920942632,
+            -0.553062699902765,
+            -2.1142148633655173
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.6462200982791104e-07,
+            2.4131901872969774e-07
+          ],
+          "tip_transverse_deflection_m": 5.235537038520419e-07,
+          "verification_error_nm": 1.1102230246251565e-16,
+          "virtual_work_moment_nm": [
+            0.3218634920942631,
+            -0.5530626999027649,
+            -2.1142148633655173
+          ]
+        },
+        {
+          "bending_moment_nm": 2.180328375971824,
+          "downstream_link_moment_nm": [
+            0.05134058182405575,
+            -0.09052418510546549,
+            -0.6117084243823416
+          ],
+          "extreme_root_normal_stress_pa": 174850.5079538851,
+          "forearm_self_moment_nm": [
+            -8.558849360470254e-18,
+            1.509104175040685e-17,
+            -0.12382138905974062
+          ],
+          "index": 3,
+          "jacobian_elbow_holding_nm": 2.114882223314972,
+          "maximum_signed_corner_pa": 150485.1391952357,
+          "minimum_signed_corner_pa": -174850.5079538851,
+          "payload_moment_nm": [
+            0.24935735888725272,
+            -0.4396691839347852,
+            -1.3793524098728902
+          ],
+          "projected_elbow_holding_nm": 2.1148822233149724,
+          "root_force_local_n": [
+            -10.915685203874924,
+            -6.1908055700502445,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.30069794071130845,
+            -0.5301933690402507,
+            -2.1148822233149724
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.661817876147958e-07,
+            2.313403951781239e-07
+          ],
+          "tip_transverse_deflection_m": 5.204265918887092e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3006979407113084,
+            -0.5301933690402507,
+            -2.1148822233149724
+          ]
+        },
+        {
+          "bending_moment_nm": 2.1730963286918126,
+          "downstream_link_moment_nm": [
+            0.04564857721778311,
+            -0.08350989297644469,
+            -0.60494085201405
+          ],
+          "extreme_root_normal_stress_pa": 172289.22388534257,
+          "forearm_self_moment_nm": [
+            -1.6434171810012317e-17,
+            3.00648128081413e-17,
+            -0.12038633983574228
+          ],
+          "index": 4,
+          "jacobian_elbow_holding_nm": 2.116733370407036,
+          "maximum_signed_corner_pa": 147710.38455096752,
+          "minimum_signed_corner_pa": -172289.22388534257,
+          "payload_moment_nm": [
+            0.22313716908954487,
+            -0.4082090230508983,
+            -1.3914061785572436
+          ],
+          "projected_elbow_holding_nm": 2.1167333704070357,
+          "root_force_local_n": [
+            -11.01132002180001,
+            -6.019060429482765,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.268785746307328,
+            -0.49171891602734297,
+            -2.1167333704070357
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.68621753537274e-07,
+            2.145527556412882e-07
+          ],
+          "tip_transverse_deflection_m": 5.154020109018007e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.2687857463073282,
+            -0.49171891602734297,
+            -2.116733370407036
+          ]
+        },
+        {
+          "bending_moment_nm": 2.1655562314152443,
+          "downstream_link_moment_nm": [
+            0.038731404372591594,
+            -0.07378313656390534,
+            -0.5978494521254909
+          ],
+          "extreme_root_normal_stress_pa": 168763.07822864986,
+          "forearm_self_moment_nm": [
+            1.4693830360668777e-19,
+            -2.799167522351165e-19,
+            -0.11665810426994791
+          ],
+          "index": 5,
+          "jacobian_elbow_holding_nm": 2.1207978983659217,
+          "maximum_signed_corner_pa": 143961.33182260615,
+          "minimum_signed_corner_pa": -168763.07822864986,
+          "payload_moment_nm": [
+            0.19119407849416326,
+            -0.36422378770566033,
+            -1.4062903419704829
+          ],
+          "projected_elbow_holding_nm": 2.1207978983659217,
+          "root_force_local_n": [
+            -11.11118238990758,
+            -5.832656596651882,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.22992548286675485,
+            -0.43800692426956567,
+            -2.1207978983659217
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.717920460839775e-07,
+            1.911164885647284e-07
+          ],
+          "tip_transverse_deflection_m": 5.09031675781987e-07,
+          "verification_error_nm": 1.1102230246251565e-16,
+          "virtual_work_moment_nm": [
+            0.22992548286675496,
+            -0.43800692426956567,
+            -2.1207978983659217
+          ]
+        },
+        {
+          "bending_moment_nm": 2.160430504910845,
+          "downstream_link_moment_nm": [
+            0.03148441996175544,
+            -0.06212283580213632,
+            -0.592248151983143
+          ],
+          "extreme_root_normal_stress_pa": 164597.13769684895,
+          "forearm_self_moment_nm": [
+            -7.370030740651548e-20,
+            1.4542024598653766e-19,
+            -0.11346464491239679
+          ],
+          "index": 6,
+          "jacobian_elbow_holding_nm": 2.127956000733345,
+          "maximum_signed_corner_pa": 139611.5474812765,
+          "minimum_signed_corner_pa": -164597.13769684895,
+          "payload_moment_nm": [
+            0.15764654972928638,
+            -0.31105704775574766,
+            -1.4222432038378054
+          ],
+          "projected_elbow_holding_nm": 2.127956000733345,
+          "root_force_local_n": [
+            -11.193544416576453,
+            -5.672990434540602,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.18913096969104182,
+            -0.373179883557884,
+            -2.127956000733345
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.7544145551737684e-07,
+            1.6283036864660054e-07
+          ],
+          "tip_transverse_deflection_m": 5.025517949207521e-07,
+          "verification_error_nm": 1.1102230246251565e-16,
+          "virtual_work_moment_nm": [
+            0.1891309696910417,
+            -0.37317988355788395,
+            -2.127956000733345
+          ]
+        },
+        {
+          "bending_moment_nm": 2.1598070010351837,
+          "downstream_link_moment_nm": [
+            0.024710301393506787,
+            -0.04990585606177909,
+            -0.5893066475999533
+          ],
+          "extreme_root_normal_stress_pa": 160324.70622833163,
+          "forearm_self_moment_nm": [
+            3.0286873164214746e-18,
+            -6.116851059905895e-18,
+            -0.1113710769712654
+          ],
+          "index": 7,
+          "jacobian_elbow_holding_nm": 2.1381864147776866,
+          "maximum_signed_corner_pa": 135222.06810376645,
+          "minimum_signed_corner_pa": -160324.70622833163,
+          "payload_moment_nm": [
+            0.12622580368969324,
+            -0.25493039076712887,
+            -1.4375086902064682
+          ],
+          "projected_elbow_holding_nm": 2.1381864147776874,
+          "root_force_local_n": [
+            -11.245981879805214,
+            -5.568316499207976,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.15093610508320005,
+            -0.304836246828908,
+            -2.138186414777687
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.792405254042203e-07,
+            1.3300984494331152e-07
+          ],
+          "tip_transverse_deflection_m": 4.973561098866252e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.1509361050832001,
+            -0.304836246828908,
+            -2.138186414777687
+          ]
+        },
+        {
+          "bending_moment_nm": 2.1636855739767302,
+          "downstream_link_moment_nm": [
+            0.018985525316543444,
+            -0.03873819438627213,
+            -0.589020618634221
+          ],
+          "extreme_root_normal_stress_pa": 156518.1717118973,
+          "forearm_self_moment_nm": [
+            -5.681268119488823e-18,
+            1.1592097932708531e-17,
+            -0.11045790918223182
+          ],
+          "index": 8,
+          "jacobian_elbow_holding_nm": 2.1501057295022745,
+          "maximum_signed_corner_pa": 131365.33027011302,
+          "minimum_signed_corner_pa": -156518.1717118973,
+          "payload_moment_nm": [
+            0.09963509957030992,
+            -0.20329613168443786,
+            -1.4506272016858222
+          ],
+          "projected_elbow_holding_nm": 2.150105729502275,
+          "root_force_local_n": [
+            -11.268472965919361,
+            -5.52266005586109,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.11862062488685335,
+            -0.24203432607071,
+            -2.150105729502275
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.827916997492525e-07,
+            1.0560734990183963e-07
+          ],
+          "tip_transverse_deflection_m": 4.942071809474868e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.11862062488685354,
+            -0.24203432607071,
+            -2.150105729502275
+          ]
+        },
+        {
+          "bending_moment_nm": 2.1698553356382817,
+          "downstream_link_moment_nm": [
+            0.014678764681909914,
+            -0.029978753974242683,
+            -0.5903514096855395
+          ],
+          "extreme_root_normal_stress_pa": 153608.6514870139,
+          "forearm_self_moment_nm": [
+            5.146575281184583e-18,
+            -1.0510960391285215e-17,
+            -0.11037439390437173
+          ],
+          "index": 9,
+          "jacobian_elbow_holding_nm": 2.161293054773042,
+          "maximum_signed_corner_pa": 128451.24422271007,
+          "minimum_signed_corner_pa": -153608.6514870139,
+          "payload_moment_nm": [
+            0.07961265981241807,
+            -0.16259463200557395,
+            -1.4605672511831311
+          ],
+          "projected_elbow_holding_nm": 2.1612930547730427,
+          "root_force_local_n": [
+            -11.270518454408123,
+            -5.5184844699523286,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.09429142449432798,
+            -0.19257338597981663,
+            -2.1612930547730422
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.856811970152359e-07,
+            8.402595319893195e-08
+          ],
+          "tip_transverse_deflection_m": 4.928961208461085e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.09429142449432804,
+            -0.19257338597981666,
+            -2.1612930547730422
+          ]
+        },
+        {
+          "bending_moment_nm": 2.175309824760274,
+          "downstream_link_moment_nm": [
+            0.01196847139447359,
+            -0.024379433032364006,
+            -0.5919200922942994
+          ],
+          "extreme_root_normal_stress_pa": 151787.97942099816,
+          "forearm_self_moment_nm": [
+            -4.123446545327971e-19,
+            8.399342372224258e-19,
+            -0.11060804752088921
+          ],
+          "index": 10,
+          "jacobian_elbow_holding_nm": 2.169353496643696,
+          "maximum_signed_corner_pa": 126643.35689146307,
+          "minimum_signed_corner_pa": -151787.97942099816,
+          "payload_moment_nm": [
+            0.0670052230930256,
+            -0.1364877180530602,
+            -1.4668253568285077
+          ],
+          "projected_elbow_holding_nm": 2.169353496643696,
+          "root_force_local_n": [
+            -11.264790893231728,
+            -5.530166652825445,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.07897369448749919,
+            -0.1608671510854242,
+            -2.1693534966436965
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.875945834863886e-07,
+            7.019150460264572e-08
+          ],
+          "tip_transverse_deflection_m": 4.92620873658078e-07,
+          "verification_error_nm": 1.6653345369377348e-16,
+          "virtual_work_moment_nm": [
+            0.07897369448749902,
+            -0.16086715108542418,
+            -2.1693534966436965
+          ]
+        },
+        {
+          "bending_moment_nm": 2.1781353124642338,
+          "downstream_link_moment_nm": [
+            0.010764151827564867,
+            -0.021882895603529424,
+            -0.5928026048200823
+          ],
+          "extreme_root_normal_stress_pa": 150986.83178454675,
+          "forearm_self_moment_nm": [
+            4.001745908877131e-18,
+            -8.135317055967223e-18,
+            -0.11078460100422563
+          ],
+          "index": 11,
+          "jacobian_elbow_holding_nm": 2.173188920286837,
+          "maximum_signed_corner_pa": 125851.8919210935,
+          "minimum_signed_corner_pa": -150986.83178454675,
+          "payload_moment_nm": [
+            0.061401414201381115,
+            -0.12482550956194184,
+            -1.469601714462529
+          ],
+          "projected_elbow_holding_nm": 2.1731889202868375,
+          "root_force_local_n": [
+            -11.260453058827057,
+            -5.538993950728907,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.07216556602894598,
+            -0.1467084051654713,
+            -2.173188920286837
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.884675485126871e-07,
+            6.401358902011437e-08
+          ],
+          "tip_transverse_deflection_m": 4.926441774031542e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.07216556602894597,
+            -0.14670840516547132,
+            -2.173188920286837
+          ]
+        },
+        {
+          "bending_moment_nm": 2.178631602778065,
+          "downstream_link_moment_nm": [
+            0.010562949946282856,
+            -0.0214657100020143,
+            -0.592961211937546
+          ],
+          "extreme_root_normal_stress_pa": 150853.6202381928,
+          "forearm_self_moment_nm": [
+            -2.4514387094606082e-18,
+            4.981740204450315e-18,
+            -0.11081848076463022
+          ],
+          "index": 12,
+          "jacobian_elbow_holding_nm": 2.173844822904991,
+          "maximum_signed_corner_pa": 125720.54062472266,
+          "minimum_signed_corner_pa": -150853.6202381928,
+          "payload_moment_nm": [
+            0.060465102374029515,
+            -0.12287536714682336,
+            -1.4700651302028154
+          ],
+          "projected_elbow_holding_nm": 2.1738448229049916,
+          "root_force_local_n": [
+            -11.259619666834615,
+            -5.5406878665460155,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.07102805232031237,
+            -0.14434107714883765,
+            -2.1738448229049916
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.886147215470337e-07,
+            6.298064777478037e-08
+          ],
+          "tip_transverse_deflection_m": 4.926569882855781e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.0710280523203124,
+            -0.14434107714883768,
+            -2.173844822904992
+          ]
+        }
+      ],
+      "payload_kg": 0.5,
+      "role": "candidate",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "knots": [
+        {
+          "bending_moment_nm": 2.3322312920095913,
+          "downstream_link_moment_nm": [
+            0.05713752835729406,
+            -0.096806275556314,
+            -0.6192409497358484
+          ],
+          "extreme_root_normal_stress_pa": 189035.98602481387,
+          "forearm_self_moment_nm": [
+            3.3056858462403688e-18,
+            -5.600717149202696e-18,
+            -0.12757713167588444
+          ],
+          "index": 0,
+          "jacobian_elbow_holding_nm": 2.250725978783948,
+          "maximum_signed_corner_pa": 163970.5899999805,
+          "minimum_signed_corner_pa": -189035.98602481387,
+          "payload_moment_nm": [
+            0.30359375138874317,
+            -0.5143691230452379,
+            -1.5039078973722155
+          ],
+          "projected_elbow_holding_nm": 2.2507259787839478,
+          "root_force_local_n": [
+            -11.229297419125363,
+            -6.627817215677568,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.36073127974603725,
+            -0.6111753986015519,
+            -2.250725978783948
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.954632416226822e-07,
+            2.666754555825019e-07
+          ],
+          "tip_transverse_deflection_m": 5.626718603319268e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.36073127974603736,
+            -0.6111753986015518,
+            -2.250725978783948
+          ]
+        },
+        {
+          "bending_moment_nm": 2.331859996961802,
+          "downstream_link_moment_nm": [
+            0.05684689801379605,
+            -0.09651111399280832,
+            -0.6188505501972142
+          ],
+          "extreme_root_normal_stress_pa": 188922.55789780818,
+          "forearm_self_moment_nm": [
+            -7.096994804403087e-18,
+            1.2048834650711962e-17,
+            -0.127383607352353
+          ],
+          "index": 1,
+          "jacobian_elbow_holding_nm": 2.2508110758622615,
+          "maximum_signed_corner_pa": 163843.92976507594,
+          "minimum_signed_corner_pa": -188922.55789780818,
+          "payload_moment_nm": [
+            0.3021266148172313,
+            -0.512931702197905,
+            -1.5045769183126938
+          ],
+          "projected_elbow_holding_nm": 2.250811075862261,
+          "root_force_local_n": [
+            -11.23522540346405,
+            -6.6177633460984,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.35897351283102735,
+            -0.6094428161907133,
+            -2.250811075862261
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.95600485898027e-07,
+            2.659194742311553e-07
+          ],
+          "tip_transverse_deflection_m": 5.624348925855637e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3589735128310272,
+            -0.6094428161907133,
+            -2.250811075862261
+          ]
+        },
+        {
+          "bending_moment_nm": 2.329652519103679,
+          "downstream_link_moment_nm": [
+            0.055122099303395455,
+            -0.09471710154724809,
+            -0.6165596586904145
+          ],
+          "extreme_root_normal_stress_pa": 188232.09409963028,
+          "forearm_self_moment_nm": [
+            -4.890096489928955e-18,
+            8.402723620214355e-18,
+            -0.1262458519878042
+          ],
+          "index": 2,
+          "jacobian_elbow_holding_nm": 2.251355798634248,
+          "maximum_signed_corner_pa": 163076.21822029838,
+          "minimum_signed_corner_pa": -188232.09409963028,
+          "payload_moment_nm": [
+            0.2934155320699546,
+            -0.5041801581910687,
+            -1.508550287956029
+          ],
+          "projected_elbow_holding_nm": 2.2513557986342474,
+          "root_force_local_n": [
+            -11.269832393940689,
+            -6.5586553030398385,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.34853763137335003,
+            -0.5988972597383168,
+            -2.251355798634248
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.964186475624023e-07,
+            2.6131810925843445e-07
+          ],
+          "tip_transverse_deflection_m": 5.609978858017984e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.34853763137335014,
+            -0.5988972597383168,
+            -2.251355798634248
+          ]
+        },
+        {
+          "bending_moment_nm": 2.324832588194525,
+          "downstream_link_moment_nm": [
+            0.05134058182405575,
+            -0.09052418510546549,
+            -0.6117084243823416
+          ],
+          "extreme_root_normal_stress_pa": 186613.43664599935,
+          "forearm_self_moment_nm": [
+            -8.558849360470254e-18,
+            1.509104175040685e-17,
+            -0.12382138905974062
+          ],
+          "index": 3,
+          "jacobian_elbow_holding_nm": 2.252817464302261,
+          "maximum_signed_corner_pa": 161296.03189216522,
+          "minimum_signed_corner_pa": -186613.43664599935,
+          "payload_moment_nm": [
+            0.274293094775978,
+            -0.48363610232826376,
+            -1.5172876508601791
+          ],
+          "projected_elbow_holding_nm": 2.252817464302261,
+          "root_force_local_n": [
+            -11.342197329717694,
+            -6.432700933927545,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.32563367660003373,
+            -0.5741602874337293,
+            -2.2528174643022614
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -4.982385135636147e-07,
+            2.505245737624839e-07
+          ],
+          "tip_transverse_deflection_m": 5.57677486058882e-07,
+          "verification_error_nm": 1.1102230246251565e-16,
+          "virtual_work_moment_nm": [
+            0.3256336766000336,
+            -0.5741602874337293,
+            -2.2528174643022614
+          ]
+        },
+        {
+          "bending_moment_nm": 2.3178796580129166,
+          "downstream_link_moment_nm": [
+            0.04564857721778311,
+            -0.08350989297644469,
+            -0.60494085201405
+          ],
+          "extreme_root_normal_stress_pa": 183900.16057876727,
+          "forearm_self_moment_nm": [
+            -1.6434171810012317e-17,
+            3.00648128081413e-17,
+            -0.12038633983574228
+          ],
+          "index": 4,
+          "jacobian_elbow_holding_nm": 2.2558739882627603,
+          "maximum_signed_corner_pa": 158360.94424382332,
+          "minimum_signed_corner_pa": -183900.16057876727,
+          "payload_moment_nm": [
+            0.24545088599849937,
+            -0.4490299253559881,
+            -1.5305467964129682
+          ],
+          "projected_elbow_holding_nm": 2.255873988262761,
+          "root_force_local_n": [
+            -11.441568918054898,
+            -6.254245139503853,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.29109946321628244,
+            -0.5325398183324328,
+            -2.2558739882627608
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.010672954932552e-07,
+            2.3236422636541592e-07
+          ],
+          "tip_transverse_deflection_m": 5.523237893729758e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.29109946321628266,
+            -0.5325398183324327,
+            -2.2558739882627603
+          ]
+        },
+        {
+          "bending_moment_nm": 2.3106568189379204,
+          "downstream_link_moment_nm": [
+            0.038731404372591594,
+            -0.07378313656390534,
+            -0.5978494521254909
+          ],
+          "extreme_root_normal_stress_pa": 180148.45598158566,
+          "forearm_self_moment_nm": [
+            1.4693830360668777e-19,
+            -2.799167522351165e-19,
+            -0.11665810426994791
+          ],
+          "index": 5,
+          "jacobian_elbow_holding_nm": 2.26142693256297,
+          "maximum_signed_corner_pa": 154377.62285430712,
+          "minimum_signed_corner_pa": -180148.45598158566,
+          "payload_moment_nm": [
+            0.21031348634357958,
+            -0.40064616647622636,
+            -1.5469193761675313
+          ],
+          "projected_elbow_holding_nm": 2.26142693256297,
+          "root_force_local_n": [
+            -11.545333241020796,
+            -6.060557888956074,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.24904489071617117,
+            -0.4744293030401317,
+            -2.26142693256297
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.047053508150828e-07,
+            2.0700874220298617e-07
+          ],
+          "tip_transverse_deflection_m": 5.455090379543112e-07,
+          "verification_error_nm": 1.3877787807814457e-16,
+          "virtual_work_moment_nm": [
+            0.2490448907161713,
+            -0.47442930304013164,
+            -2.26142693256297
+          ]
+        },
+        {
+          "bending_moment_nm": 2.305897987188849,
+          "downstream_link_moment_nm": [
+            0.03148441996175544,
+            -0.06212283580213632,
+            -0.592248151983143
+          ],
+          "extreme_root_normal_stress_pa": 175696.2117809244,
+          "forearm_self_moment_nm": [
+            -7.370030740651548e-20,
+            1.4542024598653766e-19,
+            -0.11346464491239679
+          ],
+          "index": 6,
+          "jacobian_elbow_holding_nm": 2.2701803211171256,
+          "maximum_signed_corner_pa": 149734.35145502514,
+          "minimum_signed_corner_pa": -175696.2117809244,
+          "payload_moment_nm": [
+            0.17341120470221502,
+            -0.34216275253132244,
+            -1.564467524221586
+          ],
+          "projected_elbow_holding_nm": 2.2701803211171256,
+          "root_force_local_n": [
+            -11.63091342600288,
+            -5.894653038850837,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.20489562466397046,
+            -0.40428558833345873,
+            -2.2701803211171256
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.088368014728004e-07,
+            1.764027866647693e-07
+          ],
+          "tip_transverse_deflection_m": 5.385469651536124e-07,
+          "verification_error_nm": 3.0531133177191805e-16,
+          "virtual_work_moment_nm": [
+            0.20489562466397016,
+            -0.4042855883334588,
+            -2.2701803211171256
+          ]
+        },
+        {
+          "bending_moment_nm": 2.3057222738907295,
+          "downstream_link_moment_nm": [
+            0.024710301393506787,
+            -0.04990585606177909,
+            -0.5893066475999533
+          ],
+          "extreme_root_normal_stress_pa": 171110.76511256848,
+          "forearm_self_moment_nm": [
+            3.0286873164214746e-18,
+            -6.116851059905895e-18,
+            -0.1113710769712654
+          ],
+          "index": 7,
+          "jacobian_elbow_holding_nm": 2.2819372837983334,
+          "maximum_signed_corner_pa": 145027.2834265776,
+          "minimum_signed_corner_pa": -171110.76511256848,
+          "payload_moment_nm": [
+            0.1388483840586626,
+            -0.28042342984384183,
+            -1.5812595592271155
+          ],
+          "projected_elbow_holding_nm": 2.2819372837983347,
+          "root_force_local_n": [
+            -11.68539979532391,
+            -5.7858891447254095,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.1635586854521694,
+            -0.33032928590562094,
+            -2.2819372837983343
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.130739896428221e-07,
+            1.4413327665460176e-07
+          ],
+          "tip_transverse_deflection_m": 5.329346304071398e-07,
+          "verification_error_nm": 1.3322676295501878e-15,
+          "virtual_work_moment_nm": [
+            0.16355868545216934,
+            -0.3303292859056209,
+            -2.281937283798334
+          ]
+        },
+        {
+          "bending_moment_nm": 2.3101153756852955,
+          "downstream_link_moment_nm": [
+            0.018985525316543444,
+            -0.03873819438627213,
+            -0.589020618634221
+          ],
+          "extreme_root_normal_stress_pa": 167009.70464535514,
+          "forearm_self_moment_nm": [
+            -5.681268119488823e-18,
+            1.1592097932708531e-17,
+            -0.11045790918223182
+          ],
+          "index": 8,
+          "jacobian_elbow_holding_nm": 2.2951684496708564,
+          "maximum_signed_corner_pa": 140874.05803156816,
+          "minimum_signed_corner_pa": -167009.70464535514,
+          "payload_moment_nm": [
+            0.10959860952734092,
+            -0.22362574485288167,
+            -1.5956899218544045
+          ],
+          "projected_elbow_holding_nm": 2.2951684496708578,
+          "root_force_local_n": [
+            -11.708769682976566,
+            -5.738448752286313,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.12858413484388437,
+            -0.2623639392391538,
+            -2.2951684496708573
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.169803481188335e-07,
+            1.1447781305515972e-07
+          ],
+          "tip_transverse_deflection_m": 5.295033994441984e-07,
+          "verification_error_nm": 1.3322676295501878e-15,
+          "virtual_work_moment_nm": [
+            0.1285841348438843,
+            -0.2623639392391538,
+            -2.2951684496708573
+          ]
+        },
+        {
+          "bending_moment_nm": 2.316780992165958,
+          "downstream_link_moment_nm": [
+            0.014678764681909914,
+            -0.029978753974242683,
+            -0.5903514096855395
+          ],
+          "extreme_root_normal_stress_pa": 163864.97818561218,
+          "forearm_self_moment_nm": [
+            5.146575281184583e-18,
+            -1.0510960391285215e-17,
+            -0.11037439390437173
+          ],
+          "index": 9,
+          "jacobian_elbow_holding_nm": 2.3073497798913554,
+          "maximum_signed_corner_pa": 137724.58734743414,
+          "minimum_signed_corner_pa": -163864.97818561218,
+          "payload_moment_nm": [
+            0.08757392579365988,
+            -0.17885409520613135,
+            -1.6066239763014445
+          ],
+          "projected_elbow_holding_nm": 2.307349779891356,
+          "root_force_local_n": [
+            -11.710895095503759,
+            -5.734110012348342,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.1022526904755698,
+            -0.20883284918037404,
+            -2.307349779891356
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.201243343552153e-07,
+            9.112047919990794e-08
+          ],
+          "tip_transverse_deflection_m": 5.280457034368111e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.10225269047556962,
+            -0.208832849180374,
+            -2.3073497798913554
+          ]
+        },
+        {
+          "bending_moment_nm": 2.322601711524664,
+          "downstream_link_moment_nm": [
+            0.01196847139447359,
+            -0.024379433032364006,
+            -0.5919200922942994
+          ],
+          "extreme_root_normal_stress_pa": 161892.44002593454,
+          "forearm_self_moment_nm": [
+            -4.123446545327971e-19,
+            8.399342372224258e-19,
+            -0.11060804752088921
+          ],
+          "index": 10,
+          "jacobian_elbow_holding_nm": 2.3160360323265468,
+          "maximum_signed_corner_pa": 135765.33346463396,
+          "minimum_signed_corner_pa": -161892.44002593454,
+          "payload_moment_nm": [
+            0.07370574540232817,
+            -0.15013648985836625,
+            -1.6135078925113588
+          ],
+          "projected_elbow_holding_nm": 2.3160360323265476,
+          "root_force_local_n": [
+            -11.70494373946267,
+            -5.7462486569605655,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.08567421679680176,
+            -0.17451592289073026,
+            -2.3160360323265476
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.221910564599401e-07,
+            7.61469021000743e-08
+          ],
+          "tip_transverse_deflection_m": 5.277137956754462e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.08567421679680187,
+            -0.17451592289073026,
+            -2.316036032326547
+          ]
+        },
+        {
+          "bending_moment_nm": 2.3256039147672616,
+          "downstream_link_moment_nm": [
+            0.010764151827564867,
+            -0.021882895603529424,
+            -0.5928026048200823
+          ],
+          "extreme_root_normal_stress_pa": 161023.26183273402,
+          "forearm_self_moment_nm": [
+            4.001745908877131e-18,
+            -8.135317055967223e-18,
+            -0.11078460100422563
+          ],
+          "index": 11,
+          "jacobian_elbow_holding_nm": 2.3201490917330903,
+          "maximum_signed_corner_pa": 134906.21627148308,
+          "minimum_signed_corner_pa": -161023.26183273402,
+          "payload_moment_nm": [
+            0.06754155562151923,
+            -0.13730806051813604,
+            -1.6165618859087822
+          ],
+          "projected_elbow_holding_nm": 2.3201490917330903,
+          "root_force_local_n": [
+            -11.700436411440428,
+            -5.755420866752189,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.0783057074490841,
+            -0.15919095612166548,
+            -2.3201490917330903
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.231302937357321e-07,
+            6.946012690546052e-08
+          ],
+          "tip_transverse_deflection_m": 5.277215302162269e-07,
+          "verification_error_nm": 5.551115123125783e-17,
+          "virtual_work_moment_nm": [
+            0.07830570744908405,
+            -0.1591909561216655,
+            -2.3201490917330903
+          ]
+        },
+        {
+          "bending_moment_nm": 2.326130573752672,
+          "downstream_link_moment_nm": [
+            0.010562949946282856,
+            -0.0214657100020143,
+            -0.592961211937546
+          ],
+          "extreme_root_normal_stress_pa": 160878.66461243585,
+          "forearm_self_moment_nm": [
+            -2.4514387094606082e-18,
+            4.981740204450315e-18,
+            -0.11081848076463022
+          ],
+          "index": 12,
+          "jacobian_elbow_holding_nm": 2.3208513359252727,
+          "maximum_signed_corner_pa": 134763.55198732193,
+          "minimum_signed_corner_pa": -160878.66461243585,
+          "payload_moment_nm": [
+            0.06651161261143247,
+            -0.1351629038615057,
+            -1.6170716432230972
+          ],
+          "projected_elbow_holding_nm": 2.3208513359252736,
+          "root_force_local_n": [
+            -11.699570456051028,
+            -5.757180969494137,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.07707456255771533,
+            -0.15662861386352,
+            -2.3208513359252736
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -5.232884224898528e-07,
+            6.83420946832658e-08
+          ],
+          "tip_transverse_deflection_m": 5.277323327384964e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.07707456255771516,
+            -0.15662861386352,
+            -2.3208513359252736
+          ]
+        }
+      ],
+      "payload_kg": 0.55,
+      "role": "candidate",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "knots": [
+        {
+          "bending_moment_nm": 2.421308787415335,
+          "downstream_link_moment_nm": [
+            0.06231303137844541,
+            -0.09355874226545663,
+            -0.7064795950912695
+          ],
+          "extreme_root_normal_stress_pa": 190231.9497679752,
+          "forearm_self_moment_nm": [
+            5.0009700457130325e-18,
+            -7.508613483149844e-18,
+            -0.1800230129775563
+          ],
+          "index": 0,
+          "jacobian_elbow_holding_nm": 2.3590649578309395,
+          "maximum_signed_corner_pa": 166036.85720562068,
+          "minimum_signed_corner_pa": -190231.9497679752,
+          "payload_moment_nm": [
+            0.30099381583786394,
+            -0.45192156787307275,
+            -1.4725623497621143
+          ],
+          "projected_elbow_holding_nm": 2.3590649578309395,
+          "root_force_local_n": [
+            -10.839401467934831,
+            -7.2193784080439904,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.36330684721630935,
+            -0.5454803101385294,
+            -2.35906495783094
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.543095491620349e-07,
+            3.079597958801574e-07
+          ],
+          "tip_transverse_deflection_m": 7.23159886887522e-07,
+          "verification_error_nm": 1.1102230246251565e-16,
+          "virtual_work_moment_nm": [
+            0.36330684721630924,
+            -0.5454803101385294,
+            -2.35906495783094
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4206651280172182,
+          "downstream_link_moment_nm": [
+            0.061997302048644745,
+            -0.09328611620500066,
+            -0.70596746545655
+          ],
+          "extreme_root_normal_stress_pa": 190114.7250059789,
+          "forearm_self_moment_nm": [
+            -1.181664670838097e-17,
+            1.7780274972716536e-17,
+            -0.17975348776265054
+          ],
+          "index": 1,
+          "jacobian_elbow_holding_nm": 2.3587448641111157,
+          "maximum_signed_corner_pa": 165903.58084075357,
+          "minimum_signed_corner_pa": -190114.7250059789,
+          "payload_moment_nm": [
+            0.2995451682935299,
+            -0.45071969996616246,
+            -1.4730239108919145
+          ],
+          "projected_elbow_holding_nm": 2.3587448641111144,
+          "root_force_local_n": [
+            -10.846592586020954,
+            -7.208569764833712,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3615424703421746,
+            -0.5440058161711631,
+            -2.358744864111115
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.543855082756735e-07,
+            3.071273462888948e-07
+          ],
+          "tip_transverse_deflection_m": 7.228745397921207e-07,
+          "verification_error_nm": 1.3322676295501878e-15,
+          "virtual_work_moment_nm": [
+            0.36154247034217457,
+            -0.5440058161711632,
+            -2.358744864111115
+          ]
+        },
+        {
+          "bending_moment_nm": 2.4168134697044525,
+          "downstream_link_moment_nm": [
+            0.060121024392848554,
+            -0.0916255291012259,
+            -0.7029408068402798
+          ],
+          "extreme_root_normal_stress_pa": 189401.18546128063,
+          "forearm_self_moment_nm": [
+            -1.0872865575171196e-17,
+            1.657044388768047e-17,
+            -0.17816217395410472
+          ],
+          "index": 2,
+          "jacobian_elbow_holding_nm": 2.3568519048880727,
+          "maximum_signed_corner_pa": 165095.97459770477,
+          "minimum_signed_corner_pa": -189401.18546128063,
+          "payload_moment_nm": [
+            0.29093169500484395,
+            -0.4433851677734579,
+            -1.4757489240936885
+          ],
+          "projected_elbow_holding_nm": 2.356851904888073,
+          "root_force_local_n": [
+            -10.888734466881981,
+            -7.1447540539430685,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3510527193976925,
+            -0.5350106968746837,
+            -2.356851904888073
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.548329683794192e-07,
+            3.0204900514444916e-07
+          ],
+          "tip_transverse_deflection_m": 7.211378633696562e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.35105271939769245,
+            -0.5350106968746837,
+            -2.3568519048880727
+          ]
+        },
+        {
+          "bending_moment_nm": 2.408213892168765,
+          "downstream_link_moment_nm": [
+            0.05599276140691452,
+            -0.08772282542798931,
+            -0.6963952559471724
+          ],
+          "extreme_root_normal_stress_pa": 187728.526995142,
+          "forearm_self_moment_nm": [
+            5.166765048182056e-19,
+            -8.094675400187361e-19,
+            -0.17472881636950136
+          ],
+          "index": 3,
+          "jacobian_elbow_holding_nm": 2.3527681740657296,
+          "maximum_signed_corner_pa": 163224.41175967187,
+          "minimum_signed_corner_pa": -187728.526995142,
+          "payload_moment_nm": [
+            0.27195264652591605,
+            -0.4260631898916597,
+            -1.481644101749056
+          ],
+          "projected_elbow_holding_nm": 2.35276817406573,
+          "root_force_local_n": [
+            -10.977843625490603,
+            -7.007067725937494,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.32794540793283056,
+            -0.513786015319649,
+            -2.35276817406573
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.557985374796998e-07,
+            2.900662653868035e-07
+          ],
+          "tip_transverse_deflection_m": 7.170844860098151e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.32794540793283056,
+            -0.513786015319649,
+            -2.35276817406573
+          ]
+        },
+        {
+          "bending_moment_nm": 2.395075724411518,
+          "downstream_link_moment_nm": [
+            0.04974400376394773,
+            -0.08113709950742107,
+            -0.6868612619178669
+          ],
+          "extreme_root_normal_stress_pa": 184924.48108084453,
+          "forearm_self_moment_nm": [
+            -6.077761028477417e-18,
+            9.913393857277294e-18,
+            -0.16974166791054923
+          ],
+          "index": 4,
+          "jacobian_elbow_holding_nm": 2.3469437585635773,
+          "maximum_signed_corner_pa": 160141.07617273327,
+          "minimum_signed_corner_pa": -184924.48108084453,
+          "payload_moment_nm": [
+            0.24315623521214333,
+            -0.3966104486860035,
+            -1.4903408287351612
+          ],
+          "projected_elbow_holding_nm": 2.3469437585635773,
+          "root_force_local_n": [
+            -11.10296539883385,
+            -6.807070451662581,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.2929002389760911,
+            -0.4777475481934246,
+            -2.3469437585635773
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.572363913047055e-07,
+            2.697201616434671e-07
+          ],
+          "tip_transverse_deflection_m": 7.104284901749155e-07,
+          "verification_error_nm": 0.0,
+          "virtual_work_moment_nm": [
+            0.2929002389760911,
+            -0.4777475481934246,
+            -2.3469437585635773
+          ]
+        },
+        {
+          "bending_moment_nm": 2.379432989101979,
+          "downstream_link_moment_nm": [
+            0.042104416175580604,
+            -0.07191168934459742,
+            -0.6760492400066495
+          ],
+          "extreme_root_normal_stress_pa": 181046.03046946827,
+          "forearm_self_moment_nm": [
+            4.747643210199999e-19,
+            -8.10867539944417e-19,
+            -0.16408809879751493
+          ],
+          "index": 5,
+          "jacobian_elbow_holding_nm": 2.340824660283621,
+          "maximum_signed_corner_pa": 155959.3793103494,
+          "minimum_signed_corner_pa": -181046.03046946827,
+          "payload_moment_nm": [
+            0.2078446465246587,
+            -0.3549855575835641,
+            -1.5006873214794578
+          ],
+          "projected_elbow_holding_nm": 2.3408246602836225,
+          "root_force_local_n": [
+            -11.238819719285253,
+            -6.580348022635615,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.2499490627002393,
+            -0.4268972469281615,
+            -2.340824660283622
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.590253244226966e-07,
+            2.4101179562725295e-07
+          ],
+          "tip_transverse_deflection_m": 7.01712949760736e-07,
+          "verification_error_nm": 1.3322676295501878e-15,
+          "virtual_work_moment_nm": [
+            0.2499490627002392,
+            -0.42689724692816144,
+            -2.340824660283622
+          ]
+        },
+        {
+          "bending_moment_nm": 2.364667785428705,
+          "downstream_link_moment_nm": [
+            0.034069850856155146,
+            -0.06074340039105075,
+            -0.6661312648535453
+          ],
+          "extreme_root_normal_stress_pa": 176441.30200144232,
+          "forearm_self_moment_nm": [
+            -6.7363261044318885e-18,
+            1.2010247871462828e-17,
+            -0.15886669368272976
+          ],
+          "index": 6,
+          "jacobian_elbow_holding_nm": 2.336344690949537,
+          "maximum_signed_corner_pa": 151086.77629785697,
+          "minimum_signed_corner_pa": -176441.30200144232,
+          "payload_moment_nm": [
+            0.17059213553206548,
+            -0.3041500368152202,
+            -1.5113467324132621
+          ],
+          "projected_elbow_holding_nm": 2.3363446909495376,
+          "root_force_local_n": [
+            -11.358827515206247,
+            -6.370956463624046,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.2046619863882206,
+            -0.36489343720627093,
+            -2.336344690949537
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.610624853619736e-07,
+            2.0600653470244286e-07
+          ],
+          "tip_transverse_deflection_m": 6.924177221107634e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.20466198638822064,
+            -0.36489343720627093,
+            -2.336344690949537
+          ]
+        },
+        {
+          "bending_moment_nm": 2.353990826728547,
+          "downstream_link_moment_nm": [
+            0.026565660671039566,
+            -0.048943427927850405,
+            -0.658803641673138
+          ],
+          "extreme_root_normal_stress_pa": 171696.55345016829,
+          "forearm_self_moment_nm": [
+            5.4239547874881285e-18,
+            -9.992860464213563e-18,
+            -0.15492188082699476
+          ],
+          "index": 7,
+          "jacobian_elbow_holding_nm": 2.334929809347347,
+          "maximum_signed_corner_pa": 146147.17793240596,
+          "minimum_signed_corner_pa": -171696.55345016829,
+          "payload_moment_nm": [
+            0.13570339816376273,
+            -0.25001409036414535,
+            -1.5212042868472144
+          ],
+          "projected_elbow_holding_nm": 2.3349298093473476,
+          "root_force_local_n": [
+            -11.446120231957519,
+            -6.2127594848965675,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.1622690588348023,
+            -0.2989575182919958,
+            -2.334929809347347
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.632489444511713e-07,
+            1.6878133747240164e-07
+          ],
+          "tip_transverse_deflection_m": 6.843875380181652e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.16226905883480258,
+            -0.29895751829199574,
+            -2.334929809347347
+          ]
+        },
+        {
+          "bending_moment_nm": 2.348702390649945,
+          "downstream_link_moment_nm": [
+            0.020262274066610582,
+            -0.038085930807889544,
+            -0.654607578474842
+          ],
+          "extreme_root_normal_stress_pa": 167450.68978972107,
+          "forearm_self_moment_nm": [
+            1.9326034350889747e-18,
+            -3.632613025858691e-18,
+            -0.15253171330501195
+          ],
+          "index": 8,
+          "jacobian_elbow_holding_nm": 2.3366168763445723,
+          "maximum_signed_corner_pa": 141786.33777811573,
+          "minimum_signed_corner_pa": -167450.68978972107,
+          "payload_moment_nm": [
+            0.10633541397922215,
+            -0.19987308462649767,
+            -1.529477584564718
+          ],
+          "projected_elbow_holding_nm": 2.3366168763445723,
+          "root_force_local_n": [
+            -11.497629701199195,
+            -6.1169077184228975,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.12659768804583274,
+            -0.23795901543438722,
+            -2.336616876344572
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.654099257967484e-07,
+            1.343436389159612e-07
+          ],
+          "tip_transverse_deflection_m": 6.788361972272961e-07,
+          "verification_error_nm": 8.326672684688674e-17,
+          "virtual_work_moment_nm": [
+            0.12659768804583282,
+            -0.23795901543438722,
+            -2.336616876344572
+          ]
+        },
+        {
+          "bending_moment_nm": 2.3476901726094654,
+          "downstream_link_moment_nm": [
+            0.015563744626930357,
+            -0.02952899719974857,
+            -0.652924735311698
+          ],
+          "extreme_root_normal_stress_pa": 164192.60085916327,
+          "forearm_self_moment_nm": [
+            3.176374533137704e-18,
+            -6.0265159152046034e-18,
+            -0.15142259435484673
+          ],
+          "index": 9,
+          "jacobian_elbow_holding_nm": 2.3400147462650183,
+          "maximum_signed_corner_pa": 138475.67508490547,
+          "minimum_signed_corner_pa": -164192.60085916327,
+          "payload_moment_nm": [
+            0.0844124920074633,
+            -0.16015530322947746,
+            -1.5356674165984732
+          ],
+          "projected_elbow_holding_nm": 2.3400147462650174,
+          "root_force_local_n": [
+            -11.521182746867504,
+            -6.072429241652969,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.09997623663439366,
+            -0.18968430042922604,
+            -2.340014746265018
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.672721224295253e-07,
+            1.0708936208351844e-07
+          ],
+          "tip_transverse_deflection_m": 6.758107847933904e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.09997623663439392,
+            -0.18968430042922607,
+            -2.340014746265018
+          ]
+        },
+        {
+          "bending_moment_nm": 2.34855497187294,
+          "downstream_link_moment_nm": [
+            0.012632864228022405,
+            -0.02404187604776723,
+            -0.6525864459748116
+          ],
+          "extreme_root_normal_stress_pa": 162147.33838853452,
+          "forearm_self_moment_nm": [
+            -5.475641096754545e-18,
+            1.042081052673841e-17,
+            -0.15105935696766878
+          ],
+          "index": 10,
+          "jacobian_elbow_holding_nm": 2.343190959637851,
+          "maximum_signed_corner_pa": 136413.30127373288,
+          "minimum_signed_corner_pa": -162147.33838853452,
+          "payload_moment_nm": [
+            0.07072481171600571,
+            -0.134597912720864,
+            -1.53954515669537
+          ],
+          "projected_elbow_holding_nm": 2.34319095963785,
+          "root_force_local_n": [
+            -11.528848627431138,
+            -6.057862503175407,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.08335767594402811,
+            -0.15863978876863122,
+            -2.3431909596378504
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.68560135363174e-07,
+            8.956267725823487e-08
+          ],
+          "tip_transverse_deflection_m": 6.745325253495849e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.08335767594402821,
+            -0.15863978876863122,
+            -2.3431909596378504
+          ]
+        },
+        {
+          "bending_moment_nm": 2.349333888135956,
+          "downstream_link_moment_nm": [
+            0.011337945062060666,
+            -0.021591180753497627,
+            -0.6526226725455446
+          ],
+          "extreme_root_normal_stress_pa": 161245.57393555637,
+          "forearm_self_moment_nm": [
+            4.259019404811917e-18,
+            -8.11057535546347e-18,
+            -0.15098426684366717
+          ],
+          "index": 11,
+          "jacobian_elbow_holding_nm": 2.344870226852202,
+          "maximum_signed_corner_pa": 135508.00602728195,
+          "minimum_signed_corner_pa": -161245.57393555637,
+          "payload_moment_nm": [
+            0.06467447431997946,
+            -0.12316149509780056,
+            -1.5412632874629906
+          ],
+          "projected_elbow_holding_nm": 2.3448702268522017,
+          "root_force_local_n": [
+            -11.530430422906932,
+            -6.054851199170944,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.07601241938204012,
+            -0.1447526758512982,
+            -2.344870226852202
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.691624998768398e-07,
+            8.172248141633457e-08
+          ],
+          "tip_transverse_deflection_m": 6.741342709062229e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.07601241938203995,
+            -0.1447526758512982,
+            -2.3448702268522026
+          ]
+        },
+        {
+          "bending_moment_nm": 2.3494881545739266,
+          "downstream_link_moment_nm": [
+            0.011122078251866261,
+            -0.0211814067714498,
+            -0.6526400687063083
+          ],
+          "extreme_root_normal_stress_pa": 161095.51795786366,
+          "forearm_self_moment_nm": [
+            -6.226749824865237e-18,
+            1.185851402208875e-17,
+            -0.15097696111860617
+          ],
+          "index": 12,
+          "jacobian_elbow_holding_nm": 2.345167045107406,
+          "maximum_signed_corner_pa": 135357.6066485217,
+          "minimum_signed_corner_pa": -161095.51795786366,
+          "payload_moment_nm": [
+            0.06366569978377244,
+            -0.12124794071492954,
+            -1.5415500152824908
+          ],
+          "projected_elbow_holding_nm": 2.345167045107406,
+          "root_force_local_n": [
+            -11.53058426658519,
+            -6.054558221107263,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.0747877780356387,
+            -0.14242934748637934,
+            -2.3451670451074054
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.692649600742439e-07,
+            8.0410808536994e-08
+          ],
+          "tip_transverse_deflection_m": 6.740782483604944e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.07478777803563874,
+            -0.14242934748637934,
+            -2.345167045107406
+          ]
+        }
+      ],
+      "payload_kg": 0.5,
+      "role": "baseline",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "knots": [
+        {
+          "bending_moment_nm": 2.5749834727039542,
+          "downstream_link_moment_nm": [
+            0.06231303137844541,
+            -0.09355874226545663,
+            -0.7064795950912695
+          ],
+          "extreme_root_normal_stress_pa": 202611.0388678736,
+          "forearm_self_moment_nm": [
+            5.0009700457130325e-18,
+            -7.508613483149844e-18,
+            -0.1800230129775563
+          ],
+          "index": 0,
+          "jacobian_elbow_holding_nm": 2.506321192807151,
+          "maximum_signed_corner_pa": 177505.00663041766,
+          "minimum_signed_corner_pa": -202611.0388678736,
+          "payload_moment_nm": [
+            0.3310931974216504,
+            -0.4971137246603801,
+            -1.6198185847383257
+          ],
+          "projected_elbow_holding_nm": 2.5063211928071514,
+          "root_force_local_n": [
+            -11.247502442380254,
+            -7.491186346141733,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3934062288000958,
+            -0.5906724669258367,
+            -2.5063211928071514
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.977786209337723e-07,
+            3.334737642506543e-07
+          ],
+          "tip_transverse_deflection_m": 7.733690938198513e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3934062288000957,
+            -0.5906724669258367,
+            -2.5063211928071514
+          ]
+        },
+        {
+          "bending_moment_nm": 2.574351468516551,
+          "downstream_link_moment_nm": [
+            0.061997302048644745,
+            -0.09328611620500066,
+            -0.70596746545655
+          ],
+          "extreme_root_normal_stress_pa": 202488.1567325873,
+          "forearm_self_moment_nm": [
+            -1.181664670838097e-17,
+            1.7780274972716536e-17,
+            -0.17975348776265054
+          ],
+          "index": 1,
+          "jacobian_elbow_holding_nm": 2.506047255200307,
+          "maximum_signed_corner_pa": 177365.46855310103,
+          "minimum_signed_corner_pa": -202488.1567325873,
+          "payload_moment_nm": [
+            0.3294996851228829,
+            -0.4957916699627788,
+            -1.6203263019811063
+          ],
+          "projected_elbow_holding_nm": 2.506047255200307,
+          "root_force_local_n": [
+            -11.25496430440985,
+            -7.4799707599983405,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.39149698717152764,
+            -0.5890777861677794,
+            -2.506047255200307
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.978771257245432e-07,
+            3.325734612486621e-07
+          ],
+          "tip_transverse_deflection_m": 7.730702359659601e-07,
+          "verification_error_nm": 5.551115123125783e-17,
+          "virtual_work_moment_nm": [
+            0.3914969871715277,
+            -0.5890777861677794,
+            -2.506047255200307
+          ]
+        },
+        {
+          "bending_moment_nm": 2.570563964265575,
+          "downstream_link_moment_nm": [
+            0.060121024392848554,
+            -0.0916255291012259,
+            -0.7029408068402798
+          ],
+          "extreme_root_normal_stress_pa": 201739.47972959463,
+          "forearm_self_moment_nm": [
+            -1.0872865575171196e-17,
+            1.657044388768047e-17,
+            -0.17816217395410472
+          ],
+          "index": 2,
+          "jacobian_elbow_holding_nm": 2.5044267972974414,
+          "maximum_signed_corner_pa": 176519.18326218086,
+          "minimum_signed_corner_pa": -201739.47972959463,
+          "payload_moment_nm": [
+            0.32002486450532835,
+            -0.48772368455080367,
+            -1.6233238165030575
+          ],
+          "projected_elbow_holding_nm": 2.504426797297442,
+          "root_force_local_n": [
+            -11.29869281740137,
+            -7.41375240225709,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3801458888981769,
+            -0.5793492136520295,
+            -2.504426797297442
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.984576950805619e-07,
+            3.2708103714009103e-07
+          ],
+          "tip_transverse_deflection_m": 7.712490886048999e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.380145888898177,
+            -0.5793492136520295,
+            -2.504426797297442
+          ]
+        },
+        {
+          "bending_moment_nm": 2.5620765446399445,
+          "downstream_link_moment_nm": [
+            0.05599276140691452,
+            -0.08772282542798931,
+            -0.6963952559471724
+          ],
+          "extreme_root_normal_stress_pa": 199980.22006900157,
+          "forearm_self_moment_nm": [
+            5.166765048182056e-19,
+            -8.094675400187361e-19,
+            -0.17472881636950136
+          ],
+          "index": 3,
+          "jacobian_elbow_holding_nm": 2.500932584240635,
+          "maximum_signed_corner_pa": 174553.53052579865,
+          "minimum_signed_corner_pa": -199980.22006900157,
+          "payload_moment_nm": [
+            0.29914791117850764,
+            -0.46866950888082576,
+            -1.629808511923962
+          ],
+          "projected_elbow_holding_nm": 2.500932584240636,
+          "root_force_local_n": [
+            -11.391156915354916,
+            -7.2708822156415085,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.35514067258542215,
+            -0.5563923343088151,
+            -2.500932584240636
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -6.99710974658474e-07,
+            3.14120356900714e-07
+          ],
+          "tip_transverse_deflection_m": 7.669856887041267e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.35514067258542226,
+            -0.5563923343088151,
+            -2.5009325842406356
+          ]
+        },
+        {
+          "bending_moment_nm": 2.549042376485608,
+          "downstream_link_moment_nm": [
+            0.04974400376394773,
+            -0.08113709950742107,
+            -0.6868612619178669
+          ],
+          "extreme_root_normal_stress_pa": 197020.01118563546,
+          "forearm_self_moment_nm": [
+            -6.077761028477417e-18,
+            9.913393857277294e-18,
+            -0.16974166791054923
+          ],
+          "index": 4,
+          "jacobian_elbow_holding_nm": 2.4959778414370932,
+          "maximum_signed_corner_pa": 171303.51677779533,
+          "minimum_signed_corner_pa": -197020.01118563546,
+          "payload_moment_nm": [
+            0.26747185873335766,
+            -0.4362714935546039,
+            -1.6393749116086775
+          ],
+          "projected_elbow_holding_nm": 2.4959778414370937,
+          "root_force_local_n": [
+            -11.520989494712385,
+            -7.063355089948187,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.3172158624973054,
+            -0.5174085930620249,
+            -2.4959778414370937
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.015711366507957e-07,
+            2.9211145066914444e-07
+          ],
+          "tip_transverse_deflection_m": 7.599547087777808e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.3172158624973056,
+            -0.5174085930620249,
+            -2.4959778414370937
+          ]
+        },
+        {
+          "bending_moment_nm": 2.533448197773413,
+          "downstream_link_moment_nm": [
+            0.042104416175580604,
+            -0.07191168934459742,
+            -0.6760492400066495
+          ],
+          "extreme_root_normal_stress_pa": 192907.69987240335,
+          "forearm_self_moment_nm": [
+            4.747643210199999e-19,
+            -8.10867539944417e-19,
+            -0.16408809879751493
+          ],
+          "index": 5,
+          "jacobian_elbow_holding_nm": 2.490893392431567,
+          "maximum_signed_corner_pa": 166876.54206188914,
+          "minimum_signed_corner_pa": -192907.69987240335,
+          "payload_moment_nm": [
+            0.22862911117712456,
+            -0.39048411334192057,
+            -1.6507560536274035
+          ],
+          "projected_elbow_holding_nm": 2.490893392431568,
+          "root_force_local_n": [
+            -11.661958699110365,
+            -6.828096613567662,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.27073352735270517,
+            -0.462395802686518,
+            -2.490893392431568
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.038548364179638e-07,
+            2.6105308361179547e-07
+          ],
+          "tip_transverse_deflection_m": 7.507065626542675e-07,
+          "verification_error_nm": 8.881784197001252e-16,
+          "virtual_work_moment_nm": [
+            0.2707335273527054,
+            -0.46239580268651803,
+            -2.490893392431568
+          ]
+        },
+        {
+          "bending_moment_nm": 2.5186945727325734,
+          "downstream_link_moment_nm": [
+            0.034069850856155146,
+            -0.06074340039105075,
+            -0.6661312648535453
+          ],
+          "extreme_root_normal_stress_pa": 188003.80743369777,
+          "forearm_self_moment_nm": [
+            -6.7363261044318885e-18,
+            1.2010247871462828e-17,
+            -0.15886669368272976
+          ],
+          "index": 6,
+          "jacobian_elbow_holding_nm": 2.487479364190863,
+          "maximum_signed_corner_pa": 161694.68966367366,
+          "minimum_signed_corner_pa": -188003.80743369777,
+          "payload_moment_nm": [
+            0.18765134908527206,
+            -0.33456504049674224,
+            -1.6624814056545887
+          ],
+          "projected_elbow_holding_nm": 2.487479364190864,
+          "root_force_local_n": [
+            -11.786484760970792,
+            -6.610821510476095,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.2217211999414272,
+            -0.395308440887793,
+            -2.4874793641908637
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.063852205785125e-07,
+            2.2317782054239747e-07
+          ],
+          "tip_transverse_deflection_m": 7.408025509093556e-07,
+          "verification_error_nm": 1.3322676295501878e-15,
+          "virtual_work_moment_nm": [
+            0.22172119994142725,
+            -0.39530844088779304,
+            -2.4874793641908637
+          ]
+        },
+        {
+          "bending_moment_nm": 2.50806065977104,
+          "downstream_link_moment_nm": [
+            0.026565660671039566,
+            -0.048943427927850405,
+            -0.658803641673138
+          ],
+          "extreme_root_normal_stress_pa": 182929.98263816832,
+          "forearm_self_moment_nm": [
+            5.4239547874881285e-18,
+            -9.992860464213563e-18,
+            -0.15492188082699476
+          ],
+          "index": 7,
+          "jacobian_elbow_holding_nm": 2.4870502380320687,
+          "maximum_signed_corner_pa": 156418.67900323874,
+          "minimum_signed_corner_pa": -182929.98263816832,
+          "payload_moment_nm": [
+            0.149273737980139,
+            -0.27501549940055986,
+            -1.673324715531936
+          ],
+          "projected_elbow_holding_nm": 2.4870502380320687,
+          "root_force_local_n": [
+            -11.877064028448462,
+            -6.446668451852139,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.17583939865117856,
+            -0.32395892732841025,
+            -2.4870502380320687
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.090036117972747e-07,
+            1.828962902589013e-07
+          ],
+          "tip_transverse_deflection_m": 7.3221388578205e-07,
+          "verification_error_nm": 1.942890293094024e-16,
+          "virtual_work_moment_nm": [
+            0.17583939865117837,
+            -0.3239589273284103,
+            -2.4870502380320687
+          ]
+        },
+        {
+          "bending_moment_nm": 2.5028920026369597,
+          "downstream_link_moment_nm": [
+            0.020262274066610582,
+            -0.038085930807889544,
+            -0.654607578474842
+          ],
+          "extreme_root_normal_stress_pa": 178373.05388528155,
+          "forearm_self_moment_nm": [
+            1.9326034350889747e-18,
+            -3.632613025858691e-18,
+            -0.15253171330501195
+          ],
+          "index": 8,
+          "jacobian_elbow_holding_nm": 2.4895646348010443,
+          "maximum_signed_corner_pa": 151742.44491793658,
+          "minimum_signed_corner_pa": -178373.05388528155,
+          "payload_moment_nm": [
+            0.11696895537714437,
+            -0.21986039308914743,
+            -1.68242534302119
+          ],
+          "projected_elbow_holding_nm": 2.489564634801044,
+          "root_force_local_n": [
+            -11.930512817370552,
+            -6.3472078883968335,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.13723122944375496,
+            -0.257946323897037,
+            -2.489564634801044
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.115019106902637e-07,
+            1.4562779953541265e-07
+          ],
+          "tip_transverse_deflection_m": 7.262523149108871e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.137231229443755,
+            -0.257946323897037,
+            -2.489564634801044
+          ]
+        },
+        {
+          "bending_moment_nm": 2.5020513698349722,
+          "downstream_link_moment_nm": [
+            0.015563744626930357,
+            -0.02952899719974857,
+            -0.652924735311698
+          ],
+          "extreme_root_normal_stress_pa": 174865.69982400662,
+          "forearm_self_moment_nm": [
+            3.176374533137704e-18,
+            -6.0265159152046034e-18,
+            -0.15142259435484673
+          ],
+          "index": 9,
+          "jacobian_elbow_holding_nm": 2.4935814879248657,
+          "maximum_signed_corner_pa": 148180.5377039264,
+          "minimum_signed_corner_pa": -174865.69982400662,
+          "payload_moment_nm": [
+            0.09285374120820963,
+            -0.17617083355242524,
+            -1.6892341582583206
+          ],
+          "projected_elbow_holding_nm": 2.4935814879248652,
+          "root_force_local_n": [
+            -11.954952629795944,
+            -6.301054807197374,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.10841748583513999,
+            -0.20569983075217382,
+            -2.4935814879248657
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.135978915521358e-07,
+            1.1613119064725692e-07
+          ],
+          "tip_transverse_deflection_m": 7.229857566154421e-07,
+          "verification_error_nm": 4.440892098500626e-16,
+          "virtual_work_moment_nm": [
+            0.10841748583513988,
+            -0.20569983075217385,
+            -2.4935814879248657
+          ]
+        },
+        {
+          "bending_moment_nm": 2.5030688744615777,
+          "downstream_link_moment_nm": [
+            0.012632864228022405,
+            -0.02404187604776723,
+            -0.6525864459748116
+          ],
+          "extreme_root_normal_stress_pa": 172659.10764322605,
+          "forearm_self_moment_nm": [
+            -5.475641096754545e-18,
+            1.042081052673841e-17,
+            -0.15105935696766878
+          ],
+          "index": 10,
+          "jacobian_elbow_holding_nm": 2.497145475307388,
+          "maximum_signed_corner_pa": 145956.18994456256,
+          "minimum_signed_corner_pa": -172659.10764322605,
+          "payload_moment_nm": [
+            0.07779729288760628,
+            -0.1480577039929504,
+            -1.693499672364907
+          ],
+          "projected_elbow_holding_nm": 2.4971454753073865,
+          "root_force_local_n": [
+            -11.96290712900123,
+            -6.285939634363472,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.09043015711562868,
+            -0.17209958004071763,
+            -2.4971454753073874
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.150232880923774e-07,
+            9.716162170352304e-08
+          ],
+          "tip_transverse_deflection_m": 7.215945421401783e-07,
+          "verification_error_nm": 1.3322676295501878e-15,
+          "virtual_work_moment_nm": [
+            0.09043015711562874,
+            -0.17209958004071765,
+            -2.4971454753073874
+          ]
+        },
+        {
+          "bending_moment_nm": 2.5039277946445426,
+          "downstream_link_moment_nm": [
+            0.011337945062060666,
+            -0.021591180753497627,
+            -0.6526226725455446
+          ],
+          "extreme_root_normal_stress_pa": 171684.97325202296,
+          "forearm_self_moment_nm": [
+            4.259019404811917e-18,
+            -8.11057535546347e-18,
+            -0.15098426684366717
+          ],
+          "index": 11,
+          "jacobian_elbow_holding_nm": 2.4989965555985014,
+          "maximum_signed_corner_pa": 144978.39182632384,
+          "minimum_signed_corner_pa": -171684.97325202296,
+          "payload_moment_nm": [
+            0.0711419217519774,
+            -0.1354776446075806,
+            -1.6953896162092899
+          ],
+          "projected_elbow_holding_nm": 2.4989965555985014,
+          "root_force_local_n": [
+            -11.964548478713198,
+            -6.282814955455219,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.08247986681403807,
+            -0.15706882536107825,
+            -2.4989965555985014
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.156841742922987e-07,
+            8.867576427286541e-08
+          ],
+          "tip_transverse_deflection_m": 7.211568681651907e-07,
+          "verification_error_nm": 0.0,
+          "virtual_work_moment_nm": [
+            0.08247986681403807,
+            -0.15706882536107825,
+            -2.4989965555985014
+          ]
+        },
+        {
+          "bending_moment_nm": 2.5040961793572802,
+          "downstream_link_moment_nm": [
+            0.011122078251866261,
+            -0.0211814067714498,
+            -0.6526400687063083
+          ],
+          "extreme_root_normal_stress_pa": 171522.79917523134,
+          "forearm_self_moment_nm": [
+            -6.226749824865237e-18,
+            1.185851402208875e-17,
+            -0.15097696111860617
+          ],
+          "index": 12,
+          "jacobian_elbow_holding_nm": 2.4993220466356547,
+          "maximum_signed_corner_pa": 144815.86141949342,
+          "minimum_signed_corner_pa": -171522.79917523134,
+          "payload_moment_nm": [
+            0.07003226976214968,
+            -0.1333727347864225,
+            -1.6957050168107402
+          ],
+          "projected_elbow_holding_nm": 2.4993220466356547,
+          "root_force_local_n": [
+            -11.964708114570595,
+            -6.282510946834765,
+            0.0
+          ],
+          "root_moment_local_nm": [
+            0.08115434801401594,
+            -0.15455414155787228,
+            -2.4993220466356547
+          ],
+          "solved": true,
+          "tip_transverse_deflection_local_m": [
+            0.0,
+            -7.157962577838683e-07,
+            8.725605856333802e-08
+          ],
+          "tip_transverse_deflection_m": 7.21094933010487e-07,
+          "verification_error_nm": 1.6653345369377348e-16,
+          "virtual_work_moment_nm": [
+            0.08115434801401578,
+            -0.1545541415578723,
+            -2.4993220466356547
+          ]
+        }
+      ],
+      "payload_kg": 0.55,
+      "role": "baseline",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    }
+  ],
+  "gravity_base_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "ik_sha256": "8ce1b1215032a9c7092cbd4f7faa488e85f07de80c87d35d0edd4fe8309968f3",
+  "link_density_kg_m3": 2700.0,
+  "manifest_sha256": "9ab4b01ea70b0a3da0b987efc58a39dad2f021b7be5b9759596a47eb4336aa20",
+  "payload_center_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "schema": "daedalus.fixture_gravity.v1",
+  "scope": "Nominal IK knots. Tube local X is axial, local Y/Z moments are bending. Static distributed tube self-weight and distal rigid masses. Deflection is transverse forearm free-end displacement relative to its clamped root. No closed-loop dynamics, joint compliance or physical testing.",
+  "split": "development",
+  "verification_absolute_limit_nm": 1e-10
+}

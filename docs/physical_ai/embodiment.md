@@ -1024,3 +1024,18 @@ The frozen 351.90 g forearm and the 400.28 g reference each met the dwell criter
 The selected design retained the 48.384 g forearm mass saving and had lower worst transfer RMS. Its worst final error was higher, reversing the ordering on the development paths. Both slot positions derive from one withheld template. The eight outcomes measure sensitivity to the prescribed conditions and cannot establish hardware reliability or population success rates.
 
 Run `python -m projects.manipulator.embodiment_fixture_slots` to verify the first archive, replay the second slot and regenerate the [eight reserved records](embodiment-fixture-slots-v1.json).
+
+### Forearm gravity loads at development poses
+
+We evaluated both arms at 13 prescribed poses on each development path with 0.50 and 0.55 kg payloads. Each of the 104 static calculations includes forearm self-weight, downstream links and the offset payload. We checked the three local root moments against gravitational virtual work and the elbow projection against the holding torque from the joint Jacobians. Maximum disagreement was below 1.4 × 10⁻¹⁵ N·m.
+
+| Design | Payload (kg) | Peak bending (N·m) | Peak absolute normal stress (MPa) | Peak transverse deflection (µm) |
+|---|---:|---:|---:|---:|
+| Candidate | 0.50 | 2.358 | 0.182 | 0.545 |
+| Candidate | 0.55 | 2.511 | 0.194 | 0.584 |
+| Reference | 0.50 | 2.615 | 0.196 | 0.756 |
+| Reference | 0.55 | 2.779 | 0.209 | 0.807 |
+
+The beam model distributes forearm weight along the span and applies the distal force and moment at the free end. Stress combines axial and bending contributions at the root corners. Deflection is relative to the clamped forearm root. We retained the dynamics model’s density of 2,700 kg/m³ and used the material card for elastic modulus. These static pose samples exclude acceleration, joint flexibility and motion between knots. They cannot establish tool accuracy or structural safety.
+
+Run `python -m projects.manipulator.embodiment_fixture_gravity` to reproduce the [static gravity records](embodiment-fixture-gravity-v1.json).

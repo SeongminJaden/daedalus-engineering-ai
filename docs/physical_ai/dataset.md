@@ -846,3 +846,5 @@ The [reserved slot qualification](embodiment-fixture-reserved-v1.json) records 5
 The [first slot replay](embodiment-fixture-slot-v1.json) contributes four reserved episodes under the locked integrated rule. Each record includes the design, task and observation digests. Both designs and the policy stayed fixed between slots.
 
 The [combined reserved records](embodiment-fixture-slots-v1.json) add four slot 02 simulations. The four slot 01 records are identical to their original archive. Deduplicate on task, design, integrated rule and common velocity origin. Keep the entire staggered-slot family outside training and design selection.
+
+The [gravity records](embodiment-fixture-gravity-v1.json) attach 104 static evaluations to the two development paths. Join on task and design digests, knot index and payload. Retain the local signed force and moment components. Keep the beam displacement separate from tracked tool error, the 100 N reference screen and measured hardware data.

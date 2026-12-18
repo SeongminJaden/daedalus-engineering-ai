@@ -11857,3 +11857,18 @@ Can the fixture pattern recover insertion targets when individual visual bounds 
 A global fit still missed five seats. It also depends on a rigid fixture. In a separate control we moved tray 3 and its bores 100 µm along X and supplied perfect centre measurements. Fitting each tray cleared all 36 sites. A single transform across independently moving trays cleared none.
 
 Run `python -m scripts.workcell_axis_registration workcell_glb.low.glb` for the [per-seat margins](workcell-axis-registration-v1.json). Both fitted command sets were checked against the projected triangles. This tests rigid registration on named parts without camera noise or physical motion.
+
+### Registration without the target tray
+
+The previous whole-cell fit retained eight neighbours on the target tray. To simulate losing that tray’s measurements, we withheld all nine centres together and estimated a rigid transform from the other 27. We then removed one further observation at a time. The geometry and source pin targets stayed fixed.
+
+| Hidden tray | Lateral RMS (µm) | Clear with 27 centres | Clear with 26 centres, min to max |
+|---|---:|---:|---:|
+| 0 | 32.94 | 0 / 9 | 0 to 0 |
+| 1 | 16.05 | 6 / 9 | 0 to 9 |
+| 2 | 22.02 | 0 / 9 | 0 to 9 |
+| 3 | 33.30 | 0 / 9 | 0 to 0 |
+
+Only six of 36 targets cleared when their entire tray was withheld, compared with 31 when only the target itself was withheld. No target cleared under every additional single loss. The extrema describe sensitivity to which observation disappears. Selecting an omission based on test clearance would use information unavailable at deployment.
+
+Run `python -m scripts.workcell_hidden_tray workcell_glb.low.glb` for the [four masks and 108 observation losses](workcell-hidden-tray-v1.json). This diagnostic assumes the original station identities and masks the centres after file validation. It does not simulate camera visibility.
