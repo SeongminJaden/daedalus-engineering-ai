@@ -10,9 +10,21 @@ import trimesh
 from scripts.measure_roller_visibility import first_hits
 
 
+def bushing_name(mesh):
+    # Multiple scene nodes may share a mesh. Keep the placement identity.
+    node = mesh.metadata.get("node", "")
+    return node if node.startswith("bushing-") else mesh.metadata.get("name", "")
+
+
 def bushings(path):
-    return {mesh.metadata["name"]: mesh for mesh in trimesh.load_scene(path, process=False).dump()
-            if mesh.metadata["name"].startswith("bushing-")}
+    result = {}
+    for mesh in trimesh.load_scene(path, process=False).dump():
+        name = bushing_name(mesh)
+        if name.startswith("bushing-"):
+            if name in result:
+                raise ValueError("Ambiguous bushing placement")
+            result[name] = mesh
+    return result
 
 
 def face_slopes(mesh, center, span_mm=1):

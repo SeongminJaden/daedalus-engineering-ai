@@ -11691,3 +11691,11 @@ For the isolated part the source volume was 41.464 cm³ and the return measured 
 ### Controlling floor separation
 
 [The separation fixture](app-field-study.md#floor-separation-experiment) preserves the job 400 mesh and image payload byte for byte across four gap levels in one synthetic scene. It tests a possible explanation for the detached openings. Use it once if a relevant fix or organizer follow-up warrants a controlled comparison. The translation schedule is a local input specification.
+
+### Shared geometry for detachable parts
+
+Could we reduce storage while preserving independently movable solids? A local control retained all 147 mesh nodes and placed 36 copies of one bushing by translation. The number of unique meshes fell to 112. The original GLB occupied 1,220,000 bytes, a plain round trip through the same writer used 1,226,560 bytes and the shared version used 568,712 bytes. The reduction from the original was 53.38%. Instancing retains the full triangle count when the scene is expanded.
+
+All 36 placements passed the detached-body screen. Projecting the triangles along a fixed 19.96 mm pin axis at each original bounding-box centre gave minimum radial clearances of 16.953 µm before sharing and 16.955 µm afterwards. The largest paired change was 0.011 µm after rounding. The maximum vertex displacement was 0.061 µm rounded up. All 1,080 overhead rays retained the original label and met the 0.5 mm depth tolerance. The checks cover these task observables only.
+
+The [local measurements](workcell-instances-001.json) give a storage control for [job 400](workcell-web-400.json). Neither AeroPyle product generated this control. The evaluator now identifies a bushing by its placement node when available. Using only the shared mesh name had collapsed 36 independent placements into one dictionary entry.

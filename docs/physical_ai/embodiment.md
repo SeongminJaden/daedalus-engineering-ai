@@ -805,3 +805,18 @@ Shifting the velocity grid by half a step reduced the candidate’s lead in dwel
 | Baseline | Half step | 549.075 | 3.458 | 0.370 |
 
 The shift increased final error on the candidate and decreased it on the baseline. The two-interval lead at 48 Hz is specific to this station and grid. Run `python -m projects.manipulator.embodiment_fixture_phase` to reproduce the [paired measurements](embodiment-fixture-phase-v1.json).
+
+## Second panel station
+
+Moving the panel target by +20 mm in Y and −15 mm in Z changed one of the four dwell outcomes. At zero velocity grid origin, the baseline missed the 0.5 mm endpoint tolerance at four seconds. Both arms completed both runs without torque clipping.
+
+| Arm | Velocity origin | Fitted payload (g) | Dwell confirmed (s) | Final error (mm) |
+|---|---|---:|---:|---:|
+| Candidate | Zero | 548.830 | 3.708 | 0.467 |
+| Candidate | Half step | 549.277 | 3.396 | 0.290 |
+| Baseline | Zero | 548.655 | No | 0.537 |
+| Baseline | Half step | 549.021 | 3.479 | 0.391 |
+
+Both phases shared the same pre-fit observations and transfer scores within each arm. Transfer position RMS was 18.953 mm on the candidate and 18.993 mm on the baseline. The candidate qualified in all four station–phase combinations and the baseline in three. Both stations derive from one fixture template. These paired counts cannot establish performance on a new task family.
+
+Run `python -m projects.manipulator.embodiment_fixture_replication` to regenerate the [second station and matched comparisons](embodiment-fixture-replication-v1.json).

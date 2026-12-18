@@ -7,6 +7,7 @@ from pathlib import Path
 
 import trimesh
 
+from scripts.measure_bushing_probe_tilt import bushing_name
 from scripts.bushing_inertia_screen import ROOT, ROSTER, screen
 from scripts.prepare_animated_slide import encode, parse
 
@@ -35,7 +36,7 @@ def measure(blob):
     groups = {str(gap): [] for gap in LEVELS_MM}
     seen = set()
     for mesh in scene.dump():
-        name = mesh.metadata.get("name")
+        name = bushing_name(mesh)
         if name not in ROSTER:
             continue
         if name in seen:

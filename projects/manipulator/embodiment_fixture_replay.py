@@ -13,7 +13,9 @@ LOAD_SHA256 = "c9f16cf5a444003b1e907feb07881b876e59c50ec1878a0a22fabb97aed4226c"
 TASK = "panel_rows-01"
 
 
-def inputs(role):
+def inputs(role, task_id=TASK):
+    if task_id not in (TASK, "panel_rows-02"):
+        raise ValueError("Only frozen panel development tasks are eligible")
     spec = load_spec((ROOT/"embodiment-task-family-v1.json").read_bytes())
     paths = load_paths((ROOT/"embodiment-fixture-ik-v1.json").read_bytes())
     raw = (ROOT/"embodiment-fixture-load-v1.json").read_bytes()
@@ -22,7 +24,7 @@ def inputs(role):
     load = json.loads(raw)
     if load["ik_sha256"] != IK_SHA256 or load["manifest_sha256"] != MANIFEST_SHA256:
         raise ValueError("Frozen source lineage mismatch")
-    task, path, row = [next(t for t in data["tasks"] if t["task_id"] == TASK) for data in (spec,paths,load)]
+    task, path, row = [next(t for t in data["tasks"] if t["task_id"] == task_id) for data in (spec,paths,load)]
     if (task["split"] != "development" or path["split"] != "development" or
             len({t["task_sha256"] for t in (task,path,row)}) != 1):
         raise ValueError("Expected the matched panel development task")
@@ -59,10 +61,10 @@ def score(arm, task, design, run):
                 hold_samples=hold,criterion=dwell(hold),at_4s=hold[-1] if hold and hold[-1]["tick"]==192 else None)
 
 
-def case(role, velocity_phase=0.):
+def case(role, velocity_phase=0., task_id=TASK):
     if velocity_phase not in (0., .5):
         raise ValueError("Expected a preregistered velocity grid phase")
-    arm,task,design = inputs(role)
+    arm,task,design = inputs(role,task_id)
     fit = dict(mass_kg=None,status="hold_not_reached")
     def infer(history):
         samples = history[-(INTERVALS+1):]

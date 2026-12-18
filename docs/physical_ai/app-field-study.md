@@ -177,3 +177,7 @@ python -m scripts.workcell_separation --measure candidate.glb
 The primary outcome is the number of closed parts out of nine at each assigned gap. Retain boundary counts, bottom heights and the original input and return hashes. Reject unmatched identities for review. Check that the optimizer preserved the translations before interpreting the groups. The small positive gap probes sensitivity near contact. Even a monotonic trend would leave spatial allocation and visibility as possible explanations.
 
 All source bodies passed. Removing base faces from one local part flagged only that part. Deleting it entirely prevented a comparison. The unshifted parent matched the nearest prescribed top height only at the nine contact sites. Top-surface distortion can also change this diagnostic. No service has processed this control.
+
+### Repeated parts with individual placements
+
+Run `python -m scripts.workcell_instances --output instances.glb` to generate the [offline storage control](pai-2-compression.md#shared-geometry-for-detachable-parts). Compare any future export by counting placement nodes separately from unique meshes. Check the world transforms, detached closure and original pin axes. A regression moves one copy onto the prototype and verifies rejection. The unchanged geometry outside the bushing array provides a registration control. No upload is required for this comparison.

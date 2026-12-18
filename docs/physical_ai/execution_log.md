@@ -15880,3 +15880,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Both shifted-grid holds](embodiment.md#panel-estimator-sensitivity) passed and matched the frozen transfer scores. Next run panel_rows-02 at both velocity phases for both designs, with bounded concurrency and unchanged checks. Compare stations without touching the reserved split.
 
 [Offline separation input](app-field-study.md#floor-separation-experiment) keeps the 167,370 triangles and binary payload of job 400. No exact match across 23 indexed jobs. Local controls detected an opened base, a missing part and unchanged poses. Nineteen focused tests passed. No new organizer email. Public changelog unavailable during this check. No authenticated retries, service jobs, debits or cloud action. APP approval and issue replies remain unverified.
+
+### Second station and shared geometry — 2026-12-18 KST
+
+[Second panel station](embodiment.md#second-panel-station) yielded three passing holds and one retained failure. Next isolate the roughly 19 mm motion error with a known 0.55 kg controller model from the start on both row-02 arms. Compare transfer RMS with the archived nominal model. Keep the oracle separate from policy inputs and leave the slot family reserved.
+
+[Local mesh sharing](pai-2-compression.md#shared-geometry-for-detachable-parts) reduced the workcell by 53.38%. Corrected placement lookup for repeated meshes and reproduced the archived WEB label and inertia reports byte for byte. Twenty-three focused tests passed. No new organizer email, login retry, service job, debit or cloud activation. APP approval and authenticated replies remain unverified.

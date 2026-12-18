@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
+from scripts.measure_bushing_probe_tilt import bushing_name
 from scripts.measure_roller_visibility import first_hits
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/physical_ai"
@@ -46,7 +47,7 @@ def sample(scene):
             if not keep.any():
                 continue
             part = mesh.submesh([keep], append=True, repair=False)
-            z, labels = first_hits([(mesh.metadata.get("name", ""), part)], 1, 1, *(xy[i]+offsets).T)
+            z, labels = first_hits([(bushing_name(mesh), part)], 1, 1, *(xy[i]+offsets).T)
             nearer = z > depths[i]
             depths[i, nearer], owners[i, nearer] = z[nearer], labels[nearer]
     return depths, owners

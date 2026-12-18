@@ -169,3 +169,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 ### Grid sensitivity at the first station
 
 [All four development holds](embodiment.md#panel-estimator-sensitivity) passed. The lead changed by seven scoring intervals under a half-step shift. Preserve both origins for the station replication.
+
+### Second station replication
+
+[Seven of eight panel holds](embodiment.md#second-panel-station) met the sampled criterion. Position RMS during motion remained close to 19 mm. Test the effect of supplying an accurate payload model from the start as a diagnostic before changing the adaptation policy.
