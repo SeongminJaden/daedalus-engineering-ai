@@ -67,3 +67,7 @@ A frozen keyed-shaft task card and a CPU-only B-rep kinematic path screen are im
 MuJoCo collision geoms are convex. Using the hub mesh directly would fill its non-convex axial keyway and invalidate the 25 µm tolerance controls. The next gate is a clearance-preserving convex representation derived from the source profiles, verified against the B-rep cases before a task pilot. The current candidate is [mjfit](https://github.com/younghyopark/mjfit); its suitability for this design remains unverified. PAI-3 remains **PLANNED**.
 
 A pinned `mjfit` 0.1.0 run produced a separate 20 mm round peg/hole model with 25 µm nominal clearance and passed its 54 shape/peg tests. It compiled to 143 collision geoms at the chosen 2.5 µm circle error. This is a third-party generator smoke test, not a keyed-assembly simulation or a success-rate result; see the [probe record](mjfit-clearance-probe-001.json). The upstream full suite could not collect one optional benchmark-report test because `pandas` was not installed; no extra benchmark dependencies were added.
+
+## Unloaded forward dynamics control
+
+The [shoulder saturation experiment](embodiment.md#shoulder-torque-saturation) checks that clipping a requested output torque changes the simulated joint trajectory. A first-step regression compares the inertia-weighted acceleration with the torque deficit at rest. This control precedes payload and contact experiments.

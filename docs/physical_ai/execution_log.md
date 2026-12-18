@@ -15634,3 +15634,11 @@ The embodiment, chain and encoder suites passed 67 tests. All three encoder test
 [Job 615 aperture measurements](pai-2-compression.md#encoder-aperture-width-and-clock-phase) reproduced by hash. Six widths fell to 88.374–89.726 µm. All 64 clock offsets lost counts at 32 samples per pitch and none did at 128. WEB guide and changelog checked, latest visible Optimizer 2.0.16. The previous 13 reports were New without replies. One manual report, “Job 615: six encoder slots lose nearly half their optical width despite intact topology”, verified New in the 14-report list. The automatic engine-job-615.log attachment is part of that report. No new job or charge. 21 jobs through 615, 237 credits. Next, await feedback on 615 and use its existing export to test finite optical beam width against the ideal point model. No repeat submission.
 
 73 focused tests passed. After adding the interval versus projection check the five encoder tests passed again, the aperture record reproduced exactly and the site build check passed.
+
+### Shoulder saturation and finite optical beam
+
+2026-12-18 KST. [Forward dynamics](embodiment.md#shoulder-torque-saturation) held both unloaded arms at equilibrium with 10 N·m limits. A 2 N·m shoulder limit caused 41.129 and 48.542 mm of drift at 100 ms with 5 ms steps. With 1.25 ms steps these fell to 39.664 and 46.858 mm. Next, introduce a known point payload consistently in gravity, inertia and velocity terms, verify against an independent static Jacobian calculation and compare the frozen designs at fixed posture.
+
+WEB guide and changelog checked. Optimizer 2.0.16 remained the latest visible version. All 14 reports were New without replies. Jobs remained at 21 through 615 with 237 credits. [Finite beam calculations](pai-2-compression.md#finite-beam-on-the-encoder-track) on the existing export predicted 2,024 counts against the source's 2,048 at a 180 µm footprint and 50% threshold. At 45% both returned 2,048. No hardware measurements, new upload, additional report or cost. Next, close the encoder study pending feedback. Review prior complex workcell evidence for a distinct task involving multi-view occlusion with a synthetic control before any further quote.
+
+79 focused tests passed. Forward, aperture and beam archives reproduced byte for byte. The generated site matched the template.

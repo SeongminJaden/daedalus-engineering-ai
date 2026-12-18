@@ -1,0 +1,346 @@
+{
+  "assumed_density_kg_m3": 2700.0,
+  "cases": [
+    {
+      "condition": "equilibrium",
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "elapsed_s": 0.1,
+      "final_q_rad": [
+        0.0,
+        -0.25,
+        0.5,
+        0.0,
+        -0.25,
+        0.0
+      ],
+      "final_qd_rad_s": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_tool_position_error_m": 0.0,
+      "first_step": {
+        "applied_nm": [
+          0.0,
+          3.239720808230606,
+          1.3049209697834723,
+          0.0,
+          0.20452785132339002,
+          0.0
+        ],
+        "qdd_rad_s2": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "requested_nm": [
+          0.0,
+          3.239720808230606,
+          1.3049209697834723,
+          0.0,
+          0.20452785132339002,
+          0.0
+        ]
+      },
+      "max_final_joint_error_rad": 0.0,
+      "output_limits_nm": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "peak_abs_applied_nm": [
+        0.0,
+        3.239720808230606,
+        1.3049209697834723,
+        0.0,
+        0.20452785132339002,
+        0.0
+      ],
+      "role": "candidate",
+      "saturated_steps_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "condition": "limited_shoulder",
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "elapsed_s": 0.1,
+      "final_q_rad": [
+        0.0,
+        -0.5456577782438805,
+        1.029824138878729,
+        0.0,
+        -0.45064152424910114,
+        0.0
+      ],
+      "final_qd_rad_s": [
+        0.0,
+        -4.926161394836723,
+        8.165580893700527,
+        0.0,
+        -1.514721162292678,
+        0.0
+      ],
+      "final_tool_position_error_m": 0.04112931113503842,
+      "first_step": {
+        "applied_nm": [
+          0.0,
+          2.0,
+          1.3049209697834723,
+          0.0,
+          0.20452785132339002,
+          0.0
+        ],
+        "qdd_rad_s2": [
+          0.0,
+          -65.58204353066219,
+          125.6028394008358,
+          0.0,
+          -68.05984771780162,
+          0.0
+        ],
+        "requested_nm": [
+          0.0,
+          3.239720808230606,
+          1.3049209697834723,
+          0.0,
+          0.20452785132339002,
+          0.0
+        ]
+      },
+      "max_final_joint_error_rad": 0.529824138878729,
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "peak_abs_applied_nm": [
+        0.0,
+        2.0,
+        1.3828197058628393,
+        0.0,
+        0.21910259780400557,
+        0.0
+      ],
+      "role": "candidate",
+      "saturated_steps_by_joint": [
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "condition": "equilibrium",
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "elapsed_s": 0.1,
+      "final_q_rad": [
+        0.0,
+        -0.25,
+        0.5,
+        0.0,
+        -0.25,
+        0.0
+      ],
+      "final_qd_rad_s": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_tool_position_error_m": 0.0,
+      "first_step": {
+        "applied_nm": [
+          0.0,
+          3.481225017085177,
+          1.4576787640137012,
+          0.0,
+          0.20452785132339002,
+          0.0
+        ],
+        "qdd_rad_s2": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "requested_nm": [
+          0.0,
+          3.481225017085177,
+          1.4576787640137012,
+          0.0,
+          0.20452785132339002,
+          0.0
+        ]
+      },
+      "max_final_joint_error_rad": 0.0,
+      "output_limits_nm": [
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "peak_abs_applied_nm": [
+        0.0,
+        3.481225017085177,
+        1.4576787640137012,
+        0.0,
+        0.20452785132339002,
+        0.0
+      ],
+      "role": "baseline",
+      "saturated_steps_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "condition": "limited_shoulder",
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "elapsed_s": 0.1,
+      "final_q_rad": [
+        0.0,
+        -0.5873398248397759,
+        1.0834988458763166,
+        0.0,
+        -0.460544005727837,
+        0.0
+      ],
+      "final_qd_rad_s": [
+        0.0,
+        -5.609347607564103,
+        8.933125758569972,
+        0.0,
+        -1.2863207633583889,
+        0.0
+      ],
+      "final_tool_position_error_m": 0.04854151407668295,
+      "first_step": {
+        "applied_nm": [
+          0.0,
+          2.0,
+          1.4576787640137012,
+          0.0,
+          0.20452785132339002,
+          0.0
+        ],
+        "qdd_rad_s2": [
+          0.0,
+          -75.24766951861406,
+          139.5606933245613,
+          0.0,
+          -75.82856586373282,
+          0.0
+        ],
+        "requested_nm": [
+          0.0,
+          3.481225017085177,
+          1.4576787640137012,
+          0.0,
+          0.20452785132339002,
+          0.0
+        ]
+      },
+      "max_final_joint_error_rad": 0.5834988458763166,
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "peak_abs_applied_nm": [
+        0.0,
+        2.0,
+        1.6085162529786052,
+        0.0,
+        0.2276806216299557,
+        0.0
+      ],
+      "role": "baseline",
+      "saturated_steps_by_joint": [
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    }
+  ],
+  "dt_s": 0.005,
+  "goal_q_rad": [
+    0.0,
+    -0.25,
+    0.5,
+    0.0,
+    -0.25,
+    0.0
+  ],
+  "initial_q_rad": [
+    0.0,
+    -0.25,
+    0.5,
+    0.0,
+    -0.25,
+    0.0
+  ],
+  "initial_qd_rad_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "integrator": "semi_implicit_euler",
+  "joint_names": [
+    "j1_base_yaw",
+    "j2_shoulder",
+    "j3_elbow",
+    "j4_wrist_roll",
+    "j5_wrist_pitch",
+    "j6_tool_roll"
+  ],
+  "kd_s_inv": 12.0,
+  "kp_s_inv2": 36.0,
+  "model": "rigid links, ideal output torque saturation, no contact, friction, or motor dynamics",
+  "payload_kg": 0.0,
+  "requested_steps": 20,
+  "schema": "daedalus.forward_hold.v1",
+  "selection_sha256": "f40fbbce410d51e7c7adec50f95e9cff8a8cb2bd69ad8c55c0288bbf36ff7814"
+}

@@ -1,0 +1,255 @@
+{
+  "source": {
+    "sha256": "c49f3a9f4b1aa7d60e963edde97d3b2c3739543d3d7b0c75bce943d8ebdeb447",
+    "cases": [
+      {
+        "width_um": 0,
+        "threshold": 0.5,
+        "missing_periods": [],
+        "signed_counts": {
+          "32": {
+            "2048": 64
+          },
+          "128": {
+            "2048": 64
+          }
+        }
+      },
+      {
+        "width_um": 160,
+        "threshold": 0.5,
+        "missing_periods": [],
+        "signed_counts": {
+          "32": {
+            "2048": 64
+          },
+          "128": {
+            "2048": 64
+          }
+        }
+      },
+      {
+        "width_um": 177,
+        "threshold": 0.5,
+        "missing_periods": [],
+        "signed_counts": {
+          "32": {
+            "2048": 64
+          },
+          "128": {
+            "2048": 64
+          }
+        }
+      },
+      {
+        "width_um": 179,
+        "threshold": 0.5,
+        "missing_periods": [],
+        "signed_counts": {
+          "32": {
+            "2048": 64
+          },
+          "128": {
+            "2048": 64
+          }
+        }
+      },
+      {
+        "width_um": 180,
+        "threshold": 0.5,
+        "missing_periods": [],
+        "signed_counts": {
+          "32": {
+            "2048": 64
+          },
+          "128": {
+            "2048": 64
+          }
+        }
+      },
+      {
+        "width_um": 200,
+        "threshold": 0.5,
+        "missing_periods": [],
+        "signed_counts": {
+          "32": {
+            "2048": 64
+          },
+          "128": {
+            "2048": 64
+          }
+        }
+      },
+      {
+        "width_um": 180,
+        "threshold": 0.45,
+        "missing_periods": [],
+        "signed_counts": {
+          "32": {
+            "2048": 64
+          },
+          "128": {
+            "2048": 64
+          }
+        }
+      },
+      {
+        "width_um": 180,
+        "threshold": 0.55,
+        "missing_periods": [],
+        "signed_counts": {
+          "32": {
+            "2048": 64
+          },
+          "128": {
+            "2048": 64
+          }
+        }
+      }
+    ]
+  },
+  "job_615": {
+    "sha256": "3135aeaf1704795f765fc33d8fa0925e6c8c58d640d641abfc7ba12248ad5aea",
+    "cases": [
+      {
+        "width_um": 0,
+        "threshold": 0.5,
+        "missing_periods": [],
+        "signed_counts": {
+          "32": {
+            "2036": 3,
+            "2040": 36,
+            "2044": 25
+          },
+          "128": {
+            "2048": 64
+          }
+        }
+      },
+      {
+        "width_um": 160,
+        "threshold": 0.5,
+        "missing_periods": [],
+        "signed_counts": {
+          "32": {
+            "2036": 3,
+            "2040": 36,
+            "2044": 25
+          },
+          "128": {
+            "2048": 64
+          }
+        }
+      },
+      {
+        "width_um": 177,
+        "threshold": 0.5,
+        "missing_periods": [
+          225,
+          481
+        ],
+        "signed_counts": {
+          "32": {
+            "2032": 3,
+            "2036": 61
+          },
+          "128": {
+            "2040": 64
+          }
+        }
+      },
+      {
+        "width_um": 179,
+        "threshold": 0.5,
+        "missing_periods": [
+          96,
+          225,
+          352,
+          481
+        ],
+        "signed_counts": {
+          "32": {
+            "2028": 32,
+            "2032": 32
+          },
+          "128": {
+            "2032": 64
+          }
+        }
+      },
+      {
+        "width_um": 180,
+        "threshold": 0.5,
+        "missing_periods": [
+          96,
+          154,
+          225,
+          352,
+          410,
+          481
+        ],
+        "signed_counts": {
+          "32": {
+            "2024": 64
+          },
+          "128": {
+            "2024": 64
+          }
+        }
+      },
+      {
+        "width_um": 200,
+        "threshold": 0.5,
+        "missing_periods": [
+          96,
+          154,
+          225,
+          352,
+          410,
+          481
+        ],
+        "signed_counts": {
+          "32": {
+            "2024": 64
+          },
+          "128": {
+            "2024": 64
+          }
+        }
+      },
+      {
+        "width_um": 180,
+        "threshold": 0.45,
+        "missing_periods": [],
+        "signed_counts": {
+          "32": {
+            "2048": 64
+          },
+          "128": {
+            "2048": 64
+          }
+        }
+      },
+      {
+        "width_um": 180,
+        "threshold": 0.55,
+        "missing_periods": [
+          96,
+          154,
+          225,
+          352,
+          410,
+          481
+        ],
+        "signed_counts": {
+          "32": {
+            "2024": 64
+          },
+          "128": {
+            "2024": 64
+          }
+        }
+      }
+    ]
+  }
+}

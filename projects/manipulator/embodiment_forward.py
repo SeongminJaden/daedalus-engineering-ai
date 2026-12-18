@@ -1,0 +1,87 @@
+"""Short fixed-posture control using a clipped computed-torque law and rigid forward dynamics."""
+import argparse
+from dataclasses import replace
+import hashlib
+import json
+import math
+
+import numpy as np
+
+from core.assembly import forward_kinematics
+from physics.dynamics.equations import inverse_dynamics
+from physics.dynamics.forward import forward_dynamics
+from .arm import build_arm,starting_sections
+from .embodiment_cartesian import SEED
+from .embodiment_pilot import _digest
+from .embodiment_reserved import FROZEN_SHA256
+from .embodiment_tasks import ROOT
+from .startup_torque import _changed_forearm_length
+
+
+def hold(arm,limits,dt=.005,steps=20):
+    if len(limits)!=6 or not all(math.isfinite(v) and v>0 for v in limits):
+        raise ValueError("Supply six finite positive output torque limits")
+    if not math.isfinite(dt) or not 0<dt<=.01 or type(steps)!=int or not 1<=steps<=200:
+        raise ValueError("Use a positive step of at most 10 ms and 1 to 200 steps")
+    goal = np.array(SEED)
+    q,qd = goal.copy(),np.zeros(6)
+    origin = forward_kinematics(arm,q).tool_position()
+    clips = np.zeros(6,dtype=int)
+    peak = np.zeros(6)
+    within = True
+    for i in range(steps):
+        desired_qdd = 36*(goal-q)-12*qd
+        request = inverse_dynamics(arm,q,qd,desired_qdd,2700.)
+        applied = np.clip(request,-np.asarray(limits),np.asarray(limits))
+        clips += request!=applied
+        peak = np.maximum(peak,abs(applied))
+        qdd = forward_dynamics(arm,q,qd,applied,2700.)
+        if i==0:
+            first = dict(requested_nm=request.tolist(),applied_nm=applied.tolist(),qdd_rad_s2=qdd.tolist())
+        qd += qdd*dt
+        q += qd*dt
+        within = bool(arm.within_limits(q,tol=0.))
+        if not within:
+            break
+    return dict(output_limits_nm=list(limits),first_step=first,saturated_steps_by_joint=clips.tolist(),
+                peak_abs_applied_nm=peak.tolist(),elapsed_s=(i+1)*dt,within_sampled_joint_limits=within,
+                final_q_rad=q.tolist(),final_qd_rad_s=qd.tolist(),max_final_joint_error_rad=float(max(abs(goal-q))),
+                final_tool_position_error_m=math.dist(origin,forward_kinematics(arm,q).tool_position()))
+
+
+def study(dt=.005,steps=20):
+    raw = (ROOT/"embodiment-selection-v1.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=FROZEN_SHA256:
+        raise ValueError("Frozen selection digest mismatch")
+    frozen = json.loads(raw)
+    cases = []
+    for role in ("candidate","baseline"):
+        choice = frozen[role]
+        sections = starting_sections()
+        sections["forearm"] = replace(sections["forearm"],wall_thickness_m=choice["wall_mm"]/1000)
+        arm = _changed_forearm_length(build_arm(sections),choice["forearm_change_m"])
+        if _digest(arm.model_dump(mode="json"))!=choice["design_sha256"]:
+            raise ValueError("Frozen design hash mismatch")
+        for label,shoulder in (("equilibrium",10.),("limited_shoulder",2.)):
+            result = hold(arm,[10.,shoulder,10.,10.,10.,10.],dt,steps)
+            cases.append(dict(role=role,design_sha256=choice["design_sha256"],condition=label,**result))
+    return dict(schema="daedalus.forward_hold.v1",selection_sha256=FROZEN_SHA256,dt_s=dt,requested_steps=steps,
+                initial_q_rad=list(SEED),initial_qd_rad_s=[0.]*6,goal_q_rad=list(SEED),
+                joint_names=[j.name for j in arm.actuated_joints()],kp_s_inv2=36.,kd_s_inv=12.,
+                integrator="semi_implicit_euler",assumed_density_kg_m3=2700.,payload_kg=0.,
+                model="rigid links, ideal output torque saturation, no contact, friction, or motor dynamics",cases=cases)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dt-s",type=float,default=.005)
+    parser.add_argument("--steps",type=int,default=20)
+    args = parser.parse_args()
+    try:
+        print(json.dumps(study(args.dt_s,args.steps),indent=2,sort_keys=True,allow_nan=False))
+    except ValueError as exc:
+        parser.error(str(exc))
+
+
+if __name__=="__main__":
+    main()

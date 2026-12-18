@@ -11291,3 +11291,21 @@ The source openings span 168.737–168.739 µm. Six exported openings fall below
 Shift both channel clocks together by (k + 0.5)/64 sample intervals for k from 0 through 63. At 32 samples per pitch the export yields 2,036 counts at three offsets, 2,040 at 36 and 2,044 at 25. The source yields 2,048 at all offsets. At 128 samples per pitch both return 2,048 throughout. The geometric narrowing persists independently of clock phase.
 
 A single manual WEB Optimizer report for job 615 was listed as New on December 18. The form included the automatic engine log. The report describes the local loss of optical width and the simulated decoding consequence. The underlying cause remains unknown.
+
+## Finite beam on the encoder track
+
+A point detector can recover all counts at higher sampling rates. Does this still hold if a detector integrates light over a finite arc? The [beam study](encoder-web-615-beam.json) reuses job 615 and models a uniform tangential beam at a 27.5 mm radius. A pulse requires the illuminated fraction to reach a threshold. For a beam of width W at threshold T, an isolated opening shorter than WT cannot trigger the detector. The code rejects cases where neighboring slots could jointly trigger it.
+
+| Beam width (µm) | Threshold | Exported slots below threshold | Export counts per turn at 128 samples per pitch |
+|---:|---:|---:|---:|
+| 0 (point) | 50% | 0 | 2,048 |
+| 160 | 50% | 0 | 2,048 |
+| 177 | 50% | 2 | 2,040 |
+| 179 | 50% | 4 | 2,032 |
+| 180 | 50% | 6 | 2,024 |
+| 180 | 45% | 0 | 2,048 |
+| 180 | 55% | 6 | 2,024 |
+
+Each listed count held across 64 sub-sample clock offsets. The source returned 2,048 counts throughout. At 180 µm and 50%, the six openings narrower than 90 µm never reach threshold. The deficit of 24 counts corresponds to 4.21875° per turn before index correction. This is a sensitivity calculation with illustrative parameters. It excludes radial extent, diffraction, detector noise and hysteresis.
+
+Run `python -m scripts.encoder_beam returned.glb` with the archived job 615 export. The zero-width control reproduces the previous sampling study. This is follow-up evidence for the existing report.

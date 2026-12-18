@@ -316,3 +316,16 @@ The [four paired outcomes](embodiment-reserved-v1.jsonl) use the comparison froz
 | 02 | 1.964 mm | 3.160 mm | Both passed |
 
 Each run met position and speed criteria throughout the final 20 samples. The shorter arm retained feasibility under the sampled torque and independent static load screens. The two approaches share one synthetic template. They give no estimate of performance on other task families or real hardware. Further tuning requires a fresh evaluation split.
+
+## Shoulder torque saturation
+
+The [forward dynamics control](embodiment-forward-v1.json) starts both arms at rest at the same joint angles. Each arm holds its own initial tool position. A computed-torque controller requests a joint acceleration of 36 times angular error minus 12 times joint speed. The simulation clips each torque before solving the rigid-body equations and advances velocity before position. No trajectory from the development or reserved families enters this experiment.
+
+| Design | Initial shoulder demand | Drift at 10 N·m | Drift at 2 N·m |
+|---|---:|---:|---:|
+| Shorter forearm | 3.240 N·m | 0 mm | 41.129 mm |
+| Reference | 3.481 N·m | 0 mm | 48.542 mm |
+
+Run `python -m projects.manipulator.embodiment_forward` for 20 steps of 5 ms. Only the shoulder limit changes. Both shoulders saturate at every step in the restricted condition. The equilibrium control uses the same rigid model for compensation and integration. The reported displacement is relative to each tool's starting point after 100 ms. A common posture gives different Cartesian reaches. There is no payload, contact, friction or motor dynamics.
+
+At the same 100 ms horizon, `--dt-s 0.0025 --steps 40` yields 40.149 and 47.415 mm. With `--dt-s 0.00125 --steps 80` the displacements fall to 39.664 and 46.858 mm. The ordering persists. The 5 ms estimates exceed the finest values by 1.465 and 1.684 mm, respectively. Both equilibrium controls remain stationary at every tested step size.

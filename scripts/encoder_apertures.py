@@ -52,6 +52,7 @@ def phase_counts(arcs, samples, phases=64):
     counts = []
     for k in range(phases):
         t = (np.arange(SLOTS*samples)+(k+.5)/phases)/samples
+        t = (t+.25)%SLOTS-.25  # Match the seam inside the last tooth.
         a = np.searchsorted(arcs.ravel(), t, side="right") % 2
         b = np.roll(a, samples//4)
         # Each isolated A or B edge counts once. Coincident edges are invalid.
