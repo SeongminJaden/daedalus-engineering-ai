@@ -1,0 +1,102 @@
+{
+  "sha256": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "baseline_mm": 40,
+  "side_mm": 0.5,
+  "targets": 20111,
+  "rows": [
+    {
+      "shift_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": 7035,
+      "export": 7797,
+      "lost": 79,
+      "gained": 841
+    },
+    {
+      "shift_mm": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "source": 7035,
+      "export": 7796,
+      "lost": 79,
+      "gained": 840
+    },
+    {
+      "shift_mm": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "source": 7051,
+      "export": 7819,
+      "lost": 75,
+      "gained": 843
+    },
+    {
+      "shift_mm": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "source": 7278,
+      "export": 7823,
+      "lost": 117,
+      "gained": 662
+    },
+    {
+      "shift_mm": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "source": 7035,
+      "export": 7803,
+      "lost": 77,
+      "gained": 845
+    },
+    {
+      "shift_mm": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "source": 7019,
+      "export": 7774,
+      "lost": 81,
+      "gained": 836
+    },
+    {
+      "shift_mm": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "source": 7278,
+      "export": 7768,
+      "lost": 110,
+      "gained": 600
+    }
+  ],
+  "persistent_loss": {
+    "count": 9,
+    "first_xz_mm": [
+      225.0,
+      44.75
+    ]
+  },
+  "persistent_gain": {
+    "count": 161,
+    "first_xz_mm": [
+      45.0,
+      52.0
+    ]
+  }
+}

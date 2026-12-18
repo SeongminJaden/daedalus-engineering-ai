@@ -15650,3 +15650,11 @@ WEB guide and changelog checked. Optimizer 2.0.16 remained the latest visible ve
 WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. Reused [job 400](pai-2-compression.md#stereo-visibility-beneath-the-cable-harness) with a local displaced-cable control. At 40 mm baseline, 69 of 9,867 originally shared targets lost binocular visibility. No new charge, upload or issue. Next, test whether visibility changes survive finite target size and plausible camera position perturbations before assigning task significance.
 
 81 embodiment, chain and encoder tests plus two stereo tests passed. Loaded and stereo records reproduced exactly. Site build check passed.
+
+### Secondary elbow saturation and finite stereo targets
+
+2026-12-18 KST. [18 loaded holds](embodiment.md#elbow-saturation-under-a-restricted-shoulder) isolated the elbow cap at a 2 N·m shoulder limit. Raising the cap from 10 to 20 N·m removed elbow saturation but increased 100 ms tool drift at all three step sizes. Next, compare a shared reachable Cartesian target using independent IK and record full path error, speed and per-joint clipping so endpoint displacement alone does not determine design choice.
+
+WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. [Job 400 stereo squares](pai-2-compression.md#finite-stereo-inspection-targets) had nine persistent losses and 161 persistent gains across seven rig poses. No upload, charge or additional report. Next, separate local cable geometry from the rest of the assembly at the two recorded witnesses and evaluate whether a realistic imaging criterion changes the inspection outcome.
+
+86 focused tests passed. Both archives reproduced exactly. Site build check passed.

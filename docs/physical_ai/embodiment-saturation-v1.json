@@ -1,0 +1,769 @@
+{
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "dt_s": 0.005,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 8.0,
+        "requested_nm": 8.186905712203313,
+        "saturated": true,
+        "step": 16,
+        "time_s": 0.08
+      },
+      "elbow_peak_abs_request_nm": 10.350663052065254,
+      "elbow_preceding_sample": {
+        "applied_nm": 7.51527255353902,
+        "requested_nm": 7.51527255353902,
+        "saturated": false,
+        "step": 15,
+        "time_s": 0.075
+      },
+      "final_tool_drift_m": 0.12627874120874077,
+      "initial_tool_position_m": [
+        0.5669743046967601,
+        0.15814529958161044,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        8.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 20,
+      "role": "candidate",
+      "saturated_steps_by_joint": [
+        0,
+        20,
+        4,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "dt_s": 0.005,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 10.0,
+        "requested_nm": 10.440299202136913,
+        "saturated": true,
+        "step": 19,
+        "time_s": 0.095
+      },
+      "elbow_peak_abs_request_nm": 10.440299202136913,
+      "elbow_preceding_sample": {
+        "applied_nm": 9.677920478780482,
+        "requested_nm": 9.677920478780482,
+        "saturated": false,
+        "step": 18,
+        "time_s": 0.09
+      },
+      "final_tool_drift_m": 0.1276511262114426,
+      "initial_tool_position_m": [
+        0.5669743046967601,
+        0.15814529958161044,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 20,
+      "role": "candidate",
+      "saturated_steps_by_joint": [
+        0,
+        20,
+        1,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "dt_s": 0.005,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": null,
+      "elbow_peak_abs_request_nm": 10.440299202136913,
+      "elbow_preceding_sample": null,
+      "final_tool_drift_m": 0.1277178966211342,
+      "initial_tool_position_m": [
+        0.5669743046967601,
+        0.15814529958161044,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 20,
+      "role": "candidate",
+      "saturated_steps_by_joint": [
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "dt_s": 0.0025,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 8.0,
+        "requested_nm": 8.25537846907148,
+        "saturated": true,
+        "step": 31,
+        "time_s": 0.0775
+      },
+      "elbow_peak_abs_request_nm": 11.452337578111155,
+      "elbow_preceding_sample": {
+        "applied_nm": 7.8723831253039815,
+        "requested_nm": 7.8723831253039815,
+        "saturated": false,
+        "step": 30,
+        "time_s": 0.075
+      },
+      "final_tool_drift_m": 0.12429254605098701,
+      "initial_tool_position_m": [
+        0.5669743046967601,
+        0.15814529958161044,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        8.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 40,
+      "role": "candidate",
+      "saturated_steps_by_joint": [
+        0,
+        40,
+        9,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "dt_s": 0.0025,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 10.0,
+        "requested_nm": 10.000600847506968,
+        "saturated": true,
+        "step": 35,
+        "time_s": 0.08750000000000001
+      },
+      "elbow_peak_abs_request_nm": 11.885900279841803,
+      "elbow_preceding_sample": {
+        "applied_nm": 9.536068805645058,
+        "requested_nm": 9.536068805645058,
+        "saturated": false,
+        "step": 34,
+        "time_s": 0.085
+      },
+      "final_tool_drift_m": 0.12640955559598976,
+      "initial_tool_position_m": [
+        0.5669743046967601,
+        0.15814529958161044,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 40,
+      "role": "candidate",
+      "saturated_steps_by_joint": [
+        0,
+        40,
+        5,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "dt_s": 0.0025,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": null,
+      "elbow_peak_abs_request_nm": 11.932905365576705,
+      "elbow_preceding_sample": null,
+      "final_tool_drift_m": 0.12677903866016066,
+      "initial_tool_position_m": [
+        0.5669743046967601,
+        0.15814529958161044,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 40,
+      "role": "candidate",
+      "saturated_steps_by_joint": [
+        0,
+        40,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "dt_s": 0.00125,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 8.0,
+        "requested_nm": 8.066547385141817,
+        "saturated": true,
+        "step": 60,
+        "time_s": 0.075
+      },
+      "elbow_peak_abs_request_nm": 11.92378418800951,
+      "elbow_preceding_sample": {
+        "applied_nm": 7.869379834249795,
+        "requested_nm": 7.869379834249795,
+        "saturated": false,
+        "step": 59,
+        "time_s": 0.07375
+      },
+      "final_tool_drift_m": 0.12326494192227205,
+      "initial_tool_position_m": [
+        0.5669743046967601,
+        0.15814529958161044,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        8.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 80,
+      "role": "candidate",
+      "saturated_steps_by_joint": [
+        0,
+        80,
+        20,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "dt_s": 0.00125,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 10.0,
+        "requested_nm": 10.139736102397805,
+        "saturated": true,
+        "step": 69,
+        "time_s": 0.08625000000000001
+      },
+      "elbow_peak_abs_request_nm": 12.680297900954852,
+      "elbow_preceding_sample": {
+        "applied_nm": 9.884499048972598,
+        "requested_nm": 9.884499048972598,
+        "saturated": false,
+        "step": 68,
+        "time_s": 0.085
+      },
+      "final_tool_drift_m": 0.12573545476527798,
+      "initial_tool_position_m": [
+        0.5669743046967601,
+        0.15814529958161044,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 80,
+      "role": "candidate",
+      "saturated_steps_by_joint": [
+        0,
+        80,
+        11,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "dt_s": 0.00125,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": null,
+      "elbow_peak_abs_request_nm": 12.864881349860045,
+      "elbow_preceding_sample": null,
+      "final_tool_drift_m": 0.1263914469904864,
+      "initial_tool_position_m": [
+        0.5669743046967601,
+        0.15814529958161044,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 80,
+      "role": "candidate",
+      "saturated_steps_by_joint": [
+        0,
+        80,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "dt_s": 0.005,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 8.0,
+        "requested_nm": 8.098509317384998,
+        "saturated": true,
+        "step": 14,
+        "time_s": 0.07
+      },
+      "elbow_peak_abs_request_nm": 12.356543288084104,
+      "elbow_preceding_sample": {
+        "applied_nm": 7.388418640442117,
+        "requested_nm": 7.388418640442117,
+        "saturated": false,
+        "step": 13,
+        "time_s": 0.065
+      },
+      "final_tool_drift_m": 0.1343628684362181,
+      "initial_tool_position_m": [
+        0.586352553130973,
+        0.1630933787667009,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        8.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 20,
+      "role": "baseline",
+      "saturated_steps_by_joint": [
+        0,
+        20,
+        6,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "dt_s": 0.005,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 10.0,
+        "requested_nm": 10.840207566842025,
+        "saturated": true,
+        "step": 17,
+        "time_s": 0.085
+      },
+      "elbow_peak_abs_request_nm": 12.946757245641834,
+      "elbow_preceding_sample": {
+        "applied_nm": 9.823532640268578,
+        "requested_nm": 9.823532640268578,
+        "saturated": false,
+        "step": 16,
+        "time_s": 0.08
+      },
+      "final_tool_drift_m": 0.13785379778129261,
+      "initial_tool_position_m": [
+        0.586352553130973,
+        0.1630933787667009,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 20,
+      "role": "baseline",
+      "saturated_steps_by_joint": [
+        0,
+        20,
+        3,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "dt_s": 0.005,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": null,
+      "elbow_peak_abs_request_nm": 13.07757359633031,
+      "elbow_preceding_sample": null,
+      "final_tool_drift_m": 0.13916927565736928,
+      "initial_tool_position_m": [
+        0.586352553130973,
+        0.1630933787667009,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 20,
+      "role": "baseline",
+      "saturated_steps_by_joint": [
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "dt_s": 0.0025,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 8.0,
+        "requested_nm": 8.041926661771576,
+        "saturated": true,
+        "step": 27,
+        "time_s": 0.0675
+      },
+      "elbow_peak_abs_request_nm": 13.274792698209247,
+      "elbow_preceding_sample": {
+        "applied_nm": 7.652730590781067,
+        "requested_nm": 7.652730590781067,
+        "saturated": false,
+        "step": 26,
+        "time_s": 0.065
+      },
+      "final_tool_drift_m": 0.1318527310381473,
+      "initial_tool_position_m": [
+        0.586352553130973,
+        0.1630933787667009,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        8.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 40,
+      "role": "baseline",
+      "saturated_steps_by_joint": [
+        0,
+        40,
+        13,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "dt_s": 0.0025,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 10.0,
+        "requested_nm": 10.495769792856198,
+        "saturated": true,
+        "step": 32,
+        "time_s": 0.08
+      },
+      "elbow_peak_abs_request_nm": 14.618644803048749,
+      "elbow_preceding_sample": {
+        "applied_nm": 9.931260094323676,
+        "requested_nm": 9.931260094323676,
+        "saturated": false,
+        "step": 31,
+        "time_s": 0.0775
+      },
+      "final_tool_drift_m": 0.13611276961110058,
+      "initial_tool_position_m": [
+        0.586352553130973,
+        0.1630933787667009,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 40,
+      "role": "baseline",
+      "saturated_steps_by_joint": [
+        0,
+        40,
+        8,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "dt_s": 0.0025,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": null,
+      "elbow_peak_abs_request_nm": 15.37639435588548,
+      "elbow_preceding_sample": null,
+      "final_tool_drift_m": 0.1386456101597655,
+      "initial_tool_position_m": [
+        0.586352553130973,
+        0.1630933787667009,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 40,
+      "role": "baseline",
+      "saturated_steps_by_joint": [
+        0,
+        40,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "dt_s": 0.00125,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 8.0,
+        "requested_nm": 8.209506494180436,
+        "saturated": true,
+        "step": 54,
+        "time_s": 0.0675
+      },
+      "elbow_peak_abs_request_nm": 13.532408861307992,
+      "elbow_preceding_sample": {
+        "applied_nm": 7.997697282063518,
+        "requested_nm": 7.997697282063518,
+        "saturated": false,
+        "step": 53,
+        "time_s": 0.06625
+      },
+      "final_tool_drift_m": 0.13057676244939354,
+      "initial_tool_position_m": [
+        0.586352553130973,
+        0.1630933787667009,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        8.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 80,
+      "role": "baseline",
+      "saturated_steps_by_joint": [
+        0,
+        80,
+        26,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "dt_s": 0.00125,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": {
+        "applied_nm": 10.0,
+        "requested_nm": 10.254371418428207,
+        "saturated": true,
+        "step": 62,
+        "time_s": 0.0775
+      },
+      "elbow_peak_abs_request_nm": 15.345786760474965,
+      "elbow_preceding_sample": {
+        "applied_nm": 9.961529000032328,
+        "requested_nm": 9.961529000032328,
+        "saturated": false,
+        "step": 61,
+        "time_s": 0.07625
+      },
+      "final_tool_drift_m": 0.1351929562785331,
+      "initial_tool_position_m": [
+        0.586352553130973,
+        0.1630933787667009,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 80,
+      "role": "baseline",
+      "saturated_steps_by_joint": [
+        0,
+        80,
+        18,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "dt_s": 0.00125,
+      "elapsed_s": 0.1,
+      "elbow_first_saturated": null,
+      "elbow_peak_abs_request_nm": 16.87597152997023,
+      "elbow_preceding_sample": null,
+      "final_tool_drift_m": 0.13851076769995588,
+      "initial_tool_position_m": [
+        0.586352553130973,
+        0.1630933787667009,
+        0.0
+      ],
+      "output_limits_nm": [
+        10.0,
+        2.0,
+        20.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "requested_steps": 80,
+      "role": "baseline",
+      "saturated_steps_by_joint": [
+        0,
+        80,
+        0,
+        0,
+        0,
+        0
+      ],
+      "within_sampled_joint_limits": true
+    }
+  ],
+  "command": "computed_torque_fixed_posture",
+  "duration_s": 0.1,
+  "initial_q_rad": [
+    0.0,
+    -0.25,
+    0.5,
+    0.0,
+    -0.25,
+    0.0
+  ],
+  "integrator": "semi_implicit_euler",
+  "joint_names": [
+    "j1_base_yaw",
+    "j2_shoulder",
+    "j3_elbow",
+    "j4_wrist_roll",
+    "j5_wrist_pitch",
+    "j6_tool_roll"
+  ],
+  "payload_com_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "payload_kg": 0.5,
+  "schema": "daedalus.elbow_saturation.v1",
+  "selection_sha256": "f40fbbce410d51e7c7adec50f95e9cff8a8cb2bd69ad8c55c0288bbf36ff7814"
+}

@@ -29,7 +29,10 @@ def point_terms(arm,q,qd,mass,com):
     return mass*(jac.T@jac),jac.T@(-mass*gravity_vector()),jac.T@(mass*acceleration)
 
 
-def hold(arm,limits,dt=.005,steps=20,payload_kg=0.,com=(0.,0.,0.)):
+def hold(arm,limits,dt=.005,steps=20,payload_kg=0.,com=(0.,0.,0.),*,trace_joint=None):
+    if trace_joint is not None and not 0<=trace_joint<arm.dof:
+        raise ValueError("Invalid traced joint")
+    trace = []
     if not math.isfinite(payload_kg) or payload_kg<0 or len(com)!=3 or not all(math.isfinite(v) for v in com):
         raise ValueError("Supply a finite nonnegative point mass and three finite tool coordinates")
     if len(limits)!=6 or not all(math.isfinite(v) and v>0 for v in limits):
@@ -52,6 +55,9 @@ def hold(arm,limits,dt=.005,steps=20,payload_kg=0.,com=(0.,0.,0.)):
         else:
             request = inverse_dynamics(arm,q,qd,desired_qdd,2700.)
         applied = np.clip(request,-np.asarray(limits),np.asarray(limits))
+        if trace_joint is not None:
+            trace.append(dict(step=i,time_s=i*dt,requested_nm=float(request[trace_joint]),applied_nm=float(applied[trace_joint]),
+                              saturated=bool(request[trace_joint]!=applied[trace_joint])))
         clips += request!=applied
         peak = np.maximum(peak,abs(applied))
         qdd = np.linalg.solve(inertia,applied-bias) if payload_kg else forward_dynamics(arm,q,qd,applied,2700.)
@@ -62,18 +68,20 @@ def hold(arm,limits,dt=.005,steps=20,payload_kg=0.,com=(0.,0.,0.)):
         within = bool(arm.within_limits(q,tol=0.))
         if not within:
             break
-    return dict(output_limits_nm=list(limits),first_step=first,saturated_steps_by_joint=clips.tolist(),
+    report = dict(output_limits_nm=list(limits),first_step=first,saturated_steps_by_joint=clips.tolist(),
                 peak_abs_applied_nm=peak.tolist(),elapsed_s=(i+1)*dt,within_sampled_joint_limits=within,
                 final_q_rad=q.tolist(),final_qd_rad_s=qd.tolist(),max_final_joint_error_rad=float(max(abs(goal-q))),
                 final_tool_position_error_m=math.dist(origin,forward_kinematics(arm,q).tool_position()))
+    if trace_joint is not None:
+        report["joint_trace"] = trace
+    return report
 
 
-def study(dt=.005,steps=20,payload_kg=0.,com=(0.,0.,0.)):
+def frozen_arms():
     raw = (ROOT/"embodiment-selection-v1.json").read_bytes()
     if hashlib.sha256(raw).hexdigest()!=FROZEN_SHA256:
         raise ValueError("Frozen selection digest mismatch")
     frozen = json.loads(raw)
-    cases = []
     for role in ("candidate","baseline"):
         choice = frozen[role]
         sections = starting_sections()
@@ -81,6 +89,12 @@ def study(dt=.005,steps=20,payload_kg=0.,com=(0.,0.,0.)):
         arm = _changed_forearm_length(build_arm(sections),choice["forearm_change_m"])
         if _digest(arm.model_dump(mode="json"))!=choice["design_sha256"]:
             raise ValueError("Frozen design hash mismatch")
+        yield role,choice,arm
+
+
+def study(dt=.005,steps=20,payload_kg=0.,com=(0.,0.,0.)):
+    cases = []
+    for role,choice,arm in frozen_arms():
         for label,shoulder in (("equilibrium",10.),("limited_shoulder",2.)):
             result = hold(arm,[10.,shoulder,10.,10.,10.,10.],dt,steps,payload_kg,com)
             cases.append(dict(role=role,design_sha256=choice["design_sha256"],condition=label,**result))

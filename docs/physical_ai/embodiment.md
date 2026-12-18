@@ -346,3 +346,17 @@ The [loaded archive](embodiment-loaded-v1.json) uses the previous posture and 5 
 | Reference | 6.552 N·m | 48.542 mm | 137.854 mm | 135.193 mm |
 
 Append `--dt-s .00125 --steps 80` for the finer run. The shoulder saturated throughout. Joint 3 also reached its 10 N·m limit on 11 of 80 steps for the shorter arm and 18 for the reference. The displacement therefore includes coupled saturation. No rotational payload inertia about its own center, grasp compliance or uncertainty in mass is modeled. The common joint posture gives unequal reaches.
+
+## Elbow saturation under a restricted shoulder
+
+Does extra elbow capacity reduce tool drift when the shoulder cannot support the load? The [18 paired simulations](embodiment-saturation-v1.json) fix the shoulder limit at 2 N·m and vary only the elbow limit within each posture, design and time step. Each run starts at rest with the 0.5 kg offset point payload. The shoulder clips on every step in all runs.
+
+| Elbow limit | Shorter arm first clip | Reference first clip | Shorter arm drift | Reference drift |
+|---|---:|---:|---:|---:|
+| 8 N·m | 75 ms | 67.5 ms | 123.265 mm | 130.577 mm |
+| 10 N·m | 86.25 ms | 77.5 ms | 125.735 mm | 135.193 mm |
+| 20 N·m | None | None | 126.391 mm | 138.511 mm |
+
+These values use 1.25 ms steps over 100 ms. At 10 N·m the first clipped sample moved from 95 to 87.5 to 86.25 ms on the shorter arm and from 85 to 80 to 77.5 ms on the reference as steps decreased from 5 to 2.5 to 1.25 ms. Each timestamp refers to the start of the control interval. The archive retains the preceding torque sample where available.
+
+Raising the elbow cap to 20 N·m eliminated elbow clipping but increased final displacement at all three step sizes. The displacement is relative to each arm's own starting tool position. This single endpoint cannot determine which actuator to select or whether a lower cap improves tracking over the full trajectory. Run `python -m projects.manipulator.embodiment_saturation` to regenerate the comparison.

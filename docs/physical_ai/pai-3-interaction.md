@@ -73,3 +73,5 @@ A pinned `mjfit` 0.1.0 run produced a separate 20 mm round peg/hole model with 2
 The [shoulder saturation experiment](embodiment.md#shoulder-torque-saturation) checks that clipping a requested output torque changes the simulated joint trajectory. A first-step regression compares the inertia-weighted acceleration with the torque deficit at rest. This control precedes payload and contact experiments.
 
 The [offset point payload](embodiment.md#offset-point-payload) adds a matched load to the controller and plant. Under a restricted shoulder limit, clipping also occurred at joint 3. Retain per-joint saturation histories in subsequent attribution experiments.
+
+The [elbow limit sweep](embodiment.md#elbow-saturation-under-a-restricted-shoulder) isolates secondary saturation at a fixed shoulder limit. The first clipped sample depends on the integration step. The 20 N·m control avoids elbow saturation throughout the tested interval.

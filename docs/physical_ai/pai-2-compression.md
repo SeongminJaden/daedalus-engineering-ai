@@ -11323,3 +11323,13 @@ The [job 400 visibility mask digests and counts](workcell-web-400-stereo.json) t
 The 40 mm pair loses 69 source correspondences despite the higher overall count. An independent segment–triangle calculation agreed on 128 rays per model at this baseline. As a control, shifting source cable 3 by +1 mm along Z changed common visibility only in its two neighboring gaps. The zero baseline tests single-view visibility. These are line-of-sight results with an unrestricted field of view. They do not measure image correspondence accuracy or depth error.
 
 Run `python -m scripts.workcell_stereo workcell_glb.low.glb` with the original job 400 export. Both files must match the earlier cable distance inventory. No additional WEB processing was required.
+
+## Finite stereo inspection targets
+
+The [paired visibility study](workcell-web-400-stereo-patch.json) replaces each of the 20,111 point targets with an axis-aligned 0.5 mm square at the same center. Both cameras must see the entire square. Clip geometry at the target plane and project the remaining triangles onto it. Check the two square axes and all triangle edge normals for separation. This detects a thin occluder crossing the interior even if every corner is visible.
+
+At the nominal 40 mm baseline, 7,035 squares were clear in the source and 7,797 in job 400. The export lost 79 and gained 841. Translating the rig by ±1 mm along one axis at a time left **nine losses and 161 gains** common to all seven poses including nominal. These counts cover discrete poses. They do not establish invariance over a continuous uncertainty region.
+
+A second check cast a 21 × 21 grid of rays across two nominal squares. At X = 225 mm and Z = 44.75 mm the source was clear in both views. In the export 63 of 441 rays in the positive-Z view were blocked. At X = 45 mm and Z = 52 mm the negative-Z view went from 252 blocked rays to zero. Visibility alone cannot establish whether an image matcher would succeed.
+
+Run `python -m scripts.workcell_stereo_patch workcell_glb.low.glb` using the original job 400 export. Target size and translations are synthetic sensitivity controls.
