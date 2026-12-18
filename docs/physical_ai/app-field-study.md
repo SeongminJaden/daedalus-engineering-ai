@@ -96,3 +96,7 @@ For the offline reference, [fit both end rings](pai-2-compression.md#recovering-
 The [offline rotation control](pai-2-compression.md#when-matching-facets-hide-interference) shows why a single assembled pose is insufficient. For a future desktop STEP conversion, retain part transforms, identify planar side walls and compare the round gauge and polygonal pins separately. Recheck the straight extrusion assumption before using a cap outline. No APP output has been evaluated for this fixture.
 
 For the separate offline [depth control](pai-2-compression.md#a-local-constriction-away-from-the-midplane), a 20 µm internal constriction stopped a straight gauge about 1.682 mm below the entry face while the center band stayed clear. In a future STEP trial, retain transformed component identities and compare both the full-depth margin and the first contact bracket. An inseparable export requires a separate identity audit.
+
+### Ball probe reference for the load study
+
+With a 512² texture and a 5 mm radius tip, the 384-cell and 768-cell inputs differed from the 128-cell reference by 14.65 and 15.75 µm RMS across 289 XY positions. These [offline controls](surface-ball-388.json) quantify the effect of changing source tessellation. For a future desktop trial, pair each export with its exact source file. The [WEB comparison](pai-2-compression.md#finite-probe-contact-on-the-archived-web-surface) uses the 128-cell input only.

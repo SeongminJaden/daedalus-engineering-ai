@@ -123,3 +123,5 @@ The [payload identification experiment](embodiment.md#estimating-payload-before-
 The [crossed estimator study](embodiment.md#separating-position-and-velocity-resolution) held the servo measurements fixed. Of the two changes tested, the larger velocity step incurred the greater terminal error penalty at both position resolutions.
 
 [Paired arm replay](embodiment.md#paired-arm-replay-under-coarse-sensing) separates the transfer from the corrected hold. On this simulated path the baseline had lower terminal error and the candidate had more torque headroom.
+
+[Swapping fitted masses](embodiment.md#swapping-the-fitted-mass-between-arms) reduced the between-arm difference to at most 1.25 µm when both controllers used the same estimate. This result is conditional on the single trajectory and the two observed fits.

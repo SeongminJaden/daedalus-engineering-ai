@@ -784,3 +784,5 @@ The [encoder sensitivity record](embodiment-encoder-sensitivity-v1.json) referen
 The [crossed resolution study](embodiment-encoder-cross-v1.json) adds three simulated holds to the prior coarse hold. Join by design, position bits and velocity step. The archived row repeats an earlier outcome. Keep all four cells together for evaluation.
 
 The [paired arm replay](embodiment-encoder-pair-v1.json) joins designs by path digest, timing, payload and estimator settings. Each arm generates its own joint history. Treat the candidate as a reproduction of the coarse crossed condition when counting independent episodes. Missing terminal errors remain null after travel violations.
+
+For [swapped payload estimates](embodiment-mass-swap-v1.json), distinguish the physical arm from the source of the assigned fit. The off-diagonal cells are counterfactual simulation interventions. Only the two off-diagonal holds add new outcomes. Keep all four cells in the same split.

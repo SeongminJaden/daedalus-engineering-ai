@@ -11543,3 +11543,11 @@ A midplane check can miss an obstruction between the entry face and the center o
 After applying node transforms, the test requires three named, closed solids with the expected topology and two registered upright gauge axes. We clip wall triangles to each of 14 contiguous axial bands and minimize their projected distance to the gauge axis. The lowest margin agrees with an independent pass over the full plate. Bisection brackets first contact during a straight descent from above. A linear taper calculation gives the same entry depth within 0.1 µm. These are numerical bounds for the mesh and rigid round gauges.
 
 Run `python -m scripts.dowel_depth` to reproduce the [depth profiles and contact bounds](dowel-depth-v1.json). The WEB comparison must first check part identity, registration and valid topology. A failed prerequisite leaves the gauge result unresolved. Neither the synthetic constriction nor the archived assembly is a service result.
+
+### Finite probe contact on the archived WEB surface
+
+A spherical tip may first touch a neighboring facet. We lowered a rigid ball of radius 5 mm vertically at the same 289 positions as the [point-height study](surface-web-388.json). For each triangle we checked tangency to its interior, then maximized the supported center height along its edges including both endpoints. The highest contact across triangles determines the tip height. A separate nearest-triangle calculation reproduced the 5 mm center distance at 15 positions on each mesh within 1 nm.
+
+Job 388 changed the ball contact height by −180.92 to +196.48 µm relative to the input, with 62.20 µm RMS. Point sampling gave 62.04 µm RMS. The two methods differed by up to 13.53 µm in their estimates of the change. At three positions the sign changed. At zero-based index 79 the point rose 1.63 µm while the ball tip fell 7.37 µm. These small changes have no specified acceptance threshold. No further defect report follows from this comparison.
+
+Run `python -m scripts.surface_ball_probe artifacts/beta` with the two archived WEB files and the offline 512-pixel controls to reproduce the [signed changes and tip heights](surface-ball-388.json). All results describe rigid geometric contact. Probe compliance and force sensing remain unmodeled.

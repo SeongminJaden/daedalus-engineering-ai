@@ -595,3 +595,16 @@ Does the same payload estimator favor one mechanical design? We replayed the fro
 The baseline ended 0.298 mm closer to its target. The candidate retained 0.033 N·m more headroom at the 10 N·m limit. Neither arm clipped a command or exceeded sampled joint travel. Both tools still moved at approximately 1.9 mm/s. Completion therefore records elapsed simulation time, without a claim of settling or task success. Estimator error and arm dynamics both vary in this pair. Replaying both holds with the same mass estimate would isolate the contribution of the estimator.
 
 Run `python -m projects.manipulator.embodiment_encoder_pair` to reproduce the [paired measurements](embodiment-encoder-pair-v1.json). The candidate reproduced the archived coarse condition.
+
+### Swapping the fitted mass between arms
+
+The previous pair changed both the arm and the inferred mass. To separate those effects we assigned each estimate to both arms at the 2 s boundary, keeping the simulated payload at 550 g. We reused the original diagonal and simulated the two off-diagonal holds. Both new transfer summaries matched the corresponding archives, including signed terminal pose and clip counts.
+
+| Tool position error at 3 s | Candidate fit, 548.682 g | Baseline fit, 549.479 g |
+|---|---:|---:|
+| Candidate arm | 0.813547 mm | 0.516331 mm |
+| Baseline arm | 0.812296 mm | 0.515315 mm |
+
+Using the baseline fit reduced error by 0.2972 mm on the candidate and 0.2970 mm on the baseline. At fixed fitted mass the two arms differed by only 1.02–1.25 µm. The earlier 0.298 mm difference therefore followed the fitted mass almost entirely in this replay. Each arm entered the hold in its own transfer state. The estimates came from arm-specific histories, and this intervention does not account for how those histories produced different estimates. All four runs completed without torque clipping.
+
+Run `python -m projects.manipulator.embodiment_mass_swap` to reproduce the [crossed holds](embodiment-mass-swap-v1.json).
