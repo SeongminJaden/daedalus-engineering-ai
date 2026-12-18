@@ -830,3 +830,5 @@ The [four-second continuations](embodiment-fixture-quarter-hold-v1.json) reuse t
 The [hold refit records](embodiment-fixture-refit-v1.json) branch from the single-fit controls at tick 192. Keep both variants in the same development split. The first estimates, pre-hold histories and transfer scores must agree before comparing dwell. A failed refit retains the previous mass in the controller and counts as a failed task.
 
 The [shifted velocity trials](embodiment-fixture-refit-phase-v1.json) contain four development continuations. Pair by arm and grid origin. The raw initial window is shared across origins. After the first update, compare pre-hold hashes only within the same origin. Retain the three failed dwell outcomes.
+
+The [crossed estimator archive](embodiment-fixture-refit-cross-v1.json) adds four mixed-origin diagnostics on the second development station. Rows tagged `archived_diagonal` reuse earlier results. Group comparisons by design, task and initial estimator origin when checking the delayed observation digest.

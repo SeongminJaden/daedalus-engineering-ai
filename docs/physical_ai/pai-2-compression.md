@@ -11764,3 +11764,17 @@ The source of job 388 stores two linear ramps in the red and green channels of a
 Could a change in channel scale or offset account for this? We fitted a two-dimensional affine decoder on 153 sites in even X columns and scored the other 136. Source RMS fell from 3.46 to 1.28 mm. WEB RMS fell from 378.09 to 289.64 mm. Only one test site then met the lateral tolerance. A local red-channel inversion recovered all 136 test sites after calibration.
 
 [Probe results](surface-coordinates-388-v1.json) describe a raw texture data convention. The source material includes a colour factor and the export uses a different sampler and image encoding. These measurements do not establish rendered appearance, physical displacement or a specific cause of the changes. This is a secondary analysis of the archived export.
+
+### Matched texture dimensions
+
+The archived job 388 texture measures 31 × 32 pixels. To test whether a texture this small can still carry the coordinate ramps, we reduced the 512 × 512 source to the same dimensions with a box filter in linear light and quantized back to eight bits. The control preserves the original UV map and material.
+
+We sampled a single level with bilinear interpolation and repeat wrapping. Following the [glTF material convention](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#metallic-roughness-material), we decoded sRGB before multiplying by the red and green base colour factors. The source uses 0.4 and the export uses 1.0. We divided by the source factor and encoded back to sRGB before reading the two coordinates.
+
+| Texture | Planar RMS (mm) | Sites within 10 mm |
+|---|---:|---:|
+| Source | 3.275 | 289 / 289 |
+| Local box filter | 2.748 | 289 / 289 |
+| Archived WEB export | 272.581 | 1 / 289 |
+
+[Matched probes](surface-filter-388-v1.json) show that the reduced dimensions alone do not force the loss of coordinate accuracy. The control leaves UV layout and image codec effects unresolved. The measurements describe a synthetic decoder without lighting or mip selection. Reproduce with `python -m scripts.surface_filter_388 source.glb returned.glb`.

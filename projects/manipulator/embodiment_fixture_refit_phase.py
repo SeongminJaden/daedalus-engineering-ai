@@ -18,17 +18,17 @@ def source():
     return json.loads(raw)
 
 
-def run(key):
+def run(key, *, early_phase=PHASE, hold_phase=PHASE, expected_prehold_sha256=None):
     role, repeat = key
     arm,task,design = inputs(role,TASK)
     first = dict(status="update_not_reached",mass_kg=None)
     second = dict(status="hold_not_reached" if repeat else "not_requested",mass_kg=None)
     def early(history):
-        first.update(fit_first(arm,history,intervals=WINDOW,velocity_phase=PHASE))
+        first.update(fit_first(arm,history,intervals=WINDOW,velocity_phase=early_phase))
         return .5 if first["mass_kg"] is None else first["mass_kg"]
     def hold(history):
-        digest = history_digest(history[-49:])
-        second.update(refit(arm,history,dict(raw_history_sha256=digest),velocity_phase=PHASE))
+        digest = expected_prehold_sha256 or history_digest(history[-49:])
+        second.update(refit(arm,history,dict(raw_history_sha256=digest),velocity_phase=hold_phase))
         if second["mass_kg"] is not None:
             return second["mass_kg"]
         return .5 if first["mass_kg"] is None else first["mass_kg"]

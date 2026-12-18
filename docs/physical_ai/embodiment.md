@@ -906,3 +906,18 @@ We shifted the origin of the 0.01 rad/s velocity quantizer by 0.005 rad/s for bo
 Neither single-fit run met the dwell criterion. The candidate passed after refitting at both tested grid origins. The baseline passed only at the original origin. Its earlier advantage in final accuracy therefore depends on the measurement grid. Moving both estimators together leaves their individual contributions unresolved.
 
 Run `python -m projects.manipulator.embodiment_fixture_refit_phase` for the [four shifted trials](embodiment-fixture-refit-phase-v1.json).
+
+### Crossed estimator origins
+
+We varied the velocity grid origin independently at the first payload estimate and the hold update. Each new simulation reproduced the transfer and delayed pre-hold history of the archived trial with the same early origin. The table reports final position error in millimetres and time to confirmed dwell in seconds.
+
+| Early shift (steps) | Hold shift (steps) | Candidate mm | Candidate s | Baseline mm | Baseline s |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0.235 | 2.396 | 0.130 | 2.750 |
+| 0 | 0.5 | 0.457 | 2.563 | 0.454 | 3.021 |
+| 0.5 | 0 | 0.155 | 2.854 | 0.114 | 2.813 |
+| 0.5 | 0.5 | 0.317 | 2.875 | 0.794 | Missed |
+
+The baseline missed dwell only when both estimates shifted. Neither shift alone reproduced the failure. With only the early shift, the baseline qualified two scoring intervals before the candidate. Mixed origins diagnose the two updates separately. They do not represent independent robot trials or a recommended encoder setting.
+
+Run `python -m projects.manipulator.embodiment_fixture_refit_cross` to recompute the four mixed settings and combine them with the [archived controls](embodiment-fixture-refit-cross-v1.json).

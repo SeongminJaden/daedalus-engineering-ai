@@ -195,3 +195,5 @@ The [second-station hold](embodiment.md#hold-after-early-estimation) separates t
 [Refitting payload at hold onset](embodiment.md#payload-refit-at-hold-onset) restored baseline dwell and reversed the final position error ranking. Track time to confirmed dwell and residual error separately in design selection.
 
 [Shifting the estimator velocity grid](embodiment.md#velocity-grid-sensitivity) reversed the final error ranking under refitting. The baseline had slightly lower transfer RMS but missed dwell. Retain the dwell constraint when screening arm designs.
+
+[Crossing the two estimator origins](embodiment.md#crossed-estimator-origins) isolated the baseline dwell failure to the joint shift among the four tested settings. Use common-origin trials for design screening and keep the mixed settings as diagnostics.

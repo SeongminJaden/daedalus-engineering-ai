@@ -15928,3 +15928,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Half-step velocity shift](embodiment.md#velocity-grid-sensitivity) left only the refitted candidate within the dwell criterion. Next cross the two estimator origins on row 02. Run only the two missing off-diagonal settings per arm, verifying pre-hold hashes against the matching early origin. Treat mixed origins as diagnostics. Keep both reserved transfers sealed.
 
 [Job 388](pai-2-compression.md#planar-coordinates-encoded-in-colour) retained the raw planar address within 10 mm at one of 289 probes. The offline calibration control recovered a local channel inversion. No new organizer email, service access, debit or cloud launch. Authenticated replies and APP entitlement remain unverified.
+
+### Crossed estimator origins and matched texture resolution — 2026-12-18 KST
+
+[Four mixed settings](embodiment.md#crossed-estimator-origins) passed. The baseline failed only with both grids shifted. Next freeze the two-update rule and test it at the first development station for both designs and both common origins. Compare dwell, transfer RMS and peak torque with row 02 before selecting an arm. Keep reserved tasks sealed.
+
+[Matched resolution](pai-2-compression.md#matched-texture-dimensions) preserved all 289 planar addresses under local filtering. The archived WEB surface retained one at the same dimensions. Identity and damaged controls exercised the offline APP evaluator. No new organizer email, login retry, upload, debit or cloud launch. Authenticated feedback and APP access remain unverified.

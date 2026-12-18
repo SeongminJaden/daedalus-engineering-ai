@@ -209,3 +209,7 @@ Run `python -m scripts.louver_yaw --candidate candidate.glb` on a returned eight
 ### Coordinate decoding control
 
 Run `python -m scripts.surface_coordinates_388 surface-128-512.glb candidate.glb` on a single textured height field. Use the original XY frame. Report the raw 10 mm pass count and the affine recovery score on odd columns separately. A constant channel can make calibration rank deficient. In that case retain the missing score. The [comparison with WEB](pai-2-compression.md#planar-coordinates-encoded-in-colour) uses archived data only.
+
+### Matched resolution control
+
+Use `python -m scripts.surface_filter_388 surface-128-512.glb candidate.glb --candidate` to compare an export with the [local box filter](pai-2-compression.md#matched-texture-dimensions) at its own texture dimensions. This protocol assumes one embedded textured primitive, a single untransformed UV set and no vertex colours. A local identity export and the source both passed 289 sites. Zeroing the red channel failed all sites. Record sampler settings separately because the evaluator fixes its own filter.
