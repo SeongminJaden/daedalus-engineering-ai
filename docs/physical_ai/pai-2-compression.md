@@ -4966,6 +4966,14 @@ At 0.395 mm both source pulls remained clear and both exported pulls reached con
 
 Swept axis-aligned triangle boxes exclude distant pairs. For each candidate pair a linear program minimizes the stroke fraction subject to coincidence of two barycentric points. The other ten rings recede along the pull axis. An independent surface distance check at all four computed contacts returned residuals below 0.000001 mm. Run `python -m scripts.measure_chain_pull --export returned.glb` with the archived job 613 output, or omit the export argument for the public source.
 
+### Constrained chain extension
+
+Anchor ring 0 and translate rings 1 through 11 together along +X until the first pair touches. Hold ring 1 there and repeat with rings 2 through 11, continuing to the last link. Every step preserves previous contacts and increases the separation of nonadjacent axial bounds. No rotation or deformation is allowed.
+
+The [accumulated offsets and witnesses](chain-web-613-takeup.json) give 4.400027 mm of total travel on the source and 4.319696 mm on the export. The eleven local reductions sum to 80.33 µm. Reversing the relative translation reproduced every pair within 0.000001 mm. At the final offsets, the independent triangle distance check found residuals below 0.000001 mm at all eleven interfaces on both meshes.
+
+Run `python -m scripts.measure_chain_pull --cumulative --export returned.glb` for job 613 or omit the export argument for the public input. The result is the geometric travel of this constrained sequence. Actual chain tension, compliance and friction are outside the model.
+
 ### Common-ray depth and retest protocol
 
 At the finest grid, 62,229 of 166,410 rays intersected the source and both exported bushings. Among these same rays, absolute depth error exceeded 100 µm at 61,448 workcell hits and 9,933 isolated hits. At 250° no ray hit all three surfaces, so both depth summaries are undefined there. This separate coverage failure would disappear in a depth-only score.

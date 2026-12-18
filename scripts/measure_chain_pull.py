@@ -32,11 +32,37 @@ def swept_contact(moving, fixed, stroke):
     return best
 
 
-def measure(path,reference):
+def take_up(parts,reference):
+    """Anchor ring zero and move each remaining suffix together until first contact."""
+    from scripts.measure_chain_clearance import gap
+
+    if len(parts)!=12 or any(a.bounds[1,0]>=b.bounds[0,0]
+                             for i,a in enumerate(parts) for b in parts[i+2:]):
+        raise ValueError("Expected twelve rings with separated non-neighbours")
+    stroke = np.array([.5,0.,0.])
+    offsets = [0.]
+    rows = []
+    for i,(left,right) in enumerate(zip(parts,parts[1:])):
+        hit = swept_contact(right.triangles*1000,left.triangles*1000,stroke)
+        if hit is None or hit["travel_mm"]<reference["rows"][i]["gap_mm"]-1e-6:
+            raise ValueError("Missing or inconsistent contact")
+        offsets.append(offsets[-1]+hit["travel_mm"])
+        point = hit.pop("point_mm")
+        point[0] += offsets[i]
+        rows.append(dict(pair=[i,i+1],assembly_point_mm=point,**hit))
+    moved = [m.copy().apply_translation([x/1000,0,0]) for m,x in zip(parts,offsets,strict=True)]
+    if any(gap(a,b)["gap_mm"]>1e-6 for a,b in zip(moved,moved[1:])):
+        raise ValueError("Assembled contacts failed distance verification")
+    return dict(sha256=reference["sha256"],offsets_mm=offsets,total_mm=offsets[-1],rows=rows)
+
+
+def measure(path,reference,*,cumulative=False):
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     if digest!=reference["sha256"]:
         raise ValueError("Changed assembly")
     parts = shells(path)
+    if cumulative:
+        return take_up(parts,reference)
     rows = []
     for i,j,direction in ((0,1,-1),(11,10,1)):
         stroke = np.array([direction*.5,0.,0.])
@@ -55,10 +81,11 @@ def measure(path,reference):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--export",type=Path)
+    parser.add_argument("--cumulative",action="store_true",help="Take up all eleven gaps along X")
     args = parser.parse_args()
     data = Path("docs/physical_ai")
     ref = json.loads((data/"chain-web-613-clearance.json").read_text())
-    report = dict(source=measure(data/"interlocked-chain-001.glb",ref["source"]))
+    report = dict(source=measure(data/"interlocked-chain-001.glb",ref["source"],cumulative=args.cumulative))
     if args.export:
-        report["export"] = measure(args.export,ref["export"])
+        report["export"] = measure(args.export,ref["export"],cumulative=args.cumulative)
     print(json.dumps(report,indent=2,allow_nan=False))

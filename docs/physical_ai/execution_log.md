@@ -15594,3 +15594,11 @@ WEB guide and changelog checked. Latest visible optimizer 2.0.16. All 13 reports
 [Job 613 end pulls](pai-2-compression.md#first-contact-during-an-axial-pull) contacted 5.817 and 9.119 µm earlier on the export. All four contact witnesses passed independent distance checks. Next, measure the accumulated travel difference for all eleven adjacent pairs under constrained axial translation. No distinct service failure established.
 
 WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No new upload, report or credit use. The embodiment and chain suites passed 46 tests. Both new output files reproduced byte for byte and the site build check passed.
+
+### Forearm wall sensitivity and accumulated chain travel
+
+2026-12-18 KST. [Forearm screening](embodiment.md#forearm-load-and-wall-thickness) combined an independent 100 N static case with unloaded motion. The short 4 mm design passed both strategies and the reference passed with braking. All three 2 mm controls failed the illustrative stress and displacement thresholds. Next, propagate wall thickness through the motion and inertia models, verify design hashes and compare matched 2, 3 and 4 mm sections before selecting candidates.
+
+[Constrained chain extension](pai-2-compression.md#constrained-chain-extension) decreased by 80.33 µm across eleven interfaces. All 22 assembled contact distances and reverse translations agreed within 0.000001 mm. Next, check whether rotation about the chain axis changes this travel difference under a fixed angular perturbation. Reuse job 613.
+
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No new upload, report or credit use. The embodiment and chain suites passed 49 tests. Both outputs reproduced byte for byte and the site build check passed.

@@ -236,3 +236,22 @@ done
 ```
 
 A combined pass requires settling at the deadline and no assessed dynamic exceedance in either phase. Intermediate tracking failures remain. The 4 N·m case is an exploratory sensitivity check on one synthetic return. Neither threshold establishes a motor rating or continuous safety margin.
+
+## Forearm load and wall thickness
+
+We screened a separate bench condition for each arm. The model clamps the forearm root and applies a transverse 100 N tip load along the 70 mm section height. The outer width is 50 mm. The tube has uniform 4 mm walls in the motion model and 2 mm walls in a static sensitivity control. The material record specifies E = 70 GPa and G = 25.735 GPa. With force F, length L, section modulus S and second moment I, the bending stress is FL/S. Tip displacement adds FL³/(3EI) and FL/(GA), with effective shear area A approximated by two webs of full height.
+
+| Length | Stress at 4 mm | Deflection at 4 mm | Stress at 2 mm | Deflection at 2 mm |
+|---|---:|---:|---:|---:|
+| 145.46 mm | 0.856 MPa | 3.472 µm | 1.556 MPa | 6.499 µm |
+| 165.46 mm | 0.973 MPa | 4.773 µm | 1.770 MPa | 8.891 µm |
+| 185.46 mm | 1.091 MPa | 6.392 µm | 1.984 MPa | 11.860 µm |
+
+```sh
+python -m projects.manipulator.embodiment_structure \
+  docs/physical_ai/embodiment-policy-v1.json docs/physical_ai/embodiment-return-v1.json --expect-split held_out
+```
+
+The [six evaluations](embodiment-structure-v1.jsonl) use illustrative thresholds of 1 MPa bending stress, 5 µm tip deflection and 10 N·m sampled dynamic torque. The short 4 mm design met all three checks and settled under both controllers. The reference design did so only with braking. The long design failed both structural criteria. All 2 mm controls exceeded both structural thresholds. Motion and torque results apply only to the original 4 mm designs under zero payload.
+
+This is an analytical comparison of uniform sections. The short spans make shear assumptions significant. The model excludes joints, local load introduction, cutouts, stress concentrations and build variation. The screening thresholds are experimental choices. No hardware qualification follows from this calculation.

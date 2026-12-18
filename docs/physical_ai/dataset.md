@@ -32,6 +32,8 @@ The [settling experiment](embodiment-settling-v1.jsonl) pairs the two velocity s
 
 For the [combined settling and torque records](embodiment-hold-dynamics-v1.jsonl), group by `source_run_id` when comparing limits. Twelve rows represent six motions at two thresholds. Both phases require interior samples. A phase with no assessed samples cannot support a combined pass.
 
+The [forearm records](embodiment-structure-v1.jsonl) join the structural load case to each motion by the original design digest. The nested `thin_wall_static_only` design has a distinct digest and no motion label. Deduplicate by geometry when counting the three thin sections across the two strategies. The 100 N fixture load is separate from the zero-payload motion.
+
 ## Existing capability and required extensions
 
 The current `generate_dataset` pipeline performs parameter generation, B-rep construction, STEP round-trip checks, optional solver labelling and PartRecord/JSONL export. Setting `labelled=False` produces geometry without physics labels. This is a CAD dataset foundation; it does not generate robot learning episodes with camera observations, actions and rewards.

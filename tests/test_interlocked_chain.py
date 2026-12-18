@@ -109,3 +109,22 @@ def test_axial_pull_source_and_short_stroke():
         i,j = row["moving"],row["fixed"]
         assert swept_contact(parts[i].triangles*1000,parts[j].triangles*1000,
                              np.array(row["stroke_mm"])*.79) is None
+
+
+def test_chain_take_up_and_consistency_with_end_pulls():
+    import json
+    from scripts.measure_chain_pull import measure
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    ref = json.loads((data/"chain-web-613-clearance.json").read_text())
+    pulls = json.loads((data/"chain-web-613-pull.json").read_text())
+    saved = json.loads((data/"chain-web-613-takeup.json").read_text())
+    source = measure(data/"interlocked-chain-001.glb",ref["source"],cumulative=True)
+    np.testing.assert_allclose(source["offsets_mm"],saved["source"]["offsets_mm"],atol=1e-7)
+    for key,report in saved.items():
+        travel = np.diff(report["offsets_mm"])
+        assert len(travel)==11 and np.all(travel>0)
+        np.testing.assert_allclose(travel,[r["travel_mm"] for r in report["rows"]])
+        np.testing.assert_allclose(travel[[0,-1]],[r["travel_mm"] for r in pulls[key]["rows"]])
+        np.testing.assert_allclose(travel.sum(),report["total_mm"])
+    assert 0.080 < source["total_mm"]-saved["export"]["total_mm"] < 0.081
