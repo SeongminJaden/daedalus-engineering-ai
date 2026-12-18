@@ -143,3 +143,27 @@ Remove `--terminal-only` to inspect all 25 states per design. At each update the
 | 4 rad/s | 1.817 mm | 0.060 mm | 0.051 mm |
 
 All three faster runs passed the [terminal screen](embodiment-rollout-v1.jsonl) of 5 mm final error and sampled joint and holding limits. All six runs missed the intermediate target at 1.4 s. Terminal success alone would conceal that failure. The speed caps and 10 N·m limits are illustrative. This model omits acceleration, inertia, contact, collision and continuous load checks.
+
+## Sampled inverse dynamics
+
+All nine return runs reached the final waypoint within 5 mm. Five exceeded the illustrative dynamic limit at one or more interior samples.
+
+| Update period | Interior samples per arm | Short arm | Reference | Long arm |
+|---|---:|---:|---:|---:|
+| 100 ms | 23 | 5.041 | 6.691 | 7.304 |
+| 50 ms | 47 | 6.578 | 11.670 | 10.660 |
+| 25 ms | 95 | 19.999 | 21.927 | 18.536 |
+
+Values are maximum absolute sampled joint torque in N·m. The shoulder set every maximum. Static holding demand stayed below 3.81 N·m. At 25 ms the three arms exceeded 10 N·m at 2, 5 and 6 samples respectively. Each joint had the same 4 rad/s speed cap.
+
+```sh
+for dt in 0.1 0.05 0.025; do
+  python -m projects.manipulator.embodiment_dynamics \
+    docs/physical_ai/embodiment-policy-v1.json docs/physical_ai/embodiment-return-v1.json \
+    --dt-s "$dt" --joint-speeds-rad-s 4 4 4 4 4 4 --expect-split held_out --summary
+done
+```
+
+The [nine summaries](embodiment-dynamics-v1.jsonl) retain the state of maximum demand. Omit `--summary` for every state. The estimator fits a quadratic through three consecutive speed-limited joint positions and evaluates its derivatives at the middle time. Rigid-link inverse dynamics includes inertia, Coriolis and gravity terms. The two endpoints lack centred estimates and remain unassessed.
+
+Changing the period changes both the controller trajectory and the derivative estimates. The controller can switch joint speed abruptly. These observations cannot establish a continuous peak or a preferred control frequency. The model omits payload, motor inertia, friction and contact. A follow-up should bound acceleration and compare the results at matched update periods.

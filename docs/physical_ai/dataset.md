@@ -22,6 +22,10 @@ Join [policy evaluations](embodiment-policy-evaluation-v1.jsonl) to the direct d
 
 The [return fixture](embodiment-return-v1.json) extends `bench-transfer-001` and shares its held-out partition. Keep both together even though the extra waypoint changes the trajectory hash. The loader requires declared static evaluation and kinematic rollout permissions. Within a trajectory, `pair_id` matches steps at the same configured interval across speed caps and designs. Group rows by `run_id` and order by `step`. The [terminal subset](embodiment-rollout-v1.jsonl) retains six final states. Use `all_goals_so_far` to check sampled position tracking separately from terminal success.
 
+### Sampled dynamics v1
+
+The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.
+
 ## Existing capability and required extensions
 
 The current `generate_dataset` pipeline performs parameter generation, B-rep construction, STEP round-trip checks, optional solver labelling and PartRecord/JSONL export. Setting `labelled=False` produces geometry without physics labels. This is a CAD dataset foundation; it does not generate robot learning episodes with camera observations, actions and rewards.

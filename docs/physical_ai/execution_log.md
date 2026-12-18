@@ -15554,3 +15554,11 @@ WEB guide checked. Latest visible optimizer 2.0.16, 13 reports New without repli
 [Component-only coverage](pai-2-compression.md#registered-bushing-coverage) matched workcell first-hit counts at ten sites across three grid sizes. The isolated export retained every sample. Triangle budgets differ. Next, compare depth fidelity on common hits and close the contour study with a concise retest protocol for a future optimizer revision.
 
 WEB guide checked. Latest visible optimizer 2.0.16. All 13 issues remained New without replies. Jobs remained at 19 through 415 with 243 credits. No upload, report or credit use. The embodiment and hinge suites passed 234 tests. Both new evaluation outputs reproduced byte for byte and the site build check passed.
+
+### Sampled dynamics and contour study closeout
+
+2026-12-18 KST. [Inverse dynamics](embodiment.md#sampled-inverse-dynamics) flagged five of nine synthetic runs above 10 N·m despite nine terminal kinematic passes. Changing the update period changes the trajectory. Next, add an acceleration-limited control and compare torque and tracking at matched periods with the current speed-only baseline.
+
+[Common-ray depth](pai-2-compression.md#common-ray-depth-and-retest-protocol) exceeded 100 µm error at 61,448 workcell and 9,933 isolated hits out of 62,229 shared samples. The 250° patch had no shared depth. The contour study is closed pending a relevant revision. Next, audit prior reports and outstanding complex assembly cases for a distinct connectivity or joint-motion mechanism before considering a new WEB run.
+
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 19 through 415 with 243 credits. No new service run, report or credit use. The embodiment and hinge suites passed 238 tests. Both output files reproduced byte for byte and the site build check passed.

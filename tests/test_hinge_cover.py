@@ -4691,3 +4691,25 @@ def test_isolated_barrel_pixel_coverage_and_scene_counts():
         assert paired["workcell"]==[s["counts"].get("bushing-3-0",0) for s in full["samples"]]
         if paired["angle"]==250:
             assert paired["workcell"]==[0,0,0]
+
+
+def test_common_bushing_depth_pairs_and_missing_coverage():
+    import json
+    from scripts.check_bushing_pixel_coverage import depth_stats
+
+    depths = dict(source=np.array([1.,2.,3.]),workcell=np.array([1.001,-np.inf,3.]),
+                  isolated=np.array([1.,2.,-np.inf]))
+    stats = depth_stats(depths)
+    assert stats["common"]==1 and stats["workcell"]["median_um"]==1000
+    depths["source"][0] = -np.inf
+    assert depth_stats(depths)["isolated"] is None
+    data = REFERENCE.parent
+    saved = json.loads((data/"bushing-web-415-pixel-depth.json").read_text())
+    coverage = json.loads((data/"bushing-web-415-pixel-coverage.json").read_text())
+    assert saved["sha256"]==coverage["sha256"]
+    assert saved["plan_sha256"]==coverage["plan_sha256"]
+    for row,ref in zip(saved["rows"],coverage["rows"],strict=True):
+        assert [s["common"] for s in row["depth"]]==ref["workcell"]
+    finest = [r["depth"][-1] for r in saved["rows"] if r["angle"]!=250]
+    assert sum(r["common"] for r in finest)==62229
+    assert [sum(r[k]["above_100_um"] for r in finest) for k in ("workcell","isolated")]==[61448,9933]

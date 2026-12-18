@@ -1,0 +1,471 @@
+{
+  "plan_sha256": "166b64a3ed3396bff2462fb8e8c99e8122490162b6b42fdf2e9d57ddf6c7ab5f",
+  "sha256": {
+    "source": "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c",
+    "workcell": "37e6db59740c0376ad0824230ffd6ae00113530ef4f37d8edb8c2a03b02629cb",
+    "isolated": "f414247eaa6b58f8415fde64ed9ca04a45fd71b4906f7d2bf777d34f67de7ebb"
+  },
+  "grid_sizes": [
+    33,
+    65,
+    129
+  ],
+  "rows": [
+    {
+      "angle": 245,
+      "side": "right",
+      "depth": [
+        {
+          "common": 627,
+          "total": 1089,
+          "workcell": {
+            "median_um": 1930.635,
+            "max_um": 4229.86,
+            "above_100_um": 627
+          },
+          "isolated": {
+            "median_um": 38.068,
+            "max_um": 90.91,
+            "above_100_um": 0
+          }
+        },
+        {
+          "common": 2405,
+          "total": 4225,
+          "workcell": {
+            "median_um": 1930.397,
+            "max_um": 4245.823,
+            "above_100_um": 2405
+          },
+          "isolated": {
+            "median_um": 38.084,
+            "max_um": 91.242,
+            "above_100_um": 0
+          }
+        },
+        {
+          "common": 9417,
+          "total": 16641,
+          "workcell": {
+            "median_um": 1930.276,
+            "max_um": 4253.99,
+            "above_100_um": 9417
+          },
+          "isolated": {
+            "median_um": 38.61,
+            "max_um": 91.411,
+            "above_100_um": 0
+          }
+        }
+      ]
+    },
+    {
+      "angle": 246,
+      "side": "right",
+      "depth": [
+        {
+          "common": 528,
+          "total": 1089,
+          "workcell": {
+            "median_um": 2249.708,
+            "max_um": 2273.641,
+            "above_100_um": 528
+          },
+          "isolated": {
+            "median_um": 38.503,
+            "max_um": 94.523,
+            "above_100_um": 0
+          }
+        },
+        {
+          "common": 2045,
+          "total": 4225,
+          "workcell": {
+            "median_um": 2249.705,
+            "max_um": 2275.169,
+            "above_100_um": 2045
+          },
+          "isolated": {
+            "median_um": 35.459,
+            "max_um": 99.587,
+            "above_100_um": 0
+          }
+        },
+        {
+          "common": 8060,
+          "total": 16641,
+          "workcell": {
+            "median_um": 2249.701,
+            "max_um": 2275.164,
+            "above_100_um": 8060
+          },
+          "isolated": {
+            "median_um": 36.122,
+            "max_um": 99.907,
+            "above_100_um": 0
+          }
+        }
+      ]
+    },
+    {
+      "angle": 247,
+      "side": "right",
+      "depth": [
+        {
+          "common": 429,
+          "total": 1089,
+          "workcell": {
+            "median_um": 2600.235,
+            "max_um": 2724.406,
+            "above_100_um": 429
+          },
+          "isolated": {
+            "median_um": 50.922,
+            "max_um": 59.762,
+            "above_100_um": 0
+          }
+        },
+        {
+          "common": 1690,
+          "total": 4225,
+          "workcell": {
+            "median_um": 2602.287,
+            "max_um": 2733.578,
+            "above_100_um": 1690
+          },
+          "isolated": {
+            "median_um": 50.765,
+            "max_um": 60.939,
+            "above_100_um": 0
+          }
+        },
+        {
+          "common": 6708,
+          "total": 16641,
+          "workcell": {
+            "median_um": 2603.337,
+            "max_um": 2738.271,
+            "above_100_um": 6708
+          },
+          "isolated": {
+            "median_um": 50.685,
+            "max_um": 60.736,
+            "above_100_um": 0
+          }
+        }
+      ]
+    },
+    {
+      "angle": 248,
+      "side": "right",
+      "depth": [
+        {
+          "common": 330,
+          "total": 1089,
+          "workcell": {
+            "median_um": 2984.442,
+            "max_um": 3124.811,
+            "above_100_um": 330
+          },
+          "isolated": {
+            "median_um": 51.657,
+            "max_um": 121.087,
+            "above_100_um": 66
+          }
+        },
+        {
+          "common": 1300,
+          "total": 4225,
+          "workcell": {
+            "median_um": 2986.818,
+            "max_um": 3137.188,
+            "above_100_um": 1300
+          },
+          "isolated": {
+            "median_um": 50.471,
+            "max_um": 124.885,
+            "above_100_um": 260
+          }
+        },
+        {
+          "common": 5179,
+          "total": 16641,
+          "workcell": {
+            "median_um": 2990.792,
+            "max_um": 3151.424,
+            "above_100_um": 5179
+          },
+          "isolated": {
+            "median_um": 47.89,
+            "max_um": 126.828,
+            "above_100_um": 903
+          }
+        }
+      ]
+    },
+    {
+      "angle": 249,
+      "side": "right",
+      "depth": [
+        {
+          "common": 231,
+          "total": 1089,
+          "workcell": {
+            "median_um": 3501.644,
+            "max_um": 3682.675,
+            "above_100_um": 231
+          },
+          "isolated": {
+            "median_um": 137.999,
+            "max_um": 163.591,
+            "above_100_um": 231
+          }
+        },
+        {
+          "common": 910,
+          "total": 4225,
+          "workcell": {
+            "median_um": 3505.136,
+            "max_um": 3701.31,
+            "above_100_um": 910
+          },
+          "isolated": {
+            "median_um": 138.18,
+            "max_um": 169.127,
+            "above_100_um": 910
+          }
+        },
+        {
+          "common": 3483,
+          "total": 16641,
+          "workcell": {
+            "median_um": 3498.628,
+            "max_um": 3697.394,
+            "above_100_um": 3483
+          },
+          "isolated": {
+            "median_um": 137.842,
+            "max_um": 167.957,
+            "above_100_um": 3483
+          }
+        }
+      ]
+    },
+    {
+      "angle": 250,
+      "side": "right",
+      "depth": [
+        {
+          "common": 0,
+          "total": 1089,
+          "workcell": null,
+          "isolated": null
+        },
+        {
+          "common": 0,
+          "total": 4225,
+          "workcell": null,
+          "isolated": null
+        },
+        {
+          "common": 0,
+          "total": 16641,
+          "workcell": null,
+          "isolated": null
+        }
+      ]
+    },
+    {
+      "angle": 251,
+      "side": "right",
+      "depth": [
+        {
+          "common": 33,
+          "total": 1089,
+          "workcell": {
+            "median_um": 280.586,
+            "max_um": 286.227,
+            "above_100_um": 33
+          },
+          "isolated": {
+            "median_um": 35.227,
+            "max_um": 35.227,
+            "above_100_um": 0
+          }
+        },
+        {
+          "common": 130,
+          "total": 4225,
+          "workcell": {
+            "median_um": 280.704,
+            "max_um": 290.323,
+            "above_100_um": 130
+          },
+          "isolated": {
+            "median_um": 35.27,
+            "max_um": 36.682,
+            "above_100_um": 0
+          }
+        },
+        {
+          "common": 401,
+          "total": 16641,
+          "workcell": {
+            "median_um": 279.027,
+            "max_um": 292.418,
+            "above_100_um": 401
+          },
+          "isolated": {
+            "median_um": 34.58,
+            "max_um": 37.427,
+            "above_100_um": 0
+          }
+        }
+      ]
+    },
+    {
+      "angle": 252,
+      "side": "right",
+      "depth": [
+        {
+          "common": 528,
+          "total": 1089,
+          "workcell": {
+            "median_um": 211.795,
+            "max_um": 366.326,
+            "above_100_um": 528
+          },
+          "isolated": {
+            "median_um": 15.709,
+            "max_um": 53.047,
+            "above_100_um": 0
+          }
+        },
+        {
+          "common": 2015,
+          "total": 4225,
+          "workcell": {
+            "median_um": 209.208,
+            "max_um": 366.116,
+            "above_100_um": 2015
+          },
+          "isolated": {
+            "median_um": 14.704,
+            "max_um": 52.93,
+            "above_100_um": 0
+          }
+        },
+        {
+          "common": 7998,
+          "total": 16641,
+          "workcell": {
+            "median_um": 210.415,
+            "max_um": 371.07,
+            "above_100_um": 7998
+          },
+          "isolated": {
+            "median_um": 15.645,
+            "max_um": 54.81,
+            "above_100_um": 0
+          }
+        }
+      ]
+    },
+    {
+      "angle": 253,
+      "side": "right",
+      "depth": [
+        {
+          "common": 891,
+          "total": 1089,
+          "workcell": {
+            "median_um": 201.359,
+            "max_um": 473.56,
+            "above_100_um": 840
+          },
+          "isolated": {
+            "median_um": 49.406,
+            "max_um": 115.768,
+            "above_100_um": 99
+          }
+        },
+        {
+          "common": 3496,
+          "total": 4225,
+          "workcell": {
+            "median_um": 202.73,
+            "max_um": 491.316,
+            "above_100_um": 3296
+          },
+          "isolated": {
+            "median_um": 47.472,
+            "max_um": 117.556,
+            "above_100_um": 325
+          }
+        },
+        {
+          "common": 13732,
+          "total": 16641,
+          "workcell": {
+            "median_um": 202.371,
+            "max_um": 493.574,
+            "above_100_um": 12951
+          },
+          "isolated": {
+            "median_um": 48.387,
+            "max_um": 118.471,
+            "above_100_um": 1290
+          }
+        }
+      ]
+    },
+    {
+      "angle": 274,
+      "side": "left",
+      "depth": [
+        {
+          "common": 464,
+          "total": 1089,
+          "workcell": {
+            "median_um": 556.819,
+            "max_um": 583.368,
+            "above_100_um": 464
+          },
+          "isolated": {
+            "median_um": 107.564,
+            "max_um": 119.441,
+            "above_100_um": 264
+          }
+        },
+        {
+          "common": 1830,
+          "total": 4225,
+          "workcell": {
+            "median_um": 556.419,
+            "max_um": 582.419,
+            "above_100_um": 1830
+          },
+          "isolated": {
+            "median_um": 107.251,
+            "max_um": 119.12,
+            "above_100_um": 1105
+          }
+        },
+        {
+          "common": 7251,
+          "total": 16641,
+          "workcell": {
+            "median_um": 556.318,
+            "max_um": 583.645,
+            "above_100_um": 7251
+          },
+          "isolated": {
+            "median_um": 107.416,
+            "max_um": 119.489,
+            "above_100_um": 4257
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4914,6 +4914,16 @@ At the same 176 azimuths, 126 of 352 near-edge rays first hit another object in 
 
 Run `python -m scripts.check_workcell_barrel_occlusion` for the public assembly. Add `--decoded artifacts/beta/complex-workcell-001/decoded.glb` for the archived export. The [paired hits](workcell-web-400-barrel-occlusion.json) follow the [held-out ray order](workcell-web-400-barrel-holdout.json). Each entry gives node identity and signed depth in µm relative to the source probe, positive toward the camera. The observed switches follow the same contour loss as the original four views.
 
+### Common-ray depth and retest protocol
+
+At the finest grid, 62,229 of 166,410 rays intersected the source and both exported bushings. Among these same rays, absolute depth error exceeded 100 µm at 61,448 workcell hits and 9,933 isolated hits. At 250° no ray hit all three surfaces, so both depth summaries are undefined there. This separate coverage failure would disappear in a depth-only score.
+
+These are selected near-edge patches with correlated samples. The threshold is a diagnostic choice. The triangle budgets differ, and the sample counts cannot identify the optimizer mechanism or estimate sensor error across a full scene.
+
+Reproduce the [paired depth statistics](bushing-web-415-pixel-depth.json) with `python -m scripts.check_bushing_pixel_coverage --archive artifacts/beta --depth`.
+
+For a future optimizer revision, preserve the original files and hashes. Record the new job ID, settings, cost, output hash and bushing triangle count separately. Register the export to the original source coordinates and reuse the ten centres, 30° elevation, 100 µm pitch and three grid sizes. Report component coverage before computing depth on the intersection of old, new and source hits. Record recovered and lost rays separately. A depth improvement on fewer surviving rays is inconclusive. Retain the complete assembly visibility check for occlusion changes.
+
 ### Registered bushing coverage
 
 We removed all surrounding triangles from the archived workcell and counted intersections with the bushing alone. The [ten registered footprints](bushing-web-415-pixel-coverage.json) use the same source-defined centres and sampling grids as the [assembly test](#finite-inspection-pixels). Every component count matched its full-scene visible count at all three resolutions. Removing foreground objects therefore recovered no missing samples in these patches.
