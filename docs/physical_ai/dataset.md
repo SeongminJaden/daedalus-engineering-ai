@@ -904,3 +904,5 @@ The [equal-weight comparison](embodiment-fixture-refit-blend-v1.json) stores the
 The [three-protocol matrix](embodiment-fixture-blend-matrix-v1.json) includes six new blends and two digest-linked earlier blends. Each development condition contributes one paired comparison per protocol pair. Keep missing endpoints in the assigned count and retain the associated dwell decision.
 
 The [station selection record](embodiment-fixture-station-selection-v1.json) references the frozen matrix digest. It retains incomplete options and ties. Compute position regret only when dwell failure counts match. These two directions reuse the same development conditions and add no episodes.
+
+The [shared controller comparison](embodiment-fixture-shared-controller-v1.json) references both the station selection and matrix digests. Its 18 assignments are combinations of existing outcomes. Shared assignments form a subset. Keep worst-station and total dwell failures separate.

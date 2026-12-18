@@ -1,0 +1,346 @@
+{
+  "by_arm": {
+    "baseline": {
+      "shared": [
+        {
+          "complete": true,
+          "dwell_failures": 0,
+          "max_angle_rad": 0.0017164247084744376,
+          "max_position_m": 0.00021706049630337417,
+          "protocol_by_station": {
+            "panel_rows-01": "late_only",
+            "panel_rows-02": "late_only"
+          },
+          "role": "baseline",
+          "total_dwell_failures": 0
+        }
+      ],
+      "shared_assigned": 3,
+      "shared_complete": 3,
+      "shared_minus_station_specific": {
+        "dwell_failures": 0,
+        "max_angle_rad": 0.0,
+        "max_position_m": 0.0
+      },
+      "station_specific": [
+        {
+          "complete": true,
+          "dwell_failures": 0,
+          "max_angle_rad": 0.0017164247084744376,
+          "max_position_m": 0.00021706049630337417,
+          "protocol_by_station": {
+            "panel_rows-01": "late_only",
+            "panel_rows-02": "late_only"
+          },
+          "role": "baseline",
+          "total_dwell_failures": 0
+        }
+      ],
+      "station_specific_assigned": 9,
+      "station_specific_complete": 9
+    },
+    "candidate": {
+      "shared": [
+        {
+          "complete": true,
+          "dwell_failures": 0,
+          "max_angle_rad": 0.0018884556213191134,
+          "max_position_m": 0.0002387719472562348,
+          "protocol_by_station": {
+            "panel_rows-01": "early_only",
+            "panel_rows-02": "early_only"
+          },
+          "role": "candidate",
+          "total_dwell_failures": 0
+        }
+      ],
+      "shared_assigned": 3,
+      "shared_complete": 3,
+      "shared_minus_station_specific": {
+        "dwell_failures": 0,
+        "max_angle_rad": 0.00035129838500529966,
+        "max_position_m": 4.461732538925978e-05
+      },
+      "station_specific": [
+        {
+          "complete": true,
+          "dwell_failures": 0,
+          "max_angle_rad": 0.0015371572363138137,
+          "max_position_m": 0.00019415462186697503,
+          "protocol_by_station": {
+            "panel_rows-01": "early_only",
+            "panel_rows-02": "blended"
+          },
+          "role": "candidate",
+          "total_dwell_failures": 0
+        }
+      ],
+      "station_specific_assigned": 9,
+      "station_specific_complete": 9
+    }
+  },
+  "included_in_policy_scores": false,
+  "matrix_sha256": "319a9ee12b76f039e9b060f5c0194da9b716fd4078ff719e99244dac40dc463f",
+  "options": [
+    {
+      "complete": true,
+      "dwell_failures": 1,
+      "max_angle_rad": 0.004364186198325692,
+      "max_position_m": 0.0005533254025314711,
+      "protocol_by_station": {
+        "panel_rows-01": "early_only",
+        "panel_rows-02": "early_only"
+      },
+      "role": "baseline",
+      "total_dwell_failures": 1
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0027594053125008593,
+      "max_position_m": 0.0003500104140302287,
+      "protocol_by_station": {
+        "panel_rows-01": "early_only",
+        "panel_rows-02": "blended"
+      },
+      "role": "baseline",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0024039062557678166,
+      "max_position_m": 0.0003043217434493278,
+      "protocol_by_station": {
+        "panel_rows-01": "early_only",
+        "panel_rows-02": "late_only"
+      },
+      "role": "baseline",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 1,
+      "max_angle_rad": 0.004364186198325692,
+      "max_position_m": 0.0005533254025314711,
+      "protocol_by_station": {
+        "panel_rows-01": "blended",
+        "panel_rows-02": "early_only"
+      },
+      "role": "baseline",
+      "total_dwell_failures": 1
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0027594053125008593,
+      "max_position_m": 0.0003500104140302287,
+      "protocol_by_station": {
+        "panel_rows-01": "blended",
+        "panel_rows-02": "blended"
+      },
+      "role": "baseline",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0019348173786161713,
+      "max_position_m": 0.00024491937610181166,
+      "protocol_by_station": {
+        "panel_rows-01": "blended",
+        "panel_rows-02": "late_only"
+      },
+      "role": "baseline",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 1,
+      "max_angle_rad": 0.004364186198325692,
+      "max_position_m": 0.0005533254025314711,
+      "protocol_by_station": {
+        "panel_rows-01": "late_only",
+        "panel_rows-02": "early_only"
+      },
+      "role": "baseline",
+      "total_dwell_failures": 1
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0027594053125008593,
+      "max_position_m": 0.0003500104140302287,
+      "protocol_by_station": {
+        "panel_rows-01": "late_only",
+        "panel_rows-02": "blended"
+      },
+      "role": "baseline",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0017164247084744376,
+      "max_position_m": 0.00021706049630337417,
+      "protocol_by_station": {
+        "panel_rows-01": "late_only",
+        "panel_rows-02": "late_only"
+      },
+      "role": "baseline",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0018884556213191134,
+      "max_position_m": 0.0002387719472562348,
+      "protocol_by_station": {
+        "panel_rows-01": "early_only",
+        "panel_rows-02": "early_only"
+      },
+      "role": "candidate",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0015371572363138137,
+      "max_position_m": 0.00019415462186697503,
+      "protocol_by_station": {
+        "panel_rows-01": "early_only",
+        "panel_rows-02": "blended"
+      },
+      "role": "candidate",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.001692130851092961,
+      "max_position_m": 0.00021372194191560708,
+      "protocol_by_station": {
+        "panel_rows-01": "early_only",
+        "panel_rows-02": "late_only"
+      },
+      "role": "candidate",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0019509958080032364,
+      "max_position_m": 0.0002464765610419231,
+      "protocol_by_station": {
+        "panel_rows-01": "blended",
+        "panel_rows-02": "early_only"
+      },
+      "role": "candidate",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0019509958080032364,
+      "max_position_m": 0.0002464765610419231,
+      "protocol_by_station": {
+        "panel_rows-01": "blended",
+        "panel_rows-02": "blended"
+      },
+      "role": "candidate",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0019509958080032364,
+      "max_position_m": 0.0002464765610419231,
+      "protocol_by_station": {
+        "panel_rows-01": "blended",
+        "panel_rows-02": "late_only"
+      },
+      "role": "candidate",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0032953126001035505,
+      "max_position_m": 0.0004161528515320211,
+      "protocol_by_station": {
+        "panel_rows-01": "late_only",
+        "panel_rows-02": "early_only"
+      },
+      "role": "candidate",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0032953126001035505,
+      "max_position_m": 0.0004161528515320211,
+      "protocol_by_station": {
+        "panel_rows-01": "late_only",
+        "panel_rows-02": "blended"
+      },
+      "role": "candidate",
+      "total_dwell_failures": 0
+    },
+    {
+      "complete": true,
+      "dwell_failures": 0,
+      "max_angle_rad": 0.0032953126001035505,
+      "max_position_m": 0.0004161528515320211,
+      "protocol_by_station": {
+        "panel_rows-01": "late_only",
+        "panel_rows-02": "late_only"
+      },
+      "role": "candidate",
+      "total_dwell_failures": 0
+    }
+  ],
+  "overall": {
+    "shared": [
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "max_angle_rad": 0.0017164247084744376,
+        "max_position_m": 0.00021706049630337417,
+        "protocol_by_station": {
+          "panel_rows-01": "late_only",
+          "panel_rows-02": "late_only"
+        },
+        "role": "baseline",
+        "total_dwell_failures": 0
+      }
+    ],
+    "shared_assigned": 6,
+    "shared_complete": 6,
+    "shared_minus_station_specific": {
+      "dwell_failures": 0,
+      "max_angle_rad": 0.00017926747216062385,
+      "max_position_m": 2.2905874436399143e-05
+    },
+    "station_specific": [
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "max_angle_rad": 0.0015371572363138137,
+        "max_position_m": 0.00019415462186697503,
+        "protocol_by_station": {
+          "panel_rows-01": "early_only",
+          "panel_rows-02": "blended"
+        },
+        "role": "candidate",
+        "total_dwell_failures": 0
+      }
+    ],
+    "station_specific_assigned": 18,
+    "station_specific_complete": 18
+  },
+  "rule": "One arm across both development stations. Minimize worst station dwell failures across two origins, then maximum final position norm and then maximum final angle across stations and origins. A shared protocol is a permitted station-specific assignment. Preserve all exact ties.",
+  "schema": "daedalus.fixture_shared_controller.v1",
+  "scope": "Retrospective optimization on the same two stations, all observed protocols and no unseen station evaluation. Missing or incomplete station options are unassessed.",
+  "split": "development",
+  "station_selection_sha256": "ce00dd14f973d5a2c172db8ccc480506ec560f9c1fb1f3263878778bfa4953b5"
+}

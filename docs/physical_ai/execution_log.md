@@ -16150,3 +16150,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Both development stations](embodiment.md#selecting-an-arm-and-controller-across-stations) selected the candidate but preferred different updates. Next compare a single fixed arm and protocol against a fixed arm with station-specific protocols on the same matrix. Quantify the cost of a shared controller under worst-case dwell and endpoint error. Keep the analysis retrospective.
 
 [Frame yaw](pai-2-compression.md#shared-frame-yaw) left 15 or 21 clear commands at 20 µm maximum center displacement. Next match the maximum command displacement itself across translation and yaw. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Controller sharing and matched frame displacement — 2026-12-19 KST
+
+[Controller sharing](embodiment.md#sharing-a-controller-across-stations) reversed the selected arm across the two development stations. Next audit the archived design identities and structural and actuator evidence for the two selected assignments. Separate nominal structural predictions from measured or simulated loads and mark missing checks explicitly.
+
+[Matched yaw and translation](pai-2-compression.md#matching-displacement-at-the-farthest-command) differed even with the same maximum command displacement. Next isolate the change in displacement magnitude from the local change in direction using a constant-magnitude tangential control. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

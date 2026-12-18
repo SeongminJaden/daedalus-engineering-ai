@@ -301,3 +301,5 @@ Run `python -m scripts.workcell_tray_bias docs/physical_ai/complex-workcell-001.
 Add `--global-bias` to the offline tray control to model a single frame translation. Verify that the shared minimum is at least the sum of the independent tray minima and that the angular fractions sum to one. Do not pool these directions as independent exports.
 
 Run `python -m scripts.workcell_frame_yaw docs/physical_ai/complex-workcell-001.glb --candidate` for the source control. Verify all 40 initial gaps are positive. Match displacement at the farthest tray center and record the maximum command displacement separately for both yaw directions.
+
+Use `--match-commands` with the source frame yaw control. Check that the translation norm equals the maximum yaw displacement and the farthest command never changes classification between those perturbations. Recompute the reference index for each input.

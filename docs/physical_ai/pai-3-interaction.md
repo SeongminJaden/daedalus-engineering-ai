@@ -269,3 +269,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [Three hold protocols](embodiment.md#three-payload-update-protocols) produced opposite design rankings by worst position error. The candidate had the smaller maximum with the early estimate or equal weights. The baseline had the smaller maximum after full replacement. Both arms passed every dwell check under both two-estimate protocols.
 
 [Selection across stations](embodiment.md#selecting-an-arm-and-controller-across-stations) chose the candidate arm twice with different payload protocols. Both retained dwell elsewhere. Their worst position errors exceeded the local optima by 95.17 and 52.32 µm.
+
+[Controller sharing](embodiment.md#sharing-a-controller-across-stations) changed the selected arm. Under a single rule the baseline minimized worst position error at 0.217 mm. With station-specific rules the candidate reached 0.194 mm. Both selections met dwell in all four conditions.

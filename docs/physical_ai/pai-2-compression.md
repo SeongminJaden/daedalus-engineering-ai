@@ -12205,3 +12205,16 @@ Run `python -m scripts.workcell_frame_yaw WEB_400.glb` for the [two yaw directio
 | 20 | 23.33 | 19 / 19 | 21 / 15 |
 
 Counts measure positive clearance across 40 synthetic commands on the archived export. At the largest positive angle, 18 originally clear commands became blocked and one gained clearance. Matching center displacement leaves a larger displacement at outlying commands.
+
+### Matching displacement at the farthest command
+
+Add `--match-commands` to the frame yaw command for the [matched comparison](workcell-matched-yaw-v1.json). The farthest command lies 490.41 mm from the pivot. Translate the whole frame by the displacement vector of that command under yaw. Both perturbations now have the same maximum displacement and agree at the reference command.
+
+| Maximum shift (µm) | Matched translation, − / + | Yaw, − / + |
+| ---: | ---: | ---: |
+| 5 | 32 / 32 | 32 / 33 |
+| 10 | 28 / 28 | 31 / 30 |
+| 15 | 22 / 22 | 29 / 27 |
+| 20 | 6 / 6 | 25 / 20 |
+
+Counts measure positive clearance for the same 40 commands on WEB 400. At 5 µm in the negative direction both counts were 32, yet one command cleared only under translation and another only under yaw. At 20 µm every translation direction cleared at most ten commands. Rotation moves targets near the pivot less than translation. A common maximum displacement therefore cannot predict clearance across the tray.

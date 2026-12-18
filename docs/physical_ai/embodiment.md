@@ -1346,3 +1346,14 @@ Run `python -m projects.manipulator.embodiment_fixture_station_selection` to rep
 | 02 → 01 | Candidate, equal weights | 0.2465 | 0.1942 | 52.32 |
 
 Both choices retained dwell at both velocity origins. The stations agreed on the arm and disagreed on the payload update. The evaluation optimum is a retrospective comparison. Both stations contributed to earlier development, so these differences cannot estimate performance on unseen hardware.
+
+### Sharing a controller across stations
+
+Run `python -m projects.manipulator.embodiment_fixture_shared_controller` for the [fixed-arm comparison](embodiment-fixture-shared-controller-v1.json). Each assignment uses one arm at both stations. Six assignments share a payload update rule. Allowing the rule to depend on station expands the set to 18, including the six shared options. Rank by the larger station failure count, then maximum position error and maximum angular error across stations and velocity origins.
+
+| Arm | Best shared rule | Worst error (mm / mrad) | Best rules for 01 and 02 | Worst error (mm / mrad) |
+| --- | --- | ---: | --- | ---: |
+| Baseline | Late estimate | 0.217 / 1.716 | Late, late | 0.217 / 1.716 |
+| Candidate | Early estimate | 0.239 / 1.888 | Early, equal weights | 0.194 / 1.537 |
+
+All four listed assignments met dwell in every condition. Requiring one update rule favored the baseline. Allowing separate rules favored the candidate and reduced the best maximum position error by 22.91 µm. On the candidate alone the reduction was 44.62 µm. This retrospective comparison reuses both development stations. It does not establish performance on a new station.
