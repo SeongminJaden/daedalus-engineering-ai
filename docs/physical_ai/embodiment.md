@@ -1269,3 +1269,14 @@ Run `python -m projects.manipulator.embodiment_fixture_hold_matrix` to reproduce
 | 02 | 0.005 | 0.035 | 0.089 | Both |
 
 Seven runs confirmed dwell at 2.25 s and stayed within both limits at every subsequent sample. In the remaining run, baseline row 02 at zero shift, all 97 samples exceeded the 0.5 mm position limit. The smallest error was 0.5533 mm. Speed stayed below 0.610 mm/s against a 1 mm/s limit. The failure concerns sustained position. Four related conditions per design do not estimate field success rates.
+
+### Exact payload diagnostic
+
+Run `python -m projects.manipulator.embodiment_fixture_hold_oracle` for the [diagnostic replay](embodiment-fixture-hold-oracle-v1.json) of the failed baseline row 02 hold at zero velocity phase. Reproduce the original encoder and torque history and the 0.548601 kg estimate. At tick 49 give the controller and predictor the exact 0.550 kg simulated payload. Keep the plant and compensated reference fixed.
+
+| Mass used after tick 49 | Transfer position RMS (mm) | Position error at 2 s (mm) | Position error at 4 s (mm) | Dwell |
+| --- | ---: | ---: | ---: | --- |
+| Estimated | 8.298 | 0.654 | 0.553 | Never confirmed |
+| Exact | 8.197 | 0.130 | 0.002 | Confirmed at 2.25 s |
+
+Correcting the 1.40 g underestimate was sufficient to recover dwell in this replay. The exact value came from the simulator. This intervention is excluded from policy scores, which remain seven of eight. A controller using observations alone still has to demonstrate recovery.

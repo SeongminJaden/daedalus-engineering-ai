@@ -12135,3 +12135,14 @@ The [two-coefficient correction](workcell-radial-pair-v1.json) uses the previous
 | 0.85 | 8.62 | 7.61 | 40 |
 
 Both layouts restored every original gap with exact measurements. With opposing errors at the two closely spaced markers, 33 source commands lost clearance. The wider layout preserved all source clearances in the nine sampled cases. The discrete grid does not establish a continuous error bound.
+
+### Independent validation under radial model mismatch
+
+The [second profile](workcell-radial-validation-v1.json) replaces the fitted amplitude with −40 − 100(u² − 1/3) + 100u⁴ in µm. The calibration still estimates only two coefficients. At each layout, nine fits use the same discrete marker errors as before. Independently perturb the validation reading by −5, 0 or +5 µm along X. These 27 readings per layout represent nine command sets.
+
+| Second radius | Exact marker validation error (µm) | Largest export gap change over nine fits (µm) | Minimum source clear count |
+| --- | ---: | ---: | ---: |
+| 0.62 | 5.31 | 31.61 | 3 of 40 |
+| 0.85 | 10.89 | 15.05 | 38 of 40 |
+
+The closer layout gave a smaller validation error with exact markers. It was more sensitive to opposing marker errors. With exact calibration readings at 0.62, a −5 µm validation perturbation reduced the apparent residual from 5.31 to 0.31 µm while the largest source gap change remained 5.61 µm. One noisy check cannot establish the accuracy of the fitted field.

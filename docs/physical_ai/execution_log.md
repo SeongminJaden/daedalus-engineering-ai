@@ -16108,3 +16108,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Seven of eight holds](embodiment.md#dwell-across-both-development-paths) confirmed dwell. Baseline row 02 at zero phase missed the position threshold throughout. Next isolate the payload estimate by comparing the same failing run with a diagnostic exact-mass override at tick 49. Preserve pre-update observations, commands, timing and the hidden plant. Label the override as an oracle, exclude it from policy scores and leave reserved cases untouched.
 
 [Second radial coefficient](pai-2-compression.md#radial-marker-spacing) restored exact gaps with clean markers. Opposing 5 µm errors reduced source clearances to seven of 40 at close spacing. Next compare the wider layout with the close layout on a second distortion profile and an independently perturbed validation marker. No new organizer email. Live replies and APP eligibility remain unverified. No login retry, upload, debit or cloud launch.
+
+### Exact payload diagnostic and noisy radial validation — 2026-12-19 KST
+
+[The diagnostic override](embodiment.md#exact-payload-diagnostic) recovered the failing baseline hold. The original policy remains at seven of eight. Next evaluate a causal second fit at hold onset using only the latest 48 completed delayed intervals and the existing quantized estimator. Preserve the original transfer, retain fit failures, and keep the comparison exploratory.
+
+[Higher-order radial distortion](pai-2-compression.md#independent-validation-under-radial-model-mismatch) left 38 of 40 source commands clear in the worst wider-layout case and three at close spacing. The independent reading can mask errors. Next compare residuals at two withheld radii under shared and opposing marker noise. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
