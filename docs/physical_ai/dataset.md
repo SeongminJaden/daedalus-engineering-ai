@@ -8,6 +8,12 @@ The [research protocol](embodiment.md) specifies two data flows. Demonstrations 
 
 The [Cartesian control](embodiment-cartesian-v1.jsonl) groups three designs by `task_id`. Use `design_sha256` to join arm geometries and `row_id` for the evaluation condition. Keep all three designs in the assigned split. Exclude negative controls from task scores and report their rejection separately. Coordinates are world-frame metres and initial joint angles are radians.
 
+### Synthetic Cartesian demonstration v1
+
+The [input](embodiment-demo-v1.json) specifies one complete trajectory with 1–1,000 positions in metres in the arm base frame. Timestamps in seconds must increase strictly from a nonnegative start. The loader requires synthetic provenance, a declared creator and method, and permission for static evaluation. Review provenance and rights independently before accepting external data. A matching digest checks integrity only.
+
+For the content digest, remove the top-level `content_sha256` field and hash the UTF-8 encoding of Python `json.dumps(doc, sort_keys=True, separators=(",", ":"))` using SHA-256. The [output](embodiment-demo-evaluation-v1.jsonl) also identifies the original file bytes. Keep all rows with the same `trajectory_group_id` together. This key covers frame, units and ordered samples and survives a change of split label. Use `--expect-split` to reject an unexpected assignment. The loader evaluates one file at a time. Cross-file split auditing remains open.
+
 ## Existing capability and required extensions
 
 The current `generate_dataset` pipeline performs parameter generation, B-rep construction, STEP round-trip checks, optional solver labelling and PartRecord/JSONL export. Setting `labelled=False` produces geometry without physics labels. This is a CAD dataset foundation; it does not generate robot learning episodes with camera observations, actions and rewards.

@@ -86,3 +86,21 @@ Five prescribed world points in metres replace reference-derived targets. All th
 | (0.85, 0.20, 0.10) | Negative control | Outside | Outside | Outside |
 
 The second held-out point lies 21.33 mm beyond the short arm's outer bound and 1.33 mm beyond the reference bound. The reference solution misses the exact point by 4.00 mm, within tolerance. The longer arm has a 2.32 mm residual. This illustrates how a tolerance can change a design decision. Two evaluation points cannot establish generalization. Each row represents an independent static solve. No policy was trained or adapted.
+
+## Timestamped demonstration input
+
+```sh
+python -m projects.manipulator.embodiment_demo docs/physical_ai/embodiment-demo-v1.json --expect-split held_out
+python -m pytest -q tests/test_embodiment_demo.py
+```
+
+The [synthetic transfer](embodiment-demo-v1.json) contains four manually specified waypoints in the arm base frame. The [paired output](embodiment-demo-evaluation-v1.jsonl) records three static solves per waypoint under the same seed and limits as the Cartesian control.
+
+| Time (s) | −20 mm | Reference | +20 mm |
+|---|---|---|---|
+| 0.0 | Pass | Pass | Pass |
+| 0.4 | Pass | Pass | Pass |
+| 0.9 | Outside | Pass | Pass |
+| 1.4 | Outside | Outside | Outside |
+
+The last waypoint deliberately exceeds every design's reach. The four exclusions remain in the output. Each solve restarts at the same joint angles. Timestamps establish ordering only. The test gives no evidence of tracking between points or of policy performance.

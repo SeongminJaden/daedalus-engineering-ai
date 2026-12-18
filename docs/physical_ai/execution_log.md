@@ -15530,3 +15530,11 @@ WEB guide and changelog checked. Latest visible optimizer release 2.0.16. All 13
 [Assembly first hits](pai-2-compression.md#full-scene-barrel-visibility) changed from bushing to tray on 55 of 226 source-visible rays. The remaining 20 component misses were already occluded. Next, measure whether the observed 100 µm recovery on the four initial views holds across the 176 other angles. No distinct new mechanism established.
 
 WEB guide and changelog checked, latest visible optimizer 2.0.16. All 13 reports were New without replies. Jobs remained at 19 through 415, balance 243. No upload, new report or credit use. The embodiment and hinge suites passed 212 tests. IK, Cartesian and first-hit records reproduced byte for byte. Site generation check passed.
+
+### Synthetic demonstration ingestion and inset recovery
+
+2026-12-18 KST. [Timestamped input](embodiment.md#timestamped-demonstration-input) yielded 12 static evaluations across three designs. The shortened arm passed two of four positions and the other arms passed three each. All four failures exceeded the reach bound. Next, define a versioned frozen policy adapter with observation and action contracts, a deterministic synthetic test fixture, digest checks and explicit rejection of unsupported mappings. Keep learned checkpoints separate.
+
+[Inset recovery](pai-2-compression.md#inset-recovery-across-held-out-views) at 100 µm left eight bin hits in 225 source-visible probes. Independent triangle solves confirmed the eight misses. Next, evaluate whether a finite inspection pixel footprint suppresses or retains the bin contribution around the 246°–252° sector before treating these ray errors as a sensing consequence.
+
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 19 through 415 with 243 credits. No upload, report or credit use. The embodiment and hinge suites passed 223 tests. Both new outputs reproduced byte for byte and the site build check passed.

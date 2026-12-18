@@ -4914,6 +4914,14 @@ At the same 176 azimuths, 126 of 352 near-edge rays first hit another object in 
 
 Run `python -m scripts.check_workcell_barrel_occlusion` for the public assembly. Add `--decoded artifacts/beta/complex-workcell-001/decoded.glb` for the archived export. The [paired hits](workcell-web-400-barrel-occlusion.json) follow the [held-out ray order](workcell-web-400-barrel-holdout.json). Each entry gives node identity and signed depth in µm relative to the source probe, positive toward the camera. The observed switches follow the same contour loss as the original four views.
 
+### Inset recovery across held-out views
+
+Moving the probes from 25 to 100 µm inside the source silhouette recovered all eight initial rays. The other 176 angles gave a different result. Of 55 previously lost rays, 46 recovered the bushing and eight still hit the bin. One probe at 307° right moved behind a rim in both assemblies. This leaves 225 source-visible probes at the larger inset.
+
+The eight misses occur at 246°–252° right and 274° left. Even among the 217 retained hits, 191 changed depth by more than 100 µm. The median absolute shift was 0.523 mm and the maximum was 3.961 mm at 306° right. A separate linear solve for ray depth and triangle coordinates on the exported bushing confirmed the eight misses and reproduced all retained depths within 0.001 µm of the rounded records. These probes sample the contour region deliberately. Their frequency does not describe a whole image.
+
+Run `python -m scripts.check_workcell_barrel_occlusion --inset-um 100` for source visibility. Add `--decoded artifacts/beta/complex-workcell-001/decoded.glb` for the [paired recovery records](workcell-web-400-barrel-recovery.json). The comparison pairs angles and sides across insets. Moving inward changes the ray itself.
+
 ### Equal-count contour controls
 
 We kept the source profile and sampled 34 or 110 of its 128 meridians. For each count we shifted the retained index sequence by every integer offset modulo 128. Collapsing one bottom edge removed two triangles to match the archived face counts. All controls were closed solids. Each received the same eight world-space rays at 25 µm inset.

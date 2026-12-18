@@ -4619,3 +4619,35 @@ def test_barrel_first_hits_exclude_source_occlusions():
     assert len({i//2 for i,_,_ in lost})==50
     assert Counter(b for _,b,_ in lost)=={"bin-3_9abccd":42,"rim-x-3-0":13}
     assert all(46883 < d < 47984 for _,_,d in lost)
+
+
+def test_barrel_inset_recovery_preserves_visibility_denominator():
+    import json
+    from scripts.check_workcell_barrel_occlusion import compare, TARGET
+
+    data = REFERENCE.parent
+    old = json.loads((data/"workcell-web-400-barrel-occlusion.json").read_text())
+    new = json.loads((data/"workcell-web-400-barrel-recovery.json").read_text())
+    export = new.pop("decoded.glb")
+    assert compare(data,inset_um=100) == new
+    assert old["plan_sha256"] == new["plan_sha256"]
+    assert old["decoded.glb"]["sha256"] == export["sha256"]
+    plan = json.loads((data/"workcell-web-400-barrel-holdout.json").read_text())
+    paired = zip(old["workcell.glb"]["first_hits"],old["decoded.glb"]["first_hits"],
+                 new["workcell.glb"]["first_hits"],export["first_hits"],strict=True)
+    recovered = hidden = 0
+    missed = []
+    errors = []
+    for i,((a,_),(b,_),(c,x),(d,y)) in enumerate(paired):
+        if a==TARGET and b!=TARGET:
+            hidden += c!=TARGET
+            recovered += c==d==TARGET
+        if c==TARGET:
+            if d==TARGET:
+                errors.append(abs(x-y))
+            else:
+                missed.append((plan["azimuth_deg"][i//2],plan["side_order"][i%2]))
+    assert (recovered,hidden)==(46,1)
+    assert missed==[(a,"right") for a in range(246,253)]+[(274,"left")]
+    assert len(errors)==217 and max(errors)==3961.28
+    assert sum(error>100 for error in errors)==191
