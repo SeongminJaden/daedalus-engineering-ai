@@ -12160,3 +12160,9 @@ Run `python -m scripts.workcell_marker_swap WEB_400.glb` with the original low-d
 All source commands cleared. Of 38 commands blocked with both export observations, 20 were blocked with only the first observation replaced, five with only the second, seven with either alone and six only with both. The two clear export commands each failed under one single replacement. The joint effect can therefore conceal or amplify a marker error. The endpoint order follows the archived diagonals and has no physical priority.
 
 These synthetic commands isolate registration effects against fixed collision geometry. They do not measure a physical jam or a change in the collision surface.
+
+### Midpoint shift and rotation
+
+Add `--decompose` to the marker swap command to regenerate the [motion components](workcell-marker-motion-v1.json). Each rigid registration maps the nominal marker midpoint to the observed midpoint. The difference between commands therefore equals the midpoint shift plus the change in the rotated target offset. Apply each displacement separately to the source command and recompute the minimum gap against the fixed collision planes. The gaps themselves need not add.
+
+The midpoint shift alone blocked 35 of 40 commands. Among the six commands that lost clearance only when both marker observations changed, the midpoint shift alone blocked all six. Rotation alone blocked one, at bushing 1-1. There the midpoint shift alone produced −15.72 µm clearance and the combined displacement produced −0.63 µm. The remaining five commands shared tray 2. These are correlated targets on a single synthetic scene.

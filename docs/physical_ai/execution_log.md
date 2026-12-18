@@ -16126,3 +16126,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Row 02](embodiment.md#matched-refits-on-row-02) reached dwell in all four exploratory refits. Both half-step endpoint errors increased. Next apply the same estimator unchanged to row 01 for both designs and origins. Retain all regressions and compare worst endpoint errors before proposing a policy change.
 
 [Marker swaps](pai-2-compression.md#swapping-registration-markers) isolated six commands that lost clearance only when both observations changed, with the collision layer fixed. Next decompose their command displacement into translation and rotation about the nominal marker midpoint. No new organizer email. Live reports and APP access remain unverified. No login retry, cloud launch, upload or debit.
+
+### Refits at both stations and marker motion — 2026-12-19 KST
+
+[Two-station refits](embodiment.md#refits-across-two-stations) recovered one failure and increased both endpoint errors in five of eight pairs. Next evaluate whether a fixed equal-weight average of early and late estimates reduces regressions. Start with the recovered baseline and the largest candidate regression, using only delayed observations. Keep the original scores.
+
+[Marker decomposition](pai-2-compression.md#midpoint-shift-and-rotation) found midpoint motion sufficient for 35 of the 38 blocked export commands. Next check whether independent registration of tray centers restores clearance without assuming perfect orientation. No new organizer email. Live reports and APP access remain unverified. No login retry, upload, cloud launch or debit.

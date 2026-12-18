@@ -261,3 +261,5 @@ In the [eight development holds](embodiment.md#dwell-across-both-development-pat
 [Refitting at hold onset](embodiment.md#causal-refit-at-hold-onset) restored dwell on the selected baseline failure using delayed encoder and torque history. The transfer was unchanged. The effect on previously successful holds remains untested.
 
 Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02), the second fit recovered one failed hold and retained three passes. Both half-step runs finished farther from the target. Report the continuous errors alongside dwell.
+
+[Both stations](embodiment.md#refits-across-two-stations) reached dwell in all eight exploratory refits. Five pairs had higher position and orientation errors. The worst endpoint moved to the candidate on row 01. Keep the single-fit policy frozen.

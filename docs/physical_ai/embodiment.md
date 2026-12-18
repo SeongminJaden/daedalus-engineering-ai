@@ -1299,3 +1299,16 @@ Run `python -m projects.manipulator.embodiment_fixture_refit_matrix` to reproduc
 | Candidate | 0.5 | 0.0352 | 0.2137 | 2.25 |
 
 The refit recovered one failure and retained three passes without clipping or observed exits. Final position error increased on both half-step runs. Dwell alone conceals this sensitivity. This exploratory comparison reuses the baseline zero-origin replay and leaves the original development score unchanged.
+
+### Refits across two stations
+
+Run `python -m projects.manipulator.embodiment_fixture_refit_first` to regenerate the [eight paired comparisons](embodiment-fixture-refit-first-v1.json). Four new row 01 continuations use the same delayed estimator as row 02. All reproduced their transfer and hold-entry states and retained dwell at 2.25 s.
+
+| Row 01 arm | Velocity origin (steps) | Single fit at 4 s (mm) | Two fits at 4 s (mm) |
+| --- | ---: | ---: | ---: |
+| Baseline | 0 | 0.3043 | 0.1855 |
+| Baseline | 0.5 | 0.0230 | 0.2171 |
+| Candidate | 0 | 0.1942 | 0.2988 |
+| Candidate | 0.5 | 0.0490 | 0.4162 |
+
+Across the two stations, the second fit reduced the maximum position error from 0.553 to 0.416 mm and maximum angular error from 4.364 to 3.295 mrad. Both errors increased in five of eight pairs, including every half-step run. The worst case moved from the row 02 baseline to the row 01 candidate. All eight exploratory runs confirmed dwell. The frozen single-fit result remains seven of eight. Keep both protocols separate until an independent comparison can assess the tradeoff.

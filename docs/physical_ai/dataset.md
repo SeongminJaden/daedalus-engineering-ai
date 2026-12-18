@@ -896,3 +896,5 @@ The [exact payload diagnostic](embodiment-fixture-hold-oracle-v1.json) preserves
 The [hold refit](embodiment-fixture-hold-refit-v1.json) pairs a frozen control digest with two timestamped history digests. The second fit uses observations through tick 191 at controller tick 192. Preserve missing fits and keep this selected development replay outside policy scores.
 
 The [row 02 refit comparison](embodiment-fixture-refit-matrix-v1.json) contains three new continuations and one reused record identified by digest. Pair on role, task and velocity origin. Preserve continuous endpoint errors alongside the dwell transition to capture regressions within the passing set.
+
+The [two-station comparison](embodiment-fixture-refit-first-v1.json) joins four new row 01 continuations to four archived row 02 records. Count each station, role and velocity origin once. Missing endpoints retain their dwell outcomes and null changes. Compare paired changes and worst absolute errors separately.
