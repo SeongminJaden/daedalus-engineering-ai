@@ -1,0 +1,695 @@
+{
+  "schema": "daedalus.workcell_diagonal_check.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "bore_mm": 20.0,
+  "threshold_um": 40.0,
+  "source": {
+    "rows": [
+      {
+        "target": "bushing-0-1",
+        "separation_um": 0.0074504296482258555,
+        "alarm": false,
+        "gaps_um": [
+          16.96567224099797,
+          16.9650108578015
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.96546685804254
+      },
+      {
+        "target": "bushing-0-3",
+        "separation_um": 0.00745043116090472,
+        "alarm": false,
+        "gaps_um": [
+          16.955133191703247,
+          16.962527593571835
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.95883039263754
+      },
+      {
+        "target": "bushing-0-4",
+        "separation_um": 5.428769931944592e-10,
+        "alarm": false,
+        "gaps_um": [
+          16.958650006764636,
+          16.95865000724342
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.958650007004028
+      },
+      {
+        "target": "bushing-0-5",
+        "separation_um": 0.0074504307168155115,
+        "alarm": false,
+        "gaps_um": [
+          16.962528534465033,
+          16.955134133243497
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.958831333853396
+      },
+      {
+        "target": "bushing-0-7",
+        "separation_um": 0.007450430272726307,
+        "alarm": false,
+        "gaps_um": [
+          16.95264809355168,
+          16.95330947803879
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.95310409426977
+      },
+      {
+        "target": "bushing-1-1",
+        "separation_um": 0.0010593934618445104,
+        "alarm": false,
+        "gaps_um": [
+          16.965240193249702,
+          16.965369872088548
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.965305032669992
+      },
+      {
+        "target": "bushing-1-3",
+        "separation_um": 0.0010593927957103292,
+        "alarm": false,
+        "gaps_um": [
+          16.957950594058065,
+          16.959002019879474
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.95847630696877
+      },
+      {
+        "target": "bushing-1-4",
+        "separation_um": 8.950904182623619e-10,
+        "alarm": false,
+        "gaps_um": [
+          16.958488182356596,
+          16.95848818146148
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.958488181909036
+      },
+      {
+        "target": "bushing-1-5",
+        "separation_um": 0.0010593945720671686,
+        "alarm": false,
+        "gaps_um": [
+          16.95916528645161,
+          16.958113858836498
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.958639572644056
+      },
+      {
+        "target": "bushing-1-7",
+        "separation_um": 0.0010593936838891153,
+        "alarm": false,
+        "gaps_um": [
+          16.953007109733047,
+          16.952877429103967
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.95294226941764
+      },
+      {
+        "target": "bushing-2-1",
+        "separation_um": 0.01213781408715425,
+        "alarm": false,
+        "gaps_um": [
+          16.964778765882897,
+          16.961093833756102
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.963553186716968
+      },
+      {
+        "target": "bushing-2-3",
+        "separation_um": 0.012137815308399524,
+        "alarm": false,
+        "gaps_um": [
+          16.952316781825363,
+          16.964363317363564
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.958340049649106
+      },
+      {
+        "target": "bushing-2-4",
+        "separation_um": 1.2212453270876722e-09,
+        "alarm": false,
+        "gaps_um": [
+          16.957219024794565,
+          16.957219026007138
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.95721902534447
+      },
+      {
+        "target": "bushing-2-5",
+        "separation_um": 0.012137818194979388,
+        "alarm": false,
+        "gaps_um": [
+          16.96405333228082,
+          16.95200679422207
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.958030063306957
+      },
+      {
+        "target": "bushing-2-7",
+        "separation_um": 0.01213781408715425,
+        "alarm": false,
+        "gaps_um": [
+          16.9497060173128,
+          16.95241600299137
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.95167311255644
+      },
+      {
+        "target": "bushing-3-1",
+        "separation_um": 1.2560739669470202e-09,
+        "alarm": false,
+        "gaps_um": [
+          16.9655835267242,
+          16.965583527714724
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.965583527218595
+      },
+      {
+        "target": "bushing-3-3",
+        "separation_um": 1.2560739669470202e-09,
+        "alarm": false,
+        "gaps_um": [
+          16.958353953010207,
+          16.95835395378216
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.958353953395317
+      },
+      {
+        "target": "bushing-3-4",
+        "separation_um": 1.2560739669470202e-09,
+        "alarm": false,
+        "gaps_um": [
+          16.958766675808853,
+          16.95876667679938
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.958766676304986
+      },
+      {
+        "target": "bushing-3-5",
+        "separation_um": 1.2560739669470202e-09,
+        "alarm": false,
+        "gaps_um": [
+          16.95808266125899,
+          16.958082662249517
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.95808266175512
+      },
+      {
+        "target": "bushing-3-7",
+        "separation_um": 1.2560739669470202e-09,
+        "alarm": false,
+        "gaps_um": [
+          16.95322076320123,
+          16.95322076419002
+        ],
+        "either_blocked": false,
+        "mean_command_gap_um": 16.953220763695626
+      }
+    ],
+    "alarms": 0,
+    "missed": 0,
+    "false_alarms": 0,
+    "mean_blocked": 0
+  },
+  "visual": {
+    "rows": [
+      {
+        "target": "bushing-0-1",
+        "separation_um": 9.24137193368466,
+        "alarm": false,
+        "gaps_um": [
+          -10.863563152042206,
+          -1.8493085718121471
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -6.33815777457275
+      },
+      {
+        "target": "bushing-0-3",
+        "separation_um": 33.21632191831519,
+        "alarm": false,
+        "gaps_um": [
+          -6.961041779792939,
+          5.691435686119503
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": 8.356918271164998
+      },
+      {
+        "target": "bushing-0-4",
+        "separation_um": 26.480514472858335,
+        "alarm": false,
+        "gaps_um": [
+          -8.306583793998845,
+          5.89801385157511
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": 2.6294673157820774
+      },
+      {
+        "target": "bushing-0-5",
+        "separation_um": 30.204406658555207,
+        "alarm": false,
+        "gaps_um": [
+          -9.905644801194367,
+          -13.893668291270478
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -7.713985930425313
+      },
+      {
+        "target": "bushing-0-7",
+        "separation_um": 43.93435021628946,
+        "alarm": true,
+        "gaps_um": [
+          -5.828728952396098,
+          -9.949843720578194
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": 5.117454194056292
+      },
+      {
+        "target": "bushing-1-1",
+        "separation_um": 18.00904514802703,
+        "alarm": false,
+        "gaps_um": [
+          -3.086255866983217,
+          -7.705067687401035
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -3.628762741698238
+      },
+      {
+        "target": "bushing-1-3",
+        "separation_um": 24.320283249716073,
+        "alarm": false,
+        "gaps_um": [
+          -21.764541823315888,
+          -11.7586476927143
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -14.891471184476368
+      },
+      {
+        "target": "bushing-1-4",
+        "separation_um": 19.33603307577536,
+        "alarm": false,
+        "gaps_um": [
+          -18.244601514285154,
+          -15.62094455323515
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -15.536114919841026
+      },
+      {
+        "target": "bushing-1-5",
+        "separation_um": 14.573548588844728,
+        "alarm": false,
+        "gaps_um": [
+          -20.956664537941094,
+          -21.657753221044143
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -20.620887753107844
+      },
+      {
+        "target": "bushing-1-7",
+        "separation_um": 21.89837351327629,
+        "alarm": false,
+        "gaps_um": [
+          -33.4052550358694,
+          -24.37548123374912
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -27.795224110867615
+      },
+      {
+        "target": "bushing-2-1",
+        "separation_um": 31.518164494841432,
+        "alarm": false,
+        "gaps_um": [
+          -9.340677239875333,
+          -12.71452186021177
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -6.217030940804808
+      },
+      {
+        "target": "bushing-2-3",
+        "separation_um": 48.06196711660835,
+        "alarm": true,
+        "gaps_um": [
+          -9.713200598853236,
+          -6.2392008257274725
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": 9.983688231154225
+      },
+      {
+        "target": "bushing-2-4",
+        "separation_um": 52.486294383206186,
+        "alarm": true,
+        "gaps_um": [
+          -9.627766750964703,
+          -20.299474441902095
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -2.0313257293631812
+      },
+      {
+        "target": "bushing-2-5",
+        "separation_um": 66.53338779765281,
+        "alarm": true,
+        "gaps_um": [
+          -9.512597718639922,
+          -41.6804731002314
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -14.08810604934703
+      },
+      {
+        "target": "bushing-2-7",
+        "separation_um": 75.78422466994132,
+        "alarm": true,
+        "gaps_um": [
+          -9.914454569185867,
+          -38.68114654331095
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -4.811828748970889
+      },
+      {
+        "target": "bushing-3-1",
+        "separation_um": 21.6313297912371,
+        "alarm": false,
+        "gaps_um": [
+          -22.425782801592174,
+          -18.707920963792827
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -19.02176667469696
+      },
+      {
+        "target": "bushing-3-3",
+        "separation_um": 47.292650700623184,
+        "alarm": true,
+        "gaps_um": [
+          -29.921101314549226,
+          -21.192349212660265
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -18.63409799430886
+      },
+      {
+        "target": "bushing-3-4",
+        "separation_um": 37.809509623790355,
+        "alarm": false,
+        "gaps_um": [
+          -21.68202712351554,
+          -26.24577141208291
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -19.40689180871154
+      },
+      {
+        "target": "bushing-3-5",
+        "separation_um": 35.87306198083682,
+        "alarm": false,
+        "gaps_um": [
+          -13.442984345395786,
+          -32.82250808912465
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -20.188120417187484
+      },
+      {
+        "target": "bushing-3-7",
+        "separation_um": 55.277092521539636,
+        "alarm": true,
+        "gaps_um": [
+          -22.696982661421853,
+          -34.63944202740377
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -19.820220182981476
+      }
+    ],
+    "alarms": 7,
+    "missed": 13,
+    "false_alarms": 0,
+    "mean_blocked": 16
+  },
+  "shared_shift_30um_x": {
+    "rows": [
+      {
+        "target": "bushing-0-1",
+        "separation_um": 0.0074504296551647494,
+        "alarm": false,
+        "gaps_um": [
+          -13.004066065301286,
+          -12.996617879668799
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.000341972487645
+      },
+      {
+        "target": "bushing-0-3",
+        "separation_um": 0.00745043116090472,
+        "alarm": false,
+        "gaps_um": [
+          -13.002075146581472,
+          -13.001892299928722
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.001983723255965
+      },
+      {
+        "target": "bushing-0-4",
+        "separation_um": 5.389157964038493e-10,
+        "alarm": false,
+        "gaps_um": [
+          -13.000510537632126,
+          -13.00051053792703
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.000510537779578
+      },
+      {
+        "target": "bushing-0-5",
+        "separation_um": 0.007450430716815511,
+        "alarm": false,
+        "gaps_um": [
+          -13.00433967399775,
+          -13.004522521236836
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.004431097604282
+      },
+      {
+        "target": "bushing-0-7",
+        "separation_um": 0.007450430265787413,
+        "alarm": false,
+        "gaps_um": [
+          -12.996923582515516,
+          -13.00437176873781
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.000647675622327
+      },
+      {
+        "target": "bushing-1-1",
+        "separation_um": 0.0010593934618445104,
+        "alarm": false,
+        "gaps_um": [
+          -13.007594539218847,
+          -13.006535464862857
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.007065002040852
+      },
+      {
+        "target": "bushing-1-3",
+        "separation_um": 0.0010593927957103292,
+        "alarm": false,
+        "gaps_um": [
+          -13.007343550927933,
+          -13.00731755164014
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.007330551284904
+      },
+      {
+        "target": "bushing-1-4",
+        "separation_um": 8.950904182623619e-10,
+        "alarm": false,
+        "gaps_um": [
+          -13.007233567714424,
+          -13.007233567847997
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.007233567780343
+      },
+      {
+        "target": "bushing-1-5",
+        "separation_um": 0.0010593945720671686,
+        "alarm": false,
+        "gaps_um": [
+          -13.000412322914517,
+          -13.000438322467723
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.00042532269112
+      },
+      {
+        "target": "bushing-1-7",
+        "separation_um": 0.0010593936838891153,
+        "alarm": false,
+        "gaps_um": [
+          -13.006841168760817,
+          -13.00790024338222
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.007370706072386
+      },
+      {
+        "target": "bushing-2-1",
+        "separation_um": 0.01213781408715425,
+        "alarm": false,
+        "gaps_um": [
+          -12.994722420601319,
+          -12.982588262338071
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -12.988655341470562
+      },
+      {
+        "target": "bushing-2-3",
+        "separation_um": 0.012137815308399524,
+        "alarm": false,
+        "gaps_um": [
+          -12.998128096205694,
+          -12.997830212448102
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -12.99797915432603
+      },
+      {
+        "target": "bushing-2-4",
+        "separation_um": 1.2212453270876722e-09,
+        "alarm": false,
+        "gaps_um": [
+          -12.988823907232605,
+          -12.98882390720138
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -12.988823907218727
+      },
+      {
+        "target": "bushing-2-5",
+        "separation_um": 0.012137818194979388,
+        "alarm": false,
+        "gaps_um": [
+          -13.010826007509719,
+          -13.011123891338434
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.01097494942234
+      },
+      {
+        "target": "bushing-2-7",
+        "separation_um": 0.01213781408715425,
+        "alarm": false,
+        "gaps_um": [
+          -12.982893966411238,
+          -12.995028124618974
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -12.98896104551424
+      },
+      {
+        "target": "bushing-3-1",
+        "separation_um": 1.2560739669470202e-09,
+        "alarm": false,
+        "gaps_um": [
+          -13.00129479128026,
+          -13.001294792145886
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.00129479171394
+      },
+      {
+        "target": "bushing-3-3",
+        "separation_um": 1.2560739669470202e-09,
+        "alarm": false,
+        "gaps_um": [
+          -13.008329791914381,
+          -13.008329792781742
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.00832979234806
+      },
+      {
+        "target": "bushing-3-4",
+        "separation_um": 1.2560739669470202e-09,
+        "alarm": false,
+        "gaps_um": [
+          -13.00146335668842,
+          -13.001463357554046
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.001463357120366
+      },
+      {
+        "target": "bushing-3-5",
+        "separation_um": 1.2560739669470202e-09,
+        "alarm": false,
+        "gaps_um": [
+          -12.995877104298934,
+          -12.99587710516456
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -12.995877104732614
+      },
+      {
+        "target": "bushing-3-7",
+        "separation_um": 1.2560739669470202e-09,
+        "alarm": false,
+        "gaps_um": [
+          -13.00160049464566,
+          -13.001600495511287
+        ],
+        "either_blocked": true,
+        "mean_command_gap_um": -13.001600495079341
+      }
+    ],
+    "alarms": 0,
+    "missed": 20,
+    "false_alarms": 0,
+    "mean_blocked": 20
+  },
+  "scope": "Synthetic diagonal disagreement alarm for five noncorner targets per tray. A positive alarm predicts at least one blocked command. A shared marker offset moves only the observations. Collision geometry is used for scoring only."
+}

@@ -235,3 +235,5 @@ The [target-frame comparison](embodiment.md#loaded-position-in-the-target-frame)
 [Loaded torque checks](embodiment.md#torque-at-interpolation-knots) passed for both interpolation methods on all eight development cases. The largest component discrepancy between torque jumps and the loaded inertia prediction was below 1.4 × 10⁻¹⁵ N·m. A stationary control independently checked payload gravity through the point Jacobian and rejected an artificially small torque limit.
 
 [Closed-loop transfer](embodiment.md#closed-loop-transfer-with-a-heavier-payload) gave slightly higher position RMS with Jacobian rates on the first candidate development row. The trial checks both interpolants against identical original targets. No terminal hold or reserved cases entered this comparison.
+
+The [matched payload control](embodiment.md#matched-payload-control) completed 192 updates per interpolation choice without torque clipping or sampled travel violations. The mismatch effect exceeded the difference between interpolation methods on this row. Replacing the simulated load does not demonstrate adaptation to an unknown payload.

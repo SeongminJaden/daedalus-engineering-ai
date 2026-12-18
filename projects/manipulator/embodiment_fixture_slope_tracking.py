@@ -29,7 +29,10 @@ def nominal_cell(cells, mass):
     return selected[0]
 
 
-def simulate(arm,spline,spec):
+def simulate(arm,spline,spec,*,plant_payload_kg=None):
+    mass=spec["evaluator_only"]["physical_payload_kg"] if plant_payload_kg is None else plant_payload_kg
+    if not np.isfinite(mass) or mass<0:
+        raise ValueError("Expected a finite nonnegative plant payload")
     ctrl=spec["controller"]
     dt=1/ctrl["hz"]
     substeps=ctrl["plant_rk4_hz"]//ctrl["hz"]
@@ -61,7 +64,7 @@ def simulate(arm,spline,spec):
         clips+=last!=request
         peak=np.maximum(peak,np.abs(request))
         def acceleration(p,velocity):
-            m,b=terms(p,velocity,spec["evaluator_only"]["physical_payload_kg"])
+            m,b=terms(p,velocity,mass)
             return np.linalg.solve(m,last-b)
         for sub in range(substeps):
             q,v=rk4_step(q,v,dt/substeps,acceleration(q,v),acceleration)
@@ -79,7 +82,7 @@ def simulate(arm,spline,spec):
                 rigid_command_tracking_rms_m=float(np.sqrt(np.mean(np.square([0.,*tracking])))))
 
 
-def case(mode):
+def case(mode,*,plant_payload_kg=None):
     spec=load_spec((ROOT/"embodiment-task-family-v1.json").read_bytes())
     arm,task,design=inputs(ROLE,TASK)
     nominal=spec["controller"]["nominal_payload_kg"]
@@ -105,7 +108,7 @@ def case(mode):
         left=6*spline.c[0,k-1]*(times[k]-times[k-1])+2*spline.c[1,k-1]
         if not np.allclose(spline(times[k],nu=2)-left,witness["acceleration_jump_rad_s2"],atol=1e-12,rtol=0):
             raise ValueError("Frozen acceleration jump mismatch")
-    run=simulate(arm,spline,spec)
+    run=simulate(arm,spline,spec,plant_payload_kg=plant_payload_kg)
     score=score_transfer(arm,task,dict(waypoints=feed["command_ik"]),run)
     trace=run.pop("control_trace")
     return dict(mode=mode,task_sha256=task["task_sha256"],design_sha256=design["design_sha256"],

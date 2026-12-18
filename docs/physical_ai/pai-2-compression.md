@@ -12007,3 +12007,15 @@ For endpoint errors bounded by ε, let m and d be the norms of their mean and ha
 ```
 
 With the fixed collision layer and 19.96 mm pin, 11.99 µm per marker suffices across all 56 combinations. The source cleared all 56. Job 400 cleared three, with a worst gap of −54.77 µm. None of the export pairs satisfied its sufficient bound. The three clear cases illustrate that exceeding a sufficient bound alone does not prove interference. This experiment treats flange centres as proxy markers and makes no claim about camera precision.
+
+### Disagreement between tray diagonals
+
+For the five noncorner targets on each tray, [predict the command twice](workcell-diagonal-check-v1.json) using disjoint corner pairs. Flag a separation above 40 µm, the difference between the nominal bore and pin diameters. For a circular bore, two clear commands cannot be farther apart than this. The decision uses marker observations and nominal dimensions. The collision layer scores each prediction afterward.
+
+| Input | Targets with either command blocked | Flagged | Missed |
+| --- | ---: | ---: | ---: |
+| Source | 0 | 0 | 0 |
+| Job 400 | 20 | 7 | 13 |
+| Source markers shifted together by 30 µm | 20 | 0 | 20 |
+
+A shared translation preserves the separation exactly, so agreement cannot certify clearance. Averaging both predictions still left 16 of 20 export commands blocked. These targets share markers and are statistically dependent.

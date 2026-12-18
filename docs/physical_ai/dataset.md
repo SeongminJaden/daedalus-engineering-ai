@@ -870,3 +870,5 @@ The [slope comparison](embodiment-fixture-slopes-v1.json) pairs finite-differenc
 [Interpolation torque records](embodiment-fixture-slope-load-v1.json) pair both slope choices by design, task and payload. Peaks retain signed joint torque at maximum absolute demand. Each interior knot retains both output vectors and the outgoing minus incoming difference. The 176 knot comparisons span eight development cases, two methods and eleven interior knots.
 
 [Closed-loop slope records](embodiment-fixture-slope-tracking-v1.json) distinguish position RMS against the rigid interpolated command from position RMS against the original Cartesian path. Both include the initial state and every second controller update for 97 samples. Preserve the hidden plant mass separately from the nominal command and predictor mass.
+
+[Matched payload controls](embodiment-fixture-matched-v1.json) pair the original heavier-plant trace summary with a second run at the nominal model mass. Differences use matched minus heavier. An incomplete transfer retains its status without a paired score. The plant override leaves command generation, prediction and control unchanged.

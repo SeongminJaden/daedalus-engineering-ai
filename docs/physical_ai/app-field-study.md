@@ -267,3 +267,5 @@ Run `python -m scripts.workcell_hybrid docs/physical_ai/complex-workcell-001.glb
 Use `python -m scripts.workcell_pivot docs/physical_ai/complex-workcell-001.glb --candidate` for the independent pivot control. The source minimum gap is 16.95 µm. All 36 commands tolerate a 15 µm planar pivot uncertainty under the source rotation estimates. This calculation does not measure sensor accuracy or APP behaviour.
 
 Run `python -m scripts.workcell_marker_pair docs/physical_ai/complex-workcell-001.glb --candidate` to check both tray diagonals offline. The source control excludes each target from its own marker pair and clears all 56 combinations. Report marker error and signed clearance separately for future authorized exports.
+
+The offline control `python -m scripts.workcell_diagonal_check docs/physical_ai/complex-workcell-001.glb --candidate` compares two disjoint marker pairs. Shifting both pairs together by 30 µm along X while fixing the bores creates 20 missed interferences. Use an independent position reference before interpreting agreement as evidence of accurate registration.

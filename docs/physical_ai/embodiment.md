@@ -1153,3 +1153,14 @@ Run `python -m projects.manipulator.embodiment_fixture_slope_tracking` to reprod
 | Tool Jacobian | 19.007 | 21.131 | 140.824 |
 
 The Jacobian rates reduced interpolation error under prescribed motion. In this feedback experiment, position RMS against the original Cartesian targets increased by 0.01153 mm. Both errors were near 19 mm. A matched-mass control is needed to isolate the contribution of the payload mismatch. The plant excludes elastic deformation. This trial ends before payload estimation and hold evaluation.
+
+### Matched payload control
+
+Run `python -m projects.manipulator.embodiment_fixture_matched` for the [paired plant-mass control](embodiment-fixture-matched-v1.json). Change only the simulated payload from 0.55 to 0.50 kg. Keep the original candidate row 01 commands, controller, predictor, one-update observation delay and 97 evaluation times fixed.
+
+| Joint rates | Position RMS at 0.55 kg (mm) | Position RMS at 0.50 kg (mm) | Terminal error at 0.50 kg (mm) |
+| --- | ---: | ---: | ---: |
+| Centred differences | 18.9956 | 0.6336 | 0.1411 |
+| Tool Jacobian | 19.0071 | 0.6288 | 0.1378 |
+
+Changing plant mass shifted position RMS by more than 18 mm in both replays. At matched mass the Jacobian rates improved position RMS by 4.85 µm. The ranking reversed under the heavier payload. These results isolate sensitivity on one simulated transfer. The controller never estimated the payload in this comparison.
