@@ -34,7 +34,9 @@ def rk4_step(q, v, h, initial_acceleration, acceleration):
     return q + h*(v + 2*v2 + 2*v3 + v4)/6, v + h*(k1 + 2*k2 + 2*k3 + k4)/6
 
 
-def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None):
+def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None, actual_payload_kg=.5):
+    if not np.isfinite(actual_payload_kg) or actual_payload_kg < 0:
+        raise ValueError("Actual point payload mass must be finite and nonnegative")
     if type(observation_delay_updates) is not int or observation_delay_updates not in (0,1):
         raise ValueError("Observation delay must be zero or one controller update")
     if predictor is not None and (not callable(predictor) or observation_delay_updates != 1):
@@ -59,10 +61,13 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
     history = [errors(arm, q, positions[0], reference[0])]
     status = "completed"
     stopped_joints = []
-    def plant_terms(q, v):
-        extra_m, g, c = point_terms(arm,q,v,.5,COM)
+    def model_terms(q, v, payload_kg=.5):
+        extra_m, g, c = point_terms(arm,q,v,payload_kg,COM)
         return (mass_matrix(arm,q,2700.) + extra_m,
                 inverse_dynamics(arm,q,v,np.zeros(6),2700.) + g + c)
+
+    def plant_terms(q, v):
+        return model_terms(q,v,actual_payload_kg)
 
     last_applied = None
     previous_observation = (-1,q.copy(),v.copy())
@@ -76,11 +81,11 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
             observed_tick, sensed_q, sensed_v = previous_observation
             previous_observation = (i,q.copy(),v.copy())
             if predictor is not None and last_applied is not None:
-                sensed_q, sensed_v = predictor(sensed_q,sensed_v,last_applied,dt,plant_terms)
-            controller_m, controller_bias = plant_terms(sensed_q,sensed_v)
+                sensed_q, sensed_v = predictor(sensed_q,sensed_v,last_applied,dt,model_terms)
+            controller_m, controller_bias = model_terms(sensed_q,sensed_v)
         else:
             observed_tick, sensed_q, sensed_v = i,q,v
-            controller_m, controller_bias = inertia,bias
+            controller_m, controller_bias = (inertia,bias) if actual_payload_kg == .5 else model_terms(q,v)
         requested = controller_m @ (goal_a + 36*(goal-sensed_q) + 12*(goal_v-sensed_v)) + controller_bias
         applied = np.clip(requested,-limits,limits)
         if predictor is not None:

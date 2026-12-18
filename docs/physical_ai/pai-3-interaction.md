@@ -105,3 +105,7 @@ With [one stale update](embodiment.md#delayed-observations-during-transfer), bot
 ### Prediction with known applied torque
 
 [Predicting the delayed state](embodiment.md#predicting-the-state-from-delayed-observations) recovered near-current tracking in a matched rigid model. The controller has access to the previous clipped command and stale measurements. The current simulated state remains unavailable until the next observation.
+
+### Unmodeled payload
+
+A [10% payload increase](embodiment.md#payload-mismatch-under-delayed-feedback) reversed the RMS advantage of prediction while preserving the peak-error advantage on both arms. Keep both measures in design comparisons.

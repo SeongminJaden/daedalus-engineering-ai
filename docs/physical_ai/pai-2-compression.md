@@ -11463,3 +11463,11 @@ We kept the 9.8 mm bars across the roller midplane while all rollers turned thro
 The width limit permits one fixed lateral offset for the entire bank. Reversing direction changes which local surfaces reach a finger. For roller 12, the maximum leftward reach during −30° was 20.03983 mm in job 400 and 20.17761 mm in isolated job 405. Isolation did not uniformly reduce the radial deviation. The isolated model lacks neighboring rollers, so it supplies a one-sided support measurement only. These results assume rigid rotation about nominal axes and a stationary lift. No conveyor was operated.
 
 [Continuous sweeps](workcell-web-400-lift-rotation.json) reproduce with `python -m scripts.workcell_lift_rotation /path/to/workcell_glb.low.glb /path/to/roller-12_glb.low.glb`. The parked and full-turn results must reproduce the previous envelope.
+
+### Indexed conveyor starts
+
+We tested 360 one-degree starting positions for each angular travel. Each start permits one lateral translation shared by all 23 bars throughout the motion. We computed the continuous support extrema of the two opposing sets of roller profiles. The maximal common width equals the 50 mm pitch minus both inward reaches.
+
+All source starts cleared 9.8 mm at 0°, 1°, 5° and 10° of travel. The export cleared only at rest at 196°, with a −0.01887 mm shift and 9.80339 mm limiting width. For 1° of travel the best width fell to 9.76757 mm. At 5° and 10° it fell to 9.67446 and 9.62018 mm. The search covers integer starting angles only. This geometric test assumes synchronized rigid rollers.
+
+[Indexed results](workcell-web-400-lift-index.json) reproduce with `python -m scripts.workcell_lift_index /path/to/workcell_glb.low.glb`.

@@ -1,0 +1,71 @@
+{
+  "detent_deg": 1,
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "trials": [
+      {
+        "best_start_deg": 196,
+        "best_width_mm": 9.8033883,
+        "lateral_shift_mm": -0.0188717,
+        "passing_starts": 1,
+        "travel_deg": 0
+      },
+      {
+        "best_start_deg": 195,
+        "best_width_mm": 9.7675669,
+        "lateral_shift_mm": -0.000961,
+        "passing_starts": 0,
+        "travel_deg": 1
+      },
+      {
+        "best_start_deg": 193,
+        "best_width_mm": 9.6744629,
+        "lateral_shift_mm": 0.0057388,
+        "passing_starts": 0,
+        "travel_deg": 5
+      },
+      {
+        "best_start_deg": 292,
+        "best_width_mm": 9.6201799,
+        "lateral_shift_mm": -0.0086072,
+        "passing_starts": 0,
+        "travel_deg": 10
+      }
+    ]
+  },
+  "schema": "daedalus.lift_index.v1",
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "trials": [
+      {
+        "best_start_deg": 98,
+        "best_width_mm": 10.2981951,
+        "lateral_shift_mm": -2.8e-06,
+        "passing_starts": 360,
+        "travel_deg": 0
+      },
+      {
+        "best_start_deg": 247,
+        "best_width_mm": 10.2981682,
+        "lateral_shift_mm": 9e-07,
+        "passing_starts": 360,
+        "travel_deg": 1
+      },
+      {
+        "best_start_deg": 65,
+        "best_width_mm": 10.1522266,
+        "lateral_shift_mm": -2.6e-06,
+        "passing_starts": 360,
+        "travel_deg": 5
+      },
+      {
+        "best_start_deg": 93,
+        "best_width_mm": 10.0244018,
+        "lateral_shift_mm": -3.8e-06,
+        "passing_starts": 360,
+        "travel_deg": 10
+      }
+    ]
+  },
+  "width_mm": 9.8
+}

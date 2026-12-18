@@ -15740,3 +15740,11 @@ WEB guide and Optimizer 2.0.16 changelog reviewed. Session expired while opening
 [Official event schedule](https://luma.com/h5lf5252) verified in both Korean and English. The test ends on 2027-02-07 at 23:59 KST, equivalent to 06:59 PST. This supersedes the January 30 fallback. Account entitlement previously displayed February 7 at 08:59 KST. Complete critical submissions by February 6 and stop earlier if access ends. Session still expired. Last verified 16 reports, 23 jobs through 619 and 231 credits. No service run or report. [Lift rotation](pai-2-compression.md#lift-clearance-during-conveyor-rotation) gave 12 blocked positions through +5° and nine through −5°. Next, test whether a common indexed start angle can clear a short rotation interval.
 
 27 focused tests passed. Both lift archives reproduced exactly. An independent 1,001-point sweep per direction confirmed both 5° counts and width limits. Generated site check passed.
+
+### Payload uncertainty, indexed lift and cloud workstation screening
+
+2026-12-18 KST. [Payload mismatch](embodiment.md#payload-mismatch-under-delayed-feedback) raised predicted RMS above stale RMS despite lower peaks. Next, quantify final bias and separate persistent endpoint error from transient tracking under heavier and lighter payloads.
+
+WEB remains offline pending authenticated access. No upload, charge or feedback submission. [Indexed starts](pai-2-compression.md#indexed-conveyor-starts) yielded one passing parked detent and none with one degree of motion. Next, bound intermediate starts before generalizing beyond one-degree indexing. APP study resumed with [cloud workstation and credit candidates](app-field-study.md#cloud-gpu-shortlist). No instance or application initiated. All 18 archived inputs passed byte count, hash, node and triangle checks.
+
+25 focused tests passed and the indexed archive reproduced exactly. Generated site check passed.

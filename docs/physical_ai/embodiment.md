@@ -498,3 +498,18 @@ The controller advances the previous measured position and velocity through the 
 At the same 97 observation times, predicted RMS was within 0.261 µm of the current-observation control. Halving the plant step independently changed uncompensated delayed RMS by less than 0.1 µm. Model agreement favors the predictor. Robustness to payload error, sensor noise and disturbances requires separate experiments.
 
 Run `python -m projects.manipulator.embodiment_predictor` for the [prediction comparison](embodiment-predictor-v1.json) and `python -m projects.manipulator.embodiment_delay_resolution` for the [384 Hz check](embodiment-delay-resolution-v1.json).
+
+### Payload mismatch under delayed feedback
+
+We increased the simulated point payload from 0.50 to 0.55 kg while retaining 0.50 kg in the controller and predictor. All four runs completed the two-second transfer without clipping. Each pair shares 97 observation times.
+
+| Arm | Feedback | Position RMS (mm) | Peak position (mm) | Peak orientation (rad) |
+|---|---|---:|---:|---:|
+| Shorter | Stale | 17.783 | 26.630 | 1.855 |
+| Shorter | Predicted | 18.251 | 21.018 | 0.343 |
+| Reference | Stale | 17.749 | 26.562 | 1.848 |
+| Reference | Predicted | 18.241 | 21.022 | 0.347 |
+
+Prediction lowered peak position and orientation errors while increasing position RMS in both designs. The choice of metric changes the controller ranking. This single load perturbation does not identify a general operating range.
+
+Run `python -m projects.manipulator.embodiment_payload_mismatch` for the [paired summary metrics](embodiment-payload-mismatch-v1.json).
