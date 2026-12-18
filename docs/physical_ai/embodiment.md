@@ -1005,6 +1005,22 @@ Both arms completed the first slot transfer and hold at both common velocity gri
 | Reference | 0 | 2.680 | 2.646 | 0.041 | 5.042 |
 | Reference | 0.5 | 2.350 | 2.750 | 0.088 | 5.069 |
 
-The candidate confirmed dwell 229 ms earlier at the original origin. The reference confirmed it 146 ms earlier at the shifted origin. The first four simulations therefore give no consistent advantage in dwell time. The second reserved slot is pending.
+The candidate confirmed dwell 229 ms earlier at the original origin. The reference confirmed it 146 ms earlier at the shifted origin. The first four simulations therefore give no consistent advantage in dwell time. The [combined analysis](#reserved-slot-results) includes the second slot.
 
 Run `python -m projects.manipulator.embodiment_fixture_slot` to reproduce the [first slot records](embodiment-fixture-slot-v1.json).
+
+### Reserved slot results
+
+The frozen 351.90 g forearm and the 400.28 g reference each met the dwell criterion in all four assigned conditions. Neither arm clipped torque. The second slot added four simulations, using the controller and designs selected before the first slot. The table reports maxima over two slot positions and two velocity grid origins per arm.
+
+| Measure | Selected arm | Reference |
+|---|---:|---:|
+| Transfer position RMS (mm) | 2.452 | 2.680 |
+| Final position error (mm) | 0.382 | 0.088 |
+| Final orientation error (rad) | 0.00316 | 0.00072 |
+| Dwell confirmation time (s) | 2.896 | 2.813 |
+| Requested torque (N·m) | 5.043 | 5.069 |
+
+The selected design retained the 48.384 g forearm mass saving and had lower worst transfer RMS. Its worst final error was higher, reversing the ordering on the development paths. Both slot positions derive from one withheld template. The eight outcomes measure sensitivity to the prescribed conditions and cannot establish hardware reliability or population success rates.
+
+Run `python -m projects.manipulator.embodiment_fixture_slots` to verify the first archive, replay the second slot and regenerate the [eight reserved records](embodiment-fixture-slots-v1.json).

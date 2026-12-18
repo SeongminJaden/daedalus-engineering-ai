@@ -15970,3 +15970,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Slot 01](embodiment.md#first-reserved-slot-replay) passed four of four simulations. The archive SHA-256 is `bf4c8324d932ef182ec68abd263184efef35a8d717e2a51db969a61b6007df68`. Next run only slot 02 for both designs and both common origins, preserving the same locks. Combine with slot 01 by digest and report all eight assigned outcomes separately from development.
 
 [Interactive entry depth](pai-2-compression.md#shallow-entry-and-full-passage) reproduced all four archived counts in local Chrome at 390 and 1366 px. The independent diameter control and reset passed. A local APP control displaced one visual node and identified the corresponding contact at 0.967 mm. No organizer email, login retry, upload, debit or cloud launch. Authenticated replies and APP access remain unverified.
+
+### Reserved slot results and fixture registration — 2026-12-19 KST
+
+[All eight reserved conditions](embodiment.md#reserved-slot-results) passed without clipping. The selected arm reduced worst transfer RMS but had higher worst terminal error. Keep these results fixed. Next derive a separate path-dependent forearm load screen on development trajectories, starting with gravity, payload and downstream link masses at each knot. Verify the bending moment against an independent static torque calculation before interpreting stress or deflection. Keep the fixed 100 N beam test separate.
+
+[Fixture registration](pai-2-compression.md#estimating-pin-axes-from-neighbouring-seats) recovered 31 of 36 static clearances using the other 35 centres. A single transform failed when one tray moved independently in a synthetic control. No new organizer email, login retry, upload, debit or cloud launch. Authenticated replies and APP access remain unverified.

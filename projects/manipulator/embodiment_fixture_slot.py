@@ -13,7 +13,9 @@ ROLES = ("candidate","baseline")
 PHASES = (0.,.5)
 
 
-def inputs(role):
+def inputs(role,task_id=TASK):
+    if task_id not in (TASK,"staggered_slots-02"):
+        raise ValueError("Expected a locked reserved slot")
     if role not in ROLES:
         raise ValueError("Expected a locked arm")
     qualified=frozen("embodiment-fixture-reserved-v1.json",ARCHIVE_SHA256)
@@ -23,8 +25,8 @@ def inputs(role):
             qualified["criteria_and_design_sha256"]!=lock["criteria_and_design_sha256"] or
             digest(RULE)!=INTEGRAL_RULE_SHA256 or lock["evaluation"]["integrated_protocol_sha256"]!=INTEGRAL_RULE_SHA256):
         raise ValueError("Reserved evaluation lock mismatch")
-    task=next(t for t in spec["tasks"] if t["task_id"]==TASK)
-    path=next(t for t in qualified["tasks"] if t["task_id"]==TASK)
+    task=next(t for t in spec["tasks"] if t["task_id"]==task_id)
+    path=next(t for t in qualified["tasks"] if t["task_id"]==task_id)
     if task["split"]!="reserved" or task["task_sha256"]!=path["task_sha256"] or path["lineage"]!=task["lineage"]:
         raise ValueError("Reserved task mismatch")
     design=next(d for d in path["designs"] if d["role"]==role)
@@ -35,12 +37,12 @@ def inputs(role):
     return arm,task,design
 
 
-def case(key):
+def case(key, *, task_id=None):
     role,p=key
     if p not in PHASES:
         raise ValueError("Expected a locked common grid origin")
-    arm,task,design=inputs(role)
-    base=dict(role=role,task_id=TASK,task_sha256=task["task_sha256"],design_sha256=design["design_sha256"],
+    arm,task,design=inputs(role) if task_id is None else inputs(role,task_id)
+    base=dict(role=role,task_id=task["task_id"],task_sha256=task["task_sha256"],design_sha256=design["design_sha256"],
               common_velocity_phase=p,kinematic_status=design["kinematics"]["status"],load_status=design["loads"]["status"])
     if not design["qualified_for_replay"]:
         return dict(**base,status="unassessed_qualification_failed",passed_sampled_task=False)

@@ -11843,3 +11843,17 @@ All 36 commands based on the visual bounding boxes cleared the first 0.5 mm of t
 First contact on visual axes occurred between 0.657 and 0.997 mm. The [contact brackets](workcell-bore-entry-v1.json) resolve depth to 0.01 µm numerically. A shallow check would accept every misaligned command in this sample. No force, compliance or self-centring model is included. Reproduce with `python -m scripts.workcell_bore_entry`.
 
 The [interactive entry study](https://SeongminJaden.github.io/daedalus-engineering-ai/#entry-study) uses the two endpoints of every contact bracket. A query between them remains unresolved. Its depth slider holds the diameter at 19.960 mm independently of the preceding diameter study.
+
+### Estimating pin axes from neighbouring seats
+
+Can the fixture pattern recover insertion targets when individual visual bounds move? For each target we excluded its measured centre, then fitted one planar rotation and translation from nominal coordinates to the remaining observed centres. We predicted the omitted target and tested a 19.960 mm pin against the source collision layer. The test assumes known station identities and a common metre frame.
+
+| Command source | Lateral RMS (µm) | Worst gap (µm) | Clear / 36 |
+|---|---:|---:|---:|
+| Individual WEB bounding box | 138.49 | −342.72 | 0 |
+| Other eight sites on the tray | 72.91 | −129.16 | 3 |
+| Other 35 sites in the cell | 13.30 | −5.99 | 31 |
+
+A global fit still missed five seats. It also depends on a rigid fixture. In a separate control we moved tray 3 and its bores 100 µm along X and supplied perfect centre measurements. Fitting each tray cleared all 36 sites. A single transform across independently moving trays cleared none.
+
+Run `python -m scripts.workcell_axis_registration workcell_glb.low.glb` for the [per-seat margins](workcell-axis-registration-v1.json). Both fitted command sets were checked against the projected triangles. This tests rigid registration on named parts without camera noise or physical motion.

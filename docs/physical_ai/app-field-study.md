@@ -235,3 +235,7 @@ Run `python -m scripts.workcell_bore_contacts candidate.glb --candidate` with Mu
 Run `python -m scripts.workcell_bore_entry --candidate candidate.glb` with MuJoCo for the same registered workcell. The [entry sweep](pai-2-compression.md#shallow-entry-and-full-passage) clips triangles to the swept depth. The original file cleared every path. A local 50 µm lateral displacement cleared 0.95 mm but contacted by 0.98 mm. Keep unresolved brackets separate from definite passes.
 
 For a single-site negative control, translate only the visual mesh of `bushing-0-1` by 50 µm along X before exporting. Leave the source collision layer fixed. The reloaded GLB first contacts near 0.967 mm at that target. The other 35 visual axes and all 36 source axes remain clear. Run `python -m pytest tests/test_workcell_bore_entry.py` with MuJoCo installed to exercise this local control.
+
+### Registration across trays
+
+Run `python -m scripts.workcell_axis_registration candidate.glb --candidate` for a workcell export with the 36 original bushing names. The [registration study](pai-2-compression.md#estimating-pin-axes-from-neighbouring-seats) compares direct centres, a tray fit and a full-cell fit. An identity candidate passes all three. A separate synthetic control translates one tray with its bores to check the assumption of a common rigid frame. Retain the per-tray counts and worst signed clearance.

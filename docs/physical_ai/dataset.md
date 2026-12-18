@@ -843,4 +843,6 @@ The [design selection record](embodiment-fixture-selection-v1.json) summarizes e
 
 The [reserved slot qualification](embodiment-fixture-reserved-v1.json) records 52 IK solutions across four paths, with eight sampled load screens. These are planning records. Keep them out of training and count closed-loop episodes separately. Retain both assigned grid origins even if a future replay fails.
 
-The [first slot replay](embodiment-fixture-slot-v1.json) contributes four reserved episodes under the locked integrated rule. Each record includes the design, task and observation digests. Keep the pending second slot distinct from observed failures. Do not adapt either design or policy between slots.
+The [first slot replay](embodiment-fixture-slot-v1.json) contributes four reserved episodes under the locked integrated rule. Each record includes the design, task and observation digests. Both designs and the policy stayed fixed between slots.
+
+The [combined reserved records](embodiment-fixture-slots-v1.json) add four slot 02 simulations. The four slot 01 records are identical to their original archive. Deduplicate on task, design, integrated rule and common velocity origin. Keep the entire staggered-slot family outside training and design selection.
