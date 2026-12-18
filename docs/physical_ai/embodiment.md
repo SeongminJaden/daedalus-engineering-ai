@@ -1256,3 +1256,16 @@ Run `python -m projects.manipulator.embodiment_fixture_second_hold` for the [sec
 | 0.005 | 0.098 | 0.035 | 2.568 | 0.270 |
 
 As on row 01, the half-step run had greater angular error on arrival and smaller angular error after the hold. The dwell criterion excludes orientation. These results cover the two candidate development paths under the same simulation assumptions.
+
+### Dwell across both development paths
+
+Run `python -m projects.manipulator.embodiment_fixture_hold_matrix` to reproduce the [eight-condition comparison](embodiment-fixture-hold-matrix-v1.json). Each arm followed two paths under two velocity quantization origins. The controller retained its single in-motion mass estimate during the two-second hold.
+
+| Path | Grid shift (rad/s) | Candidate final position error (mm) | Baseline final position error (mm) | Dwell confirmed |
+| --- | ---: | ---: | ---: | --- |
+| 01 | 0 | 0.194 | 0.304 | Both |
+| 01 | 0.005 | 0.049 | 0.023 | Both |
+| 02 | 0 | 0.239 | 0.553 | Candidate only |
+| 02 | 0.005 | 0.035 | 0.089 | Both |
+
+Seven runs confirmed dwell at 2.25 s and stayed within both limits at every subsequent sample. In the remaining run, baseline row 02 at zero shift, all 97 samples exceeded the 0.5 mm position limit. The smallest error was 0.5533 mm. Speed stayed below 0.610 mm/s against a 1 mm/s limit. The failure concerns sustained position. Four related conditions per design do not estimate field success rates.

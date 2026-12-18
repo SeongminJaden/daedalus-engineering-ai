@@ -285,3 +285,5 @@ Run `python -m scripts.workcell_check_layout docs/physical_ai/complex-workcell-0
 Run `python -m scripts.workcell_radial docs/physical_ai/complex-workcell-001.glb --candidate` to check an offline radial perturbation. At either sign of 40 µm all 40 source commands lose clearance while the corners and centre remain fixed. Inspect an off-axis marker and retain the identities of commands that gain or lose clearance.
 
 Run `python -m scripts.workcell_radial_fit docs/physical_ai/complex-workcell-001.glb --candidate` for the offline correction control. Compare the marker used for fitting with the independent 0.85-radius observation. The extra radial term changes the latter by about 23.85 µm after correction even though the fitting point remains exact.
+
+Run `python -m scripts.workcell_radial_pair docs/physical_ai/complex-workcell-001.glb --candidate` for the two-marker control. With opposite 5 µm measurement errors, the closer spacing reduced clear source commands to seven. Keep the third marker independent and compare the same error combinations across geometries.

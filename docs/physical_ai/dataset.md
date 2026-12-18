@@ -888,3 +888,5 @@ The [second candidate transfer](embodiment-fixture-second-phase-v1.json) preserv
 [Baseline hold comparisons](embodiment-fixture-baseline-hold-v1.json) join the two new baseline continuations to the candidate archive by task and velocity phase. The confirmation-time difference is undefined when either run never qualifies. Final pose differences require both runs to complete the hold.
 
 [Second candidate hold records](embodiment-fixture-second-hold-v1.json) retain the sample ticks and violated limits for each threshold failure. An observed exit requires a passing sample immediately followed by a failing one. Missing ticks cannot establish an exit. Keep these transitions distinct from exits after dwell confirmation.
+
+The [hold matrix](embodiment-fixture-hold-matrix-v1.json) joins two new baseline holds to six archived continuations. Count each task, design and phase once. A run that never enters the accepted region can have zero exits. Use the confirmation flag and failing samples together to distinguish this outcome from a sustained pass.

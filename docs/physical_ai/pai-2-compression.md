@@ -12124,3 +12124,14 @@ The [radial calibration study](workcell-radial-fit-v1.json) fits the cubic disto
 | 40 | −100 | 23.85 | 38 | 7 |
 
 The cubic inverse restored every original gap in the matched controls. With the additional term, the fitting residual remained zero within numerical precision while two source commands lost clearance. For B = 100 µm, the export lost both original clear commands and gained five others. A larger count alone would obscure the calibration error. The distortions are synthetic.
+
+### Radial marker spacing
+
+The [two-coefficient correction](workcell-radial-pair-v1.json) uses the previous synthetic distortion with A = 40 µm and B = 100 µm. Fix the first marker at normalized radius 1/√3 and compare second markers at 0.62 and 0.85. Inject −5, 0 or +5 µm of radial measurement error independently at each marker. Withhold the exact observation at radius 0.25.
+
+| Second radius | Largest validation residual (µm) | Largest change in export gap (µm) | Fewest clear source commands out of 40 |
+| --- | ---: | ---: | ---: |
+| 0.62 | 35.48 | 30.63 | 7 |
+| 0.85 | 8.62 | 7.61 | 40 |
+
+Both layouts restored every original gap with exact measurements. With opposing errors at the two closely spaced markers, 33 source commands lost clearance. The wider layout preserved all source clearances in the nine sampled cases. The discrete grid does not establish a continuous error bound.

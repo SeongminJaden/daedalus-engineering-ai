@@ -16102,3 +16102,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Candidate row 02](embodiment.md#candidate-hold-on-row-02) confirmed dwell at 2.25 s at both grid origins without an observed exit. Next complete the baseline row 02 holds and compare all eight continuations, including time to qualify, exits, and final errors. Preserve reserved results.
 
 [One-marker radial correction](pai-2-compression.md#checking-radial-correction-at-a-second-radius) restored all gaps under matched distortion. The second marker exposed a 23.85 µm residual under model mismatch. Next test fitting two radial coefficients with a third independent check and bounded marker noise. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Eight development holds and calibration noise — 2026-12-19 KST
+
+[Seven of eight holds](embodiment.md#dwell-across-both-development-paths) confirmed dwell. Baseline row 02 at zero phase missed the position threshold throughout. Next isolate the payload estimate by comparing the same failing run with a diagnostic exact-mass override at tick 49. Preserve pre-update observations, commands, timing and the hidden plant. Label the override as an oracle, exclude it from policy scores and leave reserved cases untouched.
+
+[Second radial coefficient](pai-2-compression.md#radial-marker-spacing) restored exact gaps with clean markers. Opposing 5 µm errors reduced source clearances to seven of 40 at close spacing. Next compare the wider layout with the close layout on a second distortion profile and an independently perturbed validation marker. No new organizer email. Live replies and APP eligibility remain unverified. No login retry, upload, debit or cloud launch.

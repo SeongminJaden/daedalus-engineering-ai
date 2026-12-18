@@ -253,3 +253,5 @@ The [stationary hold comparison](embodiment.md#stationary-hold-after-early-mass-
 The [paired row 01 holds](embodiment.md#matched-stationary-holds-on-row-01) reproduced both arms’ frozen transfer endpoints and fit histories. All four runs satisfied the dwell criterion without clipping. Compare the reported four-second angular errors separately because the dwell criterion uses only position and speed.
 
 The [candidate row 02 continuations](embodiment.md#candidate-hold-on-row-02) recovered the original signed endpoints and estimator histories at both grid origins. Neither replay clipped torque or exited the sampled position and speed limits. Orientation ordering reversed during the hold.
+
+In the [eight development holds](embodiment.md#dwell-across-both-development-paths), candidate and baseline confirmed dwell in four and three conditions respectively. Both new continuations reproduced their frozen transfer endpoints. The single failure persisted throughout the sampled hold despite satisfying the speed criterion. This exploratory comparison leaves reserved scores unchanged.

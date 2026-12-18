@@ -1,0 +1,622 @@
+{
+  "schema": "daedalus.workcell_radial_pair.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "targets": [
+    "bushing-0-1",
+    "bushing-0-3",
+    "bushing-0-4",
+    "bushing-0-5",
+    "bushing-0-7",
+    "bushing-1-1",
+    "bushing-1-3",
+    "bushing-1-4",
+    "bushing-1-5",
+    "bushing-1-7",
+    "bushing-2-1",
+    "bushing-2-3",
+    "bushing-2-4",
+    "bushing-2-5",
+    "bushing-2-7",
+    "bushing-3-1",
+    "bushing-3-3",
+    "bushing-3-4",
+    "bushing-3-5",
+    "bushing-3-7"
+  ],
+  "diagonals": [
+    [
+      0,
+      8
+    ],
+    [
+      2,
+      6
+    ]
+  ],
+  "truth_um": [
+    40.0,
+    100.0
+  ],
+  "first_radius": 0.5773502691896258,
+  "validation_radius": 0.25,
+  "cases": [
+    {
+      "second_radius": 0.8500000000000001,
+      "errors_um": [
+        -5.0,
+        -5.0
+      ],
+      "coefficients_um": [
+        35.00000000000725,
+        91.88269040830727
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 5.602587905988166
+      },
+      "visual": {
+        "clear": 3,
+        "lost": [],
+        "gained": [
+          1
+        ],
+        "maximum_gap_change_um": 4.6002135349679225
+      },
+      "validation_error_um": 1.7057948685783586
+    },
+    {
+      "second_radius": 0.8500000000000001,
+      "errors_um": [
+        -5.0,
+        0.0
+      ],
+      "coefficients_um": [
+        35.00000000000724,
+        112.84796573877082
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 4.992599375900145
+      },
+      "visual": {
+        "clear": 4,
+        "lost": [],
+        "gained": [
+          1,
+          10
+        ],
+        "maximum_gap_change_um": 4.65171091696033
+      },
+      "validation_error_um": 5.16308208620142
+    },
+    {
+      "second_radius": 0.8500000000000001,
+      "errors_um": [
+        -5.0,
+        5.0
+      ],
+      "coefficients_um": [
+        35.00000000000724,
+        133.81324106923438
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 8.21873308677612
+      },
+      "visual": {
+        "clear": 4,
+        "lost": [],
+        "gained": [
+          1,
+          10
+        ],
+        "maximum_gap_change_um": 7.384704156059018
+      },
+      "validation_error_um": 8.620435476669464
+    },
+    {
+      "second_radius": 0.8500000000000001,
+      "errors_um": [
+        0.0,
+        -5.0
+      ],
+      "coefficients_um": [
+        40.000000000040004,
+        79.03472466946506
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 3.7721180381946446
+      },
+      "visual": {
+        "clear": 2,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 3.1660141123785603
+      },
+      "validation_error_um": 3.4571551811302115
+    },
+    {
+      "second_radius": 0.8500000000000001,
+      "errors_um": [
+        0.0,
+        0.0
+      ],
+      "coefficients_um": [
+        40.00000000004,
+        99.99999999992862
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 2.2724933046447404e-10
+      },
+      "visual": {
+        "clear": 2,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 1.5612400261488801e-10
+      },
+      "validation_error_um": 0.0
+    },
+    {
+      "second_radius": 0.8500000000000001,
+      "errors_um": [
+        0.0,
+        5.0
+      ],
+      "coefficients_um": [
+        40.00000000004,
+        120.96527533039217
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 3.7759698384241105
+      },
+      "visual": {
+        "clear": 2,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 3.139117413449716
+      },
+      "validation_error_um": 3.457221362079821
+    },
+    {
+      "second_radius": 0.8500000000000001,
+      "errors_um": [
+        5.0,
+        -5.0
+      ],
+      "coefficients_um": [
+        45.00000000007276,
+        66.18675893062286
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 8.235740068286702
+      },
+      "visual": {
+        "clear": 2,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 7.606186289817185
+      },
+      "validation_error_um": 8.619858460345853
+    },
+    {
+      "second_radius": 0.8500000000000001,
+      "errors_um": [
+        5.0,
+        0.0
+      ],
+      "coefficients_um": [
+        45.00000000007276,
+        87.15203426108641
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 5.0150531766858535
+      },
+      "visual": {
+        "clear": 2,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 4.711334158863032
+      },
+      "validation_error_um": 5.162835322147785
+    },
+    {
+      "second_radius": 0.8500000000000001,
+      "errors_um": [
+        5.0,
+        5.0
+      ],
+      "coefficients_um": [
+        45.00000000007275,
+        108.11730959154995
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 5.607283762368992
+      },
+      "visual": {
+        "clear": 2,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 4.765070438023791
+      },
+      "validation_error_um": 1.7057459947844578
+    },
+    {
+      "second_radius": 0.6199999999999999,
+      "errors_um": [
+        -5.0,
+        -5.0
+      ],
+      "coefficients_um": [
+        35.00000000000724,
+        99.17186743446712
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 5.043238298658297
+      },
+      "visual": {
+        "clear": 3,
+        "lost": [],
+        "gained": [
+          1
+        ],
+        "maximum_gap_change_um": 4.020135001342115
+      },
+      "validation_error_um": 2.907812053143388
+    },
+    {
+      "second_radius": 0.6199999999999999,
+      "errors_um": [
+        -5.0,
+        0.0
+      ],
+      "coefficients_um": [
+        35.00000000000723,
+        197.91122715423734
+      ],
+      "source": {
+        "clear": 38,
+        "lost": [
+          20,
+          29
+        ],
+        "gained": [],
+        "maximum_gap_change_um": 18.085533867343713
+      },
+      "visual": {
+        "clear": 11,
+        "lost": [],
+        "gained": [
+          9,
+          10,
+          11,
+          13,
+          20,
+          22,
+          24,
+          26,
+          28
+        ],
+        "maximum_gap_change_um": 14.865236575173707
+      },
+      "validation_error_um": 19.191152485498186
+    },
+    {
+      "second_radius": 0.6199999999999999,
+      "errors_um": [
+        -5.0,
+        5.0
+      ],
+      "coefficients_um": [
+        35.00000000000722,
+        296.65058687400756
+      ],
+      "source": {
+        "clear": 7,
+        "lost": [
+          0,
+          2,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "gained": [],
+        "maximum_gap_change_um": 33.28733207605579
+      },
+      "visual": {
+        "clear": 13,
+        "lost": [],
+        "gained": [
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          20,
+          22,
+          24,
+          26,
+          28
+        ],
+        "maximum_gap_change_um": 27.717012706394986
+      },
+      "validation_error_um": 35.4759599983101
+    },
+    {
+      "second_radius": 0.6199999999999999,
+      "errors_um": [
+        0.0,
+        -5.0
+      ],
+      "coefficients_um": [
+        40.00000000004001,
+        1.2606402797782246
+      ],
+      "source": {
+        "clear": 38,
+        "lost": [
+          31,
+          38
+        ],
+        "gained": [],
+        "maximum_gap_change_um": 17.854588403327234
+      },
+      "visual": {
+        "clear": 5,
+        "lost": [
+          3,
+          5
+        ],
+        "gained": [
+          0,
+          1,
+          4,
+          6,
+          23
+        ],
+        "maximum_gap_change_um": 14.997684105110334
+      },
+      "validation_error_um": 16.281453987576633
+    },
+    {
+      "second_radius": 0.6199999999999999,
+      "errors_um": [
+        0.0,
+        0.0
+      ],
+      "coefficients_um": [
+        40.00000000004,
+        99.99999999954845
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 2.2031088064977666e-10
+      },
+      "visual": {
+        "clear": 2,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 1.5612400261488801e-10
+      },
+      "validation_error_um": 1.1102230246251565e-10
+    },
+    {
+      "second_radius": 0.6199999999999999,
+      "errors_um": [
+        0.0,
+        5.0
+      ],
+      "coefficients_um": [
+        40.00000000003999,
+        198.73935971931868
+      ],
+      "source": {
+        "clear": 38,
+        "lost": [
+          31,
+          38
+        ],
+        "gained": [],
+        "maximum_gap_change_um": 17.858833177557262
+      },
+      "visual": {
+        "clear": 7,
+        "lost": [],
+        "gained": [
+          9,
+          10,
+          20,
+          24,
+          26
+        ],
+        "maximum_gap_change_um": 15.032932501457887
+      },
+      "validation_error_um": 16.282921943333584
+    },
+    {
+      "second_radius": 0.6199999999999999,
+      "errors_um": [
+        5.0,
+        -5.0
+      ],
+      "coefficients_um": [
+        45.00000000007278,
+        -96.65058687491067
+      ],
+      "source": {
+        "clear": 7,
+        "lost": [
+          0,
+          2,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "gained": [],
+        "maximum_gap_change_um": 33.29842786190321
+      },
+      "visual": {
+        "clear": 5,
+        "lost": [
+          3,
+          5
+        ],
+        "gained": [
+          0,
+          4,
+          6,
+          8,
+          33
+        ],
+        "maximum_gap_change_um": 30.628016415016475
+      },
+      "validation_error_um": 35.46831142597906
+    },
+    {
+      "second_radius": 0.6199999999999999,
+      "errors_um": [
+        5.0,
+        0.0
+      ],
+      "coefficients_um": [
+        45.00000000007277,
+        2.08877284485956
+      ],
+      "source": {
+        "clear": 38,
+        "lost": [
+          20,
+          29
+        ],
+        "gained": [],
+        "maximum_gap_change_um": 18.10147352478836
+      },
+      "visual": {
+        "clear": 3,
+        "lost": [
+          3
+        ],
+        "gained": [
+          0,
+          23
+        ],
+        "maximum_gap_change_um": 16.59964160207958
+      },
+      "validation_error_um": 19.188744821763137
+    },
+    {
+      "second_radius": 0.6199999999999999,
+      "errors_um": [
+        5.0,
+        5.0
+      ],
+      "coefficients_um": [
+        45.00000000007275,
+        100.82813256462978
+      ],
+      "source": {
+        "clear": 40,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 5.03011100988493
+      },
+      "visual": {
+        "clear": 2,
+        "lost": [],
+        "gained": [],
+        "maximum_gap_change_um": 4.387847300189874
+      },
+      "validation_error_um": 2.907709387045543
+    }
+  ],
+  "scope": "Synthetic two-coefficient fit. Each calibration marker has three discrete radial errors. Independent validation marker is exact. The grid does not certify continuous noise bounds."
+}
