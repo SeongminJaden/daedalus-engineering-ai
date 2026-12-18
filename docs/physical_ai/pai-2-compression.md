@@ -12146,3 +12146,9 @@ The [second profile](workcell-radial-validation-v1.json) replaces the fitted amp
 | 0.85 | 10.89 | 15.05 | 38 of 40 |
 
 The closer layout gave a smaller validation error with exact markers. It was more sensitive to opposing marker errors. With exact calibration readings at 0.62, a −5 µm validation perturbation reduced the apparent residual from 5.31 to 0.31 µm while the largest source gap change remained 5.61 µm. One noisy check cannot establish the accuracy of the fitted field.
+
+### Paired residuals at withheld radii
+
+Run `python -m scripts.workcell_radial_checks` to reproduce the [signed residuals](workcell-radial-checks-v1.json) from the archived seventh-degree profile. The two checks lie at 0.25 and 0.95 of the reference radius. Each fit has five paired readings with zero, shared or opposing 5 µm offsets. Neither check enters the fit.
+
+Seven of 18 fits had at least one pair with both absolute residuals at most 5 µm. The source cleared all 40 commands in each of these seven fits. The corresponding WEB 400 geometry cleared only two to four. Even with exact calibration readings at the closer spacing, shared −5 µm noise produced residuals of 0.31 and 2.10 µm with only two clear export commands. This exploratory screen uses the noise magnitude as a reference. It cannot certify insertion clearance. The 90 pairs reuse 18 command sets.

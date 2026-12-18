@@ -1280,3 +1280,9 @@ Run `python -m projects.manipulator.embodiment_fixture_hold_oracle` for the [dia
 | Exact | 8.197 | 0.130 | 0.002 | Confirmed at 2.25 s |
 
 Correcting the 1.40 g underestimate was sufficient to recover dwell in this replay. The exact value came from the simulator. This intervention is excluded from policy scores, which remain seven of eight. A controller using observations alone still has to demonstrate recovery.
+
+### Causal refit at hold onset
+
+Run `python -m projects.manipulator.embodiment_fixture_hold_refit` to reproduce the [second estimate](embodiment-fixture-hold-refit-v1.json) on baseline row 02. At 2.000 s the controller used 49 delayed encoder states spanning 48 applied torque intervals from 1.489583 to 1.989583 s. The same quantized estimator yielded 0.549625 kg after the initial 0.548601 kg estimate. The controller and predictor retain their previous mass if the fit is unavailable.
+
+All archived transfer scores and the initial hold state matched exactly. The arm entered both limits at 2.250 s and confirmed dwell at 2.500 s with no observed exit or torque clipping. At 4 s the position error fell from 0.553 to 0.147 mm and the angular error from 4.364 to 1.160 mrad. This targeted rigid simulation used the known failure to select the case. The frozen development tally remains seven of eight.

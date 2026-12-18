@@ -16114,3 +16114,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The diagnostic override](embodiment.md#exact-payload-diagnostic) recovered the failing baseline hold. The original policy remains at seven of eight. Next evaluate a causal second fit at hold onset using only the latest 48 completed delayed intervals and the existing quantized estimator. Preserve the original transfer, retain fit failures, and keep the comparison exploratory.
 
 [Higher-order radial distortion](pai-2-compression.md#independent-validation-under-radial-model-mismatch) left 38 of 40 source commands clear in the worst wider-layout case and three at close spacing. The independent reading can mask errors. Next compare residuals at two withheld radii under shared and opposing marker noise. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Delayed hold refit and paired validation — 2026-12-19 KST
+
+[The second estimate](embodiment.md#causal-refit-at-hold-onset) recovered baseline row 02 without access to the simulated mass. Next apply the identical update to both designs on row 02 at zero and half-step velocity origins. Check for regressions on previously successful holds and preserve the original scores.
+
+[Two withheld radii](pai-2-compression.md#paired-residuals-at-withheld-radii) showed small residuals can coexist with large source/export clearance differences. Next isolate visual registration from collision geometry by checking which inputs differ between the two command sets. No new organizer email. Live replies and APP eligibility remain unverified. No login retry, debit, upload or cloud launch.

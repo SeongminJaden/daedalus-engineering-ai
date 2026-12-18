@@ -289,3 +289,5 @@ Run `python -m scripts.workcell_radial_fit docs/physical_ai/complex-workcell-001
 Run `python -m scripts.workcell_radial_pair docs/physical_ai/complex-workcell-001.glb --candidate` for the two-marker control. With opposite 5 µm measurement errors, the closer spacing reduced clear source commands to seven. Keep the third marker independent and compare the same error combinations across geometries.
 
 Add `--challenge` to the offline radial pair command to inject a higher-order residual. Verify that changing the independent check marker cannot change the calibration coefficients or pin commands. Keep repeated validation readings grouped under the same fit.
+
+For a local paired check, save the source `--challenge` JSON and pass its path to `python -m scripts.workcell_radial_checks`. Compare the archived fit indices against the source commands. A small residual at both radii still requires a separate geometric clearance check. The default archive uses WEB job 400. Keep it separate from any future APP export.

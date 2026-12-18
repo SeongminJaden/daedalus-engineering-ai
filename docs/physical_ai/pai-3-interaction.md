@@ -257,3 +257,5 @@ The [candidate row 02 continuations](embodiment.md#candidate-hold-on-row-02) rec
 In the [eight development holds](embodiment.md#dwell-across-both-development-paths), candidate and baseline confirmed dwell in four and three conditions respectively. Both new continuations reproduced their frozen transfer endpoints. The single failure persisted throughout the sampled hold despite satisfying the speed criterion. This exploratory comparison leaves reserved scores unchanged.
 
 [The exact mass replay](embodiment.md#exact-payload-diagnostic) met both limits at all 97 hold samples. The same controller with the measured estimate missed all 97 position checks. This comparison isolates one intervention in the selected failure case. It supplies no estimate of generalization.
+
+[Refitting at hold onset](embodiment.md#causal-refit-at-hold-onset) restored dwell on the selected baseline failure using delayed encoder and torque history. The transfer was unchanged. The effect on previously successful holds remains untested.

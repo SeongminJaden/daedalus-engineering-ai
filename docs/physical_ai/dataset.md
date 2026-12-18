@@ -892,3 +892,5 @@ The [second candidate transfer](embodiment-fixture-second-phase-v1.json) preserv
 The [hold matrix](embodiment-fixture-hold-matrix-v1.json) joins two new baseline holds to six archived continuations. Count each task, design and phase once. A run that never enters the accepted region can have zero exits. Use the confirmation flag and failing samples together to distinguish this outcome from a sustained pass.
 
 The [exact payload diagnostic](embodiment-fixture-hold-oracle-v1.json) preserves both the observed fit and the mass supplied by the evaluator. Its inclusion flag is false. Keep the failed development sample in the policy denominator and exclude the intervention from policy inputs and training targets.
+
+The [hold refit](embodiment-fixture-hold-refit-v1.json) pairs a frozen control digest with two timestamped history digests. The second fit uses observations through tick 191 at controller tick 192. Preserve missing fits and keep this selected development replay outside policy scores.

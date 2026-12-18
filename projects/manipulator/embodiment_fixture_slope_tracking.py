@@ -1,5 +1,6 @@
 """Paired rigid-plant transfer on the first development panel and the frozen candidate."""
 import json
+from collections import deque
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -29,7 +30,7 @@ def nominal_cell(cells, mass, *, role=ROLE,task_id=TASK):
     return selected[0]
 
 
-def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None,include_hold=False):
+def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None,include_hold=False,hold_fit=None):
     mass=spec["evaluator_only"]["physical_payload_kg"] if plant_payload_kg is None else plant_payload_kg
     if not np.isfinite(mass) or mass<0:
         raise ValueError("Expected a finite nonnegative plant payload")
@@ -65,7 +66,18 @@ def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None,include_hold
     duration=spec["reference"]["transfer_s"]
     transfer_updates=round(duration/dt)
     hold_updates=round(spec["reference"]["hold_s"]/dt) if include_hold else 0
+    if hold_fit is not None:
+        if not include_hold or not callable(hold_fit) or transfer_updates<50:
+            raise ValueError("A hold fit requires a hold and a completed delayed observation window")
+        delayed_window=deque(maxlen=49)
+        second_fit=dict(status="hold_not_reached",mass_kg=None)
     for i in range(transfer_updates+hold_updates):
+        if hold_fit is not None and i==transfer_updates:
+            second_fit=hold_fit(arm,list(delayed_window))
+            if second_fit["mass_kg"] is not None:
+                if not np.isfinite(second_fit["mass_kg"]) or second_fit["mass_kg"]<0:
+                    raise ValueError("Invalid hold-onset fitted payload")
+                model_mass=second_fit["mass_kg"]
         if early_fit is not None and i==intervals+1:
             fit=estimator(arm,evidence)
             if fit["mass_kg"] is not None:
@@ -96,17 +108,19 @@ def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None,include_hold
             trace[-1]["qd_rad_s"]=v.tolist()
         if status!="completed":
             break
+        if hold_fit is not None and i<transfer_updates-1:
+            delayed_window.append(dict(start_s=i*dt,end_s=(i+1)*dt,q_rad=q.tolist(),qd_rad_s=v.tolist(),applied_nm=last.tolist()))
         if early_fit is not None and i<intervals:
             evidence.append(dict(start_s=i*dt,end_s=(i+1)*dt,q_rad=q.tolist(),qd_rad_s=v.tolist(),applied_nm=last.tolist()))
         if (i+1)%2==0 and i<transfer_updates:
             ref=spline((i+1)*dt)
             tracking.append(float(np.linalg.norm(forward_kinematics(arm,q).tool_position()-
                                                  forward_kinematics(arm,ref).tool_position())))
-    return dict(**({"fit":fit} if early_fit is not None else {}),status=status,control_trace=trace,clip_counts=clips.tolist(),peak_requested_nm=peak.tolist(),
+    return dict(**({"hold_fit":second_fit} if hold_fit is not None else {}),**({"fit":fit} if early_fit is not None else {}),status=status,control_trace=trace,clip_counts=clips.tolist(),peak_requested_nm=peak.tolist(),
                 rigid_command_tracking_rms_m=float(np.sqrt(np.mean(np.square([0.,*tracking])))))
 
 
-def case(mode,*,plant_payload_kg=None,early_fit=None,role=ROLE,task_id=TASK,include_hold=False):
+def case(mode,*,plant_payload_kg=None,early_fit=None,role=ROLE,task_id=TASK,include_hold=False,hold_fit=None):
     spec=load_spec((ROOT/"embodiment-task-family-v1.json").read_bytes())
     arm,task,design=inputs(role,task_id)
     nominal=spec["controller"]["nominal_payload_kg"]
@@ -132,7 +146,7 @@ def case(mode,*,plant_payload_kg=None,early_fit=None,role=ROLE,task_id=TASK,incl
         left=6*spline.c[0,k-1]*(times[k]-times[k-1])+2*spline.c[1,k-1]
         if not np.allclose(spline(times[k],nu=2)-left,witness["acceleration_jump_rad_s2"],atol=1e-12,rtol=0):
             raise ValueError("Frozen acceleration jump mismatch")
-    run=simulate(arm,spline,spec,plant_payload_kg=plant_payload_kg,early_fit=early_fit,include_hold=include_hold)
+    run=simulate(arm,spline,spec,plant_payload_kg=plant_payload_kg,early_fit=early_fit,include_hold=include_hold,hold_fit=hold_fit)
     scorer=score_with_hold if include_hold else score_transfer
     score=scorer(arm,task,dict(waypoints=feed["command_ik"]),run)
     trace=run.pop("control_trace")
