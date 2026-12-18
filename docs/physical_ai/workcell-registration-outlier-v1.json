@@ -1,0 +1,110 @@
+{
+  "schema": "daedalus.workcell_registration_outlier.v1",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "diameter_mm": 19.96,
+  "residual_cutoff_um": 250.0,
+  "directions_xz": [
+    [
+      1,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      -1
+    ]
+  ],
+  "cases": [
+    {
+      "offset_um": 0,
+      "trials": 1,
+      "commands": 36,
+      "exposed": 0,
+      "discarded": 0,
+      "discarded_corrupt": 0,
+      "original": {
+        "clear": 36,
+        "all_clear_trials": 1,
+        "worst_clear_count": 36,
+        "min_gap_um": 10.289789036981716
+      },
+      "filtered": {
+        "clear": 36,
+        "all_clear_trials": 1,
+        "worst_clear_count": 36,
+        "min_gap_um": 10.289789036981716
+      }
+    },
+    {
+      "offset_um": 100,
+      "trials": 144,
+      "commands": 5184,
+      "exposed": 5040,
+      "discarded": 0,
+      "discarded_corrupt": 0,
+      "original": {
+        "clear": 5184,
+        "all_clear_trials": 144,
+        "worst_clear_count": 36,
+        "min_gap_um": 0.2906320443855914
+      },
+      "filtered": {
+        "clear": 5184,
+        "all_clear_trials": 144,
+        "worst_clear_count": 36,
+        "min_gap_um": 0.2906320443855914
+      }
+    },
+    {
+      "offset_um": 250,
+      "trials": 144,
+      "commands": 5184,
+      "exposed": 5040,
+      "discarded": 1946,
+      "discarded_corrupt": 1946,
+      "original": {
+        "clear": 4910,
+        "all_clear_trials": 96,
+        "worst_clear_count": 25,
+        "min_gap_um": -14.853256601344775
+      },
+      "filtered": {
+        "clear": 4979,
+        "all_clear_trials": 107,
+        "worst_clear_count": 25,
+        "min_gap_um": -14.853256601344775
+      }
+    },
+    {
+      "offset_um": 800,
+      "trials": 144,
+      "commands": 5184,
+      "exposed": 5040,
+      "discarded": 5040,
+      "discarded_corrupt": 5040,
+      "original": {
+        "clear": 921,
+        "all_clear_trials": 0,
+        "worst_clear_count": 1,
+        "min_gap_um": -70.69447945481748
+      },
+      "filtered": {
+        "clear": 5184,
+        "all_clear_trials": 144,
+        "worst_clear_count": 36,
+        "min_gap_um": 6.447868807692158
+      }
+    }
+  ],
+  "scope": "Synthetic single-centre offsets on a rigid workcell. Each target excludes its own observation. The filter removes at most one visible site before refitting."
+}

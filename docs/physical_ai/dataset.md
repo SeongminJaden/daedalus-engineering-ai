@@ -850,3 +850,5 @@ The [combined reserved records](embodiment-fixture-slots-v1.json) add four slot 
 The [gravity records](embodiment-fixture-gravity-v1.json) attach 104 static evaluations to the two development paths. Join on task and design digests, knot index and payload. Retain the local signed force and moment components. Keep the beam displacement separate from tracked tool error, the 100 N reference screen and measured hardware data.
 
 The [tool displacement records](embodiment-fixture-tcp-v1.json) reference the static gravity archive by digest. Match design, task, payload and knot index. The rotation and lever are local to the forearm end. The two displacement contributions and their vector sum use base coordinates. These annotations add no motion episodes.
+
+The [development wrench archive](embodiment-fixture-wrench-v1.json) retains peak records per design, task and payload. Identify samples by segment and subdivision because adjacent segments share a knot time with distinct accelerations. Multiple peaks may reference the same sample. Regenerate intermediate loads from the hashed IK and gravity inputs. No reserved cases enter this calculation.

@@ -11887,3 +11887,15 @@ We replaced the projected bounding-box centre with the centre of a circle fitted
 With the other 35 centres, the circle fit reduced lateral RMS from 13.30 to 3.86 µm. The minimum radial gap was 10.29 µm. Projecting the full collision triangles independently confirmed all 36 positive margins. With an entire tray hidden, all six failures occurred on tray 3. The measurements use named mesh vertices from one archived export. The global fit still assumes a rigid fixture and reliable observations.
 
 Run `python -m scripts.workcell_flange_centers workcell_glb.low.glb` for the [per-seat fits and margins](workcell-flange-centers-v1.json).
+
+### Single-centre registration errors
+
+In an [offline perturbation study](workcell-registration-outlier-v1.json) of WEB job 400, displace one flange centre along either sign of X or Z. For each 19.96 mm pin command, withhold its own centre and register the other 35. Discard the largest residual once if it exceeds 250 µm and refit. Each amplitude gives 144 trials of 36 commands. In 144 of 5,184 commands the corrupted observation was already withheld.
+
+| Offset (µm) | Trials clearing all pins before filtering | After filtering | Minimum filtered clearance (µm) |
+| --- | ---: | ---: | ---: |
+| 100 | 144 | 144 | 0.29 |
+| 250 | 96 | 107 | −14.85 |
+| 800 | 0 | 144 | 6.45 |
+
+At 250 µm the fit absorbed enough error to leave many residuals below the cutoff. Only 1,946 of 5,040 exposed fits rejected the corrupted centre. Worst clearance did not improve. The offsets are synthetic and the trials share geometry. These counts cannot estimate a service failure rate.

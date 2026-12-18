@@ -1,0 +1,1113 @@
+{
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_static_force_error_n": 1.7763568394002505e-15,
+      "max_static_moment_error_nm": 8.881784197001252e-16,
+      "payload_kg": 0.5,
+      "peaks": {
+        "bending_nm": {
+          "bending_nm": 2.3595238270122647,
+          "effective_force_n": [
+            -10.24444787247465,
+            -7.2382408797897675,
+            0.00952781928402129
+          ],
+          "effective_moment_nm": [
+            0.3390714232523013,
+            -0.48295855236326013,
+            -2.3095678658436922
+          ],
+          "gravity_force_n": [
+            -10.255553750628552,
+            -7.2320034806564975,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.3391845007689582,
+            -0.4809904873967776,
+            -2.308393667322025
+          ],
+          "inertial_bending_nm": 0.002291729015521161,
+          "inertial_force_n": [
+            0.011105878153902368,
+            -0.00623739913327013,
+            0.00952781928402129
+          ],
+          "inertial_moment_nm": [
+            -0.00011307751665691281,
+            -0.001968064966482565,
+            -0.0011741985216672563
+          ],
+          "inverse_dynamics_elbow_nm": 2.3095678658436922,
+          "projected_elbow_output_nm": 2.3095678658436922,
+          "projection_error_nm": 0.0,
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0
+        },
+        "inertial_bending_nm": {
+          "bending_nm": 2.3397278729100446,
+          "effective_force_n": [
+            -10.420297271910066,
+            -7.099777534494961,
+            -0.0945245244990094
+          ],
+          "effective_moment_nm": [
+            0.3277673310495588,
+            -0.45115721254584223,
+            -2.29581874041485
+          ],
+          "gravity_force_n": [
+            -10.30626322521756,
+            -7.159552738040782,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.32650863258073043,
+            -0.47001314688321044,
+            -2.306476929998584
+          ],
+          "inertial_bending_nm": 0.021659715255237248,
+          "inertial_force_n": [
+            -0.11403404669250607,
+            0.05977520354582161,
+            -0.0945245244990094
+          ],
+          "inertial_moment_nm": [
+            0.0012586984688283433,
+            0.018855934337368218,
+            0.01065818958373397
+          ],
+          "inverse_dynamics_elbow_nm": 2.295818740414838,
+          "projected_elbow_output_nm": 2.29581874041485,
+          "projection_error_nm": 1.199040866595169e-14,
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333
+        },
+        "projection_error_nm": {
+          "bending_nm": 2.3076774021827826,
+          "effective_force_n": [
+            -10.785336774490293,
+            -6.340742633622955,
+            0.053845324763520726
+          ],
+          "effective_moment_nm": [
+            0.13080118423291326,
+            -0.24196601443125024,
+            -2.294956958290358
+          ],
+          "gravity_force_n": [
+            -10.862314863550564,
+            -6.283977473014012,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.13325782364917102,
+            -0.23034589871222508,
+            -2.285618057107386
+          ],
+          "inertial_bending_nm": 0.014907788723645551,
+          "inertial_force_n": [
+            0.0769780890602701,
+            -0.05676516060894288,
+            0.053845324763520726
+          ],
+          "inertial_moment_nm": [
+            -0.0024566394162577492,
+            -0.011620115719025156,
+            -0.009338901182972115
+          ],
+          "inverse_dynamics_elbow_nm": 2.294956958290178,
+          "projected_elbow_output_nm": 2.294956958290358,
+          "projection_error_nm": 1.8030021919912542e-13,
+          "segment": 6,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 1.1666666666666667
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_static_force_error_n": 1.7763568394002505e-15,
+      "max_static_moment_error_nm": 8.881784197001252e-16,
+      "payload_kg": 0.55,
+      "peaks": {
+        "bending_nm": {
+          "bending_nm": 2.512403878249356,
+          "effective_force_n": [
+            -10.644845649344928,
+            -7.5211961170540205,
+            0.009882836761144303
+          ],
+          "effective_moment_nm": [
+            0.36717841284030905,
+            -0.5229170037414771,
+            -2.4573829686559723
+          ],
+          "gravity_force_n": [
+            -10.656272345034573,
+            -7.514581909864234,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.36729531747860705,
+            -0.5208538520247079,
+            -2.456111305507711
+          ],
+          "inertial_bending_nm": 0.00242357631797577,
+          "inertial_force_n": [
+            0.011426695689644845,
+            -0.006614207189786144,
+            0.009882836761144303
+          ],
+          "inertial_moment_nm": [
+            -0.00011690463829800701,
+            -0.0020631517167692313,
+            -0.001271663148261034
+          ],
+          "inverse_dynamics_elbow_nm": 2.457382968655972,
+          "projected_elbow_output_nm": 2.457382968655972,
+          "projection_error_nm": 0.0,
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0
+        },
+        "inertial_bending_nm": {
+          "bending_nm": 2.491442826718001,
+          "effective_force_n": [
+            -10.826367305878378,
+            -7.375903621017011,
+            -0.09784338398015527
+          ],
+          "effective_moment_nm": [
+            0.35488365717361514,
+            -0.48926620367175944,
+            -2.4429297862912898
+          ],
+          "gravity_force_n": [
+            -10.708963207452506,
+            -7.439300275767611,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.35357828463767665,
+            -0.5089802401810363,
+            -2.4544769201464742
+          ],
+          "inertial_bending_nm": 0.022846871465446766,
+          "inertial_force_n": [
+            -0.11740409842587204,
+            0.06339665475059991,
+            -0.09784338398015527
+          ],
+          "inertial_moment_nm": [
+            0.0013053725359385025,
+            0.01971403650927684,
+            0.01154713385518439
+          ],
+          "inverse_dynamics_elbow_nm": 2.442929786291278,
+          "projected_elbow_output_nm": 2.4429297862912898,
+          "projection_error_nm": 1.1546319456101628e-14,
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333
+        },
+        "projection_error_nm": {
+          "bending_nm": 2.4612931309133907,
+          "effective_force_n": [
+            -11.20771294914211,
+            -6.5892522065224535,
+            0.05574401472503229
+          ],
+          "effective_moment_nm": [
+            0.1418034875578455,
+            -0.2618300944416518,
+            -2.447326884158738
+          ],
+          "gravity_force_n": [
+            -11.286741632690246,
+            -6.529513373024379,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.14443309949829491,
+            -0.24966318071737423,
+            -2.4373184150499005
+          ],
+          "inertial_bending_nm": 0.015754467413294747,
+          "inertial_force_n": [
+            0.07902868354813705,
+            -0.05973883349807449,
+            0.05574401472503229
+          ],
+          "inertial_moment_nm": [
+            -0.0026296119404494245,
+            -0.012166913724277575,
+            -0.010008469108837376
+          ],
+          "inverse_dynamics_elbow_nm": 2.4473268841585574,
+          "projected_elbow_output_nm": 2.447326884158738,
+          "projection_error_nm": 1.8074430840897548e-13,
+          "segment": 6,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 1.1666666666666667
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_static_force_error_n": 1.7763568394002505e-15,
+      "max_static_moment_error_nm": 4.440892098500626e-16,
+      "payload_kg": 0.5,
+      "peaks": {
+        "bending_nm": {
+          "bending_nm": 2.616762133873067,
+          "effective_force_n": [
+            -10.16760352988396,
+            -8.129816460478265,
+            0.009609558105083101
+          ],
+          "effective_moment_nm": [
+            0.367009800682463,
+            -0.4622203122895538,
+            -2.5756157415613985
+          ],
+          "gravity_force_n": [
+            -10.179350827314202,
+            -8.123599295635966,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.3671198059837718,
+            -0.4600228500649818,
+            -2.5743995134075606
+          ],
+          "inertial_bending_nm": 0.002511583395113441,
+          "inertial_force_n": [
+            0.011747297430241322,
+            -0.00621716484229926,
+            0.009609558105083101
+          ],
+          "inertial_moment_nm": [
+            -0.00011000530130879607,
+            -0.0021974622245720214,
+            -0.0012162281538381453
+          ],
+          "inverse_dynamics_elbow_nm": 2.575615741561399,
+          "projected_elbow_output_nm": 2.575615741561399,
+          "projection_error_nm": 0.0,
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0
+        },
+        "inertial_bending_nm": {
+          "bending_nm": 2.594956045614209,
+          "effective_force_n": [
+            -10.363187627433447,
+            -7.984694313355917,
+            -0.09528214885955104
+          ],
+          "effective_moment_nm": [
+            0.35471498531454015,
+            -0.4290907929349593,
+            -2.5592338638913366
+          ],
+          "gravity_force_n": [
+            -10.242286390157824,
+            -8.044104566922742,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.3534829190589353,
+            -0.4500778502952253,
+            -2.5701802590018024
+          ],
+          "inertial_bending_nm": 0.02367023748418093,
+          "inertial_force_n": [
+            -0.12090123727562388,
+            0.05941025356682521,
+            -0.09528214885955104
+          ],
+          "inertial_moment_nm": [
+            0.0012320662556048205,
+            0.020987057360266022,
+            0.010946395110465723
+          ],
+          "inverse_dynamics_elbow_nm": 2.559233863891321,
+          "projected_elbow_output_nm": 2.559233863891336,
+          "projection_error_nm": 1.509903313490213e-14,
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333
+        },
+        "projection_error_nm": {
+          "bending_nm": 2.525373171567693,
+          "effective_force_n": [
+            -10.909381254714605,
+            -7.1394655643862475,
+            -0.031424674706360664
+          ],
+          "effective_moment_nm": [
+            0.18482849904319817,
+            -0.27356032854948575,
+            -2.5105127767684765
+          ],
+          "gravity_force_n": [
+            -10.882035910103058,
+            -7.15495235713188,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.18395574838902143,
+            -0.27978006839470515,
+            -2.515091717947686
+          ],
+          "inertial_bending_nm": 0.007723462051753325,
+          "inertial_force_n": [
+            -0.027345344611547036,
+            0.015486792745633107,
+            -0.031424674706360664
+          ],
+          "inertial_moment_nm": [
+            0.0008727506541767558,
+            0.0062197398452194215,
+            0.004578941179209837
+          ],
+          "inverse_dynamics_elbow_nm": 2.5105127767682043,
+          "projected_elbow_output_nm": 2.510512776768477,
+          "projection_error_nm": 2.7267077484793845e-13,
+          "segment": 6,
+          "side": "interior",
+          "subdivision": 1,
+          "time_s": 1.0208333333333333
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_static_force_error_n": 1.7763568394002505e-15,
+      "max_static_moment_error_nm": 4.440892098500626e-16,
+      "payload_kg": 0.55,
+      "peaks": {
+        "bending_nm": {
+          "bending_nm": 2.7802236337285633,
+          "effective_force_n": [
+            -10.550518974842108,
+            -8.436027091573552,
+            0.009972402200378523
+          ],
+          "effective_moment_nm": [
+            0.39743222969254605,
+            -0.5004521037683445,
+            -2.734810988967372
+          ],
+          "gravity_force_n": [
+            -10.562601046815505,
+            -8.429450942367604,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.3975458353368092,
+            -0.49814846603832363,
+            -2.733493036564554
+          ],
+          "inertial_bending_nm": 0.0026540055251016758,
+          "inertial_force_n": [
+            0.01208207197339818,
+            -0.006576149205947881,
+            0.009972402200378523
+          ],
+          "inertial_moment_nm": [
+            -0.00011360564426316622,
+            -0.0023036377300208097,
+            -0.0013179524028183994
+          ],
+          "inverse_dynamics_elbow_nm": 2.7348109889673715,
+          "projected_elbow_output_nm": 2.7348109889673724,
+          "projection_error_nm": 8.881784197001252e-16,
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0
+        },
+        "inertial_bending_nm": {
+          "bending_nm": 2.7571644443440273,
+          "effective_force_n": [
+            -10.75233491521735,
+            -8.284124340427809,
+            -0.0986510008533006
+          ],
+          "effective_moment_nm": [
+            0.3840657724239591,
+            -0.46545418978339015,
+            -2.717592348084605
+          ],
+          "gravity_force_n": [
+            -10.627906119138014,
+            -8.346963255385688,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.38278891183275016,
+            -0.48739218011778424,
+            -2.7294596540949003
+          ],
+          "inertial_bending_nm": 0.024942100389781955,
+          "inertial_force_n": [
+            -0.12442879607933659,
+            0.06283891495787995,
+            -0.0986510008533006
+          ],
+          "inertial_moment_nm": [
+            0.001276860591208957,
+            0.021937990334394076,
+            0.011867306010295396
+          ],
+          "inverse_dynamics_elbow_nm": 2.717592348084589,
+          "projected_elbow_output_nm": 2.717592348084605,
+          "projection_error_nm": 1.5987211554602254e-14,
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333
+        },
+        "projection_error_nm": {
+          "bending_nm": 2.68738657663104,
+          "effective_force_n": [
+            -11.319505165383557,
+            -7.407835694682899,
+            -0.03219865603940642
+          ],
+          "effective_moment_nm": [
+            0.2002513568882732,
+            -0.296666843572701,
+            -2.670961511549972
+          ],
+          "gravity_force_n": [
+            -11.291742061499004,
+            -7.424334669217459,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.1993202351933879,
+            -0.30314806426665014,
+            -2.6758509009266347
+          ],
+          "inertial_bending_nm": 0.008118642137716004,
+          "inertial_force_n": [
+            -0.0277631038845533,
+            0.016498974534559785,
+            -0.03219865603940642
+          ],
+          "inertial_moment_nm": [
+            0.0009311216948853053,
+            0.006481220693949154,
+            0.004889389376662809
+          ],
+          "inverse_dynamics_elbow_nm": 2.6709615115496996,
+          "projected_elbow_output_nm": 2.670961511549972,
+          "projection_error_nm": 2.722266856380884e-13,
+          "segment": 6,
+          "side": "interior",
+          "subdivision": 1,
+          "time_s": 1.0208333333333333
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_static_force_error_n": 3.552713678800501e-15,
+      "max_static_moment_error_nm": 8.881784197001252e-16,
+      "payload_kg": 0.5,
+      "peaks": {
+        "bending_nm": {
+          "bending_nm": 2.189709578504162,
+          "effective_force_n": [
+            -10.796559032532818,
+            -6.38473242232846,
+            0.01024373527132728
+          ],
+          "effective_moment_nm": [
+            0.3330190996555341,
+            -0.5664554106563199,
+            -2.1151728784974186
+          ],
+          "gravity_force_n": [
+            -10.807030782888742,
+            -6.378584696776726,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.33313184780160615,
+            -0.5644145692338031,
+            -2.1140070790228376
+          ],
+          "inertial_bending_nm": 0.0023503451080201777,
+          "inertial_force_n": [
+            0.010471750355923268,
+            -0.006147725551733275,
+            0.01024373527132728
+          ],
+          "inertial_moment_nm": [
+            -0.00011274814607203412,
+            -0.0020408414225168083,
+            -0.001165799474581264
+          ],
+          "inverse_dynamics_elbow_nm": 2.115172878497419,
+          "projected_elbow_output_nm": 2.115172878497419,
+          "projection_error_nm": 0.0,
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0
+        },
+        "inertial_bending_nm": {
+          "bending_nm": 2.1700554242978876,
+          "effective_force_n": [
+            -10.95338184342142,
+            -6.25291526560555,
+            -0.1020481481802511
+          ],
+          "effective_moment_nm": [
+            0.3231573634902026,
+            -0.5333118486628766,
+            -2.103501608414044
+          ],
+          "gravity_force_n": [
+            -10.846041480019869,
+            -6.312023549539999,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.3218634920942631,
+            -0.5530626999027648,
+            -2.1142148633655173
+          ],
+          "inertial_bending_nm": 0.02246931143483165,
+          "inertial_force_n": [
+            -0.1073403634015508,
+            0.05910828393444969,
+            -0.1020481481802511
+          ],
+          "inertial_moment_nm": [
+            0.0012938713959394475,
+            0.019750851239888165,
+            0.010713254951473175
+          ],
+          "inverse_dynamics_elbow_nm": 2.103501608414042,
+          "projected_elbow_output_nm": 2.103501608414044,
+          "projection_error_nm": 2.220446049250313e-15,
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333
+        },
+        "projection_error_nm": {
+          "bending_nm": 2.1580733624391133,
+          "effective_force_n": [
+            -11.218762469573237,
+            -5.639435085443643,
+            -0.01680902589898155
+          ],
+          "effective_moment_nm": [
+            0.17969260118417,
+            -0.3534323809529801,
+            -2.1289354592761067
+          ],
+          "gravity_force_n": [
+            -11.209422136683058,
+            -5.641552307468121,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.17926891399410225,
+            -0.35619645505803493,
+            -2.1302849005144853
+          ],
+          "inertial_bending_nm": 0.0030758896784623744,
+          "inertial_force_n": [
+            -0.009340332890179846,
+            0.0021172220244780643,
+            -0.01680902589898155
+          ],
+          "inertial_moment_nm": [
+            0.0004236871900677465,
+            0.002764074105054869,
+            0.001349441238378498
+          ],
+          "inverse_dynamics_elbow_nm": 2.1289354592759318,
+          "projected_elbow_output_nm": 2.1289354592761067,
+          "projection_error_nm": 1.7497114868092467e-13,
+          "segment": 6,
+          "side": "interior",
+          "subdivision": 2,
+          "time_s": 1.0416666666666667
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_static_force_error_n": 3.552713678800501e-15,
+      "max_static_moment_error_nm": 8.881784197001252e-16,
+      "payload_kg": 0.55,
+      "peaks": {
+        "bending_nm": {
+          "bending_nm": 2.336722509029216,
+          "effective_force_n": [
+            -11.6176598024529,
+            -5.819517593491161,
+            0.0585093640794116
+          ],
+          "effective_moment_nm": [
+            0.08358181493505407,
+            -0.18535259750924576,
+            -2.3293596757049717
+          ],
+          "gravity_force_n": [
+            -11.704943739462673,
+            -5.7462486569605655,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.0856742167968017,
+            -0.17451592289073029,
+            -2.3160360323265468
+          ],
+          "inertial_bending_nm": 0.01717419545897335,
+          "inertial_force_n": [
+            0.08728393700977292,
+            -0.07326893653059559,
+            0.0585093640794116
+          ],
+          "inertial_moment_nm": [
+            -0.0020924018617476323,
+            -0.01083667461851549,
+            -0.013323643378424798
+          ],
+          "inverse_dynamics_elbow_nm": 2.329359675704966,
+          "projected_elbow_output_nm": 2.3293596757049717,
+          "projection_error_nm": 5.773159728050814e-15,
+          "segment": 9,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 1.6666666666666667
+        },
+        "inertial_bending_nm": {
+          "bending_nm": 2.3131929736732944,
+          "effective_force_n": [
+            -11.380186804678551,
+            -6.495869810469267,
+            -0.10562099587930174
+          ],
+          "effective_moment_nm": [
+            0.3498760621366928,
+            -0.5782456345342911,
+            -2.2397530487965707
+          ],
+          "gravity_force_n": [
+            -11.269832393940687,
+            -6.5586553030398385,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.3485376313733499,
+            -0.5988972597383165,
+            -2.2513557986342474
+          ],
+          "inertial_bending_nm": 0.023687832897148733,
+          "inertial_force_n": [
+            -0.11035441073786424,
+            0.0627854925705716,
+            -0.10562099587930174
+          ],
+          "inertial_moment_nm": [
+            0.0013384307633428911,
+            0.02065162520402542,
+            0.01160274983767657
+          ],
+          "inverse_dynamics_elbow_nm": 2.239753048796568,
+          "projected_elbow_output_nm": 2.2397530487965707,
+          "projection_error_nm": 2.6645352591003757e-15,
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333
+        },
+        "projection_error_nm": {
+          "bending_nm": 2.3035424358816705,
+          "effective_force_n": [
+            -11.656847589105176,
+            -5.859569026378557,
+            -0.01710410775407757
+          ],
+          "effective_moment_nm": [
+            0.19467301201200699,
+            -0.38305359961290564,
+            -2.2714703814338533
+          ],
+          "gravity_force_n": [
+            -11.647411541442414,
+            -5.8619865195922705,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.19422236823764824,
+            -0.3859080613468912,
+            -2.272903056043149
+          ],
+          "inertial_bending_nm": 0.0031938234652074157,
+          "inertial_force_n": [
+            -0.009436047662761852,
+            0.0024174932137139555,
+            -0.01710410775407757
+          ],
+          "inertial_moment_nm": [
+            0.00045064377435874176,
+            0.002854461733985585,
+            0.0014326746092960226
+          ],
+          "inverse_dynamics_elbow_nm": 2.271470381433678,
+          "projected_elbow_output_nm": 2.2714703814338533,
+          "projection_error_nm": 1.7541523789077473e-13,
+          "segment": 6,
+          "side": "interior",
+          "subdivision": 2,
+          "time_s": 1.0416666666666667
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_static_force_error_n": 3.552713678800501e-15,
+      "max_static_moment_error_nm": 8.881784197001252e-16,
+      "payload_kg": 0.5,
+      "peaks": {
+        "bending_nm": {
+          "bending_nm": 2.423010071090315,
+          "effective_force_n": [
+            -10.828301421910128,
+            -7.225540169450138,
+            0.010365522244646184
+          ],
+          "effective_moment_nm": [
+            0.36319488277145673,
+            -0.5477561302986609,
+            -2.360284098646883
+          ],
+          "gravity_force_n": [
+            -10.83940146793483,
+            -7.2193784080439904,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.3633068472163093,
+            -0.5454803101385296,
+            -2.3590649578309395
+          ],
+          "inertial_bending_nm": 0.0025817942850583234,
+          "inertial_force_n": [
+            0.011100046024701618,
+            -0.006161761406147417,
+            0.010365522244646184
+          ],
+          "inertial_moment_nm": [
+            -0.00011196444485255838,
+            -0.0022758201601312407,
+            -0.0012191408159437664
+          ],
+          "inverse_dynamics_elbow_nm": 2.360284098646883,
+          "projected_elbow_output_nm": 2.360284098646883,
+          "projection_error_nm": 0.0,
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0
+        },
+        "inertial_bending_nm": {
+          "bending_nm": 2.4011590580682665,
+          "effective_force_n": [
+            -11.002764347621005,
+            -7.085621884844886,
+            -0.1032718241493612
+          ],
+          "effective_moment_nm": [
+            0.35233932365130366,
+            -0.5130317014204046,
+            -2.3457116820873294
+          ],
+          "gravity_force_n": [
+            -10.888734466881981,
+            -7.1447540539430685,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.35105271939769245,
+            -0.5350106968746836,
+            -2.3568519048880727
+          ],
+          "inertial_bending_nm": 0.02464103904524758,
+          "inertial_force_n": [
+            -0.114029880739023,
+            0.05913216909818216,
+            -0.1032718241493612
+          ],
+          "inertial_moment_nm": [
+            0.0012866042536112056,
+            0.02197899545427902,
+            0.011140222800743177
+          ],
+          "inverse_dynamics_elbow_nm": 2.3457116820873205,
+          "projected_elbow_output_nm": 2.3457116820873294,
+          "projection_error_nm": 8.881784197001252e-15,
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333
+        },
+        "projection_error_nm": {
+          "bending_nm": 2.3747775603717027,
+          "effective_force_n": [
+            -11.241389235328896,
+            -6.588393162071119,
+            -0.022889706269256734
+          ],
+          "effective_moment_nm": [
+            0.2551669497026587,
+            -0.42988677537214925,
+            -2.3355440097769753
+          ],
+          "gravity_force_n": [
+            -11.222549103188117,
+            -6.608058747327467,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.2554819440732736,
+            -0.4338881919746632,
+            -2.3414943936919097
+          ],
+          "inertial_bending_nm": 0.007170662700335568,
+          "inertial_force_n": [
+            -0.01884013214077879,
+            0.01966558525634811,
+            -0.022889706269256734
+          ],
+          "inertial_moment_nm": [
+            -0.0003149943706149188,
+            0.00400141660251399,
+            0.005950383914934327
+          ],
+          "inverse_dynamics_elbow_nm": 2.3355440097767515,
+          "projected_elbow_output_nm": 2.3355440097769757,
+          "projection_error_nm": 2.2426505097428162e-13,
+          "segment": 4,
+          "side": "interior",
+          "subdivision": 7,
+          "time_s": 0.8125
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_static_force_error_n": 1.7763568394002505e-15,
+      "max_static_moment_error_nm": 8.881784197001252e-16,
+      "payload_kg": 0.55,
+      "peaks": {
+        "bending_nm": {
+          "bending_nm": 2.5768162723074255,
+          "effective_force_n": [
+            -11.236102354015692,
+            -7.49771320367426,
+            0.0107478444833655
+          ],
+          "effective_moment_nm": [
+            0.39329112720969645,
+            -0.5930567772618207,
+            -2.5076414736106436
+          ],
+          "gravity_force_n": [
+            -11.247502442380254,
+            -7.491186346141733,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.3934062288000956,
+            -0.5906724669258367,
+            -2.506321192807151
+          ],
+          "inertial_bending_nm": 0.0027254499038418573,
+          "inertial_force_n": [
+            0.011400088364562223,
+            -0.006526857532526965,
+            0.0107478444833655
+          ],
+          "inertial_moment_nm": [
+            -0.00011510159039916826,
+            -0.002384310335983981,
+            -0.0013202808034927817
+          ],
+          "inverse_dynamics_elbow_nm": 2.5076414736106436,
+          "projected_elbow_output_nm": 2.5076414736106436,
+          "projection_error_nm": 0.0,
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0
+        },
+        "inertial_bending_nm": {
+          "bending_nm": 2.5537028337136523,
+          "effective_force_n": [
+            -11.415885289662539,
+            -7.351103264656284,
+            -0.10688305196365676
+          ],
+          "effective_moment_nm": [
+            0.3814757620295912,
+            -0.5563767506099799,
+            -2.4923569315605296
+          ],
+          "gravity_force_n": [
+            -11.29869281740137,
+            -7.413752402257091,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.3801458888981769,
+            -0.5793492136520294,
+            -2.5044267972974414
+          ],
+          "inertial_bending_nm": 0.025950254663979818,
+          "inertial_force_n": [
+            -0.11719247226116859,
+            0.06264913760080786,
+            -0.10688305196365676
+          ],
+          "inertial_moment_nm": [
+            0.001329873131414279,
+            0.02297246304204948,
+            0.012069865736911788
+          ],
+          "inverse_dynamics_elbow_nm": 2.4923569315605207,
+          "projected_elbow_output_nm": 2.4923569315605296,
+          "projection_error_nm": 8.881784197001252e-15,
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333
+        },
+        "projection_error_nm": {
+          "bending_nm": 2.5283741991877076,
+          "effective_force_n": [
+            -11.66418307122842,
+            -6.8360098678362915,
+            -0.023321854608365392
+          ],
+          "effective_moment_nm": [
+            0.27636742699307665,
+            -0.46582459330403025,
+            -2.485092259734277
+          ],
+          "gravity_force_n": [
+            -11.64507549805605,
+            -6.856850640676422,
+            0.0
+          ],
+          "gravity_moment_nm": [
+            0.2767213885314223,
+            -0.46995940705767264,
+            -2.4914295202842087
+          ],
+          "inertial_bending_nm": 0.00756687227690746,
+          "inertial_force_n": [
+            -0.01910757317237026,
+            0.020840772840130094,
+            -0.023321854608365392
+          ],
+          "inertial_moment_nm": [
+            -0.00035396153834564125,
+            0.0041348137536423675,
+            0.006337260549931698
+          ],
+          "inverse_dynamics_elbow_nm": 2.4850922597340537,
+          "projected_elbow_output_nm": 2.485092259734277,
+          "projection_error_nm": 2.233768725545815e-13,
+          "segment": 4,
+          "side": "interior",
+          "subdivision": 7,
+          "time_s": 0.8125
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    }
+  ],
+  "density_kg_m3": 2700.0,
+  "gravity_sha256": "275733e5cfeeef181c7b7559891af2b17255359c4f4e93db8585984f4e1e923f",
+  "ik_sha256": "8ce1b1215032a9c7092cbd4f7faa488e85f07de80c87d35d0edd4fe8309968f3",
+  "payload_center_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "projection_atol_nm": 1e-08,
+  "schema": "daedalus.fixture_wrench.v1",
+  "scope": "Effective gravity minus translational and angular inertia of the forearm and all distal bodies, including point payload, in forearm root axes. Local X is torsional; Y/Z are bending. Prescribed rigid Hermite motion; both internal knot accelerations sampled. No dynamic stress or deflection.",
+  "split": "development",
+  "subdivisions_per_segment": 8
+}

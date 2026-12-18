@@ -1053,3 +1053,9 @@ A small rotation of the forearm end moves the tool through the intervening wrist
 Across all 104 cases, the linearized displacement differed from explicit rigid transformation of the downstream assembly by at most 8.84 pm. That comparison checks the propagation calculation only. Both versions assume a clamped forearm root and rigid downstream links under gravity. Neither measures positioning accuracy on hardware.
 
 Run `python -m projects.manipulator.embodiment_fixture_tcp` to reproduce the [displacement vectors and numerical checks](embodiment-fixture-tcp-v1.json).
+
+### Dynamic forearm wrench
+
+Run `python -m projects.manipulator.embodiment_fixture_wrench` to reproduce the [development load cases](embodiment-fixture-wrench-v1.json). At each forearm root, sum gravity and subtract translational and rotational inertia of the forearm and distal bodies, including the eccentric point payload. Resolve bending in the local YZ plane. Sampling both sides of each interior Hermite knot retains acceleration jumps.
+
+Across 864 evaluations the largest bending moments were 2.5124 N·m for the candidate and 2.7802 N·m for the baseline, both at the start of the first path with 0.55 kg. Inertial bending alone peaked on the second path at the incoming side of the 1/3 s knot (0.02369 and 0.02595 N·m). These maxima occur at different times and cannot be added. The rigid motion is prescribed. Flexible response remains unmeasured.

@@ -15988,3 +15988,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Forearm bending at the tool](embodiment.md#tool-displacement-from-forearm-bending) reached 2.123 and 2.667 µm under gravity. Next compute inertial contributions to the development forearm root wrench at prescribed positions, velocities and accelerations. Validate the static limit and compare the elbow projection against inverse dynamics before using the wrench in a structural model. Keep reserved outcomes fixed.
 
 [Flange circle centres](pai-2-compression.md#registration-from-flange-circles) cleared all 36 axes with the other 35 sites, but only 30 when a whole tray was masked. A single corrupt visual node in the offline APP control degraded the global fit. Next test a robust fit without access to the omitted target. No new organizer email, login retry, upload, debit or cloud launch. Authenticated feedback and APP eligibility remain unverified.
+
+### Prescribed dynamic loading and single-centre errors — 2026-12-19 KST
+
+[Forearm root bending](embodiment.md#dynamic-forearm-wrench) peaked at 2.5124 and 2.7802 N·m across 864 development evaluations. Next compare root normal stress from simultaneous axial and bending loads against gravity at matching poses. Preserve reserved outcomes and retain the spatial load distribution for future deflection analysis.
+
+[Single-centre rejection](pai-2-compression.md#single-centre-registration-errors) recovered all large offsets on archived WEB geometry and the offline APP source control. At the cutoff, 37 WEB-derived trials still had interference. Next compare leave-one-out prediction residuals at the same cutoff. No new organizer email, login retry, upload, debit or cloud launch. Live feedback, balance and APP eligibility remain unverified.

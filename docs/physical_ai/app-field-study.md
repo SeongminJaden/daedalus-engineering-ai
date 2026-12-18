@@ -247,3 +247,5 @@ Use `python -m scripts.workcell_hidden_tray candidate.glb --candidate` on the sa
 ### Flange centre control
 
 Use `python -m scripts.workcell_flange_centers candidate.glb --candidate` to repeat the [registration comparison](pai-2-compression.md#registration-from-flange-circles). An identity candidate retained all 36 axes. Translating just the visual node `bushing-0-1` by 0.8 mm left 35 direct circle commands clear but only one clear under the global fit. The only surviving prediction excluded the corrupted centre. Retain the direct result when evaluating a fitted pattern.
+
+For an offline source control run `python -m scripts.workcell_registration_outlier docs/physical_ai/complex-workcell-001.glb --candidate`. At 800 µm the uncompressed geometry cleared 936 of 5,184 commands before rejection and all afterward. This establishes sensitivity to registration errors even on source geometry. No APP output was used.
