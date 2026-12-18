@@ -15772,3 +15772,9 @@ WEB authentication restored. All 16 reports still New without replies. Optimizer
 ## 2026-12-18 KST — Payload identification and paired dowels
 
 The delayed estimator recovered the simulated mass under matched dynamics. Next, quantize encoder readings and measure the change in terminal error. The offline two-dowel control gave +9.61 µm and −46.29 µm at fixed axes for fine and coarse meshes from one STEP file. Repeat with mesh-derived centers before comparing service outputs. No service jobs or cloud instances ran in this comparison.
+
+### Encoder resolution and pin-axis recovery — 2026-12-18 KST
+
+[Joint measurement quantization](embodiment.md#encoder-resolution-in-the-payload-fit) increased final position error by 0.489 mm in simulation. Next, vary position and velocity resolution independently on the same delayed history and replay the resulting fits.
+
+All 16 WEB reports remained New without replies. The [offline registration control](pai-2-compression.md#recovering-pin-axes-from-the-mesh) isolated bounding-box bias from tessellation error. Next, compare the actual polygonal pin perimeter with the ideal gauge across rotation angles before selecting a service input. APP device eligibility and billing remain unverified. No upload, provisioning or debit. Sixteen focused tests passed.

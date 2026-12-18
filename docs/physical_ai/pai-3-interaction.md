@@ -117,3 +117,5 @@ The [continuous hold](embodiment.md#one-second-hold-under-excess-load) preserves
 [Known payload correction](embodiment.md#known-payload-correction) reduced the final position error to 0.324 mm. The tool still moved at 1.925 mm/s. Treat the known payload as privileged information in comparisons with estimated loads.
 
 The [payload identification experiment](embodiment.md#estimating-payload-before-the-hold) compares a delayed estimate with a known-mass hold under matched dynamics.
+
+[Encoder resolution](embodiment.md#encoder-resolution-in-the-payload-fit) changes the estimated load while leaving the simulated servo observations unchanged. The resulting 0.489 mm increase in endpoint error applies to the tested trajectory.

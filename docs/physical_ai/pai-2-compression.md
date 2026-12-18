@@ -11499,3 +11499,16 @@ Run `python -m scripts.checker_camera /path/to/inspection-stage_glb.low.glb` to 
 | Coarse GLB | 188 | −46.29 µm | −66.24 µm |
 
 Both GLBs came from the same STEP file. Only the fine input preserved the nominal fit decision. If tested on WEB, compare the output with its own input first. An interference already present in the coarse mesh cannot be attributed to the service. Neither GLB has been submitted.
+
+### Recovering pin axes from the mesh
+
+The coarse pin has 21 vertices around each end ring. Its bounding box shifts the inferred center by 27.923 µm along X. Both pins shift together, so a pitch check misses the bias. We fitted a circle separately to each end ring after applying the scene transform and checked that the centers agreed. Both meshes recovered the 60.08 mm pitch within 0.001 µm.
+
+| Midplane gauge | Fine margin | Coarse margin |
+|---|---:|---:|
+| Bounding-box center | +9.61 µm | −55.01 µm |
+| Fitted axis | +9.61 µm | −46.29 µm |
+
+The axis fit removes 8.71 µm of apparent interference on the coarse plate. The sign reversal persists. This control assumes upright pins with two circular vertex rings and an ideal round gauge. Reject distorted or incomplete rings before interpreting the fit.
+
+Run `python -m scripts.dowel_registration` against the archived pair to reproduce the [offline measurements](dowel-registration-v1.json). No WEB output enters this comparison.

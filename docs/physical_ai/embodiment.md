@@ -553,3 +553,17 @@ Can a controller recover the known-mass result from delayed measurements? At 2 s
 The fit returned 0.550000 kg for a simulated 0.55 kg payload. At 3 s, tool position error was 0.32416 mm with the estimate, 0.32413 mm with known mass and 20.363 mm without correction. The tool still moved at 1.925 mm/s. The estimator and simulator share a frictionless rigid model and a known lever arm. Noiseless joint histories make this a numerical consistency test. Encoder quantization remains untested.
 
 Run `python -m projects.manipulator.embodiment_payload_estimate` to reproduce the [simulation record](embodiment-payload-estimate-v1.json).
+
+### Encoder resolution in the payload fit
+
+How much of the correction survives finite measurement resolution? We rounded the same 25 delayed states before fitting mass. Each position step spans one revolution divided by the number of counts. The velocity channel has its own quantizer. Timing, applied torques and servo observations retain their original precision.
+
+| Estimator input | Velocity step | Estimated mass | Tool error at 3 s |
+|---|---:|---:|---:|
+| Original simulation | — | 550.000 g | 0.324 mm |
+| 16 bits per turn | 0.001 rad/s | 550.092 g | No hold replay |
+| 12 bits per turn | 0.010 rad/s | 548.682 g | 0.814 mm |
+
+The coarse estimate undershot the simulated load by 1.318 g. Its one-second hold ended 0.489 mm farther from the target, with angular error 0.00665 rad. Both channel resolutions changed together. Separating their contributions requires a crossed comparison. This single trajectory cannot establish a minimum encoder specification.
+
+Run `python -m projects.manipulator.embodiment_encoder_sensitivity` to reproduce the [paired record](embodiment-encoder-sensitivity-v1.json).
