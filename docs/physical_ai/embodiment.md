@@ -700,3 +700,11 @@ We applied the same 48-interval estimator at the half-step velocity offset and j
 All four longer-window trials confirmed the 250 ms dwell at 3.375 s and remained within the sampled limits through 4 s. None clipped torque or violated sampled joint travel. The effect depended on the pairing. At the half-step offset, the candidate improved by just 5.3 µm while the baseline improved by 430.8 µm. The largest endpoint error across the two tested origins was 0.2407 mm for the candidate and 0.0480 mm for the baseline with 48 intervals. This comparison covers one trajectory and two selected grid settings.
 
 Run `python -m projects.manipulator.embodiment_window_phase` to reproduce the [paired outcomes and shifted traces](embodiment-window-phase-v1.json).
+
+## Reverse transfer reference
+
+Does the estimator retain its benefit when the robot approaches the other endpoint? We first reversed the 13 joint knots of each frozen design and generated a separate quintic Cartesian reference from offset to forward. Both two-second cubics satisfied the travel, speed and acceleration constraints with endpoint speeds below 10⁻¹² rad/s. The smallest joint margin occurred at the elbow (candidate 1.459 rad, baseline 1.367 rad).
+
+At 0.55 kg the largest absolute shoulder torques were 5.246 and 5.280 N·m, respectively, against a 10 N·m limit. Both peaks occurred at 1.833 s on the outgoing segment. Sampling nine points per segment retained both acceleration limits at each interior knot. Peak sampled Cartesian interpolation errors were 42.63 and 42.64 µm. These values describe the reference under inverse dynamics. Controller tracking remains unmeasured.
+
+Run `python -m projects.manipulator.embodiment_reverse_path` to reproduce the [reference and checks](embodiment-reverse-path-v1.json).

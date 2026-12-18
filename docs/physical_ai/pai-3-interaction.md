@@ -137,3 +137,7 @@ The [crossed estimator study](embodiment.md#separating-position-and-velocity-res
 [Extending the estimation history](embodiment.md#extending-the-payload-estimation-window) from 250 to 500 ms recovered the candidate dwell at zero offset. Both arms used the same transfer and controller settings as before.
 
 [Window length across two encoder origins](embodiment.md#estimator-window-across-both-grid-origins) increased sampled dwell passes from three to four on a single transfer. At the half-step origin the baseline improved considerably more than the candidate.
+
+### Direction control
+
+Both designs cleared the [reverse reference screen](embodiment.md#reverse-transfer-reference). Freeze the 48-interval estimator and both grid origins before evaluating the opposite approach. Keep direction paired within each design.

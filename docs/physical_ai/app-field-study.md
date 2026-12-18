@@ -116,3 +116,9 @@ The [offline radius sweep](surface-radius-388.json) compares the 384- and 768-ce
 [Two offline controls](jacket-controls.zip) contain the same eight straight 200 mm jackets, with 6 mm diameters and 9 mm spacing. The alternating fixture preserves the source classes. The grouped control deliberately assigns the first four jackets one color and the remaining four another. Both fixtures contain two codes, yet the best lookup of the original alternating classes scores 8/8 and 4/8 respectively. Use the alternating fixture for a future authorized desktop trial. Reserve the grouped fixture for detector calibration. [Archived WEB comparison](pai-2-compression.md#cable-identification-by-jacket-color).
 
 The [first-hit control](pai-2-compression.md#cable-classes-from-spatial-first-hits) checked 39 longitudinal stations on each short offline fixture. The alternating control retained 936 of 936 class labels under the best color-only lookup. The grouped control retained 468. Test the raw spatial hits before using any exported node labels to diagnose occlusion or reassignment.
+
+## Matched source files
+
+The [input index](beta-input-index-v1.json) joins 18 workcell files and nine surface files to 21 WEB jobs by SHA-256. Two fixtures match. Start with `louver-8.glb` (350) for geometry and `surface-128-512.glb` (388) for texture. Record build and preset differences before attributing any effect to the platform. Neither match is an APP result.
+
+Run `python scripts/beta_input_index.py` to verify the workcell archive and join the published surface manifest. Supply `--stress-dir artifacts/beta/app_workcell_stress` to verify the nine regenerated files as well. Jobs 339 and 396 are outside this extraction. Absence from the index cannot establish novelty.

@@ -1,0 +1,50 @@
+{
+  "schema": "daedalus.beta_input_index.v1",
+  "app_fixture_count": 27,
+  "web_jobs": [
+    346,
+    348,
+    350,
+    356,
+    386,
+    388,
+    390,
+    392,
+    398,
+    400,
+    402,
+    405,
+    407,
+    409,
+    411,
+    413,
+    415,
+    613,
+    615,
+    617,
+    619
+  ],
+  "web_distinct_inputs": 20,
+  "repeated_inputs": [
+    [
+      617,
+      619
+    ]
+  ],
+  "matches": [
+    {
+      "file": "louver-8.glb",
+      "sha256": "c17d9c67f3128cda63bfd517eb8cbde3cb330c5d18d85557ce0c054466e6977b",
+      "jobs": [
+        350
+      ]
+    },
+    {
+      "file": "surface-128-512.glb",
+      "sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+      "jobs": [
+        388
+      ]
+    }
+  ]
+}

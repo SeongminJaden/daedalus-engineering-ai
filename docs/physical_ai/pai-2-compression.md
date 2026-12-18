@@ -11633,3 +11633,7 @@ We tested whether the [color lookup result](#cable-identification-by-jacket-colo
 All 5,496 rays on each mesh resolved without ambiguous colors, unknown codes or unexpected owners. The input lookup correctly separated all samples. On the export, one code covered 2,061 rays from each class and the other covered 687 from each. Even the best color-only lookup recovered just 2,748 of 5,496 labels. Repeated rays check spatial coverage. They describe eight jackets in one scene and cannot be treated as independent test objects.
 
 The plot converts the input’s normalized linear vertex colors to sRGB for display and uses the output’s decoded base-color texels. It omits lighting and sensor response. Run `python -m scripts.workcell_jacket_scan artifacts/beta/complex-workcell-001 --figure scan.svg` to regenerate the figure and [per-position evidence](workcell-web-400-jacket-scan.json).
+
+### Source identity across platforms
+
+The [matched source audit](app-field-study.md#matched-source-files) covers 20 distinct inputs across 21 WEB jobs. Keep 617 and 619 together as two observations of the same cable geometry. Use the archived WEB results for comparisons with future APP runs.

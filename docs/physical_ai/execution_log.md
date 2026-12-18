@@ -15832,3 +15832,9 @@ The [48-interval fit](embodiment.md#extending-the-payload-estimation-window) rec
 [The 48-interval fit](embodiment.md#estimator-window-across-both-grid-origins) met the sampled criterion for both arms at both tested origins. The candidate improved by only 5.3 µm at the shifted origin. Next, freeze the 48-interval model and prepare an offset-to-forward transfer control. Reverse both the joint reference and independent Cartesian reference, verify endpoint velocities, actuator margins and travel before replay. Treat reversed motion as a related path, not an independent split.
 
 [Spatial first hits](pai-2-compression.md#cable-classes-from-spatial-first-hits) reproduced the jacket label ambiguity across all eight strands without selecting parts by name. Two local fixtures verified the detector. Close this analysis with the existing texture evidence pending a service change. No login retry, upload, debit or cloud action. Authenticated replies and APP eligibility remain unverified. Twenty-nine focused tests passed.
+
+### Reverse transfer and source identity — 2026-12-18 KST
+
+Both arms passed [reverse reference checks](embodiment.md#reverse-transfer-reference) at nominal and perturbed loads. Next replay the frozen 48-interval estimator at both grid origins in reverse, preserving the dwell criterion. This direction belongs to the original path family.
+
+Verified all 27 offline fixture files against their manifests. [Two source matches](app-field-study.md#matched-source-files) support paired comparisons without another WEB upload. Eleven distinct focused tests passed across path, load, reversal and indexing. No authenticated session retry, service run, credit use or cloud provisioning. Replies and APP eligibility remain unverified.

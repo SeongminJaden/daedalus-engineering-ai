@@ -798,3 +798,5 @@ The [dwell comparison](embodiment-phase-dwell-v1.json) adds two zero-origin exte
 The [history window comparison](embodiment-history-window-v1.json) adds two 48-interval holds. Join each to the zero-origin control by design digest and the last delivered measurement time. The repeated 24-interval fit is a consistency check. Keep the failed control and successful intervention together.
 
 The [window-by-origin comparison](embodiment-window-phase-v1.json) contributes two half-step, 48-interval holds. It references all shorter controls and the zero-origin longer holds. Index by design, grid origin and window length, preserving the same path split. Do not count the four summary rows as additional trials.
+
+The [reverse transfer](embodiment-reverse-path-v1.json) retains each original knot index, design digest and parent path digest. Group both directions in the same split. The 108 evaluations per arm include paired one-sided samples at 11 interior boundaries, yielding 97 unique times.
