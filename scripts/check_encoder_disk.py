@@ -52,9 +52,9 @@ def disk(block_first=False):
     return mesh
 
 
-def transmission(mesh,radius_mm):
+def transmission(mesh,radius_mm,samples=SAMPLES):
     """A ray is open if no triangle covers its XZ point under projection along Y."""
-    angles = (np.arange(SLOTS*SAMPLES)+.5)*2*np.pi/(SLOTS*SAMPLES)
+    angles = (np.arange(SLOTS*samples)+.5)*2*np.pi/(SLOTS*samples)
     points = radius_mm*.001*np.column_stack((np.cos(angles),np.sin(angles)))
     tri = mesh.triangles[:,:,[0,2]]
     center = tri.mean(axis=1)
@@ -86,10 +86,10 @@ def transmission(mesh,radius_mm):
     return clear
 
 
-def decode(mesh):
-    a = transmission(mesh,27.5)
-    b = np.roll(a,SAMPLES//4)
-    home = transmission(mesh,22.)
+def decode(mesh,samples=SAMPLES):
+    a = transmission(mesh,27.5,samples)
+    b = np.roll(a,samples//4)
+    home = transmission(mesh,22.,samples)
     # Positive rotation in the sampled XZ plane follows 00,10,11,01.
     phase = np.array([0,3,1,2])[2*a.astype(int)+b]
     diff = (phase-np.roll(phase,1))%4
@@ -99,18 +99,19 @@ def decode(mesh):
                 signed_counts=int((diff==1).sum()-(diff==3).sum()))
 
 
-def inspect(path):
+def inspect(path,samples=SAMPLES):
     return dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                **decode(trimesh.load_scene(path,process=False).to_mesh()))
+                **decode(trimesh.load_scene(path,process=False).to_mesh(),samples))
 
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path",type=Path)
     parser.add_argument("--create",action="store_true")
+    parser.add_argument("--samples",type=int,choices=(32,128),default=SAMPLES)
     args = parser.parse_args()
     if args.create:
         payload = disk().export(file_type="glb")
         with args.path.open("xb") as stream:
             stream.write(payload)
-    print(json.dumps(inspect(args.path),indent=2))
+    print(json.dumps(inspect(args.path,args.samples),indent=2))

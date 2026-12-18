@@ -1,0 +1,75 @@
+{
+  "baseline": {
+    "all_pass": true,
+    "braking": true,
+    "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+    "forearm_change_m": 0.0,
+    "forearm_mass_kg": 0.4002845538461539,
+    "wall_mm": 4,
+    "worst_final_error_m": 0.003812182382441104
+  },
+  "candidate": {
+    "all_pass": true,
+    "braking": true,
+    "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+    "forearm_change_m": -0.02,
+    "forearm_mass_kg": 0.35190055384615393,
+    "wall_mm": 4,
+    "worst_final_error_m": 0.003690133014688642
+  },
+  "development_file_sha256": "8f850493fdaa48aef7bd6e209caf5826a6e25ed73d1a1786c1e6cf239c3aede2",
+  "development_tasks": [
+    "lateral_transfer-01",
+    "lateral_transfer-02"
+  ],
+  "eligible_combinations": 2,
+  "evaluated_records": 36,
+  "manifest_sha256": "19511ff23322a448e9ff8e61b787dd58d02934a813b929b67c0a0bf077fab306",
+  "policy_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+  "rule": "pass_every_task_then_min_mass_worst_error_design_sha256_braking",
+  "schema": "daedalus.development_selection.v1",
+  "status": "selected",
+  "thresholds": {
+    "acceleration_limits_rad_s2": [
+      8.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0,
+      8.0
+    ],
+    "deflection_limit_m": 5e-06,
+    "density_kg_m3": 2700.0,
+    "dt_s": 0.1,
+    "dynamic_limits_nm": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "hold_s": 2.0,
+    "holding_limits_nm": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "position_tolerance_m": 0.005,
+    "required_consecutive": 3,
+    "speed_limits_rad_s": [
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ],
+    "speed_tolerance_rad_s": 0.05,
+    "stress_limit_pa": 1000000.0,
+    "tip_load_n": 100.0
+  }
+}

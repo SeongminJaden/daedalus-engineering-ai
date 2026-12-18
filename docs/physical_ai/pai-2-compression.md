@@ -11267,4 +11267,17 @@ Sample one turn at 16,384 half-step angles. Project along Y at radii of 27.5 mm 
 | Source GLB | 512 | 1 | 2048 | 0 | 0 |
 | First slot filled deliberately | 511 | 1 | 2044 | 0 | 0 |
 
-Four lost counts imply 0.703125° of accumulated error per turn before index correction. This geometric test assumes opaque surfaces and ideal point detectors. It excludes beam width, electronics and timing jitter. No WEB export has been measured. Check frame, scale and angular registration before interpreting a service comparison.
+Four lost counts imply 0.703125° of accumulated error per turn before index correction. This geometric test assumes opaque surfaces and ideal point detectors. It excludes beam width, electronics and timing jitter. The WEB comparison follows below.
+
+## Encoder sampling after optimization
+
+Job 615 used Modeled Asset, Measurement · Digital Twin, Triangle, Auto quality and GLB only. Runtime was 66 seconds. The [measurements](encoder-web-615.json) show one closed, consistently oriented shell with Euler characteristic −1026 in both models after exact vertex welding. File size fell from 1,794,876 to 85,520 bytes and triangle count from 100,356 to 42,560. The XZ bounds match within 1 µm and all 16,384 index-track samples match at the original phase. No alignment correction was applied.
+
+| Samples per slot period | Source counts | Export counts | Export invalid transitions | Export index pulses |
+|---:|---:|---:|---:|---:|
+| 32 | 2048 | 2040 | 4 | 1 |
+| 128 | 2048 | 2048 | 0 | 1 |
+
+All 512 A pulses survive. In periods 96, 154, 225, 352, 410 and 481 (zero-based), the projected opening occupies 34 of 128 samples instead of 64. At 32 samples per period four openings shrink to eight samples, equal to the channel offset. Simultaneous two-bit transitions contribute zero to this decoder. The resulting eight-count deficit corresponds to 1.40625° per turn. Finer sampling recovers the count while the pulse-width difference persists.
+
+Run `python -m scripts.check_encoder_disk returned.glb --samples 128` and repeat at 32. The count deficit depends on sampling and decoder conventions. Verify local aperture widths independently and vary clock phase before classifying the result as a service defect. These are simulated readings from downloaded geometry.

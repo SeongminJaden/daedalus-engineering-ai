@@ -44,3 +44,7 @@ Building a new physics engine or a universal foundation model for all robots is 
 ## Verification log
 
 No implementation or execution results exist for this phase yet. On completion, record the commit, environment, commands, input hashes, results/failures and artifact locations. Check items only when supported by execution evidence.
+
+## Initial discrete search
+
+The [frozen forearm comparison](embodiment.md#frozen-forearm-comparison) selects among nine designs and two synthetic velocity strategies using two development transfers. Both eligible combinations use braking. The search provides a baseline for future policy adaptation. Generalization, learned policy performance and hardware feasibility remain open.

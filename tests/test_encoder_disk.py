@@ -23,3 +23,9 @@ def test_one_closed_slot_loses_four_counts_without_invalid_transition():
     assert result["signed_counts"] == 2044
     assert result["a_pulses"] == 511 and result["home_pulses"] == 1
     assert result["reverse"] == result["invalid"] == 0
+
+
+def test_finer_sampling_preserves_quarter_period_offset():
+    result = decode(disk(), 128)
+    assert result["samples"] == 65536
+    assert result["signed_counts"] == 2048 and result["invalid"] == 0

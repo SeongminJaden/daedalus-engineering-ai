@@ -15618,3 +15618,11 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New 
 [Encoder disk](pai-2-compression.md#optical-encoder-disk) matched the analytic mask on both tracks. A deliberately closed slot lost four of 2,048 counts with zero invalid transitions. This is a local control only. Next, verify the source hash, guide, job list, balance and quote for one WEB comparison. Check registration and decode the export before drawing conclusions.
 
 WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No upload, report or credit use. The embodiment, chain and encoder suites passed 60 tests. Site build check passed.
+
+### Frozen forearm selection and WEB encoder sampling
+
+2026-12-18 KST. [Development selection](embodiment.md#frozen-forearm-comparison) froze the 20 mm shorter forearm and reference, both 4 mm with braking, before reserved evaluation. Modeled forearm mass fell by 48.384 g. Selection reproduced byte for byte. Next, verify frozen inputs and score only these two configurations on both vertical approaches. Retain all four outcomes.
+
+WEB guide and changelog checked. Optimizer 2.0.16 remained the latest visible version. All 13 issue reports were New without replies. Verified 20 prior jobs through 613. [Job 615](pai-2-compression.md#encoder-sampling-after-optimization) completed in 66 s. Three credits quoted and charged, 240 to 237. Six projected pulses narrowed despite preserved topology. The decoder lost eight counts at 32 samples per period and none at 128. No manual report yet. Next, independently measure the six aperture widths and sweep clock phase on the same export before reporting. Reuse the downloaded encoder-disk-001_glb.low.glb by hash. Do not resubmit.
+
+The embodiment, chain and encoder suites passed 67 tests. All three encoder tests passed after adding a finer sampling regression. Site build check passed.

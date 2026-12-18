@@ -294,3 +294,14 @@ The [36 records](embodiment-development-v1.jsonl) retain all failures. Each tran
 Only two of eighteen design and control combinations satisfied every screen on both tasks. The templates are deterministic and the two transfers share a lineage. These counts do not estimate a population success rate. The independent static load case and sampled inverse dynamics leave actuator saturation and loaded tracking unresolved.
 
 For selection, require complete coverage and a pass on every development transfer. Minimize forearm mass among eligible combinations, breaking exact ties by worst final position error and then design digest and braking flag. Freeze the selected combination, control baseline, policy digest and thresholds before scoring any vertical approach. Report failure if the eligible set is empty.
+
+## Frozen forearm comparison
+
+Run `python -m projects.manipulator.embodiment_selection` to reproduce the [selection record](embodiment-selection-v1.json). The selector requires both development tasks for every design and control combination. It checks the design and run identities against reconstructed models and the protocol. It reads the archived motion outcomes without rerunning the controller.
+
+| Role | Length change | Forearm mass | Worst final error on development |
+|---|---:|---:|---:|
+| Reference | 0 mm | 400.285 g | 3.812 mm |
+| Minimum feasible mass | −20 mm | 351.901 g | 3.690 mm |
+
+Both use 4 mm walls and braking. The selected forearm saves 48.384 g (12.09%) in the model. The mass difference concerns this link alone. The comparison holds the synthetic controller fixed and tests whether the shorter reach impairs transfer. Evaluate only these two configurations on the reserved vertical approaches, report all four outcomes and retain the selection even if the reference wins.

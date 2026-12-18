@@ -1,0 +1,128 @@
+{
+  "source": {
+    "sha256": "c49f3a9f4b1aa7d60e963edde97d3b2c3739543d3d7b0c75bce943d8ebdeb447",
+    "faces": 100356,
+    "shells": [
+      {
+        "faces": 100356,
+        "closed": true,
+        "oriented": true,
+        "euler": -1026,
+        "center_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "bytes": 1794876,
+    "bounds_mm": [
+      [
+        -29.999999329447746,
+        -0.2500000118743628,
+        -29.999999329447746
+      ],
+      [
+        29.999999329447746,
+        0.2500000118743628,
+        29.999999329447746
+      ]
+    ],
+    "readings": [
+      {
+        "triangles": 100356,
+        "samples": 16384,
+        "a_pulses": 512,
+        "home_pulses": 1,
+        "forward": 2048,
+        "reverse": 0,
+        "invalid": 0,
+        "signed_counts": 2048,
+        "samples_per_period": 32,
+        "non_nominal_open_samples": {}
+      },
+      {
+        "triangles": 100356,
+        "samples": 65536,
+        "a_pulses": 512,
+        "home_pulses": 1,
+        "forward": 2048,
+        "reverse": 0,
+        "invalid": 0,
+        "signed_counts": 2048,
+        "samples_per_period": 128,
+        "non_nominal_open_samples": {}
+      }
+    ]
+  },
+  "job_615": {
+    "sha256": "3135aeaf1704795f765fc33d8fa0925e6c8c58d640d641abfc7ba12248ad5aea",
+    "faces": 42560,
+    "shells": [
+      {
+        "faces": 42560,
+        "closed": true,
+        "oriented": true,
+        "euler": -1026,
+        "center_mm": [
+          0.0,
+          -5e-05,
+          0.0
+        ]
+      }
+    ],
+    "bytes": 85520,
+    "bounds_mm": [
+      [
+        -29.999999329447746,
+        -0.2500000118743628,
+        -29.999999329447746
+      ],
+      [
+        29.999999329447746,
+        0.2498932008165866,
+        29.999999329447746
+      ]
+    ],
+    "readings": [
+      {
+        "triangles": 42560,
+        "samples": 16384,
+        "a_pulses": 512,
+        "home_pulses": 1,
+        "forward": 2040,
+        "reverse": 0,
+        "invalid": 4,
+        "signed_counts": 2040,
+        "samples_per_period": 32,
+        "non_nominal_open_samples": {
+          "96": 8,
+          "154": 9,
+          "225": 8,
+          "352": 8,
+          "410": 9,
+          "481": 8
+        }
+      },
+      {
+        "triangles": 42560,
+        "samples": 65536,
+        "a_pulses": 512,
+        "home_pulses": 1,
+        "forward": 2048,
+        "reverse": 0,
+        "invalid": 0,
+        "signed_counts": 2048,
+        "samples_per_period": 128,
+        "non_nominal_open_samples": {
+          "96": 34,
+          "154": 34,
+          "225": 34,
+          "352": 34,
+          "410": 34,
+          "481": 34
+        }
+      }
+    ]
+  }
+}
