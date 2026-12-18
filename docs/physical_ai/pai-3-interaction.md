@@ -93,3 +93,7 @@ The [fixed-rate comparison](embodiment.md#fixed-controller-rate-and-held-torque)
 ### Integration sensitivity
 
 The [48 Hz comparison](embodiment.md#integration-sensitivity-at-48-hz) reduced the change in tracking RMS between successive RK4 resolutions to at most 3.24 µm across two designs. Keep the integration step and observation times matched when varying controller frequency.
+
+### Control frequency
+
+The [48 and 96 Hz trials](embodiment.md#control-frequency-on-a-common-plant) use the same integration step and common observation times. Tracking RMS decreased by approximately 49% for both designs when the controller updated twice as often. These results concern a simulated computed-torque controller.

@@ -11419,3 +11419,13 @@ For bushing-2-7, the midpoint shifted from −0.0430 mm at 0° to +0.2817 mm at 
 The existing isolated job 415 covers bushing-3-0 only. Its maximum offset was 0.0181 mm versus 0.0805 mm for the same part in job 400. Both passed all twelve poses. This control cannot establish the isolated outcome for bushing-2-7. Automatic reduction retained different triangle counts.
 
 [Signed offsets and hashes](workcell-web-400-jaw-angles.json) reproduce with `python -m scripts.workcell_jaw_angles /path/to/workcell_glb.low.glb /path/to/bushing-3-0_glb.low.glb`. The script checks every original 0° result at 12 mm depth before returning the comparison.
+
+### One center across jaw orientations
+
+For each barrel we fit a planar displacement that minimizes the largest absolute support midpoint error across four directions. The jaw depth is 24 mm. Both support edges agree at 23 and 25 mm to the recorded precision. Those nested strips bound the contact window for any lateral shift up to 0.5 mm. We also verified open-finger clearance throughout that disk. All unconstrained optima lie inside it.
+
+Three of the 36 job 400 barrels still exceed the illustrative 0.1 mm limit after individual recentering. The best worst-case residuals were 0.15962 mm for bushing-1-7, 0.12109 mm for bushing-2-6 and 0.13021 mm for bushing-2-7. The largest source residual was below 0.000018 mm. The separate job 415 control on bushing-3-0 gave 0.01263 mm.
+
+For bushing-1-7, the signed midpoints at 0°, 90° and 135° were −0.027580, +0.174827 and −0.242223 mm. Translation cancels in the combination `m0 - m90 + sqrt(2) m135`. Dividing its absolute value by `2 + sqrt(2)` gives a lower bound of 0.15962 mm, matching the fitted optimum. The outside wall therefore lacks a common center at this tolerance even after removing a planar offset. These surface measurements do not predict physical grasp stability.
+
+[Per-part fits](workcell-web-400-jaw-center.json) reproduce with `python -m scripts.workcell_jaw_center /path/to/workcell_glb.low.glb /path/to/bushing-3-0_glb.low.glb`. Manual Optimizer report “Job 400: three cylindrical parts lose a common grasp center across jaw orientations” appeared as New on 2026-12-18.

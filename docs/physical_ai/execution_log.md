@@ -15716,3 +15716,11 @@ WEB guide and changelog reviewed. Optimizer 2.0.16 remained visible. All 15 repo
 WEB guide and changelog reviewed. Optimizer 2.0.16, 15 New reports without replies, latest job 619 and 231 credits. The guide still shows conflicting January and February cutoff dates. Retain January 30 KST. No new upload or report. [Jaw orientation](pai-2-compression.md#grasp-orientation-and-finger-depth) changed the screening decision for 19 of 36 bushings. Independent optimization confirmed the largest midpoint offset of 0.28168 mm. Reused isolated job 415 as a matched control for bushing-3-0. Next, test whether one rigid recentering per part explains the directional offsets before attributing the effect to shape distortion.
 
 22 focused tests passed. Both new archives reproduced byte for byte. Generated site check passed.
+
+### Matched control rates and common grasp centers
+
+2026-12-18 KST. [Controller rate](embodiment.md#control-frequency-on-a-common-plant) changed tracking RMS by approximately 49% on both frozen arms under the same 192 Hz plant. Next, evaluate delay sensitivity with a timestamped observation buffer, identical initial history and identical scoring times. Preserve a zero-delay control and report travel or torque failures.
+
+WEB guide and changelog checked. Optimizer 2.0.16, 23 jobs through 619, 15 prior reports New without replies. [Common grasp center](pai-2-compression.md#one-center-across-jaw-orientations) failed the 0.1 mm allowance for three barrels even after registration. Verified manual report “Job 400: three cylindrical parts lose a common grasp center across jaw orientations” as New among 16 reports. No automatic log attached. No new optimization, 231 credits remaining. Close this study pending feedback. Next, inspect existing workcell joints for a distinct motion constraint that has not been assessed, with a synthetic negative control before any service run.
+
+18 focused tests passed. The center archive reproduced exactly. All four rate records verified against 97 shared ticks and 384 integration steps. Generated site check passed.

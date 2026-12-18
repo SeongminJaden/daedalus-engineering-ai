@@ -459,3 +459,16 @@ We integrated the same loaded transfer with fourth-order Runge–Kutta (RK4). To
 The four-step constant-acceleration estimates fell below the two-step RK4 estimates by 0.669 and 0.677 mm, respectively. The 42.6 µm difference between designs exceeds the change between these RK4 resolutions on this path. The comparison covers one payload, one path and one controller. It provides no estimate of physical repeatability.
 
 Run `python -m projects.manipulator.embodiment_convergence` for the [paired comparison](embodiment-convergence-v1.json). An adaptive DOP853 regression checks the first loaded hold independently. Subsequent holds use the simulated state from each method for feedback, so their commanded torques can differ.
+
+### Control frequency on a common plant
+
+The [paired rate experiment](embodiment-control-rate-v1.json) keeps the RK4 plant at 192 Hz and changes how long the controller holds torque. We score the same 97 observations from rest through the end of the two-second transfer. The 96 Hz controller updates halfway between observations as well. Both rates use the same gains, path, 0.5 kg payload and 10 N·m joint limits.
+
+| Design | Tracking RMS at 48 Hz | Tracking RMS at 96 Hz |
+|---|---:|---:|
+| Shorter | 2.7234 mm | 1.3839 mm |
+| Reference | 2.7660 mm | 1.4096 mm |
+
+All four simulations completed 384 integration steps without clipping. On this path, doubling the update rate reduced tracking RMS by about 49% for each design. Changing forearm length at a fixed frequency changed RMS by less than 0.043 mm. This comparison omits latency, sensing noise and computational cost on a physical controller.
+
+Run `python -m projects.manipulator.embodiment_control_rate`. The archive retains the matched observation indices, clipping counts and peak torque demand for each design and frequency.
