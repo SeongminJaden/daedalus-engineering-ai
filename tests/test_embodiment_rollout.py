@@ -1,0 +1,45 @@
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from core.assembly import joint_torques
+from projects.manipulator.arm import build_arm
+from projects.manipulator.embodiment_rollout import rollout_rows
+from projects.manipulator.startup_torque import _changed_forearm_length
+
+
+DATA = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+ARGS = (DATA/"embodiment-policy-v1.json",DATA/"embodiment-return-v1.json")
+
+
+def test_rollout_continuity_fractional_step_speed_and_actual_pose_torque():
+    rows = list(rollout_rows(*ARGS,dt=.3,speeds=[.4]*6,limits=[.01]*6))
+    for change in (-.02,0.,.02):
+        arm = _changed_forearm_length(build_arm(),change)
+        group = [r for r in rows if r["forearm_change_m"]==change]
+        assert [r["time_s"] for r in group]==[0.,.3,.4,.7,.9,1.2,1.4,1.7,2.,2.3,2.4]
+        assert any(r["speed_clipped"] for r in group)
+        for a,b in zip(group,group[1:]):
+            assert b["q_before_rad"]==a["q_rad"]
+            assert max(abs(np.asarray(b["q_rad"])-a["q_rad"]))<=.4*b["elapsed_step_s"]+1e-14
+            assert b["static_holding_torque_nm"]==pytest.approx(joint_torques(arm,b["q_rad"],2700.))
+        assert group[-1]["terminal"] and not group[-1]["terminal_success"]
+
+
+def test_default_terminal_negative_and_budget():
+    rows = list(rollout_rows(*ARGS))
+    assert len({r["row_id"] for r in rows})==75
+    ends = [r for r in rows if r["terminal"]]
+    assert len(ends)==3 and all(not r["terminal_success"] for r in ends)
+    assert len({r["pair_id"] for r in rows})==25
+    outside = [r for r in rows if r["time_s"]==1.4]
+    assert len(outside)==3 and all(r["command_status"]=="outside_reach_bound" for r in outside)
+    assert all(r["q_before_rad"]==r["q_rad"] for r in outside)
+    fast = [r for r in rollout_rows(*ARGS,speeds=[4.]*6) if r["terminal"]]
+    assert len(fast)==3 and all(r["terminal_success"] and not r["all_goals_so_far"] for r in fast)
+    assert {r["pair_id"] for r in ends}=={r["pair_id"] for r in fast}
+    with pytest.raises(ValueError,match="permission"):
+        next(rollout_rows(ARGS[0],DATA/"embodiment-demo-v1.json"))
+    with pytest.raises(ValueError,match="2000"):
+        list(rollout_rows(*ARGS,dt=1e-6))

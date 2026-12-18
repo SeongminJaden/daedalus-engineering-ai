@@ -18,6 +18,10 @@ For the content digest, remove the top-level `content_sha256` field and hash the
 
 Join [policy evaluations](embodiment-policy-evaluation-v1.jsonl) to the direct demonstration control on `pair_id` and `design_sha256`. The policy and demonstration each have a file hash and a canonical content digest. The policy contract fixes frame, units, XYZ order, observation fields and displacement mapping. The v1 loader accepts only a synthetic controller. Preserve both `command_screen.success` and the top-level `success` when comparing controllers. The latter also requires agreement with the original goal.
 
+### Kinematic replay v1
+
+The [return fixture](embodiment-return-v1.json) extends `bench-transfer-001` and shares its held-out partition. Keep both together even though the extra waypoint changes the trajectory hash. The loader requires declared static evaluation and kinematic rollout permissions. Within a trajectory, `pair_id` matches steps at the same configured interval across speed caps and designs. Group rows by `run_id` and order by `step`. The [terminal subset](embodiment-rollout-v1.jsonl) retains six final states. Use `all_goals_so_far` to check sampled position tracking separately from terminal success.
+
 ## Existing capability and required extensions
 
 The current `generate_dataset` pipeline performs parameter generation, B-rep construction, STEP round-trip checks, optional solver labelling and PartRecord/JSONL export. Setting `labelled=False` produces geometry without physics labels. This is a CAD dataset foundation; it does not generate robot learning episodes with camera observations, actions and rewards.

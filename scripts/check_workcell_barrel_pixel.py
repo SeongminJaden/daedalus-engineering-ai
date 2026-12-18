@@ -14,7 +14,7 @@ from scripts.check_workcell_fixed_rays import probes, section
 from scripts.measure_roller_visibility import first_hits
 
 
-def footprint(parts, point, angle, pitch):
+def grids(parts, point, angle, pitch):
     t, e = np.deg2rad([angle, 30])
     right = np.array([np.cos(t), 0., np.sin(t)])
     view = np.array([-np.sin(t)*np.cos(e), np.sin(e), np.cos(t)*np.cos(e)])
@@ -26,10 +26,14 @@ def footprint(parts, point, angle, pitch):
         keep = ((xy.min(axis=1) <= pitch/2) & (xy.max(axis=1) >= -pitch/2)).all(axis=1)
         if keep.any():
             candidates.append((name, SimpleNamespace(triangles=local[keep])))
-    rows = []
     for n in (33, 65, 129):
         grid = (np.arange(n) - n//2) * (pitch/n)
-        depth, owners = first_hits(candidates, 2, 1, *np.meshgrid(grid, grid))
+        yield n, *first_hits(candidates, 2, 1, *np.meshgrid(grid, grid))
+
+
+def footprint(parts, point, angle, pitch):
+    rows = []
+    for n, depth, owners in grids(parts, point, angle, pitch):
         if not np.isfinite(depth).all():
             raise ValueError("Incomplete footprint")
         rows.append(dict(n=n, counts=dict(Counter(owners.flat)), center=owners[n//2, n//2],

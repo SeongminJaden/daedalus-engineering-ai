@@ -122,3 +122,24 @@ A command passes if it satisfies the position, joint and torque checks. A task p
 | 0 | 12/12 | 0/12 |
 
 These are paired static observations from one synthetic demonstration. This fixture tests the scoring interface. A learned controller still requires a permitted checkpoint, observation preprocessing, a control rate and a closed-loop evaluation.
+
+## Closed-loop kinematic replay
+
+The [return sequence](embodiment-return-v1.json) extends the synthetic demonstration with a return to (0.48, 0.22, 0.05) m at 2.4 s. The out-of-reach point at 1.4 s remains. Both sequences belong to the same held-out family. The speed comparison is exploratory.
+
+```sh
+for speed in 1 4; do
+  python -m projects.manipulator.embodiment_rollout \
+    docs/physical_ai/embodiment-policy-v1.json docs/physical_ai/embodiment-return-v1.json \
+    --expect-split held_out --joint-speeds-rad-s "$speed" "$speed" "$speed" "$speed" "$speed" "$speed" --terminal-only
+done
+```
+
+Remove `--terminal-only` to inspect all 25 states per design. At each update the synthetic controller observes the current tool and requests the next linearly interpolated reference point. IK starts from the preceding joint state. Each joint increment is clipped to its speed limit times the elapsed interval, at most 0.1 s here. A target outside the reach bound leaves the arm in place. The initial state and all updated states undergo joint travel and static holding torque checks.
+
+| Joint speed cap | Short arm final error | Reference final error | Long arm final error |
+|---|---:|---:|---:|
+| 1 rad/s | 43.511 mm | 102.475 mm | 97.967 mm |
+| 4 rad/s | 1.817 mm | 0.060 mm | 0.051 mm |
+
+All three faster runs passed the [terminal screen](embodiment-rollout-v1.jsonl) of 5 mm final error and sampled joint and holding limits. All six runs missed the intermediate target at 1.4 s. Terminal success alone would conceal that failure. The speed caps and 10 N·m limits are illustrative. This model omits acceleration, inertia, contact, collision and continuous load checks.

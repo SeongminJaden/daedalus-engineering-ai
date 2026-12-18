@@ -4914,6 +4914,14 @@ At the same 176 azimuths, 126 of 352 near-edge rays first hit another object in 
 
 Run `python -m scripts.check_workcell_barrel_occlusion` for the public assembly. Add `--decoded artifacts/beta/complex-workcell-001/decoded.glb` for the archived export. The [paired hits](workcell-web-400-barrel-occlusion.json) follow the [held-out ray order](workcell-web-400-barrel-holdout.json). Each entry gives node identity and signed depth in µm relative to the source probe, positive toward the camera. The observed switches follow the same contour loss as the original four views.
 
+### Registered bushing coverage
+
+We removed all surrounding triangles from the archived workcell and counted intersections with the bushing alone. The [ten registered footprints](bushing-web-415-pixel-coverage.json) use the same source-defined centres and sampling grids as the [assembly test](#finite-inspection-pixels). Every component count matched its full-scene visible count at all three resolutions. Removing foreground objects therefore recovered no missing samples in these patches.
+
+At 250° right, job 400 retained zero of 16,641 samples on the finest grid. The job 415 standalone export and source covered all samples at every tested location and resolution. The workcell bushing has 814 triangles and the isolated export has 2,638. The comparison cannot separate scene context from the different triangle budgets. A covered sample also says nothing about depth accuracy.
+
+Run `python -m scripts.check_bushing_pixel_coverage` for the public source or add `--archive artifacts/beta` for the hash-checked exports.
+
 ### Finite inspection pixels
 
 Does the bin still dominate a finite patch around the eight [missed ray centres](#inset-recovery-across-held-out-views)? At 30° elevation, centre a 100 µm square in the orthographic image plane at each 100 µm inset probe. Include the right probes at 245° and 253° as neighbouring controls. These ten locations were selected after inspecting centre-ray outcomes.

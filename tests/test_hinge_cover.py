@@ -4673,3 +4673,21 @@ def test_barrel_pixel_background_majority_and_neighbor_controls():
             assert (a["median_mm"]-c["median_mm"]>47)==background
             if out["angle"]==250:
                 assert c["counts"]=={"bin-3_9abccd":area}
+
+
+def test_isolated_barrel_pixel_coverage_and_scene_counts():
+    import json
+    from scripts.check_bushing_pixel_coverage import compare
+
+    data = REFERENCE.parent
+    report = compare(data)
+    saved = json.loads((data/"bushing-web-415-pixel-coverage.json").read_text())
+    scene = json.loads((data/"workcell-web-400-barrel-pixel.json").read_text())
+    assert saved["plan_sha256"]==report["plan_sha256"]
+    assert len(report["rows"])==10
+    for source, paired, full in zip(report["rows"],saved["rows"],scene["decoded.glb"]["rows"],strict=True):
+        assert source["angle"]==paired["angle"]==full["angle"]
+        assert source["source"]==paired["isolated"]==[n*n for n in (33,65,129)]
+        assert paired["workcell"]==[s["counts"].get("bushing-3-0",0) for s in full["samples"]]
+        if paired["angle"]==250:
+            assert paired["workcell"]==[0,0,0]

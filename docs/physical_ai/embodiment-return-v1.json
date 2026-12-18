@@ -1,0 +1,63 @@
+{
+  "schema": "daedalus.synthetic_cartesian_demo.v1",
+  "demo_id": "bench-return-001",
+  "frame": "arm_base",
+  "units": {
+    "position": "m",
+    "time": "s"
+  },
+  "split": "held_out",
+  "provenance": {
+    "kind": "synthetic",
+    "creator": "Daedalus Engineering AI",
+    "method": "Manually specified transfer waypoints in the arm base frame"
+  },
+  "permitted_use": [
+    "static_evaluation",
+    "redistribution",
+    "kinematic_rollout"
+  ],
+  "samples": [
+    {
+      "t": 0.0,
+      "xyz": [
+        0.39,
+        0.18,
+        0.03
+      ]
+    },
+    {
+      "t": 0.4,
+      "xyz": [
+        0.48,
+        0.22,
+        0.05
+      ]
+    },
+    {
+      "t": 0.9,
+      "xyz": [
+        0.6,
+        0.16,
+        0.03
+      ]
+    },
+    {
+      "t": 1.4,
+      "xyz": [
+        0.8,
+        0.16,
+        0.03
+      ]
+    },
+    {
+      "t": 2.4,
+      "xyz": [
+        0.48,
+        0.22,
+        0.05
+      ]
+    }
+  ],
+  "content_sha256": "0bab529825d69970e446e729eb3c5d12f835d48512323227b19300bf7982962e"
+}

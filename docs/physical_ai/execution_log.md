@@ -15546,3 +15546,11 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New 
 [Finite inspection pixels](pai-2-compression.md#finite-inspection-pixels) retained a bin majority at all eight selected misses across three grid resolutions. At 250° all 16,641 samples changed from bushing to bin. Next, isolate whether the barrel loss remains when comparing silhouette coverage on the isolated export at the same registered locations. Treat the pixel study as geometric evidence only.
 
 WEB guide checked. Latest visible optimizer 2.0.16, 13 reports New without replies, 19 jobs through 415 and 243 credits. No new service run, report or credit use. The embodiment and hinge suites passed 231 tests. Both new evaluation outputs reproduced byte for byte and the site build check passed.
+
+### Kinematic return and isolated pixel coverage
+
+2026-12-18 KST. The [return sequence](embodiment.md#closed-loop-kinematic-replay) yielded zero terminal passes at 1 rad/s and three at 4 rad/s. Every run missed an intermediate goal. Next, use the actual sampled joint motion to estimate acceleration and inverse dynamics load, retaining static and dynamic screens separately.
+
+[Component-only coverage](pai-2-compression.md#registered-bushing-coverage) matched workcell first-hit counts at ten sites across three grid sizes. The isolated export retained every sample. Triangle budgets differ. Next, compare depth fidelity on common hits and close the contour study with a concise retest protocol for a future optimizer revision.
+
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 issues remained New without replies. Jobs remained at 19 through 415 with 243 credits. No upload, report or credit use. The embodiment and hinge suites passed 234 tests. Both new evaluation outputs reproduced byte for byte and the site build check passed.
