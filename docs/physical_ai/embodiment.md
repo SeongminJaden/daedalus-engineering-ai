@@ -874,3 +874,9 @@ The second panel transfer used a single update after 12 completed intervals. The
 The earlier update reduced position RMS on both arms while increasing endpoint error by 0.153 and 0.550 mm respectively. Neither run clipped torque. A second estimate at the start of the hold could address the terminal error. The transfer trials alone do not establish dwell.
 
 Run `python -m projects.manipulator.embodiment_fixture_quarter` to reproduce the [12-interval trial](embodiment-fixture-quarter-v1.json).
+
+### Hold after early estimation
+
+At the second development station, we retained each arm’s 12-interval payload estimate for two more seconds. The original fits and transfer scores reproduced exactly. At 48 Hz, the candidate first completed 250 ms within the 0.5 mm and 1 mm/s limits at 2.979 s. It finished at 0.4951 mm, leaving only 4.9 µm of position margin. The baseline’s smallest sampled hold error was 1.1337 mm. Neither arm clipped torque. This single simulation cannot establish robustness to sensor error.
+
+Run `python -m projects.manipulator.embodiment_fixture_quarter_hold` to reproduce the [paired hold](embodiment-fixture-quarter-hold-v1.json).

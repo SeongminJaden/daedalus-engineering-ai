@@ -11744,3 +11744,9 @@ The local method used fewer file bytes on this repetitive input. WEB reduced the
 ### Pin diameter sensitivity
 
 The [interactive clearance study](https://SeongminJaden.github.io/daedalus-engineering-ai/#pin-study) applies half the diameter change to each archived radial gap. At 19.500 mm, ten of the 36 WEB surfaces clear their original pin axes. At 19.960 mm, none do. Both local representations clear all 36 axes at either diameter. The calculation keeps the axes fixed and treats tangency as contact.
+
+### Pin tolerances at 36 stations
+
+A hypothetical 10 µm diameter oversize and a 25 µm radial axis displacement consume 30 µm of radial clearance. At 19.960 mm nominal diameter even the source loses its guarantee, with a worst margin of −13.047 µm. On a 1 µm diameter grid the largest nominal diameter preserving strictly positive surface clearance everywhere is 19.933 mm for both source and local meshes. The archived WEB surface yields 19.103 mm. All 36 WEB bushings are open, so this last threshold cannot certify solid fit.
+
+Run `python scripts/workcell_pin_budget.py` for the [limiting stations and margins](workcell-pin-budget-v1.json). This calculation assumes parallel axes and unchanged bushing geometry. It uses archived job 400 without a new service run.

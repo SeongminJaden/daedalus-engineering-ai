@@ -824,3 +824,5 @@ The [early update](embodiment-fixture-early-v1.json) adds two development transf
 The [delayed known-mass trial](embodiment-fixture-delayed-oracle-v1.json) contributes two diagnostic transfers. They share the causal trials’ pre-update history hashes but use privileged mass values at tick 49. Exclude these outcomes from policy training and autonomous performance counts.
 
 The [12-interval records](embodiment-fixture-quarter-v1.json) add two transfer-only trials on the second development station. Preserve the signed changes in terminal error as well as RMS. A negative reduction denotes deterioration. The 48-interval controls are repeated for reference only.
+
+The [four-second continuations](embodiment-fixture-quarter-hold-v1.json) reuse the two short-window transfers. Count each trajectory once. The pre-hold hash covers 49 delayed observations from ticks 143 through 191 inclusive and their applied torques. Tick 192 is unavailable at the decision time.

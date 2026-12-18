@@ -15910,3 +15910,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The 12-interval trial](embodiment.md#shorter-observation-window) cut transfer RMS to 2.613 and 2.931 mm but increased terminal error. Next extend the two row-02 trials through the two-second hold with the initial estimate unchanged. Verify identical transfer scores and histories before comparing a second 48-interval update at hold onset in a subsequent intervention.
 
 [The pin diameter sweep](pai-2-compression.md#pin-diameter-sensitivity) now uses all 108 archived gaps. Local Chrome checks at 390 and 1366 px exercised both extremes, 19.500 mm and reset without panel overflow. No new organizer mail, login retry, service upload, debit or cloud activation. APP eligibility and authenticated replies remain unverified.
+
+### Hold after early estimation and radial tolerances — 2026-12-18 KST
+
+[The unchanged-estimate hold](embodiment.md#hold-after-early-estimation) left the candidate 4.9 µm inside the position limit while the baseline missed dwell. Next retain the initial update, verify both pre-hold hashes and fit again on the 48 completed intervals available at tick 192 on row 02. Keep the reserved transfers sealed.
+
+[The pin tolerance calculation](pai-2-compression.md#pin-tolerances-at-36-stations) identifies the limiting station in each archived representation. [APP screening](app-field-study.md#cloud-credit-candidates) added OVHcloud and ruled out the listed 16-vCPU Pod. No new organizer email, login retry, upload, application or cloud launch. Authenticated feedback and APP access remain unverified.

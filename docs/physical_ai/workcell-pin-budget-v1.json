@@ -1,0 +1,31 @@
+{
+  "schema": "daedalus.workcell_pin_budget.v1",
+  "archive_sha256": "81567bee8c1e369eb02585669aeeea2efd6973c5a5a8269704ea58d1be368525",
+  "reference_diameter_um": 19960,
+  "diameter_oversize_um": 10,
+  "radial_offset_um": 25,
+  "representations": {
+    "source": {
+      "limiting_site": "bushing-2-2",
+      "closed_sites": 36,
+      "worst_reference_margin_um": -13.047146010248923,
+      "max_nominal_surface_only_um": 19933,
+      "margin_at_limit_um": 0.4528539897510768
+    },
+    "local": {
+      "limiting_site": "bushing-2-8",
+      "closed_sites": 36,
+      "worst_reference_margin_um": -13.042890603640238,
+      "max_nominal_surface_only_um": 19933,
+      "margin_at_limit_um": 0.4571093963597619
+    },
+    "candidate": {
+      "limiting_site": "bushing-3-4",
+      "closed_sites": 0,
+      "worst_reference_margin_um": -428.2597242649741,
+      "max_nominal_surface_only_um": 19103,
+      "margin_at_limit_um": 0.2402757350258753
+    }
+  },
+  "scope": "Projected surface distance only. Open meshes cannot certify solid fit."
+}
