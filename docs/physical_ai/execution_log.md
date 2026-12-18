@@ -15514,3 +15514,11 @@ WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. 
 2026-12-18 KST. The [primary program](embodiment.md) now studies robot design conditioned on demonstrations and pretrained policies. The independent WEB track remains a fidelity study. The synthetic replay emitted five matched pose pairs for two six-axis arms. A 20 mm forearm extension yielded 20 mm tool error at every pose as expected. Ten records reproduced byte for byte. A separate three-length check also reproduced the expected position offsets. These are kinematic and static estimates.
 
 Five pilot tests passed. A broader manipulator run timed out at 150 seconds with three failures. Rechecking those cases and the pilot with temporary torch and manifold3d dependencies gave seven passes and one skip for missing solver prerequisites. The full suite remains unverified. Next, implement inverse-kinematic retargeting with joint travel and torque checks and retain unreachable targets as failures before importing a learned policy.
+
+### Position retargeting and unseen barrel views
+
+2026-12-18 KST. [Position-only IK](embodiment.md#position-only-retargeting) recovered five of five targets after a 20 mm extension and two after a 20 mm reduction. Three short-arm targets exceeded the geometric bound plus tolerance. Static torque thresholds are illustrative. Next, use independent Cartesian targets with fixed task IDs, including negative controls.
+
+[Unseen barrel views](pai-2-compression.md#held-out-barrel-views) yielded 75 workcell misses and four isolated misses across 352 component rays. The fitted control disagreed with the workcell on 168 rays. Next, test occlusion and first-hit identity in the complete assembly. Both output files reproduced byte for byte. The pilot, IK and hinge suites passed 208 tests. The site build check passed.
+
+WEB guide and changelog checked. Latest visible optimizer release 2.0.16. All 13 reports remained New without replies. Jobs listed 19 entries through 415. The profile showed 243 monthly credits and zero accumulated, up from 43 total. The cause of the increase is unverified. No upload, new report or credit use.

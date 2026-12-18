@@ -4581,3 +4581,20 @@ def test_asymmetric_polygon_count_and_triangle_replay():
     assert row["matching_polygon_masks"]==saved["matching_polygon_masks"]
     for bit,probe in zip(row["target"],row["probes"],strict=True):
         assert (probe["margin_um"]>0)==(bit=="1")
+
+
+def test_unseen_barrel_angles():
+    import json
+    from scripts.check_workcell_holdout import compare
+
+    data = REFERENCE.parent
+    saved = json.loads((data/"workcell-web-400-barrel-holdout.json").read_text())
+    public = compare(data)
+    masks = saved.pop("masks")
+    assert public.pop("masks") == {k:masks[k] for k in ("source","control")}
+    assert public == saved
+    assert set(saved["azimuth_deg"]) == set(range(180,360)) - {180,190,270,280}
+    assert masks["source"] == "1"*352
+    assert masks["workcell"].count("0") == 75
+    assert masks["isolated"].count("0") == 4
+    assert sum(a!=b for a,b in zip(masks["workcell"],masks["control"],strict=True)) == 168

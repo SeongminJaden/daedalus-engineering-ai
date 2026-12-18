@@ -6,7 +6,7 @@ Status: **IN PROGRESS** · As of: 2026-12-18 · Depends on: None
 
 ## Objective
 
-Replay identical synthetic commands on two arm geometries. Check tool position, static torque, paired identifiers and reproducibility before evaluating learned controllers. [Study protocol](embodiment.md)
+Compare frozen joint commands with position-only inverse kinematics on three arm geometries. Record reach exclusions, joint limits and static torque before evaluating learned controllers. [Study protocol](embodiment.md)
 
 Reproduce the existing implementation and record the actual state of capabilities, equipment and data. Distinguish code availability from execution in the current environment.
 
@@ -74,4 +74,4 @@ one labelled box using Gmsh 4.15.2 and CalculiX 2.21. Coarse and fine meshes
 contained 1,075 and 2,424 nodes. The recorded fine-mesh mean tip deflection
 was −30.62 µm at −100 N. This is a simulated label for one case.
 
-The [paired forearm pilot](embodiment.md#first-executable-control) provides an analytical control with ten sample records. Dynamic and learned-policy checks remain open.
+The [paired forearm pilot](embodiment.md#first-executable-control) provides an analytical control with ten sample records. The [IK comparison](embodiment.md#position-only-retargeting) retains all 15 samples, including three targets beyond the shorter arm’s reach. Dynamic and learned-policy checks remain open.

@@ -47,4 +47,22 @@ Five synthetic joint configurations, spaced 0.5 s apart, define one open-loop co
 
 The [generator](../../projects/manipulator/embodiment_pilot.py) emits one JSONL row per design and sample. Join variants by `pair_id` within a common tolerance. A passing row only satisfies the position threshold. Torques assume zero payload and a material density of 2,700 kg/m³. These ten rows describe one synthetic trajectory. They provide no estimate of learned policy transfer, dynamic tracking, energy consumption or real-world success.
 
-The next control should retarget the same positions using inverse kinematics, retain the failed cases and check joint travel and actuator demand. Then compare a frozen learned controller with and without the adapter on independently specified targets.
+## Position-only retargeting
+
+```sh
+python -m projects.manipulator.embodiment_pilot --forearm-change-m 0 0.02 -0.02
+python -m projects.manipulator.embodiment_ik
+python -m pytest -q tests/test_embodiment_ik.py
+```
+
+Join the 15 [retargeted samples](embodiment-ik-v1.jsonl) by `source_row_id` to `row_id` from the three-design replay above. Each sample starts at its frozen configuration. The solver can also try an elbow displacement of +0.4 rad clipped to the joint limits. Each seed has a 100-iteration budget. Acceptance requires a tool error at most 5 mm, joint positions within limits and absolute static torque at most 10 N·m per joint. This illustrative limit assumes no payload and does not specify a motor.
+
+| Forearm change | Frozen positions within tolerance | Accepted after IK | Outside reach bound |
+|---|---:|---:|---:|
+| −20 mm | 0/5 | 2/5 | 3 |
+| 0 mm | 5/5 | 5/5 | 0 |
+| +20 mm | 0/5 | 5/5 | 0 |
+
+The longer arm recovered the targets with residuals of 0.42–4.12 mm. For the shorter arm, samples 0–2 exceeded the outer reach radius plus tolerance. The radius sums the shoulder offset from the base axis and the remaining rigid lengths through the tool. The triangle inequality gives an upper bound for this revolute chain. Excluded rows retain the frozen configuration. Inside the sphere, a solver miss remains unresolved. A position match can separately fail the torque screen.
+
+These targets come from reference kinematics. Orientation, path continuity, collisions and dynamic loads remain untested. The next experiment will specify Cartesian targets independently of all three arms and keep the same task identifiers across designs.

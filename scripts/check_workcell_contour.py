@@ -28,15 +28,12 @@ def margin(triangles,point,azimuth,side):
                 depth_um=None if hit is None else hit["depth_um"])
 
 
-def compare(data,archive=None):
+def meshes(data,archive=None):
     plan = json.loads((data/"bushing-web-415-context.json").read_text())
-    raw = (data/"workcell-web-400-fixed-rays.json").read_bytes()
-    rays = json.loads(raw)["workcell.glb"]["rows"]
     files = {"source":data/"isolated-bushing-415-source.glb"}
     if archive is not None:
         files.update(workcell=archive/"complex-workcell-001/decoded.glb",
                      isolated=archive/"bushing-control-001/bushing-3-0_glb.low.glb")
-    rows = []
     for label,path in files.items():
         if hashlib.sha256(path.read_bytes()).hexdigest()!=plan[label]["sha256"]:
             raise ValueError("Changed control")
@@ -46,6 +43,14 @@ def compare(data,archive=None):
             mesh = scene.geometry[key].copy().apply_transform(matrix)
         else:
             mesh = scene.to_mesh()
+        yield label,mesh
+
+
+def compare(data,archive=None):
+    raw = (data/"workcell-web-400-fixed-rays.json").read_bytes()
+    rays = json.loads(raw)["workcell.glb"]["rows"]
+    rows = []
+    for label,mesh in meshes(data,archive):
         for ray in rays:
             if ray["inset_um"]==25:
                 a,side = ray["azimuth"],ray["side"]

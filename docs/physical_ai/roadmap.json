@@ -8,7 +8,7 @@
       "path": "pai-0-baseline.md",
       "status": "in_progress",
       "depends_on": [],
-      "summary": "Replay identical synthetic commands on two arm geometries. Check tool position, static torque, paired identifiers and reproducibility before evaluating learned controllers."
+      "summary": "Compare frozen joint commands with position-only inverse kinematics on three arm geometries. Record reach exclusions, joint limits and static torque before evaluating learned controllers."
     },
     {
       "id": "PAI-1",

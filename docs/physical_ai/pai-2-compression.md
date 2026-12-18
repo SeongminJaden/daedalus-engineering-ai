@@ -4893,6 +4893,21 @@ At 60 offsets the polygon model admitted the archived mask `10011110`. The fewes
 
 The control was fitted to the eight observations. Matching their hit pattern establishes a possible geometric explanation. It does not identify the optimizer algorithm or predict unseen views. Run `python -m scripts.check_workcell_asymmetric` for the [selected steps and triangle replay](workcell-web-400-asymmetric.json).
 
+### Held-out barrel views
+
+We froze the three shifts above and tested every integer azimuth from 180° through 359° except the four fitted angles. At each angle we cast two rays 25 µm inside the source silhouette at 770 mm height with 30° elevation. Each query considers only the bushing triangles. Other scene objects could occlude these rays in a full camera view.
+
+| Mesh | Misses across 352 rays |
+|---|---:|
+| Source | 0 |
+| Workcell export, job 400 | 75 |
+| Isolated export, job 415 | 4 |
+| Fitted local control | 155 |
+
+The control reproduced 31 of the 75 workcell misses, missed 124 additional rays and hit 44 rays that the export missed. The eight fitted observations therefore give poor guidance about unseen angles. The two exports also differ in triangle count. These results cannot attribute the difference to scene context alone.
+
+Run `python -m scripts.check_workcell_holdout` to reproduce the public source and control masks. Add `--archive artifacts/beta` with the original hash-checked exports to regenerate [all four masks](workcell-web-400-barrel-holdout.json). Each bit records a bushing hit in left then right order. The next check should distinguish visible misses from occlusion in the complete workcell.
+
 ### Equal-count contour controls
 
 We kept the source profile and sampled 34 or 110 of its 128 meridians. For each count we shifted the retained index sequence by every integer offset modulo 128. Collapsing one bottom edge removed two triangles to match the archived face counts. All controls were closed solids. Each received the same eight world-space rays at 25 µm inset.
