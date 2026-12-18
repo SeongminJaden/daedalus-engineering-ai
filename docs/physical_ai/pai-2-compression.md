@@ -12032,3 +12032,16 @@ The [reference check](workcell-reference-check-v1.json) treats the nominal targe
 | 15 µm | 11 | 6 | 9 |
 
 The reading stays fixed as the uncertainty radius increases. At 5 µm the check detected every shared 30 µm marker offset. At 10 µm the same 20 cases were inconclusive. These results assume a registered independent reference. They do not establish that a camera achieves this precision.
+
+### Reference uncertainty across possible readings
+
+[Move the independent reference](workcell-reference-disk-v1.json) anywhere within a disk of radius ε around the nominal target. At every possible reading apply the previous classifier with uncertainty ε. To minimize the farther command distance, check the midpoint when feasible, the nearest boundary point to each command and the intersections of the perpendicular bisector with the disk boundary. The maximum equals the farther nominal distance plus ε.
+
+| Radius (µm) | Job 400 flags at the nominal reading | Flags for every reading | Unresolved targets |
+| --- | ---: | ---: | ---: |
+| 2 | 20 | 18 | 2 |
+| 5 | 17 | 12 | 8 |
+| 10 | 12 | 7 | 13 |
+| 15 | 11 | 3 | 17 |
+
+With a 5 µm radius the source retained all 20 clear decisions. The shared 30 µm offset was detected at the nominal reading but no target was flagged for every possible reading. A 2 µm radius retained all 20 flags in that control. These are bounds on the classifier under synthetic reference error.

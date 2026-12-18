@@ -271,3 +271,5 @@ Run `python -m scripts.workcell_marker_pair docs/physical_ai/complex-workcell-00
 The offline control `python -m scripts.workcell_diagonal_check docs/physical_ai/complex-workcell-001.glb --candidate` compares two disjoint marker pairs. Shifting both pairs together by 30 µm along X while fixing the bores creates 20 missed interferences. Use an independent position reference before interpreting agreement as evidence of accurate registration.
 
 Run `python -m scripts.workcell_reference_check docs/physical_ai/complex-workcell-001.glb --candidate` for the bounded reference control. With 5 µm uncertainty it separates all 20 original targets from the shared 30 µm shift. With 10 µm uncertainty all shifted targets are inconclusive. Preserve this third outcome when scoring a future export.
+
+Run `python -m scripts.workcell_reference_disk docs/physical_ai/complex-workcell-001.glb --candidate` to verify classification across possible reference readings. At 5 µm uncertainty the shared offset can yield an inconclusive result even when the nominal reading flags interference. Keep nominal and worst-case coverage separate.

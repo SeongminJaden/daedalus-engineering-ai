@@ -1175,3 +1175,14 @@ Run `python -m projects.manipulator.embodiment_fixture_live_mass` to reproduce t
 | One mass update | 8.234 | 0.310 | 62.352 |
 
 The terminal error fell below 0.5 mm at the last sample. A single endpoint cannot establish sustained placement. This exploratory timing precedes the original hold-onset estimate. It covers one rigid development transfer with one encoder quantization origin.
+
+### Velocity quantization origin
+
+Run `python -m projects.manipulator.embodiment_fixture_live_phase` to reproduce the [paired estimator replay](embodiment-fixture-live-phase-v1.json). Shift only the estimator velocity grid by half of its 0.01 rad/s spacing. The raw history digest and update time agree across both runs. The plant carries 0.55 kg.
+
+| Grid shift (rad/s) | Estimated mass (kg) | Transfer position RMS (mm) | Terminal position error (mm) | Terminal orientation error (mrad) |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 0.549506 | 8.234 | 0.310 | 2.251 |
+| 0.005 | 0.549872 | 8.209 | 0.178 | 2.750 |
+
+The half-step estimate was closer to the simulated mass. Terminal position error decreased by 0.132 mm while terminal orientation error increased by 0.499 mrad. These two grid origins on one development path do not establish an optimal encoder setting.

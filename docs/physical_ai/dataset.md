@@ -874,3 +874,5 @@ The [slope comparison](embodiment-fixture-slopes-v1.json) pairs finite-differenc
 [Matched payload controls](embodiment-fixture-matched-v1.json) pair the original heavier-plant trace summary with a second run at the nominal model mass. Differences use matched minus heavier. An incomplete transfer retains its status without a paired score. The plant override leaves command generation, prediction and control unchanged.
 
 [In-motion estimation](embodiment-fixture-live-mass-v1.json) retains the frozen no-update result, fitted mass, history digest and observation cutoff. The initial observation has no preceding torque. The fit receives completed intervals only. If it returns no mass, the original controller model remains active. Keep the early update separate from the registered hold protocol.
+
+[Velocity origin records](embodiment-fixture-live-phase-v1.json) store the original and shifted fits, a common digest of the unquantized history and signed differences computed as half-step minus zero. A history or timing mismatch invalidates pairing. A stopped replay retains its status without a terminal difference.

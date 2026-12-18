@@ -16060,3 +16060,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [One causal update](embodiment.md#payload-estimation-during-transfer) estimated 0.54951 kg and reduced terminal error to 0.310 mm. Next repeat the same transfer with the alternate half-step velocity quantization origin. Verify identical pre-update history and compare both estimates and terminal errors before extending to other arms. Keep hold and reserved outcomes fixed.
 
 [Independent reference](pai-2-compression.md#independent-position-check) flagged 17 of 20 blocked archived WEB targets at 5 µm uncertainty. The offline common shift control was fully detected at 5 µm and inconclusive at 10 µm. Next perturb the reference reading itself within the error disk and compare worst-case classification coverage. No new organizer email. Live replies and APP eligibility remain unverified. No login retry, upload, debit or cloud launch.
+
+### Estimator velocity origin and reference uncertainty — 2026-12-19 KST
+
+[Half-step velocity quantization](embodiment.md#velocity-quantization-origin) lowered terminal position error to 0.178 mm while raising angular error to 2.750 mrad. Next run both estimator origins on the baseline arm for row 01 using its own frozen commands. Verify matching pre-update history within each design and retain both endpoint metrics. Preserve reserved scores.
+
+[Reference disk analysis](pai-2-compression.md#reference-uncertainty-across-possible-readings) reduced guaranteed WEB detections from 17 nominal to 12 at 5 µm. The offline shared offset control lost all guaranteed flags at that radius. Next combine the diagonal disagreement and reference checks, scoring their union against the same targets. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.

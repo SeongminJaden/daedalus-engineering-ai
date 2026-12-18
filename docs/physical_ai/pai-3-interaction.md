@@ -239,3 +239,5 @@ The [target-frame comparison](embodiment.md#loaded-position-in-the-target-frame)
 The [matched payload control](embodiment.md#matched-payload-control) completed 192 updates per interpolation choice without torque clipping or sampled travel violations. The mismatch effect exceeded the difference between interpolation methods on this row. Replacing the simulated load does not demonstrate adaptation to an unknown payload.
 
 [Early payload estimation](embodiment.md#payload-estimation-during-transfer) reduced transfer position RMS by 56.7% in the candidate row 01 comparison. The controller completed 192 updates without torque clipping. The estimator used quantized history with zero phase. This replay does not test robustness across encoder origins.
+
+The [velocity quantization comparison](embodiment.md#velocity-quantization-origin) held the first 48 completed intervals fixed. Both predictions used 97 transfer samples and neither run clipped torque. The terminal translation and orientation changes had opposite signs. Retain both measures in subsequent comparisons.
