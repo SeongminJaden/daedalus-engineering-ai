@@ -16,15 +16,18 @@ HALF_WIDTH = .00475
 HALF_HEIGHT = .040
 
 
-def projections(triangles):
-    """Each clipped triangle projects to a closed interval along X for unrestricted Y travel."""
-    spans = []
+def clipped_faces(triangles):
     for triangle in triangles:
         polygon = clip(triangle, 2, -HALF_HEIGHT, 1)
         if len(polygon):
             polygon = clip(polygon, 2, HALF_HEIGHT, -1)
         if len(polygon):
-            spans.append((polygon[:, 0].min(), polygon[:, 0].max()))
+            yield polygon
+
+
+def projections(triangles):
+    """Each clipped triangle projects to a closed interval along X for unrestricted Y travel."""
+    spans = [(p[:, 0].min(), p[:, 0].max()) for p in clipped_faces(triangles)]
     if not spans:
         raise ValueError("No faces in the gauge height band")
     return np.asarray(spans)

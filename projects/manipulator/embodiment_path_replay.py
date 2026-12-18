@@ -39,7 +39,7 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
         intervals, early_estimator = early_payload_update
         if (type(intervals) is not int or intervals < 1 or not callable(early_estimator)
                 or observation_delay_updates != 1 or plant_substeps is None
-                or hold_mass_estimator is not None or hold_model_payload_kg is not None):
+                or hold_model_payload_kg is not None):
             raise ValueError("Early estimation requires a single delayed, traced update after positive intervals")
     if type(terminal_hold_updates) is not int or terminal_hold_updates < 0:
         raise ValueError("Terminal hold updates must be a nonnegative integer")
@@ -65,6 +65,8 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
     positions = np.array([row["q_rad"] for row in design["waypoints"]])
     times = np.linspace(0., 2., len(positions))
     steps = (len(times)-1)*subdivisions
+    if early_payload_update is not None and hold_mass_estimator is not None and intervals+1 >= steps:
+        raise ValueError("Early update must precede the hold estimator")
     dt = 2./steps
     reference = waypoints(TARGETS[0], TARGETS[1], steps*count)
     commands = [(q,v,a) for i,j,q,v,a in segment_samples(positions,times,subdivisions*count)

@@ -15916,3 +15916,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The unchanged-estimate hold](embodiment.md#hold-after-early-estimation) left the candidate 4.9 µm inside the position limit while the baseline missed dwell. Next retain the initial update, verify both pre-hold hashes and fit again on the 48 completed intervals available at tick 192 on row 02. Keep the reserved transfers sealed.
 
 [The pin tolerance calculation](pai-2-compression.md#pin-tolerances-at-36-stations) identifies the limiting station in each archived representation. [APP screening](app-field-study.md#cloud-credit-candidates) added OVHcloud and ruled out the listed 16-vCPU Pod. No new organizer email, login retry, upload, application or cloud launch. Authenticated feedback and APP access remain unverified.
+
+### Two causal payload estimates and louver yaw — 2026-12-18 KST
+
+[Both arms achieved dwell](embodiment.md#payload-refit-at-hold-onset) after a second fit at tick 192. The candidate qualified earlier and the baseline ended closer. Next test whether that ordering survives a half-step velocity grid shift on row 02. Match single-fit and refit histories within the shifted setting. Leave the reserved slots sealed.
+
+[Job 350](pai-2-compression.md#louver-yaw-tolerance) preserved first contact near 0.07162° at every slot. This supplies a matched offline APP control. The [OVHcloud voucher screen](app-field-study.md#cloud-credit-candidates) excludes the RTX PRO 6000 and the listed eligible RTX machines fall short on CPU. No new organizer email. Authenticated replies and APP approval remain unverified. No login retry, upload, debit, application or launch.

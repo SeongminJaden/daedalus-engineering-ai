@@ -73,7 +73,7 @@ Cloud billing is independent of AeroPyle test credits. No unconditional free GPU
 
 | Program | Eligibility screen and limits |
 |---|---|
-| [OVHcloud Start Asia](https://startup.ovhcloud.com/asia/startups/) | Selected early-stage startups can receive EUR 10,000 over 12 months. [RTX PRO 6000](https://www.ovhcloud.com/en/public-cloud/gpu/rtx6000pro/) is a hardware lead. Verify country eligibility, GPU credit coverage, CPU allocation, graphics support and regional inventory before relying on it. |
+| [OVHcloud Start Asia](https://startup.ovhcloud.com/asia/startups/) | Exclude the standard EUR 10,000 voucher for APP. The [Asia FAQ](https://startup.ovhcloud.com/asia/faq-support/) limits GPU use to V100, V100S and RTX5000. Only the last is RTX. The [listed RTX5000 hosts](https://www.ovhcloud.com/en/public-cloud/prices/) offer at most 16 vCPUs and 400 GB local disk. The RTX PRO 6000 falls outside this voucher. |
 | [Runpod Starter](https://www.runpod.io/startup-program) | USD 1,000 for one year for selected new customers with less than USD 1M raised and a qualifying AI workload. The [RTX PRO 6000 listing](https://www.runpod.io/pricing) has 16 vCPUs, below the 24-thread target. [Pods](https://docs.runpod.io/pods/overview) are containers. Exclude this configuration from APP. |
 | [Microsoft for Startups](https://learn.microsoft.com/startups/microsoft-for-startups/mfs-faqs) | New Azure customers without an investor referral can receive USD 200 for 90 days and an additional USD 4,800 for 180 days after business verification. Verify GPU eligibility and quota. Sponsorship can convert automatically to paid usage. |
 | [Nebius Builder](https://dev.nebius.com/builders) | USD 25 in AI Cloud credits for GPU trials. Check workstation graphics and interruption risk before committing a license to a Spot VM. |
@@ -201,3 +201,7 @@ Run `python -m scripts.workcell_comparison candidate.glb` on a decoded export in
 Missing or duplicate bushing names, or a bounding-box centre displaced by more than 1 mm, require correspondence review. A displaced object must not pass solely because its triangles have moved away from the probe. A null floor count denotes an unassessed check. Do not replace it with zero.
 
 The [diameter sweep](pai-2-compression.md#pin-diameter-sensitivity) provides a visual baseline for the original three representations. For a new export, use the measured candidate gaps and preserve the original diameter as the primary comparison. A smaller pin changes the test specification.
+
+### Louver alignment
+
+Run `python -m scripts.louver_yaw --candidate candidate.glb` on a returned eight-blade fixture in the original frame. Compare [first contact by slot](louver-yaw-350-v1.json) alongside the blade count. A longer blade can leave the straight gap unchanged while reducing yaw tolerance. A missing blade can create a misleading improvement. This reference uses archived WEB and source geometry only.

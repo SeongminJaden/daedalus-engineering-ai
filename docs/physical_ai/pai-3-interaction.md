@@ -191,3 +191,5 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 [Shortening the initial observation window](embodiment.md#shorter-observation-window) improved the transfer RMS but degraded endpoint accuracy on both designs. Compare a second estimate at hold onset against retaining the initial estimate, with the same early transfer in both conditions.
 
 The [second-station hold](embodiment.md#hold-after-early-estimation) separates transfer accuracy from settling. Only the candidate achieved sampled dwell with the early estimate unchanged. Compare a second estimate at hold onset against these same histories before opening reserved tasks.
+
+[Refitting payload at hold onset](embodiment.md#payload-refit-at-hold-onset) restored baseline dwell and reversed the final position error ranking. Track time to confirmed dwell and residual error separately in design selection.

@@ -11750,3 +11750,9 @@ The [interactive clearance study](https://SeongminJaden.github.io/daedalus-engin
 A hypothetical 10 µm diameter oversize and a 25 µm radial axis displacement consume 30 µm of radial clearance. At 19.960 mm nominal diameter even the source loses its guarantee, with a worst margin of −13.047 µm. On a 1 µm diameter grid the largest nominal diameter preserving strictly positive surface clearance everywhere is 19.933 mm for both source and local meshes. The archived WEB surface yields 19.103 mm. All 36 WEB bushings are open, so this last threshold cannot certify solid fit.
 
 Run `python scripts/workcell_pin_budget.py` for the [limiting stations and margins](workcell-pin-budget-v1.json). This calculation assumes parallel axes and unchanged bushing geometry. It uses archived job 400 without a new service run.
+
+### Louver yaw tolerance
+
+For the 9.5 × 80 mm gauge, pivot the full stroke about the nominal slot centre at Y = 0. Clip each triangle to the gauge height. For each clipped vertex with absolute offsets x and y from the pivot, the earliest contact across the two yaw directions satisfies `x cos θ − y sin θ = 4.75 mm`. This works because each face starts to one side of the swept strip and a linear projection reaches its minimum at a vertex. Faces already touching the strip give zero allowance.
+
+[Job 350 and its source](louver-yaw-350-v1.json) agree at all seven slots. First contact occurs near 0.07162° in each. All seven clear a symmetric 0.06° error bound and none clear 0.08°. This is a passing geometry control. Reproduce with `python -m scripts.louver_yaw --archive source.glb returned.glb`.

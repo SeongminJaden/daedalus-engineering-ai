@@ -880,3 +880,16 @@ Run `python -m projects.manipulator.embodiment_fixture_quarter` to reproduce the
 At the second development station, we retained each arm’s 12-interval payload estimate for two more seconds. The original fits and transfer scores reproduced exactly. At 48 Hz, the candidate first completed 250 ms within the 0.5 mm and 1 mm/s limits at 2.979 s. It finished at 0.4951 mm, leaving only 4.9 µm of position margin. The baseline’s smallest sampled hold error was 1.1337 mm. Neither arm clipped torque. This single simulation cannot establish robustness to sensor error.
 
 Run `python -m projects.manipulator.embodiment_fixture_quarter_hold` to reproduce the [paired hold](embodiment-fixture-quarter-hold-v1.json).
+
+### Payload refit at hold onset
+
+On the second development transfer, both arms repeated the first 12-interval estimate. At 2 s, the controller estimated payload again from 48 completed intervals. We checked the delayed observations and applied torques against the preceding run before fitting. Transfer scores were identical.
+
+| Design | Second estimate (g) | Dwell confirmed (s) | Final error with one fit (mm) | Final error with two fits (mm) |
+|---|---:|---:|---:|---:|
+| Candidate | 549.406 | 2.396 | 0.495 | 0.235 |
+| Baseline | 549.672 | 2.750 | 1.134 | 0.130 |
+
+The baseline regained dwell and finished closer to the target. The candidate completed dwell 0.354 s earlier. Neither arm clipped torque or left the acceptance region at subsequent scoring times. The design preference therefore depends on whether the task values settling time or final accuracy. These results cover one simulated load and one encoder grid origin.
+
+Run `python -m projects.manipulator.embodiment_fixture_refit` for the [paired refit records](embodiment-fixture-refit-v1.json).

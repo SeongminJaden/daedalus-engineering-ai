@@ -1,0 +1,37 @@
+{
+  "schema": "daedalus.louver_yaw.v1",
+  "pivot_y_m": 0.0,
+  "gauge_mm": [
+    9.5,
+    80
+  ],
+  "scope": "First contact over either yaw sign. Missing blades require separate checks.",
+  "source": {
+    "sha256": "c17d9c67f3128cda63bfd517eb8cbde3cb330c5d18d85557ce0c054466e6977b",
+    "first_contact_deg": [
+      0.07161858239764644,
+      0.07161861654752923,
+      0.07161828145184498,
+      0.07161826437690996,
+      0.0716182473019622,
+      0.07161823022702718,
+      0.07161821315209214
+    ],
+    "clear_at_006_deg": 7,
+    "clear_at_008_deg": 0
+  },
+  "returned": {
+    "sha256": "4130e545032d12bdf405cd1f98bc5c4de14cc1a0c76f0e794adcbb64446a6b78",
+    "first_contact_deg": [
+      0.07161858239764644,
+      0.07161861654752923,
+      0.07161828145184498,
+      0.07161826437690996,
+      0.0716182473019622,
+      0.07161823022702718,
+      0.07161821315209214
+    ],
+    "clear_at_006_deg": 7,
+    "clear_at_008_deg": 0
+  }
+}
