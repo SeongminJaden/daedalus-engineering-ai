@@ -1390,3 +1390,15 @@ Run `python -m projects.manipulator.embodiment_fixture_tracked_pair` for the [pa
 | Hold | 0.1720 | 0.1611 | 2.236 | 1.797 |
 
 The maximum sampled absolute root normal stress and bending-induced tool displacement occurred at 0.5104 s during transfer and 2.0000 s during hold for both arms. The later mass update cannot affect the transfer. The hold comparison changes both geometry and control, so it cannot isolate either effect. These are equivalent static estimates from simulated motion.
+
+### Changing the hold update on one arm
+
+Run `python -m projects.manipulator.embodiment_fixture_tracked_update` for the [row 02 comparison](embodiment-fixture-tracked-update-v1.json). The candidate's two runs matched at all 384 transfer samples and entered the hold with identical joint positions and velocities. Only the payload update changed. Both confirmed dwell.
+
+| Arm and update | Rigid error at 4 s (mm) | Peak hold stress (kPa) | Peak tool bend (µm) |
+| --- | ---: | ---: | ---: |
+| Candidate, equal weights | 0.143605 | 161.138 | 1.797274 |
+| Candidate, full replacement | 0.048505 | 161.193 | 1.797932 |
+| Baseline, full replacement | 0.146985 | 171.973 | 2.235625 |
+
+Full replacement reduced the candidate's position error by 95.10 µm in this condition. The equivalent static model predicted an increase of 54.38 Pa in peak root stress and 0.000658 µm in peak tool displacement. Both peaks occurred at 2 s. The digits describe numerical differences within the model. They do not imply physical resolution. The baseline uses its own payload estimates.

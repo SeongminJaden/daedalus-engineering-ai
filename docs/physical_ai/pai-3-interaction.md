@@ -277,3 +277,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [One tracked replay](embodiment.md#forearm-loads-during-tracking-and-hold) now supplies equivalent static estimates during transfer and hold. At 0.5104 s the candidate reached 0.2012 MPa root normal stress and 2.086 µm tool motion from bending. The other seven selected conditions remain unassessed on tracked trajectories.
 
 [The tracked pair](embodiment.md#comparing-tracked-forearm-loads) covers two of eight selected conditions. The baseline exceeded the candidate's peak estimated tool displacement by 0.521 µm during transfer and 0.438 µm during hold. Both geometry and the hold update differ.
+
+[The same-arm comparison](embodiment.md#changing-the-hold-update-on-one-arm) isolated the update at hold onset on row 02 with zero velocity origin. Full replacement reduced endpoint error by 95.10 µm. The modeled peak bending difference was below 0.001 µm.

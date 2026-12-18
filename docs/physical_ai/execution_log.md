@@ -16174,3 +16174,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The row 02 pair](embodiment.md#comparing-tracked-forearm-loads) reproduced the frozen simulations. Next isolate the hold update effect by replaying the candidate with full replacement at the same origin. Verify equal pre-hold states against the candidate blend and compare peak and final hold response against both assignments.
 
 [Continuous translations](pai-2-compression.md#continuous-translation-clearance) first blocked an initially clear export command near 2.6 µm versus 15.2 µm on the source. Next check whether the two directions identify the same tray, diagonal and limiting bore face. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Hold update isolation and first contact witnesses — 2026-12-19 KST
+
+[The candidate replay](embodiment.md#changing-the-hold-update-on-one-arm) verified equal pre-hold histories. Next complete the row 02 zero-origin factorial comparison with a baseline blend, retaining both hold peaks and endpoint error. Quantify whether the update changes the two arms differently. Keep modeled and measured results separate.
+
+[First contact](pai-2-compression.md#first-contact-by-tray-and-bore-face) moved from tray 3 to tray 1 on the export. Next test whether swapping the registration diagonal on those first-loss targets restores clearance at the original witness offset. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

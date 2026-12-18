@@ -12255,3 +12255,14 @@ Run `python -m scripts.workcell_translation_path WEB_400.glb` for the [clear int
 | Positive | 15.242 | 2.597 |
 
 Each direction ended with six clear export commands. Four were clear at zero displacement and two began blocked. Endpoint counts alone omit this change in membership. A direct sweep at 0.05 µm increments agreed with the interval classification for all 64,160 command evaluations.
+
+### First contact by tray and bore face
+
+Run `python -m scripts.workcell_first_contact WEB_400.glb` to recover the [first contact witnesses](workcell-first-contact-v1.json). For each initially clear command, evaluate the fixed bore inequalities at the first loss of clearance. Retain every command and face tied within 10⁻⁷ µm. Face numbers index the angularly sorted 128-sided ring.
+
+| Direction | First source target | Source diagonal | First export target | Export diagonal | Face on both |
+| --- | --- | --- | --- | --- | ---: |
+| Negative | bushing-3-5 | 2–6 | bushing-1-3 | 0–8 | 30 |
+| Positive | bushing-3-3 | 2–6 | bushing-1-5 | 0–8 | 94 |
+
+Reversing direction selected opposite faces and exchanged target positions 3 and 5 on each tray. Within each representation the limiting tray and registration diagonal stayed fixed. The export moved the first contact from tray 3 to tray 1 under both directions. Collision geometry stayed fixed.
