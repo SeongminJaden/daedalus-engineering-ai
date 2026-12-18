@@ -275,3 +275,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [The selected assignments](embodiment.md#evidence-for-the-selected-arms) showed no simulated torque clipping. The nominal bending and root stress estimates refer to earlier prescribed motions. A check on the tracked transfer and hold is still required.
 
 [One tracked replay](embodiment.md#forearm-loads-during-tracking-and-hold) now supplies equivalent static estimates during transfer and hold. At 0.5104 s the candidate reached 0.2012 MPa root normal stress and 2.086 µm tool motion from bending. The other seven selected conditions remain unassessed on tracked trajectories.
+
+[The tracked pair](embodiment.md#comparing-tracked-forearm-loads) covers two of eight selected conditions. The baseline exceeded the candidate's peak estimated tool displacement by 0.521 µm during transfer and 0.438 µm during hold. Both geometry and the hold update differ.

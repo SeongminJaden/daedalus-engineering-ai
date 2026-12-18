@@ -307,3 +307,5 @@ Use `--match-commands` with the source frame yaw control. Check that the transla
 Run `python -m scripts.workcell_yaw_components docs/physical_ai/complex-workcell-001.glb --candidate` to check the four synthetic displacement fields. The reference command must keep its clearance classification across all four. Retain the individual command indices to detect offsetting changes in counts.
 
 Run `python -m scripts.workcell_paired_yaw docs/physical_ai/complex-workcell-001.glb --candidate` to verify source identity under the four axis-based fields. Expect zero losses, gains and gap changes. Retain the ordered axis digest for comparison with any future candidate.
+
+Use `python -m scripts.workcell_translation_path docs/physical_ai/complex-workcell-001.glb --candidate` to verify matching source intervals. Compare the first loss only among commands that start clear. Record any initially blocked command that gains clearance separately.

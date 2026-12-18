@@ -1379,3 +1379,14 @@ Run `python -m projects.manipulator.embodiment_fixture_tracked_load` to regenera
 | Hold | 0.1611 | 1.797 | 2.0000 |
 
 The projected root moment agreed with applied elbow torque to within 2.26 × 10⁻¹³ N·m. This checks internal consistency. The equivalent static calculation uses axial load and biaxial bending at the root and propagates forearm displacement and rotation to the tool. These sampled estimates exclude vibration, joint compliance and hardware measurements. No material allowable was applied.
+
+### Comparing tracked forearm loads
+
+Run `python -m projects.manipulator.embodiment_fixture_tracked_pair` for the [paired peak states](embodiment-fixture-tracked-pair-v1.json). Both arms followed row 02 at zero velocity origin with a 0.55 kg payload. Each rigid replay reproduced its archived outcome. The baseline used full replacement at hold onset and the candidate used equal weights.
+
+| Period | Baseline stress (MPa) | Candidate stress (MPa) | Baseline tool bend (µm) | Candidate tool bend (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| Transfer | 0.2149 | 0.2012 | 2.607 | 2.086 |
+| Hold | 0.1720 | 0.1611 | 2.236 | 1.797 |
+
+The maximum sampled absolute root normal stress and bending-induced tool displacement occurred at 0.5104 s during transfer and 2.0000 s during hold for both arms. The later mass update cannot affect the transfer. The hold comparison changes both geometry and control, so it cannot isolate either effect. These are equivalent static estimates from simulated motion.

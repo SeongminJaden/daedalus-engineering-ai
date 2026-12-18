@@ -16168,3 +16168,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Candidate row 02 at zero phase](embodiment.md#forearm-loads-during-tracking-and-hold) reproduced the archived blend and yielded 768 structural samples. Next compare the baseline with full replacement at the same station and phase. Verify both rigid outcomes and separate arm and protocol differences from causal effects.
 
 [Identical bore-axis offsets](pai-2-compression.md#matched-offsets-at-the-bore-axes) yielded 12 losses and two gains under positive yaw at 20 µm. Next compute first clearance loss along continuous translation from zero to 20 µm for each paired command and verify the discrete counts. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Paired tracked loads and continuous translation — 2026-12-19 KST
+
+[The row 02 pair](embodiment.md#comparing-tracked-forearm-loads) reproduced the frozen simulations. Next isolate the hold update effect by replaying the candidate with full replacement at the same origin. Verify equal pre-hold states against the candidate blend and compare peak and final hold response against both assignments.
+
+[Continuous translations](pai-2-compression.md#continuous-translation-clearance) first blocked an initially clear export command near 2.6 µm versus 15.2 µm on the source. Next check whether the two directions identify the same tray, diagonal and limiting bore face. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

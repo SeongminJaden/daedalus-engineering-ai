@@ -39,9 +39,13 @@ def structural(arm,beam,elbow,q,v,a,tau,payload,com):
 
 
 def study():
-    task,role,phase=CELL
     matrix=frozen("embodiment-fixture-blend-matrix-v1.json",MATRIX_SHA)
     control,=(c["blended"] for c in matrix["cases"] if (c["task_id"],c["role"],c["velocity_phase"])==CELL)
+    return capture(CELL, "blended", MATRIX_SHA, control, development_trial)
+
+
+def capture(cell, protocol, source_sha, control, trial):
+    task,role,phase=cell
     spec=load_spec((ROOT/"embodiment-task-family-v1.json").read_bytes())
     choice,arm=next((c,a) for r,c,a in frozen_arms() if r==role)
     definition,=(t for t in spec["tasks"] if t["task_id"]==task and t["split"]=="development")
@@ -67,11 +71,11 @@ def study():
         for metric,value in (("absolute_root_normal_pa",abs(result["signed_root_normal_pa"])),("tool_bend_m",result["tool_bend_m"])):
             if metric not in phase_peaks or value>phase_peaks[metric]["value"]:
                 phase_peaks[metric]=dict(value=value,tick=tick,time_s=tick/192)
-    replay=development_trial(CELL,plant_sample=observe)
+    replay=trial(cell,plant_sample=observe)
     if replay!=control or len(trace)!=768:
         raise ValueError("Tracked replay differs from frozen selected outcome")
     return dict(schema="daedalus.fixture_tracked_load.v1",split="development",task_id=task,role=role,
-                velocity_phase=phase,protocol="blended",matrix_sha256=MATRIX_SHA,design_sha256=control["design_sha256"],
+                velocity_phase=phase,protocol=protocol,matrix_sha256=source_sha,design_sha256=control["design_sha256"],
                 task_sha256=control["task_sha256"],joint_names=[j.name for j in arm.actuated_joints()],
                 archive_replay_exact=True,physical_payload_kg=spec["evaluator_only"]["physical_payload_kg"],
                 peak_by_period=peaks,max_elbow_projection_residual_nm=max(r["elbow_projection_residual_nm"] for r in trace),

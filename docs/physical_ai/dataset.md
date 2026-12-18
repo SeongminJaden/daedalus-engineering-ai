@@ -910,3 +910,5 @@ The [shared controller comparison](embodiment-fixture-shared-controller-v1.json)
 The [selection audit](embodiment-fixture-selection-audit-v1.json) joins arm and task digests to each selected control run. A station's nominal structural predictions appear under both estimator origins. Count the prediction once per design and path. Keep simulated requests, inverse dynamics and physical measurements in separate fields.
 
 The [tracked load record](embodiment-fixture-tracked-load-v1.json) augments one existing development episode. Ticks 0–383 cover transfer and 384–767 cover hold. Each applied torque spans two consecutive states. Keep simulated joint states, accelerations and derived structural responses on the evaluation side of the delayed controller.
+
+The [tracked pair](embodiment-fixture-tracked-pair-v1.json) stores a SHA-256 digest of each ordered 768-state trace encoded as compact JSON with sorted keys. Every peak retains its state. When two metrics peak at the same tick, their witnesses describe one sample.

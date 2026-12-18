@@ -12244,3 +12244,14 @@ At 15 µm, every source command cleared across all four fields and both signs. T
 | Positive | 30 | 20 | 12 | 2 |
 
 The positive yaw case lost ten clearances on balance, with 14 individual changes. A gain under one imposed bias can result from cancellation of registration errors. It provides no evidence of a larger physical bore.
+
+### Continuous translation clearance
+
+Run `python -m scripts.workcell_translation_path WEB_400.glb` for the [clear intervals](workcell-translation-path-v1.json). Vary the length of the common translation from zero to 20 µm, following the reference bore's yaw chord. Substituting the tangent of half the absolute angle turns each polygon face constraint into a quadratic inequality. Partition the path at its real roots and check the open intervals between contacts.
+
+| Direction | First loss among 40 clear source commands (µm) | First loss among 32 clear export commands (µm) |
+| --- | ---: | ---: |
+| Negative | 15.256 | 2.610 |
+| Positive | 15.242 | 2.597 |
+
+Each direction ended with six clear export commands. Four were clear at zero displacement and two began blocked. Endpoint counts alone omit this change in membership. A direct sweep at 0.05 µm increments agreed with the interval classification for all 64,160 command evaluations.
