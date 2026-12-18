@@ -243,3 +243,7 @@ Run `python -m scripts.workcell_axis_registration candidate.glb --candidate` for
 ### Missing tray observations
 
 Use `python -m scripts.workcell_hidden_tray candidate.glb --candidate` on the same registered fixture. The identity control retained all 36 targets under every observation mask. Moving one visual centre (`bushing-0-1`) by 0.8 mm caused all 27 targets on the other three trays to fail their respective hidden-tray tests. Removing the corrupted observation restored all 27. The [archived WEB masks](pai-2-compression.md#registration-without-the-target-tray) use unmodified visual centres.
+
+### Flange centre control
+
+Use `python -m scripts.workcell_flange_centers candidate.glb --candidate` to repeat the [registration comparison](pai-2-compression.md#registration-from-flange-circles). An identity candidate retained all 36 axes. Translating just the visual node `bushing-0-1` by 0.8 mm left 35 direct circle commands clear but only one clear under the global fit. The only surviving prediction excluded the corrupted centre. Retain the direct result when evaluating a fitted pattern.

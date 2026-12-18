@@ -15982,3 +15982,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Gravity at 104 development poses and loads](embodiment.md#forearm-gravity-loads-at-development-poses) produced peak forearm deflections of 0.584 and 0.807 µm. Next propagate forearm tip translation and bending rotation to the tool frame at the same knots, checking the linearized displacement against an explicit rigid distal transform. Keep the static estimate separate from tracking and held-out qualification.
 
 [Hiding the target tray](pai-2-compression.md#registration-without-the-target-tray) reduced clear commands from 31 to six. The APP identity and one-corrupted-centre controls reproduced the expected loss and recovery. No new organizer email, login retry, upload, debit or cloud launch. Authenticated feedback and APP access remain unverified.
+
+### Tool displacement and flange registration — 2026-12-19 KST
+
+[Forearm bending at the tool](embodiment.md#tool-displacement-from-forearm-bending) reached 2.123 and 2.667 µm under gravity. Next compute inertial contributions to the development forearm root wrench at prescribed positions, velocities and accelerations. Validate the static limit and compare the elbow projection against inverse dynamics before using the wrench in a structural model. Keep reserved outcomes fixed.
+
+[Flange circle centres](pai-2-compression.md#registration-from-flange-circles) cleared all 36 axes with the other 35 sites, but only 30 when a whole tray was masked. A single corrupt visual node in the offline APP control degraded the global fit. Next test a robust fit without access to the omitted target. No new organizer email, login retry, upload, debit or cloud launch. Authenticated feedback and APP eligibility remain unverified.

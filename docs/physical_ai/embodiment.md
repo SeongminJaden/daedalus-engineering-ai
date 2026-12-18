@@ -1039,3 +1039,17 @@ We evaluated both arms at 13 prescribed poses on each development path with 0.50
 The beam model distributes forearm weight along the span and applies the distal force and moment at the free end. Stress combines axial and bending contributions at the root corners. Deflection is relative to the clamped forearm root. We retained the dynamics model’s density of 2,700 kg/m³ and used the material card for elastic modulus. These static pose samples exclude acceleration, joint flexibility and motion between knots. They cannot establish tool accuracy or structural safety.
 
 Run `python -m projects.manipulator.embodiment_fixture_gravity` to reproduce the [static gravity records](embodiment-fixture-gravity-v1.json).
+
+### Tool displacement from forearm bending
+
+A small rotation of the forearm end moves the tool through the intervening wrist and flange. At each development pose we added the end translation to the cross product of the local rotation vector and the lever from that end to the tool origin. We then expressed the result in the robot base frame. Both arms reached their largest predicted tool displacement at the first knot of panel row 01 with 0.55 kg payload.
+
+| At peak tool displacement | Candidate | Reference |
+|---|---:|---:|
+| Forearm end translation (µm) | 0.584 | 0.807 |
+| Forearm end rotation (µrad) | 7.517 | 9.022 |
+| Tool origin displacement (µm) | 2.123 | 2.667 |
+
+Across all 104 cases, the linearized displacement differed from explicit rigid transformation of the downstream assembly by at most 8.84 pm. That comparison checks the propagation calculation only. Both versions assume a clamped forearm root and rigid downstream links under gravity. Neither measures positioning accuracy on hardware.
+
+Run `python -m projects.manipulator.embodiment_fixture_tcp` to reproduce the [displacement vectors and numerical checks](embodiment-fixture-tcp-v1.json).

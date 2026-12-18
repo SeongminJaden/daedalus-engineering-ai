@@ -11872,3 +11872,18 @@ The previous whole-cell fit retained eight neighbours on the target tray. To sim
 Only six of 36 targets cleared when their entire tray was withheld, compared with 31 when only the target itself was withheld. No target cleared under every additional single loss. The extrema describe sensitivity to which observation disappears. Selecting an omission based on test clearance would use information unavailable at deployment.
 
 Run `python -m scripts.workcell_hidden_tray workcell_glb.low.glb` for the [four masks and 108 observation losses](workcell-hidden-tray-v1.json). This diagnostic assumes the original station identities and masks the centres after file validation. It does not simulate camera visibility.
+
+### Registration from flange circles
+
+We replaced the projected bounding-box centre with the centre of a circle fitted to the convex hull of each bushing’s XZ vertices. Each distinct hull vertex contributes once to the algebraic least-squares fit. The radius is free. The pin diameter, collision layer and observation masks are unchanged.
+
+| Command source | Box centres clear / 36 | Circle centres clear / 36 |
+|---|---:|---:|
+| Individual observation | 0 | 1 |
+| Other eight sites on the tray | 3 | 12 |
+| Other 35 sites in the cell | 31 | 36 |
+| Other three trays | 6 | 30 |
+
+With the other 35 centres, the circle fit reduced lateral RMS from 13.30 to 3.86 µm. The minimum radial gap was 10.29 µm. Projecting the full collision triangles independently confirmed all 36 positive margins. With an entire tray hidden, all six failures occurred on tray 3. The measurements use named mesh vertices from one archived export. The global fit still assumes a rigid fixture and reliable observations.
+
+Run `python -m scripts.workcell_flange_centers workcell_glb.low.glb` for the [per-seat fits and margins](workcell-flange-centers-v1.json).

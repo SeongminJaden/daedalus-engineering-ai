@@ -213,3 +213,5 @@ The [second-station hold](embodiment.md#hold-after-early-estimation) separates t
 [Reserved results](embodiment.md#reserved-slot-results) show equal pass counts for both designs, with a trade-off between forearm mass and worst final accuracy. Both paths share one template. Preserve this result when extending the structural model.
 
 [Development pose loads](embodiment.md#forearm-gravity-loads-at-development-poses) link each prescribed configuration to gravity-induced stress and clamped forearm deflection. Keep the held-out rigid-body results unchanged.
+
+[Tool displacement from forearm bending](embodiment.md#tool-displacement-from-forearm-bending) includes the lever from the forearm end to the tool. The static estimate remains separate from the rigid-body tracking results.
