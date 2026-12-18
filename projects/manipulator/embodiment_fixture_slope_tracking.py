@@ -9,7 +9,7 @@ from core.assembly import forward_kinematics, geometric_jacobian
 from physics.dynamics.equations import inverse_dynamics, mass_matrix
 from .embodiment_fixture_load import load_spec
 from .embodiment_fixture_oracle import score_transfer
-from .embodiment_fixture_replay import inputs
+from .embodiment_fixture_replay import inputs, score as score_with_hold
 from .embodiment_fixture_slopes import FEEDFORWARD_SHA, task_twist
 from .embodiment_fixture_wrench import DENSITY, ROOT, frozen
 from .embodiment_forward import point_terms
@@ -29,7 +29,7 @@ def nominal_cell(cells, mass, *, role=ROLE,task_id=TASK):
     return selected[0]
 
 
-def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None):
+def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None,include_hold=False):
     mass=spec["evaluator_only"]["physical_payload_kg"] if plant_payload_kg is None else plant_payload_kg
     if not np.isfinite(mass) or mass<0:
         raise ValueError("Expected a finite nonnegative plant payload")
@@ -62,14 +62,20 @@ def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None):
     clips=np.zeros(arm.dof,dtype=int)
     tracking=[]
     status="completed"
-    for i in range(round(spec["reference"]["transfer_s"]/dt)):
+    duration=spec["reference"]["transfer_s"]
+    transfer_updates=round(duration/dt)
+    hold_updates=round(spec["reference"]["hold_s"]/dt) if include_hold else 0
+    for i in range(transfer_updates+hold_updates):
         if early_fit is not None and i==intervals+1:
             fit=estimator(arm,evidence)
             if fit["mass_kg"] is not None:
                 if not np.isfinite(fit["mass_kg"]) or fit["mass_kg"]<0:
                     raise ValueError("Invalid fitted payload mass")
                 model_mass=fit["mass_kg"]
-        goal,goal_v,goal_a=(spline(i*dt,nu=order) for order in range(3))
+        if i<transfer_updates:
+            goal,goal_v,goal_a=(spline(i*dt,nu=order) for order in range(3))
+        else:
+            goal,goal_v,goal_a=spline(duration),np.zeros_like(q),np.zeros_like(q)
         sq,sv=sensed if last is None else predict(*sensed,last,dt,nominal)
         sensed=q.copy(),v.copy()
         inertia,bias=nominal(sq,sv)
@@ -86,11 +92,13 @@ def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None):
                 status="sampled_joint_travel_violation"
                 break
         trace.append(dict(update=i,plant_steps=sub+1,q_rad=q.tolist()))
+        if include_hold:
+            trace[-1]["qd_rad_s"]=v.tolist()
         if status!="completed":
             break
         if early_fit is not None and i<intervals:
             evidence.append(dict(start_s=i*dt,end_s=(i+1)*dt,q_rad=q.tolist(),qd_rad_s=v.tolist(),applied_nm=last.tolist()))
-        if (i+1)%2==0:
+        if (i+1)%2==0 and i<transfer_updates:
             ref=spline((i+1)*dt)
             tracking.append(float(np.linalg.norm(forward_kinematics(arm,q).tool_position()-
                                                  forward_kinematics(arm,ref).tool_position())))
@@ -98,7 +106,7 @@ def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None):
                 rigid_command_tracking_rms_m=float(np.sqrt(np.mean(np.square([0.,*tracking])))))
 
 
-def case(mode,*,plant_payload_kg=None,early_fit=None,role=ROLE,task_id=TASK):
+def case(mode,*,plant_payload_kg=None,early_fit=None,role=ROLE,task_id=TASK,include_hold=False):
     spec=load_spec((ROOT/"embodiment-task-family-v1.json").read_bytes())
     arm,task,design=inputs(role,task_id)
     nominal=spec["controller"]["nominal_payload_kg"]
@@ -124,8 +132,9 @@ def case(mode,*,plant_payload_kg=None,early_fit=None,role=ROLE,task_id=TASK):
         left=6*spline.c[0,k-1]*(times[k]-times[k-1])+2*spline.c[1,k-1]
         if not np.allclose(spline(times[k],nu=2)-left,witness["acceleration_jump_rad_s2"],atol=1e-12,rtol=0):
             raise ValueError("Frozen acceleration jump mismatch")
-    run=simulate(arm,spline,spec,plant_payload_kg=plant_payload_kg,early_fit=early_fit)
-    score=score_transfer(arm,task,dict(waypoints=feed["command_ik"]),run)
+    run=simulate(arm,spline,spec,plant_payload_kg=plant_payload_kg,early_fit=early_fit,include_hold=include_hold)
+    scorer=score_with_hold if include_hold else score_transfer
+    score=scorer(arm,task,dict(waypoints=feed["command_ik"]),run)
     trace=run.pop("control_trace")
     return dict(mode=mode,task_sha256=task["task_sha256"],design_sha256=design["design_sha256"],
                 updates=len(trace),**run,**score)

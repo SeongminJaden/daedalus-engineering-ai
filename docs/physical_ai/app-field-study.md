@@ -279,3 +279,5 @@ For a combined control run `python -m scripts.workcell_alarm_union docs/physical
 Run `python -m scripts.workcell_datum docs/physical_ai/complex-workcell-001.glb --candidate` for an offline translation control. All 40 commands recover their original gaps with an ideal fixed datum. Treating a tray-mounted datum as fixed blocks all 40 when the tray moves 30 µm. Check signed gaps against the same commands before and after injecting bias.
 
 Use `python -m scripts.workcell_frame docs/physical_ai/complex-workcell-001.glb --candidate` to test planar frame calibration offline. A 30 µm transverse error at the second marker leaves a fit residual below 0.005 µm. The third marker shows about 25 µm error. Exclude that check marker from fitting and retain all signed clearance changes.
+
+Run `python -m scripts.workcell_check_layout docs/physical_ai/complex-workcell-001.glb --candidate` for the offline placement control. A rotation about the single check marker can reverse all 40 source clearances while leaving that marker fixed. Verify that every command lies inside the check rectangle before using its corner bound.

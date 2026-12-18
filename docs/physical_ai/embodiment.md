@@ -1223,3 +1223,14 @@ Run `python -m projects.manipulator.embodiment_fixture_phase_matrix` to complete
 | 02 | 0.5 | 6.84 | −10.34 | 0.543 |
 
 The candidate had lower position RMS, orientation RMS and terminal angle error in every comparison. Terminal position favoured the candidate at zero phase and the baseline at half phase on both paths. The baseline on row 02 was the only arm and path combination where the half-step shift reduced both terminal errors. These paired rigid simulations do not establish sustained accuracy or a hardware ranking.
+
+### Stationary hold after early mass estimation
+
+Run `python -m projects.manipulator.embodiment_fixture_phase_hold` for the [candidate row 01 hold](embodiment-fixture-phase-hold-v1.json). After the two-second transfer, keep the final compensated joint position constant for two seconds. Retain the controller state, delayed observation history and mass estimate from tick 49. No second estimate occurs at hold onset.
+
+| Velocity grid shift (rad/s) | Maximum sampled position error (mm) | Maximum sampled speed (mm/s) | Final error (mm) | Final angle (mrad) |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 0.310 | 0.695 | 0.194 | 1.537 |
+| 0.005 | 0.178 | 0.708 | 0.049 | 0.391 |
+
+Both runs met the 0.5 mm and 1 mm/s limits at all 97 hold samples. The first 13 consecutive samples confirmed the required 0.25 s dwell at 2.25 s. The half-step run had higher angular error at transfer completion but lower angular error at the end of the hold. These are sampled results for one rigid simulated path under exploratory update timing.

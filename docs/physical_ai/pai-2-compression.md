@@ -12087,3 +12087,14 @@ At either sign of 0.25 mrad, translation correction alone left every source comm
 | 30 | 0.00412 | 25.00 | 52.17 | 10 |
 
 The fitted markers barely changed their separation under transverse perturbation. The inferred angle changed enough to reverse 30 source clearances. An independent marker revealed the error. This synthetic planar model excludes image projection and lens distortion.
+
+### Check marker placement
+
+The [placement study](workcell-check-layout-v1.json) compares one independent marker with four markers at the corners of a rectangle enclosing all 40 commands. For an affine frame error, the displacement at any enclosed point is a convex combination of the corner displacements. The largest corner norm therefore bounds the displacement norm throughout the rectangle.
+
+| Synthetic frame error | Single check (µm) | Largest corner residual (µm) | Largest command displacement on job 400 (µm) |
+| --- | ---: | ---: | ---: |
+| 30 µm perturbation of the second fitted marker | 25.00 | 57.01 | 52.35 |
+| 0.25 mrad rotation about the single check | 0 | 265.75 | 226.11 |
+
+In the second case the single marker stayed fixed while every source command lost clearance. The rectangle bound assumes exact check readings and an affine transformation. It covers additional frame error only. Local geometry errors remain even with perfect calibration.

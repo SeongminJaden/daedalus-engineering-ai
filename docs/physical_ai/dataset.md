@@ -882,3 +882,5 @@ The [slope comparison](embodiment-fixture-slopes-v1.json) pairs finite-differenc
 The [second candidate transfer](embodiment-fixture-second-phase-v1.json) preserves the first path archive digest and the signed half-step changes on both paths. Pair by arm and estimator setting across tasks. The pre-update history must agree between phases within a path. Do not reuse joint commands across rows.
 
 [Design ranking records](embodiment-fixture-phase-matrix-v1.json) contain two new baseline simulations and reference six previous outcomes by archive digest. The four comparisons reuse trajectories. Preserve task and velocity origin when pairing arms, and count each simulation once. Incomplete pairs receive no ranking.
+
+[Hold continuations](embodiment-fixture-phase-hold-v1.json) retain all 97 samples from 2 to 4 seconds inclusive. Tick 96 belongs to both transfer and hold. Count it once when assembling a full trace. The signed transfer endpoint, fit and transfer metrics must match the frozen transfer before the continuation is compared.

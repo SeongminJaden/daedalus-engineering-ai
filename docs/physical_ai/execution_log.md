@@ -16084,3 +16084,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [All four paired conditions](embodiment.md#design-ranking-across-two-transfers) favoured the candidate for position and orientation RMS. Terminal position favoured the baseline at half phase. Next extend the candidate row 01 runs to a stationary hold without a second mass update, preserving the exact transfer endpoints and testing the declared position and speed dwell criteria. Label this as exploratory. Preserve reserved results.
 
 [Two-point calibration](pai-2-compression.md#planar-frame-calibration) restored source and archived WEB gaps under exact synthetic markers. A 30 µm transverse perturbation produced a fit residual below 0.005 µm yet changed export gaps by up to 52.17 µm. Next evaluate independent check-marker placement against frame error at the most distant target. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Candidate hold and frame checks — 2026-12-19 KST
+
+[Candidate row 01](embodiment.md#stationary-hold-after-early-mass-estimation) confirmed dwell at 2.25 s at both grid origins. The angular ranking reversed during the hold. Next continue the baseline row 01 transfers under the same fixed-command hold, verify both transfer endpoints, and compare dwell and final pose across designs. Keep reserved outcomes unchanged.
+
+[Enclosing checks](pai-2-compression.md#check-marker-placement) bounded affine frame errors whereas a rotation about a single check left it unchanged. The offline source control lost all 40 clearances under that rotation. Next test a spatially varying projection error that violates the affine assumption, using a separate interior check. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.

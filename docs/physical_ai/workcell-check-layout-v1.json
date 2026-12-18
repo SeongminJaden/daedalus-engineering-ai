@@ -1,0 +1,122 @@
+{
+  "schema": "daedalus.workcell_check_layout.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "corners_xz_m": [
+    [
+      -0.1,
+      -0.8
+    ],
+    [
+      -0.1,
+      -0.4
+    ],
+    [
+      1.0,
+      -0.8
+    ],
+    [
+      1.0,
+      -0.4
+    ]
+  ],
+  "single_xz_m": [
+    0.2,
+    -0.1
+  ],
+  "targets": [
+    "bushing-0-1",
+    "bushing-0-3",
+    "bushing-0-4",
+    "bushing-0-5",
+    "bushing-0-7",
+    "bushing-1-1",
+    "bushing-1-3",
+    "bushing-1-4",
+    "bushing-1-5",
+    "bushing-1-7",
+    "bushing-2-1",
+    "bushing-2-3",
+    "bushing-2-4",
+    "bushing-2-5",
+    "bushing-2-7",
+    "bushing-3-1",
+    "bushing-3-3",
+    "bushing-3-4",
+    "bushing-3-5",
+    "bushing-3-7"
+  ],
+  "diagonals": [
+    [
+      0,
+      8
+    ],
+    [
+      2,
+      6
+    ]
+  ],
+  "source": {
+    "perturbed_marker": {
+      "single_um": 24.99669906725479,
+      "corners_um": [
+        15.004124329527315,
+        4.995874776629369,
+        57.00985430501093,
+        55.22642941346392
+      ],
+      "maximum_um": 52.34547966290804,
+      "maximum_index": 36,
+      "farthest_um": 52.34547966290804,
+      "largest_gap_change_um": 52.3192726225169,
+      "sign_changes": 30
+    },
+    "rotation_about_check": {
+      "single_um": 0.0,
+      "corners_um": [
+        190.3943271507653,
+        106.06601690171752,
+        265.75364462630256,
+        213.6000930766659
+      ],
+      "maximum_um": 226.10837876958445,
+      "maximum_index": 36,
+      "farthest_um": 226.10837876958445,
+      "largest_gap_change_um": 226.06736440054092,
+      "sign_changes": 40
+    }
+  },
+  "visual": {
+    "perturbed_marker": {
+      "single_um": 24.99669906725479,
+      "corners_um": [
+        15.004124329527315,
+        4.995874776629369,
+        57.00985430501093,
+        55.22642941346392
+      ],
+      "maximum_um": 52.34568726715507,
+      "maximum_index": 36,
+      "farthest_um": 52.34568726715507,
+      "largest_gap_change_um": 52.16693021759151,
+      "sign_changes": 3
+    },
+    "rotation_about_check": {
+      "single_um": 0.0,
+      "corners_um": [
+        190.3943271507653,
+        106.06601690171752,
+        265.75364462630256,
+        213.6000930766659
+      ],
+      "maximum_um": 226.1128888757717,
+      "maximum_index": 36,
+      "farthest_um": 226.1128888757717,
+      "largest_gap_change_um": 178.11503407779742,
+      "sign_changes": 2
+    }
+  },
+  "scope": "Ideal synthetic check readings. Replay a 30 micrometre marker perturbation and a separate 0.25 mrad residual rotation about the single check. The rectangle bounds affine frame error at enclosed commands only. It cannot bound pre-existing geometry errors."
+}
