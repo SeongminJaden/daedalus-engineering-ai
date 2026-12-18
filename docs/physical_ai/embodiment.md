@@ -255,3 +255,22 @@ python -m projects.manipulator.embodiment_structure \
 The [six evaluations](embodiment-structure-v1.jsonl) use illustrative thresholds of 1 MPa bending stress, 5 µm tip deflection and 10 N·m sampled dynamic torque. The short 4 mm design met all three checks and settled under both controllers. The reference design did so only with braking. The long design failed both structural criteria. All 2 mm controls exceeded both structural thresholds. Motion and torque results apply only to the original 4 mm designs under zero payload.
 
 This is an analytical comparison of uniform sections. The short spans make shear assumptions significant. The model excludes joints, local load introduction, cutouts, stress concentrations and build variation. The screening thresholds are experimental choices. No hardware qualification follows from this calculation.
+
+## Matched wall thickness and control
+
+The [wall comparison](embodiment-walls-v1.jsonl) rebuilds each arm before evaluating its return motion. Three lengths and three thicknesses yield nine design digests. Each design uses both velocity strategies. We retain the same unloaded kinematic references, 100 ms updates, 2 s hold and 10 N·m sampled torque limit. A separate 100 N cantilever check applies the same 1 MPa and 5 µm thresholds as above.
+
+```sh
+python -m projects.manipulator.embodiment_walls \
+  docs/physical_ai/embodiment-policy-v1.json docs/physical_ai/embodiment-return-v1.json --expect-split held_out
+```
+
+At the reference length with braking, reducing wall thickness reduced forearm mass and estimated peak torque but increased static deflection.
+
+| Wall | Forearm mass | Peak holding torque | Peak dynamic estimate during hold | Bench deflection |
+|---|---:|---:|---:|---:|
+| 2 mm | 0.207 kg | 2.976 N·m | 3.602 N·m | 8.891 µm |
+| 3 mm | 0.306 kg | 3.233 N·m | 3.872 N·m | 6.140 µm |
+| 4 mm | 0.400 kg | 3.481 N·m | 4.133 N·m | 4.773 µm |
+
+Three of eighteen combinations passed the combined screen. The short 4 mm arm passed with both strategies and the reference 4 mm arm passed with braking. The short 3 mm arm met the deflection threshold at 4.478 µm but exceeded the bending threshold at 1.088 MPa. Criteria are illustrative and the results cover one synthetic return. Joint motion follows kinematic commands, so changing inertia affects estimated loads without changing the tracking path at fixed length. Dynamic tracking under actuator saturation remains untested.

@@ -27,14 +27,17 @@ def dynamics_rows(policy,demo,dt=.1,speeds=(1.,)*6,dynamic_limits=(10.,)*6,expec
     yield from assess_motion(samples,dynamic_limits)
 
 
-def assess_motion(samples,dynamic_limits):
+def assess_motion(samples,dynamic_limits,reference_arm=None):
     """Assess the actual supplied rollout, retaining both unassessed endpoints."""
     if len(dynamic_limits)!=6 or not all(math.isfinite(x) and x>0 for x in dynamic_limits):
         raise ValueError("Supply six finite positive dynamic torque limits")
-    reference = build_arm()
+    reference = build_arm() if reference_arm is None else reference_arm
     for run,group in groupby(samples,key=lambda r:r["run_id"]):
         rows = list(group)
         arm = _changed_forearm_length(reference,rows[0]["forearm_change_m"])
+        design = _digest(arm.model_dump(mode="json"))
+        if any(row["design_sha256"]!=design for row in rows):
+            raise ValueError("Inverse dynamics design hash differs from rollout geometry")
         for i,row in enumerate(rows):
             record = dict(schema="daedalus.sampled_inverse_dynamics.v1",source_run_id=run,source_row_id=row["row_id"],
                           row_id=_digest(["sampled_id.v1",row["row_id"],list(dynamic_limits)]),pair_id=row["pair_id"],

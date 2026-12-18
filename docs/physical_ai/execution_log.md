@@ -15602,3 +15602,11 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New 
 [Constrained chain extension](pai-2-compression.md#constrained-chain-extension) decreased by 80.33 µm across eleven interfaces. All 22 assembled contact distances and reverse translations agreed within 0.000001 mm. Next, check whether rotation about the chain axis changes this travel difference under a fixed angular perturbation. Reuse job 613.
 
 WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No new upload, report or credit use. The embodiment and chain suites passed 49 tests. Both outputs reproduced byte for byte and the site build check passed.
+
+### Matched wall designs and fixed chain twist
+
+2026-12-18 KST. [Nine arm designs](embodiment.md#matched-wall-thickness-and-control) produced 18 paired evaluations. Only the short 4 mm design under both strategies and reference 4 mm design under braking passed all screens. The 4 mm results matched earlier motion records and the 2 mm design hashes matched the static controls. Next, establish a separate development task family for constrained design and controller selection. Keep the inspected return as exploratory evidence and reserve a new untouched split before ranking.
+
+[Job 613 twist poses](pai-2-compression.md#chain-extension-under-twist) retained 80.328–80.357 µm of lost travel at five fixed angles. No distinct defect established. Close the chain study pending a relevant change. Next, consider a different assembly mechanism with a measurable robotics consequence and a local negative control before any new quote.
+
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No upload, report or credit use. The embodiment and chain suites passed 52 tests and the site build check passed.

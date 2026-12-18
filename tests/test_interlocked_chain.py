@@ -128,3 +128,28 @@ def test_chain_take_up_and_consistency_with_end_pulls():
         np.testing.assert_allclose(travel[[0,-1]],[r["travel_mm"] for r in pulls[key]["rows"]])
         np.testing.assert_allclose(travel.sum(),report["total_mm"])
     assert 0.080 < source["total_mm"]-saved["export"]["total_mm"] < 0.081
+
+
+def test_twist_changes_only_odd_links_and_preserves_axial_position():
+    import json
+    import pytest
+    from scripts.measure_chain_twist import twisted
+    from scripts.prepare_interlocked_chain import shells
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    parts = shells(data/"interlocked-chain-001.glb")
+    moved = twisted(parts,30)
+    with pytest.raises(ValueError):
+        twisted(parts,31)
+    for i,(a,b) in enumerate(zip(parts,moved,strict=True)):
+        np.testing.assert_allclose(a.vertices[:,0],b.vertices[:,0])
+        assert np.array_equal(a.vertices,b.vertices)==(i%2==0)
+    study = json.loads((data/"chain-web-613-twist.json").read_text())
+    base = json.loads((data/"chain-web-613-takeup.json").read_text())
+    for key,report in study.items():
+        assert report["sha256"]==base[key]["sha256"]
+        assert [row["degrees"] for row in report["rows"]]==[-30,-15,0,15,30]
+        np.testing.assert_allclose(report["rows"][2]["offsets_mm"],base[key]["offsets_mm"])
+        for row in report["rows"]:
+            assert min(np.diff(row["offsets_mm"]))>report["initial_lower_bound_mm"]
+            assert row["offsets_mm"][-1]==row["total_mm"]

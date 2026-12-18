@@ -43,7 +43,7 @@ def _braking_velocity(distance,velocity,h,accelerations,speeds):
     return direction*np.minimum(speed,speeds)
 
 
-def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expected_split=None,accelerations=None,braking=False,hold_s=0.):
+def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expected_split=None,accelerations=None,braking=False,hold_s=0.,reference_arm=None):
     if braking and accelerations is None:
         raise ValueError("Braking requires explicit acceleration limits")
     if not math.isfinite(dt) or dt<=0:
@@ -63,7 +63,7 @@ def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expe
         end = Fraction(str(samples[-1]["t"]))+Fraction(str(hold_s))
         samples = [*samples,dict(t=end,xyz=samples[-1]["xyz"])]
     schedule = list(_schedule(samples,dt))
-    reference = build_arm()
+    reference = build_arm() if reference_arm is None else reference_arm
     for delta in (-.02,0.,.02):
         arm = _changed_forearm_length(reference,delta)
         design = _digest(arm.model_dump(mode="json"))

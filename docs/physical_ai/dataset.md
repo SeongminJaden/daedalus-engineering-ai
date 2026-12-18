@@ -34,6 +34,8 @@ For the [combined settling and torque records](embodiment-hold-dynamics-v1.jsonl
 
 The [forearm records](embodiment-structure-v1.jsonl) join the structural load case to each motion by the original design digest. The nested `thin_wall_static_only` design has a distinct digest and no motion label. Deduplicate by geometry when counting the three thin sections across the two strategies. The 100 N fixture load is separate from the zero-payload motion.
 
+The [matched wall records](embodiment-walls-v1.jsonl) include the mass and centroidal inertia tensor of the forearm at a density of 2,700 kg/m³. Each of nine design hashes occurs twice, once per velocity strategy. Match the 2 mm designs to the earlier static controls by their nested design hashes. Rebuild each section before replay and reject an inverse dynamics input whose geometry digest differs from the motion record.
+
 ## Existing capability and required extensions
 
 The current `generate_dataset` pipeline performs parameter generation, B-rep construction, STEP round-trip checks, optional solver labelling and PartRecord/JSONL export. Setting `labelled=False` produces geometry without physics labels. This is a CAD dataset foundation; it does not generate robot learning episodes with camera observations, actions and rewards.

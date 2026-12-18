@@ -4974,6 +4974,22 @@ The [accumulated offsets and witnesses](chain-web-613-takeup.json) give 4.400027
 
 Run `python -m scripts.measure_chain_pull --cumulative --export returned.glb` for job 613 or omit the export argument for the public input. The result is the geometric travel of this constrained sequence. Actual chain tension, compliance and friction are outside the model.
 
+### Chain extension under twist
+
+Rotate only the odd-numbered rings about the global X axis, keeping ring 0 fixed. At each pose freeze the orientations and repeat the eleven constrained axial pulls. The [five paired poses](chain-web-613-twist.json) use the original meshes without resubmission.
+
+| Rotation | Source travel (mm) | Export travel (mm) | Reduction (µm) |
+|---|---:|---:|---:|
+| −30° | 4.400027 | 4.319696 | 80.331 |
+| −15° | 4.400027 | 4.319699 | 80.328 |
+| 0° | 4.400027 | 4.319696 | 80.331 |
+| +15° | 4.400027 | 4.319687 | 80.340 |
+| +30° | 4.400027 | 4.319670 | 80.357 |
+
+The original tube radii are invariant under rigid rotation. For neighbouring reference circles of radius R and pitch p, the axial tips remain closest when p ≥ R(1 + |sin θ|), where θ is the deviation from perpendicular. This follows by expanding squared distance in the two polar angles a and b measured from the facing tips and using |sin a sin b| ≤ (1 − cos a) + (1 − cos b). At 30° the required pitch is 22.5 mm and the fixture pitch is 25.6 mm. The checker reuses the conservative tube bound and recomputes contacts for each pose.
+
+Run `python -m scripts.measure_chain_twist --export returned.glb` on the archived GLB. The zero-angle offsets must reproduce the original study. The reduction persists at these five poses. The model does not simulate free twisting, tension or friction.
+
 ### Common-ray depth and retest protocol
 
 At the finest grid, 62,229 of 166,410 rays intersected the source and both exported bushings. Among these same rays, absolute depth error exceeded 100 µm at 61,448 workcell hits and 9,933 isolated hits. At 250° no ray hit all three surfaces, so both depth summaries are undefined there. This separate coverage failure would disappear in a depth-only score.

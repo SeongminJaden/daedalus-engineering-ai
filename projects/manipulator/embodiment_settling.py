@@ -9,7 +9,7 @@ from .embodiment_pilot import _digest
 from .embodiment_rollout import rollout_rows
 
 
-def settling_rows(policy,demo,dt=.1,hold_s=2.,speed_tolerance=.05,consecutive=3,expected_split=None,dynamic_limits=None):
+def settling_rows(policy,demo,dt=.1,hold_s=2.,speed_tolerance=.05,consecutive=3,expected_split=None,dynamic_limits=None,reference_arm=None):
     if not math.isfinite(hold_s) or hold_s<=0 or not math.isfinite(speed_tolerance) or speed_tolerance<0:
         raise ValueError("Require positive hold duration and nonnegative finite velocity tolerance")
     if type(consecutive) is not int or consecutive<1:
@@ -18,7 +18,7 @@ def settling_rows(policy,demo,dt=.1,hold_s=2.,speed_tolerance=.05,consecutive=3,
     end = doc["samples"][-1]["t"]
     for braking in (False,True):
         rows = rollout_rows(policy,demo,dt,(4.,)*6,expected_split=expected_split,
-                            accelerations=(8.,)*6,braking=braking,hold_s=hold_s)
+                            accelerations=(8.,)*6,braking=braking,hold_s=hold_s,reference_arm=reference_arm)
         for run,group in groupby(rows,key=lambda row:row["run_id"]):
             states = list(group)
             last = states[-1]
@@ -48,7 +48,7 @@ def settling_rows(policy,demo,dt=.1,hold_s=2.,speed_tolerance=.05,consecutive=3,
                        termination_reason=last["termination_reason"],settled=complete and limits_pass and streak>=consecutive)
             if dynamic_limits is not None:
                 from .embodiment_dynamics import assess_motion
-                evaluated = list(assess_motion(states,dynamic_limits))
+                evaluated = list(assess_motion(states,dynamic_limits,reference_arm))
                 phases = {}
                 for name,sites in (("trajectory",[r for r in evaluated if r["time_s"]<=end]),
                                    ("hold",[r for r in evaluated if r["time_s"]>end])):
@@ -64,6 +64,8 @@ def settling_rows(policy,demo,dt=.1,hold_s=2.,speed_tolerance=.05,consecutive=3,
                     dynamic_limits_nm=list(dynamic_limits),sampled_dynamics=phases,
                     sampled_torque_passes=False if not passed else True if covered else None,
                     settled_and_sampled_torque_pass=report["settled"] and covered and passed)
+            if reference_arm is not None:
+                report["peak_static_holding_nm"] = max(abs(t) for r in states for t in r["static_holding_torque_nm"])
             yield report
 
 
