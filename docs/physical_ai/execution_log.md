@@ -15802,3 +15802,9 @@ WEB and APP guides reviewed. Public Optimizer notes still showed 2.0.16. The ses
 [Grid offsets](embodiment.md#dependence-on-encoder-grid-origin) reversed the absolute mass error ordering in seven of 16 paired comparisons. Next, replay both arms at the half-step velocity offset with zero position offset. This is a selected sensitivity case, not a held-out evaluation. Check the original transfer summaries and report terminal pose and torque margins.
 
 The [radius sweep](pai-2-compression.md#probe-size-and-local-contact-error) reproduced the archived 5 mm series and extended the same 289 positions to 10 and 20 mm on the archived WEB pair and offline APP inputs. Close this surface study pending new evidence. Return to the complex workcell for a distinct assembly-level validation. Authenticated replies remain unverified after session expiry. No service action or spend. Twenty-one focused tests passed.
+
+### Endpoint ranking and disassembly — 2026-12-18 KST
+
+The [shifted holds](embodiment.md#hold-replay-with-a-half-step-velocity-offset) reversed the endpoint ordering. Both arms were still moving. Next, compare the two designs over a longer hold with explicit position, speed and dwell criteria. Keep these criteria exploratory and preserve failures and first entry versus sustained residence.
+
+[Job 400 leg caps](pai-2-compression.md#workbench-leg-caps-during-virtual-disassembly) provided a disassembly example for the existing ownership finding. Three of eight upward triangles stayed with the bench. The offline APP controls have identical assembled triangles. Next, verify part selection without relying on generated suffixes by using a spatial probe across the separated interfaces. Authenticated replies remain unverified pending restored access. No new report, upload, provision or debit. Seventeen focused tests passed.

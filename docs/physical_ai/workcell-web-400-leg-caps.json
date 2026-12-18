@@ -1,0 +1,426 @@
+{
+  "cases": {
+    "export": {
+      "legs": {
+        "leg-0-0": {
+          "faces": [
+            {
+              "area_mm2": 1801.53067,
+              "center_mm": [
+                -40.00786,
+                604.99748,
+                60.0065
+              ],
+              "owner": "leg-0-0"
+            },
+            {
+              "area_mm2": 1801.53067,
+              "center_mm": [
+                -19.99936,
+                604.99748,
+                80.015
+              ],
+              "owner": "leg-0-0"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3603.06134,
+          "stationary_mm2": 0.0
+        },
+        "leg-0-1": {
+          "faces": [
+            {
+              "area_mm2": 1801.53067,
+              "center_mm": [
+                -40.00786,
+                704.99748,
+                -800.00985
+              ],
+              "owner": "bench"
+            },
+            {
+              "area_mm2": 1801.53067,
+              "center_mm": [
+                -19.99936,
+                604.99748,
+                -780.00134
+              ],
+              "owner": "leg-0-1"
+            }
+          ],
+          "moved_fraction": 0.5,
+          "moved_mm2": 1801.53067,
+          "stationary_mm2": 1801.53067
+        },
+        "leg-1-0": {
+          "faces": [
+            {
+              "area_mm2": 1801.52933,
+              "center_mm": [
+                1180.00034,
+                604.99748,
+                60.0065
+              ],
+              "owner": "leg-1-0"
+            },
+            {
+              "area_mm2": 1801.52933,
+              "center_mm": [
+                1200.00883,
+                604.99748,
+                80.015
+              ],
+              "owner": "leg-1-0"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3603.05865,
+          "stationary_mm2": 0.0
+        },
+        "leg-1-1": {
+          "faces": [
+            {
+              "area_mm2": 1801.52933,
+              "center_mm": [
+                1180.00034,
+                704.99748,
+                -800.00985
+              ],
+              "owner": "bench"
+            },
+            {
+              "area_mm2": 1801.52933,
+              "center_mm": [
+                1200.00883,
+                704.99748,
+                -780.00134
+              ],
+              "owner": "bench"
+            }
+          ],
+          "moved_fraction": 0.0,
+          "moved_mm2": 0.0,
+          "stationary_mm2": 3603.05865
+        }
+      },
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+    },
+    "offline_intact": {
+      "legs": {
+        "leg-0-0": {
+          "faces": [
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -40.0,
+                604.99998,
+                80.0
+              ],
+              "owner": "leg-0-0"
+            },
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -20.0,
+                604.99998,
+                60.0
+              ],
+              "owner": "leg-0-0"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3600.00006,
+          "stationary_mm2": 0.0
+        },
+        "leg-0-1": {
+          "faces": [
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -40.0,
+                604.99998,
+                -779.99999
+              ],
+              "owner": "leg-0-1"
+            },
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -20.0,
+                604.99998,
+                -799.99999
+              ],
+              "owner": "leg-0-1"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3600.00006,
+          "stationary_mm2": 0.0
+        },
+        "leg-1-0": {
+          "faces": [
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1179.99999,
+                604.99998,
+                80.0
+              ],
+              "owner": "leg-1-0"
+            },
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1200.00001,
+                604.99998,
+                60.0
+              ],
+              "owner": "leg-1-0"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3600.00386,
+          "stationary_mm2": 0.0
+        },
+        "leg-1-1": {
+          "faces": [
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1179.99999,
+                604.99998,
+                -779.99999
+              ],
+              "owner": "leg-1-1"
+            },
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1200.00001,
+                604.99998,
+                -799.99999
+              ],
+              "owner": "leg-1-1"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3600.00386,
+          "stationary_mm2": 0.0
+        }
+      },
+      "sha256": "d0d25c048537a0352a4eb683a59b95591933e25d590ce1ba3a8708b92fe97ce8"
+    },
+    "offline_reassigned": {
+      "legs": {
+        "leg-0-0": {
+          "faces": [
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -40.0,
+                604.99998,
+                80.0
+              ],
+              "owner": "leg-0-0"
+            },
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -20.0,
+                604.99998,
+                60.0
+              ],
+              "owner": "leg-0-0"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3600.00006,
+          "stationary_mm2": 0.0
+        },
+        "leg-0-1": {
+          "faces": [
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -40.0,
+                604.99998,
+                -779.99999
+              ],
+              "owner": "leg-0-1"
+            },
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -20.0,
+                604.99998,
+                -799.99999
+              ],
+              "owner": "leg-0-1"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3600.00006,
+          "stationary_mm2": 0.0
+        },
+        "leg-1-0": {
+          "faces": [
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1179.99999,
+                604.99998,
+                80.0
+              ],
+              "owner": "leg-1-0"
+            },
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1200.00001,
+                604.99998,
+                60.0
+              ],
+              "owner": "leg-1-0"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3600.00386,
+          "stationary_mm2": 0.0
+        },
+        "leg-1-1": {
+          "faces": [
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1179.99999,
+                704.99998,
+                -779.99999
+              ],
+              "owner": "bench"
+            },
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1200.00001,
+                704.99998,
+                -799.99999
+              ],
+              "owner": "bench"
+            }
+          ],
+          "moved_fraction": 0.0,
+          "moved_mm2": 0.0,
+          "stationary_mm2": 3600.00386
+        }
+      },
+      "sha256": "adaa735784c7dcee5709c1df572cd4e2bf8edae456cb6f67838f22dc3cbdabeb"
+    },
+    "source": {
+      "legs": {
+        "leg-0-0": {
+          "faces": [
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -40.0,
+                604.99998,
+                60.0
+              ],
+              "owner": "leg-0-0"
+            },
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -20.0,
+                604.99998,
+                80.0
+              ],
+              "owner": "leg-0-0"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3600.00006,
+          "stationary_mm2": 0.0
+        },
+        "leg-0-1": {
+          "faces": [
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -40.0,
+                604.99998,
+                -799.99999
+              ],
+              "owner": "leg-0-1"
+            },
+            {
+              "area_mm2": 1800.00003,
+              "center_mm": [
+                -20.0,
+                604.99998,
+                -779.99999
+              ],
+              "owner": "leg-0-1"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3600.00006,
+          "stationary_mm2": 0.0
+        },
+        "leg-1-0": {
+          "faces": [
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1179.99999,
+                604.99998,
+                60.0
+              ],
+              "owner": "leg-1-0"
+            },
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1200.00001,
+                604.99998,
+                80.0
+              ],
+              "owner": "leg-1-0"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3600.00386,
+          "stationary_mm2": 0.0
+        },
+        "leg-1-1": {
+          "faces": [
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1179.99999,
+                604.99998,
+                -799.99999
+              ],
+              "owner": "leg-1-1"
+            },
+            {
+              "area_mm2": 1800.00193,
+              "center_mm": [
+                1200.00001,
+                604.99998,
+                -779.99999
+              ],
+              "owner": "leg-1-1"
+            }
+          ],
+          "moved_fraction": 1.0,
+          "moved_mm2": 3600.00386,
+          "stationary_mm2": 0.0
+        }
+      },
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b"
+    }
+  },
+  "drop_mm": 100.0,
+  "schema": "daedalus.leg_caps.v1"
+}

@@ -625,3 +625,16 @@ The table gives absolute mass error for the candidate minus absolute mass error 
 The baseline had the smaller error at zero offset. Seven of the 16 paired settings reversed that ordering. All fits were valid and none tied. This deterministic grid has no probability weights. No additional holds were simulated at shifted origins, so a reversal in terminal pose accuracy remains untested.
 
 Run `python -m projects.manipulator.embodiment_encoder_origin` to reproduce the [paired histories and estimates](embodiment-encoder-origin-v1.json).
+
+### Hold replay with a half-step velocity offset
+
+We selected the zero-position, half-step velocity offset after observing a reversal in mass accuracy. This is a sensitivity analysis on the original trajectory. The velocity rounding grid for the estimator shifted by 0.005 rad/s. Servo sensing and the simulated 550 g payload stayed fixed. Each arm reproduced its archived delayed input history and transfer summary.
+
+| Design | Fitted mass | Error at 3 s, original | Error at 3 s, shifted | Shifted hold RMS | Torque headroom |
+|---|---:|---:|---:|---:|---:|
+| Candidate | 550.650 g | 0.814 mm | 0.101 mm | 9.190 mm | 4.729 N·m |
+| Baseline | 551.263 g | 0.515 mm | 0.168 mm | 9.127 mm | 4.697 N·m |
+
+The candidate finished closer to its target with the shifted grid. The baseline retained lower position RMS over the full hold. Neither replay clipped torque or violated sampled joint travel. Both tools still moved at about 1.94 mm/s, so the final sample cannot establish settled accuracy. The two criteria favor different designs on this selected case.
+
+Run `python -m projects.manipulator.embodiment_origin_hold` to reproduce the [shifted holds and comparisons](embodiment-origin-hold-v1.json).

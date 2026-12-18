@@ -11565,3 +11565,18 @@ We repeated the contact calculation on the archived WEB input and output at the 
 At all three radii the largest difference from point sampling occurred at index 257 (column 15, row 2, zero-based). The point-height change was +132.84 µm. A 20 mm ball gave +186.97 µm. An independent nearest-triangle query on the full meshes located the same contact faces at all three radii, with upward unit normal components of 0.995701 on the input and 0.993025 on the return. On an inclined plane the tip rises by radius times (1 / normal Z − 1) relative to the point height. This accounts for the linear difference at this location. Other positions can switch contact faces.
 
 Run `python -m scripts.surface_radius_sweep artifacts/beta` to reproduce the [radius comparison](surface-radius-388.json). The five-millimeter series comes from the original hash-checked archive. Opposite signs can occur for arbitrarily small changes. No task-specific failure threshold has been imposed.
+
+### Workbench leg caps during virtual disassembly
+
+Can a maintenance simulator remove a support by moving its named node? We translated each of the four leg nodes 100 mm down the world Y axis in the archived job 400 pair, leaving the bench stationary. We selected upward-facing horizontal triangles within 10 µm of the expected cap elevation and inside the nominal 60 mm square with 50 µm edge allowance. The downward-facing bench underside is excluded. Each source cap consists of two triangles. All eight followed the source legs.
+
+| Leg | Exported cap area following leg | Exported cap area staying with bench |
+|---|---:|---:|
+| leg-0-0 | 100% | 0 mm² |
+| leg-0-1 | 50% | 1,801.53 mm² |
+| leg-1-0 | 100% | 0 mm² |
+| leg-1-1 | 0% | 3,603.06 mm² |
+
+The returned GLB has two primitives on the bench node. Three upward cap triangles belong to the bench. The assembled view conceals the effect of that assignment. Translating the named supports exposes half a cap at one joint and a complete cap at another. The measurement concerns triangle ownership under a prescribed node motion. It does not establish a mechanical failure or an optimizer guarantee about editable assemblies. Keep this evidence with the existing component-ownership finding.
+
+Run `python -m scripts.workcell_leg_caps artifacts/beta/complex-workcell-001` to reproduce the [per-face areas and centroids](workcell-web-400-leg-caps.json). The [five-part controls](bench-controls.zip) have identical assembled triangle coordinates and differ in which node carries the last cap.

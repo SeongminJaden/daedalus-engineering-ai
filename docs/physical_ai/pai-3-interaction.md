@@ -127,3 +127,5 @@ The [crossed estimator study](embodiment.md#separating-position-and-velocity-res
 [Swapping fitted masses](embodiment.md#swapping-the-fitted-mass-between-arms) reduced the between-arm difference to at most 1.25 µm when both controllers used the same estimate. This result is conditional on the single trajectory and the two observed fits.
 
 [Encoder origin sensitivity](embodiment.md#dependence-on-encoder-grid-origin) reversed the lower absolute mass error in seven of 16 paired settings. Preserve both phase fractions when comparing estimators.
+
+[Half-step hold replay](embodiment.md#hold-replay-with-a-half-step-velocity-offset) reversed the terminal position ranking while preserving the lower full-hold RMS of the baseline arm. The grid offset was selected after examining mass estimates.
