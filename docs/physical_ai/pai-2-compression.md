@@ -11405,3 +11405,17 @@ We replayed an open descent and inward stroke at each nominal barrel centre in t
 All 36 descents cleared in both meshes. Source widths were within 0.00005 mm of 38 mm. Export widths ranged from 37.949 to 38.788 mm. Seven exported midpoints exceeded an illustrative ±0.1 mm offset, compared with zero source midpoints. At bushing-1-2 the export supports were −18.96992 and +19.33814 mm. Independent linear optimization over triangle barycentric coordinates confirmed the +0.18411 mm midpoint. The implied 36.82 ms difference assumes each finger travels independently against a fixed target. Contact forces, part motion and grasp success remain unknown.
 
 A synthetic 0.5 mm shift produces a 100 ms gap. A high obstacle touching an open finger blocks descent, while the same obstacle above the closed workspace and between the open fingers leaves closure unchanged. [Per-target results and hashes](workcell-web-400-jaw-closure.json) reproduce with `python -m scripts.workcell_jaw_closure /path/to/workcell_glb.low.glb`. This offline comparison reuses job 400. No new service run or report.
+
+### Grasp orientation and finger depth
+
+We repeated the jaw calculation at four closing angles measured from +X toward +Z, using finger depths of 6, 12 and 24 mm. All 432 poses per scene had opposing surfaces and unobstructed descent. The source maximum absolute midpoint offset was 0.000025 mm. In job 400, **19 of 36** bushings exceeded the illustrative 0.1 mm allowance in at least one orientation. Each also had a sampled orientation within the allowance. Across the three depths the counts above the allowance were identical at each angle.
+
+| Closing angle | 0° | 45° | 90° | 135° |
+|---|---:|---:|---:|---:|
+| Job 400 above allowance, out of 36 | 7 | 5 | 5 | 10 |
+
+For bushing-2-7, the midpoint shifted from −0.0430 mm at 0° to +0.2817 mm at 45°. An independent linear program over clipped triangle coordinates at 45° and 6 mm depth gave supports of −18.95364 and +19.51700 mm. A planner screening the exported geometry could reject one approach to this circular part while retaining another. No grasp was physically attempted.
+
+The existing isolated job 415 covers bushing-3-0 only. Its maximum offset was 0.0181 mm versus 0.0805 mm for the same part in job 400. Both passed all twelve poses. This control cannot establish the isolated outcome for bushing-2-7. Automatic reduction retained different triangle counts.
+
+[Signed offsets and hashes](workcell-web-400-jaw-angles.json) reproduce with `python -m scripts.workcell_jaw_angles /path/to/workcell_glb.low.glb /path/to/bushing-3-0_glb.low.glb`. The script checks every original 0° result at 12 mm depth before returning the comparison.

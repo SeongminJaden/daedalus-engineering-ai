@@ -15708,3 +15708,11 @@ WEB guide and changelog reviewed. Optimizer 2.0.16 remained visible. All 15 repo
 19 focused tests passed. Both replay archives and the jaw measurements reproduced byte for byte. Generated site check passed.
 
 [ICRA 2027 workshop organizer schedule](https://2027.ieee-icra.org/contribute/call-for-workshop-and-tutorial/) lists 31 January 2027 for workshop acceptance notifications. No confirmed Daedalus-specific author deadline found as of 18 December. Check for individual calls after selection, particularly design and control co-optimization, cross-embodiment policy transfer and simulation validation. The late-breaking results page still describes 2025.
+
+### Integration sensitivity and grasp orientation
+
+2026-12-18 KST. [RK4 replay](embodiment.md#integration-sensitivity-at-48-hz) gave 2.7234 and 2.7660 mm RMS at 48 Hz with two integration steps per hold. Doubling the resolution changed each estimate by less than 3.3 µm. Next, compare 48 and 96 Hz with a fixed 192 Hz RK4 plant and common observation times. Separate controller sampling effects from integration and scoring frequency.
+
+WEB guide and changelog reviewed. Optimizer 2.0.16, 15 New reports without replies, latest job 619 and 231 credits. The guide still shows conflicting January and February cutoff dates. Retain January 30 KST. No new upload or report. [Jaw orientation](pai-2-compression.md#grasp-orientation-and-finger-depth) changed the screening decision for 19 of 36 bushings. Independent optimization confirmed the largest midpoint offset of 0.28168 mm. Reused isolated job 415 as a matched control for bushing-3-0. Next, test whether one rigid recentering per part explains the directional offsets before attributing the effect to shape distortion.
+
+22 focused tests passed. Both new archives reproduced byte for byte. Generated site check passed.

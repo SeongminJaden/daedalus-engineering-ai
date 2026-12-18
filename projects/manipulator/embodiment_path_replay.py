@@ -22,7 +22,21 @@ def errors(arm, actual, command, reference):
     return result
 
 
-def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None):
+def rk4_step(q, v, h, initial_acceleration, acceleration):
+    """Advance q'=v and v'=acceleration(q,v) under the supplied held input."""
+    k1 = initial_acceleration
+    v2 = v + h*k1/2
+    k2 = acceleration(q + h*v/2, v2)
+    v3 = v + h*k2/2
+    k3 = acceleration(q + h*v2/2, v3)
+    v4 = v + h*k3
+    k4 = acceleration(q + h*v3, v4)
+    return q + h*(v + 2*v2 + 2*v3 + v4)/6, v + h*(k1 + 2*k2 + 2*k3 + k4)/6
+
+
+def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration"):
+    if integrator not in ("constant_acceleration", "rk4"):
+        raise ValueError("Unsupported integration method")
     count = 1 if plant_substeps is None else plant_substeps
     if type(count) is not int or count < 1:
         raise ValueError("plant_substeps must be a positive integer")
@@ -41,7 +55,7 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None):
     history = [errors(arm, q, positions[0], reference[0])]
     status = "completed"
     stopped_joints = []
-    def plant_terms():
+    def plant_terms(q, v):
         extra_m, g, c = point_terms(arm,q,v,.5,COM)
         return (mass_matrix(arm,q,2700.) + extra_m,
                 inverse_dynamics(arm,q,v,np.zeros(6),2700.) + g + c)
@@ -51,7 +65,7 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None):
     plant_steps = 0
     for i in range(steps):
         goal,goal_v,goal_a = commands[i*count]
-        inertia, bias = plant_terms()
+        inertia, bias = plant_terms(q, v)
         requested = inertia @ (goal_a + 36*(goal-q) + 12*(goal_v-v)) + bias
         applied = np.clip(requested,-limits,limits)
         clipped = requested != applied
@@ -61,10 +75,16 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None):
         peak_requested = np.maximum(peak_requested, np.abs(requested))
         for substep in range(count):
             if substep:
-                inertia, bias = plant_terms()
+                inertia, bias = plant_terms(q, v)
             accel = np.linalg.solve(inertia, applied-bias)
-            q += plant_dt*v + .5*plant_dt**2*accel
-            v += plant_dt*accel
+            if integrator == "rk4":
+                def acceleration(stage_q, stage_v):
+                    stage_m, stage_bias = plant_terms(stage_q, stage_v)
+                    return np.linalg.solve(stage_m, applied-stage_bias)
+                q, v = rk4_step(q, v, plant_dt, accel, acceleration)
+            else:
+                q += plant_dt*v + .5*plant_dt**2*accel
+                v += plant_dt*accel
             plant_steps += 1
             if not arm.within_limits(q,tol=0.):
                 status = "sampled_joint_travel_violation"

@@ -34,3 +34,19 @@ def test_world_coordinates():
     rows = measure((faces(.5)+[400, 0, -550])/1000)
     assert rows["bushing-1-2"]["midpoint_mm"] == .5
     assert sum(row["status"] == "opposed" for row in rows.values()) == 1
+
+
+def test_rotation_and_depth():
+    from scripts.workcell_jaw_angles import sweep
+
+    points = np.vstack((faces(.5), faces(.25)[:, :, [2, 1, 0]]))
+    rows = sweep((points+[800, 0, -550])/1000, isolated=True)
+    assert set(rows) == {"bushing-3-0"}
+    assert rows["bushing-3-0"]["0deg_12mm"] == .5
+    assert rows["bushing-3-0"]["90deg_12mm"] == .25
+    extra = np.array([[[21, 771, 5], [21, 775, 5], [21, 771, 7]]])
+    surface = np.vstack((faces(), extra))
+    assert closure(surface, depth=6)["midpoint_mm"] == 0
+    assert closure(surface, depth=12)["midpoint_mm"] == 1
+    with pytest.raises(ValueError):
+        closure(surface, depth=0)

@@ -446,3 +446,16 @@ The [substep study](embodiment-substeps-v1.json) keeps all 96 control updates on
 Both arms completed all 10 N·m trials. The single-step model keeps acceleration constant between feedback samples. Under held torque, acceleration can change as the arm moves. The difference between two and four steps still exceeds the difference between designs. A design ranking based on these errors would be premature. At 2 N·m the shoulder clips immediately. We retain the first observed travel violation even when the final control interval is incomplete.
 
 Reproduce with `python -m projects.manipulator.embodiment_substeps`. These simulations use the same rigid model for control and plant dynamics. Friction, contact and hardware latency remain unmeasured.
+
+### Integration sensitivity at 48 Hz
+
+We integrated the same loaded transfer with fourth-order Runge–Kutta (RK4). Torque remains fixed during each control interval. Every stage evaluates the rigid-body dynamics at its own position and velocity. All four trials completed without torque clipping at 10 N·m per joint.
+
+| Design | One RK4 step per hold, RMS (mm) | Two RK4 steps per hold, RMS (mm) | Change in RMS magnitude (µm) |
+|---|---:|---:|---:|
+| Shorter | 2.726642 | 2.723402 | 3.240 |
+| Reference | 2.769235 | 2.766035 | 3.200 |
+
+The four-step constant-acceleration estimates fell below the two-step RK4 estimates by 0.669 and 0.677 mm, respectively. The 42.6 µm difference between designs exceeds the change between these RK4 resolutions on this path. The comparison covers one payload, one path and one controller. It provides no estimate of physical repeatability.
+
+Run `python -m projects.manipulator.embodiment_convergence` for the [paired comparison](embodiment-convergence-v1.json). An adaptive DOP853 regression checks the first loaded hold independently. Subsequent holds use the simulated state from each method for feedback, so their commanded torques can differ.

@@ -10,12 +10,14 @@ from scripts.measure_bin_rim_sweep import clip
 from scripts.workcell_stereo import ROOT, scene
 
 
-def closure(triangles):
+def closure(triangles, *, depth=12):
     """World mm relative to the commanded XZ centre. Vertical approach, then X stroke."""
+    if not np.isfinite(depth) or depth <= 0:
+        raise ValueError("Expected positive finite finger depth")
     supports = []
     for tri in triangles:
         p = tri
-        for axis, bound, sign in ((2, -6, 1), (2, 6, -1), (1, 766, 1),
+        for axis, bound, sign in ((2, -depth/2, 1), (2, depth/2, -1), (1, 766, 1),
                                   (0, -31, 1), (0, 31, -1)):
             p = clip(p, axis, bound, sign)
             if not len(p):

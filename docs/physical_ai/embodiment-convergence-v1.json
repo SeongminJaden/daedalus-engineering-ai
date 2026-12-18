@@ -1,0 +1,413 @@
+{
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "relative_to_rk4_two": [
+        {
+          "common_sampled_ends": 96,
+          "max_joint_difference_rad": 0.000856535489827337,
+          "method": "rk4",
+          "substeps": 1,
+          "tracking_rms_difference_m": 3.240068747288518e-06
+        },
+        {
+          "common_sampled_ends": 96,
+          "max_joint_difference_rad": 0.2725172313571218,
+          "method": "constant_acceleration",
+          "substeps": 1,
+          "tracking_rms_difference_m": -0.0025472570624565094
+        },
+        {
+          "common_sampled_ends": 96,
+          "max_joint_difference_rad": 0.1796940183343243,
+          "method": "constant_acceleration",
+          "substeps": 2,
+          "tracking_rms_difference_m": -0.0013536349048577443
+        },
+        {
+          "common_sampled_ends": 96,
+          "max_joint_difference_rad": 0.1081171819545596,
+          "method": "constant_acceleration",
+          "substeps": 4,
+          "tracking_rms_difference_m": -0.0006693981630749983
+        }
+      ],
+      "rk4_runs": [
+        {
+          "clip_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dt_s": 0.020833333333333332,
+          "elapsed_s": 2.0,
+          "errors": {
+            "interpolation": {
+              "final_position_m": 7.88106850030428e-17,
+              "peak_orientation_rad": 0.00017484753608332687,
+              "peak_position_m": 4.2632764799883805e-05,
+              "rms_position_m": 2.2582765913662247e-05
+            },
+            "total": {
+              "final_position_m": 0.0003187975956931992,
+              "peak_orientation_rad": 0.3202894508154025,
+              "peak_position_m": 0.004684527174132213,
+              "rms_position_m": 0.0027258775043296525
+            },
+            "tracking": {
+              "final_position_m": 0.00031879759569326897,
+              "peak_orientation_rad": 0.3202599443542658,
+              "peak_position_m": 0.004660897422784229,
+              "rms_position_m": 0.0027266424595902834
+            }
+          },
+          "evaluated_plant_steps": 96,
+          "evaluated_steps": 96,
+          "final_q_rad": [
+            0.24634827655885158,
+            -0.7509939644395942,
+            1.6822168253148415,
+            -0.6582510579908515,
+            -0.7671318129844321,
+            0.6199632056075699
+          ],
+          "final_qd_rad_s": [
+            0.0074179614935873115,
+            0.000798318746308872,
+            -0.0061468147517903075,
+            -0.08233764637114643,
+            -0.02045914082239694,
+            -0.3351485687480873
+          ],
+          "first_clip_s": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "limits_nm": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0
+          ],
+          "peak_requested_nm": [
+            0.06630279009742125,
+            4.998523936100182,
+            2.691215699880482,
+            0.30691738371383803,
+            1.1938082885984123,
+            0.03994107271520061
+          ],
+          "plant_dt_s": 0.020833333333333332,
+          "plant_substeps_per_update": 1,
+          "scheduled_steps": 96,
+          "status": "completed",
+          "stop_joints": []
+        },
+        {
+          "clip_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dt_s": 0.020833333333333332,
+          "elapsed_s": 2.0,
+          "errors": {
+            "interpolation": {
+              "final_position_m": 7.88106850030428e-17,
+              "peak_orientation_rad": 0.00017484753608332687,
+              "peak_position_m": 4.2632764799883805e-05,
+              "rms_position_m": 2.2582765913662247e-05
+            },
+            "total": {
+              "final_position_m": 0.00031547974153760315,
+              "peak_orientation_rad": 0.31940001377779165,
+              "peak_position_m": 0.004672780417290974,
+              "rms_position_m": 0.002722633797578348
+            },
+            "tracking": {
+              "final_position_m": 0.00031547974153767357,
+              "peak_orientation_rad": 0.3193705188132477,
+              "peak_position_m": 0.004648820218180048,
+              "rms_position_m": 0.002723402390842995
+            }
+          },
+          "evaluated_plant_steps": 192,
+          "evaluated_steps": 96,
+          "final_q_rad": [
+            0.2463495733205202,
+            -0.7509921882875673,
+            1.682218149990217,
+            -0.6583022039200214,
+            -0.7671678690807218,
+            0.6194638491590628
+          ],
+          "final_qd_rad_s": [
+            0.007413143876057831,
+            0.0007959816739084481,
+            -0.006146557946259279,
+            -0.08229440248915018,
+            -0.0204241375190892,
+            -0.3348192333197483
+          ],
+          "first_clip_s": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "limits_nm": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0
+          ],
+          "peak_requested_nm": [
+            0.06630535625281225,
+            4.9985238594277615,
+            2.691215622157853,
+            0.30692091118209947,
+            1.1938180735283421,
+            0.03985489216962504
+          ],
+          "plant_dt_s": 0.010416666666666666,
+          "plant_substeps_per_update": 2,
+          "scheduled_steps": 96,
+          "status": "completed",
+          "stop_joints": []
+        }
+      ],
+      "role": "candidate"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "relative_to_rk4_two": [
+        {
+          "common_sampled_ends": 96,
+          "max_joint_difference_rad": 0.0008452105119298725,
+          "method": "rk4",
+          "substeps": 1,
+          "tracking_rms_difference_m": 3.199742152327611e-06
+        },
+        {
+          "common_sampled_ends": 96,
+          "max_joint_difference_rad": 0.2744020244209057,
+          "method": "constant_acceleration",
+          "substeps": 1,
+          "tracking_rms_difference_m": -0.0025894159991115898
+        },
+        {
+          "common_sampled_ends": 96,
+          "max_joint_difference_rad": 0.18067097850738983,
+          "method": "constant_acceleration",
+          "substeps": 2,
+          "tracking_rms_difference_m": -0.0013719005470364527
+        },
+        {
+          "common_sampled_ends": 96,
+          "max_joint_difference_rad": 0.10852704750880787,
+          "method": "constant_acceleration",
+          "substeps": 4,
+          "tracking_rms_difference_m": -0.0006766853769351743
+        }
+      ],
+      "rk4_runs": [
+        {
+          "clip_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dt_s": 0.020833333333333332,
+          "elapsed_s": 2.0,
+          "errors": {
+            "interpolation": {
+              "final_position_m": 8.355534721610419e-17,
+              "peak_orientation_rad": 0.00017538684109640482,
+              "peak_position_m": 4.26440533059998e-05,
+              "rms_position_m": 2.2580893445173768e-05
+            },
+            "total": {
+              "final_position_m": 0.000346040762526602,
+              "peak_orientation_rad": 0.3234369205833583,
+              "peak_position_m": 0.004708374041844304,
+              "rms_position_m": 0.0027683058950051967
+            },
+            "tracking": {
+              "final_position_m": 0.000346040762526602,
+              "peak_orientation_rad": 0.3234018116567839,
+              "peak_position_m": 0.004688823473884629,
+              "rms_position_m": 0.002769234589058178
+            }
+          },
+          "evaluated_plant_steps": 96,
+          "evaluated_steps": 96,
+          "final_q_rad": [
+            0.24627123047305846,
+            -0.8558689665734649,
+            1.7735794216516385,
+            -0.6667134792819825,
+            -0.7564438190509,
+            0.6305791178392178
+          ],
+          "final_qd_rad_s": [
+            0.0076148938344188285,
+            0.0007284045223491621,
+            -0.0052606227197905696,
+            -0.08341789469068092,
+            -0.02207523976273156,
+            -0.33449684684669884
+          ],
+          "first_clip_s": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "limits_nm": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0
+          ],
+          "peak_requested_nm": [
+            0.0663852638360157,
+            5.031886054961148,
+            2.861435322662698,
+            0.312289921663092,
+            1.19383736749383,
+            0.040275146281190645
+          ],
+          "plant_dt_s": 0.020833333333333332,
+          "plant_substeps_per_update": 1,
+          "scheduled_steps": 96,
+          "status": "completed",
+          "stop_joints": []
+        },
+        {
+          "clip_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "dt_s": 0.020833333333333332,
+          "elapsed_s": 2.0,
+          "errors": {
+            "interpolation": {
+              "final_position_m": 8.355534721610419e-17,
+              "peak_orientation_rad": 0.00017538684109640482,
+              "peak_position_m": 4.26440533059998e-05,
+              "rms_position_m": 2.2580893445173768e-05
+            },
+            "total": {
+              "final_position_m": 0.0003430696889750092,
+              "peak_orientation_rad": 0.3225586454231816,
+              "peak_position_m": 0.00469650731138685,
+              "rms_position_m": 0.0027651033590522876
+            },
+            "tracking": {
+              "final_position_m": 0.0003430696889750077,
+              "peak_orientation_rad": 0.3225235483827835,
+              "peak_position_m": 0.00467696272261554,
+              "rms_position_m": 0.0027660348469058503
+            }
+          },
+          "evaluated_plant_steps": 192,
+          "evaluated_steps": 96,
+          "final_q_rad": [
+            0.24627256350144092,
+            -0.8558672957498863,
+            1.77358042133118,
+            -0.6667624346467402,
+            -0.7564780349329017,
+            0.6301094729655015
+          ],
+          "final_qd_rad_s": [
+            0.007609931796444065,
+            0.00072586651317375,
+            -0.005260528032647385,
+            -0.08336583264407901,
+            -0.02203486632227272,
+            -0.3340886008707263
+          ],
+          "first_clip_s": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "limits_nm": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0
+          ],
+          "peak_requested_nm": [
+            0.06638760061543018,
+            5.031885984301504,
+            2.861435244098163,
+            0.3122937795077864,
+            1.1938470599256412,
+            0.04019003061006769
+          ],
+          "plant_dt_s": 0.010416666666666666,
+          "plant_substeps_per_update": 2,
+          "scheduled_steps": 96,
+          "status": "completed",
+          "stop_joints": []
+        }
+      ],
+      "role": "baseline"
+    }
+  ],
+  "control_hz": 48,
+  "duration_s": 2.0,
+  "limits_nm": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "model": "Rigid loaded plant, computed torque sampled at 48 Hz, clipped torque held at all RK4 stages.",
+  "path_sha256": "9fda116658a6f9e5672ddcf78a93d35c54c49393899069f409a51554492ed50b",
+  "payload_center_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "payload_kg": 0.5,
+  "prior_sha256": "c34958eb405d07529178bab1fc002669081bf7e9260c143ffbdbaf6318b6c28b",
+  "schema": "daedalus.held_torque_convergence.v1",
+  "scope": "Numerical agreement at controller ticks over the modeled path."
+}

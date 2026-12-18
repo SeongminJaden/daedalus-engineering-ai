@@ -89,3 +89,7 @@ The [closed-loop transfer](embodiment.md#closed-loop-loaded-transfer) compares t
 ### Held torque during transfer
 
 The [fixed-rate comparison](embodiment.md#fixed-controller-rate-and-held-torque) varies the plant time step while holding controller frequency at 48 Hz. The observed tracking error remains sensitive to integration resolution. Evaluate convergence before attributing a tracking advantage to forearm length.
+
+### Integration sensitivity
+
+The [48 Hz comparison](embodiment.md#integration-sensitivity-at-48-hz) reduced the change in tracking RMS between successive RK4 resolutions to at most 3.24 µm across two designs. Keep the integration step and observation times matched when varying controller frequency.
