@@ -1,0 +1,245 @@
+{
+  "checks": [
+    {
+      "estimate_change_kg": 0.0007103041660440068,
+      "matched_raw_history_sha256": "222269edd1bb3c93f8077f26dbf4b2746f71034eb410ec28a086df786c78dc79",
+      "phase_minus_zero": {
+        "rigid_command_tracking_rms_m": -5.005122675130931e-05,
+        "terminal_angle_rad": 0.0007286497901873249,
+        "terminal_position_norm_m": -0.0002552406733895172,
+        "transfer_orientation_rms_rad": -6.003224112838268e-05,
+        "transfer_position_rms_m": -5.0031809702200114e-05
+      },
+      "role": "baseline",
+      "task_id": "panel_rows-01"
+    },
+    {
+      "estimate_change_kg": 0.000366632534172906,
+      "matched_raw_history_sha256": "9df32d770d0f1c99e3b06fa8c3f4d53437bc8f9b6ce6a6f0df57b50d47dee530",
+      "phase_minus_zero": {
+        "rigid_command_tracking_rms_m": -2.5129903596500178e-05,
+        "terminal_angle_rad": 0.0004993213467139501,
+        "terminal_position_norm_m": -0.0001314958245773865,
+        "transfer_orientation_rms_rad": -3.4937952358982116e-05,
+        "transfer_position_rms_m": -2.512251838693476e-05
+      },
+      "role": "candidate",
+      "task_id": "panel_rows-01"
+    },
+    {
+      "estimate_change_kg": 0.0006919631086692579,
+      "matched_raw_history_sha256": "7a7e756db81571a54c55d738c7f7ae2d26a29db5fa66696010b5793be9c09b75",
+      "phase_minus_zero": {
+        "rigid_command_tracking_rms_m": -4.640136879501683e-05,
+        "terminal_angle_rad": 0.0008517465252597088,
+        "terminal_position_norm_m": -0.0002388230973158118,
+        "transfer_orientation_rms_rad": -8.883993772358656e-05,
+        "transfer_position_rms_m": -4.6388695740081504e-05
+      },
+      "role": "candidate",
+      "task_id": "panel_rows-02"
+    },
+    {
+      "estimate_change_kg": 0.0016191254657380583,
+      "matched_raw_history_sha256": "39c96ffd27cafe17d3bd4124e108c025d5a859deeec2b27351b6da8139246f32",
+      "phase_minus_zero": {
+        "rigid_command_tracking_rms_m": -0.00011491038062340884,
+        "terminal_angle_rad": -0.00014045048589655246,
+        "terminal_position_norm_m": -0.0005658151880758619,
+        "transfer_orientation_rms_rad": -0.00019464842292919032,
+        "transfer_position_rms_m": -0.00011487102391407114
+      },
+      "role": "baseline",
+      "task_id": "panel_rows-02"
+    }
+  ],
+  "first_station_sha256": "071cdc2e88335ab418e9f343cc9e1a320ef75b9b2b35720e298034f48e7167df",
+  "rankings": [
+    {
+      "baseline_minus_candidate": {
+        "orientation_rms_rad": 0.0021437471084848336,
+        "position_rms_m": 3.9977123549719135e-05,
+        "terminal_angle_rad": 0.0002679534915384792,
+        "terminal_position_m": 0.00011774465833047252
+      },
+      "lower_error": {
+        "orientation_rms_rad": "candidate",
+        "position_rms_m": "candidate",
+        "terminal_angle_rad": "candidate",
+        "terminal_position_m": "candidate"
+      },
+      "status": "evaluated",
+      "task_id": "panel_rows-01",
+      "velocity_phase": 0.0
+    },
+    {
+      "baseline_minus_candidate": {
+        "orientation_rms_rad": 0.002118652819715433,
+        "position_rms_m": 1.5067832234453779e-05,
+        "terminal_angle_rad": 0.000497281935011854,
+        "terminal_position_m": -6.000190481658235e-06
+      },
+      "lower_error": {
+        "orientation_rms_rad": "candidate",
+        "position_rms_m": "candidate",
+        "terminal_angle_rad": "candidate",
+        "terminal_position_m": "baseline"
+      },
+      "status": "evaluated",
+      "task_id": "panel_rows-01",
+      "velocity_phase": 0.5
+    },
+    {
+      "baseline_minus_candidate": {
+        "orientation_rms_rad": 0.0012833888825795753,
+        "position_rms_m": 7.532491428004391e-05,
+        "terminal_angle_rad": 0.0015347759402896627,
+        "terminal_position_m": 0.00031665154349814356
+      },
+      "lower_error": {
+        "orientation_rms_rad": "candidate",
+        "position_rms_m": "candidate",
+        "terminal_angle_rad": "candidate",
+        "terminal_position_m": "candidate"
+      },
+      "status": "evaluated",
+      "task_id": "panel_rows-02",
+      "velocity_phase": 0.0
+    },
+    {
+      "baseline_minus_candidate": {
+        "orientation_rms_rad": 0.0011775803973739715,
+        "position_rms_m": 6.842586106054274e-06,
+        "terminal_angle_rad": 0.0005425789291334015,
+        "terminal_position_m": -1.03405472619065e-05
+      },
+      "lower_error": {
+        "orientation_rms_rad": "candidate",
+        "position_rms_m": "candidate",
+        "terminal_angle_rad": "candidate",
+        "terminal_position_m": "baseline"
+      },
+      "status": "evaluated",
+      "task_id": "panel_rows-02",
+      "velocity_phase": 0.5
+    }
+  ],
+  "schema": "daedalus.fixture_phase_matrix.v1",
+  "scope": "Only two newly simulated baseline transfers. Other six outcomes frozen. Lower observed terminal or RMS error at matched phase and task. No pooled score, continuous trajectory guarantee, hold, or reserved evaluation.",
+  "second_baseline": {
+    "half": {
+      "at_2s": {
+        "angle_rad": 0.003110817010015243,
+        "position_base_m": [
+          1.54471269872003e-05,
+          -1.768906765001188e-05,
+          8.491954979579497e-05
+        ],
+        "position_norm_m": 8.810701892588292e-05,
+        "rotation_vector_base_rad": [
+          -0.0018678680112687888,
+          -0.0017877854123275704,
+          0.0017297615100781078
+        ],
+        "tick": 96,
+        "time_s": 2.0
+      },
+      "clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "fit": {
+        "first_sample_s": 0.0,
+        "intervals": 48,
+        "last_sample_s": 0.5,
+        "mass_kg": 0.5502196342034553,
+        "raw_history_sha256": "39c96ffd27cafe17d3bd4124e108c025d5a859deeec2b27351b6da8139246f32",
+        "residual_rms_nm": 0.04941806515326225,
+        "rms_sensitivity_nm_per_kg": 2.0665489007750764,
+        "status": "interior",
+        "unbounded_estimate_kg": 0.5502196342034553,
+        "update_index": 49,
+        "update_s": 0.5104166666666666
+      },
+      "mode": "task_jacobian",
+      "peak_requested_nm": [
+        0.022648050647625248,
+        4.62080684467999,
+        2.6813895509571712,
+        0.3914865573203259,
+        1.3677968533139815,
+        0.02261430116922609
+      ],
+      "rigid_command_tracking_rms_m": 0.008184299166168519,
+      "status": "completed",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179",
+      "transfer_orientation_rms_rad": 0.061523093745152434,
+      "transfer_position_rms_m": 0.008182957633588148,
+      "transfer_samples": 97,
+      "updates": 192
+    },
+    "zero": {
+      "at_2s": {
+        "angle_rad": 0.0032512674959117955,
+        "position_base_m": [
+          -6.116780099030272e-05,
+          -0.0006500438736230796,
+          3.6272790038059666e-05
+        ],
+        "position_norm_m": 0.0006539222070017448,
+        "rotation_vector_base_rad": [
+          0.0007347626320088187,
+          -0.0016606609843829306,
+          -0.002696862862572798
+        ],
+        "tick": 96,
+        "time_s": 2.0
+      },
+      "clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "fit": {
+        "first_sample_s": 0.0,
+        "intervals": 48,
+        "last_sample_s": 0.5,
+        "mass_kg": 0.5486005087377173,
+        "raw_history_sha256": "39c96ffd27cafe17d3bd4124e108c025d5a859deeec2b27351b6da8139246f32",
+        "residual_rms_nm": 0.05854746495715485,
+        "rms_sensitivity_nm_per_kg": 2.070645689352095,
+        "status": "interior",
+        "unbounded_estimate_kg": 0.5486005087377173,
+        "update_index": 49,
+        "update_s": 0.5104166666666666
+      },
+      "mode": "task_jacobian",
+      "peak_requested_nm": [
+        0.022535776993205102,
+        4.6208533745047635,
+        2.6754450741118476,
+        0.3914865573203259,
+        1.363980972016575,
+        0.022906986762803287
+      ],
+      "rigid_command_tracking_rms_m": 0.008299209546791928,
+      "status": "completed",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179",
+      "transfer_orientation_rms_rad": 0.061717742168081624,
+      "transfer_position_rms_m": 0.00829782865750222,
+      "transfer_samples": 97,
+      "updates": 192
+    }
+  },
+  "second_candidate_sha256": "db541a178f457437986f261debf791d6f8020c3662eed5aef26ac75ab01c92d7",
+  "split": "development"
+}

@@ -245,3 +245,5 @@ The [velocity quantization comparison](embodiment.md#velocity-quantization-origi
 [Both arms](embodiment.md#paired-arm-comparison-across-encoder-origins) completed the two-second development transfer under both velocity grid origins without torque clipping. Terminal position ranking reversed while angular ranking remained stable. No hold evaluation was performed.
 
 The [second development transfer](embodiment.md#second-development-transfer) completed 192 updates at each velocity origin without torque clipping. The half-step origin reduced terminal translation error by 0.239 mm and increased orientation error by 0.852 mrad. A single endpoint below 0.1 mm does not establish sustained accuracy.
+
+The [two-row design comparison](embodiment.md#design-ranking-across-two-transfers) retained the terminal position ranking reversal on both paths. Raw histories matched across estimator origins within each arm and task. Neither new baseline transfer clipped torque. A hold test is needed to determine whether the terminal differences persist.

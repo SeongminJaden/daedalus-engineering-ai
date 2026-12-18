@@ -1210,3 +1210,16 @@ Run `python -m projects.manipulator.embodiment_fixture_second_phase` for the [se
 | 0.005 | 0.550085 | 8.176 | 0.098 | 2.568 |
 
 The half-step shift reduced terminal position error and increased terminal angular error on both candidate paths. The second estimate slightly exceeded the simulated mass. These two development transfers share the same arm and control model. Neither evaluates terminal hold.
+
+### Design ranking across two transfers
+
+Run `python -m projects.manipulator.embodiment_fixture_phase_matrix` to complete the [paired comparison](embodiment-fixture-phase-matrix-v1.json). The two new baseline trials on row 02 use the same update schedule as the six archived transfers. Each entry below subtracts candidate error from baseline error. Positive values favour the candidate.
+
+| Row | Velocity phase (steps) | Position RMS difference (µm) | Terminal position difference (µm) | Terminal angle difference (mrad) |
+| --- | ---: | ---: | ---: | ---: |
+| 01 | 0 | 39.98 | 117.74 | 0.268 |
+| 01 | 0.5 | 15.07 | −6.00 | 0.497 |
+| 02 | 0 | 75.32 | 316.65 | 1.535 |
+| 02 | 0.5 | 6.84 | −10.34 | 0.543 |
+
+The candidate had lower position RMS, orientation RMS and terminal angle error in every comparison. Terminal position favoured the candidate at zero phase and the baseline at half phase on both paths. The baseline on row 02 was the only arm and path combination where the half-step shift reduced both terminal errors. These paired rigid simulations do not establish sustained accuracy or a hardware ranking.

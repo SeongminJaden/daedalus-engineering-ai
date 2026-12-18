@@ -12073,3 +12073,17 @@ The [datum experiment](workcell-datum-v1.json) adds a common 30 µm observation 
 | Job 400 | −30 µm | 7 | 2 | 7 |
 
 The fixed reference recovered the original signed gap of every command on both geometries. On the export, this reduced the number of clear commands because the imposed bias had incidentally cancelled some local errors. A moving reference removed real tray motion as well as sensor bias. Clearance counts alone cannot validate calibration.
+
+### Planar frame calibration
+
+[Transform the observed centres](workcell-frame-v1.json) by a planar rotation and a translation of (+30, −20) µm. Estimate the inverse rigid transform from two fixed markers 600 mm apart. Withhold a third marker to measure the remaining error. The collision frame stays fixed.
+
+At either sign of 0.25 mrad, translation correction alone left every source command blocked. Two exact markers restored all 40 original source gaps and the two clear commands on job 400. The table perturbs only the second marker along Z at +0.25 mrad.
+
+| Marker perturbation (µm) | Largest fit residual (µm) | Independent residual (µm) | Largest export gap change (µm) | Source commands clear |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 | 40 |
+| 5 | 0.00064 | 4.17 | 8.66 | 40 |
+| 30 | 0.00412 | 25.00 | 52.17 | 10 |
+
+The fitted markers barely changed their separation under transverse perturbation. The inferred angle changed enough to reverse 30 source clearances. An independent marker revealed the error. This synthetic planar model excludes image projection and lens distortion.

@@ -1,0 +1,349 @@
+{
+  "schema": "daedalus.workcell_frame.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "translation_xz_um": [
+    30,
+    -20
+  ],
+  "fixed_datums_xz_m": [
+    [
+      -0.1,
+      -0.5
+    ],
+    [
+      0.5,
+      -0.5
+    ],
+    [
+      0.2,
+      -0.1
+    ]
+  ],
+  "cases": [
+    {
+      "angle_mrad": 0.0,
+      "second_datum_z_error_um": 0.0,
+      "source": {
+        "third_datum_error_um": 3.925231146709438e-11,
+        "fit_marker_error_um": 2.7755575615628914e-11,
+        "methods": {
+          "original": {
+            "clear": 40,
+            "minimum_um": 16.9497060173128,
+            "max_gap_change_um": 0.0,
+            "sign_changes": 0
+          },
+          "uncorrected": {
+            "clear": 0,
+            "minimum_um": -19.06603091163944,
+            "max_gap_change_um": 36.03008424392026,
+            "sign_changes": 40
+          },
+          "translation_only": {
+            "clear": 40,
+            "minimum_um": 16.9497060173128,
+            "max_gap_change_um": 6.938449814697378e-12,
+            "sign_changes": 0
+          },
+          "two_point": {
+            "clear": 40,
+            "minimum_um": 16.9497060173128,
+            "max_gap_change_um": 1.3880452343073557e-11,
+            "sign_changes": 0
+          }
+        }
+      },
+      "visual": {
+        "third_datum_error_um": 3.925231146709438e-11,
+        "fit_marker_error_um": 2.7755575615628914e-11,
+        "methods": {
+          "original": {
+            "clear": 2,
+            "minimum_um": -41.6804731002314,
+            "max_gap_change_um": 0.0,
+            "sign_changes": 0
+          },
+          "uncorrected": {
+            "clear": 5,
+            "minimum_um": -66.08934131975899,
+            "max_gap_change_um": 36.04556436376944,
+            "sign_changes": 7
+          },
+          "translation_only": {
+            "clear": 2,
+            "minimum_um": -41.6804731002314,
+            "max_gap_change_um": 1.0234657565888483e-10,
+            "sign_changes": 0
+          },
+          "two_point": {
+            "clear": 2,
+            "minimum_um": -41.6804731002314,
+            "max_gap_change_um": 1.9254997596362955e-10,
+            "sign_changes": 0
+          }
+        }
+      }
+    },
+    {
+      "angle_mrad": -0.25,
+      "second_datum_z_error_um": 0.0,
+      "source": {
+        "third_datum_error_um": 2.7755575615628914e-11,
+        "fit_marker_error_um": 2.7755575615628914e-11,
+        "methods": {
+          "original": {
+            "clear": 40,
+            "minimum_um": 16.9497060173128,
+            "max_gap_change_um": 0.0,
+            "sign_changes": 0
+          },
+          "uncorrected": {
+            "clear": 0,
+            "minimum_um": -266.97563979417515,
+            "max_gap_change_um": 283.9337224564247,
+            "sign_changes": 40
+          },
+          "translation_only": {
+            "clear": 0,
+            "minimum_um": -244.73453118651483,
+            "max_gap_change_um": 261.6926138487643,
+            "sign_changes": 40
+          },
+          "two_point": {
+            "clear": 40,
+            "minimum_um": 16.9497060173128,
+            "max_gap_change_um": 2.2031088064977666e-10,
+            "sign_changes": 0
+          }
+        }
+      },
+      "visual": {
+        "third_datum_error_um": 2.7755575615628914e-11,
+        "fit_marker_error_um": 2.7755575615628914e-11,
+        "methods": {
+          "original": {
+            "clear": 2,
+            "minimum_um": -41.6804731002314,
+            "max_gap_change_um": 0.0,
+            "sign_changes": 0
+          },
+          "uncorrected": {
+            "clear": 0,
+            "minimum_um": -314.6451659318105,
+            "max_gap_change_um": 281.8226578426858,
+            "sign_changes": 2
+          },
+          "translation_only": {
+            "clear": 0,
+            "minimum_um": -285.66743183013574,
+            "max_gap_change_um": 261.4120213226996,
+            "sign_changes": 2
+          },
+          "two_point": {
+            "clear": 2,
+            "minimum_um": -41.68047310027651,
+            "max_gap_change_um": 2.480646799085662e-10,
+            "sign_changes": 0
+          }
+        }
+      }
+    },
+    {
+      "angle_mrad": 0.25,
+      "second_datum_z_error_um": 0.0,
+      "source": {
+        "third_datum_error_um": 2.7755575615628914e-11,
+        "fit_marker_error_um": 2.7755575615628914e-11,
+        "methods": {
+          "original": {
+            "clear": 40,
+            "minimum_um": 16.9497060173128,
+            "max_gap_change_um": 0.0,
+            "sign_changes": 0
+          },
+          "uncorrected": {
+            "clear": 0,
+            "minimum_um": -266.63980636994734,
+            "max_gap_change_um": 283.59788903217776,
+            "sign_changes": 40
+          },
+          "translation_only": {
+            "clear": 0,
+            "minimum_um": -244.7568619215034,
+            "max_gap_change_um": 261.71494458297923,
+            "sign_changes": 40
+          },
+          "two_point": {
+            "clear": 40,
+            "minimum_um": 16.9497060173128,
+            "max_gap_change_um": 2.0816415258195775e-10,
+            "sign_changes": 0
+          }
+        }
+      },
+      "visual": {
+        "third_datum_error_um": 2.7755575615628914e-11,
+        "fit_marker_error_um": 2.7755575615628914e-11,
+        "methods": {
+          "original": {
+            "clear": 2,
+            "minimum_um": -41.6804731002314,
+            "max_gap_change_um": 0.0,
+            "sign_changes": 0
+          },
+          "uncorrected": {
+            "clear": 0,
+            "minimum_um": -279.30942225385354,
+            "max_gap_change_um": 240.6282757105426,
+            "sign_changes": 2
+          },
+          "translation_only": {
+            "clear": 0,
+            "minimum_um": -235.16573573617063,
+            "max_gap_change_um": 201.195596898145,
+            "sign_changes": 2
+          },
+          "two_point": {
+            "clear": 2,
+            "minimum_um": -41.6804731002314,
+            "max_gap_change_um": 7.980105465321685e-11,
+            "sign_changes": 0
+          }
+        }
+      }
+    },
+    {
+      "angle_mrad": 0.25,
+      "second_datum_z_error_um": 5.0,
+      "source": {
+        "third_datum_error_um": 4.166158213360116,
+        "fit_marker_error_um": 0.0006354166359745506,
+        "methods": {
+          "original": {
+            "clear": 40,
+            "minimum_um": 16.9497060173128,
+            "max_gap_change_um": 0.0,
+            "sign_changes": 0
+          },
+          "uncorrected": {
+            "clear": 0,
+            "minimum_um": -266.63980636994734,
+            "max_gap_change_um": 283.59788903217776,
+            "sign_changes": 40
+          },
+          "translation_only": {
+            "clear": 0,
+            "minimum_um": -244.7568619215034,
+            "max_gap_change_um": 261.71494458297923,
+            "sign_changes": 40
+          },
+          "two_point": {
+            "clear": 40,
+            "minimum_um": 8.258745168920195,
+            "max_gap_change_um": 8.699337493329322,
+            "sign_changes": 0
+          }
+        }
+      },
+      "visual": {
+        "third_datum_error_um": 4.166158213360116,
+        "fit_marker_error_um": 0.0006354166359745506,
+        "methods": {
+          "original": {
+            "clear": 2,
+            "minimum_um": -41.6804731002314,
+            "max_gap_change_um": 0.0,
+            "sign_changes": 0
+          },
+          "uncorrected": {
+            "clear": 0,
+            "minimum_um": -279.30942225385354,
+            "max_gap_change_um": 240.6282757105426,
+            "sign_changes": 2
+          },
+          "translation_only": {
+            "clear": 0,
+            "minimum_um": -235.16573573617063,
+            "max_gap_change_um": 201.195596898145,
+            "sign_changes": 2
+          },
+          "two_point": {
+            "clear": 2,
+            "minimum_um": -40.3546526497444,
+            "max_gap_change_um": 8.656324436823876,
+            "sign_changes": 0
+          }
+        }
+      }
+    },
+    {
+      "angle_mrad": 0.25,
+      "second_datum_z_error_um": 30.0,
+      "source": {
+        "third_datum_error_um": 24.99669906725479,
+        "fit_marker_error_um": 0.004124999924970396,
+        "methods": {
+          "original": {
+            "clear": 40,
+            "minimum_um": 16.9497060173128,
+            "max_gap_change_um": 0.0,
+            "sign_changes": 0
+          },
+          "uncorrected": {
+            "clear": 0,
+            "minimum_um": -266.63980636994734,
+            "max_gap_change_um": 283.59788903217776,
+            "sign_changes": 40
+          },
+          "translation_only": {
+            "clear": 0,
+            "minimum_um": -244.7568619215034,
+            "max_gap_change_um": 261.71494458297923,
+            "sign_changes": 40
+          },
+          "two_point": {
+            "clear": 10,
+            "minimum_um": -35.3611899602934,
+            "max_gap_change_um": 52.31927262254292,
+            "sign_changes": 30
+          }
+        }
+      },
+      "visual": {
+        "third_datum_error_um": 24.99669906725479,
+        "fit_marker_error_um": 0.004124999924970396,
+        "methods": {
+          "original": {
+            "clear": 2,
+            "minimum_um": -41.6804731002314,
+            "max_gap_change_um": 0.0,
+            "sign_changes": 0
+          },
+          "uncorrected": {
+            "clear": 0,
+            "minimum_um": -279.30942225385354,
+            "max_gap_change_um": 240.6282757105426,
+            "sign_changes": 2
+          },
+          "translation_only": {
+            "clear": 0,
+            "minimum_um": -235.16573573617063,
+            "max_gap_change_um": 201.195596898145,
+            "sign_changes": 2
+          },
+          "two_point": {
+            "clear": 3,
+            "minimum_um": -79.67404543922537,
+            "max_gap_change_um": 52.16693021759151,
+            "sign_changes": 3
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Synthetic planar observation frame. The first two fixed markers define the inverse rigid transform. The third is withheld. Score 40 diagonal commands against unmoved bores. No camera intrinsics, lens distortion or physical calibration measurements."
+}

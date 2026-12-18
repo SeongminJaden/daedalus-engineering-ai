@@ -277,3 +277,5 @@ Run `python -m scripts.workcell_reference_disk docs/physical_ai/complex-workcell
 For a combined control run `python -m scripts.workcell_alarm_union docs/physical_ai/complex-workcell-001.glb --candidate`. At 5 µm reference uncertainty the original scene has 20 clear targets. Translating all observations together by 30 µm leaves 20 unresolved and zero certified clear. Report unresolved targets separately from successful checks.
 
 Run `python -m scripts.workcell_datum docs/physical_ai/complex-workcell-001.glb --candidate` for an offline translation control. All 40 commands recover their original gaps with an ideal fixed datum. Treating a tray-mounted datum as fixed blocks all 40 when the tray moves 30 µm. Check signed gaps against the same commands before and after injecting bias.
+
+Use `python -m scripts.workcell_frame docs/physical_ai/complex-workcell-001.glb --candidate` to test planar frame calibration offline. A 30 µm transverse error at the second marker leaves a fit residual below 0.005 µm. The third marker shows about 25 µm error. Exclude that check marker from fitting and retain all signed clearance changes.

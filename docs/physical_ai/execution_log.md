@@ -16078,3 +16078,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Row 02](embodiment.md#second-development-transfer) replicated the opposing changes in terminal translation and rotation observed on row 01. Next complete the two-arm comparison with both baseline phases on row 02. Report endpoint and path rankings across all four task and phase combinations. Keep reserved outcomes fixed.
 
 [Fixed datum correction](pai-2-compression.md#fixed-and-moving-calibration-references) recovered the unbiased gaps but reduced the archived WEB clear count from seven to two. A moving datum failed the offline tray drift control. Next test whether a fixed two-point calibration recovers both rotation and translation under an imposed camera frame error. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Design rankings and frame calibration — 2026-12-19 KST
+
+[All four paired conditions](embodiment.md#design-ranking-across-two-transfers) favoured the candidate for position and orientation RMS. Terminal position favoured the baseline at half phase. Next extend the candidate row 01 runs to a stationary hold without a second mass update, preserving the exact transfer endpoints and testing the declared position and speed dwell criteria. Label this as exploratory. Preserve reserved results.
+
+[Two-point calibration](pai-2-compression.md#planar-frame-calibration) restored source and archived WEB gaps under exact synthetic markers. A 30 µm transverse perturbation produced a fit residual below 0.005 µm yet changed export gaps by up to 52.17 µm. Next evaluate independent check-marker placement against frame error at the most distant target. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
