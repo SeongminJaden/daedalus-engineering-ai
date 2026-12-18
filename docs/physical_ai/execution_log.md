@@ -16144,3 +16144,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The matched matrix](embodiment.md#three-payload-update-protocols) reversed the worst-error design ranking under full replacement. Next test a station-wise design and controller selection rule on the archived data. Select by dwell failures then maximum endpoint error on one development station and measure regret on the other. Keep this exploratory and preserve reserved splits.
 
 [Common frame offsets](pai-2-compression.md#shared-frame-translation) reduced worst simultaneous blockage by one command at 15 and 20 µm compared with independent tray directions. Next test a shared yaw perturbation about the workcell center with the same maximum displacement at the farthest tray. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Station transfer and frame yaw — 2026-12-19 KST
+
+[Both development stations](embodiment.md#selecting-an-arm-and-controller-across-stations) selected the candidate but preferred different updates. Next compare a single fixed arm and protocol against a fixed arm with station-specific protocols on the same matrix. Quantify the cost of a shared controller under worst-case dwell and endpoint error. Keep the analysis retrospective.
+
+[Frame yaw](pai-2-compression.md#shared-frame-yaw) left 15 or 21 clear commands at 20 µm maximum center displacement. Next match the maximum command displacement itself across translation and yaw. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

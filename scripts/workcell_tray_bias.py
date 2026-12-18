@@ -41,21 +41,29 @@ def sweep(slack, normals, radius, *, angular=False):
     return result
 
 
+def registered_trays(nominal, observed, groups):
+    for group in np.unique(groups):
+        tray = np.flatnonzero(groups == group)
+        center = nominal[tray].mean(axis=0)
+        indices, commands = [], []
+        for j in tray[[1, 3, 4, 5, 7]]:
+            for pair in (tray[[0,8]], tray[[2,6]]):
+                command = center + estimate(nominal[pair], observed[pair], nominal[j]) - estimate(
+                    nominal[pair], observed[pair], center)
+                indices.append(j)
+                commands.append(command)
+        yield group, center, indices, np.asarray(commands)
+
+
 def study(visual, *, candidate=False, global_bias=False):
     ref, digest, keys, nominal, _, groups, axes, normals, support = inputs(visual, candidate=candidate)
     markers = np.stack((CHECK, ORIGIN + [.62 * RADIUS, 0.]))
     observed = invert(alternate(centres(visual, keys)), fit(markers, alternate(markers)))
     trays = []
     margins = []
-    for group in np.unique(groups):
-        tray = np.flatnonzero(groups == group)
-        center = nominal[tray].mean(axis=0)
-        slacks = []
-        for j in tray[[1, 3, 4, 5, 7]]:
-            for pair in (tray[[0,8]], tray[[2,6]]):
-                command = center + estimate(nominal[pair], observed[pair], nominal[j]) - estimate(
-                    nominal[pair], observed[pair], center)
-                slacks.append((support - (command-axes[j]) @ normals.T - .00998)*1e6)
+    for group, _, indices, commands in registered_trays(nominal, observed, groups):
+        slacks = [(support - (command-axes[j]) @ normals.T - .00998)*1e6
+                  for j, command in zip(indices, commands, strict=True)]
         slack = np.asarray(slacks)
         margins.append(slack)
         trays.append(dict(tray=str(group), exact_center_gaps_um=slack.min(axis=1).tolist(),

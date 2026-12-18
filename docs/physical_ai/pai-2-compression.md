@@ -12192,3 +12192,16 @@ Add `--global-bias` to the tray bias command to reproduce the [common frame swee
 | 20 | 5 | 6 | 10 | 7.12 |
 
 Counts refer to the same 40 commands. The calculation checks every contact direction and the midpoint of each intervening angular interval. Weighting counts by interval width gives the angular mean. No distribution of physical sensor errors was measured. A single offset can reproduce the independent worst count at 5 and 10 µm. At larger radii the independent model overstates simultaneous blockage by one command.
+
+### Shared frame yaw
+
+Run `python -m scripts.workcell_frame_yaw WEB_400.glb` for the [two yaw directions](workcell-frame-yaw-v1.json). Rotate the commands about (0.45, −0.60) m in the XZ plane. Choose each angle so the farthest tray center moves the specified distance. Positive angles turn X toward Z. The control translates each tray by its own center displacement while preserving its original orientation.
+
+| Farthest center (µm) | Largest command shift (µm) | Center translation only, − / + | Full yaw, − / + |
+| ---: | ---: | ---: | ---: |
+| 5 | 5.83 | 33 / 33 | 31 / 33 |
+| 10 | 11.66 | 30 / 30 | 30 / 30 |
+| 15 | 17.49 | 26 / 26 | 27 / 24 |
+| 20 | 23.33 | 19 / 19 | 21 / 15 |
+
+Counts measure positive clearance across 40 synthetic commands on the archived export. At the largest positive angle, 18 originally clear commands became blocked and one gained clearance. Matching center displacement leaves a larger displacement at outlying commands.

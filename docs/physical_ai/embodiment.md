@@ -1335,3 +1335,14 @@ Run `python -m projects.manipulator.embodiment_fixture_blend_matrix` for the [ei
 | Replace with late estimate | 8/8 | 0.217 / 1.716 | 0.416 / 3.295 |
 
 The arm with the smaller worst endpoint error changed with the update rule. Averaging minimized the maximum error across both arms, yet increased both errors in four pairs relative to retaining the early estimate. Three of those pairs involved the candidate. This development comparison motivates choosing the controller and arm together. It leaves the frozen policy and reserved evaluation unchanged.
+
+### Selecting an arm and controller across stations
+
+Run `python -m projects.manipulator.embodiment_fixture_station_selection` to reproduce the [two station comparisons](embodiment-fixture-station-selection-v1.json). Rank six combinations on one station by dwell failures across the two velocity origins, then by maximum final position error and finally by maximum angular error. Retain ties. Apply the selection unchanged at the other station.
+
+| Selection → evaluation | Selected arm and update | Evaluation maximum (mm) | Best at evaluation (mm) | Excess (µm) |
+| --- | --- | ---: | ---: | ---: |
+| 01 → 02 | Candidate, retain early estimate | 0.2388 | 0.1436 | 95.17 |
+| 02 → 01 | Candidate, equal weights | 0.2465 | 0.1942 | 52.32 |
+
+Both choices retained dwell at both velocity origins. The stations agreed on the arm and disagreed on the payload update. The evaluation optimum is a retrospective comparison. Both stations contributed to earlier development, so these differences cannot estimate performance on unseen hardware.

@@ -299,3 +299,5 @@ Repeat the identity control with `--decompose`. Both displacement vectors must v
 Run `python -m scripts.workcell_tray_bias docs/physical_ai/complex-workcell-001.glb --candidate` as a local control. All 40 source commands must clear with an exact synthetic center. Record the direction shared across each tray separately from individual worst-case bounds. The assumed datum is external to the visual mesh.
 
 Add `--global-bias` to the offline tray control to model a single frame translation. Verify that the shared minimum is at least the sum of the independent tray minima and that the angular fractions sum to one. Do not pool these directions as independent exports.
+
+Run `python -m scripts.workcell_frame_yaw docs/physical_ai/complex-workcell-001.glb --candidate` for the source control. Verify all 40 initial gaps are positive. Match displacement at the farthest tray center and record the maximum command displacement separately for both yaw directions.

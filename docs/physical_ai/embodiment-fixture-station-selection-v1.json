@@ -1,0 +1,230 @@
+{
+  "folds": [
+    {
+      "evaluation_benchmark": [
+        {
+          "complete": true,
+          "dwell_failures": 0,
+          "endpoint_count": 2,
+          "max_angle_rad": 0.0011374778905259477,
+          "max_position_m": 0.00014360467067844312,
+          "protocol": "blended",
+          "role": "candidate",
+          "unknown_dwell": 0
+        }
+      ],
+      "evaluation_coverage_complete": true,
+      "evaluation_station": "panel_rows-02",
+      "selected": [
+        {
+          "evaluation": {
+            "complete": true,
+            "dwell_failures": 0,
+            "endpoint_count": 2,
+            "max_angle_rad": 0.0018884556213191134,
+            "max_position_m": 0.0002387719472562348,
+            "protocol": "early_only",
+            "role": "candidate",
+            "unknown_dwell": 0
+          },
+          "regret_vs_best_assessed": {
+            "extra_dwell_failures": 0,
+            "position_regret_m": 9.516727657779168e-05,
+            "signed_angle_difference_rad": 0.0007509777307931657
+          },
+          "selection": {
+            "complete": true,
+            "dwell_failures": 0,
+            "endpoint_count": 2,
+            "max_angle_rad": 0.0015371572363138137,
+            "max_position_m": 0.00019415462186697503,
+            "protocol": "early_only",
+            "role": "candidate",
+            "unknown_dwell": 0
+          }
+        }
+      ],
+      "selection_coverage_complete": true,
+      "selection_station": "panel_rows-01"
+    },
+    {
+      "evaluation_benchmark": [
+        {
+          "complete": true,
+          "dwell_failures": 0,
+          "endpoint_count": 2,
+          "max_angle_rad": 0.0015371572363138137,
+          "max_position_m": 0.00019415462186697503,
+          "protocol": "early_only",
+          "role": "candidate",
+          "unknown_dwell": 0
+        }
+      ],
+      "evaluation_coverage_complete": true,
+      "evaluation_station": "panel_rows-01",
+      "selected": [
+        {
+          "evaluation": {
+            "complete": true,
+            "dwell_failures": 0,
+            "endpoint_count": 2,
+            "max_angle_rad": 0.0019509958080032364,
+            "max_position_m": 0.0002464765610419231,
+            "protocol": "blended",
+            "role": "candidate",
+            "unknown_dwell": 0
+          },
+          "regret_vs_best_assessed": {
+            "extra_dwell_failures": 0,
+            "position_regret_m": 5.2321939174948046e-05,
+            "signed_angle_difference_rad": 0.0004138385716894227
+          },
+          "selection": {
+            "complete": true,
+            "dwell_failures": 0,
+            "endpoint_count": 2,
+            "max_angle_rad": 0.0011374778905259477,
+            "max_position_m": 0.00014360467067844312,
+            "protocol": "blended",
+            "role": "candidate",
+            "unknown_dwell": 0
+          }
+        }
+      ],
+      "selection_coverage_complete": true,
+      "selection_station": "panel_rows-02"
+    }
+  ],
+  "included_in_policy_scores": false,
+  "matrix_sha256": "319a9ee12b76f039e9b060f5c0194da9b716fd4078ff719e99244dac40dc463f",
+  "rule": "Across both estimator origins minimize dwell failures, then worst final position norm (m), then worst final orientation angle (rad). Preserve exact ties. A missing phase, endpoint or dwell outcome leaves an option unassessed. Compare only complete options and flag incomplete coverage.",
+  "schema": "daedalus.fixture_station_selection.v1",
+  "scope": "Exploratory retrospective two-station comparison. Choose using only selection-station outcomes. Evaluation-station optimum supplies a regret benchmark only. Neither fixture is an independent reserved test; no policy update.",
+  "split": "development",
+  "station_tables": {
+    "panel_rows-01": [
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.0024039062557678166,
+        "max_position_m": 0.0003043217434493278,
+        "protocol": "early_only",
+        "role": "baseline",
+        "unknown_dwell": 0
+      },
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.0019348173786161713,
+        "max_position_m": 0.00024491937610181166,
+        "protocol": "blended",
+        "role": "baseline",
+        "unknown_dwell": 0
+      },
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.0017164247084744376,
+        "max_position_m": 0.00021706049630337417,
+        "protocol": "late_only",
+        "role": "baseline",
+        "unknown_dwell": 0
+      },
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.0015371572363138137,
+        "max_position_m": 0.00019415462186697503,
+        "protocol": "early_only",
+        "role": "candidate",
+        "unknown_dwell": 0
+      },
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.0019509958080032364,
+        "max_position_m": 0.0002464765610419231,
+        "protocol": "blended",
+        "role": "candidate",
+        "unknown_dwell": 0
+      },
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.0032953126001035505,
+        "max_position_m": 0.0004161528515320211,
+        "protocol": "late_only",
+        "role": "candidate",
+        "unknown_dwell": 0
+      }
+    ],
+    "panel_rows-02": [
+      {
+        "complete": true,
+        "dwell_failures": 1,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.004364186198325692,
+        "max_position_m": 0.0005533254025314711,
+        "protocol": "early_only",
+        "role": "baseline",
+        "unknown_dwell": 0
+      },
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.0027594053125008593,
+        "max_position_m": 0.0003500104140302287,
+        "protocol": "blended",
+        "role": "baseline",
+        "unknown_dwell": 0
+      },
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.0011601579208245568,
+        "max_position_m": 0.00014698513458320775,
+        "protocol": "late_only",
+        "role": "baseline",
+        "unknown_dwell": 0
+      },
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.0018884556213191134,
+        "max_position_m": 0.0002387719472562348,
+        "protocol": "early_only",
+        "role": "candidate",
+        "unknown_dwell": 0
+      },
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.0011374778905259477,
+        "max_position_m": 0.00014360467067844312,
+        "protocol": "blended",
+        "role": "candidate",
+        "unknown_dwell": 0
+      },
+      {
+        "complete": true,
+        "dwell_failures": 0,
+        "endpoint_count": 2,
+        "max_angle_rad": 0.001692130851092961,
+        "max_position_m": 0.00021372194191560708,
+        "protocol": "late_only",
+        "role": "candidate",
+        "unknown_dwell": 0
+      }
+    ]
+  }
+}
