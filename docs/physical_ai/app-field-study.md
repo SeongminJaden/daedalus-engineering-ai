@@ -106,3 +106,5 @@ The [offline radius sweep](surface-radius-388.json) compares the 384- and 768-ce
 ### Workbench disassembly control
 
 [Download the two offline GLBs](bench-controls.zip). Each contains a bench and four legs. In `intact.glb` all cap triangles move with the corresponding leg. In `reassigned.glb` both top triangles of leg-1-1 stay with the bench. Compare assembled triangles first, then lower each leg 100 mm in world Y. The second file is a deliberately altered local check of the detector. For an authorized desktop experiment, begin with the intact file only. [Archived WEB comparison](pai-2-compression.md#workbench-leg-caps-during-virtual-disassembly).
+
+[Spatial checks of the two local fixtures](workcell-web-400-leg-scan.json) ignore scene labels. All 1,152 rays on the intact control reach the displaced caps. Reassigning the last cap changes 288 rays to base hits, or misses with back-face culling. Before comparing a desktop export, verify that each foot identifies a unique node and record the intersection convention.

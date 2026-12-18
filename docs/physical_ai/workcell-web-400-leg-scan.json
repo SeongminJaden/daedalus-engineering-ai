@@ -1,0 +1,221 @@
+{
+  "cases": {
+    "export": {
+      "legs": {
+        "leg-0-0": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-0-1": {
+          "base": 144,
+          "cap": 144,
+          "cap_by_offset": [
+            66,
+            78
+          ],
+          "culled_cap": 144,
+          "culled_misses": 144,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-1-0": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-1-1": {
+          "base": 288,
+          "cap": 0,
+          "cap_by_offset": [
+            0,
+            0
+          ],
+          "culled_cap": 0,
+          "culled_misses": 288,
+          "missed": 0,
+          "other": 0
+        }
+      },
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+    },
+    "offline_intact": {
+      "legs": {
+        "leg-0-0": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-0-1": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-1-0": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-1-1": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        }
+      },
+      "sha256": "d0d25c048537a0352a4eb683a59b95591933e25d590ce1ba3a8708b92fe97ce8"
+    },
+    "offline_reassigned": {
+      "legs": {
+        "leg-0-0": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-0-1": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-1-0": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-1-1": {
+          "base": 288,
+          "cap": 0,
+          "cap_by_offset": [
+            0,
+            0
+          ],
+          "culled_cap": 0,
+          "culled_misses": 288,
+          "missed": 0,
+          "other": 0
+        }
+      },
+      "sha256": "adaa735784c7dcee5709c1df572cd4e2bf8edae456cb6f67838f22dc3cbdabeb"
+    },
+    "source": {
+      "legs": {
+        "leg-0-0": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-0-1": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-1-0": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        },
+        "leg-1-1": {
+          "base": 0,
+          "cap": 288,
+          "cap_by_offset": [
+            144,
+            144
+          ],
+          "culled_cap": 288,
+          "culled_misses": 0,
+          "missed": 0,
+          "other": 0
+        }
+      },
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b"
+    }
+  },
+  "drop_mm": 100,
+  "pitch_mm": 5,
+  "rays_per_foot": 288,
+  "schema": "daedalus.support_scan.v1",
+  "start_y_mm": 655
+}

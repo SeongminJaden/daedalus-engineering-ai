@@ -15808,3 +15808,9 @@ The [radius sweep](pai-2-compression.md#probe-size-and-local-contact-error) repr
 The [shifted holds](embodiment.md#hold-replay-with-a-half-step-velocity-offset) reversed the endpoint ordering. Both arms were still moving. Next, compare the two designs over a longer hold with explicit position, speed and dwell criteria. Keep these criteria exploratory and preserve failures and first entry versus sustained residence.
 
 [Job 400 leg caps](pai-2-compression.md#workbench-leg-caps-during-virtual-disassembly) provided a disassembly example for the existing ownership finding. Three of eight upward triangles stayed with the bench. The offline APP controls have identical assembled triangles. Next, verify part selection without relying on generated suffixes by using a spatial probe across the separated interfaces. Authenticated replies remain unverified pending restored access. No new report, upload, provision or debit. Seventeen focused tests passed.
+
+### Sustained position and speed limits — 2026-12-18 KST
+
+The [extended hold](embodiment.md#sampled-dwell-after-transfer) reproduced the prior one-second summaries. Both arms qualified at 3.375 s under exploratory limits. Next, apply the same two-second protocol to the unshifted estimator pair, comparing sustained task success across designs and estimator phases before further adaptation.
+
+[Spatial disassembly scan](pai-2-compression.md#depth-returns-after-support-removal) verified the workbench finding without node names. Back-face culling changed 432 base hits into misses. Offline APP controls showed the expected zero and 288 misses. Close the support study pending organizer feedback. No authenticated retry, upload, provisioning or debit. Resume the prepared fine dowel case only after account access, budget, job and quote checks. Twenty-one focused tests and the site consistency check passed.

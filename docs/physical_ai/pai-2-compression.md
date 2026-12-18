@@ -11580,3 +11580,15 @@ Can a maintenance simulator remove a support by moving its named node? We transl
 The returned GLB has two primitives on the bench node. Three upward cap triangles belong to the bench. The assembled view conceals the effect of that assignment. Translating the named supports exposes half a cap at one joint and a complete cap at another. The measurement concerns triangle ownership under a prescribed node motion. It does not establish a mechanical failure or an optimizer guarantee about editable assemblies. Keep this evidence with the existing component-ownership finding.
 
 Run `python -m scripts.workcell_leg_caps artifacts/beta/complex-workcell-001` to reproduce the [per-face areas and centroids](workcell-web-400-leg-caps.json). The [five-part controls](bench-controls.zip) have identical assembled triangle coordinates and differ in which node carries the last cap.
+
+### Depth returns after support removal
+
+We repeated the workbench disassembly using spatial selection. For each support we located the scene node with vertices below Y = 1 mm inside a 62 mm square around its nominal foot center. The procedure rejects missing or ambiguous supports. It ignores the node names. After lowering all four supports by 100 mm, we cast downward rays from Y = 655 mm, halfway between the separated surfaces. Each footprint received two reflected 12 × 12 grids at 5 mm pitch.
+
+![First-hit maps for four spatially selected supports](workcell-web-400-leg-scan.svg)
+
+All 1,152 source rays reached the cap at 50 mm range. In the archived export, 720 reached the cap. The other 432 reached the inside of the base at 755 mm range in a two-sided intersection test. Discarding back faces turned those 432 returns into misses. The half-covered leg contributed 66 and 78 cap hits on the two grids, so either offset alone would bias the coverage estimate. The last leg had no cap returns on either grid.
+
+This geometric check reproduces the [triangle-ownership result](#workbench-leg-caps-during-virtual-disassembly) without matching exported labels. The 705 mm range difference describes a virtual disassembly with ideal rays. No physical depth sensor or service renderer was involved.
+
+Run `python -m scripts.workcell_leg_scan artifacts/beta/complex-workcell-001 --figure scan.svg` to regenerate the plot and [hit counts](workcell-web-400-leg-scan.json).

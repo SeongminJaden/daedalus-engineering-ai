@@ -790,3 +790,5 @@ For [swapped payload estimates](embodiment-mass-swap-v1.json), distinguish the p
 The [grid origin archive](embodiment-encoder-origin-v1.json) stores two simulated input histories and 16 transforms of each. Group by path and history digest before splitting. Join arms by the two phase fractions. These are repeated measurements of two histories, with no new terminal pose labels.
 
 The [shifted holds](embodiment-origin-hold-v1.json) use a velocity offset selected from the earlier grid study. Label them as within-trajectory sensitivity cases. Preserve the shared path split and distinguish the terminal observation from the full-hold RMS.
+
+The [two-second dwell trace](embodiment-hold-dwell-v1.json) extends each shifted hold. Keep the first second with the existing episode and index observations by absolute tick. First entry, first confirmed residence, subsequent exits and residence at the final sample are distinct labels. A missing tick breaks the observed interval.

@@ -129,3 +129,5 @@ The [crossed estimator study](embodiment.md#separating-position-and-velocity-res
 [Encoder origin sensitivity](embodiment.md#dependence-on-encoder-grid-origin) reversed the lower absolute mass error in seven of 16 paired settings. Preserve both phase fractions when comparing estimators.
 
 [Half-step hold replay](embodiment.md#hold-replay-with-a-half-step-velocity-offset) reversed the terminal position ranking while preserving the lower full-hold RMS of the baseline arm. The grid offset was selected after examining mass estimates.
+
+[Sampled dwell](embodiment.md#sampled-dwell-after-transfer) required 250 ms within position and speed limits. Both designs qualified at 3.375 s while their endpoint position margins differed.

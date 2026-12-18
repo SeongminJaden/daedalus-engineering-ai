@@ -638,3 +638,18 @@ We selected the zero-position, half-step velocity offset after observing a rever
 The candidate finished closer to its target with the shifted grid. The baseline retained lower position RMS over the full hold. Neither replay clipped torque or violated sampled joint travel. Both tools still moved at about 1.94 mm/s, so the final sample cannot establish settled accuracy. The two criteria favor different designs on this selected case.
 
 Run `python -m projects.manipulator.embodiment_origin_hold` to reproduce the [shifted holds and comparisons](embodiment-origin-hold-v1.json).
+
+### Sampled dwell after transfer
+
+We extended the shifted-grid hold from one second to two. Before replay, we chose exploratory limits of 0.5 mm position error and 1 mm/s tool speed for at least 250 ms. At 48 Hz, qualification requires 13 consecutive observations spanning 12 intervals. The timer resets on a missed sample or either limit being exceeded. Time starts at transfer onset.
+
+| Design | Error at 3 s | Speed at 3 s | Error at 4 s | Speed at 4 s |
+|---|---:|---:|---:|---:|
+| Candidate | 0.101 mm | 1.940 mm/s | 0.246 mm | 0.0394 mm/s |
+| Baseline | 0.168 mm | 1.950 mm/s | 0.479 mm | 0.0391 mm/s |
+
+At 3 s both tools met the position limit while moving too fast. Both first met the two limits together at 3.125 s, qualified at 3.375 s and stayed within bounds at every observation through 4 s. The candidate retained 0.254 mm of position margin at the last sample and the baseline retained 0.021 mm. Both errors grew as the tools slowed. The earlier endpoint comparison understated the final offset.
+
+Both transfer summaries and first-second hold summaries matched the prior replay. Neither arm clipped torque or exceeded sampled travel limits. This criterion excludes orientation and cannot certify behavior between samples or beyond the trace.
+
+Run `python -m projects.manipulator.embodiment_hold_dwell` to reproduce the [97 samples per design and dwell intervals](embodiment-hold-dwell-v1.json).
