@@ -111,3 +111,5 @@ With [one stale update](embodiment.md#delayed-observations-during-transfer), bot
 A [10% payload increase](embodiment.md#payload-mismatch-under-delayed-feedback) reversed the RMS advantage of prediction while preserving the peak-error advantage on both arms. Keep both measures in design comparisons.
 
 [Terminal pose measurements](embodiment.md#terminal-pose-under-excess-load) separate the final observation from preterminal tracking. Truncated trajectories retain their failure without a terminal pose.
+
+The [continuous hold](embodiment.md#one-second-hold-under-excess-load) preserves controller history at the transfer boundary. Prediction reduced final tool speed to 0.197 mm/s while position error remained above 20 mm. Score motion and pose separately.

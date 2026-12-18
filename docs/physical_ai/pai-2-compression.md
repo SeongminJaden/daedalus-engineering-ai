@@ -11473,3 +11473,9 @@ All source starts cleared 9.8 mm at 0°, 1°, 5° and 10° of travel. The export
 [Indexed results](workcell-web-400-lift-index.json) reproduce with `python -m scripts.workcell_lift_index /path/to/workcell_glb.low.glb`.
 
 For a continuous starting angle, every 1° sweep contains at least one complete interval between consecutive half-degree marks. Evaluating all 720 aligned cells gave a best exported width of 9.78940 mm, even allowing a different lateral offset per cell. A 9.8 mm bank therefore cannot clear any full degree of motion at a fixed offset. This bound also covers reversal and wraparound.
+
+### Two-dimensional checker junctions
+
+The [job 348 comparison](inspection-stage-web-348-junctions.json) samples the red channel at one interior location in each of 1,024 cells, repeating the measurement for three offsets. We use world X and Y on the decoded horizontal plane of each target. For a junction to count, the four adjacent cells must alternate about a threshold of 128 on both axes. We also check the expected diagonal polarity. The procedure separates an inverted pattern from a missing one.
+
+All samples resolved in both meshes. Each offset recovered 961 of 961 alternating junctions in the source, with correct polarity, and zero in the returned target. This measures raw texture samples. It cannot establish camera calibration accuracy. The existing report covers the same loss of detail. Reproduce with `python -m scripts.checker_junctions /path/to/inspection-stage_glb.low.glb`.

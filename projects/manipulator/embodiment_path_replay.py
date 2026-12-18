@@ -34,7 +34,9 @@ def rk4_step(q, v, h, initial_acceleration, acceleration):
     return q + h*(v + 2*v2 + 2*v3 + v4)/6, v + h*(k1 + 2*k2 + 2*k3 + k4)/6
 
 
-def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None, actual_payload_kg=.5):
+def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None, actual_payload_kg=.5, terminal_hold_updates=0):
+    if type(terminal_hold_updates) is not int or terminal_hold_updates < 0:
+        raise ValueError("Terminal hold updates must be a nonnegative integer")
     if not np.isfinite(actual_payload_kg) or actual_payload_kg < 0:
         raise ValueError("Actual point payload mass must be finite and nonnegative")
     if type(observation_delay_updates) is not int or observation_delay_updates not in (0,1):
@@ -53,6 +55,11 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
     reference = waypoints(TARGETS[0], TARGETS[1], steps*count)
     commands = [(q,v,a) for i,j,q,v,a in segment_samples(positions,times,subdivisions*count)
                 if j < subdivisions*count or i == len(times)-2]
+    if terminal_hold_updates:
+        hold_command = (positions[-1],np.zeros(6),np.zeros(6))
+        commands[-1:] = [hold_command]*(1+terminal_hold_updates*count)
+        reference.extend([reference[-1]]*(terminal_hold_updates*count))
+        steps += terminal_hold_updates
     q, v = positions[0].copy(), np.zeros(6)
     limits = np.array([10.,shoulder,10.,10.,10.,10.])
     counts = np.zeros(6, dtype=int)
@@ -116,6 +123,9 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
         if plant_substeps is not None:
             trace.append(dict(update=i, start_s=i*dt, end_s=plant_steps*plant_dt,
                               applied_nm=applied.tolist(), plant_steps=substep+1, q_rad=q.tolist()))
+            if terminal_hold_updates:
+                trace[-1]["qd_rad_s"] = v.tolist()
+                trace[-1]["clipped"] = clipped.tolist()
             if observation_delay_updates:
                 trace[-1]["observation_timestamp_s"] = observed_tick*dt
         if status != "completed":

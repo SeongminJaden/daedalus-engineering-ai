@@ -519,3 +519,16 @@ Run `python -m projects.manipulator.embodiment_payload_mismatch` for the [paired
 At the two-second deadline the shorter arm carried 0.55 kg with a 0.50 kg controller model. Prediction reduced angular error from 1.212 to 0.233 rad but increased terminal position error from 17.963 to 20.016 mm. With prediction, the signed base-frame displacement was (0.739, −19.993, 0.609) mm. Position RMS over the 96 earlier ticks also rose from 17.781 to 18.232 mm. The endpoint alone cannot explain the ranking. Neither trace includes a subsequent hold to establish steady-state bias.
 
 Run `python -m projects.manipulator.embodiment_terminal_error` to reproduce the [terminal vectors](embodiment-terminal-error-v1.json).
+
+### One-second hold under excess load
+
+We continued the shorter arm's 0.55 kg transfer without resetting velocity, delayed observations or applied torque history. At two seconds the command switched to the final posture with zero commanded velocity and acceleration. The signed pose errors at this boundary reproduced the preceding experiment. Neither controller clipped during the hold.
+
+| Feedback | Error at 2 s | Error at 3 s | Tool speed at 3 s | Orientation error at 3 s |
+|---|---:|---:|---:|---:|
+| Stale | 17.963 mm | 22.554 mm | 62.204 mm/s | 1.510 rad |
+| Predicted | 20.016 mm | 20.363 mm | 0.197 mm/s | 0.203 rad |
+
+The predicted tool slowed while retaining a −20.352 mm Y displacement. The stale controller still produced substantial motion. A low terminal speed does not establish target accuracy, and this one-second window cannot establish asymptotic stability. Both comparisons use the same nominal 0.50 kg model.
+
+Run `python -m projects.manipulator.embodiment_terminal_hold` for the [49 observations per controller](embodiment-terminal-hold-v1.json).

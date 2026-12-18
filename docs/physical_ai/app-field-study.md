@@ -75,3 +75,9 @@ Cloud billing is independent of AeroPyle test credits. No unconditional free GPU
 | [Google Cloud trial](https://docs.cloud.google.com/free/docs/free-cloud-features) | Excluded as a standalone GPU offer. Free Trial billing restricts GPU creation. A paid upgrade entails potential charges even if trial credit remains. |
 
 Before any launch, check approved credits, expiry, quotas, capacity and an itemized hourly estimate including virtual graphics licensing, disk, snapshots, network transfer and taxes. Require explicit authorization and a time limit. Confirm at least 1 TB free workspace, Ubuntu 24.04 LTS, an eligible NVIDIA driver, interactive GPU rendering and a private remote session. Begin with one conveyor control, verify the report and observed debit, then compare a matched workcell and a CAD assembly. Record the build, GPU, driver, preset and input hashes. Save results and release the license before retiring the workstation. Check residual storage charges.
+
+### Checker polarity control
+
+The offline `inspection-grid-4.glb` contains a 32 × 32 checker. The lower-left cell is white after accounting for image row order. At each of three subcell offsets, all 961 internal junctions alternate in both dimensions and have the expected polarity. An inverted checker retains all alternating junctions but loses every polarity match. Vertical stripes preserve horizontal transitions yet have no alternating junctions. Missing samples invalidate only the adjacent junctions.
+
+The [offline panel record](inspection-stage-web-348-junctions.json) is a reference for subsequent desktop tests. No desktop export was measured. Compare the coordinates on each decoded plane separately from any change in plane height.

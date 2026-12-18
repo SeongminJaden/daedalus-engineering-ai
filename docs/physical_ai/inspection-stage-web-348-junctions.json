@@ -1,0 +1,132 @@
+{
+  "offline_panel": {
+    "image_px": [
+      128,
+      128
+    ],
+    "phases": [
+      {
+        "alternating": 961,
+        "cell_offset": [
+          0.37,
+          0.61
+        ],
+        "correct": 961,
+        "resolved_cells": 1024,
+        "total": 961,
+        "unresolved": 0
+      },
+      {
+        "alternating": 961,
+        "cell_offset": [
+          0.69,
+          0.41
+        ],
+        "correct": 961,
+        "resolved_cells": 1024,
+        "total": 961,
+        "unresolved": 0
+      },
+      {
+        "alternating": 961,
+        "cell_offset": [
+          0.19,
+          0.31
+        ],
+        "correct": 961,
+        "resolved_cells": 1024,
+        "total": 961,
+        "unresolved": 0
+      }
+    ],
+    "plane_z_m": 0.0,
+    "sha256": "e78f09a06ae1989bdbacdbaebee4fd6da7e7ecbbd1a6d0323d6a9b976bdc6953"
+  },
+  "schema": "daedalus.checker_junctions.v1",
+  "stage_source": {
+    "image_px": [
+      128,
+      128
+    ],
+    "phases": [
+      {
+        "alternating": 961,
+        "cell_offset": [
+          0.37,
+          0.61
+        ],
+        "correct": 961,
+        "resolved_cells": 1024,
+        "total": 961,
+        "unresolved": 0
+      },
+      {
+        "alternating": 961,
+        "cell_offset": [
+          0.69,
+          0.41
+        ],
+        "correct": 961,
+        "resolved_cells": 1024,
+        "total": 961,
+        "unresolved": 0
+      },
+      {
+        "alternating": 961,
+        "cell_offset": [
+          0.19,
+          0.31
+        ],
+        "correct": 961,
+        "resolved_cells": 1024,
+        "total": 961,
+        "unresolved": 0
+      }
+    ],
+    "plane_z_m": 0.01510000042617321,
+    "sha256": "6f12028871d6097b5bb3f5110b9d8f57611936d5747d98e7fb48ec3373ec880c"
+  },
+  "web_348": {
+    "image_px": [
+      4,
+      4
+    ],
+    "phases": [
+      {
+        "alternating": 0,
+        "cell_offset": [
+          0.37,
+          0.61
+        ],
+        "correct": 0,
+        "resolved_cells": 1024,
+        "total": 961,
+        "unresolved": 0
+      },
+      {
+        "alternating": 0,
+        "cell_offset": [
+          0.69,
+          0.41
+        ],
+        "correct": 0,
+        "resolved_cells": 1024,
+        "total": 961,
+        "unresolved": 0
+      },
+      {
+        "alternating": 0,
+        "cell_offset": [
+          0.19,
+          0.31
+        ],
+        "correct": 0,
+        "resolved_cells": 1024,
+        "total": 961,
+        "unresolved": 0
+      }
+    ],
+    "plane_z_m": 0.01507660374045372,
+    "sha256": "c85084809052a7a93a90e9ddb2ee2a34f3553fda308fd653a8097d6eb952cb3d"
+  }
+}

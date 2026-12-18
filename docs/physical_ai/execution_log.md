@@ -15752,3 +15752,11 @@ WEB remains offline pending authenticated access. No upload, charge or feedback 
 ### Terminal error and continuous conveyor indexing
 
 2026-12-18 KST. [Terminal pose](embodiment.md#terminal-pose-under-excess-load) showed a 19.993 mm negative Y offset with prediction on the heavier candidate. Next, extend the terminal hold to distinguish residual bias from transient motion. [Half-degree coverage](pai-2-compression.md#indexed-conveyor-starts) excludes a full degree of motion at any starting angle for the 9.8 mm bank. Close the indexing study and prioritize organizer feedback when authenticated. No service job or submission. APP preparation covered temporary workspace costs and time-limited sessions. No machine launched.
+
+### Continuous hold and checker junctions
+
+2026-12-18 KST. The [one-second hold](embodiment.md#one-second-hold-under-excess-load) retained a 20.352 mm negative Y offset despite low final speed with predicted feedback. Next, test payload-model correction during the hold against the unchanged controller while keeping the physical mass and transfer history fixed.
+
+The [job 348 archive](pai-2-compression.md#two-dimensional-checker-junctions) lost all 961 checker junctions at each of three sampling offsets, with every cell resolved. This extends the existing report. A separate [offline APP control](app-field-study.md#checker-polarity-control) reproduced the correct polarity at all junctions. No new submission, cloud launch or credit use. Authenticated replies remain unverified pending account access. Next, check a camera sampling baseline for the panel before attributing image-level detection outcomes to the export.
+
+26 focused tests passed. The checker archive reproduced through both CLI entry points. Each hold has 49 samples and matches the archived transfer boundary. Site check passed.

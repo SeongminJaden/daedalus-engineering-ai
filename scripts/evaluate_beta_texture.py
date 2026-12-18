@@ -5,7 +5,10 @@ from pathlib import Path
 
 import numpy as np
 
-from compare_beta_sections import read_mesh
+if __package__:
+    from .compare_beta_sections import read_mesh
+else:
+    from compare_beta_sections import read_mesh
 
 
 def probe_rgb(mesh, point, image):
