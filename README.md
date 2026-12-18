@@ -6,7 +6,7 @@
 
 # Daedalus Engineering AI
 
-**Robot design and engineering verification.**
+**Robot design, policy transfer and engineering verification.**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -24,6 +24,8 @@ It connects kinematics and load cases to link geometry, drivetrain selection,
 structural analysis and CAD export. Simulation datasets support design
 comparisons and regression tests. The Engineering Brain records the evidence
 behind each result.
+
+**Research objective.** Can demonstrations and pretrained policies guide the design of an arm that needs less adaptation to perform a task? [Daedalus-Embodiment](docs/physical_ai/embodiment.md) pairs robot designs under identical task conditions. The first executable control replays a synthetic command sequence. Learned policy transfer and hardware trials remain open.
 
 **Example design decision.** Can a six-axis arm hold 3 kg in both an
 extended and a bent pose? Run the following static screen with illustrative
@@ -1046,6 +1048,18 @@ command. Proposed direction:
 
 ## Physical AI roadmap · December 2026
 
+### Robot design and policy transfer
+
+[Study protocol](docs/physical_ai/embodiment.md) · [Ten pilot records](docs/physical_ai/embodiment-pilot-v1.jsonl) · [Dataset specification](docs/physical_ai/dataset.md)
+
+```sh
+python -m projects.manipulator.embodiment_pilot --forearm-change-m 0 0.020 --position-tolerance-m 0.005
+```
+
+Replay five reference poses on a six-axis arm and a variant with a 20 mm longer forearm. The expected 20 mm tool offset checks the kinematic model. The next experiment will retarget the same positions and measure joint travel and actuator demand. Subsequent comparisons will hold the robot fixed, hold the policy fixed, or adapt both under equal budgets.
+
+### Asset fidelity controls
+
 [Marker evaluation API and CLI](core/fiducial.py) · [Workcell inputs and mesh–texture load matrix](docs/physical_ai/app-field-study.md)
 
 Daedalus evaluates matched marker observations with
@@ -1398,10 +1412,7 @@ not represent the keyed assembly or a Daedalus insertion result.
 [Probe record](docs/physical_ai/mjfit-clearance-probe-001.json)
 
 
-The next direction is **engineering-grounded assets, interaction benchmarks,
-and robot-learning data**, extending the existing design and evidence stack.
-Research cutoff: **2026-12-08**. All PAI phases below are **planned**; this
-roadmap is not a claim that robot-policy training or Isaac integration ships today.
+The research program joins task demonstrations, robot design and policy evaluation. The secondary asset studies above document representation errors that can affect the experiments.
 
 The current source already provides **13 parametric part families**, STEP
 round-trip checks, tessellation/STL, and optional physics labels. The historical
@@ -1411,12 +1422,12 @@ bounding envelopes, not a general exact-CAD collision pipeline.
 
 On a 32 GB Ubuntu 24.04.5 workstation, the Daedalus CPU collector archived a
 1,310,720-triangle GLB with a median peak RSS of 477.1 MiB across three runs.
-AeroPyle APP memory use and physical assembly performance await measurement.
+Physical assembly performance awaits measurement.
 [Workstation measurements and procedure](docs/physical_ai/local_preparation.md#result-collection-on-the-32-gb-ubuntu-workstation)
 
 | Phase | Deliverable | State |
 |---|---|---|
-| [PAI-0](docs/physical_ai/pai-0-baseline.md) | Reproducible baseline | planned |
+| [PAI-0](docs/physical_ai/pai-0-baseline.md) | Reproducible baseline | in progress |
 | [PAI-1](docs/physical_ai/pai-1-assets.md) | Simulation asset contract | planned |
 | [PAI-2](docs/physical_ai/pai-2-compression.md) | Compression & fidelity | planned |
 | [PAI-3](docs/physical_ai/pai-3-interaction.md) | Interaction evaluation | planned |
@@ -1425,7 +1436,7 @@ AeroPyle APP memory use and physical assembly performance await measurement.
 | [PAI-6](docs/physical_ai/pai-6-measurement.md) | Measurement & real-world checks | planned |
 | [PAI-7](docs/physical_ai/pai-7-release.md) | Public benchmark & release | planned |
 
-Start with rigid industrial parts, grasping and insertion. Preserve the exact CAD
+The separate asset study covers rigid industrial parts, grasping and insertion. Preserve the exact CAD
 reference; compare visual-only, collision-only and combined optimization before
 claiming task fidelity or runtime savings. Greneta is an optional beta evaluation
 target, not a dependency or a claimed partnership. Large-model pretraining and
@@ -1445,7 +1456,7 @@ Physical validation still requires measured physical evidence.
 
 ![Daedalus system architecture](site/architecture.svg)
 
-Existing engineering modules and proposed Physical AI interfaces are distinguished in the diagram. Arrows specify data flow; they do not establish end-to-end execution. [Architecture and interface specification](docs/physical_ai/architecture.md). All PAI phases remain planned.
+Existing engineering modules and proposed Physical AI interfaces are distinguished in the diagram. Arrows specify data flow; they do not establish end-to-end execution. [Architecture and interface specification](docs/physical_ai/architecture.md). The paired kinematic baseline is in progress.
 
 ## Roadmap
 

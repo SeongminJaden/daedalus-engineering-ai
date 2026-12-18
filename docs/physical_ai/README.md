@@ -1,19 +1,14 @@
 # Physical AI research and development roadmap
 
-**Reference date: 2026-12-11.** This document specifies a proposed research and implementation program. The phase specifications remain **PLANNED**; initial local preparation is recorded separately below. They are separate from the historical P0–P9 and numerical-analysis tracks. Publication of these specifications does not establish implementation or experimental completion.
+**Research plan updated 18 December 2026.** The paired kinematic baseline is in progress. The historical P0–P9 numerical tracks have separate completion criteria.
 
 ## Research objective
 
-Robot design is the primary application. Start with reach, payload and task
-poses. Select link sections and joint output limits, then check structural
-loads, drive requirements and assembly clearances. Use synthetic datasets
-to compare candidate designs under the same conditions.
+Use demonstrations and pretrained manipulation policies to guide the joint design of robot bodies and controllers. The [Daedalus-Embodiment protocol](embodiment.md) defines the primary experiment, dataset lineage and release gates. The first control varies forearm length under fixed synthetic commands. Next, quantify how much retargeting recovers task accuracy and what it costs in joint travel and torque.
 
-The [six-axis design example](../../core/assembly/README.md#static-payload-across-poses)
-identifies the limiting joint across specified poses. Next, compare candidate
-link sections under the same payload, include drive and tool masses explicitly,
-and check trajectory torque, deflection and interference before assigning a
-working load. Asset compression is a separate fidelity study.
+The [six-axis design example](../../core/assembly/README.md#static-payload-across-poses) supplies a static engineering screen. Eligibility for policy evaluation also requires collision checks, actuator limits and manufacturing tolerances. Assembly and mesh fidelity studies support those checks.
+
+## Secondary study on asset fidelity
 
 The initial application is rigid industrial manipulation: assembly parts, gripper fingers and fixtures. The first study examines the effect of mesh and texture optimization on parts with holes, shafts and contact surfaces. Greneta provides a prospective evaluation tool; the architecture does not require it. No partnership or award is implied.
 
@@ -59,11 +54,11 @@ The [historical dataset record](../dataset_spec.md), dated 2026-09-03, reports 6
 | [PAI-6](pai-6-measurement.md) | Measurement and physical validation | PAI-3 |
 | [PAI-7](pai-7-release.md) | Public benchmark and release | PAI-2, PAI-3 |
 
-Each phase specifies implementation tasks, deliverables, acceptance tests and limitations. All remain planned.
+Each phase specifies implementation tasks, deliverables, acceptance tests and limitations. PAI-0 has a runnable paired control. The remaining phase gates are open.
 
-## Proposed evaluation schedule
+## Original asset study schedule
 
-Dates are provisional; progression depends on the acceptance gates.
+This provisional schedule concerns the beta and asset studies. The main design study follows the gates in the [embodiment protocol](embodiment.md).
 
 | Period | Scope | Entry condition |
 |---|---|---|

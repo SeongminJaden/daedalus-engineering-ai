@@ -2,6 +2,10 @@
 
 Status: **PROPOSED** · 2026-12-08 · [Roadmap](README.md)
 
+## Daedalus-Embodiment
+
+The [research protocol](embodiment.md) specifies two data flows. Demonstrations and policy metadata constrain candidate designs. Paired evaluations produce new records for design selection, failure analysis and future learning. The [v1 sample](embodiment-pilot-v1.jsonl) contains five paired kinematic observations under a synthetic command sequence. Group observations by trajectory before splitting data. Keep the reference and every derived variant together.
+
 ## Existing capability and required extensions
 
 The current `generate_dataset` pipeline performs parameter generation, B-rep construction, STEP round-trip checks, optional solver labelling and PartRecord/JSONL export. Setting `labelled=False` produces geometry without physics labels. This is a CAD dataset foundation; it does not generate robot learning episodes with camera observations, actions and rewards.

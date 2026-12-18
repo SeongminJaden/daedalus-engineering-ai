@@ -1,10 +1,12 @@
 # PAI-5 · Design–control co-design
 
-Status: **PLANNED** · As of: 2026-12-02 · Depends on: PAI-3, PAI-4
+Status: **PLANNED** · As of: 2026-12-18 · Depends on: PAI-3, PAI-4
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
 ## Objective
+
+Use policy trajectories to propose feasible links, joints and drives. Compare design-only, policy-only and joint search at equal computational budgets. [Study protocol](embodiment.md)
 
 Design parts and tools that robots can handle more effectively while preserving engineering constraints.
 

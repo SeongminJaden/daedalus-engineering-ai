@@ -1,14 +1,14 @@
 {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-18",
   "phases": [
     {
       "id": "PAI-0",
       "title": "Reproducible baseline",
       "title_en": "Reproducible baseline",
       "path": "pai-0-baseline.md",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [],
-      "summary": "Reproduce the existing implementation and record the actual state of capabilities, equipment and data. Distinguish code availability from execution in the current environment."
+      "summary": "Replay identical synthetic commands on two arm geometries. Check tool position, static torque, paired identifiers and reproducibility before evaluating learned controllers."
     },
     {
       "id": "PAI-1",
@@ -19,7 +19,7 @@
       "depends_on": [
         "PAI-0"
       ],
-      "summary": "Build asset bundles that track visual meshes, collision geometry, physical properties and functional regions back to the source design."
+      "summary": "Version the robot geometry, mass properties, joint frames, actuator envelope and manufacturing tolerances. Record each changed parameter and its parent design."
     },
     {
       "id": "PAI-2",
@@ -30,7 +30,7 @@
       "depends_on": [
         "PAI-1"
       ],
-      "summary": "Connect compression ratio, processing cost, geometric error and functional loss to identify which optimizations work for which assets."
+      "summary": "Measure how representation changes affect collision, contact and perception under fixed task conditions. Keep beta comparisons separate from training data."
     },
     {
       "id": "PAI-3",
@@ -42,7 +42,7 @@
         "PAI-1",
         "PAI-2"
       ],
-      "summary": "Qualify one rigid assembly task with an independent checker, stage-level outcomes and held-out asset relations before scaling simulation episodes. MuJoCo 4.1 CPU controls and an external profile-generator probe pass; collision geometry for the keyed task remains unverified."
+      "summary": "Retarget common Cartesian tasks across arm designs. Check joint travel, torque, interference and outcomes on held-out task instances."
     },
     {
       "id": "PAI-4",
@@ -53,7 +53,7 @@
       "depends_on": [
         "PAI-3"
       ],
-      "summary": "Build a small, audited episode set with demonstration-backed core tasks and evaluation-only asset/relation transfer; keep synthetic simulation evidence separate from physical validation."
+      "summary": "Import licensed demonstrations, freeze a versioned policy and compare direct replay, adapter-only transfer and fine-tuning under matched conditions."
     },
     {
       "id": "PAI-5",
@@ -65,7 +65,7 @@
         "PAI-3",
         "PAI-4"
       ],
-      "summary": "Design parts and tools that robots can handle more effectively while preserving engineering constraints."
+      "summary": "Use policy trajectories to propose feasible links, joints and drives. Compare design-only, policy-only and joint search at equal computational budgets."
     },
     {
       "id": "PAI-6",
@@ -76,7 +76,7 @@
       "depends_on": [
         "PAI-3"
       ],
-      "summary": "Narrow simulation hypotheses into measurable physical experiments and validate them."
+      "summary": "Build representative feasible designs and compare calibrated physical measurements with predicted loads, dimensions and task outcomes."
     },
     {
       "id": "PAI-7",
@@ -88,7 +88,7 @@
         "PAI-2",
         "PAI-3"
       ],
-      "summary": "Publish reproducible data, evaluations and documentation that enable evidence-based contributions."
+      "summary": "Release Daedalus-Embodiment with paired designs, policy provenance, failed trials, repair histories, held-out splits and reproducible evaluation scripts."
     }
   ]
 }

@@ -1,10 +1,12 @@
 # PAI-1 · Simulation asset contract
 
-Status: **PLANNED** · As of: 2026-12-02 · Depends on: PAI-0
+Status: **PLANNED** · As of: 2026-12-18 · Depends on: PAI-0
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
 ## Objective
+
+Version the robot geometry, mass properties, joint frames, actuator envelope and manufacturing tolerances. Record each changed parameter and its parent design. [Study protocol](embodiment.md)
 
 Build asset bundles that track visual meshes, collision geometry, physical properties and functional regions back to the source design.
 

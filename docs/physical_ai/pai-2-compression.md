@@ -1,10 +1,12 @@
 # PAI-2 · Compression & fidelity
 
-Status: **PLANNED** · As of: 2026-12-11 · Depends on: PAI-1
+Status: **PLANNED** · As of: 2026-12-18 · Depends on: PAI-1
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
 ## Objective
+
+Measure how representation changes affect collision, contact and perception under fixed task conditions. Keep beta comparisons separate from training data. [Study protocol](embodiment.md)
 
 Connect compression ratio, processing cost, geometric error and functional loss to identify which optimizations work for which assets.
 

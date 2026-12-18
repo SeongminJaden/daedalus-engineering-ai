@@ -1,0 +1,50 @@
+# Daedalus-Embodiment
+
+Research protocol · 18 December 2026 · [Roadmap](README.md) · [Pilot records](embodiment-pilot-v1.jsonl)
+
+## Question
+
+Can a designer use demonstrations and a pretrained manipulation policy to choose a robot that meets the task requirements with less policy adaptation? The primary comparison is held-out task completion at a fixed adaptation budget among mechanically feasible designs. We will also measure how much adaptation is required to reach a prespecified success threshold.
+
+The first application is arm design for reaching, pick-and-place and insertion. We will vary link dimensions, joint layout and drive selection under payload, reach, torque, stiffness, interference and manufacturing constraints. The long-term objective is a model that proposes buildable designs from task demonstrations. Its usefulness depends on independent verification of the designs it generates.
+
+## Study design
+
+1. **Task data.** Extract target frames, pose sequences, timing and object properties from a versioned demonstration set. Record provenance, coordinate conventions, permitted uses and missing signals. Keep source episodes and their derivatives in the same partition.
+2. **Policy interface.** Record the checkpoint digest, observation and action spaces, units, control rate, normalization and adapter version. Report frozen joint replay, frozen learned policy, adapter-only transfer and fine-tuning separately. If action dimensions are incompatible, require a documented mapping before evaluation.
+3. **Design search.** Compare the reference robot, geometry-only search, policy-only adaptation and joint search. Add a budget-matched random design baseline. Keep task instances, object poses, initial states, seeds and evaluation budgets paired. Record infeasible designs and solver failures. Never treat a skipped rollout as successful.
+4. **Evaluation.** Reserve unseen tasks, object families and morphologies before optimization. Report paired completion differences with uncertainty grouped by independent task instance. Include infeasible proposals in the end-to-end denominator. Report cycle time, energy, torque margins, deflection and adaptation cost separately. Static torque alone cannot measure energy.
+5. **Physical comparison.** Select feasible designs for instrumented trials. Compare measured dimensions, loads and task outcomes with predictions. Document calibration and uncertainty. Maintain separate analytical, simulated and measured records.
+
+## Dataset as input and output
+
+The input contains demonstrations and policy metadata. The output links each design to its control condition, engineering evidence, episode and outcome. Use immutable design, task, policy, adapter and run IDs. Preserve failed attempts, their reasons and parent-to-repair links. Store large CAD, simulator and trajectory files by digest. Publish only materials with redistribution rights. Keep third-party beta evidence separate from the public training corpus.
+
+| Stage | Scale target | Evidence required to proceed |
+|---|---|---|
+| Paired control | Two arms, one command sequence | Reproducible frames, units, identities and known perturbation |
+| Pilot | 100 designs, 10,000 episodes | Measured runtime and memory, failure labels, valid controls and split audit |
+| Daedalus-1K | 1,000 designs, 100,000 episodes | Held-out transfer and engineering checks under equal budgets |
+| Larger releases | 10K, 100K and eventually 1M designs | Evidence that additional diversity improves held-out performance, storage and compute feasibility, and a release audit |
+
+Scale targets are provisional. Repeated frames, material variants and repeated seeds must be counted separately from distinct designs. A pilot should stop early if controls fail.
+
+## First executable control
+
+Run from the repository root with the project dependencies installed.
+
+```sh
+python -m projects.manipulator.embodiment_pilot
+python -m pytest -q tests/test_embodiment_pilot.py
+```
+
+Five synthetic joint configurations, spaced 0.5 s apart, define one open-loop command sequence. Reference forward kinematics defines the targets, so the reference error is zero by construction. Increasing the forearm length by 20 mm translates the wrist along a unit link axis. Under unchanged joint commands the expected tool position error is exactly 20 mm. This provides a check on transformations and pairing.
+
+| Forearm | Samples within 5 mm | First-pose shoulder holding torque |
+|---|---:|---:|
+| 165.46 mm | 5 of 5 | 3.586 N·m |
+| 185.46 mm | 0 of 5 | 3.845 N·m |
+
+The [generator](../../projects/manipulator/embodiment_pilot.py) emits one JSONL row per design and sample. Join variants by `pair_id` within a common tolerance. A passing row only satisfies the position threshold. Torques assume zero payload and a material density of 2,700 kg/m³. These ten rows describe one synthetic trajectory. They provide no estimate of learned policy transfer, dynamic tracking, energy consumption or real-world success.
+
+The next control should retarget the same positions using inverse kinematics, retain the failed cases and check joint travel and actuator demand. Then compare a frozen learned controller with and without the adapter on independently specified targets.

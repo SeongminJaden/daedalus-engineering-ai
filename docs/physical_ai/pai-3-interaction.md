@@ -1,10 +1,12 @@
 # PAI-3 · Interaction evaluation
 
-Status: **PLANNED** · As of: 2026-12-08 · Depends on: PAI-1, PAI-2
+Status: **PLANNED** · As of: 2026-12-18 · Depends on: PAI-1, PAI-2
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
 ## Objective
+
+Retarget common Cartesian tasks across arm designs. Check joint travel, torque, interference and outcomes on held-out task instances. [Study protocol](embodiment.md)
 
 Test whether geometrically similar outputs preserve their meaning in simulated robot tasks.
 

@@ -1,10 +1,12 @@
 # PAI-6 · Measurement & real-world checks
 
-Status: **PLANNED** · As of: 2026-12-02 · Depends on: PAI-3
+Status: **PLANNED** · As of: 2026-12-18 · Depends on: PAI-3
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
 ## Objective
+
+Build representative feasible designs and compare calibrated physical measurements with predicted loads, dimensions and task outcomes. [Study protocol](embodiment.md)
 
 Narrow simulation hypotheses into measurable physical experiments and validate them.
 

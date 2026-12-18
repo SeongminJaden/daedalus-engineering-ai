@@ -1,10 +1,12 @@
 # PAI-0 · Reproducible baseline
 
-Status: **PLANNED** · As of: 2026-12-02 · Depends on: None
+Status: **IN PROGRESS** · As of: 2026-12-18 · Depends on: None
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
 ## Objective
+
+Replay identical synthetic commands on two arm geometries. Check tool position, static torque, paired identifiers and reproducibility before evaluating learned controllers. [Study protocol](embodiment.md)
 
 Reproduce the existing implementation and record the actual state of capabilities, equipment and data. Distinguish code availability from execution in the current environment.
 
@@ -71,3 +73,5 @@ Ubuntu run `pai0_labelled_box_001` verified solver availability and generated
 one labelled box using Gmsh 4.15.2 and CalculiX 2.21. Coarse and fine meshes
 contained 1,075 and 2,424 nodes. The recorded fine-mesh mean tip deflection
 was −30.62 µm at −100 N. This is a simulated label for one case.
+
+The [paired forearm pilot](embodiment.md#first-executable-control) provides an analytical control with ten sample records. Dynamic and learned-policy checks remain open.

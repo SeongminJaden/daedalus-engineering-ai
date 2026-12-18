@@ -1,10 +1,12 @@
 # PAI-7 · Public benchmark & release
 
-Status: **PLANNED** · As of: 2026-12-02 · Depends on: PAI-2, PAI-3
+Status: **PLANNED** · As of: 2026-12-18 · Depends on: PAI-2, PAI-3
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
 ## Objective
+
+Release Daedalus-Embodiment with paired designs, policy provenance, failed trials, repair histories, held-out splits and reproducible evaluation scripts. [Study protocol](embodiment.md)
 
 Publish reproducible data, evaluations and documentation that enable evidence-based contributions.
 

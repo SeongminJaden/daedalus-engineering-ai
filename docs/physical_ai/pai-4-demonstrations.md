@@ -1,10 +1,12 @@
 # PAI-4 · Demonstrations & learning
 
-Status: **PLANNED** · As of: 2026-12-08 · Depends on: PAI-3
+Status: **PLANNED** · As of: 2026-12-18 · Depends on: PAI-3
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
 ## Objective
+
+Import licensed demonstrations, freeze a versioned policy and compare direct replay, adapter-only transfer and fine-tuning under matched conditions. [Study protocol](embodiment.md)
 
 Extend asset collections into trainable episodes with observations, actions and success criteria.
 

@@ -15508,3 +15508,9 @@ WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. 
 The [asymmetric control](pai-2-compression.md#asymmetric-contour-control) matched the eight-ray pattern at 814 faces after three meridian shifts. Signed distances differed. Next, test held-out angles without refitting the control.
 
 WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No separate defect established. No upload, report or credit use.
+
+### Daedalus-Embodiment research baseline
+
+2026-12-18 KST. The [primary program](embodiment.md) now studies robot design conditioned on demonstrations and pretrained policies. The independent WEB track remains a fidelity study. The synthetic replay emitted five matched pose pairs for two six-axis arms. A 20 mm forearm extension yielded 20 mm tool error at every pose as expected. Ten records reproduced byte for byte. A separate three-length check also reproduced the expected position offsets. These are kinematic and static estimates.
+
+Five pilot tests passed. A broader manipulator run timed out at 150 seconds with three failures. Rechecking those cases and the pilot with temporary torch and manifold3d dependencies gave seven passes and one skip for missing solver prerequisites. The full suite remains unverified. Next, implement inverse-kinematic retargeting with joint travel and torque checks and retain unreachable targets as failures before importing a learned policy.
