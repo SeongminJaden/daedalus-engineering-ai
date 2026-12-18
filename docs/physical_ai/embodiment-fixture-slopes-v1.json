@@ -1,0 +1,1129 @@
+{
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "finite_difference": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.5242740749454597,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.37790063507145444,
+            "min_q_rad": 0.10943691214187042,
+            "passes": true,
+            "speed_rad_s": 0.25762443855564504
+          },
+          {
+            "acceleration_rad_s2": 0.673975348301276,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.8168200468819755,
+            "min_q_rad": -1.1916695318605677,
+            "passes": true,
+            "speed_rad_s": 0.35329469456743484
+          },
+          {
+            "acceleration_rad_s2": 0.6294399002442386,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.148276086219559,
+            "min_q_rad": 1.8733686520554433,
+            "passes": true,
+            "speed_rad_s": 0.2740301211639598
+          },
+          {
+            "acceleration_rad_s2": 1.2172836282787918,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.062226072502592614,
+            "min_q_rad": -0.6512833935164063,
+            "passes": true,
+            "speed_rad_s": 0.5603115885477613
+          },
+          {
+            "acceleration_rad_s2": 0.3900164948043445,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9489677728952511,
+            "min_q_rad": -1.144571768616746,
+            "passes": true,
+            "speed_rad_s": 0.19851777892335581
+          },
+          {
+            "acceleration_rad_s2": 0.5541059540404331,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.44333198423538767,
+            "min_q_rad": 0.24473322400065547,
+            "passes": true,
+            "speed_rad_s": 0.21405764148605022
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 2.1828568933757942e-08,
+        "sampled_peak": {
+          "error_m": 2.714845235527939e-05,
+          "residual_base_m": [
+            -2.515514503280996e-05,
+            -6.436035358950327e-06,
+            -7.926827393321523e-06
+          ],
+          "segment": 0,
+          "subdivision": 5
+        },
+        "sites": 108
+      },
+      "payload_kg": 0.5,
+      "role": "candidate",
+      "status": "evaluated",
+      "task_id": "panel_rows-01",
+      "task_jacobian": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.42048032399567903,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.3778892181483634,
+            "min_q_rad": 0.10944693685389449,
+            "passes": true,
+            "speed_rad_s": 0.25539477802059557
+          },
+          {
+            "acceleration_rad_s2": 0.5424022059076979,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.8168349110498062,
+            "min_q_rad": -1.1916545326232828,
+            "passes": true,
+            "speed_rad_s": 0.3535410697124671
+          },
+          {
+            "acceleration_rad_s2": 0.5212094472458833,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.14826709155474,
+            "min_q_rad": 1.8733817032433453,
+            "passes": true,
+            "speed_rad_s": 0.27363142972265975
+          },
+          {
+            "acceleration_rad_s2": 0.9973373471836238,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.062246796205147226,
+            "min_q_rad": -0.6512577514405736,
+            "passes": true,
+            "speed_rad_s": 0.5554197786801247
+          },
+          {
+            "acceleration_rad_s2": 0.31964453858676334,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9489768295460994,
+            "min_q_rad": -1.1445640910103525,
+            "passes": true,
+            "speed_rad_s": 0.19680910747525138
+          },
+          {
+            "acceleration_rad_s2": 0.46773475987136,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.4433214209006176,
+            "min_q_rad": 0.244737955282359,
+            "passes": true,
+            "speed_rad_s": 0.21111355568401832
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 1.5618042150806882e-08,
+        "sampled_peak": {
+          "error_m": 2.6261259796257554e-06,
+          "residual_base_m": [
+            -2.4413296339657396e-06,
+            -7.182988397848208e-07,
+            -6.484551302517563e-07
+          ],
+          "segment": 11,
+          "subdivision": 4
+        },
+        "sites": 108
+      },
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "finite_difference": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.5242745650945038,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.3779009280134243,
+            "min_q_rad": 0.10943694851156166,
+            "passes": true,
+            "speed_rad_s": 0.2576246951047353
+          },
+          {
+            "acceleration_rad_s2": 0.6739752919223878,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.8168196686057274,
+            "min_q_rad": -1.1916691287678791,
+            "passes": true,
+            "speed_rad_s": 0.35329466281111804
+          },
+          {
+            "acceleration_rad_s2": 0.6294401177565454,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.1482763643074567,
+            "min_q_rad": 1.8733688376115596,
+            "passes": true,
+            "speed_rad_s": 0.2740302137013343
+          },
+          {
+            "acceleration_rad_s2": 1.2172834839669493,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.06222609635659075,
+            "min_q_rad": -0.6512834332066806,
+            "passes": true,
+            "speed_rad_s": 0.5603116041325409
+          },
+          {
+            "acceleration_rad_s2": 0.39001633436581806,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9489684169848625,
+            "min_q_rad": -1.1445723324709878,
+            "passes": true,
+            "speed_rad_s": 0.19851770174245822
+          },
+          {
+            "acceleration_rad_s2": 0.5541051934943656,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.44333164138894116,
+            "min_q_rad": 0.24473320510451874,
+            "passes": true,
+            "speed_rad_s": 0.21405731985053353
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 2.3018769905806606e-08,
+        "sampled_peak": {
+          "error_m": 2.714867459751949e-05,
+          "residual_base_m": [
+            -2.515535200993912e-05,
+            -6.435723054005007e-06,
+            -7.927185277902894e-06
+          ],
+          "segment": 0,
+          "subdivision": 5
+        },
+        "sites": 108
+      },
+      "payload_kg": 0.55,
+      "role": "candidate",
+      "status": "evaluated",
+      "task_id": "panel_rows-01",
+      "task_jacobian": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.4204796124304117,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.3778895110788188,
+            "min_q_rad": 0.10944697323343747,
+            "passes": true,
+            "speed_rad_s": 0.25539508297561747
+          },
+          {
+            "acceleration_rad_s2": 0.5424025502076522,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.8168345327720362,
+            "min_q_rad": -1.1916541295318206,
+            "passes": true,
+            "speed_rad_s": 0.35354105280514325
+          },
+          {
+            "acceleration_rad_s2": 0.5212090993733911,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.148267369639658,
+            "min_q_rad": 1.8733818888038873,
+            "passes": true,
+            "speed_rad_s": 0.2736315002882111
+          },
+          {
+            "acceleration_rad_s2": 0.9973359877365345,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.062246820062786944,
+            "min_q_rad": -0.6512577911325079,
+            "passes": true,
+            "speed_rad_s": 0.5554198659034619
+          },
+          {
+            "acceleration_rad_s2": 0.31964303183467624,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9489774736331105,
+            "min_q_rad": -1.144564654869826,
+            "passes": true,
+            "speed_rad_s": 0.19680901755654143
+          },
+          {
+            "acceleration_rad_s2": 0.4677335977291134,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.44332107807015747,
+            "min_q_rad": 0.2447379363761055,
+            "passes": true,
+            "speed_rad_s": 0.21111326841178057
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 1.6383338636360164e-08,
+        "sampled_peak": {
+          "error_m": 2.626100917081451e-06,
+          "residual_base_m": [
+            -2.441290958757286e-06,
+            -7.184018545849537e-07,
+            -6.483851145074736e-07
+          ],
+          "segment": 11,
+          "subdivision": 4
+        },
+        "sites": 108
+      },
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "finite_difference": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.5242747960499772,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.377901195001857,
+            "min_q_rad": 0.10943699193134672,
+            "passes": true,
+            "speed_rad_s": 0.25762492467705544
+          },
+          {
+            "acceleration_rad_s2": 0.7030250650084067,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.9268559250371411,
+            "min_q_rad": -1.3181942586558044,
+            "passes": true,
+            "speed_rad_s": 0.36969469410869216
+          },
+          {
+            "acceleration_rad_s2": 0.5973469496751551,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.21544637550732,
+            "min_q_rad": 1.9531893385667314,
+            "passes": true,
+            "speed_rad_s": 0.261410823439268
+          },
+          {
+            "acceleration_rad_s2": 1.2926541454602436,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.06311991201791081,
+            "min_q_rad": -0.6788606198094332,
+            "passes": true,
+            "speed_rad_s": 0.5880816213886261
+          },
+          {
+            "acceleration_rad_s2": 0.4171931838064895,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9022533901311567,
+            "min_q_rad": -1.1144157461976183,
+            "passes": true,
+            "speed_rad_s": 0.21378500585920418
+          },
+          {
+            "acceleration_rad_s2": 0.6676336217380543,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.48917299293299843,
+            "min_q_rad": 0.24682566681395463,
+            "passes": true,
+            "speed_rad_s": 0.2607375114265403
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 2.8442524491267323e-08,
+        "sampled_peak": {
+          "error_m": 2.7146133990976077e-05,
+          "residual_base_m": [
+            -2.512836052060291e-05,
+            -6.204409805989216e-06,
+            -8.184337918364357e-06
+          ],
+          "segment": 0,
+          "subdivision": 5
+        },
+        "sites": 108
+      },
+      "payload_kg": 0.5,
+      "role": "baseline",
+      "status": "evaluated",
+      "task_id": "panel_rows-01",
+      "task_jacobian": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.42048152669251915,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.37788977805946034,
+            "min_q_rad": 0.10944701666533938,
+            "passes": true,
+            "speed_rad_s": 0.2553953029662549
+          },
+          {
+            "acceleration_rad_s2": 0.5674653889371782,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.9268714780917789,
+            "min_q_rad": -1.3181785630344822,
+            "passes": true,
+            "speed_rad_s": 0.36996517911681326
+          },
+          {
+            "acceleration_rad_s2": 0.49372991722948395,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.215437737455681,
+            "min_q_rad": 1.953201762096758,
+            "passes": true,
+            "speed_rad_s": 0.26078391226044323
+          },
+          {
+            "acceleration_rad_s2": 1.0600994350121464,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.06314124549642289,
+            "min_q_rad": -0.6788333752538782,
+            "passes": true,
+            "speed_rad_s": 0.5833242712678259
+          },
+          {
+            "acceleration_rad_s2": 0.33406195230701585,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9022628714166915,
+            "min_q_rad": -1.1144069374776457,
+            "passes": true,
+            "speed_rad_s": 0.21381199753746158
+          },
+          {
+            "acceleration_rad_s2": 0.5588226288663416,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.48916004623605736,
+            "min_q_rad": 0.24683167101666748,
+            "passes": true,
+            "speed_rad_s": 0.2570820020992647
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 2.0212363280410117e-08,
+        "sampled_peak": {
+          "error_m": 2.6219626603126993e-06,
+          "residual_base_m": [
+            -2.4385051812948645e-06,
+            -7.035591137857337e-07,
+            -6.58320018137972e-07
+          ],
+          "segment": 11,
+          "subdivision": 4
+        },
+        "sites": 108
+      },
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "finite_difference": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.524275345159972,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.37790153434998136,
+            "min_q_rad": 0.10943703523778124,
+            "passes": true,
+            "speed_rad_s": 0.25762522116650444
+          },
+          {
+            "acceleration_rad_s2": 0.7030249902159491,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.9268554742201667,
+            "min_q_rad": -1.3181937861755497,
+            "passes": true,
+            "speed_rad_s": 0.3696946648910501
+          },
+          {
+            "acceleration_rad_s2": 0.5973471965981652,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.215446705485521,
+            "min_q_rad": 1.9531895593949653,
+            "passes": true,
+            "speed_rad_s": 0.261410931735525
+          },
+          {
+            "acceleration_rad_s2": 1.2926538279784667,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.06311993925554005,
+            "min_q_rad": -0.6788606171814684,
+            "passes": true,
+            "speed_rad_s": 0.5880815873094756
+          },
+          {
+            "acceleration_rad_s2": 0.41719299775725216,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9022541475880763,
+            "min_q_rad": -1.1144164179208402,
+            "passes": true,
+            "speed_rad_s": 0.213784918579067
+          },
+          {
+            "acceleration_rad_s2": 0.6676326209714407,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.4891725607748708,
+            "min_q_rad": 0.2468256445587685,
+            "passes": true,
+            "speed_rad_s": 0.2607370959556436
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 2.996937369144496e-08,
+        "sampled_peak": {
+          "error_m": 2.7146424421947383e-05,
+          "residual_base_m": [
+            -2.512861232153938e-05,
+            -6.204034835997738e-06,
+            -8.184812364618212e-06
+          ],
+          "segment": 0,
+          "subdivision": 5
+        },
+        "sites": 108
+      },
+      "payload_kg": 0.55,
+      "role": "baseline",
+      "status": "evaluated",
+      "task_id": "panel_rows-01",
+      "task_jacobian": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.4204808546798385,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.37789011739449047,
+            "min_q_rad": 0.1094470599834322,
+            "passes": true,
+            "speed_rad_s": 0.25539565297670397
+          },
+          {
+            "acceleration_rad_s2": 0.5674658735680702,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.9268710272729225,
+            "min_q_rad": -1.318178090555017,
+            "passes": true,
+            "speed_rad_s": 0.3699651787858481
+          },
+          {
+            "acceleration_rad_s2": 0.4937295969987905,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.2154380674302367,
+            "min_q_rad": 1.95320198293009,
+            "passes": true,
+            "speed_rad_s": 0.2607840025614026
+          },
+          {
+            "acceleration_rad_s2": 1.0600979024594914,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.06314127273739852,
+            "min_q_rad": -0.6788333726311656,
+            "passes": true,
+            "speed_rad_s": 0.583324297667689
+          },
+          {
+            "acceleration_rad_s2": 0.33406023163043547,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9022636288705641,
+            "min_q_rad": -1.1144076092071658,
+            "passes": true,
+            "speed_rad_s": 0.2138119696024055
+          },
+          {
+            "acceleration_rad_s2": 0.558821211345061,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.48915961409895475,
+            "min_q_rad": 0.24683164874916863,
+            "passes": true,
+            "speed_rad_s": 0.2570816260213197
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 2.1174185378626048e-08,
+        "sampled_peak": {
+          "error_m": 2.6219203615386353e-06,
+          "residual_base_m": [
+            -2.4384517849543097e-06,
+            -7.036786981551813e-07,
+            -6.582215162592745e-07
+          ],
+          "segment": 11,
+          "subdivision": 4
+        },
+        "sites": 108
+      },
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "finite_difference": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.5283404487586703,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.4450850782244234,
+            "min_q_rad": 0.17023824277777416,
+            "passes": true,
+            "speed_rad_s": 0.2632527699426429
+          },
+          {
+            "acceleration_rad_s2": 0.6349686724174652,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.7161597675125081,
+            "min_q_rad": -1.069214856931956,
+            "passes": true,
+            "speed_rad_s": 0.3321543185448826
+          },
+          {
+            "acceleration_rad_s2": 0.6303894041574292,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.106813603279769,
+            "min_q_rad": 1.8296687127579727,
+            "passes": true,
+            "speed_rad_s": 0.27526465502296715
+          },
+          {
+            "acceleration_rad_s2": 1.1388070980300595,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.12562114895574403,
+            "min_q_rad": -0.69345220434403,
+            "passes": true,
+            "speed_rad_s": 0.5387390504223617
+          },
+          {
+            "acceleration_rad_s2": 0.338622154346621,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -1.0350200781912415,
+            "min_q_rad": -1.203922539010255,
+            "passes": true,
+            "speed_rad_s": 0.1724716151823029
+          },
+          {
+            "acceleration_rad_s2": 0.4232837937369236,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.41719315887836095,
+            "min_q_rad": 0.2695813852778196,
+            "passes": true,
+            "speed_rad_s": 0.1615581433982546
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 2.19915002219811e-08,
+        "sampled_peak": {
+          "error_m": 2.7128383924120992e-05,
+          "residual_base_m": [
+            -2.516731319557548e-05,
+            -6.7211821421641956e-06,
+            -7.575042670650229e-06
+          ],
+          "segment": 0,
+          "subdivision": 5
+        },
+        "sites": 108
+      },
+      "payload_kg": 0.5,
+      "role": "candidate",
+      "status": "evaluated",
+      "task_id": "panel_rows-02",
+      "task_jacobian": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.42220437820835766,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.4450735092107976,
+            "min_q_rad": 0.17024864560934172,
+            "passes": true,
+            "speed_rad_s": 0.26123427785772185
+          },
+          {
+            "acceleration_rad_s2": 0.5099622232854805,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.7161737441576468,
+            "min_q_rad": -1.0692007597725528,
+            "passes": true,
+            "speed_rad_s": 0.33236912498865934
+          },
+          {
+            "acceleration_rad_s2": 0.5218843378197813,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.1068045021496555,
+            "min_q_rad": 1.8296817834371335,
+            "passes": true,
+            "speed_rad_s": 0.27467245668199475
+          },
+          {
+            "acceleration_rad_s2": 0.9266462016514881,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.12564170565875551,
+            "min_q_rad": -0.693427985774901,
+            "passes": true,
+            "speed_rad_s": 0.5338375140044294
+          },
+          {
+            "acceleration_rad_s2": 0.28150128805711017,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -1.035028044144255,
+            "min_q_rad": -1.2039161124362094,
+            "passes": true,
+            "speed_rad_s": 0.17054375910247566
+          },
+          {
+            "acceleration_rad_s2": 0.3575359485856151,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.41718518257127996,
+            "min_q_rad": 0.26958470094457876,
+            "passes": true,
+            "speed_rad_s": 0.15940082929615912
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 1.603272557495694e-08,
+        "sampled_peak": {
+          "error_m": 2.626127362176926e-06,
+          "residual_base_m": [
+            -2.4394249292037114e-06,
+            -7.364357128811847e-07,
+            -6.351483117721295e-07
+          ],
+          "segment": 11,
+          "subdivision": 4
+        },
+        "sites": 108
+      },
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "finite_difference": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.5283409243976411,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.44508539625650356,
+            "min_q_rad": 0.17023830615123228,
+            "passes": true,
+            "speed_rad_s": 0.2632530227565686
+          },
+          {
+            "acceleration_rad_s2": 0.6349686017242859,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.7161593937943973,
+            "min_q_rad": -1.0692144416626201,
+            "passes": true,
+            "speed_rad_s": 0.3321542700300743
+          },
+          {
+            "acceleration_rad_s2": 0.6303895675858466,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.106813807490333,
+            "min_q_rad": 1.8296688546902025,
+            "passes": true,
+            "speed_rad_s": 0.27526471795404595
+          },
+          {
+            "acceleration_rad_s2": 1.1388071026946962,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.12562119165985297,
+            "min_q_rad": -0.6934523169509653,
+            "passes": true,
+            "speed_rad_s": 0.538739119388707
+          },
+          {
+            "acceleration_rad_s2": 0.33862203371174826,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -1.0350206579269976,
+            "min_q_rad": -1.2039230541037598,
+            "passes": true,
+            "speed_rad_s": 0.17247155560296518
+          },
+          {
+            "acceleration_rad_s2": 0.4232831908510011,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.41719284295940123,
+            "min_q_rad": 0.2695813458063465,
+            "passes": true,
+            "speed_rad_s": 0.16155787862895662
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 2.3190177395954546e-08,
+        "sampled_peak": {
+          "error_m": 2.712862182238193e-05,
+          "residual_base_m": [
+            -2.5167551768405435e-05,
+            -6.720856101930849e-06,
+            -7.575391291780804e-06
+          ],
+          "segment": 0,
+          "subdivision": 5
+        },
+        "sites": 108
+      },
+      "payload_kg": 0.55,
+      "role": "candidate",
+      "status": "evaluated",
+      "task_id": "panel_rows-02",
+      "task_jacobian": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.4222036375678023,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.44507382723168787,
+            "min_q_rad": 0.17024870899275305,
+            "passes": true,
+            "speed_rad_s": 0.2612345573764587
+          },
+          {
+            "acceleration_rad_s2": 0.5099625272945477,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.716173370437609,
+            "min_q_rad": -1.0692003445053537,
+            "passes": true,
+            "speed_rad_s": 0.3323690917246686
+          },
+          {
+            "acceleration_rad_s2": 0.5218840045816802,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.1068047063585293,
+            "min_q_rad": 1.8296819253725398,
+            "passes": true,
+            "speed_rad_s": 0.274672504998629
+          },
+          {
+            "acceleration_rad_s2": 0.9266450049145343,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.12564174836780928,
+            "min_q_rad": -0.6934280983804579,
+            "passes": true,
+            "speed_rad_s": 0.5338376589333415
+          },
+          {
+            "acceleration_rad_s2": 0.2814998936841652,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -1.0350286238781483,
+            "min_q_rad": -1.203916627533794,
+            "passes": true,
+            "speed_rad_s": 0.17054367398776066
+          },
+          {
+            "acceleration_rad_s2": 0.35753503018239113,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.41718486666530497,
+            "min_q_rad": 0.2695846614638852,
+            "passes": true,
+            "speed_rad_s": 0.15940059102189208
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 1.6833496293865212e-08,
+        "sampled_peak": {
+          "error_m": 2.626097449688094e-06,
+          "residual_base_m": [
+            -2.439376853194414e-06,
+            -7.365490498631969e-07,
+            -6.350778538913574e-07
+          ],
+          "segment": 11,
+          "subdivision": 4
+        },
+        "sites": 108
+      },
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "finite_difference": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.5283412435903747,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.4450857403147558,
+            "min_q_rad": 0.17023838892534526,
+            "passes": true,
+            "speed_rad_s": 0.2632532881969316
+          },
+          {
+            "acceleration_rad_s2": 0.660213834245124,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.824652734238383,
+            "min_q_rad": -1.1923395319445713,
+            "passes": true,
+            "speed_rad_s": 0.34674590582017367
+          },
+          {
+            "acceleration_rad_s2": 0.596508085974764,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.1755780001072806,
+            "min_q_rad": 1.9119448482521717,
+            "passes": true,
+            "speed_rad_s": 0.26183872253920326
+          },
+          {
+            "acceleration_rad_s2": 1.1947762030667404,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.12693952693997368,
+            "min_q_rad": -0.7153570855196458,
+            "passes": true,
+            "speed_rad_s": 0.5600233906949141
+          },
+          {
+            "acceleration_rad_s2": 0.3613032476677607,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9935907251930798,
+            "min_q_rad": -1.1779142776086966,
+            "passes": true,
+            "speed_rad_s": 0.1859618590193769
+          },
+          {
+            "acceleration_rad_s2": 0.5151633163749187,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.4586492097429484,
+            "min_q_rad": 0.27313626855562023,
+            "passes": true,
+            "speed_rad_s": 0.20070823220686831
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 2.8644937094738467e-08,
+        "sampled_peak": {
+          "error_m": 2.711846735949007e-05,
+          "residual_base_m": [
+            -2.5149542609145965e-05,
+            -6.513208010152628e-06,
+            -7.7775253066103e-06
+          ],
+          "segment": 0,
+          "subdivision": 5
+        },
+        "sites": 108
+      },
+      "payload_kg": 0.5,
+      "role": "baseline",
+      "status": "evaluated",
+      "task_id": "panel_rows-02",
+      "task_jacobian": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.42220515281165566,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.4450741712803749,
+            "min_q_rad": 0.17024879178013747,
+            "passes": true,
+            "speed_rad_s": 0.2612348200748416
+          },
+          {
+            "acceleration_rad_s2": 0.5324385311107325,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.8246673154615247,
+            "min_q_rad": -1.1923248099971857,
+            "passes": true,
+            "speed_rad_s": 0.34693938998475726
+          },
+          {
+            "acceleration_rad_s2": 0.49291151188696963,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.1755692855451527,
+            "min_q_rad": 1.9119572552313184,
+            "passes": true,
+            "speed_rad_s": 0.2610383715333665
+          },
+          {
+            "acceleration_rad_s2": 0.9730501388435181,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.12696058908785543,
+            "min_q_rad": -0.7153316762099726,
+            "passes": true,
+            "speed_rad_s": 0.5548690139149419
+          },
+          {
+            "acceleration_rad_s2": 0.2940799534509036,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9935990268273702,
+            "min_q_rad": -1.17790682943952,
+            "passes": true,
+            "speed_rad_s": 0.18506924920847237
+          },
+          {
+            "acceleration_rad_s2": 0.43170437705516823,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.45863926746369127,
+            "min_q_rad": 0.2731407750396739,
+            "passes": true,
+            "speed_rad_s": 0.19787747626327143
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 2.079884701340071e-08,
+        "sampled_peak": {
+          "error_m": 2.621763499188234e-06,
+          "residual_base_m": [
+            -2.436929087947924e-06,
+            -7.218917979935275e-07,
+            -6.433449292399096e-07
+          ],
+          "segment": 11,
+          "subdivision": 4
+        },
+        "sites": 108
+      },
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "finite_difference": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.5283417842465998,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.44508611320038544,
+            "min_q_rad": 0.17023846474028095,
+            "passes": true,
+            "speed_rad_s": 0.2632535835933919
+          },
+          {
+            "acceleration_rad_s2": 0.6602137387551401,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.8246522897695818,
+            "min_q_rad": -1.1923390422017999,
+            "passes": true,
+            "speed_rad_s": 0.34674585304941935
+          },
+          {
+            "acceleration_rad_s2": 0.59650826801196,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.175578244897854,
+            "min_q_rad": 1.9119450202742918,
+            "passes": true,
+            "speed_rad_s": 0.2618387952700031
+          },
+          {
+            "acceleration_rad_s2": 1.1947761091877105,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.12693957621006988,
+            "min_q_rad": -0.7153571837578533,
+            "passes": true,
+            "speed_rad_s": 0.5600234364888927
+          },
+          {
+            "acceleration_rad_s2": 0.36130309966516916,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9935914152366803,
+            "min_q_rad": -1.177914893602049,
+            "passes": true,
+            "speed_rad_s": 0.18596178686306822
+          },
+          {
+            "acceleration_rad_s2": 0.5151625454856876,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.45864882102876003,
+            "min_q_rad": 0.27313622191880393,
+            "passes": true,
+            "speed_rad_s": 0.20070789833329772
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 3.017977434610745e-08,
+        "sampled_peak": {
+          "error_m": 2.711877928735381e-05,
+          "residual_base_m": [
+            -2.5149838017535508e-05,
+            -6.512813345237356e-06,
+            -7.777988175488184e-06
+          ],
+          "segment": 0,
+          "subdivision": 5
+        },
+        "sites": 108
+      },
+      "payload_kg": 0.55,
+      "role": "baseline",
+      "status": "evaluated",
+      "task_id": "panel_rows-02",
+      "task_jacobian": {
+        "joints": [
+          {
+            "acceleration_rad_s2": 0.4222044195252193,
+            "joint": "j1_base_yaw",
+            "max_q_rad": 0.44507454415311354,
+            "min_q_rad": 0.17024886760693902,
+            "passes": true,
+            "speed_rad_s": 0.26123514527348307
+          },
+          {
+            "acceleration_rad_s2": 0.5324389009276056,
+            "joint": "j2_shoulder",
+            "max_q_rad": -0.8246668709902711,
+            "min_q_rad": -1.192324320256491,
+            "passes": true,
+            "speed_rad_s": 0.3469393632870055
+          },
+          {
+            "acceleration_rad_s2": 0.49291120146665485,
+            "joint": "j3_elbow",
+            "max_q_rad": 2.1755695303336333,
+            "min_q_rad": 1.911957427257044,
+            "passes": true,
+            "speed_rad_s": 0.2610384327715908
+          },
+          {
+            "acceleration_rad_s2": 0.9730487955207271,
+            "joint": "j4_wrist_roll",
+            "max_q_rad": -0.1269606383631042,
+            "min_q_rad": -0.7153317744487127,
+            "passes": true,
+            "speed_rad_s": 0.5548691473821092
+          },
+          {
+            "acceleration_rad_s2": 0.294078346275093,
+            "joint": "j5_wrist_pitch",
+            "max_q_rad": -0.9935997168686408,
+            "min_q_rad": -1.177907445437967,
+            "passes": true,
+            "speed_rad_s": 0.1850691921899081
+          },
+          {
+            "acceleration_rad_s2": 0.4317032444811931,
+            "joint": "j6_tool_roll",
+            "max_q_rad": 0.4586388787660707,
+            "min_q_rad": 0.2731407283918034,
+            "passes": true,
+            "speed_rad_s": 0.1978771744647192
+          }
+        ],
+        "kinematics_pass": true,
+        "passing_knots": 13,
+        "peak_knot_error_m": 2.1809398071748698e-08,
+        "sampled_peak": {
+          "error_m": 2.621714569680708e-06,
+          "residual_base_m": [
+            -2.436863010775056e-06,
+            -7.220255356424216e-07,
+            -6.432457364590172e-07
+          ],
+          "segment": 11,
+          "subdivision": 4
+        },
+        "sites": 108
+      },
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    }
+  ],
+  "feedforward_sha256": "84738de084342ed9751acbfe10230ec163d4aff4b9e380c3f201c9816d472266",
+  "manifest_sha256": "9ab4b01ea70b0a3da0b987efc58a39dad2f021b7be5b9759596a47eb4336aa20",
+  "schema": "daedalus.fixture_slopes.v1",
+  "scope": "Matched corrected knots and one-sided sample times. Undamped full rank tool Jacobian maps the original base-frame quintic translation and SLERP angular velocity to joint rates. Static gravity offset is applied at knots only; its derivative is omitted. Travel, speed and acceleration extrema cover each cubic. Loaded position errors are sampled equivalent static predictions. No torque, closed-loop tracking or vibration assessment.",
+  "split": "development"
+}

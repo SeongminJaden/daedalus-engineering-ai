@@ -16030,3 +16030,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Compensated commands](embodiment.md#gravity-compensation-at-commanded-knots) recovered 104 of 104 numerical knot passes but raised every sampled path maximum. Next compare interpolation slopes derived from the task velocity and local Jacobian against the current finite differences on the same corrected knots. Recheck kinematic extrema and compare both paths on a shared time grid. Preserve reserved outcomes.
 
 [Independent tray rotation](pai-2-compression.md#independent-tray-rotation) preserved all 36 local rigid source clearances but only 12 on the archived WEB geometry. Next test a hybrid estimate using global translation and local rotation around each tray centroid. The offline source control matched all expected angles. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Task velocity interpolation and moving pivots — 2026-12-19 KST
+
+[Jacobian rates](embodiment.md#joint-rates-from-the-tool-jacobian) reduced sampled peak error to 2.626 and 2.622 µm. Next compare loaded inverse dynamics for both slope choices, including torque margins and acceleration discontinuities at internal knots. Preserve reserved outcomes.
+
+[Hybrid registration](pai-2-compression.md#estimating-tray-rotation-and-translation-separately) cleared 24 or 25 archived WEB commands with pure rotation but lost all source clearances when an individual tray shifted by 30 µm. Next test an independent tray pivot observation and determine its required precision. No new organizer email. Live replies and APP eligibility remain unverified. No login retry, upload, debit or cloud launch.

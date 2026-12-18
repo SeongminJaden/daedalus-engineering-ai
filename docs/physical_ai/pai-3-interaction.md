@@ -229,3 +229,5 @@ Across 864 [paired tool displacement samples](embodiment.md#tool-motion-under-fo
 The [target-frame comparison](embodiment.md#loaded-position-in-the-target-frame) uses 864 sampled states and replays the frozen nominal residual at the original knots. The 0.1 µm IK tolerance diagnoses numerical convergence. Applying it to loaded positions is a sensitivity analysis and leaves the separate 0.5 mm hold criterion unchanged.
 
 [Gravity compensation](embodiment.md#gravity-compensation-at-commanded-knots) restored all 104 knot passes in the prescribed-motion model while increasing all eight sampled path maxima. Keep knot and path metrics separate when testing trajectory changes. No held-out scores changed.
+
+[Task velocity interpolation](embodiment.md#joint-rates-from-the-tool-jacobian) reduced the peak sampled position error by about 90% for both designs. The comparison uses identical commanded knots. Continuous extrema cover the joint polynomials only. Neither interpolation method has been qualified in a closed-loop experiment on these corrected paths.

@@ -1120,3 +1120,14 @@ Run `python -m projects.manipulator.embodiment_fixture_feedforward` to reproduce
 | Baseline | 0 → 52 | 0.0302 | 26.457 → 27.146 |
 
 The corrected paths met the joint position, speed and acceleration limits in all eight cases. The peak position error between knots increased in every case. A correction that improves placement at commanded points can worsen the interpolated path. The same beam model generated the correction and evaluated the loaded motion. The 0.1 µm threshold is a numerical diagnostic. Physical accuracy, torque feasibility and closed-loop performance remain open.
+
+### Joint rates from the tool Jacobian
+
+Run `python -m projects.manipulator.embodiment_fixture_slopes` to reproduce the [velocity comparison](embodiment-fixture-slopes-v1.json). Hold all gravity-compensated joint positions and knot times fixed. Replace centred differences with the joint rates that produce the specified tool linear and angular velocity at each knot. The calculation uses the original task velocity and omits the derivative of the gravity correction.
+
+| Arm | Peak error with centred differences (µm) | Peak error with Jacobian rates (µm) | Worst knot with Jacobian rates (µm) |
+| --- | ---: | ---: | ---: |
+| Candidate | 27.149 | 2.626 | 0.0168 |
+| Baseline | 27.146 | 2.622 | 0.0218 |
+
+All eight development paths improved on the common 864-sample grid. Increasing subdivisions from eight to 32 per segment and solving the full-rank linear systems directly reproduced each Jacobian peak to three decimal places in µm. Sampling does not certify the continuous maximum. All 104 knot cases met the numerical position criterion. Joint travel, speed and acceleration stayed within limits over each cubic. The predictions assume prescribed motion and equivalent static bending. Torque limits and feedback tracking require separate evaluation.

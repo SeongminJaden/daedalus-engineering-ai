@@ -11967,3 +11967,17 @@ In the [tray motion experiment](workcell-tray-motion-v1.json), rotate one tray a
 | ±0.50 | 4 | 36 | 3 | 12 | 4 |
 
 Each entry counts clear commands out of 36. A local rigid fit preserves every gap under rotation, including the 24 interferences already present on the export. Suppressing rotation improved the stationary export count but lost 32 clear commands on the source at 0.25 mrad. The global fit also lost clearance as the moving tray departed from the rest of the fixture. These are analytical predictions for a 19.96 mm pin.
+
+### Estimating tray rotation and translation separately
+
+[Hybrid registration](workcell-hybrid-v1.json) estimates rotation from eight visible neighbours around the nominal tray centre. Translation comes from all 35 visible centres or the 27 on other trays. The control estimates both quantities from the eight neighbours.
+
+| Tray motion at +0.25 mrad | Neighbours | All visible for translation | Other trays for translation |
+| --- | ---: | ---: | ---: |
+| Source, rotation only | 36 | 36 | 36 |
+| Job 400, rotation only | 12 | 24 | 23 |
+| Source, +30 µm along X | 36 | 0 | 0 |
+| Job 400, +30 µm along X | 12 | 9 | 4 |
+| Job 400, −30 µm along X | 12 | 5 | 2 |
+
+Entries count clear commands out of 36, pooling four independent tray moves. Across seven rotation-only settings the 35-site estimate cleared 24 or 25 commands on the export. Yet even on the source, both shared estimates missed all 36 commands when the moving tray translated by 30 µm in either direction. Calibration therefore needs independent evidence that the tray pivot stays fixed.
