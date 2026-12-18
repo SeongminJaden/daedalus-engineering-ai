@@ -15666,3 +15666,11 @@ WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports
 WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. [Pixel integration](pai-2-compression.md#stereo-pixel-response-at-the-two-witnesses) isolated cable 6 in job 400. At the first target the export passed all 16 phases at a 20-pixel threshold but only 10 at 24 pixels. At the second target the export passed all phases and the source none. No upload, charge or report. Next, check whether this is a systematic effect by evaluating the preset threshold on all targets without selecting on observed changes. Avoid a new report without evidence of a distinct mechanism.
 
 89 focused tests passed. Both archives reproduced exactly. Site build check passed.
+
+### Matched initial frames and full stereo grid
+
+2026-12-18 KST. [Full-pose holds](embodiment.md#matching-the-initial-tool-frame) matched tool position, rotation and payload center for two pairs. Under the 2 N·m shoulder cap, reference RMS errors were lower by 0.799 and 0.428 mm. Both distant control solves failed and were retained. Next, move from static holds to a bounded time-varying reference using the matched frames, precheck IK continuity and velocity feasibility and keep failed waypoints before dynamic replay.
+
+WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. [Complete grid](pai-2-compression.md#full-stereo-detection-grid) at 20 pixels showed 1,512 lost and 9,227 gained decisions across 321,776 paired observations. Seven sites lost and 103 gained at every phase. No distinct service failure established. No upload, cost or report. Next, close this detector study and review a distinct complex-workcell task involving moving geometry and collision timing against earlier evidence before considering new uploads.
+
+76 focused tests passed. Both archives reproduced byte for byte. Site build check passed.

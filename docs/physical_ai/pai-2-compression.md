@@ -11350,3 +11350,17 @@ Assume a uniformly bright square against a dark background and a 0.1 mm pixel fo
 At the first target the exported positive-Z view retained 86.14% of the area. At the second target the source negative-Z view retained 45% and the export was clear. The count decisions were unchanged at 8 and 32 subsamples per axis. Full visibility loss need not imply detection failure. These synthetic brightness decisions omit lens blur, noise, actual texture and correspondence matching.
 
 Run `python -m scripts.workcell_stereo_pixels workcell_glb.low.glb --samples 16` with the original job 400 export. The two witnesses were selected for changes in visibility and cannot estimate a failure rate.
+
+## Full stereo detection grid
+
+The [full-grid comparison](workcell-web-400-stereo-grid.json) uses all 20,111 original centers at 16 sampling phases each, including sites with unchanged geometric visibility. Each pass requires both cameras to meet the same minimum count of bright pixels. The table counts paired site and phase decisions, except for the last two columns which count distinct sites.
+
+| Minimum pixels | Source pass | Export pass | Lost | Gained | Lost at all phases | Gained at all phases |
+|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 148,348 | 157,674 | 1,319 | 10,645 | 3 | 92 |
+| 20 | 142,892 | 150,607 | 1,512 | 9,227 | 7 | 103 |
+| 24 | 131,398 | 137,388 | 2,256 | 8,246 | 24 | 108 |
+
+At 20 pixels, 274 sites lost at least one phase and 1,351 gained at least one. Gains exceeded losses in all seven cable gaps. An apparent gain may represent a simulated line of sight absent from the source. The same target shifted by a fraction of a pixel supplies correlated observations. Counts are descriptive and do not estimate a hardware error rate.
+
+Run `python -m scripts.workcell_stereo_grid workcell_glb.low.glb`. The scanline calculation checks both original witness locations against the independently projected counts. At 8 × 8 instead of 16 × 16 samples per pixel, the 20-pixel comparison yielded 1,528 losses and 9,278 gains. The direction persisted while individual decisions varied.

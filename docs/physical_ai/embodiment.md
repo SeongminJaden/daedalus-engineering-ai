@@ -373,3 +373,19 @@ Does the shorter arm still drift less when both tools start at the same position
 At a 2 N·m shoulder cap, only the shoulder saturated, on all 40 intervals. RMS includes the initial state and 40 equally spaced samples at 2.5 ms. The reference arm had less position error here, reversing the endpoint ordering found at equal joint angles. At 5 and 1.25 ms steps the respective shorter/reference RMS errors were 24.374/23.302 and 22.781/21.757 mm. Both arms held their initial position at the 10 N·m control setting.
 
 Run `python -m projects.manipulator.embodiment_shared` for the [four simulated paths](embodiment-shared-v1.json). One position and one IK seed cannot establish a preferred design across the workspace. The two comparisons also differ in posture and payload orientation.
+
+## Matching the initial tool frame
+
+To remove the orientation mismatch in the position-only comparison, both arms now solve for the same tool frame from the same seed. A bounded least-squares solve minimizes the combined position residual in metres and rotation-vector residual in radians. Both residual norms must be at most 10⁻⁷ in their respective units. Before starting a pair of holds, each tool-fixed payload center must lie within 0.25 µm of its target and the two centers must agree within 0.25 µm.
+
+The [pose archive](embodiment-pose-v1.json) contains the independently solved transforms, joint positions, residuals and hold summaries. Run `python -m projects.manipulator.embodiment_pose` to reproduce it. Positions below are in millimetres. Angles are extrinsic XYZ rotations in degrees.
+
+| Target | Position | Rotation | Shorter arm RMS | Reference RMS |
+|---|---|---|---:|---:|
+| Forward | (460, 200, 40) | (0, 0, 0) | 19.007 mm | 18.208 mm |
+| Offset | (420, 240, −35) | (10, −12, 15) | 15.479 mm | 15.051 mm |
+| Distant control | (850, 200, 40) | (0, 0, 0) | IK failed | IK failed |
+
+RMS covers the initial state and 40 updates of 2.5 ms under a 2 N·m shoulder limit. The 0.5 kg load centers matched to numerical precision at both solved targets. The shoulder alone saturated for every step. All four 10 N·m controls held their initial poses. The distant control retained both failed solves and no dynamic scores. Failure of a bounded solver from one seed alone cannot establish unreachability.
+
+The reference had lower RMS position error at both solved frames. That difference was below 1 mm in each case. These two synthetic holds leave workspace coverage and sensitivity to controller gains unresolved.

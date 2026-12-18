@@ -1,0 +1,102 @@
+{
+  "sha256": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "sites": 20111,
+  "phases": 16,
+  "subsamples": 16,
+  "count_digests": [
+    "f1e1517abd829b2fa3c4d276b91c86905af54a76a1589f6cf372101b28223e5f",
+    "268980146416eefebdd219af189e390c4c705cf79e0a5fef806e8b085c437642"
+  ],
+  "rows": [
+    {
+      "min_pixels": 16,
+      "source": 148348,
+      "export": 157674,
+      "lost": 1319,
+      "gained": 10645,
+      "always_lost": 3,
+      "always_gained": 92,
+      "ever_lost": 283,
+      "ever_gained": 1613,
+      "lost_per_gap": [
+        108,
+        195,
+        211,
+        264,
+        224,
+        147,
+        170
+      ],
+      "gained_per_gap": [
+        794,
+        1930,
+        1888,
+        1407,
+        1908,
+        2279,
+        439
+      ]
+    },
+    {
+      "min_pixels": 20,
+      "source": 142892,
+      "export": 150607,
+      "lost": 1512,
+      "gained": 9227,
+      "always_lost": 7,
+      "always_gained": 103,
+      "ever_lost": 274,
+      "ever_gained": 1351,
+      "lost_per_gap": [
+        189,
+        209,
+        184,
+        291,
+        260,
+        148,
+        231
+      ],
+      "gained_per_gap": [
+        799,
+        1369,
+        1693,
+        1351,
+        1845,
+        1719,
+        451
+      ]
+    },
+    {
+      "min_pixels": 24,
+      "source": 131398,
+      "export": 137388,
+      "lost": 2256,
+      "gained": 8246,
+      "always_lost": 24,
+      "always_gained": 108,
+      "ever_lost": 320,
+      "ever_gained": 1077,
+      "lost_per_gap": [
+        411,
+        420,
+        262,
+        120,
+        301,
+        464,
+        278
+      ],
+      "gained_per_gap": [
+        1361,
+        752,
+        1233,
+        1630,
+        1284,
+        1030,
+        956
+      ]
+    }
+  ]
+}

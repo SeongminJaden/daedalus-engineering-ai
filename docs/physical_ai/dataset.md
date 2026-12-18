@@ -766,3 +766,5 @@ In the [development archive](embodiment-development-v1.jsonl), join on manifest 
 The [vertical evaluation archive](embodiment-reserved-v1.jsonl) contains four rows keyed by frozen selection digest, task and role. Match candidate to baseline within a task. Retain both rows even if either fails. Both vertical tasks have now been observed. Future comparisons using them are exploratory.
 
 The [shared position paths](embodiment-shared-v1.json) record one case per frozen design and shoulder cap. The initial state is separate. Sample time marks the end of the integration step, and its clipping mask describes the preceding interval. These synthetic position holds are exploratory and have no held-out status.
+
+In the [pose comparison](embodiment-pose-v1.json), group by target ID and selection digest before pairing by shoulder limit. An empty hold list records an excluded pair. Preserve the initial residuals and report the number of targets meeting the frame and payload criteria separately from tracking errors.
