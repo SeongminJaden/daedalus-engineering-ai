@@ -1087,3 +1087,14 @@ Run `python -m projects.manipulator.embodiment_fixture_curvature` to reproduce t
 | Baseline | 9.029 | 0.8079 |
 
 All four peaks occur at the start of the first path under 0.55 kg using the outgoing acceleration. Each sample is an equivalent static solution under gravity and rigid motion loads. The calculation omits vibration, joint compliance and motion of the tool relative to the forearm end.
+
+### Tool motion under forearm loading
+
+Run `python -m projects.manipulator.embodiment_fixture_tool_motion` to reproduce the [paired tool predictions](embodiment-fixture-tool-motion-v1.json). Add translation of the forearm end to the displacement caused by rotation about that end in the base frame.
+
+| Arm | Peak tool displacement (µm) | Gravity at that pose (µm) | Largest vector difference from matched gravity (nm) |
+| --- | ---: | ---: | ---: |
+| Candidate | 2.1246 | 2.1228 | 23.18 |
+| Baseline | 2.6693 | 2.6671 | 30.17 |
+
+The largest displacements occur at the start of row 01. The largest motion-induced changes occur on row 02 at 1/3 s, where both displacement magnitudes decrease. The downstream links move rigidly with the forearm end. This equivalent static model excludes joint compliance, vibration and feedback correction.

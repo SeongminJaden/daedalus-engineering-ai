@@ -16012,3 +16012,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Forearm displacement](embodiment.md#forearm-bending-during-prescribed-motion) peaked at 0.5840 and 0.8079 µm under equivalent static loads. Next propagate rotation and translation together to the tool at each development sample. Compare gravity at matching poses and check the small-angle estimate against a finite rotation. Preserve reserved results.
 
 [Two offset probes](pai-2-compression.md#clearance-across-a-rejection-threshold) separated geometry and rejection effects on archived WEB data. At 120 µm neither fit rejected an observation, yet the source gap was +4.85 µm and the export gap was −1.72 µm. Next isolate which flange observations contribute most to that sign change by replacing one centre at a time. The offline source identity control matched all transitions. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Tool displacement and centre substitutions — 2026-12-19 KST
+
+[Predicted tool displacement](embodiment.md#tool-motion-under-forearm-loading) peaked at 2.1246 µm for the candidate and 2.6693 µm for the baseline. Next project displacement onto the task normal and tangent plane at matching development targets, combine it with signed nominal residuals where frames and timing match, and check for task classification changes. Preserve reserved outcomes.
+
+[Centre substitutions](pai-2-compression.md#exchanging-flange-observations) isolated three blocking pairs on source geometry. Each included 0-2. Next separate translation and rotation contributions for the 0-2 and 1-7 pair and test whether a local tray fit shares the failure. The offline identity control had no changes. No new organizer email. Authenticated replies and APP eligibility remain unverified. No login retry, upload, debit or cloud launch.

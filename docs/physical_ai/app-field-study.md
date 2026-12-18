@@ -255,3 +255,5 @@ Adding `--predictive` to the source control above cleared 120 of 144 trials at 2
 For a paired identity check run `python -m scripts.workcell_paired_commands docs/physical_ai/complex-workcell-001.glb --candidate`. Comparing the source to itself gives 132 commands blocked on both sides with zero mask changes or clearance flips. A future authorized APP export can replace the second input. Preserve its digest and keep this synthetic injection separate from native geometry measurements.
 
 Run `python -m scripts.workcell_transition docs/physical_ai/complex-workcell-001.glb --candidate` for the offline identity control. Both profiles must agree at every transition. For a future export, record first interference separately from recovery by observation rejection. The sweep changes measured centres only and leaves the collision layer fixed.
+
+The source control for `python -m scripts.workcell_centre_exchange docs/physical_ai/complex-workcell-001.glb --candidate` gives identical gaps for all 35 single and 595 paired substitutions in each direction. Keep these synthetic substitutions separate from any future APP export.

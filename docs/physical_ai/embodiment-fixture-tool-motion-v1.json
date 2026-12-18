@@ -1,0 +1,2195 @@
+{
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_linear_vs_finite_m": 5.321209582194528e-12,
+      "payload_kg": 0.5,
+      "peaks": {
+        "difference_m": {
+          "difference_base_m": [
+            -7.232321808176735e-09,
+            1.0317300792198789e-08,
+            -1.781856244591378e-08
+          ],
+          "difference_m": 2.1823252324359525e-08,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -2.8197396178630617e-06,
+              -6.4032134958031375e-06
+            ],
+            "end_rotation_rad": 6.9965759186463464e-06,
+            "end_to_tool_local_m": [
+              0.17342220980463535,
+              -0.1065668425437937,
+              0.07700630490595958
+            ],
+            "end_translation_base_m": [
+              4.597601777106462e-07,
+              -2.8739492172192495e-07,
+              4.2823436498281166e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0075723475000409e-06,
+              -1.6596903355259318e-06,
+              3.559819075488191e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0075772704920946e-06,
+              -1.659688492506556e-06,
+              3.559813720211076e-07
+            ],
+            "linear_tool_displacement_m": 1.9739555682428654e-06,
+            "linear_vs_finite_error_m": 5.283877469328182e-12,
+            "numerical_guard_m": 5.0897815817550626e-14,
+            "remainder_bound_m": 5.326658638467546e-12,
+            "rotation_contribution_base_m": [
+              5.478170927814484e-07,
+              -1.372293570784631e-06,
+              3.1315793552282643e-07
+            ]
+          },
+          "magnitude_change_m": -1.5520113550917543e-08,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -2.7452889167180695e-06,
+              -6.379376842110816e-06
+            ],
+            "end_rotation_rad": 6.945002529151076e-06,
+            "end_to_tool_local_m": [
+              0.17342220980463535,
+              -0.1065668425437937,
+              0.07700630490595958
+            ],
+            "end_translation_base_m": [
+              4.5592801617157175e-07,
+              -2.862308136971329e-07,
+              3.753082135206605e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0003401034741621e-06,
+              -1.6493730047029143e-06,
+              3.381633632212888e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0003449486839179e-06,
+              -1.6493711917143571e-06,
+              3.381628095751938e-07
+            ],
+            "linear_tool_displacement_m": 1.958435454691948e-06,
+            "linear_vs_finite_error_m": 5.202836638216075e-12,
+            "numerical_guard_m": 5.0897815817550626e-14,
+            "remainder_bound_m": 5.248419981723452e-12,
+            "rotation_contribution_base_m": [
+              5.444169325123461e-07,
+              -1.3631403780172243e-06,
+              3.0063198822312777e-07
+            ]
+          },
+          "segment": 1,
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value": 2.1823252324359525e-08
+        },
+        "gravity_m": {
+          "difference_base_m": [
+            -7.496054571891037e-10,
+            1.0347180551181462e-09,
+            -2.1081740354303863e-09
+          ],
+          "difference_m": 2.4651465592735058e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -2.8856470909997537e-06,
+              -6.393177875319096e-06
+            ],
+            "end_rotation_rad": 7.014248532755661e-06,
+            "end_to_tool_local_m": [
+              0.17428726315911894,
+              -0.1040758624909811,
+              0.07932946562205352
+            ],
+            "end_translation_base_m": [
+              4.598000248301759e-07,
+              -2.9010662486502406e-07,
+              4.3278383782355985e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0126941992205651e-06,
+              -1.6631022052571165e-06,
+              3.649023612856128e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.012699143259708e-06,
+              -1.663100348909811e-06,
+              3.649017868995649e-07
+            ],
+            "linear_tool_displacement_m": 1.9810642693727473e-06,
+            "linear_vs_finite_error_m": 5.312199892350497e-12,
+            "numerical_guard_m": 5.079148588951108e-14,
+            "remainder_bound_m": 5.361467499512164e-12,
+            "rotation_contribution_base_m": [
+              5.528991184295321e-07,
+              -1.372993724044787e-06,
+              3.216234031172089e-07
+            ]
+          },
+          "magnitude_change_m": -1.6392938149082e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -2.877044339288844e-06,
+              -6.391160966395506e-06
+            ],
+            "end_rotation_rad": 7.008874562196953e-06,
+            "end_to_tool_local_m": [
+              0.17428726315911894,
+              -0.1040758624909811,
+              0.07932946562205352
+            ],
+            "end_translation_base_m": [
+              4.593926481743264e-07,
+              -2.9000376093855725e-07,
+              4.2647524011061846e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0119446021139566e-06,
+              -1.6620674840039928e-06,
+              3.6279418946794095e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0119495378025188e-06,
+              -1.6620656308546929e-06,
+              3.627936128641345e-07
+            ],
+            "linear_tool_displacement_m": 1.979424975557839e-06,
+            "linear_vs_finite_error_m": 5.303551249931455e-12,
+            "numerical_guard_m": 5.079148588951108e-14,
+            "remainder_bound_m": 5.353255263788556e-12,
+            "rotation_contribution_base_m": [
+              5.525568896281925e-07,
+              -1.3720618699161356e-06,
+              3.201460888530726e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value": 1.9810642693727473e-06
+        },
+        "motion_m": {
+          "difference_base_m": [
+            7.982521302927975e-10,
+            -1.1444064474085373e-09,
+            1.87748844142244e-09
+          ],
+          "difference_m": 2.339195465980148e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -2.885595737314482e-06,
+              -6.393191683511253e-06
+            ],
+            "end_rotation_rad": 7.0142399917115005e-06,
+            "end_to_tool_local_m": [
+              0.17428609771667217,
+              -0.10407833887577642,
+              0.07932759451753131
+            ],
+            "end_translation_base_m": [
+              4.598001415586316e-07,
+              -2.9010490020040505e-07,
+              4.327897744907754e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0126850190084191e-06,
+              -1.6631018887047766e-06,
+              3.6489787287596887e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0126899630852932e-06,
+              -1.6631000323693808e-06,
+              3.6489729855027383e-07
+            ],
+            "linear_tool_displacement_m": 1.981058484116513e-06,
+            "linear_vs_finite_error_m": 5.312224321568209e-12,
+            "numerical_guard_m": 5.079160156472979e-14,
+            "remainder_bound_m": 5.361443853223318e-12,
+            "rotation_contribution_base_m": [
+              5.528898215266616e-07,
+              -1.3729951321689758e-06,
+              3.216183211011963e-07
+            ]
+          },
+          "magnitude_change_m": 1.7152444986027126e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -2.893481435213941e-06,
+              -6.395894771894855e-06
+            ],
+            "end_rotation_rad": 7.019950480529024e-06,
+            "end_to_tool_local_m": [
+              0.17428609771667217,
+              -0.10407833887577642,
+              0.07932759451753131
+            ],
+            "end_translation_base_m": [
+              4.60219230668745e-07,
+              -2.902366632473174e-07,
+              4.382828553327102e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.013483262535253e-06,
+              -1.6642462984939321e-06,
+              3.6677535955598195e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.013488215215586e-06,
+              -1.6642444388167894e-06,
+              3.6677478699169627e-07
+            ],
+            "linear_tool_displacement_m": 1.9827737286151156e-06,
+            "linear_vs_finite_error_m": 5.321209582194528e-12,
+            "numerical_guard_m": 5.079160156472979e-14,
+            "remainder_bound_m": 5.370177209386152e-12,
+            "rotation_contribution_base_m": [
+              5.532689845468411e-07,
+              -1.374007775569472e-06,
+              3.2294650145842527e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 1.9827737286151156e-06
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_linear_vs_finite_m": 6.114407401228354e-12,
+      "payload_kg": 0.55,
+      "peaks": {
+        "difference_m": {
+          "difference_base_m": [
+            -7.725615510016542e-09,
+            1.1062027739635088e-08,
+            -1.864219311331223e-08
+          ],
+          "difference_m": 2.3012712938614828e-08,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.053514050543235e-06,
+              -6.849026854214044e-06
+            ],
+            "end_rotation_rad": 7.498874375972042e-06,
+            "end_to_tool_local_m": [
+              0.17342220980463535,
+              -0.1065668425437937,
+              0.07700630490595958
+            ],
+            "end_translation_base_m": [
+              4.92039680632037e-07,
+              -3.0687668777023793e-07,
+              4.862009523265091e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0787889753727242e-06,
+              -1.7770848620424218e-06,
+              3.9023483823508176e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0787946337902496e-06,
+              -1.777082742877715e-06,
+              3.902342395072771e-07
+            ],
+            "linear_tool_displacement_m": 2.1152077199680047e-06,
+            "linear_vs_finite_error_m": 6.071822043687653e-12,
+            "numerical_guard_m": 5.0897815817550626e-14,
+            "remainder_bound_m": 6.1189361324432365e-12,
+            "rotation_contribution_base_m": [
+              5.867549531582127e-07,
+              -1.470206055107477e-06,
+              3.4161414427462624e-07
+            ]
+          },
+          "magnitude_change_m": -1.661327197195331e-08,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -2.9753634807431664e-06,
+              -6.823005540340581e-06
+            ],
+            "end_rotation_rad": 7.443533599444444e-06,
+            "end_to_tool_local_m": [
+              0.17342220980463535,
+              -0.1065668425437937,
+              0.07700630490595958
+            ],
+            "end_translation_base_m": [
+              4.879593878067239e-07,
+              -3.0560920458938397e-07,
+              4.30970151181944e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.071063448820908e-06,
+              -1.7660227996652011e-06,
+              3.715926652839152e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.071069018280233e-06,
+              -1.76602071513808e-06,
+              3.715920463939649e-07
+            ],
+            "linear_tool_displacement_m": 2.0985944479960514e-06,
+            "linear_vs_finite_error_m": 5.9788924779131375e-12,
+            "numerical_guard_m": 5.0897815817550626e-14,
+            "remainder_bound_m": 6.02895538375249e-12,
+            "rotation_contribution_base_m": [
+              5.831096304735092e-07,
+              -1.460411510548696e-06,
+              3.284950312757705e-07
+            ]
+          },
+          "segment": 1,
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value": 2.3012712938614828e-08
+        },
+        "gravity_m": {
+          "difference_base_m": [
+            -7.995379148859726e-10,
+            1.108888533621576e-09,
+            -2.1969819834306763e-09
+          ],
+          "difference_m": 2.5875904801294594e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.1248026559497706e-06,
+              -6.837284300517999e-06
+            ],
+            "end_rotation_rad": 7.517502793131549e-06,
+            "end_to_tool_local_m": [
+              0.17428726315911894,
+              -0.1040758624909811,
+              0.07932946562205352
+            ],
+            "end_translation_base_m": [
+              4.920739342788954e-07,
+              -3.097241884903944e-07,
+              4.918083886602408e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0842191262017131e-06,
+              -1.7806050772173343e-06,
+              4.0006887466748076e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0842248086997912e-06,
+              -1.7806029429237883e-06,
+              4.0006823177662465e-07
+            ],
+            "linear_tool_displacement_m": 2.1227682083133405e-06,
+            "linear_vs_finite_error_m": 6.104039809894506e-12,
+            "numerical_guard_m": 5.079148588951108e-14,
+            "remainder_bound_m": 6.158409646174749e-12,
+            "rotation_contribution_base_m": [
+              5.921508744208959e-07,
+              -1.470878754433394e-06,
+              3.5088739291060055e-07
+            ]
+          },
+          "magnitude_change_m": -1.7517212493438632e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.115808026255221e-06,
+              -6.83505922431978e-06
+            ],
+            "end_rotation_rad": 7.51174375604196e-06,
+            "end_to_tool_local_m": [
+              0.17428726315911894,
+              -0.1040758624909811,
+              0.07932946562205352
+            ],
+            "end_translation_base_m": [
+              4.916411268020271e-07,
+              -3.0961117425693416e-07,
+              4.852492877056223e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0834195977027505e-06,
+              -1.7794961849892932e-06,
+              3.9787189519413513e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0834252707849053e-06,
+              -1.7794940543901668e-06,
+              3.97871249793194e-07
+            ],
+            "linear_tool_displacement_m": 2.1210164870639966e-06,
+            "linear_vs_finite_error_m": 6.0942477916860745e-12,
+            "numerical_guard_m": 5.079148588951108e-14,
+            "remainder_bound_m": 6.148977544749147e-12,
+            "rotation_contribution_base_m": [
+              5.917841439828781e-07,
+              -1.4698828801332326e-06,
+              3.4934632102263175e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value": 2.1227682083133405e-06
+        },
+        "motion_m": {
+          "difference_base_m": [
+            8.538829122909705e-10,
+            -1.2283248070711241e-09,
+            1.9698843713233753e-09
+          ],
+          "difference_m": 2.473528309106834e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.1247471510314816e-06,
+              -6.837299912919732e-06
+            ],
+            "end_rotation_rad": 7.517493921320558e-06,
+            "end_to_tool_local_m": [
+              0.17428609771667217,
+              -0.10407833887577642,
+              0.07932759451753131
+            ],
+            "end_translation_base_m": [
+              4.920740622630261e-07,
+              -3.097223873310881e-07,
+              4.9181418241620175e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0842093249308071e-06,
+              -1.7806048508706152e-06,
+              4.00063835559461e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0842150074101275e-06,
+              -1.7806027166220238e-06,
+              4.0006319271545345e-07
+            ],
+            "linear_tool_displacement_m": 2.1227620627146972e-06,
+            "linear_vs_finite_error_m": 6.104001695115624e-12,
+            "numerical_guard_m": 5.079160156472979e-14,
+            "remainder_bound_m": 6.158382947125082e-12,
+            "rotation_contribution_base_m": [
+              5.921409451471012e-07,
+              -1.4708803292909358e-06,
+              3.508817744738333e-07
+            ]
+          },
+          "magnitude_change_m": 1.8383590158641313e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.133048395270043e-06,
+              -6.840247673160317e-06
+            ],
+            "end_rotation_rad": 7.523628145866815e-06,
+            "end_to_tool_local_m": [
+              0.17428609771667217,
+              -0.10407833887577642,
+              0.07932759451753131
+            ],
+            "end_translation_base_m": [
+              4.925209672869822e-07,
+              -3.0986574294983275e-07,
+              4.9756242168547026e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0850631979031355e-06,
+              -1.7818331795593778e-06,
+              4.020337179763689e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0850688903224184e-06,
+              -1.781831041429095e-06,
+              4.0203307708677683e-07
+            ],
+            "linear_tool_displacement_m": 2.1246004217305614e-06,
+            "linear_vs_finite_error_m": 6.114407401228354e-12,
+            "numerical_guard_m": 5.079160156472979e-14,
+            "remainder_bound_m": 6.1684374458942035e-12,
+            "rotation_contribution_base_m": [
+              5.925479230354362e-07,
+              -1.4719652984792622e-06,
+              3.522768349182298e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 2.1246004217305614e-06
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_linear_vs_finite_m": 7.726724213016292e-12,
+      "payload_kg": 0.5,
+      "peaks": {
+        "difference_m": {
+          "difference_base_m": [
+            -9.01581326918804e-09,
+            1.2362820807746181e-08,
+            -2.3968049803746055e-08
+          ],
+          "difference_m": 2.843574578983573e-08,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.0713939356752687e-06,
+              -7.832056442671816e-06
+            ],
+            "end_rotation_rad": 8.412762259169096e-06,
+            "end_to_tool_local_m": [
+              0.17950568594663993,
+              -0.10094009686425749,
+              0.07700630490595965
+            ],
+            "end_translation_base_m": [
+              6.122848328572386e-07,
+              -4.3845821955890725e-07,
+              3.665194125756906e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.2501124986297185e-06,
+              -2.114574296802063e-06,
+              3.819541488092604e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.250119678944237e-06,
+              -2.1145717854529255e-06,
+              3.8195307579342157e-07
+            ],
+            "linear_tool_displacement_m": 2.485980933077579e-06,
+            "linear_vs_finite_error_m": 7.682132130259484e-12,
+            "numerical_guard_m": 5.090972348446487e-14,
+            "remainder_bound_m": 7.780469324636766e-12,
+            "rotation_contribution_base_m": [
+              6.378348460869985e-07,
+              -1.6761135658940184e-06,
+              3.453011345358525e-07
+            ]
+          },
+          "magnitude_change_m": -1.8639324126573877e-08,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -2.9788746032316295e-06,
+              -7.805133890088262e-06
+            ],
+            "end_rotation_rad": 8.354268905414927e-06,
+            "end_to_tool_local_m": [
+              0.17950568594663993,
+              -0.10094009686425749,
+              0.07700630490595965
+            ],
+            "end_translation_base_m": [
+              6.071070215222749e-07,
+              -4.36820698235582e-07,
+              2.9001920514639522e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.241096796777974e-06,
+              -2.1022114390645275e-06,
+              3.5798612274540176e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.241103865675049e-06,
+              -2.1022089646451794e-06,
+              3.579850259896755e-07
+            ],
+            "linear_tool_displacement_m": 2.467341608951005e-06,
+            "linear_vs_finite_error_m": 7.569341456870576e-12,
+            "numerical_guard_m": 5.090972348446487e-14,
+            "remainder_bound_m": 7.672651328303235e-12,
+            "rotation_contribution_base_m": [
+              6.33996844152774e-07,
+              -1.6653882664095974e-06,
+              3.28983105475036e-07
+            ]
+          },
+          "segment": 1,
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value": 2.843574578983573e-08
+        },
+        "gravity_m": {
+          "difference_base_m": [
+            -9.13425529158591e-10,
+            1.1911204798167013e-09,
+            -2.787726314101572e-09
+          ],
+          "difference_m": 3.166154165086052e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.1393085893449778e-06,
+              -7.82530749016113e-06
+            ],
+            "end_rotation_rad": 8.431529857309825e-06,
+            "end_to_tool_local_m": [
+              0.1802961138400183,
+              -0.09832895661098147,
+              0.07932938896919482
+            ],
+            "end_translation_base_m": [
+              6.115590320353858e-07,
+              -4.4282839516460053e-07,
+              3.665955672848562e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.254853039756032e-06,
+              -2.118952882323999e-06,
+              3.902584269077636e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.2548602401130397e-06,
+              -2.1189503589687068e-06,
+              3.902572886358458e-07
+            ],
+            "linear_tool_displacement_m": 2.4933763449033457e-06,
+            "linear_vs_finite_error_m": 7.714151017967788e-12,
+            "numerical_guard_m": 5.080244146582448e-14,
+            "remainder_bound_m": 7.825502229801697e-12,
+            "rotation_contribution_base_m": [
+              6.433012080776541e-07,
+              -1.6761219638041062e-06,
+              3.535977319073602e-07
+            ]
+          },
+          "magnitude_change_m": -1.9070057912001717e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.1288000909650773e-06,
+              -7.823178045364016e-06
+            ],
+            "end_rotation_rad": 8.425645657081043e-06,
+            "end_to_tool_local_m": [
+              0.1802961138400183,
+              -0.09832895661098147,
+              0.07932938896919482
+            ],
+            "end_translation_base_m": [
+              6.110188774178216e-07,
+              -4.4269199151216734e-07,
+              3.576212096759113e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.2539396257449376e-06,
+              -2.1177617580692143e-06,
+              3.874707035569913e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.2539468145838812e-06,
+              -2.11775923848889e-06,
+              3.874695623217442e-07
+            ],
+            "linear_tool_displacement_m": 2.4914693391121455e-06,
+            "linear_vs_finite_error_m": 7.70260399192663e-12,
+            "numerical_guard_m": 5.080244146582448e-14,
+            "remainder_bound_m": 7.81458351037581e-12,
+            "rotation_contribution_base_m": [
+              6.429279371660597e-07,
+              -1.6750672469767228e-06,
+              3.5170744135415305e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value": 2.4933763449033457e-06
+        },
+        "motion_m": {
+          "difference_base_m": [
+            1.0003818452377417e-09,
+            -1.3835590803904902e-09,
+            2.5368124667960434e-09
+          ],
+          "difference_m": 3.0578451656197498e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.139259999208691e-06,
+              -7.825316457032393e-06
+            ],
+            "end_rotation_rad": 8.431520088058484e-06,
+            "end_to_tool_local_m": [
+              0.18029492201667932,
+              -0.09833161387752105,
+              0.07932759451746298
+            ],
+            "end_translation_base_m": [
+              6.115599174490668e-07,
+              -4.4282508629227684e-07,
+              3.666116361964801e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.2548426558955939e-06,
+              -2.118951370366773e-06,
+              3.9025634951395105e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.2548498562092695e-06,
+              -2.118948847078236e-06,
+              3.902552112705941e-07
+            ],
+            "linear_tool_displacement_m": 2.4933695089349406e-06,
+            "linear_vs_finite_error_m": 7.71408452160051e-12,
+            "numerical_guard_m": 5.080255548543491e-14,
+            "remainder_bound_m": 7.825468605341651e-12,
+            "rotation_contribution_base_m": [
+              6.432899387602027e-07,
+              -1.6761237607859595e-06,
+              3.535940476509461e-07
+            ]
+          },
+          "magnitude_change_m": 2.077326190926802e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.149106197272643e-06,
+              -7.82840988341465e-06
+            ],
+            "end_rotation_rad": 8.438060863992695e-06,
+            "end_to_tool_local_m": [
+              0.18029492201667932,
+              -0.09833161387752105,
+              0.07932759451746298
+            ],
+            "end_translation_base_m": [
+              6.121293323427324e-07,
+              -4.430125034343196e-07,
+              3.745907978799042e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.2558430252940234e-06,
+              -2.120334933602974e-06,
+              3.9279315968560047e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.2558502380545072e-06,
+              -2.1203324061586267e-06,
+              3.9279202373739014e-07
+            ],
+            "linear_tool_displacement_m": 2.4954468351258674e-06,
+            "linear_vs_finite_error_m": 7.726724213016292e-12,
+            "numerical_guard_m": 5.080255548543491e-14,
+            "remainder_bound_m": 7.837614574160432e-12,
+            "rotation_contribution_base_m": [
+              6.437209057117748e-07,
+              -1.677319902724307e-06,
+              3.553329439493997e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 2.4954468351258674e-06
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_linear_vs_finite_m": 8.850536686840676e-12,
+      "payload_kg": 0.55,
+      "peaks": {
+        "difference_m": {
+          "difference_base_m": [
+            -9.625805128487477e-09,
+            1.3270830654732969e-08,
+            -2.5078484999799432e-08
+          ],
+          "difference_m": 2.9961666851551855e-08,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.3260321193930815e-06,
+              -8.365265494845273e-06
+            ],
+            "end_rotation_rad": 9.002230637929876e-06,
+            "end_to_tool_local_m": [
+              0.17950568594663993,
+              -0.10094009686425749,
+              0.07700630490595965
+            ],
+            "end_translation_base_m": [
+              6.542430100537814e-07,
+              -4.674003152341654e-07,
+              4.307850510486161e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.3364078319533235e-06,
+              -2.2603848931768145e-06,
+              4.2029566964946197e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.3364160606422228e-06,
+              -2.2603820160136876e-06,
+              4.202944641855891e-07
+            ],
+            "linear_tool_displacement_m": 2.659319872088657e-06,
+            "linear_vs_finite_error_m": 8.800143851591292e-12,
+            "numerical_guard_m": 5.090972348446487e-14,
+            "remainder_bound_m": 8.908997424057228e-12,
+            "rotation_contribution_base_m": [
+              6.821730505884415e-07,
+              -1.7929817007795224e-06,
+              3.7721595908072747e-07
+            ]
+          },
+          "magnitude_change_m": -1.998724210521495e-08,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.228925428168726e-06,
+              -8.335811419997728e-06
+            ],
+            "end_rotation_rad": 8.939335067578525e-06,
+            "end_to_tool_local_m": [
+              0.17950568594663993,
+              -0.10094009686425749,
+              0.07700630490595965
+            ],
+            "end_translation_base_m": [
+              6.487335366934275e-07,
+              -4.6561424091016086e-07,
+              3.509326626353447e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.3267821542539693e-06,
+              -2.2471140197766193e-06,
+              3.9521721093699336e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.3267902555137353e-06,
+              -2.2471111853589546e-06,
+              3.952159791857897e-07
+            ],
+            "linear_tool_displacement_m": 2.639332629983442e-06,
+            "linear_vs_finite_error_m": 8.670729168976381e-12,
+            "numerical_guard_m": 5.090972348446487e-14,
+            "remainder_bound_m": 8.784943941078003e-12,
+            "rotation_contribution_base_m": [
+              6.780567188203078e-07,
+              -1.7814969444487938e-06,
+              3.601227129222552e-07
+            ]
+          },
+          "segment": 1,
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value": 2.9961666851551855e-08
+        },
+        "gravity_m": {
+          "difference_base_m": [
+            -9.733759263566847e-10,
+            1.278513403483484e-09,
+            -2.9035952396013983e-09
+          ],
+          "difference_m": 3.3185723635825025e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.399487013836386e-06,
+              -8.356792826602712e-06
+            ],
+            "end_rotation_rad": 9.021779109687888e-06,
+            "end_to_tool_local_m": [
+              0.1802961138400183,
+              -0.09832895661098147,
+              0.07932938896919482
+            ],
+            "end_translation_base_m": [
+              6.53457323812495e-07,
+              -4.7198471743215137e-07,
+              4.318574434110035e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.3414066733496988e-06,
+              -2.2648614904641207e-06,
+              4.295274564289353e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.3414149246626185e-06,
+              -2.264858600065645e-06,
+              4.2952617682170355e-07
+            ],
+            "linear_tool_displacement_m": 2.667109149430147e-06,
+            "linear_vs_finite_error_m": 8.836060373048645e-12,
+            "numerical_guard_m": 5.080244146582448e-14,
+            "remainder_bound_m": 8.959501245338511e-12,
+            "rotation_contribution_base_m": [
+              6.879576008501235e-07,
+              -1.7928738826334935e-06,
+              3.863404324806032e-07
+            ]
+          },
+          "magnitude_change_m": -2.0415740340324893e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.3885081820965644e-06,
+              -8.354430425830017e-06
+            ],
+            "end_rotation_rad": 9.015458692721612e-06,
+            "end_to_tool_local_m": [
+              0.1802961138400183,
+              -0.09832895661098147,
+              0.07932938896919482
+            ],
+            "end_translation_base_m": [
+              6.528841073885443e-07,
+              -4.7183418639978955e-07,
+              4.2253002216916094e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.3404333106259436e-06,
+              -2.2635829726724843e-06,
+              4.266238644370923e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.3404415487362619e-06,
+              -2.2635800866621614e-06,
+              4.2662258158210215e-07
+            ],
+            "linear_tool_displacement_m": 2.6650675753961144e-06,
+            "linear_vs_finite_error_m": 8.822767940106447e-12,
+            "numerical_guard_m": 5.080244146582448e-14,
+            "remainder_bound_m": 8.946952069164413e-12,
+            "rotation_contribution_base_m": [
+              6.875574413477176e-07,
+              -1.791745900262372e-06,
+              3.8436957936518603e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value": 2.667109149430147e-06
+        },
+        "motion_m": {
+          "difference_base_m": [
+            1.0697239359536687e-09,
+            -1.4867458297229754e-09,
+            2.6624368633264674e-09
+          ],
+          "difference_m": 3.231608347642168e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.39943451261253e-06,
+              -8.356803485319026e-06
+            ],
+            "end_rotation_rad": 9.02176919998408e-06,
+            "end_to_tool_local_m": [
+              0.18029492201667932,
+              -0.09833161387752105,
+              0.07932759451746298
+            ],
+            "end_translation_base_m": [
+              6.534582763580853e-07,
+              -4.7198125410733243e-07,
+              4.3187390161751595e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.3413956120866821e-06,
+              -2.2648600618846437e-06,
+              4.2952495439563254e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.3414038633099297e-06,
+              -2.26485717154351e-06,
+              4.2952367485785314e-07
+            ],
+            "linear_tool_displacement_m": 2.6671019701650456e-06,
+            "linear_vs_finite_error_m": 8.835947820098316e-12,
+            "numerical_guard_m": 5.080255548543491e-14,
+            "remainder_bound_m": 8.959463827716135e-12,
+            "rotation_contribution_base_m": [
+              6.879455869518444e-07,
+              -1.7928759174361775e-06,
+              3.8633628469610155e-07
+            ]
+          },
+          "magnitude_change_m": 2.230328263187602e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.409800417568075e-06,
+              -8.360183034773129e-06
+            ],
+            "end_rotation_rad": 9.028809404487164e-06,
+            "end_to_tool_local_m": [
+              0.18029492201667932,
+              -0.09833161387752105,
+              0.07932759451746298
+            ],
+            "end_translation_base_m": [
+              6.54065199018804e-07,
+              -4.7218546591843397e-07,
+              4.402275457308418e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.34246532168536e-06,
+              -2.266346812496156e-06,
+              4.3218738873807006e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.3424735872458834e-06,
+              -2.266343917373233e-06,
+              4.321861117211796e-07
+            ],
+            "linear_tool_displacement_m": 2.6693322984282332e-06,
+            "linear_vs_finite_error_m": 8.850536686840676e-12,
+            "numerical_guard_m": 5.080255548543491e-14,
+            "remainder_bound_m": 8.973452451738117e-12,
+            "rotation_contribution_base_m": [
+              6.884083882270795e-07,
+              -1.7941584514547992e-06,
+              3.881633571480954e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 2.6693322984282332e-06
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_linear_vs_finite_m": 4.935309858800464e-12,
+      "payload_kg": 0.5,
+      "peaks": {
+        "difference_m": {
+          "difference_base_m": [
+            -8.442719260874347e-09,
+            1.0988216042381302e-08,
+            -1.7069561925978088e-08
+          ],
+          "difference_m": 2.1986139830738482e-08,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.3179769894088523e-06,
+              -5.92730533126836e-06
+            ],
+            "end_rotation_rad": 6.79278439171515e-06,
+            "end_to_tool_local_m": [
+              0.16183873279302716,
+              -0.10891807358019788,
+              0.0862662378639704
+            ],
+            "end_translation_base_m": [
+              4.6584164169266825e-07,
+              -2.33699665020119e-07,
+              4.984488190130939e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0187923907833962e-06,
+              -1.5215678497715324e-06,
+              3.8520804694630595e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0187969100894963e-06,
+              -1.5215660118054e-06,
+              3.852076537959139e-07
+            ],
+            "linear_tool_displacement_m": 1.8712282620867633e-06,
+            "linear_vs_finite_error_m": 4.8945698851810344e-12,
+            "numerical_guard_m": 5.1618170303507026e-14,
+            "remainder_bound_m": 4.9210301203243084e-12,
+            "rotation_contribution_base_m": [
+              5.52955268396828e-07,
+              -1.287866346785281e-06,
+              3.353627718946045e-07
+            ]
+          },
+          "magnitude_change_m": -1.6993508161884264e-08,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.2409196131595214e-06,
+              -5.903324098938005e-06
+            ],
+            "end_rotation_rad": 6.734448407706771e-06,
+            "end_to_tool_local_m": [
+              0.16183873279302716,
+              -0.10891807358019788,
+              0.0862662378639704
+            ],
+            "end_translation_base_m": [
+              4.6146689015220114e-07,
+              -2.326664630708085e-07,
+              4.463584201863312e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.010349752195161e-06,
+              -1.5105795979075687e-06,
+              3.681385036813367e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.010354190828622e-06,
+              -1.5105777957630187e-06,
+              3.681380918699358e-07
+            ],
+            "linear_tool_displacement_m": 1.854234753924879e-06,
+            "linear_vs_finite_error_m": 4.8081993105564604e-12,
+            "numerical_guard_m": 5.1618170303507026e-14,
+            "remainder_bound_m": 4.836870095405101e-12,
+            "rotation_contribution_base_m": [
+              5.488873006764209e-07,
+              -1.2779113326922103e-06,
+              3.235022498513027e-07
+            ]
+          },
+          "segment": 1,
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value": 2.1986139830738482e-08
+        },
+        "gravity_m": {
+          "difference_base_m": [
+            -9.202979621560568e-10,
+            1.1669627581852205e-09,
+            -2.076093306641853e-09
+          ],
+          "difference_m": 2.553216370780775e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.3861385337372926e-06,
+              -5.911201048003342e-06
+            ],
+            "end_rotation_rad": 6.81235876914717e-06,
+            "end_to_tool_local_m": [
+              0.16269296985294301,
+              -0.10646585376490805,
+              0.08848919532271954
+            ],
+            "end_translation_base_m": [
+              4.665365670231298e-07,
+              -2.357502152014341e-07,
+              5.032070912051547e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.025039579771736e-06,
+              -1.5246053761686085e-06,
+              3.9427711200079596e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.025044123024356e-06,
+              -1.524603520722945e-06,
+              3.942766874180164e-07
+            ],
+            "linear_tool_displacement_m": 1.8789852196834584e-06,
+            "linear_vs_finite_error_m": 4.925859672805829e-12,
+            "numerical_guard_m": 5.15157474149499e-14,
+            "remainder_bound_m": 4.956907455595926e-12,
+            "rotation_contribution_base_m": [
+              5.585075560012262e-07,
+              -1.288853305521511e-06,
+              3.4395597829750093e-07
+            ]
+          },
+          "magnitude_change_m": -1.8837676503345533e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.3770046420898343e-06,
+              -5.909051700094791e-06
+            ],
+            "end_rotation_rad": 6.805957122043117e-06,
+            "end_to_tool_local_m": [
+              0.16269296985294301,
+              -0.10646585376490805,
+              0.08848919532271954
+            ],
+            "end_translation_base_m": [
+              4.660520599085163e-07,
+              -2.3565411273454674e-07,
+              4.968316353682901e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0241192907600727e-06,
+              -1.5234384093953945e-06,
+              3.92201021034988e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0241238250622e-06,
+              -1.5234365579647598e-06,
+              3.922005941113745e-07
+            ],
+            "linear_tool_displacement_m": 1.8771014520331238e-06,
+            "linear_vs_finite_error_m": 4.91629483945231e-12,
+            "numerical_guard_m": 5.15157474149499e-14,
+            "remainder_bound_m": 4.9475957138904324e-12,
+            "rotation_contribution_base_m": [
+              5.580717651536837e-07,
+              -1.2877824452302131e-06,
+              3.4251743057454554e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value": 1.8789852196834584e-06
+        },
+        "motion_m": {
+          "difference_base_m": [
+            9.157376572635586e-10,
+            -1.196260397240317e-09,
+            1.774332001597173e-09
+          ],
+          "difference_m": 2.327631510103767e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.386080011423865e-06,
+              -5.9112227563617095e-06
+            ],
+            "end_rotation_rad": 6.812348517148309e-06,
+            "end_to_tool_local_m": [
+              0.16269189708742893,
+              -0.10646827423747664,
+              0.08848727950424835
+            ],
+            "end_translation_base_m": [
+              4.6653613457754677e-07,
+              -2.3574920268998104e-07,
+              5.0320942875547404e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0250302677206058e-06,
+              -1.5246056937479047e-06,
+              3.942712356180822e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0250348109710007e-06,
+              -1.5246038382934007e-06,
+              3.9427081107700353e-07
+            ],
+            "linear_tool_displacement_m": 1.8789791643093446e-06,
+            "linear_vs_finite_error_m": 4.925857356257917e-12,
+            "numerical_guard_m": 5.1515860142562506e-14,
+            "remainder_bound_m": 4.95688315584067e-12,
+            "rotation_contribution_base_m": [
+              5.584986763934539e-07,
+              -1.2888546356034196e-06,
+              3.4394986820145615e-07
+            ]
+          },
+          "magnitude_change_m": 1.8430560908599967e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.394143801363037e-06,
+              -5.91389790222956e-06
+            ],
+            "end_rotation_rad": 6.818680263975304e-06,
+            "end_to_tool_local_m": [
+              0.16269189708742893,
+              -0.10646827423747664,
+              0.08848727950424835
+            ],
+            "end_translation_base_m": [
+              4.670067947756759e-07,
+              -2.3586446875612758e-07,
+              5.0854058187653914e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0259459965467066e-06,
+              -1.525801958029982e-06,
+              3.9604556580086214e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0259505486282642e-06,
+              -1.525800098690641e-06,
+              3.960451430786007e-07
+            ],
+            "linear_tool_displacement_m": 1.8808222204002046e-06,
+            "linear_vs_finite_error_m": 4.935309858800464e-12,
+            "numerical_guard_m": 5.1515860142562506e-14,
+            "remainder_bound_m": 4.966101801912466e-12,
+            "rotation_contribution_base_m": [
+              5.589437538525884e-07,
+              -1.2899356299345133e-06,
+              3.451910848909468e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 1.8808222204002046e-06
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_linear_vs_finite_m": 5.6866774948644014e-12,
+      "payload_kg": 0.55,
+      "peaks": {
+        "difference_m": {
+          "difference_base_m": [
+            -8.996279213332014e-09,
+            1.1747109879823847e-08,
+            -1.784865165405512e-08
+          ],
+          "difference_m": 2.3184089287282546e-08,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.5929512642619225e-06,
+              -6.3436064004295694e-06
+            ],
+            "end_rotation_rad": 7.290448611089193e-06,
+            "end_to_tool_local_m": [
+              0.16183873279302716,
+              -0.10891807358019788,
+              0.0862662378639704
+            ],
+            "end_translation_base_m": [
+              4.991885379207273e-07,
+              -2.496930175306231e-07,
+              5.641656209931757e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0921816950837382e-06,
+              -1.6311409430369572e-06,
+              4.2225632446157846e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0921869031158317e-06,
+              -1.6311388225993543e-06,
+              4.2225588969670756e-07
+            ],
+            "linear_tool_displacement_m": 2.007930807152507e-06,
+            "linear_vs_finite_error_m": 5.6399356740665665e-12,
+            "numerical_guard_m": 5.1618170303507026e-14,
+            "remainder_bound_m": 5.66850937740055e-12,
+            "rotation_contribution_base_m": [
+              5.929983651951044e-07,
+              -1.3814458050687313e-06,
+              3.6583932759739e-07
+            ]
+          },
+          "magnitude_change_m": -1.8137686972354012e-08,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.512048842622196e-06,
+              -6.317452747489077e-06
+            ],
+            "end_rotation_rad": 7.228049272779011e-06,
+            "end_to_tool_local_m": [
+              0.16183873279302716,
+              -0.10891807358019788,
+              0.0862662378639704
+            ],
+            "end_translation_base_m": [
+              4.945385277417532e-07,
+              -2.4856895276269813e-07,
+              5.0985300426978436e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.083185508177209e-06,
+              -1.619393792007262e-06,
+              4.044076935966201e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0831906239024997e-06,
+              -1.6193917127195305e-06,
+              4.0440723804265244e-07
+            ],
+            "linear_tool_displacement_m": 1.989793120180153e-06,
+            "linear_vs_finite_error_m": 5.5409035488248235e-12,
+            "numerical_guard_m": 5.1618170303507026e-14,
+            "remainder_bound_m": 5.571890489733282e-12,
+            "rotation_contribution_base_m": [
+              5.886520961607466e-07,
+              -1.3708227599568323e-06,
+              3.53421937615674e-07
+            ]
+          },
+          "segment": 1,
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value": 2.3184089287282546e-08
+        },
+        "gravity_m": {
+          "difference_base_m": [
+            -9.793286315283337e-10,
+            1.2466241936167205e-09,
+            -2.165135733475905e-09
+          ],
+          "difference_m": 2.6834621653781417e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.666674497177833e-06,
+              -6.325365250816196e-06
+            ],
+            "end_rotation_rad": 7.311275362376072e-06,
+            "end_to_tool_local_m": [
+              0.16269296985294301,
+              -0.10646585376490805,
+              0.08848919532271954
+            ],
+            "end_translation_base_m": [
+              4.999275569358196e-07,
+              -2.518414845056648e-07,
+              5.699910349829979e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0988360618080506e-06,
+              -1.6342983585881932e-06,
+              4.322494653180575e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0988412975353322e-06,
+              -1.6342962180450814e-06,
+              4.322489948010966e-07
+            ],
+            "linear_tool_displacement_m": 2.0162379618963995e-06,
+            "linear_vs_finite_error_m": 5.675927341929811e-12,
+            "numerical_guard_m": 5.15157474149499e-14,
+            "remainder_bound_m": 5.70955247870372e-12,
+            "rotation_contribution_base_m": [
+              5.989137405995125e-07,
+              -1.3824547335394167e-06,
+              3.7524989130279676e-07
+            ]
+          },
+          "magnitude_change_m": -2.0075866477620218e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.6571108433084353e-06,
+              -6.32300008151651e-06
+            ],
+            "end_rotation_rad": 7.304436306184203e-06,
+            "end_to_tool_local_m": [
+              0.16269296985294301,
+              -0.10646585376490805,
+              0.08848919532271954
+            ],
+            "end_translation_base_m": [
+              4.994134254295395e-07,
+              -2.517361062979078e-07,
+              5.6335955010729794e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0978567434594133e-06,
+              -1.6330517297047376e-06,
+              4.300843321897174e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0978619689038039e-06,
+              -1.6330495938514647e-06,
+              4.3008385906762067e-07
+            ],
+            "linear_tool_displacement_m": 2.0142303752486375e-06,
+            "linear_vs_finite_error_m": 5.664890360828285e-12,
+            "numerical_guard_m": 5.15157474149499e-14,
+            "remainder_bound_m": 5.698875904417228e-12,
+            "rotation_contribution_base_m": [
+              5.984485434742642e-07,
+              -1.381313487553557e-06,
+              3.7374790405689085e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value": 2.0162379618963995e-06
+        },
+        "motion_m": {
+          "difference_base_m": [
+            9.770954325400181e-10,
+            -1.280307305790247e-09,
+            1.8596653455586785e-09
+          ],
+          "difference_m": 2.460133630318143e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.6666112348731085e-06,
+              -6.325389323250495e-06
+            ],
+            "end_rotation_rad": 7.311264462347745e-06,
+            "end_to_tool_local_m": [
+              0.16269189708742893,
+              -0.10646827423747664,
+              0.08848727950424835
+            ],
+            "end_translation_base_m": [
+              4.999270910808815e-07,
+              -2.51840438340101e-07,
+              5.6999294990947763e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.098826094392269e-06,
+              -1.634298770758491e-06,
+              4.322429286163221e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.098831330074627e-06,
+              -1.6342966302548231e-06,
+              4.3224245815529696e-07
+            ],
+            "linear_tool_displacement_m": 2.0162314624685277e-06,
+            "linear_vs_finite_error_m": 5.67586639059966e-12,
+            "numerical_guard_m": 5.1515860142562506e-14,
+            "remainder_bound_m": 5.709524649882716e-12,
+            "rotation_contribution_base_m": [
+              5.989042389937456e-07,
+              -1.3824561919147222e-06,
+              3.752431631643492e-07
+            ]
+          },
+          "magnitude_change_m": 1.969505008363565e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.67509748018977e-06,
+              -6.328304184332656e-06
+            ],
+            "end_rotation_rad": 7.318044502347564e-06,
+            "end_to_tool_local_m": [
+              0.16269189708742893,
+              -0.10646827423747664,
+              0.08848727950424835
+            ],
+            "end_translation_base_m": [
+              5.004280641056609e-07,
+              -2.519657561046005e-07,
+              5.7556403344219495e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.0998031797493368e-06,
+              -1.6355790825317573e-06,
+              4.341025919285535e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.0998084255071671e-06,
+              -1.6355769375606134e-06,
+              4.3410212350085564e-07
+            ],
+            "linear_tool_displacement_m": 2.0182009674768912e-06,
+            "linear_vs_finite_error_m": 5.6866774948644014e-12,
+            "numerical_guard_m": 5.1515860142562506e-14,
+            "remainder_bound_m": 5.720118919800485e-12,
+            "rotation_contribution_base_m": [
+              5.993803614015063e-07,
+              -1.3836111814560129e-06,
+              3.7654572015663614e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 2.0182009674768912e-06
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_linear_vs_finite_m": 7.078623797360459e-12,
+      "payload_kg": 0.5,
+      "peaks": {
+        "difference_m": {
+          "difference_base_m": [
+            -1.068761287662459e-08,
+            1.3299135403495453e-08,
+            -2.300055068109328e-08
+          ],
+          "difference_m": 2.863769200048493e-08,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.6509875098817653e-06,
+              -7.250477100712838e-06
+            ],
+            "end_rotation_rad": 8.117827787362448e-06,
+            "end_to_tool_local_m": [
+              0.16756132827297734,
+              -0.10440048526775025,
+              0.0862662378639704
+            ],
+            "end_translation_base_m": [
+              6.23771780894867e-07,
+              -3.5924395571501384e-07,
+              4.3501306035891074e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.269257772607002e-06,
+              -1.921950423255936e-06,
+              4.183673386892739e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.2692642908258316e-06,
+              -1.9219479390113067e-06,
+              4.183664708106658e-07
+            ],
+            "linear_tool_displacement_m": 2.3409284961600138e-06,
+            "linear_vs_finite_error_m": 7.029357109058639e-12,
+            "numerical_guard_m": 5.1627251542787894e-14,
+            "remainder_bound_m": 7.098939314684287e-12,
+            "rotation_contribution_base_m": [
+              6.454925099309646e-07,
+              -1.5627039832962928e-06,
+              3.7486516477477474e-07
+            ]
+          },
+          "magnitude_change_m": -2.074106394875065e-08,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.5553971891062685e-06,
+              -7.223020926866238e-06
+            ],
+            "end_rotation_rad": 8.050644724632454e-06,
+            "end_to_tool_local_m": [
+              0.16756132827297734,
+              -0.10440048526775025,
+              0.0862662378639704
+            ],
+            "end_translation_base_m": [
+              6.177860782467984e-07,
+              -3.5775981873040797e-07,
+              3.597675055082277e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.2585702764966733e-06,
+              -1.908651241833148e-06,
+              3.9536681203933277e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.258576677949207e-06,
+              -1.9086488036078113e-06,
+              3.9536592012957253e-07
+            ],
+            "linear_tool_displacement_m": 2.320187432211263e-06,
+            "linear_vs_finite_error_m": 6.907896956014653e-12,
+            "numerical_guard_m": 5.1627251542787894e-14,
+            "remainder_bound_m": 6.981924031774923e-12,
+            "rotation_contribution_base_m": [
+              6.407905997024086e-07,
+              -1.5508889848774034e-06,
+              3.5938916957874976e-07
+            ]
+          },
+          "segment": 1,
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value": 2.863769200048493e-08
+        },
+        "gravity_m": {
+          "difference_base_m": [
+            -1.147022546915599e-09,
+            1.374162863534183e-09,
+            -2.7613802172071826e-09
+          ],
+          "difference_m": 3.2907757448103937e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.7224916951039225e-06,
+              -7.237189370929317e-06
+            ],
+            "end_rotation_rad": 8.138418421954598e-06,
+            "end_to_tool_local_m": [
+              0.16835647392797704,
+              -0.10184258741864834,
+              0.08848913705544693
+            ],
+            "end_translation_base_m": [
+              6.241088373638687e-07,
+              -3.627082525548016e-07,
+              4.3505197508709345e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.2756270898472977e-06,
+              -1.9257325551413906e-06,
+              4.270796881145067e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.275633632981589e-06,
+              -1.925730054013825e-06,
+              4.270787662495688e-07
+            ],
+            "linear_tool_displacement_m": 2.349058040812774e-06,
+            "linear_vs_finite_error_m": 7.065272848064174e-12,
+            "numerical_guard_m": 5.152380417120226e-14,
+            "remainder_bound_m": 7.1448296709860004e-12,
+            "rotation_contribution_base_m": [
+              6.515247956177202e-07,
+              -1.5630218014590231e-06,
+              3.8357356874085944e-07
+            ]
+          },
+          "magnitude_change_m": -2.2502173914724794e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.711305542816319e-06,
+              -7.234842729164852e-06
+            ],
+            "end_rotation_rad": 8.131219966763209e-06,
+            "end_to_tool_local_m": [
+              0.16835647392797704,
+              -0.10184258741864834,
+              0.08848913705544693
+            ],
+            "end_translation_base_m": [
+              6.234545678566507e-07,
+              -3.6257584730344773e-07,
+              4.259531330449436e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.274480080082352e-06,
+              -1.924358387250802e-06,
+              4.2431831095979256e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.2744866104346733e-06,
+              -1.9243558911502907e-06,
+              4.243173860323616e-07
+            ],
+            "linear_tool_displacement_m": 2.3468078234213017e-06,
+            "linear_vs_finite_error_m": 7.052057143588469e-12,
+            "numerical_guard_m": 5.152380417120226e-14,
+            "remainder_bound_m": 7.132196014712805e-12,
+            "rotation_contribution_base_m": [
+              6.510320425780227e-07,
+              -1.561780043846843e-06,
+              3.817220727278672e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value": 2.349058040812774e-06
+        },
+        "motion_m": {
+          "difference_base_m": [
+            1.162853074316677e-09,
+            -1.4565981575818063e-09,
+            2.39902336499748e-09
+          ],
+          "difference_m": 3.037962898213586e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.7224336089651763e-06,
+              -7.2372072330825216e-06
+            ],
+            "end_rotation_rad": 8.138407737864667e-06,
+            "end_to_tool_local_m": [
+              0.16835536822202973,
+              -0.1018451552137302,
+              0.08848727950424726
+            ],
+            "end_translation_base_m": [
+              6.241087978290228e-07,
+              -3.6270597897425864e-07,
+              4.350635921230248e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.2756164123883806e-06,
+              -1.9257322470267457e-06,
+              4.270755513680058e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.2756229555291123e-06,
+              -1.9257297458854915e-06,
+              4.270746295146645e-07
+            ],
+            "linear_tool_displacement_m": 2.3490512378481905e-06,
+            "linear_vs_finite_error_m": 7.065282145191872e-12,
+            "numerical_guard_m": 5.152391555157509e-14,
+            "remainder_bound_m": 7.144797248675695e-12,
+            "rotation_contribution_base_m": [
+              6.515141577000896e-07,
+              -1.5630237669112327e-06,
+              3.8356827030236203e-07
+            ]
+          },
+          "magnitude_change_m": 2.2626127968096843e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.7324716096170246e-06,
+              -7.240298238046714e-06
+            ],
+            "end_rotation_rad": 8.145751217196573e-06,
+            "end_to_tool_local_m": [
+              0.16835536822202973,
+              -0.1018451552137302,
+              0.08848727950424726
+            ],
+            "end_translation_base_m": [
+              6.247550881251435e-07,
+              -3.6287282602745684e-07,
+              4.427942233056e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.276779252656901e-06,
+              -1.927188850225914e-06,
+              4.294745724053861e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.276785808603429e-06,
+              -1.9271863440430733e-06,
+              4.29473652879662e-07
+            ],
+            "linear_tool_displacement_m": 2.3513138506450002e-06,
+            "linear_vs_finite_error_m": 7.078623797360459e-12,
+            "numerical_guard_m": 5.152391555157509e-14,
+            "remainder_bound_m": 7.157696907683263e-12,
+            "rotation_contribution_base_m": [
+              6.520307204782855e-07,
+              -1.5643135180156164e-06,
+              3.85194230549102e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 2.3513138506450002e-06
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_linear_vs_finite_m": 8.131154368072973e-12,
+      "payload_kg": 0.55,
+      "peaks": {
+        "difference_m": {
+          "difference_base_m": [
+            -1.1381251312212822e-08,
+            1.4228403435885715e-08,
+            -2.4048758484192357e-08
+          ],
+          "difference_m": 3.017156161681202e-08,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.953559723683109e-06,
+              -7.748317780150041e-06
+            ],
+            "end_rotation_rad": 8.69868167660586e-06,
+            "end_to_tool_local_m": [
+              0.16756132827297734,
+              -0.10440048526775025,
+              0.0862662378639704
+            ],
+            "end_translation_base_m": [
+              6.673940414146613e-07,
+              -3.83176653278928e-07,
+              5.085275351496696e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.3586331493176118e-06,
+              -2.0569258478431163e-06,
+              4.603778480938292e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.358640639825421e-06,
+              -2.056922991708204e-06,
+              4.6037687796288365e-07
+            ],
+            "linear_tool_displacement_m": 2.5077446942952366e-06,
+            "linear_vs_finite_error_m": 8.075046001632506e-12,
+            "numerical_guard_m": 5.1627251542787894e-14,
+            "remainder_bound_m": 8.151183545934689e-12,
+            "rotation_contribution_base_m": [
+              6.912465984107598e-07,
+              -1.6737463384292762e-06,
+              4.095241244479167e-07
+            ]
+          },
+          "magnitude_change_m": -2.216804716849582e-08,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -3.853228619217527e-06,
+              -7.718324417920006e-06
+            ],
+            "end_rotation_rad": 8.626697085919802e-06,
+            "end_to_tool_local_m": [
+              0.16756132827297734,
+              -0.10440048526775025,
+              0.0862662378639704
+            ],
+            "end_translation_base_m": [
+              6.610361997066436e-07,
+              -3.8155987564440457e-07,
+              4.300653517801794e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.3472520314916636e-06,
+              -2.0426973914300373e-06,
+              4.3632911631008575e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.3472593885132082e-06,
+              -2.0426945882723183e-06,
+              4.363281194786913e-07
+            ],
+            "linear_tool_displacement_m": 2.4855766471267408e-06,
+            "linear_vs_finite_error_m": 7.935813255986368e-12,
+            "numerical_guard_m": 5.1627251542787894e-14,
+            "remainder_bound_m": 8.016834040154544e-12,
+            "rotation_contribution_base_m": [
+              6.862231888065646e-07,
+              -1.6611347126279138e-06,
+              3.9332158430067336e-07
+            ]
+          },
+          "segment": 1,
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value": 3.017156161681202e-08
+        },
+        "gravity_m": {
+          "difference_base_m": [
+            -1.2194413720797535e-09,
+            1.4692622719378058e-09,
+            -2.878222979673217e-09
+          ],
+          "difference_m": 3.453974001696968e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -4.0308939581677076e-06,
+              -7.732838470756328e-06
+            ],
+            "end_rotation_rad": 8.720372521676009e-06,
+            "end_to_tool_local_m": [
+              0.16835647392797704,
+              -0.10184258741864834,
+              0.08848913705544693
+            ],
+            "end_translation_base_m": [
+              6.677476570396972e-07,
+              -3.868047271492957e-07,
+              5.095777305951094e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.3653936193902538e-06,
+              -2.060812574755655e-06,
+              4.700548247582592e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.365401138460972e-06,
+              -2.060809699411214e-06,
+              4.700537932506404e-07
+            ],
+            "linear_tool_displacement_m": 2.5163877790688727e-06,
+            "linear_vs_finite_error_m": 8.115912646551912e-12,
+            "numerical_guard_m": 5.152380417120226e-14,
+            "remainder_bound_m": 8.2031740512683e-12,
+            "rotation_contribution_base_m": [
+              6.976534814212749e-07,
+              -1.6740049722619183e-06,
+              4.1909602019112944e-07
+            ]
+          },
+          "magnitude_change_m": -2.4013526601461414e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -4.019190538058746e-06,
+              -7.730246057654609e-06
+            ],
+            "end_rotation_rad": 8.712668746894122e-06,
+            "end_to_tool_local_m": [
+              0.16835647392797704,
+              -0.10184258741864834,
+              0.08848913705544693
+            ],
+            "end_translation_base_m": [
+              6.670541196039375e-07,
+              -3.866590878289784e-07,
+              5.001171842590452e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.3641741926084805e-06,
+              -2.059343306659578e-06,
+              4.671766051650428e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.3641816970888923e-06,
+              -2.0593404371392763e-06,
+              4.6717557027096717e-07
+            ],
+            "linear_tool_displacement_m": 2.5139864264087265e-06,
+            "linear_vs_finite_error_m": 8.100764084935443e-12,
+            "numerical_guard_m": 5.152380417120226e-14,
+            "remainder_bound_m": 8.188686713461645e-12,
+            "rotation_contribution_base_m": [
+              6.971275774849547e-07,
+              -1.672681349310298e-06,
+              4.1716385184506265e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value": 2.5163877790688727e-06
+        },
+        "motion_m": {
+          "difference_base_m": [
+            1.240170401212519e-09,
+            -1.5601687763379324e-09,
+            2.5146493745504687e-09
+          ],
+          "difference_m": 3.208677408470737e-09,
+          "gravity": {
+            "end_rotation_local_rad": [
+              0.0,
+              -4.030831181086478e-06,
+              -7.732858657063532e-06
+            ],
+            "end_rotation_rad": 8.720361404239014e-06,
+            "end_to_tool_local_m": [
+              0.16835536822202973,
+              -0.1018451552137302,
+              0.08848727950424726
+            ],
+            "end_translation_base_m": [
+              6.677476142887577e-07,
+              -3.8680236004077726e-07,
+              5.095893596117845e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.3653822168446794e-06,
+              -2.060812382326249e-06,
+              4.700500935428398e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.3653897359257626e-06,
+              -2.0608095069856497e-06,
+              4.7004906205547234e-07
+            ],
+            "linear_tool_displacement_m": 2.516380550670564e-06,
+            "linear_vs_finite_error_m": 8.115918314476898e-12,
+            "numerical_guard_m": 5.152391555157509e-14,
+            "remainder_bound_m": 8.203137448387297e-12,
+            "rotation_contribution_base_m": [
+              6.976421216370049e-07,
+              -1.6740071469448723e-06,
+              4.190901260942939e-07
+            ]
+          },
+          "magnitude_change_m": 2.4212362373302953e-09,
+          "motion": {
+            "end_rotation_local_rad": [
+              0.0,
+              -4.041393687559934e-06,
+              -7.736231455457477e-06
+            ],
+            "end_rotation_rad": 8.728238085103946e-06,
+            "end_to_tool_local_m": [
+              0.16835536822202973,
+              -0.1018451552137302,
+              0.08848727950424726
+            ],
+            "end_translation_base_m": [
+              6.684351474251123e-07,
+              -3.869839645297512e-07,
+              5.1766997885981486e-08
+            ],
+            "finite_tool_displacement_base_m": [
+              1.3666223726560567e-06,
+              -2.0623725568713613e-06,
+              4.725647403530653e-07
+            ],
+            "linear_tool_displacement_base_m": [
+              1.366629906326975e-06,
+              -2.0623696757619876e-06,
+              4.725637114300228e-07
+            ],
+            "linear_tool_displacement_m": 2.5188017869078942e-06,
+            "linear_vs_finite_error_m": 8.131154368072973e-12,
+            "numerical_guard_m": 5.152391555157509e-14,
+            "remainder_bound_m": 8.217963135970423e-12,
+            "rotation_contribution_base_m": [
+              6.981947589018629e-07,
+              -1.6753857112322363e-06,
+              4.207967135440413e-07
+            ]
+          },
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 2.5188017869078942e-06
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    }
+  ],
+  "curvature_sha256": "20901cac833ae393d96796718511b3a450cf2a48646cd42a7cb854d951241e10",
+  "gravity_tcp_sha256": "92f7e7f263f82a9fb1cf32504ec701d279208c047be5fe35d8131bb4e9b0d18f",
+  "ik_sha256": "8ce1b1215032a9c7092cbd4f7faa488e85f07de80c87d35d0edd4fe8309968f3",
+  "schema": "daedalus.fixture_tool_motion.v1",
+  "scope": "Instantaneous equivalent static bending of the clamped forearm. Downstream members follow its free end rigidly at each sampled configuration. Finite rotation checks only the propagation. No elastic vibration, joint compliance or closed-loop tracking prediction.",
+  "split": "development",
+  "wrench_sha256": "bcc330b528a839f47894597a1f9bf34bc1b3e961309f4b5324715e616d6aa135"
+}

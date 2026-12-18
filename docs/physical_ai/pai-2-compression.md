@@ -11929,3 +11929,14 @@ For the paired 0-6 to 0-3 case, [sweep the imposed negative Z offset](workcell-t
 | Job 400 | 102.89 | 277.36 | −17.62 to +7.19 |
 
 The source rejection lies within 0.01 µm of the earlier 250 µm probe. That sample is sensitive to rounding. At 120 µm both fits still retain 0-6, yet only the export predicts interference. At 265 µm the fits disagree on whether to retain 0-6. These probes distinguish geometric sensitivity from a change in rejection. The numerical brackets give no estimate of sensor accuracy.
+
+### Exchanging flange observations
+
+At the 120 µm probe, [replace one or two observed centres](workcell-centre-exchange-v1.json) before applying the same offset to 0-6. Keep the 0-3 target hidden. No fit rejected an observation in either direction.
+
+| Destination | Single replacements changing clearance sign | Pairs changing clearance sign |
+| --- | ---: | ---: |
+| Source | 0 of 35 | 3 of 595 |
+| Job 400 | 5 of 35 | 129 of 595 |
+
+All three pairs that blocked the source used the exported centre at 0-2, together with 0-0, 1-7 or 2-3. The 0-2 and 1-7 pair gave −0.257 µm. Replacing only 0-2 on the export with its source observation restored +1.328 µm. These synthetic mixtures isolate sensitivity of the estimator. The results do not establish a defective mesh at 0-2.

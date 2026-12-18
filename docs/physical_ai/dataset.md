@@ -858,3 +858,5 @@ The [development wrench archive](embodiment-fixture-wrench-v1.json) retains peak
 The [distributed load archive](embodiment-fixture-distributed-v1.json) preserves peak gradient and rotary couple samples for each development case. In local forearm axes, multiply the force gradient by distance from the root in metres and add the force per metre at the root. The intrinsic couple is per metre. The distal moment acts about the tip and already includes the payload. Adding the payload again would double count it.
 
 The [curvature archive](embodiment-fixture-curvature-v1.json) retains local rotation and translation vectors at their respective maxima. Use segment and subdivision to recover the matching acceleration side. The two error arrays store a rotation norm in radians followed by a displacement norm in metres.
+
+[Tool motion records](embodiment-fixture-tool-motion-v1.json) keep the motion and stationary predictions at the same joint configuration. The norm of their vector difference measures positional change. The signed difference of their norms measures whether the tool moves farther from its nominal position.

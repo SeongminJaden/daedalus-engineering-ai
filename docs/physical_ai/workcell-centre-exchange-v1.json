@@ -1,0 +1,628 @@
+{
+  "schema": "daedalus.workcell_centre_exchange.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "target": "bushing-0-3",
+  "corrupt": "bushing-0-6",
+  "offset_xz_um": [
+    0,
+    -120
+  ],
+  "diameter_mm": 19.96,
+  "visual_to_source": {
+    "initial": {
+      "gap_um": 4.845641565779518,
+      "drop": null
+    },
+    "singles": {
+      "count": 35,
+      "flips": 0,
+      "rejection_changes": 0,
+      "smallest": {
+        "sites": [
+          "bushing-0-2"
+        ],
+        "gap_um": 1.7977716009111995,
+        "drop": null
+      },
+      "largest": {
+        "sites": [
+          "bushing-1-5"
+        ],
+        "gap_um": 7.24035232209895,
+        "drop": null
+      }
+    },
+    "pairs": {
+      "count": 595,
+      "flips": 3,
+      "rejection_changes": 0,
+      "smallest": {
+        "sites": [
+          "bushing-0-2",
+          "bushing-1-7"
+        ],
+        "gap_um": -0.2570155355017395,
+        "drop": null
+      },
+      "largest": {
+        "sites": [
+          "bushing-0-6",
+          "bushing-1-5"
+        ],
+        "gap_um": 9.320142965668978,
+        "drop": null
+      }
+    },
+    "individual": [
+      {
+        "sites": [
+          "bushing-0-0"
+        ],
+        "gap_um": 2.8888917028811747,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-1"
+        ],
+        "gap_um": 3.237773748018466,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-2"
+        ],
+        "gap_um": 1.7977716009111995,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-4"
+        ],
+        "gap_um": 4.686725115487025,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-5"
+        ],
+        "gap_um": 5.250362539292036,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-6"
+        ],
+        "gap_um": 6.88728058031822,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-7"
+        ],
+        "gap_um": 3.0677224489693984,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-8"
+        ],
+        "gap_um": 4.537455841249066,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-0"
+        ],
+        "gap_um": 4.3617246640020175,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-1"
+        ],
+        "gap_um": 4.08441937321466,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-2"
+        ],
+        "gap_um": 7.007082367033179,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-3"
+        ],
+        "gap_um": 4.156321545701474,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-4"
+        ],
+        "gap_um": 4.135839158427371,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-5"
+        ],
+        "gap_um": 7.24035232209895,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-6"
+        ],
+        "gap_um": 3.903177716970893,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-7"
+        ],
+        "gap_um": 2.794248386010084,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-8"
+        ],
+        "gap_um": 4.468571006497821,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-0"
+        ],
+        "gap_um": 4.750126140011177,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-1"
+        ],
+        "gap_um": 3.579987503032553,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-2"
+        ],
+        "gap_um": 5.009652390357278,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-3"
+        ],
+        "gap_um": 2.950229385820929,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-4"
+        ],
+        "gap_um": 4.6305959314138505,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-5"
+        ],
+        "gap_um": 4.8370923410121645,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-6"
+        ],
+        "gap_um": 4.239358927203563,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-7"
+        ],
+        "gap_um": 5.6528228075843066,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-8"
+        ],
+        "gap_um": 5.070786500666058,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-0"
+        ],
+        "gap_um": 5.693566148939552,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-1"
+        ],
+        "gap_um": 6.1423507544209475,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-2"
+        ],
+        "gap_um": 6.619054687729414,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-3"
+        ],
+        "gap_um": 3.6953231794274037,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-4"
+        ],
+        "gap_um": 3.720743556029707,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-5"
+        ],
+        "gap_um": 4.582762562939379,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-6"
+        ],
+        "gap_um": 4.883633702299633,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-7"
+        ],
+        "gap_um": 5.27353325953904,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-8"
+        ],
+        "gap_um": 5.938309035974365,
+        "drop": null
+      }
+    ],
+    "newly_blocked_pairs": [
+      {
+        "sites": [
+          "bushing-0-0",
+          "bushing-0-2"
+        ],
+        "gap_um": -0.16238187572348295,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-2",
+          "bushing-1-7"
+        ],
+        "gap_um": -0.2570155355017395,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-2",
+          "bushing-2-3"
+        ],
+        "gap_um": -0.09701353167676507,
+        "drop": null
+      }
+    ]
+  },
+  "source_to_visual": {
+    "initial": {
+      "gap_um": -1.723789465165465,
+      "drop": null
+    },
+    "singles": {
+      "count": 35,
+      "flips": 5,
+      "rejection_changes": 0,
+      "smallest": {
+        "sites": [
+          "bushing-1-5"
+        ],
+        "gap_um": -4.0930539287227505,
+        "drop": null
+      },
+      "largest": {
+        "sites": [
+          "bushing-0-2"
+        ],
+        "gap_um": 1.3275536996492505,
+        "drop": null
+      }
+    },
+    "pairs": {
+      "count": 595,
+      "flips": 129,
+      "rejection_changes": 0,
+      "smallest": {
+        "sites": [
+          "bushing-1-2",
+          "bushing-1-5"
+        ],
+        "gap_um": -6.298808352230706,
+        "drop": null
+      },
+      "largest": {
+        "sites": [
+          "bushing-0-2",
+          "bushing-1-7"
+        ],
+        "gap_um": 3.3867644416308433,
+        "drop": null
+      }
+    },
+    "individual": [
+      {
+        "sites": [
+          "bushing-0-0"
+        ],
+        "gap_um": 0.24905793702054146,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-1"
+        ],
+        "gap_um": -0.16798085273293795,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-2"
+        ],
+        "gap_um": 1.3275536996492505,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-4"
+        ],
+        "gap_um": -1.649532156398209,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-5"
+        ],
+        "gap_um": -2.110913686024021,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-6"
+        ],
+        "gap_um": -3.8194866556276463,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-7"
+        ],
+        "gap_um": 0.05930826718104909,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-0-8"
+        ],
+        "gap_um": -1.4077134313800892,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-0"
+        ],
+        "gap_um": -1.2212870465488912,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-1"
+        ],
+        "gap_um": -1.0406478689641008,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-2"
+        ],
+        "gap_um": -3.888724307597041,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-3"
+        ],
+        "gap_um": -1.0210247146334728,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-4"
+        ],
+        "gap_um": -1.0136993833734924,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-5"
+        ],
+        "gap_um": -4.0930539287227505,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-6"
+        ],
+        "gap_um": -0.7572565297667144,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-7"
+        ],
+        "gap_um": 0.33876396733113767,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-1-8"
+        ],
+        "gap_um": -1.3862688076349272,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-0"
+        ],
+        "gap_um": -1.7474539647076988,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-1"
+        ],
+        "gap_um": -0.9453625971315993,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-2"
+        ],
+        "gap_um": -1.8645022958185127,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-3"
+        ],
+        "gap_um": 0.11843489769805537,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-4"
+        ],
+        "gap_um": -1.4941410375560875,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-5"
+        ],
+        "gap_um": -1.7766685198108978,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-6"
+        ],
+        "gap_um": -1.0928937848111997,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-7"
+        ],
+        "gap_um": -2.707543698727763,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-2-8"
+        ],
+        "gap_um": -2.0527842597966446,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-0"
+        ],
+        "gap_um": -2.589104693752689,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-1"
+        ],
+        "gap_um": -3.0164426758037823,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-2"
+        ],
+        "gap_um": -3.760722972367958,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-3"
+        ],
+        "gap_um": -0.6689662135992563,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-4"
+        ],
+        "gap_um": -0.9011460294812423,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-5"
+        ],
+        "gap_um": -1.5505985952301433,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-6"
+        ],
+        "gap_um": -1.8484666226524504,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-7"
+        ],
+        "gap_um": -2.23366753596653,
+        "drop": null
+      },
+      {
+        "sites": [
+          "bushing-3-8"
+        ],
+        "gap_um": -2.8027176311642283,
+        "drop": null
+      }
+    ],
+    "newly_blocked_pairs": []
+  },
+  "scope": "Replace one or two visible observations in the destination with donor centres. Apply the offset after exchange. The command target is always hidden. Synthetic measurement mixtures do not represent exported meshes."
+}
