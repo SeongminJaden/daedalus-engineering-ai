@@ -189,3 +189,9 @@ Use `python -m scripts.workcell_reuse --output local.glb` to reproduce the [shar
 ### Unloaded seat control
 
 For the original workcell, run `python -m scripts.workcell_empty_tray candidate.glb` after checking the placement roster. Loss of a required bushing node stops the comparison. Keep the [floor witnesses](pai-2-compression.md#tray-visibility-after-unloading) separate from loaded camera measurements. Compare node identity and height independently. Excluding a placement is a rendering operation and does not simulate grasping.
+
+### Single-file workcell evaluation
+
+Run `python -m scripts.workcell_comparison candidate.glb` on a decoded export in the original coordinate frame. The [reference table](pai-2-compression.md#workcell-comparison-across-representations) comes from the archived WEB return. The program identifies that return by digest. A different hash alone cannot identify an APP run. Record the build and export settings separately.
+
+Missing or duplicate bushing names, or a bounding-box centre displaced by more than 1 mm, require correspondence review. A displaced object must not pass solely because its triangles have moved away from the probe. A null floor count denotes an unassessed check. Do not replace it with zero.

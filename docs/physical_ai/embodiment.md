@@ -846,3 +846,16 @@ On panel row 02, both controllers began with a 500 g model. An estimator read th
 The update reduced transfer position RMS by 56.6% and 56.3% respectively. Both arms completed without torque clipping. The known-mass diagnostic had accurate information from the start, so this gap combines estimation error and time spent under the initial model. This comparison covers one development station at the zero grid origin. The two-second endpoint is a single sample and cannot establish dwell.
 
 Run `python -m projects.manipulator.embodiment_fixture_early` to reproduce the [causal transfer records](embodiment-fixture-early-v1.json).
+
+## Timing of the payload update
+
+On the second panel row we repeated the two-second transfer with an initial 500 g model. After the 49-record observation and torque history matched the causal run, the controller received the exact 550 g mass at tick 49 (0.510417 s). Neither arm clipped torque.
+
+| Arm | Fitted mass at tick 49 | Exact mass at tick 49 | Exact mass from start |
+|---|---:|---:|---:|
+| Candidate position RMS (mm) | 8.232 | 8.177 | 0.550 |
+| Baseline position RMS (mm) | 8.293 | 8.192 | 0.640 |
+
+Replacing the fitted value with the exact mass at the same tick reduced position RMS by 0.055 and 0.101 mm. Moving the exact update to the start reduced RMS by a further 7.627 and 7.553 mm. Timing had the larger effect in both comparisons. Earlier estimation would also change the available evidence, so its benefit requires a separate replay.
+
+Run `python -m projects.manipulator.embodiment_fixture_delayed_oracle` to reproduce the [delayed diagnostic](embodiment-fixture-delayed-oracle-v1.json).

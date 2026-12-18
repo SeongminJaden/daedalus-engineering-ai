@@ -181,3 +181,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 ### Causal transfer adaptation
 
 [One delayed update](embodiment.md#one-payload-update-during-transfer) reduced RMS by more than half on both arms at station two. A control that switches to the known mass at the same tick can separate the effect of the initial delay from the effect of estimation error.
+
+### Timing control
+
+[Matched update timing](embodiment.md#timing-of-the-payload-update) showed a larger sensitivity to the delay than to the fitted mass error for both arms. Test an earlier causal update while preserving the existing 48-interval reference.

@@ -11723,3 +11723,20 @@ Would the camera see a flat seating surface once the robot removed the bushings?
 The original and the local shared-mesh control passed all 3,456 rays. All archived WEB rays returned the expected tray label, yet five heights exceeded the upper bound at four seats on tray 3. The largest offset was +0.779 mm at station 7 on the 24 mm ring. One exceedance was only 0.34 µm beyond the threshold. The [five witnesses](workcell-empty-tray-400.json) describe those sampled locations. They do not measure the maximum over the entire seat or establish contact under load.
 
 Run `python -m scripts.workcell_empty_tray workcell_glb.low.glb` to reproduce the archived comparison. A local 1 mm shim at the largest witness changed exactly one sampled height and its first-hit owner.
+
+### Workcell comparison across representations
+
+A single command now evaluates the same four handling and inspection checks on three representations of the industrial cell. It accepts the original, a local control that shares repeated meshes and one archived or future candidate. [Measurements and individual radial gaps](workcell-comparison-400.json)
+
+| Observable | Source | Local mesh sharing | WEB 400 |
+|---|---:|---:|---:|
+| File size (bytes) | 1,220,000 | 265,648 | 460,556 |
+| Triangles after expanding placements | 167,370 | 167,370 | 50,656 |
+| Detached bodies passing the solid screen | 36/36 | 36/36 | 0/36 |
+| Positive clearance for a 19.96 mm pin | 36/36 | 36/36 | 0/36 |
+| Correct loaded instance and depth | 1,080/1,080 | 1,080/1,080 | 684/1,080 |
+| Correct unloaded tray and depth | 3,456/3,456 | 3,456/3,456 | 3,451/3,456 |
+
+We projected each bushing’s triangles onto the plane normal to the source pin axis. At the original bounding-box centres, all WEB radial gaps were negative, from −398.260 to −184.855 µm. The limiting part was bushing-3-4. These are geometric intersections with the returned surfaces. The open meshes cannot support a solid-body force inference. The pin diameter is an illustrative fit check. No service tolerance guarantee is assumed.
+
+The local method used fewer file bytes on this repetitive input. WEB reduced the expanded triangle count. The two methods address different resource costs, and neither count measures rendering time. The camera checks sample different parts and must remain separate from the mechanical checks. These results are evidence from one archived job.

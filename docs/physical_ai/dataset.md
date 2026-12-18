@@ -820,3 +820,5 @@ The [replication record](embodiment-fixture-replication-v1.json) adds four simul
 The [known-mass diagnostic](embodiment-fixture-oracle-v1.json) adds two evaluator-only transfers without holds. Exclude them from autonomous policy success counts and training observations. The nominal reference comes from the prior row-02 runs.
 
 The [early update](embodiment-fixture-early-v1.json) adds two development transfers with a separate control rule. Record the last observed timestamp and update timestamp separately. The initial state has no preceding applied torque. The nominal and known-mass data in this record are references, and neither contributes a new episode.
+
+The [delayed known-mass trial](embodiment-fixture-delayed-oracle-v1.json) contributes two diagnostic transfers. They share the causal trials’ pre-update history hashes but use privileged mass values at tick 49. Exclude these outcomes from policy training and autonomous performance counts.

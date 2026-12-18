@@ -15898,3 +15898,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The causal transfer](embodiment.md#one-payload-update-during-transfer) reduced position RMS to 8.232 and 8.293 mm. Next supply the known mass only at the same tick 49 on the two row-02 arms. Verify the pre-update evidence digest against the causal trial and compare with the initial oracle. Keep diagnostic data separate from adaptation.
 
 [Unloaded floor checks](pai-2-compression.md#tray-visibility-after-unloading) found five high samples on four seats in tray 3 of the archived WEB return. The shared-mesh control passed all 3,456 rays. Eighteen focused tests passed. No new organizer email, login retry, upload, debit or cloud activation. APP approval and authenticated replies remain unverified.
+
+### Update timing and workcell comparison — 2026-12-18 KST
+
+[Matching the update tick](embodiment.md#timing-of-the-payload-update) isolated a 0.055 and 0.101 mm RMS benefit from exact mass. Next test a prespecified quarter-window update with 12 completed intervals at tick 13 on both row-02 arms at zero velocity phase. Retain delayed observations, torque bounds, failed fits and frozen controller settings. Compare transfer RMS and terminal error against the 48-interval causal run.
+
+[One-file workcell comparison](pai-2-compression.md#workcell-comparison-across-representations) reproduced the original WEB labels, tray and solid counts and measured all 36 pin gaps. Twenty focused tests passed. No new organizer email, login retry, service submission, debit or cloud activation. Authenticated issue replies and APP approval remain unverified.
