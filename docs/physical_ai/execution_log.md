@@ -16156,3 +16156,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Controller sharing](embodiment.md#sharing-a-controller-across-stations) reversed the selected arm across the two development stations. Next audit the archived design identities and structural and actuator evidence for the two selected assignments. Separate nominal structural predictions from measured or simulated loads and mark missing checks explicitly.
 
 [Matched yaw and translation](pai-2-compression.md#matching-displacement-at-the-farthest-command) differed even with the same maximum command displacement. Next isolate the change in displacement magnitude from the local change in direction using a constant-magnitude tangential control. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Assignment evidence and displacement components — 2026-12-19 KST
+
+[The selection audit](embodiment.md#evidence-for-the-selected-arms) linked the eight rigid runs to design and actuator evidence. Both walls are 4 mm. Next capture the actual simulated joint positions, velocities and applied torque from the selected candidate row 02 zero-phase blend. Verify the archived endpoints, compute sampled forearm root stress and tool bend during transfer and hold, and label the structural model as an estimate.
+
+[Yaw components](pai-2-compression.md#separating-displacement-length-and-direction) isolated the benefit of smaller local offsets at 20 µm. Next compare the same four fields on source and export at matched physical coordinates. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

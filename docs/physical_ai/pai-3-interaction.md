@@ -271,3 +271,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [Selection across stations](embodiment.md#selecting-an-arm-and-controller-across-stations) chose the candidate arm twice with different payload protocols. Both retained dwell elsewhere. Their worst position errors exceeded the local optima by 95.17 and 52.32 µm.
 
 [Controller sharing](embodiment.md#sharing-a-controller-across-stations) changed the selected arm. Under a single rule the baseline minimized worst position error at 0.217 mm. With station-specific rules the candidate reached 0.194 mm. Both selections met dwell in all four conditions.
+
+[The selected assignments](embodiment.md#evidence-for-the-selected-arms) showed no simulated torque clipping. The nominal bending and root stress estimates refer to earlier prescribed motions. A check on the tracked transfer and hold is still required.

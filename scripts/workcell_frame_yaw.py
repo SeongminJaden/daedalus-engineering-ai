@@ -15,27 +15,28 @@ def rotate(points, angle):
     return ORIGIN + (points-ORIGIN) @ np.array([[c, s], [-s, c]])
 
 
-def study(visual, *, candidate=False, match_commands=False):
+def registration(visual, candidate):
     ref, digest, keys, nominal, _, groups, axes, normals, support = inputs(visual, candidate=candidate)
     markers = np.stack((CHECK, ORIGIN + [.62 * RADIUS, 0.]))
     observed = invert(alternate(centres(visual, keys)), fit(markers, alternate(markers)))
     trays = list(registered_trays(nominal, observed, groups))
     centers = np.array([t[1] for t in trays])
-    radius = np.linalg.norm(centers-ORIGIN, axis=1).max()
     commands = np.vstack([t[3] for t in trays])
     farthest = int(np.linalg.norm(commands-ORIGIN, axis=1).argmax())
-    if match_commands:
-        radius = np.linalg.norm(commands[farthest]-ORIGIN)
     targets = axes[np.concatenate([t[2] for t in trays])]
 
     def gaps(points):
         return ((support-(points-targets) @ normals.T).min(axis=1)-.00998)*1e6
 
+    return ref, digest, trays, centers, commands, farthest, gaps, ((support - (commands-targets) @ normals.T - .00998)*1e6, normals)
+
+
+def study(visual, *, candidate=False, match_commands=False):
+    ref, digest, trays, centers, commands, farthest, gaps, (slack, normals) = registration(visual, candidate)
+    radius = np.linalg.norm(commands[farthest]-ORIGIN) if match_commands else np.linalg.norm(centers-ORIGIN, axis=1).max()
     original = gaps(commands)
     cases = []
     translations = []
-    if match_commands:
-        slack = (support - (commands-targets) @ normals.T - .00998)*1e6
     for distance in (5,10,15,20):
         if match_commands:
             translations.append(sweep(slack, normals, distance, angular=True))

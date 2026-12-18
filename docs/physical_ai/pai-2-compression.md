@@ -12218,3 +12218,16 @@ Add `--match-commands` to the frame yaw command for the [matched comparison](wor
 | 20 | 6 / 6 | 25 / 20 |
 
 Counts measure positive clearance for the same 40 commands on WEB 400. At 5 µm in the negative direction both counts were 32, yet one command cleared only under translation and another only under yaw. At 20 µm every translation direction cleared at most ten commands. Rotation moves targets near the pivot less than translation. A common maximum displacement therefore cannot predict clearance across the tray.
+
+### Separating displacement length and direction
+
+Run `python -m scripts.workcell_yaw_components WEB_400.glb` for the [four displacement fields](workcell-yaw-components-v1.json). Two synthetic controls retain either the direction or the length of each command's yaw displacement. The other quantity stays fixed at its value at the farthest command. The local direction follows the finite rotation chord. Neither intermediate field represents a rigid motion.
+
+| Maximum shift (µm) | Translation | Local direction only | Local length only | Yaw |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 32 / 32 | 32 / 31 | 33 / 32 | 32 / 33 |
+| 10 | 28 / 28 | 30 / 26 | 30 / 31 | 31 / 30 |
+| 15 | 22 / 22 | 28 / 22 | 28 / 29 | 29 / 27 |
+| 20 | 6 / 6 | 8 / 6 | 23 / 24 | 25 / 20 |
+
+Each entry gives clear commands out of 40 for negative and positive yaw respectively. At 20 µm the change in length alone restored 17 or 18 net clearances relative to translation. Direction alone changed the count by two or zero. Their effects depend on each other. For positive yaw, adding local directions to the varying lengths reduced the count from 24 to 20.

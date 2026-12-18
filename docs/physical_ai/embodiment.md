@@ -1357,3 +1357,14 @@ Run `python -m projects.manipulator.embodiment_fixture_shared_controller` for th
 | Candidate | Early estimate | 0.239 / 1.888 | Early, equal weights | 0.194 / 1.537 |
 
 All four listed assignments met dwell in every condition. Requiring one update rule favored the baseline. Allowing separate rules favored the candidate and reduced the best maximum position error by 22.91 µm. On the candidate alone the reduction was 44.62 µm. This retrospective comparison reuses both development stations. It does not establish performance on a new station.
+
+### Evidence for the selected arms
+
+Run `python -m projects.manipulator.embodiment_fixture_selection_audit` to reproduce the [assignment audit](embodiment-fixture-selection-audit-v1.json). The design and task digests link each selected protocol to its archived rigid simulation and structural calculations. Both forearms have 4 mm walls. The candidate is 20 mm shorter and 48.38 g lighter.
+
+| Assignment | Forearm length (mm) | Peak simulated shoulder request (N·m) | Prescribed path root stress (MPa) | Prescribed path tool displacement (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| Shared, baseline | 165.46 | 4.627 | 0.209 | 2.67 |
+| Station-specific, candidate | 145.46 | 4.613 | 0.194 | 2.12 |
+
+The shoulder had the smallest margin against the simulated 10 N·m joint limit. No joint clipped across the eight selected runs. The last two columns report maximum absolute root normal stress and bending-induced tool motion from an earlier prescribed transfer with a 0.55 kg load. Those calculations omit the selected controller's tracking deviations and hold. Stress and deflection along the actual simulated trajectories remain unverified, as do hardware loads, fatigue and thermal limits.
