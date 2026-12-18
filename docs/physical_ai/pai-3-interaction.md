@@ -141,3 +141,7 @@ The [crossed estimator study](embodiment.md#separating-position-and-velocity-res
 ### Direction control
 
 Both designs cleared the [reverse reference screen](embodiment.md#reverse-transfer-reference). Freeze the 48-interval estimator and both grid origins before evaluating the opposite approach. Keep direction paired within each design.
+
+### Reverse dwell
+
+[Three reverse holds qualified](embodiment.md#reverse-transfer-dwell). Only the baseline failed at the shifted velocity origin. The candidate cleared that endpoint threshold by 30 µm at four seconds. Test the effect of the fitted mass before attributing the difference to geometry.

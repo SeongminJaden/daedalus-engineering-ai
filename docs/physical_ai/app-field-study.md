@@ -61,6 +61,9 @@ Reviewed 18 December 2026. The desktop study will use a cloud workstation. The c
 |---|---|---|---|
 | 1 | [Azure NC RTX PRO 6000 BSE v6](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-rtxpro6000-bse-v6-series) | NC36ds_xl has 36 vCPU, 132 GiB and a 24 GB quarter GPU. NC144ds_xl has 144 vCPU, 516 GiB and a full 96 GB GPU. | Check Korea Central quota, [Ubuntu 24.04 GRID](https://learn.microsoft.com/azure/virtual-machines/linux/n-series-driver-setup) and fractional GPU acceptance. Keep results off ephemeral NVMe. |
 | 2 | [Google Cloud g4-standard-48](https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines) | 48 vCPU, 180 GB RAM, one RTX PRO 6000 Blackwell, 96 GB | [Seoul asia-northeast3-a or Tokyo asia-northeast1-b](https://docs.cloud.google.com/compute/docs/regions-zones/gpu-regions-zones). Check RTX virtual workstation licensing, Ubuntu image and [regional and global GPU quota](https://docs.cloud.google.com/compute/resource-usage). Use supported Hyperdisk storage. Local SSD is temporary. |
+| 3 | [Google Cloud g4-standard-24](https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines) | 24 vCPU, 90 GB RAM, half GPU with 48 GB VRAM | Conditional trial. Verify 12 physical cores and 24 threads, zonal availability and fractional device approval. The optional 750 GiB local SSD alone is below the 1 TB workspace minimum. Include a supported disk with sufficient free space in the quote. |
+
+For the fractional G4, check [vGPU driver authentication and workstation mode](https://docs.cloud.google.com/compute/docs/gpus/create-gpu-vm-g-series) before reserving a session. Verify the project’s global GPU allowance and [regional quota](https://docs.cloud.google.com/compute/resource-usage) for the actual mode. Standard RTX PRO 6000 capacity and virtual workstation quota are distinct. The smaller 12-vCPU G4 has 45 GB RAM and falls below the host requirements despite 24 GB VRAM.
 
 ### Cloud credit candidates
 
@@ -119,6 +122,18 @@ The [first-hit control](pai-2-compression.md#cable-classes-from-spatial-first-hi
 
 ## Matched source files
 
-The [input index](beta-input-index-v1.json) joins 18 workcell files and nine surface files to 21 WEB jobs by SHA-256. Two fixtures match. Start with `louver-8.glb` (350) for geometry and `surface-128-512.glb` (388) for texture. Record build and preset differences before attributing any effect to the platform. Neither match is an APP result.
+The [input index](beta-input-index-v1.json) joins 18 workcell files and nine surface files to 21 WEB jobs by SHA-256. Two fixtures match. Start with `louver-8.glb` (350) for geometry and `surface-128-512.glb` (388) for surface displacement. Record build and preset differences before attributing any effect to the platform. Neither match is an APP result.
 
 Run `python scripts/beta_input_index.py` to verify the workcell archive and join the published surface manifest. Supply `--stress-dir artifacts/beta/app_workcell_stress` to verify the nine regenerated files as well. Jobs 339 and 396 are outside this extraction. Absence from the index cannot establish novelty.
+
+### Paired height measurements
+
+For the 128-cell surface, retain the input digest and the application build, preset and export settings alongside the result. Run the following command on a decoded GLB in the original metre coordinate frame.
+
+```sh
+python -m scripts.paired_surface_388 --candidate candidate.glb
+```
+
+The [probe archive](surface-388-probes-v1.json) contains source and WEB residuals at identical XY positions. The command subtracts heights at each site before computing RMS. Two surfaces with equal RMS against the source can disagree at every point if their errors have opposite signs. Missing or ambiguous rays suppress aggregate errors and the count of improved sites. Verify registration independently. The command cannot identify which tool produced a file.
+
+For a local check, passing the original fixture gives zero RMS against the source and 0.062036 mm against WEB. The archived WEB return gives the opposite pairing. Translating a local copy of the source by +100 mm along X removed 34 of the 289 intersections. The comparison withheld both RMS values. No desktop export has been measured here.

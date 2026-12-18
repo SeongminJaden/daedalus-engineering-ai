@@ -11637,3 +11637,9 @@ The plot converts the input’s normalized linear vertex colors to sRGB for disp
 ### Source identity across platforms
 
 The [matched source audit](app-field-study.md#matched-source-files) covers 20 distinct inputs across 21 WEB jobs. Keep 617 and 619 together as two observations of the same cable geometry. Use the archived WEB results for comparisons with future APP runs.
+
+### Signed displacement on the archived height field
+
+At 289 paired locations in job 388, 149 heights increased and 140 decreased. The signed mean of +2.048 µm conceals an RMS displacement of 62.036 µm and a largest absolute displacement of 200.797 µm. These values compare the two meshes directly. They exclude interpolation error shared by both surfaces relative to the analytical field.
+
+Rebuild the [probe archive](surface-388-probes-v1.json) with `python -m scripts.paired_surface_388 --archive source.glb returned.glb`. Both files must match the original SHA-256 records. The [comparison procedure](app-field-study.md#paired-height-measurements) reuses the same locations without repeating the service job.

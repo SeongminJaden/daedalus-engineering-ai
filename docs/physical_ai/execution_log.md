@@ -15838,3 +15838,9 @@ The [48-interval fit](embodiment.md#extending-the-payload-estimation-window) rec
 Both arms passed [reverse reference checks](embodiment.md#reverse-transfer-reference) at nominal and perturbed loads. Next replay the frozen 48-interval estimator at both grid origins in reverse, preserving the dwell criterion. This direction belongs to the original path family.
 
 Verified all 27 offline fixture files against their manifests. [Two source matches](app-field-study.md#matched-source-files) support paired comparisons without another WEB upload. Eleven distinct focused tests passed across path, load, reversal and indexing. No authenticated session retry, service run, credit use or cloud provisioning. Replies and APP eligibility remain unverified.
+
+### Reverse dwell and paired heights — 2026-12-18 KST
+
+[Reverse replay](embodiment.md#reverse-transfer-dwell) exposed a failure despite sufficient actuator margin. Next, hold the reverse baseline transfer fixed and substitute the known payload and candidate half-step estimate at the start of the hold. Check for identical transfer histories before comparing dwell.
+
+[Job 388 paired heights](pai-2-compression.md#signed-displacement-on-the-archived-height-field) reproduced the archived RMS and peak. Identity and shifted local controls verified coverage handling. The [cloud shortlist](app-field-study.md#cloud-gpu-shortlist) adds a conditional half-GPU G4 trial. Fifteen focused tests passed. No new organizer mail found. Authenticated replies and APP approval remain unverified. No login retries, service jobs, cloud resources or debits.

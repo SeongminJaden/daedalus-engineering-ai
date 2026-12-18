@@ -705,6 +705,21 @@ Run `python -m projects.manipulator.embodiment_window_phase` to reproduce the [p
 
 Does the estimator retain its benefit when the robot approaches the other endpoint? We first reversed the 13 joint knots of each frozen design and generated a separate quintic Cartesian reference from offset to forward. Both two-second cubics satisfied the travel, speed and acceleration constraints with endpoint speeds below 10⁻¹² rad/s. The smallest joint margin occurred at the elbow (candidate 1.459 rad, baseline 1.367 rad).
 
-At 0.55 kg the largest absolute shoulder torques were 5.246 and 5.280 N·m, respectively, against a 10 N·m limit. Both peaks occurred at 1.833 s on the outgoing segment. Sampling nine points per segment retained both acceleration limits at each interior knot. Peak sampled Cartesian interpolation errors were 42.63 and 42.64 µm. These values describe the reference under inverse dynamics. Controller tracking remains unmeasured.
+At 0.55 kg the largest absolute shoulder torques were 5.246 and 5.280 N·m, respectively, against a 10 N·m limit. Both peaks occurred at 1.833 s on the outgoing segment. Sampling nine points per segment retained both acceleration limits at each interior knot. Peak sampled Cartesian interpolation errors were 42.63 and 42.64 µm. These values describe the reference under inverse dynamics. The closed-loop experiment below scores tracking separately.
 
 Run `python -m projects.manipulator.embodiment_reverse_path` to reproduce the [reference and checks](embodiment-reverse-path-v1.json).
+
+## Reverse transfer dwell
+
+The frozen 48-interval estimator passed three of four reverse simulations, compared with four of four in the original direction. Each arm moved for two seconds and held for two seconds with a 0.55 kg payload. At 48 Hz the tip had to remain within 0.5 mm of the commanded endpoint and at or below 1 mm/s for 250 ms.
+
+| Arm | Velocity grid origin | Estimated mass (kg) | Position error at 4 s (mm) | First confirmed dwell (s) |
+|---|---|---:|---:|---:|
+| Candidate | Zero | 0.549127 | 0.350 | 3.438 |
+| Candidate | Half step | 0.548828 | 0.470 | 3.729 |
+| Baseline | Zero | 0.548983 | 0.408 | 3.521 |
+| Baseline | Half step | 0.548233 | 0.708 | Never entered |
+
+The baseline missed the shifted-grid criterion with 4.436 N·m of torque headroom. Within each design, the two runs shared the same pre-estimation history. Tracking RMS during motion was 19.028 mm for the candidate and 19.049 mm for the baseline. Endpoint success therefore leaves substantial error during transfer. The reversed trajectory shares all joint knots with the original, so these paired outcomes give no independent estimate of generalization.
+
+Run `python -m projects.manipulator.embodiment_reverse_replay` to regenerate the [four simulations](embodiment-reverse-replay-v1.json).
