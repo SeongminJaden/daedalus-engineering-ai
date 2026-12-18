@@ -12179,3 +12179,16 @@ Run `python -m scripts.workcell_tray_bias WEB_400.glb` to reproduce the [shared 
 | 20 | 5 | 0 |
 
 For each tray, intersect the circle of possible offsets with every limiting half-plane boundary. A blocked direction interval includes its endpoints. Evaluating those endpoints and a reference direction covers the maximum simultaneous blockage. The second column allows each tray a different direction. The third counts individual commands that always clear. These are fixed-radius calculations. Smaller offsets can also block a command.
+
+### Shared frame translation
+
+Add `--global-bias` to the tray bias command to reproduce the [common frame sweep](workcell-global-bias-v1.json). One displacement now shifts all four center measurements. The diagonal rotations and collision layer remain fixed.
+
+| Magnitude (µm) | Independent tray minimum | Shared minimum | Shared maximum | Angular mean |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 30 | 30 | 32 | 30.99 |
+| 10 | 25 | 25 | 29 | 26.93 |
+| 15 | 21 | 22 | 27 | 24.99 |
+| 20 | 5 | 6 | 10 | 7.12 |
+
+Counts refer to the same 40 commands. The calculation checks every contact direction and the midpoint of each intervening angular interval. Weighting counts by interval width gives the angular mean. No distribution of physical sensor errors was measured. A single offset can reproduce the independent worst count at 5 and 10 µm. At larger radii the independent model overstates simultaneous blockage by one command.

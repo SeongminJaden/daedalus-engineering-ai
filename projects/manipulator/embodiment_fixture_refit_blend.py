@@ -24,7 +24,13 @@ def blend(early,late):
 def trial(cell):
     if cell not in CELLS:
         raise ValueError("Unexpected development case")
+    return development_trial(cell)
+
+
+def development_trial(cell):
     task,role,phase=cell
+    if task not in ("panel_rows-01","panel_rows-02") or role not in ("baseline","candidate") or phase not in (0.,.5):
+        raise ValueError("Unknown development case")
     first={}
     def early(arm,history):
         first.update((estimate_delayed if phase==0. else fit_shifted)(arm,history))
@@ -35,6 +41,21 @@ def trial(cell):
                 early_fit=(INTERVALS,early),hold_fit=at_hold)
 
 
+def compare(control,cell,r):
+    task,role,phase=cell
+    if control["split"]!="development" or control["task_id"]!=task:
+        raise ValueError("Unexpected archived development station")
+    old,=(c for c in control["cases"] if c["role"]==role and c["velocity_phase"]==phase)
+    full=old["refit"]
+    verify_transfer(full,r)
+    if r["hold_samples"][0]!=full["hold_samples"][0] or r["hold_fit"]["late_fit"]!=full["hold_fit"]:
+        raise ValueError("Hold entry or independently reproduced late estimate differs")
+    return dict(task_id=task,role=role,velocity_phase=phase,transfer_and_fits_verified=True,
+                        early_only=dict(criterion=old["prior_criterion"],at_4s=old["prior_at_4s"]),
+                        late_only=dict(criterion=full["criterion"],at_4s=full["at_4s"]),
+                        blended=r,**threshold_history(r["hold_samples"]))
+
+
 def study():
     controls={task:frozen(name,sha) for task,name,sha in (
         ("panel_rows-01","embodiment-fixture-refit-first-v1.json",FIRST_SHA),
@@ -42,18 +63,7 @@ def study():
     results=[]
     with ProcessPoolExecutor(max_workers=2) as pool:
         for (task,role,phase),r in zip(CELLS,pool.map(trial,CELLS),strict=True):
-            control=controls[task]
-            if control["split"]!="development" or control["task_id"]!=task:
-                raise ValueError("Unexpected archived development station")
-            old,=(c for c in control["cases"] if c["role"]==role and c["velocity_phase"]==phase)
-            full=old["refit"]
-            verify_transfer(full,r)
-            if r["hold_samples"][0]!=full["hold_samples"][0] or r["hold_fit"]["late_fit"]!=full["hold_fit"]:
-                raise ValueError("Hold entry or independently reproduced late estimate differs")
-            results.append(dict(task_id=task,role=role,velocity_phase=phase,transfer_and_fits_verified=True,
-                                early_only=dict(criterion=old["prior_criterion"],at_4s=old["prior_at_4s"]),
-                                late_only=dict(criterion=full["criterion"],at_4s=full["at_4s"]),
-                                blended=r,**threshold_history(r["hold_samples"])))
+            results.append(compare(controls[task],(task,role,phase),r))
     return dict(schema="daedalus.fixture_refit_blend.v1",split="development",cases=results,early_weight=.5,
                 late_weight=.5,first_station_control_sha256=FIRST_SHA,second_station_control_sha256=SECOND_SHA,
                 included_in_policy_scores=False,scope="Targeted two-condition exploratory comparison. Two "

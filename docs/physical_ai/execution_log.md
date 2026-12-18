@@ -16138,3 +16138,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Two selected holds](embodiment.md#equal-weight-payload-estimates) both qualified with equal weights. Next complete the other six paired development conditions unchanged, reusing the two verified runs. Report worst error per design, paired regressions and dwell across all three protocols.
 
 [Independent centers](pai-2-compression.md#independent-tray-centers) gave 32 clear export commands at zero bias and at least 25 under a shared 10 µm offset per tray. Next compare the per-tray worst directions against one global frame offset. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Design ranking under three protocols and common frame bias — 2026-12-19 KST
+
+[The matched matrix](embodiment.md#three-payload-update-protocols) reversed the worst-error design ranking under full replacement. Next test a station-wise design and controller selection rule on the archived data. Select by dwell failures then maximum endpoint error on one development station and measure regret on the other. Keep this exploratory and preserve reserved splits.
+
+[Common frame offsets](pai-2-compression.md#shared-frame-translation) reduced worst simultaneous blockage by one command at 15 and 20 µm compared with independent tray directions. Next test a shared yaw perturbation about the workcell center with the same maximum displacement at the farthest tray. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

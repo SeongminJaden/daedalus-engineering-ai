@@ -265,3 +265,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [Both stations](embodiment.md#refits-across-two-stations) reached dwell in all eight exploratory refits. Five pairs had higher position and orientation errors. The worst endpoint moved to the candidate on row 01. Keep the single-fit policy frozen.
 
 [Equal weighting](embodiment.md#equal-weight-payload-estimates) recovered dwell in the selected baseline and reduced the largest candidate regression relative to full replacement. The candidate remained less accurate than its original single-fit control.
+
+[Three hold protocols](embodiment.md#three-payload-update-protocols) produced opposite design rankings by worst position error. The candidate had the smaller maximum with the early estimate or equal weights. The baseline had the smaller maximum after full replacement. Both arms passed every dwell check under both two-estimate protocols.

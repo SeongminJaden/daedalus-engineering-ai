@@ -1,0 +1,292 @@
+{
+  "schema": "daedalus.workcell_global_bias.v1",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "trays": [
+    {
+      "tray": "0",
+      "exact_center_gaps_um": [
+        15.245682248803128,
+        -4.541202286394499,
+        15.230817104595548,
+        -4.556075025441767,
+        16.964332062583548,
+        16.964331539862794,
+        15.24449094524559,
+        -4.54228267081358,
+        15.242286070426408,
+        -4.544598207135292
+      ],
+      "sweeps": [
+        {
+          "radius_um": 5,
+          "worst_clear": 6,
+          "bias_xz_um": [
+            -2.3010939715712158,
+            -4.439027656367846
+          ],
+          "guaranteed_clear": 6
+        },
+        {
+          "radius_um": 10,
+          "worst_clear": 7,
+          "bias_xz_um": [
+            10.0,
+            0.0
+          ],
+          "guaranteed_clear": 6
+        },
+        {
+          "radius_um": 15,
+          "worst_clear": 7,
+          "bias_xz_um": [
+            15.0,
+            0.0
+          ],
+          "guaranteed_clear": 6
+        },
+        {
+          "radius_um": 20,
+          "worst_clear": 1,
+          "bias_xz_um": [
+            20.0,
+            0.0
+          ],
+          "guaranteed_clear": 0
+        }
+      ]
+    },
+    {
+      "tray": "1",
+      "exact_center_gaps_um": [
+        2.606888453047726,
+        6.334793196597147,
+        2.6096447667094127,
+        6.337518145278775,
+        16.964235709557297,
+        16.9642358406729,
+        2.59567047036606,
+        6.323576433934358,
+        2.6112392932532007,
+        6.339144096539559
+      ],
+      "sweeps": [
+        {
+          "radius_um": 5,
+          "worst_clear": 8,
+          "bias_xz_um": [
+            -2.9450445926063034,
+            4.040632666744203
+          ],
+          "guaranteed_clear": 6
+        },
+        {
+          "radius_um": 10,
+          "worst_clear": 6,
+          "bias_xz_um": [
+            10.0,
+            0.0
+          ],
+          "guaranteed_clear": 2
+        },
+        {
+          "radius_um": 15,
+          "worst_clear": 4,
+          "bias_xz_um": [
+            15.0,
+            0.0
+          ],
+          "guaranteed_clear": 2
+        },
+        {
+          "radius_um": 20,
+          "worst_clear": 2,
+          "bias_xz_um": [
+            20.0,
+            0.0
+          ],
+          "guaranteed_clear": 0
+        }
+      ]
+    },
+    {
+      "tray": "2",
+      "exact_center_gaps_um": [
+        15.592842960892098,
+        -8.580252746791597,
+        15.571378944595136,
+        -8.572365096671739,
+        16.963599504668178,
+        16.96360330367963,
+        15.58398225922318,
+        -8.586191398492204,
+        15.577483849553431,
+        -8.565505228255374
+      ],
+      "sweeps": [
+        {
+          "radius_um": 5,
+          "worst_clear": 6,
+          "bias_xz_um": [
+            5.0,
+            0.0
+          ],
+          "guaranteed_clear": 6
+        },
+        {
+          "radius_um": 10,
+          "worst_clear": 6,
+          "bias_xz_um": [
+            8.112358796170332,
+            5.847190330594501
+          ],
+          "guaranteed_clear": 6
+        },
+        {
+          "radius_um": 15,
+          "worst_clear": 6,
+          "bias_xz_um": [
+            -10.408584312633113,
+            10.800989427214892
+          ],
+          "guaranteed_clear": 6
+        },
+        {
+          "radius_um": 20,
+          "worst_clear": 0,
+          "bias_xz_um": [
+            -14.77931424717228,
+            -13.474860681407081
+          ],
+          "guaranteed_clear": 0
+        }
+      ]
+    },
+    {
+      "tray": "3",
+      "exact_center_gaps_um": [
+        7.108420982291156,
+        5.269374403678653,
+        7.105085209012027,
+        5.259286641362201,
+        16.96401925934711,
+        16.96401925923609,
+        7.091558588813093,
+        5.273225769727649,
+        7.101133886066105,
+        5.276050112100473
+      ],
+      "sweeps": [
+        {
+          "radius_um": 5,
+          "worst_clear": 10,
+          "bias_xz_um": [
+            5.0,
+            0.0
+          ],
+          "guaranteed_clear": 10
+        },
+        {
+          "radius_um": 10,
+          "worst_clear": 6,
+          "bias_xz_um": [
+            -7.6269983989228844,
+            6.467526221270986
+          ],
+          "guaranteed_clear": 2
+        },
+        {
+          "radius_um": 15,
+          "worst_clear": 4,
+          "bias_xz_um": [
+            15.0,
+            0.0
+          ],
+          "guaranteed_clear": 2
+        },
+        {
+          "radius_um": 20,
+          "worst_clear": 2,
+          "bias_xz_um": [
+            20.0,
+            0.0
+          ],
+          "guaranteed_clear": 0
+        }
+      ]
+    }
+  ],
+  "diameter_mm": 19.96,
+  "scope": "One synthetic XZ offset for all four tray centers versus independent directions per tray. Fractions measure angular extent at fixed radius. Contact tolerance 1e-9 um.",
+  "global_sweeps": [
+    {
+      "radius_um": 5,
+      "worst_clear": 30,
+      "bias_xz_um": [
+        4.599185009757415,
+        1.9615038225868164
+      ],
+      "guaranteed_clear": 28,
+      "direction_fractions": {
+        "30": 0.48458774613236516,
+        "31": 0.039329404829246024,
+        "32": 0.47608284903838904
+      },
+      "best_clear": 32
+    },
+    {
+      "radius_um": 10,
+      "worst_clear": 25,
+      "bias_xz_um": [
+        8.872666827682934,
+        4.612567979437795
+      ],
+      "guaranteed_clear": 16,
+      "direction_fractions": {
+        "25": 0.27488293287753424,
+        "26": 0.17988206550897745,
+        "27": 0.086396284412657,
+        "28": 0.25778899321377247,
+        "29": 0.2010497239870589
+      },
+      "best_clear": 29
+    },
+    {
+      "radius_um": 15,
+      "worst_clear": 22,
+      "bias_xz_um": [
+        15.0,
+        0.0
+      ],
+      "guaranteed_clear": 16,
+      "direction_fractions": {
+        "22": 0.14664082683007382,
+        "23": 0.05300329385849699,
+        "24": 0.06941800086700262,
+        "25": 0.16162718537180124,
+        "26": 0.5367809197652835,
+        "27": 0.03252977330734174
+      },
+      "best_clear": 27
+    },
+    {
+      "radius_um": 20,
+      "worst_clear": 6,
+      "bias_xz_um": [
+        20.0,
+        0.0
+      ],
+      "guaranteed_clear": 0,
+      "direction_fractions": {
+        "6": 0.7079466020147313,
+        "7": 0.0017630953509359072,
+        "8": 0.003021040568171443,
+        "9": 0.04038270549774508,
+        "10": 0.24688655656841407
+      },
+      "best_clear": 10
+    }
+  ]
+}

@@ -1323,3 +1323,15 @@ Run `python -m projects.manipulator.embodiment_fixture_refit_blend` for the [two
 | Row 01 candidate, half step | 0.0490 | 0.2325 | 0.4162 |
 
 The baseline confirmed dwell at 2.50 s with either update. The candidate confirmed at 2.25 s under all three protocols. Averaging reduced the candidate’s final error relative to full replacement, yet it remained above the original error. The cases were selected for their earlier outcomes. They cannot establish an average benefit.
+
+### Three payload update protocols
+
+Run `python -m projects.manipulator.embodiment_fixture_blend_matrix` for the [eight paired conditions](embodiment-fixture-blend-matrix-v1.json). Six new continuations complete the equal-weight comparison. Each protocol uses the same early estimate during transfer. At hold onset, the controller retains that estimate, averages it with the late estimate, or adopts the late estimate.
+
+| Hold protocol | Dwell | Baseline worst (mm / mrad) | Candidate worst (mm / mrad) |
+| --- | ---: | ---: | ---: |
+| Retain early estimate | 7/8 | 0.553 / 4.364 | 0.239 / 1.888 |
+| Equal weights | 8/8 | 0.350 / 2.759 | 0.246 / 1.951 |
+| Replace with late estimate | 8/8 | 0.217 / 1.716 | 0.416 / 3.295 |
+
+The arm with the smaller worst endpoint error changed with the update rule. Averaging minimized the maximum error across both arms, yet increased both errors in four pairs relative to retaining the early estimate. Three of those pairs involved the candidate. This development comparison motivates choosing the controller and arm together. It leaves the frozen policy and reserved evaluation unchanged.
