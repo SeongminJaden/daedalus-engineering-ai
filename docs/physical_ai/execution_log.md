@@ -15724,3 +15724,11 @@ WEB guide and changelog reviewed. Optimizer 2.0.16, 15 New reports without repli
 WEB guide and changelog checked. Optimizer 2.0.16, 23 jobs through 619, 15 prior reports New without replies. [Common grasp center](pai-2-compression.md#one-center-across-jaw-orientations) failed the 0.1 mm allowance for three barrels even after registration. Verified manual report “Job 400: three cylindrical parts lose a common grasp center across jaw orientations” as New among 16 reports. No automatic log attached. No new optimization, 231 credits remaining. Close this study pending feedback. Next, inspect existing workcell joints for a distinct motion constraint that has not been assessed, with a synthetic negative control before any service run.
 
 18 focused tests passed. The center archive reproduced exactly. All four rate records verified against 97 shared ticks and 384 integration steps. Generated site check passed.
+
+### Delayed observations and a conveyor lift
+
+2026-12-18 KST. [One update of observation delay](embodiment.md#delayed-observations-during-transfer) raised tracking RMS to 9.714 and 9.660 mm. Peak orientation errors exceeded 84° on both arms. Next, test whether causal state prediction using the previous applied torque recovers pose accuracy without consulting the current plant state. Verify the delayed result at finer integration resolution.
+
+WEB guide and Optimizer 2.0.16 changelog reviewed. Session expired while opening the issue list. Replies remain unverified. Last confirmed 16 reports, 23 jobs through 619 and 231 credits. No upload or report. [Lift bars](pai-2-compression.md#vertical-lift-between-conveyor-rollers) interfered at three parked gaps on the existing export. Independent linear optimization confirmed opposing registration constraints at rollers 14 and 18. Next, compare the archived isolated roller 12 with the full scene and test whether a finite synchronized rotation interval changes the lift limit. Resume authenticated checks after sign-in.
+
+18 focused tests passed. The lift archive reproduced exactly. Both delayed records cover 384 plant steps and 97 shared ticks. Site check passed.

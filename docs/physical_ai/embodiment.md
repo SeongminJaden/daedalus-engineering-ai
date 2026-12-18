@@ -472,3 +472,16 @@ The [paired rate experiment](embodiment-control-rate-v1.json) keeps the RK4 plan
 All four simulations completed 384 integration steps without clipping. On this path, doubling the update rate reduced tracking RMS by about 49% for each design. Changing forearm length at a fixed frequency changed RMS by less than 0.043 mm. This comparison omits latency, sensing noise and computational cost on a physical controller.
 
 Run `python -m projects.manipulator.embodiment_control_rate`. The archive retains the matched observation indices, clipping counts and peak torque demand for each design and frequency.
+
+### Delayed observations during transfer
+
+At 96 Hz a one-update delay supplies joint position and velocity from 10.417 ms earlier. The computed-torque controller uses those values for inertia, bias and feedback against the current reference. The RK4 plant uses its current state. We initialize the observation history at rest and compare both arms at the same 97 times as the archived zero-delay runs.
+
+| Design | Current RMS | Delayed RMS | Current peak orientation error | Delayed peak orientation error |
+|---|---:|---:|---:|---:|
+| Shorter | 1.384 mm | 9.714 mm | 0.143 rad | 1.485 rad |
+| Reference | 1.410 mm | 9.660 mm | 0.145 rad | 1.482 rad |
+
+Both delayed simulations reached two seconds without torque clipping or a sampled travel violation. Peak orientation error exceeded 84° for each arm. Completion alone therefore gives a poor measure of pose tracking. The small difference in position RMS between arms changes sign with delay. This single path cannot establish a preferred design. The delay is an imposed simulation condition, with no measured hardware latency.
+
+Run `python -m projects.manipulator.embodiment_delay` for the [matched observations and control digest](embodiment-delay-v1.json).

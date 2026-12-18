@@ -11429,3 +11429,20 @@ Three of the 36 job 400 barrels still exceed the illustrative 0.1 mm limit after
 For bushing-1-7, the signed midpoints at 0°, 90° and 135° were −0.027580, +0.174827 and −0.242223 mm. Translation cancels in the combination `m0 - m90 + sqrt(2) m135`. Dividing its absolute value by `2 + sqrt(2)` gives a lower bound of 0.15962 mm, matching the fitted optimum. The outside wall therefore lacks a common center at this tolerance even after removing a planar offset. These surface measurements do not predict physical grasp stability.
 
 [Per-part fits](workcell-web-400-jaw-center.json) reproduce with `python -m scripts.workcell_jaw_center /path/to/workcell_glb.low.glb /path/to/bushing-3-0_glb.low.glb`. Manual Optimizer report “Job 400: three cylindrical parts lose a common grasp center across jaw orientations” appeared as New on 2026-12-18.
+
+### Vertical lift between conveyor rollers
+
+A hypothetical transfer device raises 23 parallel bars together through the 24-roller conveyor in job 400. Each bar spans 300 mm along Z, from −350 to −50 mm. The continuous vertical sweep occupies Y = 750 to 810 mm. Bar centers start at X = 25 mm and repeat every 50 mm. The illustrative 9.8 mm bar width leaves 0.1 mm on each side in the nominal geometry.
+
+| Mesh and motion assumption | Minimum centered side margin | Maximum width at a common lateral offset |
+|---|---:|---:|
+| Source, parked | +0.09995 mm | 9.99992 mm |
+| Export, parked | −0.01145 mm | 9.77714 mm |
+| Source, arbitrary angular phase | +0.09994 mm | 9.99989 mm |
+| Export, arbitrary angular phase | −0.16287 mm | 9.47426 mm |
+
+Three parked positions interfere at X = 675, 775 and 925 mm. The first requires a shift of at least 0.01145 mm toward negative X. The last requires at least 0.01141 mm toward positive X. A single translation cannot satisfy both. Independent linear optimization over triangle coordinates reproduced the two opposing constraints. A synthetic control with a widened middle roller likewise produces incompatible offsets.
+
+For parked rollers we clip world triangles to the swept slab and intersect the admissible shift intervals. For arbitrary phases we bound each roller by the maximum radial distance of its clipped vertices from the nominal Z axis. The norm is convex on each clipped polygon, so a vertex attains the maximum. Each exported gap admits an interfering phase. This does not imply simultaneous contact or a measured jam. The model assumes rigid parts and no phase synchronization.
+
+[Per-gap margins and input hashes](workcell-web-400-lift-bars.json) reproduce with `python -m scripts.workcell_lift_bars /path/to/workcell_glb.low.glb`. This calculation used the existing export only.

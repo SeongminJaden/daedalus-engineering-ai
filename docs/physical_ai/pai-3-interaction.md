@@ -97,3 +97,7 @@ The [48 Hz comparison](embodiment.md#integration-sensitivity-at-48-hz) reduced t
 ### Control frequency
 
 The [48 and 96 Hz trials](embodiment.md#control-frequency-on-a-common-plant) use the same integration step and common observation times. Tracking RMS decreased by approximately 49% for both designs when the controller updated twice as often. These results concern a simulated computed-torque controller.
+
+### Observation delay
+
+With [one stale update](embodiment.md#delayed-observations-during-transfer), both simulated arms reached the scheduled end despite peak tool orientation errors above 84°. Record timing, travel, torque, position and orientation separately when assessing task completion.
