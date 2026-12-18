@@ -9,16 +9,16 @@ from .embodiment_pilot import _digest
 from .embodiment_rollout import rollout_rows
 
 
-def settling_rows(policy,demo,dt=.1,hold_s=2.,speed_tolerance=.05,consecutive=3,expected_split=None,dynamic_limits=None,reference_arm=None):
+def settling_rows(policy,demo,dt=.1,hold_s=2.,speed_tolerance=.05,consecutive=3,expected_split=None,dynamic_limits=None,reference_arm=None,*,length_changes=(-.02,0.,.02),strategies=(False,True)):
     if not math.isfinite(hold_s) or hold_s<=0 or not math.isfinite(speed_tolerance) or speed_tolerance<0:
         raise ValueError("Require positive hold duration and nonnegative finite velocity tolerance")
     if type(consecutive) is not int or consecutive<1:
         raise ValueError("Require a positive count of consecutive samples")
     doc,_ = load_demo(demo,expected_split)
     end = doc["samples"][-1]["t"]
-    for braking in (False,True):
+    for braking in strategies:
         rows = rollout_rows(policy,demo,dt,(4.,)*6,expected_split=expected_split,
-                            accelerations=(8.,)*6,braking=braking,hold_s=hold_s,reference_arm=reference_arm)
+                            accelerations=(8.,)*6,braking=braking,hold_s=hold_s,reference_arm=reference_arm,length_changes=length_changes)
         for run,group in groupby(rows,key=lambda row:row["run_id"]):
             states = list(group)
             last = states[-1]

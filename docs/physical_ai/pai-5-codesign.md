@@ -48,3 +48,5 @@ No implementation or execution results exist for this phase yet. On completion, 
 ## Initial discrete search
 
 The [frozen forearm comparison](embodiment.md#frozen-forearm-comparison) selects among nine designs and two synthetic velocity strategies using two development transfers. Both eligible combinations use braking. The search provides a baseline for future policy adaptation. Generalization, learned policy performance and hardware feasibility remain open.
+
+The [vertical evaluation](embodiment.md#held-out-vertical-approaches) retained feasibility in all four runs under fixed braking. The next experiment should measure how actuator saturation changes the kinematic prediction under a declared load, with a separate evaluation family for any further selection.

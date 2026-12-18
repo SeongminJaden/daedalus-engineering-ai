@@ -762,3 +762,5 @@ case to prevent the same geometry appearing in training and evaluation.
 The [v1 manifest](embodiment-tasks-v1/manifest.json) binds each synthetic demonstration to a family, template lineage, split and content digest. The audit groups identical frame, units and samples independently of labels. It rejects duplicates, reuse of the exploratory demonstrations and declared lineages spanning splits. Near-duplicates with altered samples require separate review.
 
 In the [development archive](embodiment-development-v1.jsonl), join on manifest digest, task content digest, design digest and braking flag. The evaluation row ID identifies the individual result. Keep all 18 combinations per task. No held-out scores enter this archive.
+
+The [vertical evaluation archive](embodiment-reserved-v1.jsonl) contains four rows keyed by frozen selection digest, task and role. Match candidate to baseline within a task. Retain both rows even if either fails. Both vertical tasks have now been observed. Future comparisons using them are exploratory.

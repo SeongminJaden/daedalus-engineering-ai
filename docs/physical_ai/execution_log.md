@@ -15626,3 +15626,11 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New 
 WEB guide and changelog checked. Optimizer 2.0.16 remained the latest visible version. All 13 issue reports were New without replies. Verified 20 prior jobs through 613. [Job 615](pai-2-compression.md#encoder-sampling-after-optimization) completed in 66 s. Three credits quoted and charged, 240 to 237. Six projected pulses narrowed despite preserved topology. The decoder lost eight counts at 32 samples per period and none at 128. No manual report yet. Next, independently measure the six aperture widths and sweep clock phase on the same export before reporting. Reuse the downloaded encoder-disk-001_glb.low.glb by hash. Do not resubmit.
 
 The embodiment, chain and encoder suites passed 67 tests. All three encoder tests passed after adding a finer sampling regression. Site build check passed.
+
+### Frozen vertical evaluation and WEB aperture report
+
+2026-12-18 KST. Both frozen designs passed both [vertical approaches](embodiment.md#held-out-vertical-approaches). The 48.384 g lighter forearm reached final errors of 2.375 and 1.964 mm against 3.068 and 3.160 mm. Four synthetic rows reproduced byte for byte. Treat these approaches as observed from now on. Next, add a bounded forward dynamics control with explicit actuator saturation and a static equilibrium regression before inferring loaded performance.
+
+[Job 615 aperture measurements](pai-2-compression.md#encoder-aperture-width-and-clock-phase) reproduced by hash. Six widths fell to 88.374–89.726 µm. All 64 clock offsets lost counts at 32 samples per pitch and none did at 128. WEB guide and changelog checked, latest visible Optimizer 2.0.16. The previous 13 reports were New without replies. One manual report, “Job 615: six encoder slots lose nearly half their optical width despite intact topology”, verified New in the 14-report list. The automatic engine-job-615.log attachment is part of that report. No new job or charge. 21 jobs through 615, 237 credits. Next, await feedback on 615 and use its existing export to test finite optical beam width against the ideal point model. No repeat submission.
+
+73 focused tests passed. After adding the interval versus projection check the five encoder tests passed again, the aperture record reproduced exactly and the site build check passed.

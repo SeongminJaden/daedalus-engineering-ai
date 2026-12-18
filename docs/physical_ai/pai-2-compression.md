@@ -11281,3 +11281,13 @@ Job 615 used Modeled Asset, Measurement · Digital Twin, Triangle, Auto quality 
 All 512 A pulses survive. In periods 96, 154, 225, 352, 410 and 481 (zero-based), the projected opening occupies 34 of 128 samples instead of 64. At 32 samples per period four openings shrink to eight samples, equal to the channel offset. Simultaneous two-bit transitions contribute zero to this decoder. The resulting eight-count deficit corresponds to 1.40625° per turn. Finer sampling recovers the count while the pulse-width difference persists.
 
 Run `python -m scripts.check_encoder_disk returned.glb --samples 128` and repeat at 32. The count deficit depends on sampling and decoder conventions. Verify local aperture widths independently and vary clock phase before classifying the result as a service defect. These are simulated readings from downloaded geometry.
+
+## Encoder aperture width and clock phase
+
+An independent construction intersects each projected triangle's three half-planes with the 27.5 mm read circle. The union of solid arcs leaves 512 optical openings. Arc membership agrees with the original point tests at every half-step sample at both rates. The [widths and phase counts](encoder-web-615-apertures.json) are reproducible with `python -m scripts.encoder_apertures returned.glb` using the exact job 615 export.
+
+The source openings span 168.737–168.739 µm. Six exported openings fall below 75% of nominal width, spanning 88.374–89.726 µm in three diametrically opposed pairs (96/352, 154/410, 225/481). This is the transmitted arc length through the full disk thickness.
+
+Shift both channel clocks together by (k + 0.5)/64 sample intervals for k from 0 through 63. At 32 samples per pitch the export yields 2,036 counts at three offsets, 2,040 at 36 and 2,044 at 25. The source yields 2,048 at all offsets. At 128 samples per pitch both return 2,048 throughout. The geometric narrowing persists independently of clock phase.
+
+A single manual WEB Optimizer report for job 615 was listed as New on December 18. The form included the automatic engine log. The report describes the local loss of optical width and the simulated decoding consequence. The underlying cause remains unknown.

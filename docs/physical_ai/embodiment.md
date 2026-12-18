@@ -305,3 +305,14 @@ Run `python -m projects.manipulator.embodiment_selection` to reproduce the [sele
 | Minimum feasible mass | −20 mm | 351.901 g | 3.690 mm |
 
 Both use 4 mm walls and braking. The selected forearm saves 48.384 g (12.09%) in the model. The mass difference concerns this link alone. The comparison holds the synthetic controller fixed and tests whether the shorter reach impairs transfer. Evaluate only these two configurations on the reserved vertical approaches, report all four outcomes and retain the selection even if the reference wins.
+
+## Held-out vertical approaches
+
+The [four paired outcomes](embodiment-reserved-v1.jsonl) use the comparison frozen in commit `88f42fb`. Run `python -m projects.manipulator.embodiment_reserved` to verify the selection file digest, reconstruct selection from the development archive and evaluate only the two specified arms. No other lengths, wall thicknesses or control strategies entered this evaluation.
+
+| Approach | Candidate final error | Reference final error | Combined screen |
+|---|---:|---:|---|
+| 01 | 2.375 mm | 3.068 mm | Both passed |
+| 02 | 1.964 mm | 3.160 mm | Both passed |
+
+Each run met position and speed criteria throughout the final 20 samples. The shorter arm retained feasibility under the sampled torque and independent static load screens. The two approaches share one synthetic template. They give no estimate of performance on other task families or real hardware. Further tuning requires a fresh evaluation split.

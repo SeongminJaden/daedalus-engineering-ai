@@ -29,3 +29,21 @@ def test_finer_sampling_preserves_quarter_period_offset():
     result = decode(disk(), 128)
     assert result["samples"] == 65536
     assert result["signed_counts"] == 2048 and result["invalid"] == 0
+
+
+def test_arc_widths_and_blocked_slot():
+    from scripts.encoder_apertures import openings, phase_counts
+    source = openings(disk())
+    np.testing.assert_allclose(source[:,0], np.arange(512), atol=1e-8)
+    np.testing.assert_allclose(source[:,1], np.arange(512)+.5, atol=1e-8)
+    blocked = openings(disk(True))
+    np.testing.assert_allclose(blocked, source[1:], atol=1e-8)
+    assert phase_counts(blocked, 32) == {"2044":64}
+
+
+def test_quarter_period_opening_confounds_low_rate_decoding():
+    from scripts.encoder_apertures import phase_counts
+    arcs = np.arange(512)[:,None]+np.array([0.,.5])
+    arcs[96,1] = 96.265
+    assert phase_counts(arcs, 32) == {"2046":33, "2048":31}
+    assert phase_counts(arcs, 128) == {"2048":64}
