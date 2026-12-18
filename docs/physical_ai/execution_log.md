@@ -15940,3 +15940,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The fixed two-update rule](embodiment.md#two-station-comparison) missed dwell on both arms at the shifted first station. Next test a hold estimator that sums the inverse-dynamics equations over time before fitting mass. Use the same 48 quantized intervals, freeze the initial estimate and check all four first-station history hashes. Retain the original least-squares controls and leave reserved tasks sealed.
 
 [UV support](pai-2-compression.md#bilinear-sampling-across-uv-boundaries) was local at 21 of 289 WEB probes and every matched source site. Finer grids are hypothetical. Offline APP controls covered identity and compressed UV coordinates. No new organizer email, login retry, upload, debit or cloud launch. Authenticated feedback and APP access remain unverified.
+
+### Integrated hold fit and planar repair — 2026-12-19 KST
+
+[Integrated torque balance](embodiment.md#integrated-torque-balance) passed four first-station conditions against two for the original fit. Next freeze the integrated rule and apply it to the four corresponding second-station histories. Check matched hashes and compare aggregate dwell, latency, terminal error and peak torque across both stations before using reserved tasks.
+
+[Local planar reprojection](pai-2-compression.md#restoring-a-planar-texture-on-the-exported-mesh) recovered all 289 labels at 64 × 64 with the archived WEB triangles unchanged. Only 137 labels retained a 0.1 margin. The APP control with a 1 mm offset failed all height checks. No new organizer email, login retry, upload, debit or cloud launch. Authenticated replies and APP access remain unverified.

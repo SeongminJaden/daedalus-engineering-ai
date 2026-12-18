@@ -11,7 +11,7 @@ KNOWN_SHA256 = "68611e9f0a8e99b1397675f1c9b9436dc8cb1d6be91a52f4f54e798debeec6ca
 WINDOW = 24
 
 
-def estimate(arm, history, *, intervals=WINDOW):
+def estimate(arm, history, *, intervals=WINDOW, sum_over_time=False):
     """Fit affine inverse-dynamics torque at interval midpoints with known point location."""
     if type(intervals) is not int or intervals < 1:
         raise ValueError("Specify a positive integer count of complete intervals")
@@ -30,7 +30,13 @@ def estimate(arm, history, *, intervals=WINDOW):
         m,g,c = point_terms(arm,q,v,1.,COM)
         slopes.append(m@a+g+c)
         observations.append(np.array(right["applied_nm"])-empty)
-    x,y = np.ravel(slopes), np.ravel(observations)
+    if sum_over_time:
+        # Divide both time integrals by duration to preserve the torque-based sensitivity threshold.
+        durations = np.diff([r["end_s"] for r in samples])
+        x = np.average(slopes,axis=0,weights=durations)
+        y = np.average(observations,axis=0,weights=durations)
+    else:
+        x,y = np.ravel(slopes), np.ravel(observations)
     if not np.isfinite(x).all() or not np.isfinite(y).all():
         raise ValueError("Nonfinite payload estimation evidence")
     sensitivity = float(np.sqrt(np.mean(x*x)))

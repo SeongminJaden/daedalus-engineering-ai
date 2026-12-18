@@ -11792,3 +11792,19 @@ For each job 388 probe we traced every positive-weight bilinear texel centre thr
 | WEB, hypothetical | 248 × 256 | 240 | 49 | 0 |
 
 The [footprint audit](surface-footprint-388-v1.json) uses no pixel colours. An uncovered centre may contain valid padding. A distant centre can carry little weight. Neither flag alone establishes a decoding error. The finer grids change only the sampling lattice and cannot predict an optimizer rerun. Reproduce with `python -m scripts.surface_footprint_388 --archive source.glb returned.glb`.
+
+### Restoring a planar texture on the exported mesh
+
+We assigned the metre-square XY coordinates of the returned vertices directly to UV and filtered the original RGB texture in linear light. Reopening each local GLB reproduced all 2,826 decoded triangles in the original order with exact coordinate equality. This repair requires the original texture and a single-valued height field.
+
+At 289 fixed probes we decoded XY from red and green. We classified the bilinearly sampled linear blue values at 0.5, using the same rule on the source. The margin column requires the correct label and a distance of at least 0.1 from that threshold.
+
+| Local PNG | GLB bytes | XY within 10 mm | Correct labels | Correct with margin |
+|---|---:|---:|---:|---:|
+| 31 × 32 | 85,544 | 289 | 145 | 0 |
+| 64 × 64 | 85,652 | 289 | 289 | 137 |
+| 128 × 128 | 85,820 | 289 | 289 | 225 |
+| 256 × 256 | 86,568 | 289 | 289 | 254 |
+| 512 × 512 | 88,180 | 289 | 289 | 272 |
+
+The smallest tested grid recovering every label was 64 × 64. At that size only 256 sites also met the 0.1 mm height tolerance. The original WEB file occupied 22,096 bytes. The local export changed geometry encoding and texture storage, so the size difference cannot be attributed to texture alone. [Reprojection measurements and file hashes](surface-reproject-388-v1.json)

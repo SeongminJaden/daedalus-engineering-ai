@@ -17,7 +17,7 @@ def control(role):
     return next(c for c in json.loads(raw)["cases"] if c["role"]==role)
 
 
-def refit(arm,history,expected, *, velocity_phase=0.):
+def refit(arm,history,expected, *, velocity_phase=0., sum_over_time=False):
     # At tick 192 the newest observed state ends at tick 191. Exclude all newer commands.
     if len(history)!=HOLD_TICK-1:
         raise ValueError("Expected the delayed hold-onset history at tick 192")
@@ -26,7 +26,9 @@ def refit(arm,history,expected, *, velocity_phase=0.):
     digest = history_digest(rows)
     if (rows[0]["end_s"]!=143/HZ or rows[-1]["end_s"]!=191/HZ or digest!=expected["raw_history_sha256"]):
         raise ValueError("Pre-hold state and torque window differs from the frozen trial")
-    fit = estimate(arm,quantized_history(rows,0.,velocity_phase),intervals=48)
+    samples = quantized_history(rows,0.,velocity_phase)
+    fit = (estimate(arm,samples,intervals=48,sum_over_time=True) if sum_over_time
+           else estimate(arm,samples,intervals=48))
     return dict(**fit,raw_history_sha256=digest,update_index=HOLD_TICK,update_s=HOLD_TICK/HZ)
 
 

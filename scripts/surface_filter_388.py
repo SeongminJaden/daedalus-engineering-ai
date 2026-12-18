@@ -54,6 +54,12 @@ def factor(blob):
     return material.get("baseColorFactor", [1.] * 4)[:2]
 
 
+def box_codes(rgb, size):
+    small = np.stack([np.asarray(Image.fromarray(c.astype('float32')).resize(size, Image.Resampling.BOX))
+                      for c in rgb.transpose(2, 0, 1)], axis=-1)
+    return np.rint(255 * encode(small)).astype(np.uint8)
+
+
 def compare(source, returned, *, candidate=False):
     record = json.loads(ARCHIVE.read_bytes())
     for name, blob in (("source", source), ("returned", returned)):
@@ -68,9 +74,7 @@ def compare(source, returned, *, candidate=False):
         raise ValueError("Unmatched grid")
     size = export.shape[1], export.shape[0]
     rgb = linear(original[:, :, :2])
-    small = np.stack([np.asarray(Image.fromarray(c.astype('float32')).resize(size, Image.Resampling.BOX))
-                      for c in rgb.transpose(2, 0, 1)], axis=-1)
-    reduced = linear(np.rint(255 * encode(small)).astype(np.uint8))
+    reduced = linear(box_codes(rgb, size))
     return dict(schema="daedalus.surface_filter.v1", probes=len(source_uv),
                 source_sha256=record["source"]["sha256"], returned_sha256=sha256(returned).hexdigest(),
                 matches_web_388=sha256(returned).hexdigest() == record["returned"]["sha256"],

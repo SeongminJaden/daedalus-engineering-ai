@@ -1,0 +1,649 @@
+{
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "integrated": {
+        "at_4s": {
+          "angle_rad": 0.0007388063004110328,
+          "position_base_m": [
+            1.0606840636917525e-05,
+            9.164941319977915e-05,
+            4.900319580211643e-06
+          ],
+          "position_norm_m": 9.239119622642097e-05,
+          "rotation_vector_base_rad": [
+            -0.0003610111156834192,
+            -4.4912861431298534e-06,
+            0.0006445816877858311
+          ],
+          "speed_m_s": 1.2630079352862426e-06,
+          "tick": 192,
+          "time_s": 4.0
+        },
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": true,
+          "first_confirmed_s": 2.25,
+          "first_entry_s": 2.0,
+          "first_qualifying_interval_start_s": 2.0,
+          "last_sample_finishes_dwell": true,
+          "longest_observed_residence_s": 2.0,
+          "observed_exits_after_confirmation_s": []
+        },
+        "elapsed_s": 4.0,
+        "first_fit": {
+          "first_sample_s": 0.0,
+          "intervals": 12,
+          "last_sample_s": 0.125,
+          "mass_kg": 0.5497295375859966,
+          "raw_history_sha256": "8064d40e36c0a4adaefff84f2421fdd920ceb4db0989f630475504841294d751",
+          "residual_rms_nm": 0.044986941792078114,
+          "rms_sensitivity_nm_per_kg": 1.9701015374099369,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5497295375859966,
+          "update_index": 13,
+          "update_s": 0.13541666666666666
+        },
+        "hold_fit": {
+          "first_sample_s": 1.4895833333333333,
+          "intervals": 48,
+          "last_sample_s": 1.9895833333333333,
+          "mass_kg": 0.5502338926578836,
+          "raw_history_sha256": "435e431a0d22b95f4f9e55096748bc990100253a87d23ecc6def44c62fd980a5",
+          "residual_rms_nm": 0.00023619576810729502,
+          "rms_sensitivity_nm_per_kg": 2.3152403662395047,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5502338926578836,
+          "update_index": 192,
+          "update_s": 2.0
+        },
+        "passed_sampled_task": true,
+        "peak_requested_nm": [
+          0.024854264457185287,
+          4.528563842108926,
+          2.6102032707598264,
+          0.3962601612993837,
+          1.3042555351979475,
+          0.02287902529909002
+        ],
+        "status": "completed",
+        "stop_joints": [],
+        "transfer_orientation_rms_rad": 0.033329189070729445,
+        "transfer_position_rms_m": 0.0025080318416458086
+      },
+      "intervalwise": {
+        "at_4s": {
+          "angle_rad": 0.0022193383040929565,
+          "position_base_m": [
+            -3.212618331638328e-05,
+            -0.00027983576650036923,
+            -1.3954462791072875e-05
+          ],
+          "position_norm_m": 0.0002820192810768698,
+          "rotation_vector_base_rad": [
+            0.0010365132913442772,
+            9.326455835884779e-06,
+            -0.0019624004999241095
+          ],
+          "speed_m_s": 3.952805730267367e-07,
+          "tick": 192,
+          "time_s": 4.0
+        },
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": true,
+          "first_confirmed_s": 2.25,
+          "first_entry_s": 2.0,
+          "first_qualifying_interval_start_s": 2.0,
+          "last_sample_finishes_dwell": true,
+          "longest_observed_residence_s": 2.0,
+          "observed_exits_after_confirmation_s": []
+        },
+        "elapsed_s": 4.0,
+        "first_fit": {
+          "first_sample_s": 0.0,
+          "intervals": 12,
+          "last_sample_s": 0.125,
+          "mass_kg": 0.5497295375859966,
+          "raw_history_sha256": "8064d40e36c0a4adaefff84f2421fdd920ceb4db0989f630475504841294d751",
+          "residual_rms_nm": 0.044986941792078114,
+          "rms_sensitivity_nm_per_kg": 1.9701015374099369,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5497295375859966,
+          "update_index": 13,
+          "update_s": 0.13541666666666666
+        },
+        "hold_fit": {
+          "first_sample_s": 1.4895833333333333,
+          "intervals": 48,
+          "last_sample_s": 1.9895833333333333,
+          "mass_kg": 0.549287625148084,
+          "raw_history_sha256": "435e431a0d22b95f4f9e55096748bc990100253a87d23ecc6def44c62fd980a5",
+          "residual_rms_nm": 0.06219348318401916,
+          "rms_sensitivity_nm_per_kg": 2.31671633382953,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.549287625148084,
+          "update_index": 192,
+          "update_s": 2.0
+        },
+        "passed_sampled_task": true,
+        "peak_requested_nm": [
+          0.024854264457185287,
+          4.527334139999565,
+          2.6102032707598264,
+          0.3962601612993837,
+          1.3042555351979475,
+          0.022998163871312757
+        ],
+        "status": "completed",
+        "stop_joints": [],
+        "transfer_orientation_rms_rad": 0.033329189070729445,
+        "transfer_position_rms_m": 0.0025080318416458086
+      },
+      "role": "candidate",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+      "velocity_phase": 0.0
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "integrated": {
+        "at_4s": {
+          "angle_rad": 0.0019599102521646243,
+          "position_base_m": [
+            -2.835779971532837e-05,
+            -0.0002467391082500714,
+            -1.2381289154275721e-05
+          ],
+          "position_norm_m": 0.00024867176893619613,
+          "rotation_vector_base_rad": [
+            0.0009197770273086941,
+            8.241491053600514e-06,
+            -0.0017306618659924291
+          ],
+          "speed_m_s": 1.5167758610705488e-06,
+          "tick": 192,
+          "time_s": 4.0
+        },
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": true,
+          "first_confirmed_s": 2.7083333333333335,
+          "first_entry_s": 2.4583333333333335,
+          "first_qualifying_interval_start_s": 2.4583333333333335,
+          "last_sample_finishes_dwell": true,
+          "longest_observed_residence_s": 1.5416666666666667,
+          "observed_exits_after_confirmation_s": []
+        },
+        "elapsed_s": 4.0,
+        "first_fit": {
+          "first_sample_s": 0.0,
+          "intervals": 12,
+          "last_sample_s": 0.125,
+          "mass_kg": 0.5519439644859209,
+          "raw_history_sha256": "8064d40e36c0a4adaefff84f2421fdd920ceb4db0989f630475504841294d751",
+          "residual_rms_nm": 0.03655961046374882,
+          "rms_sensitivity_nm_per_kg": 1.9650624438149493,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5519439644859209,
+          "update_index": 13,
+          "update_s": 0.13541666666666666
+        },
+        "hold_fit": {
+          "first_sample_s": 1.4895833333333333,
+          "intervals": 48,
+          "last_sample_s": 1.9895833333333333,
+          "mass_kg": 0.5493715266156283,
+          "raw_history_sha256": "aef712603bf7fc38c10d5ae255c267f8feaf26a0119d583c70ca4dfd71baf153",
+          "residual_rms_nm": 0.0003135036994775995,
+          "rms_sensitivity_nm_per_kg": 2.3182516117308327,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5493715266156283,
+          "update_index": 192,
+          "update_s": 2.0
+        },
+        "passed_sampled_task": true,
+        "peak_requested_nm": [
+          0.024881242854199355,
+          4.528239116900866,
+          2.6181765634592105,
+          0.3977442279055451,
+          1.3092208938609513,
+          0.023020458616089163
+        ],
+        "status": "completed",
+        "stop_joints": [],
+        "transfer_orientation_rms_rad": 0.03424036729960282,
+        "transfer_position_rms_m": 0.002340898306172046
+      },
+      "intervalwise": {
+        "at_4s": {
+          "angle_rad": 0.004896827025728661,
+          "position_base_m": [
+            -7.006671510040308e-05,
+            -0.0006143758440847191,
+            -3.1296844341763275e-05
+          ],
+          "position_norm_m": 0.0006191498322906376,
+          "rotation_vector_base_rad": [
+            0.0023262982274637775,
+            1.7852394742414406e-05,
+            -0.004308936384864303
+          ],
+          "speed_m_s": 2.393786610002628e-06,
+          "tick": 192,
+          "time_s": 4.0
+        },
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": false,
+          "first_confirmed_s": null,
+          "first_entry_s": 2.5416666666666665,
+          "first_qualifying_interval_start_s": null,
+          "last_sample_finishes_dwell": false,
+          "longest_observed_residence_s": 0.10416666666666667,
+          "observed_exits_after_confirmation_s": []
+        },
+        "elapsed_s": 4.0,
+        "first_fit": {
+          "first_sample_s": 0.0,
+          "intervals": 12,
+          "last_sample_s": 0.125,
+          "mass_kg": 0.5519439644859209,
+          "raw_history_sha256": "8064d40e36c0a4adaefff84f2421fdd920ceb4db0989f630475504841294d751",
+          "residual_rms_nm": 0.03655961046374882,
+          "rms_sensitivity_nm_per_kg": 1.9650624438149493,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5519439644859209,
+          "update_index": 13,
+          "update_s": 0.13541666666666666
+        },
+        "hold_fit": {
+          "first_sample_s": 1.4895833333333333,
+          "intervals": 48,
+          "last_sample_s": 1.9895833333333333,
+          "mass_kg": 0.5484374102073322,
+          "raw_history_sha256": "aef712603bf7fc38c10d5ae255c267f8feaf26a0119d583c70ca4dfd71baf153",
+          "residual_rms_nm": 0.06173484069220115,
+          "rms_sensitivity_nm_per_kg": 2.319714977162261,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5484374102073322,
+          "update_index": 192,
+          "update_s": 2.0
+        },
+        "passed_sampled_task": false,
+        "peak_requested_nm": [
+          0.024881242854199355,
+          4.5288720831067515,
+          2.6181765634592105,
+          0.3977442279055451,
+          1.3092208938609513,
+          0.023209861280027715
+        ],
+        "status": "completed",
+        "stop_joints": [],
+        "transfer_orientation_rms_rad": 0.03424036729960282,
+        "transfer_position_rms_m": 0.002340898306172046
+      },
+      "role": "candidate",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+      "velocity_phase": 0.5
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "integrated": {
+        "at_4s": {
+          "angle_rad": 0.0009441531237014079,
+          "position_base_m": [
+            1.3720999901489783e-05,
+            0.0001171968406736279,
+            6.278691432097527e-06
+          ],
+          "position_norm_m": 0.00011816423853381319,
+          "rotation_vector_base_rad": [
+            -0.0004638318628999505,
+            -5.80460923677631e-06,
+            0.0008223450799180938
+          ],
+          "speed_m_s": 2.6085222542154324e-06,
+          "tick": 192,
+          "time_s": 4.0
+        },
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": true,
+          "first_confirmed_s": 2.6666666666666665,
+          "first_entry_s": 2.4166666666666665,
+          "first_qualifying_interval_start_s": 2.4166666666666665,
+          "last_sample_finishes_dwell": true,
+          "longest_observed_residence_s": 1.5833333333333333,
+          "observed_exits_after_confirmation_s": []
+        },
+        "elapsed_s": 4.0,
+        "first_fit": {
+          "first_sample_s": 0.0,
+          "intervals": 12,
+          "last_sample_s": 0.125,
+          "mass_kg": 0.5484682379126999,
+          "raw_history_sha256": "b86cf6b5a60dcf82de59ffb2a7de39af3d35e9c2fe2a28f744f0a03b4f6d100b",
+          "residual_rms_nm": 0.037966391663591205,
+          "rms_sensitivity_nm_per_kg": 2.024324580101675,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5484682379126999,
+          "update_index": 13,
+          "update_s": 0.13541666666666666
+        },
+        "hold_fit": {
+          "first_sample_s": 1.4895833333333333,
+          "intervals": 48,
+          "last_sample_s": 1.9895833333333333,
+          "mass_kg": 0.5502991473846459,
+          "raw_history_sha256": "2861cf32473c3e3b6ba0a390b16f9e57f9968edc444c677e82a9e19621d93320",
+          "residual_rms_nm": 0.0003766390537216782,
+          "rms_sensitivity_nm_per_kg": 2.3513912292641908,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5502991473846459,
+          "update_index": 192,
+          "update_s": 2.0
+        },
+        "passed_sampled_task": true,
+        "peak_requested_nm": [
+          0.02445635414028946,
+          4.532803352224784,
+          2.8949325229949503,
+          0.4288125994875681,
+          1.2961463783557696,
+          0.023034407391691405
+        ],
+        "status": "completed",
+        "stop_joints": [],
+        "transfer_orientation_rms_rad": 0.037936610964146446,
+        "transfer_position_rms_m": 0.0027256163779519724
+      },
+      "intervalwise": {
+        "at_4s": {
+          "angle_rad": 0.0013536307364191169,
+          "position_base_m": [
+            -2.001527993927832e-05,
+            -0.0001720941598514214,
+            -8.319768091152868e-06
+          ],
+          "position_norm_m": 0.00017345382621062247,
+          "rotation_vector_base_rad": [
+            0.0006204153538856105,
+            5.832956013569995e-06,
+            -0.00120306564071363
+          ],
+          "speed_m_s": 1.928765638700439e-06,
+          "tick": 192,
+          "time_s": 4.0
+        },
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": true,
+          "first_confirmed_s": 2.5208333333333335,
+          "first_entry_s": 2.2708333333333335,
+          "first_qualifying_interval_start_s": 2.2708333333333335,
+          "last_sample_finishes_dwell": true,
+          "longest_observed_residence_s": 1.7291666666666667,
+          "observed_exits_after_confirmation_s": []
+        },
+        "elapsed_s": 4.0,
+        "first_fit": {
+          "first_sample_s": 0.0,
+          "intervals": 12,
+          "last_sample_s": 0.125,
+          "mass_kg": 0.5484682379126999,
+          "raw_history_sha256": "b86cf6b5a60dcf82de59ffb2a7de39af3d35e9c2fe2a28f744f0a03b4f6d100b",
+          "residual_rms_nm": 0.037966391663591205,
+          "rms_sensitivity_nm_per_kg": 2.024324580101675,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5484682379126999,
+          "update_index": 13,
+          "update_s": 0.13541666666666666
+        },
+        "hold_fit": {
+          "first_sample_s": 1.4895833333333333,
+          "intervals": 48,
+          "last_sample_s": 1.9895833333333333,
+          "mass_kg": 0.5495621648392978,
+          "raw_history_sha256": "2861cf32473c3e3b6ba0a390b16f9e57f9968edc444c677e82a9e19621d93320",
+          "residual_rms_nm": 0.05602227963129618,
+          "rms_sensitivity_nm_per_kg": 2.3525564946154587,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5495621648392978,
+          "update_index": 192,
+          "update_s": 2.0
+        },
+        "passed_sampled_task": true,
+        "peak_requested_nm": [
+          0.02445635414028946,
+          4.529173248136232,
+          2.8949325229949503,
+          0.4288125994875681,
+          1.2944985279511416,
+          0.02307053980358721
+        ],
+        "status": "completed",
+        "stop_joints": [],
+        "transfer_orientation_rms_rad": 0.037936610964146446,
+        "transfer_position_rms_m": 0.0027256163779519724
+      },
+      "role": "baseline",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+      "velocity_phase": 0.0
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "integrated": {
+        "at_4s": {
+          "angle_rad": 0.0013001626773104424,
+          "position_base_m": [
+            -1.9095260539836456e-05,
+            -0.00016390569001797917,
+            -8.208260732479877e-06
+          ],
+          "position_norm_m": 0.0001652182790722821,
+          "rotation_vector_base_rad": [
+            0.0006123561247586844,
+            5.41148746727367e-06,
+            -0.0011469148528748662
+          ],
+          "speed_m_s": 3.0160068295397558e-06,
+          "tick": 192,
+          "time_s": 4.0
+        },
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": true,
+          "first_confirmed_s": 2.875,
+          "first_entry_s": 2.625,
+          "first_qualifying_interval_start_s": 2.625,
+          "last_sample_finishes_dwell": true,
+          "longest_observed_residence_s": 1.375,
+          "observed_exits_after_confirmation_s": []
+        },
+        "elapsed_s": 4.0,
+        "first_fit": {
+          "first_sample_s": 0.0,
+          "intervals": 12,
+          "last_sample_s": 0.125,
+          "mass_kg": 0.5543191563789306,
+          "raw_history_sha256": "b86cf6b5a60dcf82de59ffb2a7de39af3d35e9c2fe2a28f744f0a03b4f6d100b",
+          "residual_rms_nm": 0.04037333864211037,
+          "rms_sensitivity_nm_per_kg": 2.00801831814947,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5543191563789306,
+          "update_index": 13,
+          "update_s": 0.13541666666666666
+        },
+        "hold_fit": {
+          "first_sample_s": 1.4895833333333333,
+          "intervals": 48,
+          "last_sample_s": 1.9895833333333333,
+          "mass_kg": 0.549582218634972,
+          "raw_history_sha256": "a5dfcf4163e4550dca2154b70f7e167d5b8db4e72f2449a89e04e2075fce215a",
+          "residual_rms_nm": 0.0003924899339641897,
+          "rms_sensitivity_nm_per_kg": 2.35413862641297,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.549582218634972,
+          "update_index": 192,
+          "update_s": 2.0
+        },
+        "passed_sampled_task": true,
+        "peak_requested_nm": [
+          0.024524021727777904,
+          4.527688867721245,
+          2.91760904565605,
+          0.43306748242897114,
+          1.2935873389769663,
+          0.023050438198333318
+        ],
+        "status": "completed",
+        "stop_joints": [],
+        "transfer_orientation_rms_rad": 0.040509885798579934,
+        "transfer_position_rms_m": 0.0024310477452028994
+      },
+      "intervalwise": {
+        "at_4s": {
+          "angle_rad": 0.0045131771658364316,
+          "position_base_m": [
+            -6.552249115548969e-05,
+            -0.0005670621422989575,
+            -2.884795078579583e-05
+          ],
+          "position_norm_m": 0.000571563534823946,
+          "rotation_vector_base_rad": [
+            0.0021511005280405535,
+            1.7153597755674802e-05,
+            -0.003967523207566032
+          ],
+          "speed_m_s": 3.948452499181948e-06,
+          "tick": 192,
+          "time_s": 4.0
+        },
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": false,
+          "first_confirmed_s": null,
+          "first_entry_s": 2.6666666666666665,
+          "first_qualifying_interval_start_s": null,
+          "last_sample_finishes_dwell": false,
+          "longest_observed_residence_s": 0.1875,
+          "observed_exits_after_confirmation_s": []
+        },
+        "elapsed_s": 4.0,
+        "first_fit": {
+          "first_sample_s": 0.0,
+          "intervals": 12,
+          "last_sample_s": 0.125,
+          "mass_kg": 0.5543191563789306,
+          "raw_history_sha256": "b86cf6b5a60dcf82de59ffb2a7de39af3d35e9c2fe2a28f744f0a03b4f6d100b",
+          "residual_rms_nm": 0.04037333864211037,
+          "rms_sensitivity_nm_per_kg": 2.00801831814947,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5543191563789306,
+          "update_index": 13,
+          "update_s": 0.13541666666666666
+        },
+        "hold_fit": {
+          "first_sample_s": 1.4895833333333333,
+          "intervals": 48,
+          "last_sample_s": 1.9895833333333333,
+          "mass_kg": 0.5485577464603455,
+          "raw_history_sha256": "a5dfcf4163e4550dca2154b70f7e167d5b8db4e72f2449a89e04e2075fce215a",
+          "residual_rms_nm": 0.06555230108804642,
+          "rms_sensitivity_nm_per_kg": 2.3557715498949654,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5485577464603455,
+          "update_index": 192,
+          "update_s": 2.0
+        },
+        "passed_sampled_task": false,
+        "peak_requested_nm": [
+          0.024524021727777904,
+          4.528394607712418,
+          2.91760904565605,
+          0.43306748242897114,
+          1.2939070299698845,
+          0.02325885159598841
+        ],
+        "status": "completed",
+        "stop_joints": [],
+        "transfer_orientation_rms_rad": 0.040509885798579934,
+        "transfer_position_rms_m": 0.0024310477452028994
+      },
+      "role": "baseline",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+      "velocity_phase": 0.5
+    }
+  ],
+  "common_velocity_phases": [
+    0.0,
+    0.5
+  ],
+  "control_rule_sha256": "e2cb5c51d26bdf59d63a4bad1d58807198c99aadc8b8df3f10bf65cab1dcaafd",
+  "estimator": "Compute the original midpoint inverse-dynamics regression in each of 48 quantized intervals. Sum both sides times interval duration separately for six joints, divide by window duration, and fit the same bounded scalar mass. Sensitivity and residual are RMS over six joint time averages.",
+  "first_update_tick": 13,
+  "hold_update_tick": 192,
+  "intervalwise_control_sha256": "1b42d92962db2a6cb67399612e0db998b6d04329f5ac5af085ec558db5fcbcff",
+  "position_phase": 0.0,
+  "schema": "daedalus.fixture_integral.v1",
+  "split": "development",
+  "task_id": "panel_rows-01"
+}

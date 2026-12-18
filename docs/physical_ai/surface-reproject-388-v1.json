@@ -1,0 +1,124 @@
+{
+  "schema": "daedalus.surface_reproject.v1",
+  "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+  "candidate_sha256": "8c8bf997beadc80e613a09b21e4388d77edfc836c500340f3a2db4b6934d5cd6",
+  "matches_web_388": true,
+  "input_bytes": 22096,
+  "triangles": 2826,
+  "height_within_100um": 256,
+  "probes": 289,
+  "bright_source": 145,
+  "cases": [
+    {
+      "size_px": [
+        31,
+        32
+      ],
+      "glb_bytes": 85544,
+      "sha256": "c17f367d091ecec95d2486dea6e2ffcff4b5a87b521e8d47134a0aa534e74ebb",
+      "address": {
+        "rms_mm": 2.747851187976575,
+        "max_mm": 5.349347914943612,
+        "bias_xy_mm": [
+          -1.293705329696371,
+          1.7642468847625636
+        ],
+        "within_10mm": 289,
+        "clipped_sites": 0
+      },
+      "checker_correct": 145,
+      "checker_and_height": 133,
+      "correct_with_margin_01": 0,
+      "mean_abs_blue_error": 0.4390618624493085
+    },
+    {
+      "size_px": [
+        64,
+        64
+      ],
+      "glb_bytes": 85652,
+      "sha256": "268a771a96aeb7680abd75191fad37fd88f90303d16b84783f97d3a564d2f679",
+      "address": {
+        "rms_mm": 3.1212451515915443,
+        "max_mm": 5.421968549295037,
+        "bias_xy_mm": [
+          -1.918955398559853,
+          1.9148932044610882
+        ],
+        "within_10mm": 289,
+        "clipped_sites": 0
+      },
+      "checker_correct": 289,
+      "checker_and_height": 256,
+      "correct_with_margin_01": 137,
+      "mean_abs_blue_error": 0.3143144093321237
+    },
+    {
+      "size_px": [
+        128,
+        128
+      ],
+      "glb_bytes": 85820,
+      "sha256": "10d08b10c9c773194bc992d3702893fc90e9fb6bdffc13ba873ff0815ad4da22",
+      "address": {
+        "rms_mm": 3.2117434191399807,
+        "max_mm": 5.421968549295035,
+        "bias_xy_mm": [
+          -1.9745512332599384,
+          1.971920341972189
+        ],
+        "within_10mm": 289,
+        "clipped_sites": 0
+      },
+      "checker_correct": 289,
+      "checker_and_height": 256,
+      "correct_with_margin_01": 225,
+      "mean_abs_blue_error": 0.1582638967549037
+    },
+    {
+      "size_px": [
+        256,
+        256
+      ],
+      "glb_bytes": 86568,
+      "sha256": "970253f095829250a0bf6383b577316a9ac40c98781b32e5b8ec869571af2402",
+      "address": {
+        "rms_mm": 2.24112596342124,
+        "max_mm": 7.0120841420828635,
+        "bias_xy_mm": [
+          -0.23981462635526296,
+          0.16525432673092313
+        ],
+        "within_10mm": 289,
+        "clipped_sites": 0
+      },
+      "checker_correct": 289,
+      "checker_and_height": 256,
+      "correct_with_margin_01": 254,
+      "mean_abs_blue_error": 0.05691076275588892
+    },
+    {
+      "size_px": [
+        512,
+        512
+      ],
+      "glb_bytes": 88180,
+      "sha256": "084e066cf9a526c99243b8b8802373835ed07ff17b96b56c32f4964d2b5cacbb",
+      "address": {
+        "rms_mm": 3.27470349107258,
+        "max_mm": 4.873152883771942,
+        "bias_xy_mm": [
+          -1.9859506142447725,
+          1.9826764282053138
+        ],
+        "within_10mm": 289,
+        "clipped_sites": 0
+      },
+      "checker_correct": 289,
+      "checker_and_height": 256,
+      "correct_with_margin_01": 272,
+      "mean_abs_blue_error": 2.8607231941310243e-07
+    }
+  ],
+  "scope": "Local planar reprojection and PNG export. Decoded triangle coordinates verified exactly."
+}

@@ -217,3 +217,7 @@ Use `python -m scripts.surface_filter_388 surface-128-512.glb candidate.glb --ca
 ### UV footprint control
 
 For the same height field, run `python -m scripts.surface_footprint_388 --candidate candidate.glb`. Only the first grid uses the file’s texture size. The other grids test geometric sensitivity to texel spacing. Confirm that the input occupies the same one-metre square before using the 50 mm neighbourhood. The [source layout](pai-2-compression.md#bilinear-sampling-across-uv-boundaries) retained local support at every site on a 31 × 32 grid. Compressing both UV axes locally by four left no fully local footprints. This control is independent of decoded colours.
+
+### Local planar repair
+
+Run `python -m scripts.surface_reproject_388 source.glb returned.glb --candidate --save-64 local.glb` for the matching one-metre height field. The source must match the job 388 digest. The optional output path must be new. Keep the local export distinct from any optimizer result. A control with reversed UVs and a 1 mm vertical offset recovered all 289 labels but failed every height check. See the [archived WEB comparison](pai-2-compression.md#restoring-a-planar-texture-on-the-exported-mesh).

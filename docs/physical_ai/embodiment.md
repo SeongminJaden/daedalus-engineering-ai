@@ -934,3 +934,18 @@ We fixed the 12-interval transfer estimate and 48-interval hold estimate before 
 The candidate had lower worst-case tracking errors, but neither design met dwell in every case. All three failures occurred with the shifted grid. The two stations share a task family and informed development. These counts cannot estimate performance on unseen tasks.
 
 Run `python -m projects.manipulator.embodiment_fixture_refit_stations` to reproduce the [two-station comparison](embodiment-fixture-refit-stations-v1.json). The second station uses archived common-origin trials.
+
+### Integrated torque balance
+
+At the first station we retained the early estimate and changed how the controller fitted payload mass at hold onset. We integrated each joint’s torque residual and mass sensitivity over the same 48 intervals, divided by elapsed time and fitted one mass to the six averages. This allows signed interval errors to cancel. The original fit penalizes each interval separately. All four paired trials reproduced their pre-hold history hashes and transfer scores.
+
+| Arm | Velocity origin (steps) | Prior final error (mm) | Integrated final error (mm) | Integrated dwell confirmed (s) |
+|---|---:|---:|---:|---:|
+| Candidate | 0 | 0.282 | 0.092 | 2.250 |
+| Candidate | 0.5 | 0.619 | 0.249 | 2.708 |
+| Baseline | 0 | 0.173 | 0.118 | 2.667 |
+| Baseline | 0.5 | 0.572 | 0.165 | 2.875 |
+
+The integrated fit restored both missed dwell outcomes without torque clipping. Lower terminal error did not always imply faster settling. At the original origin the baseline confirmed dwell 0.146 s later. These four simulations cover one development station.
+
+Run `python -m projects.manipulator.embodiment_fixture_integral` to reproduce the [paired torque fits](embodiment-fixture-integral-v1.json).

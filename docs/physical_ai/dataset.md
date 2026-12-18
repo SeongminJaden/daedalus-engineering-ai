@@ -834,3 +834,5 @@ The [shifted velocity trials](embodiment-fixture-refit-phase-v1.json) contain fo
 The [crossed estimator archive](embodiment-fixture-refit-cross-v1.json) adds four mixed-origin diagnostics on the second development station. Rows tagged `archived_diagonal` reuse earlier results. Group comparisons by design, task and initial estimator origin when checking the delayed observation digest.
 
 The [two-station archive](embodiment-fixture-refit-stations-v1.json) adds four first-station runs. Its four second-station controls retain their earlier identity. Group by task, design, common velocity origin and rule digest. Keep the three failed dwell cases in the denominator and exclude mixed-origin diagnostics.
+
+The [integrated balance trials](embodiment-fixture-integral-v1.json) add four first-station continuations. Each interval-wise control references the preceding two-station study. Compare outcome metrics within each pair. Residual RMS spans six time averages for the integrated fit and 288 individual joint observations for its control.
