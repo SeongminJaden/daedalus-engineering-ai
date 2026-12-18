@@ -16186,3 +16186,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The factorial comparison](embodiment.md#arm-and-hold-update-interaction) found a 0.108 mm difference in position improvement across arms. Next compare this interaction across both stations and both velocity origins using archived rigid outcomes. Check for sign reversals before extrapolating structural findings.
 
 [Changing the diagonal](pai-2-compression.md#changing-the-diagonal-at-first-contact) restored the target at each witness, leaving only 0.090 µm elsewhere on the source tray. Next test a single diagonal per tray chosen before observing the direction by maximizing its minimum clearance over the two translation paths. Retain initially blocked targets. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Update effects and bounded diagonal selection — 2026-12-19 KST
+
+[Row 02](embodiment.md#update-effects-across-stations-and-origins) favored averaging on both arms at half a velocity step. Next verify that reversal with tracked structural estimates for the candidate half-step blend and full replacement. Match transfer histories and preserve peak witnesses.
+
+[Per-tray selection](pai-2-compression.md#selecting-a-diagonal-before-translation) kept all 20 export targets clear through 5 µm using known collision geometry. Next test whether a rule based on observed diagonal length residual alone selects the same markers without reading the collision layer. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

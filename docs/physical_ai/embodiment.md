@@ -1415,3 +1415,16 @@ Run `python -m projects.manipulator.embodiment_fixture_tracked_factorial` for th
 | Peak hold tool displacement (nm) | +1.715 | +0.658 | −1.057 |
 
 The position improvement was 0.108 mm larger on the baseline. Both arms showed small increases in modeled hold stress and bending. The structural differences are numerical estimates from one deterministic condition. The comparison supplies no estimate of physical repeatability.
+
+### Update effects across stations and origins
+
+Run `python -m projects.manipulator.embodiment_fixture_update_interactions` for the [rigid endpoint comparison](embodiment-fixture-update-interactions-v1.json). Each arm column gives the change in final position error in mm when switching from equal weights to full replacement. Negative values indicate improvement.
+
+| Station | Velocity origin (steps) | Baseline | Candidate | Candidate change minus baseline change |
+| --- | ---: | ---: | ---: | ---: |
+| 01 | 0 | −0.0594 | +0.0523 | +0.1117 |
+| 01 | 0.5 | +0.0971 | +0.1837 | +0.0866 |
+| 02 | 0 | −0.2030 | −0.0951 | +0.1079 |
+| 02 | 0.5 | +0.1049 | +0.1245 | +0.0196 |
+
+Full replacement improved both arms on row 02 at zero origin and worsened both at half a step. The difference between the arms' update effects stayed positive for position and angle across all four comparisons. The speed difference changed sign at both stations. Only row 02 at zero origin has the complete structural comparison.

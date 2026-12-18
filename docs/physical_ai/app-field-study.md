@@ -313,3 +313,5 @@ Use `python -m scripts.workcell_translation_path docs/physical_ai/complex-workce
 Use `python -m scripts.workcell_first_contact docs/physical_ai/complex-workcell-001.glb --candidate` to verify that the first target, marker diagonal, limiting face and offset agree under source identity. Keep the initially blocked count separate when comparing future exports.
 
 Run `python -m scripts.workcell_diagonal_swap docs/physical_ai/complex-workcell-001.glb --candidate` as an identity control. Keep the first-contact offset fixed when changing the marker pair. Check the smallest remaining clearance across the five targets before interpreting a recovered insertion.
+
+Run `python -m scripts.workcell_diagonal_policy docs/physical_ai/complex-workcell-001.glb --candidate` for the source control. Confirm identical choices and counts for each bound. When comparing a future export, retain the source choices as a separate control and keep all 20 targets in the denominator.

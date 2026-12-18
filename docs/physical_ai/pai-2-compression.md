@@ -12277,3 +12277,17 @@ Run `python -m scripts.workcell_diagonal_swap WEB_400.glb` for the [tray compari
 | WEB 400 | 0–8 to 2–6 | 3.728 | 3.728 |
 
 Both directions gave the same rounded results. Each change recovered one target without blocking another. On the source, the opposite target had only 0.090 µm left. This retrospective intervention used knowledge of the failing target. The two representations reached contact at different offsets.
+
+### Selecting a diagonal before translation
+
+Run `python -m scripts.workcell_diagonal_policy WEB_400.glb` for the [bounded translation comparison](workcell-diagonal-policy-v1.json). For each tray choose the diagonal with the largest minimum signed clearance across five targets and both translation paths, including zero displacement. Compute the largest projection onto each bore normal along the reference chord arc. Evaluate the endpoints and any interior alignment. Preserve ties and use the first option for the counts below.
+
+| Maximum shift (µm) | Source | Export using source choices | Export using its own choices |
+| ---: | ---: | ---: | ---: |
+| 0 | 20 | 12 | 20 |
+| 5 | 20 | 10 | 20 |
+| 10 | 20 | 6 | 16 |
+| 15 | 20 | 4 | 12 |
+| 20 | 0 | 0 | 0 |
+
+Each entry counts targets that remain clear over the entire range. Initially blocked targets stay in the denominator. The source and export favored different diagonals on three of four trays. Selecting on the export restored all 20 targets through 5 µm in this model. This offline calculation uses known collision geometry. It does not demonstrate selection from camera observations alone.

@@ -1,0 +1,269 @@
+{
+  "anchor_endpoints_verified": true,
+  "factorial_sha256": "205bec93fd7eb02b50086c12443df117c30fd9c43a8811c12bf011faa8e7b334",
+  "groups": [
+    {
+      "arms": {
+        "baseline": {
+          "blend": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0019348173786161713,
+              "position_norm_m": 0.00024491937610181166,
+              "speed_m_s": 9.105746659241609e-07
+            }
+          },
+          "cell_present": true,
+          "replacement": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0014661989827827978,
+              "position_norm_m": 0.00018554218921365122,
+              "speed_m_s": 1.0471906396506328e-06
+            }
+          },
+          "replacement_minus_blend": {
+            "angle_rad": -0.00046861839583337353,
+            "position_norm_m": -5.9377186888160435e-05,
+            "speed_m_s": 1.366159737264719e-07
+          }
+        },
+        "candidate": {
+          "blend": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0019509958080032364,
+              "position_norm_m": 0.0002464765610419231,
+              "speed_m_s": 5.046160872393606e-07
+            }
+          },
+          "cell_present": true,
+          "replacement": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0023651973335795736,
+              "position_norm_m": 0.0002988178167823452,
+              "speed_m_s": 3.858851193653014e-07
+            }
+          },
+          "replacement_minus_blend": {
+            "angle_rad": 0.0004142015255763371,
+            "position_norm_m": 5.234125574042213e-05,
+            "speed_m_s": -1.1873096787405925e-07
+          }
+        }
+      },
+      "candidate_minus_baseline_effect": {
+        "angle_rad": 0.0008828199214097106,
+        "position_norm_m": 0.00011171844262858257,
+        "speed_m_s": -2.5534694160053115e-07
+      },
+      "task_id": "panel_rows-01",
+      "velocity_phase": 0.0
+    },
+    {
+      "arms": {
+        "baseline": {
+          "blend": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.000950517057702002,
+              "position_norm_m": 0.00011997740405266236,
+              "speed_m_s": 5.778694513832104e-07
+            }
+          },
+          "cell_present": true,
+          "replacement": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0017164247084744376,
+              "position_norm_m": 0.00021706049630337417,
+              "speed_m_s": 3.6760834533782625e-07
+            }
+          },
+          "replacement_minus_blend": {
+            "angle_rad": 0.0007659076507724355,
+            "position_norm_m": 9.708309225071181e-05,
+            "speed_m_s": -2.102611060453841e-07
+          }
+        },
+        "candidate": {
+          "blend": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0018410429120422375,
+              "position_norm_m": 0.0002324801104710268,
+              "speed_m_s": 2.237108522028669e-07
+            }
+          },
+          "cell_present": true,
+          "replacement": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0032953126001035505,
+              "position_norm_m": 0.0004161528515320211,
+              "speed_m_s": 2.8003419197494917e-07
+            }
+          },
+          "replacement_minus_blend": {
+            "angle_rad": 0.001454269688061313,
+            "position_norm_m": 0.0001836727410609943,
+            "speed_m_s": 5.6323339772082264e-08
+          }
+        }
+      },
+      "candidate_minus_baseline_effect": {
+        "angle_rad": 0.0006883620372888775,
+        "position_norm_m": 8.658964881028248e-05,
+        "speed_m_s": 2.6658444581746634e-07
+      },
+      "task_id": "panel_rows-01",
+      "velocity_phase": 0.5
+    },
+    {
+      "arms": {
+        "baseline": {
+          "blend": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0027594053125008593,
+              "position_norm_m": 0.0003500104140302287,
+              "speed_m_s": 1.1483787803911683e-06
+            }
+          },
+          "cell_present": true,
+          "replacement": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0011601579208245568,
+              "position_norm_m": 0.00014698513458320775,
+              "speed_m_s": 1.6352923107791764e-06
+            }
+          },
+          "replacement_minus_blend": {
+            "angle_rad": -0.0015992473916763025,
+            "position_norm_m": -0.00020302527944702096,
+            "speed_m_s": 4.869135303880081e-07
+          }
+        },
+        "candidate": {
+          "blend": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0011374778905259477,
+              "position_norm_m": 0.00014360467067844312,
+              "speed_m_s": 6.825249136466922e-07
+            }
+          },
+          "cell_present": true,
+          "replacement": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.00038773610043036,
+              "position_norm_m": 4.850542260167113e-05,
+              "speed_m_s": 9.103592368489045e-07
+            }
+          },
+          "replacement_minus_blend": {
+            "angle_rad": -0.0007497417900955876,
+            "position_norm_m": -9.5099248076772e-05,
+            "speed_m_s": 2.2783432320221234e-07
+          }
+        }
+      },
+      "candidate_minus_baseline_effect": {
+        "angle_rad": 0.0008495056015807149,
+        "position_norm_m": 0.00010792603137024896,
+        "speed_m_s": -2.590792071857958e-07
+      },
+      "task_id": "panel_rows-02",
+      "velocity_phase": 0.0
+    },
+    {
+      "arms": {
+        "baseline": {
+          "blend": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.00013595753518037262,
+              "position_norm_m": 1.6359683690752836e-05,
+              "speed_m_s": 4.069388450221253e-07
+            }
+          },
+          "cell_present": true,
+          "replacement": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0009609356283162417,
+              "position_norm_m": 0.00012124994091317821,
+              "speed_m_s": 1.8601732518663172e-07
+            }
+          },
+          "replacement_minus_blend": {
+            "angle_rad": 0.0008249780931358691,
+            "position_norm_m": 0.00010489025722242537,
+            "speed_m_s": -2.2092151983549358e-07
+          }
+        },
+        "candidate": {
+          "blend": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.0007101463884787096,
+              "position_norm_m": 8.924200653370161e-05,
+              "speed_m_s": 1.5313163303894842e-07
+            }
+          },
+          "cell_present": true,
+          "replacement": {
+            "dwell": true,
+            "endpoint": {
+              "angle_rad": 0.001692130851092961,
+              "position_norm_m": 0.00021372194191560708,
+              "speed_m_s": 1.8709832898291246e-07
+            }
+          },
+          "replacement_minus_blend": {
+            "angle_rad": 0.0009819844626142516,
+            "position_norm_m": 0.0001244799353819055,
+            "speed_m_s": 3.3966695943964044e-08
+          }
+        }
+      },
+      "candidate_minus_baseline_effect": {
+        "angle_rad": 0.00015700636947838247,
+        "position_norm_m": 1.9589678159480115e-05,
+        "speed_m_s": 2.548882157794576e-07
+      },
+      "task_id": "panel_rows-02",
+      "velocity_phase": 0.5
+    }
+  ],
+  "interaction_signs": {
+    "angle_rad": {
+      "missing": 0,
+      "negative": 0,
+      "observed_both_signs": false,
+      "positive": 4,
+      "zero": 0
+    },
+    "position_norm_m": {
+      "missing": 0,
+      "negative": 0,
+      "observed_both_signs": false,
+      "positive": 4,
+      "zero": 0
+    },
+    "speed_m_s": {
+      "missing": 0,
+      "negative": 2,
+      "observed_both_signs": true,
+      "positive": 2,
+      "zero": 0
+    }
+  },
+  "matrix_sha256": "319a9ee12b76f039e9b060f5c0194da9b716fd4078ff719e99244dac40dc463f",
+  "schema": "daedalus.fixture_update_interactions.v1",
+  "scope": "Four deterministic station/origin groups. Effects use 4 s rigid endpoint magnitudes. A negative update effect means a lower endpoint magnitude with replacement. A negative interaction means a smaller signed effect on the candidate. Absent endpoints leave paired contrasts unassessed. Structural contrasts were evaluated only in the separate row-02 zero-origin study. No new structural runs or measurements.",
+  "split": "development"
+}

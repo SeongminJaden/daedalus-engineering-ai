@@ -281,3 +281,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [The same-arm comparison](embodiment.md#changing-the-hold-update-on-one-arm) isolated the update at hold onset on row 02 with zero velocity origin. Full replacement reduced endpoint error by 95.10 µm. The modeled peak bending difference was below 0.001 µm.
 
 [The four matched combinations](embodiment.md#arm-and-hold-update-interaction) reduced position error by 0.203 mm on the baseline and 0.095 mm on the candidate when replacing the early estimate at hold onset. Both arms met dwell with either update.
+
+[Four paired comparisons](embodiment.md#update-effects-across-stations-and-origins) showed a reversal of the preferred hold update on row 02 when the velocity origin shifted. The rigid endpoint comparison supplies no additional stress or deflection samples.
