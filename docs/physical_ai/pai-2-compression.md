@@ -11822,3 +11822,9 @@ We kept the archived job 400 visual GLB unchanged. A [separate collision GLB](wo
 The largest lateral change in a bounding-box centre was 359.709 µm. Restoring the contact surface alone did not recover passage when the controller derived its targets from visual bounds. Retain the fixture axes alongside the collision mesh. Bounding-box centring is a diagnostic targeting rule. These values do not measure a camera or a physical insertion.
 
 [Result and input hashes](workcell-bushing-collision-v1.json) · Run `python -m scripts.workcell_collision_layer workcell_glb.low.glb` to reproduce. A simulator must preserve the bore and disable duplicate contacts on the visual bushings. No dynamics engine was used in this check.
+
+### Static bore contacts in MuJoCo
+
+We extracted 128 inward-facing planes from the straight section of the source collision layer. The [MuJoCo model](workcell-bore-v1.xml) places a 19.960 mm cylinder parallel to the bore at mid-depth. Each of 36 placements was queried twice with MuJoCo 3.3.7. The original axes produced zero contacts at all 36 sites. Axes taken from the archived WEB bounding boxes produced contact at every site. All 72 binary results agreed with the projected triangle calculation.
+
+Replay with `python -m scripts.workcell_bore_contacts workcell_glb.low.glb`. The [contact records](workcell-bore-contacts-v1.json) include the local XZ offsets. A separate test on the limiting plane distinguished offsets 1 µm either side of contact. The infinite planes omit chamfers and entry motion. This static test cannot establish insertion forces or jamming.

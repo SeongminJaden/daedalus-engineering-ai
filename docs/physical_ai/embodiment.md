@@ -964,3 +964,19 @@ We froze the integrated hold estimator before applying it to the second station.
 The integrated fit recovered three failures. Across the five cases in which both methods reached dwell, confirmation took 79 ms longer on average. The remaining three have no paired confirmation time. The worst integrated position error leaves 69 µm of margin. All eight cases are related development simulations. Neither reserved-task performance nor hardware reliability follows from this count.
 
 Run `python -m projects.manipulator.embodiment_fixture_integral_stations` for the [protocol, paired outcomes and latency records](embodiment-fixture-integral-stations-v1.json).
+
+### Arm selection before slot evaluation
+
+Both arms passed the four integrated development trials, path kinematics, sampled loads at 0.50 and 0.55 kg, and the separate 100 N forearm beam screen. Among eligible arms we minimized forearm mass, breaking ties by worst transfer position RMS and then design digest. This selects the shorter candidate with the same 4 mm wall thickness. The model predicts a 48.384 g saving on this link.
+
+| Development measure | Candidate | Reference |
+|---|---:|---:|
+| Forearm mass (g) | 351.90 | 400.28 |
+| Worst transfer position RMS (mm) | 2.613 | 2.931 |
+| Latest dwell confirmation (s) | 2.854 | 2.875 |
+| Worst final position error (mm) | 0.249 | 0.431 |
+| Peak requested torque (N·m) | 4.619 | 4.639 |
+| Reference beam root stress (MPa) | 0.856 | 0.973 |
+| Reference beam tip deflection (µm) | 3.472 | 4.773 |
+
+The beam calculation fixes the root and applies a transverse tip force. Path-specific stress, elastic tool displacement and hardware performance remain unmeasured. The [selection record](embodiment-fixture-selection-v1.json) binds the two design hashes, integrated controller and evaluation criteria before any reserved slot run. Reproduce with `python -m projects.manipulator.embodiment_fixture_selection`.

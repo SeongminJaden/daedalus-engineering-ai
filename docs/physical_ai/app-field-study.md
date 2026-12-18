@@ -225,3 +225,7 @@ Run `python -m scripts.surface_reproject_388 source.glb returned.glb --candidate
 ### Separate contact geometry
 
 Use `python -m scripts.workcell_collision_layer candidate.glb --candidate --save contacts.glb` on a metre-scale workcell with the original 36 bushing node names. The output must be a new file. Match names and explicitly check placement in the source frame. The 1 mm registration screen detects gross misalignment and cannot certify pin fit. A local 50 µm shift of one command reduced the passing count from 36 to 35. Compare [source and visual target axes](pai-2-compression.md#separate-bushing-geometry-and-insertion-axes) separately.
+
+### Static contact replay
+
+Run `python -m scripts.workcell_bore_contacts candidate.glb --candidate` with MuJoCo and the geometry dependencies. The visual mesh supplies axis estimates only. Contact uses the [source-derived bore model](pai-2-compression.md#static-bore-contacts-in-mujoco). The original workcell as its own candidate cleared all 72 queries. Count each axis once regardless of the number of contacting planes.

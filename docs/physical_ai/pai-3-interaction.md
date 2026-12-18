@@ -203,3 +203,5 @@ The [second-station hold](embodiment.md#hold-after-early-estimation) separates t
 [Integrated torque balance](embodiment.md#integrated-torque-balance) recovered the two missed first-station dwell cases. Preserve latency as a separate objective because one previously passing case qualified later.
 
 [Replication at the second station](embodiment.md#two-station-replication) brought the integrated estimator to eight passes across eight development conditions. Both arms met the dwell requirement. Use the paired timing and worst-case errors alongside task success when comparing designs.
+
+[The arm selection](embodiment.md#arm-selection-before-slot-evaluation) retains the 351.90 g forearm and the 400.28 g reference for paired slot trials. Evaluate both at both velocity origins. Count unassessed and failed cases against the assigned total.

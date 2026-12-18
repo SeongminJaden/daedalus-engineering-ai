@@ -1,0 +1,165 @@
+{
+  "arm_source_sha256": "f40fbbce410d51e7c7adec50f95e9cff8a8cb2bd69ad8c55c0288bbf36ff7814",
+  "criteria_and_design_sha256": "1f7417192936a1c50c858efda571767174a0d8b1a4c097fa4897b88ffa09f9d9",
+  "evaluation": {
+    "acceleration_limit_rad_s2": 8.0,
+    "assessment": "Evaluate the selected arm and frozen reference on every assigned task at both common velocity origins. Retain failed/unassessed cases and report counts by task, origin and arm.",
+    "both_internal_knot_accelerations": true,
+    "dwell": "At 48 Hz require 13 consecutive samples with tool position error <= 0.5 mm and linear speed <= 1 mm/s in the 2 s hold.",
+    "integrated_protocol_sha256": "c6270cc74b11dea1bd8c07d9936d82901ae681139606718c75977f9b485b1a16",
+    "load_subdivisions_per_segment": 8,
+    "manifest_sha256": "9ab4b01ea70b0a3da0b987efc58a39dad2f021b7be5b9759596a47eb4336aa20",
+    "payload_cases_kg": [
+      0.5,
+      0.55
+    ],
+    "report": [
+      "signed terminal pose error",
+      "transfer position/orientation RMS",
+      "confirmation time",
+      "peak requested torque"
+    ],
+    "required_ik": "All 13 position/orientation knots at 1e-7 m/rad; original travel limits",
+    "runtime": "Both causal fits available, completed 4 s, no sampled joint travel violation or torque clipping",
+    "sampled_output_limits_nm": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "speed_limit_rad_s": 2.0,
+    "structural_scope": "The fixed-root 100 N local forearm test is separate from task-dependent loads."
+  },
+  "load_sha256": "c9f16cf5a444003b1e907feb07881b876e59c50ec1878a0a22fabb97aed4226c",
+  "options": [
+    {
+      "actual_path_elastic_tcp_displacement_m": null,
+      "actual_path_forearm_root_stress_pa": null,
+      "assigned": 4,
+      "confirmations": 4,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "eligible": true,
+      "forearm_length_m": 0.14546153846153848,
+      "forearm_mass_kg": 0.35190055384615393,
+      "maximum_confirmed_time_s": 2.8541666666666665,
+      "passed": 4,
+      "path_and_sampled_load_pass": true,
+      "peak_closed_loop_requested_nm": 4.618726801444802,
+      "peak_sampled_inverse_dynamics": {
+        "joint": "j2_shoulder",
+        "margin_nm": 5.38529295461724,
+        "payload_kg": 0.55,
+        "segment": 11,
+        "side": "left",
+        "signed_torque_nm": 4.61470704538276,
+        "subdivision": 8,
+        "task_id": "panel_rows-02",
+        "time_s": 2.0
+      },
+      "physical_test_evidence": null,
+      "reference_forearm_beam": {
+        "deflection_limit_m": 5e-06,
+        "deflection_margin_m": 1.5275035761326899e-06,
+        "effective_shear_area_m2": 0.0005600000000000001,
+        "length_m": 0.14546153846153848,
+        "material_id": "alsi10mg_slm",
+        "model": "root_fixed_forearm_local_transverse_tip_force",
+        "passes": true,
+        "root_bending_stress_pa": 855629.2653262159,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        },
+        "shear_modulus_pa": 25735294118.0,
+        "stress_limit_pa": 1000000.0,
+        "stress_margin_pa": 144370.7346737841,
+        "tip_bending_m": 2.4631714631276207e-06,
+        "tip_deflection_m": 3.4724964238673105e-06,
+        "tip_load_n": 100.0,
+        "tip_shear_m": 1.00932496073969e-06,
+        "youngs_modulus_pa": 70000000000.0
+      },
+      "role": "candidate",
+      "terminal_observations": 4,
+      "wall_mm": 4,
+      "worst_terminal_orientation_rad": 0.0019599102521646243,
+      "worst_terminal_position_m": 0.00024867176893619613,
+      "worst_transfer_orientation_rms_rad": 0.03424036729960282,
+      "worst_transfer_position_rms_m": 0.0026134122376327896
+    },
+    {
+      "actual_path_elastic_tcp_displacement_m": null,
+      "actual_path_forearm_root_stress_pa": null,
+      "assigned": 4,
+      "confirmations": 4,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "eligible": true,
+      "forearm_length_m": 0.16546153846153847,
+      "forearm_mass_kg": 0.4002845538461539,
+      "maximum_confirmed_time_s": 2.875,
+      "passed": 4,
+      "path_and_sampled_load_pass": true,
+      "peak_closed_loop_requested_nm": 4.63945270574338,
+      "peak_sampled_inverse_dynamics": {
+        "joint": "j2_shoulder",
+        "margin_nm": 5.3739464372440775,
+        "payload_kg": 0.55,
+        "segment": 11,
+        "side": "left",
+        "signed_torque_nm": 4.6260535627559225,
+        "subdivision": 8,
+        "task_id": "panel_rows-02",
+        "time_s": 2.0
+      },
+      "physical_test_evidence": null,
+      "reference_forearm_beam": {
+        "deflection_limit_m": 5e-06,
+        "deflection_margin_m": 2.2662174989840686e-07,
+        "effective_shear_area_m2": 0.0005600000000000001,
+        "length_m": 0.16546153846153847,
+        "material_id": "alsi10mg_slm",
+        "model": "root_fixed_forearm_local_transverse_tip_force",
+        "passes": true,
+        "root_bending_stress_pa": 973272.6333774142,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        },
+        "shear_modulus_pa": 25735294118.0,
+        "stress_limit_pa": 1000000.0,
+        "stress_margin_pa": 26727.366622585803,
+        "tip_bending_m": 3.6252777791597252e-06,
+        "tip_deflection_m": 4.7733782501015935e-06,
+        "tip_load_n": 100.0,
+        "tip_shear_m": 1.1481004709418683e-06,
+        "youngs_modulus_pa": 70000000000.0
+      },
+      "role": "baseline",
+      "terminal_observations": 4,
+      "wall_mm": 4,
+      "worst_terminal_orientation_rad": 0.0033942268943367914,
+      "worst_terminal_position_m": 0.0004310973644939217,
+      "worst_transfer_orientation_rms_rad": 0.040509885798579934,
+      "worst_transfer_position_rms_m": 0.0029305525446484083
+    }
+  ],
+  "reference_design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+  "replay_sha256": "3521d622b5a4941917d96a4d8312d7b9c118948159e39f20f451965a8d0ca30d",
+  "schema": "daedalus.fixture_selection.v1",
+  "selected_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "selected_role": "candidate",
+  "selection_rule": {
+    "eligibility": "Complete four development cases; every integrated task, path kinematic and both load screens must pass, plus the declared 100 N beam stress and displacement checks.",
+    "minimize_in_order": [
+      "forearm_mass_kg",
+      "worst_transfer_position_rms_m",
+      "design_sha256"
+    ]
+  },
+  "split": "development",
+  "status": "selected"
+}

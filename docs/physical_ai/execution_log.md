@@ -15952,3 +15952,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The integrated fit](embodiment.md#two-station-replication) passed eight of eight development conditions, with a 79 ms mean delay among the five paired successes. Next implement a deterministic design comparison using the frozen task, load and dynamics records. Report per-arm worst-case tracking, dwell, peak torque and structural evidence with missing values explicit. Freeze selection and evaluation criteria before opening either reserved task.
 
 [A separate bushing collision layer](pai-2-compression.md#separate-bushing-geometry-and-insertion-axes) passed all 36 source axes and none of the visual bounding-box axes. The offline APP control detected a single 50 µm command change. No new organizer email, login retry, upload, debit or cloud launch. Authenticated feedback and APP eligibility remain unverified.
+
+### Arm selection and static bore contact — 2026-12-19 KST
+
+[Arm selection](embodiment.md#arm-selection-before-slot-evaluation) qualified both designs and selected the lighter forearm. The selection file SHA-256 is `7a4abca8cc3e2268bcefaa82fded56a410bb72a34f799ad939d2c48ced781d33`. Next verify this digest and the frozen task manifest before a separate reserved slot IK and sampled load evaluation for both designs. Preserve the development-only entry points and criteria. Record all failures before attempting any closed-loop replay.
+
+[MuJoCo contact queries](pai-2-compression.md#static-bore-contacts-in-mujoco) agreed with all 72 geometric classifications. The offline APP identity control cleared all queries. No new organizer email, login retry, upload, debit or cloud launch. Authenticated replies and APP entitlement remain unverified.
