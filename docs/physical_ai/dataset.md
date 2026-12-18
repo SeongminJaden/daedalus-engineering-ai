@@ -852,3 +852,5 @@ The [gravity records](embodiment-fixture-gravity-v1.json) attach 104 static eval
 The [tool displacement records](embodiment-fixture-tcp-v1.json) reference the static gravity archive by digest. Match design, task, payload and knot index. The rotation and lever are local to the forearm end. The two displacement contributions and their vector sum use base coordinates. These annotations add no motion episodes.
 
 The [development wrench archive](embodiment-fixture-wrench-v1.json) retains peak records per design, task and payload. Identify samples by segment and subdivision because adjacent segments share a knot time with distinct accelerations. Multiple peaks may reference the same sample. Regenerate intermediate loads from the hashed IK and gravity inputs. No reserved cases enter this calculation.
+
+[Root normal stress](embodiment-fixture-stress-v1.json) records four extrema per development case. Corner signs refer to the local Y and Z axes. A change in signed stress can unload a corner, so the largest absolute signed change and the greatest increase in magnitude are separate fields. Each record retains the concurrent gravity and effective stresses.

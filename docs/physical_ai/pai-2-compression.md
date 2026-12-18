@@ -11899,3 +11899,9 @@ In an [offline perturbation study](workcell-registration-outlier-v1.json) of WEB
 | 800 | 0 | 144 | 6.45 |
 
 At 250 µm the fit absorbed enough error to leave many residuals below the cutoff. Only 1,946 of 5,040 exposed fits rejected the corrupted centre. Worst clearance did not improve. The offsets are synthetic and the trials share geometry. These counts cannot estimate a service failure rate.
+
+### Predicting each visible centre
+
+For [job 400 geometry](workcell-predictive-v1.json), repeat the single-centre experiment with `--predictive`. Withhold the command target throughout. Score each remaining observation against a rigid fit to the other 34. Use the existing 250 µm rejection threshold.
+
+At 250 µm of synthetic displacement, the number of fully clear trials rose from 107 to 122 of 144. The filter rejected 2,567 of 5,040 exposed corrupt observations. Across all trials 123 commands still failed, with minimum clearance −14.85 µm. The archive lists the affected command indices for each failed trial. All trials at 100 and 800 µm cleared. The intermediate case shows why checking only large errors can miss interference.

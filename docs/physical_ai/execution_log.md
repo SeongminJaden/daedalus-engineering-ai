@@ -15994,3 +15994,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Forearm root bending](embodiment.md#dynamic-forearm-wrench) peaked at 2.5124 and 2.7802 N·m across 864 development evaluations. Next compare root normal stress from simultaneous axial and bending loads against gravity at matching poses. Preserve reserved outcomes and retain the spatial load distribution for future deflection analysis.
 
 [Single-centre rejection](pai-2-compression.md#single-centre-registration-errors) recovered all large offsets on archived WEB geometry and the offline APP source control. At the cutoff, 37 WEB-derived trials still had interference. Next compare leave-one-out prediction residuals at the same cutoff. No new organizer email, login retry, upload, debit or cloud launch. Live feedback, balance and APP eligibility remain unverified.
+
+### Matched corner stress and predictive registration — 2026-12-19 KST
+
+[Peak forearm stress](embodiment.md#forearm-root-normal-stress) reached 194.170 and 208.762 kPa on prescribed development trajectories. Next recover distributed rigid acceleration loads along the forearm, checking their integrated force and moment against the root wrench before estimating bending displacement. Preserve reserved results.
+
+[Independent centre predictions](pai-2-compression.md#predicting-each-visible-centre) left 22 of 144 archived WEB trials with interference at 250 µm. The source control also failed 24 trials. Next pair failed command identities across the two geometries to isolate cases that change clearance sign. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, cloud launch or debit.

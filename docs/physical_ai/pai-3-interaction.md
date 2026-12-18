@@ -217,3 +217,5 @@ The [second-station hold](embodiment.md#hold-after-early-estimation) separates t
 [Tool displacement from forearm bending](embodiment.md#tool-displacement-from-forearm-bending) includes the lever from the forearm end to the tool. The static estimate remains separate from the rigid-body tracking results.
 
 The [dynamic forearm wrench](embodiment.md#dynamic-forearm-wrench) recovered all 104 static loads with maximum discrepancies of 3.56 × 10⁻¹⁵ N and 8.89 × 10⁻¹⁶ N·m or less. The negative elbow-axis projection agreed with loaded inverse dynamics within 2.73 × 10⁻¹³ N·m. This scalar check leaves the other wrench components unconstrained.
+
+[Matched stress replay](embodiment.md#forearm-root-normal-stress) evaluated 3,456 corner pairs. At the trajectory knots, signed gravity extrema agreed with the archived beam calculation within 9 × 10⁻¹¹ Pa. This checks numerical consistency under shared section assumptions. Experimental validation remains open.

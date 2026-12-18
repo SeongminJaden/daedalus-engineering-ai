@@ -1059,3 +1059,14 @@ Run `python -m projects.manipulator.embodiment_fixture_tcp` to reproduce the [di
 Run `python -m projects.manipulator.embodiment_fixture_wrench` to reproduce the [development load cases](embodiment-fixture-wrench-v1.json). At each forearm root, sum gravity and subtract translational and rotational inertia of the forearm and distal bodies, including the eccentric point payload. Resolve bending in the local YZ plane. Sampling both sides of each interior Hermite knot retains acceleration jumps.
 
 Across 864 evaluations the largest bending moments were 2.5124 N·m for the candidate and 2.7802 N·m for the baseline, both at the start of the first path with 0.55 kg. Inertial bending alone peaked on the second path at the incoming side of the 1/3 s knot (0.02369 and 0.02595 N·m). These maxima occur at different times and cannot be added. The rigid motion is prescribed. Flexible response remains unmeasured.
+
+### Forearm root normal stress
+
+Run `python -m projects.manipulator.embodiment_fixture_stress` to regenerate the [paired stress archive](embodiment-fixture-stress-v1.json). At each of 864 development samples, combine axial force and both bending moments at each corner of the nominal tube. Compare against gravity at the same pose and corner. Positive stress denotes tension.
+
+| Arm | Peak magnitude under gravity (kPa) | Peak with inertia (kPa) | Largest matched increase in magnitude (kPa) |
+| --- | ---: | ---: | ---: |
+| Candidate | 193.959 | 194.170 | 2.164 |
+| Baseline | 208.532 | 208.762 | 2.433 |
+
+Subtracting the first two column maxima would understate local changes during the motion. These sampled nominal stresses exclude shear, mounting details, fatigue and vibration. They do not establish allowable loads.

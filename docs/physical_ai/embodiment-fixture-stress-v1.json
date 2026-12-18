@@ -1,0 +1,658 @@
+{
+  "cases": [
+    {
+      "corner_evaluations": 432,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_gravity_signed_corner_validation_error_pa": 7.275957614183426e-11,
+      "payload_kg": 0.5,
+      "peaks": {
+        "absolute_signed_change_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 155976.55623414865,
+          "gravity_pa": 158091.69261429,
+          "inertial_change_pa": -2115.136380141339,
+          "local_axial_force_n": -10.420297271910066,
+          "local_bending_my_mz_nm": [
+            -0.45115721254584223,
+            -2.29581874041485
+          ],
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value_pa": 2115.136380141339
+        },
+        "dynamic_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -182143.90727425844,
+          "gravity_pa": -181945.18812386994,
+          "inertial_change_pa": -198.71915038849693,
+          "local_axial_force_n": -10.24444787247465,
+          "local_bending_my_mz_nm": [
+            -0.48295855236326013,
+            -2.3095678658436922
+          ],
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value_pa": 182143.90727425844
+        },
+        "gravity_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -181743.9199162756,
+          "gravity_pa": -181945.73870547005,
+          "inertial_change_pa": 201.81878919445444,
+          "local_axial_force_n": -10.270355227432077,
+          "local_bending_my_mz_nm": [
+            -0.47877135350509514,
+            -2.3074140803179155
+          ],
+          "segment": 0,
+          "side": "interior",
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value_pa": 181945.73870547005
+        },
+        "increase_in_magnitude_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 133406.69549259354,
+          "gravity_pa": 131376.71124192813,
+          "inertial_change_pa": 2029.9842506654095,
+          "local_axial_force_n": -10.813786062689788,
+          "local_bending_my_mz_nm": [
+            -0.1360094008086949,
+            -2.3062775213104456
+          ],
+          "segment": 8,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 1.5,
+          "value_pa": 2029.9842506654095
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "status": "screened",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "corner_evaluations": 432,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_gravity_signed_corner_validation_error_pa": 8.731149137020111e-11,
+      "payload_kg": 0.55,
+      "peaks": {
+        "absolute_signed_change_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 166927.20213617317,
+          "gravity_pa": 169160.32275469776,
+          "inertial_change_pa": -2233.120618524583,
+          "local_axial_force_n": -10.826367305878378,
+          "local_bending_my_mz_nm": [
+            -0.48926620367175944,
+            -2.4429297862912898
+          ],
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value_pa": 2233.120618524583
+        },
+        "dynamic_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -194169.52810565446,
+          "gravity_pa": -193958.57105801147,
+          "inertial_change_pa": -210.95704764299444,
+          "local_axial_force_n": -10.644845649344928,
+          "local_bending_my_mz_nm": [
+            -0.5229170037414771,
+            -2.4573829686559723
+          ],
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value_pa": 194169.52810565446
+        },
+        "gravity_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -193745.85054481064,
+          "gravity_pa": -193959.14847114566,
+          "inertial_change_pa": 213.29792633501347,
+          "local_axial_force_n": -10.671543566139007,
+          "local_bending_my_mz_nm": [
+            -0.518541457149599,
+            -2.455042543394629
+          ],
+          "segment": 0,
+          "side": "interior",
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value_pa": 193959.14847114566
+        },
+        "increase_in_magnitude_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 142775.64603066165,
+          "gravity_pa": 140644.68779246762,
+          "inertial_change_pa": 2130.958238194027,
+          "local_axial_force_n": -11.237760399625337,
+          "local_bending_my_mz_nm": [
+            -0.1469745977993597,
+            -2.4601445764404892
+          ],
+          "segment": 8,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 1.5,
+          "value_pa": 2130.958238194027
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "status": "screened",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "corner_evaluations": 432,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_gravity_signed_corner_validation_error_pa": 5.820766091346741e-11,
+      "payload_kg": 0.5,
+      "peaks": {
+        "absolute_signed_change_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 169942.16437418875,
+          "gravity_pa": 172235.73230480906,
+          "inertial_change_pa": -2293.567930620309,
+          "local_axial_force_n": -10.363187627433447,
+          "local_bending_my_mz_nm": [
+            -0.4290907929349593,
+            -2.5592338638913366
+          ],
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value_pa": 2293.567930620309
+        },
+        "dynamic_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -196210.73793425012,
+          "gravity_pa": -195993.70557344766,
+          "inertial_change_pa": -217.0323608024628,
+          "local_axial_force_n": -10.16760352988396,
+          "local_bending_my_mz_nm": [
+            -0.4622203122895538,
+            -2.5756157415613985
+          ],
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value_pa": 196210.73793425012
+        },
+        "gravity_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -195778.79844918445,
+          "gravity_pa": -195994.30843175604,
+          "inertial_change_pa": 215.5099825715879,
+          "local_axial_force_n": -10.195001120090195,
+          "local_bending_my_mz_nm": [
+            -0.4575844764604827,
+            -2.573440963647695
+          ],
+          "segment": 0,
+          "side": "interior",
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value_pa": 195994.30843175604
+        },
+        "increase_in_magnitude_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 144964.6334961435,
+          "gravity_pa": 142682.26126976818,
+          "inertial_change_pa": 2282.37222637533,
+          "local_axial_force_n": -10.997009824930231,
+          "local_bending_my_mz_nm": [
+            -0.13546431545931362,
+            -2.506913914651343
+          ],
+          "segment": 8,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 1.5,
+          "value_pa": 2282.37222637533
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "status": "screened",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "corner_evaluations": 432,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_gravity_signed_corner_validation_error_pa": 2.9103830456733704e-11,
+      "payload_kg": 0.55,
+      "peaks": {
+        "absolute_signed_change_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 181447.3016621123,
+          "gravity_pa": 183867.6100464099,
+          "inertial_change_pa": -2420.3083842976193,
+          "local_axial_force_n": -10.75233491521735,
+          "local_bending_my_mz_nm": [
+            -0.46545418978339015,
+            -2.717592348084605
+          ],
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value_pa": 2420.3083842976193
+        },
+        "dynamic_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -208761.62422885135,
+          "gravity_pa": -208531.31865491264,
+          "inertial_change_pa": -230.3055739387055,
+          "local_axial_force_n": -10.550518974842108,
+          "local_bending_my_mz_nm": [
+            -0.5004521037683445,
+            -2.734810988967372
+          ],
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value_pa": 208761.62422885135
+        },
+        "gravity_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -208304.41372992308,
+          "gravity_pa": -208531.9473456964,
+          "inertial_change_pa": 227.53361577331088,
+          "local_axial_force_n": -10.578745313005744,
+          "local_bending_my_mz_nm": [
+            -0.49560931394054364,
+            -2.7324448023993715
+          ],
+          "segment": 0,
+          "side": "interior",
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value_pa": 208531.9473456964
+        },
+        "increase_in_magnitude_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 154831.15771144826,
+          "gravity_pa": 152435.57500303228,
+          "inertial_change_pa": 2395.582708415983,
+          "local_axial_force_n": -11.412522150025756,
+          "local_bending_my_mz_nm": [
+            -0.1463071265693834,
+            -2.669229600912294
+          ],
+          "segment": 8,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 1.5,
+          "value_pa": 2395.582708415983
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "status": "screened",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "corner_evaluations": 432,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_gravity_signed_corner_validation_error_pa": 8.731149137020111e-11,
+      "payload_kg": 0.5,
+      "peaks": {
+        "absolute_signed_change_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 149998.71746389873,
+          "gravity_pa": 152174.21318981593,
+          "inertial_change_pa": -2175.4957259171933,
+          "local_axial_force_n": -10.95338184342142,
+          "local_bending_my_mz_nm": [
+            -0.5333118486628766,
+            -2.103501608414044
+          ],
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value_pa": 2175.4957259171933
+        },
+        "dynamic_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -177351.8768533619,
+          "gravity_pa": -177147.6913512788,
+          "inertial_change_pa": -204.18550208309898,
+          "local_axial_force_n": -10.796559032532818,
+          "local_bending_my_mz_nm": [
+            -0.5664554106563199,
+            -2.1151728784974186
+          ],
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value_pa": 177351.8768533619
+        },
+        "gravity_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -176931.58475102801,
+          "gravity_pa": -177148.17747985528,
+          "inertial_change_pa": 216.5927288272651,
+          "local_axial_force_n": -10.820981109596964,
+          "local_bending_my_mz_nm": [
+            -0.5620429333829342,
+            -2.1129785038474194
+          ],
+          "segment": 0,
+          "side": "interior",
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value_pa": 177148.17747985528
+        },
+        "increase_in_magnitude_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 130514.08613129219,
+          "gravity_pa": 128451.24422271004,
+          "inertial_change_pa": 2062.8419085821515,
+          "local_axial_force_n": -11.165587358168082,
+          "local_bending_my_mz_nm": [
+            -0.20634850772890445,
+            -2.17746918355872
+          ],
+          "segment": 8,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 1.5,
+          "value_pa": 2062.8419085821515
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "status": "screened",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "corner_evaluations": 432,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "max_gravity_signed_corner_validation_error_pa": 8.731149137020111e-11,
+      "payload_kg": 0.55,
+      "peaks": {
+        "absolute_signed_change_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 160780.02334289235,
+          "gravity_pa": 163076.21822029835,
+          "inertial_change_pa": -2296.194877406,
+          "local_axial_force_n": -11.380186804678551,
+          "local_bending_my_mz_nm": [
+            -0.5782456345342911,
+            -2.2397530487965707
+          ],
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value_pa": 2296.194877406
+        },
+        "dynamic_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -189252.57273905523,
+          "gravity_pa": -189035.9860248139,
+          "inertial_change_pa": -216.58671424133354,
+          "local_axial_force_n": -11.218538786919218,
+          "local_bending_my_mz_nm": [
+            -0.6133140253092687,
+            -2.2519880642817456
+          ],
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value_pa": 189252.57273905523
+        },
+        "gravity_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -188807.5089655184,
+          "gravity_pa": -189036.49583302345,
+          "inertial_change_pa": 228.9868675050384,
+          "local_axial_force_n": -11.24366755094739,
+          "local_bending_my_mz_nm": [
+            -0.6087012497971025,
+            -2.249604919284639
+          ],
+          "segment": 0,
+          "side": "interior",
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value_pa": 189036.49583302345
+        },
+        "increase_in_magnitude_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 139888.5183907421,
+          "gravity_pa": 137724.58734743416,
+          "inertial_change_pa": 2163.931043307937,
+          "local_axial_force_n": -11.603308958869542,
+          "local_bending_my_mz_nm": [
+            -0.22310941893475733,
+            -2.3245788152353457
+          ],
+          "segment": 8,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 1.5,
+          "value_pa": 2163.931043307937
+        }
+      },
+      "role": "candidate",
+      "sites": 108,
+      "status": "screened",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "corner_evaluations": 432,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_gravity_signed_corner_validation_error_pa": 5.820766091346741e-11,
+      "payload_kg": 0.5,
+      "peaks": {
+        "absolute_signed_change_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 162727.08084581717,
+          "gravity_pa": 165095.97459770477,
+          "inertial_change_pa": -2368.8937518876046,
+          "local_axial_force_n": -11.002764347621005,
+          "local_bending_my_mz_nm": [
+            -0.5130317014204046,
+            -2.3457116820873294
+          ],
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value_pa": 2368.8937518876046
+        },
+        "dynamic_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -190455.53134635364,
+          "gravity_pa": -190231.9497679752,
+          "inertial_change_pa": -223.5815783784492,
+          "local_axial_force_n": -10.828301421910128,
+          "local_bending_my_mz_nm": [
+            -0.5477561302986609,
+            -2.360284098646883
+          ],
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value_pa": 190455.53134635364
+        },
+        "gravity_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -189999.01150570274,
+          "gravity_pa": -190232.50582676986,
+          "inertial_change_pa": 233.49432106711902,
+          "local_axial_force_n": -10.85419085391992,
+          "local_bending_my_mz_nm": [
+            -0.5428656203786756,
+            -2.3580325471276318
+          ],
+          "segment": 0,
+          "side": "interior",
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value_pa": 190232.50582676986
+        },
+        "increase_in_magnitude_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 140795.4256238704,
+          "gravity_pa": 138475.67508490547,
+          "inertial_change_pa": 2319.7505389649305,
+          "local_axial_force_n": -11.410261802696759,
+          "local_bending_my_mz_nm": [
+            -0.2053818179787011,
+            -2.3580859916676635
+          ],
+          "segment": 8,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 1.5,
+          "value_pa": 2319.7505389649305
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "status": "screened",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "corner_evaluations": 432,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "max_gravity_signed_corner_validation_error_pa": 5.820766091346741e-11,
+      "payload_kg": 0.55,
+      "peaks": {
+        "absolute_signed_change_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 174020.37280264613,
+          "gravity_pa": 176519.18326218083,
+          "inertial_change_pa": -2498.810459534696,
+          "local_axial_force_n": -11.415885289662539,
+          "local_bending_my_mz_nm": [
+            -0.5563767506099799,
+            -2.4923569315605296
+          ],
+          "segment": 1,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 0.3333333333333333,
+          "value_pa": 2498.810459534696
+        },
+        "dynamic_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -202848.06511790326,
+          "gravity_pa": -202611.03886787358,
+          "inertial_change_pa": -237.02625002968125,
+          "local_axial_force_n": -11.236102354015692,
+          "local_bending_my_mz_nm": [
+            -0.5930567772618207,
+            -2.5076414736106436
+          ],
+          "segment": 0,
+          "side": "right",
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value_pa": 202848.06511790326
+        },
+        "gravity_magnitude_pa": {
+          "corner_y_sign": -1,
+          "corner_z_sign": 1,
+          "effective_pa": -202365.0171379165,
+          "gravity_pa": -202611.61893419144,
+          "inertial_change_pa": 246.60179627494654,
+          "local_axial_force_n": -11.26273467790128,
+          "local_bending_my_mz_nm": [
+            -0.5879467507153628,
+            -2.505194185238099
+          ],
+          "segment": 0,
+          "side": "interior",
+          "subdivision": 2,
+          "time_s": 0.041666666666666664,
+          "value_pa": 202611.61893419144
+        },
+        "increase_in_magnitude_pa": {
+          "corner_y_sign": 1,
+          "corner_z_sign": -1,
+          "effective_pa": 150613.31649825347,
+          "gravity_pa": 148180.53770392638,
+          "inertial_change_pa": 2432.7787943270814,
+          "local_axial_force_n": -11.841342203545823,
+          "local_bending_my_mz_nm": [
+            -0.22197806318115473,
+            -2.5128106958241467
+          ],
+          "segment": 8,
+          "side": "left",
+          "subdivision": 8,
+          "time_s": 1.5,
+          "value_pa": 2432.7787943270814
+        }
+      },
+      "role": "baseline",
+      "sites": 108,
+      "status": "screened",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    }
+  ],
+  "gravity_sha256": "275733e5cfeeef181c7b7559891af2b17255359c4f4e93db8585984f4e1e923f",
+  "ik_sha256": "8ce1b1215032a9c7092cbd4f7faa488e85f07de80c87d35d0edd4fe8309968f3",
+  "schema": "daedalus.fixture_stress.v1",
+  "scope": "Sampled signed normal stress of a nominal uniform tube from simultaneous axial force and biaxial bending. Tension positive. Comparisons use the same physical corner and motion state. No shear, stress concentration, flexible-body dynamics, fatigue or displacement prediction.",
+  "split": "development",
+  "wrench_sha256": "bcc330b528a839f47894597a1f9bf34bc1b3e961309f4b5324715e616d6aa135"
+}
