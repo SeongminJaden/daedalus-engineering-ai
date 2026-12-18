@@ -16024,3 +16024,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Predicted bending](embodiment.md#loaded-position-in-the-target-frame) exceeded the numerical IK threshold in all 104 development knot comparisons. Next evaluate a single feedforward correction using stationary gravity at the nominal knots, then replay the corrected path under prescribed motion and check position residuals and feasibility. Keep reserved outcomes and task thresholds fixed.
 
 [Breaking down registration](pai-2-compression.md#translation-and-rotation-in-fixture-registration) showed that neither centroid translation nor rotation alone reversed clearance. The tray-only fit failed on the source control. Next test a wider range of target sites with imposed rigid tray motion to quantify the cost of suppressing rotation. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Gravity compensation and tray motion — 2026-12-19 KST
+
+[Compensated commands](embodiment.md#gravity-compensation-at-commanded-knots) recovered 104 of 104 numerical knot passes but raised every sampled path maximum. Next compare interpolation slopes derived from the task velocity and local Jacobian against the current finite differences on the same corrected knots. Recheck kinematic extrema and compare both paths on a shared time grid. Preserve reserved outcomes.
+
+[Independent tray rotation](pai-2-compression.md#independent-tray-rotation) preserved all 36 local rigid source clearances but only 12 on the archived WEB geometry. Next test a hybrid estimate using global translation and local rotation around each tray centroid. The offline source control matched all expected angles. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.

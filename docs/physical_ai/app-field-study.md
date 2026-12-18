@@ -259,3 +259,5 @@ Run `python -m scripts.workcell_transition docs/physical_ai/complex-workcell-001
 The source control for `python -m scripts.workcell_centre_exchange docs/physical_ai/complex-workcell-001.glb --candidate` gives identical gaps for all 35 single and 595 paired substitutions in each direction. Keep these synthetic substitutions separate from any future APP export.
 
 Run `python -m scripts.workcell_fit_components docs/physical_ai/complex-workcell-001.glb --candidate` to verify the offline control. The source alone predicts clearance with 35 visible observations and interference with eight on the target tray. Compare exports using identical visible sites and the same centroid convention.
+
+Use `python -m scripts.workcell_tray_motion docs/physical_ai/complex-workcell-001.glb --candidate` for a moving fixture control. A rigid fit to the eight visible neighbours preserves all 36 source clearances for the seven tested angles. Translation alone clears only four at either sign of 0.25 mrad. The fixture motion is simulated locally.

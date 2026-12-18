@@ -227,3 +227,5 @@ The [dynamic forearm wrench](embodiment.md#dynamic-forearm-wrench) recovered all
 Across 864 [paired tool displacement samples](embodiment.md#tool-motion-under-forearm-loading), linear propagation and a finite rotation agreed within 8.86 pm. This bound concerns the propagation approximation only. A cancellation test checks the sign of the rotation contribution when lever motion opposes translation.
 
 The [target-frame comparison](embodiment.md#loaded-position-in-the-target-frame) uses 864 sampled states and replays the frozen nominal residual at the original knots. The 0.1 µm IK tolerance diagnoses numerical convergence. Applying it to loaded positions is a sensitivity analysis and leaves the separate 0.5 mm hold criterion unchanged.
+
+[Gravity compensation](embodiment.md#gravity-compensation-at-commanded-knots) restored all 104 knot passes in the prescribed-motion model while increasing all eight sampled path maxima. Keep knot and path metrics separate when testing trajectory changes. No held-out scores changed.

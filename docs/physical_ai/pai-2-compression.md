@@ -11952,3 +11952,18 @@ All three pairs that blocked the source used the exported centre at 0-2, togethe
 | Job 400 | +1.34 | +1.76 | −1.72 |
 
 Both changes were needed to reverse clearance for this command. Restricting registration to the eight visible sites on tray 0 already gave −11.96 µm on the source. That fit excludes 1-7 and therefore cannot isolate the effect of the two replacements. All fits use fixed observation sets without rejection.
+
+### Independent tray rotation
+
+In the [tray motion experiment](workcell-tray-motion-v1.json), rotate one tray at a time about its nominal centre. Rotate the visual observations and collision facets together. Predict each of its nine commands from the other eight sites or all 35 visible sites. Pool commands from four separate tray moves. This experiment removes the earlier synthetic observation offset.
+
+| Rotation (mrad) | Source, tray translation | Source, tray rigid | Job 400, tray translation | Job 400, tray rigid | Job 400, global rigid |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 36 | 36 | 18 | 12 | 36 |
+| −0.10 | 36 | 36 | 18 | 12 | 36 |
+| +0.10 | 36 | 36 | 19 | 12 | 36 |
+| −0.25 | 4 | 36 | 8 | 12 | 12 |
+| +0.25 | 4 | 36 | 8 | 12 | 10 |
+| ±0.50 | 4 | 36 | 3 | 12 | 4 |
+
+Each entry counts clear commands out of 36. A local rigid fit preserves every gap under rotation, including the 24 interferences already present on the export. Suppressing rotation improved the stationary export count but lost 32 clear commands on the source at 0.25 mrad. The global fit also lost clearance as the moving tray departed from the rest of the fixture. These are analytical predictions for a 19.96 mm pin.

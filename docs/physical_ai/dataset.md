@@ -862,3 +862,5 @@ The [curvature archive](embodiment-fixture-curvature-v1.json) retains local rota
 [Tool motion records](embodiment-fixture-tool-motion-v1.json) keep the motion and stationary predictions at the same joint configuration. The norm of their vector difference measures positional change. The signed difference of their norms measures whether the tool moves farther from its nominal position.
 
 [Target projections](embodiment-fixture-projection-v1.json) retain one classification per knot, design, task and payload. Both incoming and outgoing accelerations must satisfy the position limit at interior knots. Keep the signed target-frame vectors at each peak separate from the unsigned knot error norms. No measured panel normal is available.
+
+[Feedforward records](embodiment-fixture-feedforward-v1.json) retain corrected joint commands and compare both acceleration sides of each interior knot with the original loaded path. Command IK residuals refer to the shifted commands. Loaded position errors refer to the original task. The correction uses the known payload for each development case.

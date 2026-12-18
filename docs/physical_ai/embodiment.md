@@ -1109,3 +1109,14 @@ Run `python -m projects.manipulator.embodiment_fixture_projection` for the [deve
 | Baseline | 0.525 | 2.633 | 26.457 |
 
 All 104 development knot and payload combinations met the 0.1 µm numerical IK tolerance before bending. None met it after adding predicted deflection. The smallest loaded knot error was 1.674 µm. This comparison shows why solver convergence alone cannot certify placement accuracy. The path maxima include interpolation error between knots. Closed-loop dwell performance requires a separate test.
+
+### Gravity compensation at commanded knots
+
+Run `python -m projects.manipulator.embodiment_fixture_feedforward` to reproduce the [development replay](embodiment-fixture-feedforward-v1.json). For each known payload, subtract the predicted stationary tool displacement from each nominal command once. Keep orientation and timing fixed. Solve IK again and evaluate bending on the corrected motion against the original targets.
+
+| Arm | Knots within 0.1 µm before → after | Worst corrected knot (µm) | Sampled path peak before → after (µm) |
+| --- | ---: | ---: | ---: |
+| Candidate | 0 → 52 | 0.0232 | 26.564 → 27.149 |
+| Baseline | 0 → 52 | 0.0302 | 26.457 → 27.146 |
+
+The corrected paths met the joint position, speed and acceleration limits in all eight cases. The peak position error between knots increased in every case. A correction that improves placement at commanded points can worsen the interpolated path. The same beam model generated the correction and evaluated the loaded motion. The 0.1 µm threshold is a numerical diagnostic. Physical accuracy, torque feasibility and closed-loop performance remain open.
