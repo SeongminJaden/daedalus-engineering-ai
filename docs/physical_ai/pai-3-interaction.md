@@ -249,3 +249,5 @@ The [second development transfer](embodiment.md#second-development-transfer) com
 The [two-row design comparison](embodiment.md#design-ranking-across-two-transfers) retained the terminal position ranking reversal on both paths. Raw histories matched across estimator origins within each arm and task. Neither new baseline transfer clipped torque. A hold test is needed to determine whether the terminal differences persist.
 
 The [stationary hold comparison](embodiment.md#stationary-hold-after-early-mass-estimation) met the 13-sample dwell at both origins with no subsequent sampled exit. The dwell criterion checks position and speed. Orientation is reported separately. No claim is made about motion between samples.
+
+The [paired row 01 holds](embodiment.md#matched-stationary-holds-on-row-01) reproduced both arms’ frozen transfer endpoints and fit histories. All four runs satisfied the dwell criterion without clipping. Compare the reported four-second angular errors separately because the dwell criterion uses only position and speed.

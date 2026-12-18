@@ -16090,3 +16090,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Candidate row 01](embodiment.md#stationary-hold-after-early-mass-estimation) confirmed dwell at 2.25 s at both grid origins. The angular ranking reversed during the hold. Next continue the baseline row 01 transfers under the same fixed-command hold, verify both transfer endpoints, and compare dwell and final pose across designs. Keep reserved outcomes unchanged.
 
 [Enclosing checks](pai-2-compression.md#check-marker-placement) bounded affine frame errors whereas a rotation about a single check left it unchanged. The offline source control lost all 40 clearances under that rotation. Next test a spatially varying projection error that violates the affine assumption, using a separate interior check. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Baseline hold and radial projection — 2026-12-19 KST
+
+[Both designs](embodiment.md#matched-stationary-holds-on-row-01) passed row 01 dwell at both estimator origins. Final pose ranking reversed across origins. Next extend candidate row 02 through the same two-second hold, verify its exact transfer endpoints and retain any threshold exits. Preserve reserved results.
+
+[Radial distortion](pai-2-compression.md#radial-distortion-between-check-markers) left all four corners fixed yet reversed all 40 source clearances at ±40 µm. At −40 µm the archived export retained two clear commands with entirely different identities. Next test correction from the off-axis marker with an independent marker at a second radius to detect model mismatch. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.

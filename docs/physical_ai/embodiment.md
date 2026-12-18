@@ -1234,3 +1234,14 @@ Run `python -m projects.manipulator.embodiment_fixture_phase_hold` for the [cand
 | 0.005 | 0.178 | 0.708 | 0.049 | 0.391 |
 
 Both runs met the 0.5 mm and 1 mm/s limits at all 97 hold samples. The first 13 consecutive samples confirmed the required 0.25 s dwell at 2.25 s. The half-step run had higher angular error at transfer completion but lower angular error at the end of the hold. These are sampled results for one rigid simulated path under exploratory update timing.
+
+### Matched stationary holds on row 01
+
+Run `python -m projects.manipulator.embodiment_fixture_baseline_hold` to compare the [baseline continuations](embodiment-fixture-baseline-hold-v1.json) with the frozen candidate holds. Each design retains its own early mass estimate. All four runs confirmed the 250 ms dwell at 2.25 s and stayed within the position and speed thresholds at every subsequent sample.
+
+| Velocity grid shift (rad/s) | Candidate final error (mm) | Baseline final error (mm) | Candidate final angle (mrad) | Baseline final angle (mrad) |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 0.194 | 0.304 | 1.537 | 2.404 |
+| 0.005 | 0.049 | 0.023 | 0.391 | 0.186 |
+
+The candidate finished closer in both pose measures at zero shift and the baseline finished closer at half a step. The dwell criterion gave the same outcome for all four runs. The finer ranking depends on the estimator setting in this rigid simulation.

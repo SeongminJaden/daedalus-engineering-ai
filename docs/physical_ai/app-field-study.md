@@ -281,3 +281,5 @@ Run `python -m scripts.workcell_datum docs/physical_ai/complex-workcell-001.glb 
 Use `python -m scripts.workcell_frame docs/physical_ai/complex-workcell-001.glb --candidate` to test planar frame calibration offline. A 30 µm transverse error at the second marker leaves a fit residual below 0.005 µm. The third marker shows about 25 µm error. Exclude that check marker from fitting and retain all signed clearance changes.
 
 Run `python -m scripts.workcell_check_layout docs/physical_ai/complex-workcell-001.glb --candidate` for the offline placement control. A rotation about the single check marker can reverse all 40 source clearances while leaving that marker fixed. Verify that every command lies inside the check rectangle before using its corner bound.
+
+Run `python -m scripts.workcell_radial docs/physical_ai/complex-workcell-001.glb --candidate` to check an offline radial perturbation. At either sign of 40 µm all 40 source commands lose clearance while the corners and centre remain fixed. Inspect an off-axis marker and retain the identities of commands that gain or lose clearance.

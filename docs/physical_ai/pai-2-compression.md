@@ -12098,3 +12098,17 @@ The [placement study](workcell-check-layout-v1.json) compares one independent ma
 | 0.25 mrad rotation about the single check | 0 | 265.75 | 226.11 |
 
 In the second case the single marker stayed fixed while every source command lost clearance. The rectangle bound assumes exact check readings and an affine transformation. It covers additional frame error only. Local geometry errors remain even with perfect calibration.
+
+### Radial distortion between check markers
+
+The [radial residual experiment](workcell-radial-v1.json) applies a synthetic displacement to the observed flange centres before registration. For normalized radius u measured from the rectangle centre to its corners, radial displacement is proportional to u(1 − u²). It vanishes at the centre and all four corners. A separate check at u = 1/√3 samples the maximum absolute displacement.
+
+| Signed peak (µm) | Source clear | Job 400 clear | Export losses | Export gains |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 40 | 2 | 0 | 0 |
+| 10 | 40 | 6 | 0 | 4 |
+| 20 | 30 | 10 | 2 | 10 |
+| 40 | 0 | 11 | 2 | 11 |
+| −40 | 0 | 2 | 2 | 2 |
+
+At −40 µm the export retained the same count but neither originally clear command survived. The corner bound applies only to affine transformations. The chosen interior check depends on this synthetic radial model. The experiment supplies no evidence of optical distortion in the service itself.
