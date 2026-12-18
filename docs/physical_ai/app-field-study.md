@@ -229,3 +229,7 @@ Use `python -m scripts.workcell_collision_layer candidate.glb --candidate --save
 ### Static contact replay
 
 Run `python -m scripts.workcell_bore_contacts candidate.glb --candidate` with MuJoCo and the geometry dependencies. The visual mesh supplies axis estimates only. Contact uses the [source-derived bore model](pai-2-compression.md#static-bore-contacts-in-mujoco). The original workcell as its own candidate cleared all 72 queries. Count each axis once regardless of the number of contacting planes.
+
+### Entry depth control
+
+Run `python -m scripts.workcell_bore_entry --candidate candidate.glb` with MuJoCo for the same registered workcell. The [entry sweep](pai-2-compression.md#shallow-entry-and-full-passage) clips triangles to the swept depth. The original file cleared every path. A local 50 µm lateral displacement cleared 0.95 mm but contacted by 0.98 mm. Keep unresolved brackets separate from definite passes.

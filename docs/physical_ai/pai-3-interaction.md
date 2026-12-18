@@ -156,7 +156,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 
 ### Panel transfers
 
-[All four development paths](embodiment.md#panel-transfer-kinematics) passed the prescribed joint constraints. Preserve the knots for inverse dynamics. Neither slot task was evaluated.
+[All four development paths](embodiment.md#panel-transfer-kinematics) passed the prescribed joint constraints. Preserve the knots for inverse dynamics. The development screen excluded both slot tasks.
 
 ### Loaded panel paths
 
@@ -205,3 +205,5 @@ The [second-station hold](embodiment.md#hold-after-early-estimation) separates t
 [Replication at the second station](embodiment.md#two-station-replication) brought the integrated estimator to eight passes across eight development conditions. Both arms met the dwell requirement. Use the paired timing and worst-case errors alongside task success when comparing designs.
 
 [The arm selection](embodiment.md#arm-selection-before-slot-evaluation) retains the 351.90 g forearm and the 400.28 g reference for paired slot trials. Evaluate both at both velocity origins. Count unassessed and failed cases against the assigned total.
+
+[Both reserved paths](embodiment.md#reserved-slot-paths) passed kinematic and sampled load checks for each arm. Preserve all eight assigned replay conditions and the frozen controller. Report tracking and dwell separately from qualification.

@@ -15958,3 +15958,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Arm selection](embodiment.md#arm-selection-before-slot-evaluation) qualified both designs and selected the lighter forearm. The selection file SHA-256 is `7a4abca8cc3e2268bcefaa82fded56a410bb72a34f799ad939d2c48ced781d33`. Next verify this digest and the frozen task manifest before a separate reserved slot IK and sampled load evaluation for both designs. Preserve the development-only entry points and criteria. Record all failures before attempting any closed-loop replay.
 
 [MuJoCo contact queries](pai-2-compression.md#static-bore-contacts-in-mujoco) agreed with all 72 geometric classifications. The offline APP identity control cleared all queries. No new organizer email, login retry, upload, debit or cloud launch. Authenticated replies and APP entitlement remain unverified.
+
+### Reserved slot qualification and chamfer entry — 2026-12-19 KST
+
+[Reserved slot qualification](embodiment.md#reserved-slot-paths) passed 52 knots and eight sampled load cases after selection commit `5c95914`. Freeze the qualification archive at SHA-256 `85c4f6cb014e534827934b29eeec38c1fa75a24aef5f0fc81ae672bec8c7be3c`. Next replay only slot 01 with both designs and both velocity origins under the locked integrated estimator. Preserve failures and keep slot 02 pending for the following cycle. No tuning between slots.
+
+[Chamfer entry](pai-2-compression.md#shallow-entry-and-full-passage) allowed all visual-axis pins through 0.5 mm and none through 1 mm. The offline APP identity control passed all sweeps. No new organizer email, login retry, upload, debit or cloud launch. Authenticated replies and APP access remain unverified.

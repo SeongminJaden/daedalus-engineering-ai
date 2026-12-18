@@ -840,3 +840,5 @@ The [integrated balance trials](embodiment-fixture-integral-v1.json) add four fi
 The [integrated two-station archive](embodiment-fixture-integral-stations-v1.json) adds four second-station continuations. Only the five pairs with two observed dwell confirmations enter the latency comparison. All eight enter the pass count. The first-station rows and interval-wise controls reuse earlier records.
 
 The [design selection record](embodiment-fixture-selection-v1.json) summarizes existing development trials and adds no episodes. Preserve its criteria and design digest with every reserved outcome. Keep reference beam predictions separate from the null fields for task-dependent stress, elastic tool displacement and physical tests.
+
+The [reserved slot qualification](embodiment-fixture-reserved-v1.json) records 52 IK solutions across four paths, with eight sampled load screens. These are planning records. Keep them out of training and count closed-loop episodes separately. Retain both assigned grid origins even if a future replay fails.

@@ -1,0 +1,605 @@
+{
+  "schema": "daedalus.workcell_bore_entry.v1",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "depth_origin": "Upper collision mesh face, positive downwards",
+  "scope": "Continuous rigid sweep with fixed parallel axis. No force or compliance model.",
+  "counts": {
+    "source": [
+      {
+        "depth_mm": 0.5,
+        "clear": 36,
+        "unresolved": 0,
+        "clear_then_blocked": 0
+      },
+      {
+        "depth_mm": 0.75,
+        "clear": 36,
+        "unresolved": 0,
+        "clear_then_blocked": 0
+      },
+      {
+        "depth_mm": 0.9,
+        "clear": 36,
+        "unresolved": 0,
+        "clear_then_blocked": 0
+      },
+      {
+        "depth_mm": 1.0,
+        "clear": 36,
+        "unresolved": 0,
+        "clear_then_blocked": 0
+      }
+    ],
+    "visual": [
+      {
+        "depth_mm": 0.5,
+        "clear": 36,
+        "unresolved": 0,
+        "clear_then_blocked": 36
+      },
+      {
+        "depth_mm": 0.75,
+        "clear": 35,
+        "unresolved": 0,
+        "clear_then_blocked": 35
+      },
+      {
+        "depth_mm": 0.9,
+        "clear": 17,
+        "unresolved": 0,
+        "clear_then_blocked": 17
+      },
+      {
+        "depth_mm": 1.0,
+        "clear": 0,
+        "unresolved": 0,
+        "clear_then_blocked": 0
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "bushing-0-0",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-0-0",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9151060578356005,
+        0.915111660673233
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-0-1",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-0-1",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8610778945495672,
+        0.8610834973871997
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-0-2",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-0-2",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.884458535988188,
+        0.8844641388258205
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-0-3",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-0-3",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9731234415156673,
+        0.9731290443532994
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-0-4",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-0-4",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8904647779297656,
+        0.8904703807673977
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-0-5",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-0-5",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8955353459867874,
+        0.8955409488244195
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-0-6",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-0-6",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9153189656656195,
+        0.9153245685032516
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-0-7",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-0-7",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9751180517126841,
+        0.9751236545503166
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-0-8",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-0-8",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9970587638798634,
+        0.9970643667174954
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-1-0",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-1-0",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9401059193498891,
+        0.9401115221875211
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-1-1",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-1-1",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9112569083823705,
+        0.9112625112200026
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-1-2",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-1-2",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.7995699430247218,
+        0.7995755458623535
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-1-3",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-1-3",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.910920738124446,
+        0.9109263409620785
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-1-4",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-1-4",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8146920017936741,
+        0.8146976046313057
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-1-5",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-1-5",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9627693975716056,
+        0.9627750004092377
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-1-6",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-1-6",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.953362233187363,
+        0.9533678360249951
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-1-7",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-1-7",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8545169716824152,
+        0.8545225745200469
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-1-8",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-1-8",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8682775409067749,
+        0.868283143744407
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-2-0",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-2-0",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9749219523955621,
+        0.9749275552331942
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-2-1",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-2-1",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8479672544905275,
+        0.8479728573281595
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-2-2",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-2-2",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9364136493503561,
+        0.9364192521879886
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-2-3",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-2-3",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9424647139929903,
+        0.9424703168306223
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-2-4",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-2-4",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9152685401269314,
+        0.9152741429645634
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-2-5",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-2-5",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9782668464619069,
+        0.978272449299538
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-2-6",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-2-6",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8865988199636385,
+        0.8866044228012706
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-2-7",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-2-7",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9306371237516937,
+        0.9306427265893258
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-2-8",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-2-8",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8474966161294337,
+        0.8475022189670658
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-3-0",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-3-0",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.7999397303084383,
+        0.79994533314607
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-3-1",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-3-1",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8687481792678686,
+        0.8687537821055011
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-3-2",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-3-2",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.873045555731665,
+        0.873051158569297
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-3-3",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-3-3",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8372210119122205,
+        0.8372266147498526
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-3-4",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-3-4",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8721042790094775,
+        0.8721098818471096
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-3-5",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-3-5",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8963141404176445,
+        0.8963197432552765
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-3-6",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-3-6",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.9330015212324274,
+        0.9330071240700586
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-3-7",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-3-7",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.657168221768075,
+        0.6571738246057071
+      ],
+      "mid_bore_contact": true
+    },
+    {
+      "name": "bushing-3-8",
+      "axis": "source",
+      "depth_bracket_mm": null,
+      "mid_bore_contact": false
+    },
+    {
+      "name": "bushing-3-8",
+      "axis": "visual",
+      "depth_bracket_mm": [
+        0.8763120100711608,
+        0.8763176129087928
+      ],
+      "mid_bore_contact": true
+    }
+  ]
+}

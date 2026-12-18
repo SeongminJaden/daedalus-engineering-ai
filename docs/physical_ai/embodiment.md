@@ -744,7 +744,7 @@ The [task manifest](embodiment-task-family-v1.json) fixes the target frames befo
 
 Each two-second move follows a straight Cartesian segment with quintic progress and shortest-path orientation interpolation. Score the two-second hold against the prescribed final tool position. A dwell requires 13 consecutive observations at 48 Hz within 0.5 mm and at most 1 mm/s. Record transfer orientation and position errors separately. Retain unreachable poses, torque clipping and unsuccessful mass fits in the assigned denominator.
 
-Run `python -S -m projects.manipulator.embodiment_task_family` to regenerate the specification. All eight target poses differ from the prior endpoints. The development screen below measures reachability. The reserved tasks remain unscored.
+Run `python -S -m projects.manipulator.embodiment_task_family` to regenerate the specification. All eight target poses differ from the prior endpoints. The development screen below measures reachability. The [reserved slot screen](#reserved-slot-paths) follows design selection.
 
 ## Panel transfer kinematics
 
@@ -980,3 +980,16 @@ Both arms passed the four integrated development trials, path kinematics, sample
 | Reference beam tip deflection (µm) | 3.472 | 4.773 |
 
 The beam calculation fixes the root and applies a transverse tip force. Path-specific stress, elastic tool displacement and hardware performance remain unmeasured. The [selection record](embodiment-fixture-selection-v1.json) binds the two design hashes, integrated controller and evaluation criteria before any reserved slot run. Reproduce with `python -m projects.manipulator.embodiment_fixture_selection`.
+
+### Reserved slot paths
+
+After verifying the selection committed in `5c95914`, we applied the frozen solver to the two withheld slot transfers. Both arms reached all 13 poses on each path. All four interpolated joint paths met the travel, speed and acceleration limits. We sampled inverse dynamics at 108 sites per path and load, retaining both accelerations at internal knots.
+
+| Slot | Candidate at 0.50 kg | Candidate at 0.55 kg | Reference at 0.50 kg | Reference at 0.55 kg |
+|---|---:|---:|---:|---:|
+| 01 | 4.583 | 4.805 | 4.618 | 4.839 |
+| 02 | 4.463 | 4.677 | 4.499 | 4.712 |
+
+All eight peak torque magnitudes are in N·m and occurred at the shoulder. Both arms qualified for closed-loop replay under the 10 N·m limit. Tracking and dwell remain unassessed. The slot paths share one template, so their results describe two related transfers.
+
+Run `python -m projects.manipulator.embodiment_fixture_reserved` for the [frozen knots and load screens](embodiment-fixture-reserved-v1.json).

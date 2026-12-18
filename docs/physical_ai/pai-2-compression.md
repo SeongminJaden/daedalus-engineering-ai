@@ -11828,3 +11828,16 @@ The largest lateral change in a bounding-box centre was 359.709 µm. Restoring t
 We extracted 128 inward-facing planes from the straight section of the source collision layer. The [MuJoCo model](workcell-bore-v1.xml) places a 19.960 mm cylinder parallel to the bore at mid-depth. Each of 36 placements was queried twice with MuJoCo 3.3.7. The original axes produced zero contacts at all 36 sites. Axes taken from the archived WEB bounding boxes produced contact at every site. All 72 binary results agreed with the projected triangle calculation.
 
 Replay with `python -m scripts.workcell_bore_contacts workcell_glb.low.glb`. The [contact records](workcell-bore-contacts-v1.json) include the local XZ offsets. A separate test on the limiting plane distinguished offsets 1 µm either side of contact. The infinite planes omit chamfers and entry motion. This static test cannot establish insertion forces or jamming.
+
+### Shallow entry and full passage
+
+All 36 commands based on the visual bounding boxes cleared the first 0.5 mm of the entry chamfer. None cleared the full bore. The source fixture axes cleared all 36 paths. We swept a rigid flat-ended 19.960 mm pin down the source collision layer with each axis fixed, measuring depth from its upper face.
+
+| Depth below face (mm) | Source axes clear | Visual axes clear |
+|---|---:|---:|
+| 0.50 | 36 | 36 |
+| 0.75 | 36 | 35 |
+| 0.90 | 36 | 17 |
+| 1.00 | 36 | 0 |
+
+First contact on visual axes occurred between 0.657 and 0.997 mm. The [contact brackets](workcell-bore-entry-v1.json) resolve depth to 0.01 µm numerically. A shallow check would accept every misaligned command in this sample. No force, compliance or self-centring model is included. Reproduce with `python -m scripts.workcell_bore_entry`.
