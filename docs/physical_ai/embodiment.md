@@ -360,3 +360,16 @@ Does extra elbow capacity reduce tool drift when the shoulder cannot support the
 These values use 1.25 ms steps over 100 ms. At 10 N·m the first clipped sample moved from 95 to 87.5 to 86.25 ms on the shorter arm and from 85 to 80 to 77.5 ms on the reference as steps decreased from 5 to 2.5 to 1.25 ms. Each timestamp refers to the start of the control interval. The archive retains the preceding torque sample where available.
 
 Raising the elbow cap to 20 N·m eliminated elbow clipping but increased final displacement at all three step sizes. The displacement is relative to each arm's own starting tool position. This single endpoint cannot determine which actuator to select or whether a lower cap improves tracking over the full trajectory. Run `python -m projects.manipulator.embodiment_saturation` to regenerate the comparison.
+
+## Shared Cartesian position under load
+
+Does the shorter arm still drift less when both tools start at the same position? Each arm solves position-only inverse kinematics from the same seed for (460, 200, 40) mm in the base frame. Initial position residuals were below 0.2 nm numerically. Tool orientation remains free, so the tool-fixed 0.5 kg load centers differ by about 1.13 mm in world coordinates. The controller holds the resulting joint configuration for 100 ms.
+
+| Arm | Shoulder demand at rest | RMS position error | Peak position error | Peak tool speed |
+|---|---:|---:|---:|---:|
+| Shorter | 4.861 N·m | 23.312 mm | 52.032 mm | 1.088 m/s |
+| Reference | 4.883 N·m | 22.272 mm | 49.910 mm | 1.055 m/s |
+
+At a 2 N·m shoulder cap, only the shoulder saturated, on all 40 intervals. RMS includes the initial state and 40 equally spaced samples at 2.5 ms. The reference arm had less position error here, reversing the endpoint ordering found at equal joint angles. At 5 and 1.25 ms steps the respective shorter/reference RMS errors were 24.374/23.302 and 22.781/21.757 mm. Both arms held their initial position at the 10 N·m control setting.
+
+Run `python -m projects.manipulator.embodiment_shared` for the [four simulated paths](embodiment-shared-v1.json). One position and one IK seed cannot establish a preferred design across the workspace. The two comparisons also differ in posture and payload orientation.

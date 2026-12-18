@@ -29,7 +29,7 @@ def point_terms(arm,q,qd,mass,com):
     return mass*(jac.T@jac),jac.T@(-mass*gravity_vector()),jac.T@(mass*acceleration)
 
 
-def hold(arm,limits,dt=.005,steps=20,payload_kg=0.,com=(0.,0.,0.),*,trace_joint=None):
+def hold(arm,limits,dt=.005,steps=20,payload_kg=0.,com=(0.,0.,0.),*,trace_joint=None,initial_q=SEED,path_target=None):
     if trace_joint is not None and not 0<=trace_joint<arm.dof:
         raise ValueError("Invalid traced joint")
     trace = []
@@ -39,7 +39,12 @@ def hold(arm,limits,dt=.005,steps=20,payload_kg=0.,com=(0.,0.,0.),*,trace_joint=
         raise ValueError("Supply six finite positive output torque limits")
     if not math.isfinite(dt) or not 0<dt<=.01 or type(steps)!=int or not 1<=steps<=200:
         raise ValueError("Use a positive step of at most 10 ms and 1 to 200 steps")
-    goal = np.array(SEED)
+    goal = np.asarray(initial_q,dtype=float)
+    if goal.shape!=(6,) or not np.isfinite(goal).all() or not arm.within_limits(goal,tol=0.):
+        raise ValueError("Initial joint positions must be finite and within travel")
+    if path_target is not None and (len(path_target)!=3 or not all(math.isfinite(v) for v in path_target)):
+        raise ValueError("Target requires three finite coordinates")
+    samples = []
     q,qd = goal.copy(),np.zeros(6)
     origin = forward_kinematics(arm,q).tool_position()
     clips = np.zeros(6,dtype=int)
@@ -66,12 +71,19 @@ def hold(arm,limits,dt=.005,steps=20,payload_kg=0.,com=(0.,0.,0.),*,trace_joint=
         qd += qdd*dt
         q += qd*dt
         within = bool(arm.within_limits(q,tol=0.))
+        if path_target is not None:
+            point = forward_kinematics(arm,q).tool_position()
+            samples.append(dict(time_s=(i+1)*dt,tool_position_m=point.tolist(),target_error_m=math.dist(point,path_target),
+                                tool_speed_m_s=float(np.linalg.norm(position_jacobian(arm,q)@qd)),qd_rad_s=qd.tolist(),
+                                clipped_in_previous_step=(request!=applied).tolist()))
         if not within:
             break
     report = dict(output_limits_nm=list(limits),first_step=first,saturated_steps_by_joint=clips.tolist(),
                 peak_abs_applied_nm=peak.tolist(),elapsed_s=(i+1)*dt,within_sampled_joint_limits=within,
                 final_q_rad=q.tolist(),final_qd_rad_s=qd.tolist(),max_final_joint_error_rad=float(max(abs(goal-q))),
                 final_tool_position_error_m=math.dist(origin,forward_kinematics(arm,q).tool_position()))
+    if path_target is not None:
+        report["path"] = samples
     if trace_joint is not None:
         report["joint_trace"] = trace
     return report

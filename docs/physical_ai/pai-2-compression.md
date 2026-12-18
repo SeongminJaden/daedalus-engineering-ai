@@ -11333,3 +11333,20 @@ At the nominal 40 mm baseline, 7,035 squares were clear in the source and 7,797 
 A second check cast a 21 × 21 grid of rays across two nominal squares. At X = 225 mm and Z = 44.75 mm the source was clear in both views. In the export 63 of 441 rays in the positive-Z view were blocked. At X = 45 mm and Z = 52 mm the negative-Z view went from 252 blocked rays to zero. Visibility alone cannot establish whether an image matcher would succeed.
 
 Run `python -m scripts.workcell_stereo_patch workcell_glb.low.glb` using the original job 400 export. Target size and translations are synthetic sensitivity controls.
+
+## Stereo pixel response at the two witnesses
+
+The [pixel study](workcell-web-400-stereo-pixels.json) uses the two previously recorded targets at nominal rig position. Casting through each node separately identifies cable 6 as the only blocker in either witness. Its mask alone reproduced the obstructed view. All other nodes together left the two squares clear.
+
+Assume a uniformly bright square against a dark background and a 0.1 mm pixel footprint at the bench. Integrate each pixel on a 16 × 16 subgrid. Count a pixel when at least half of it is bright, including exact ties. A five-pixel-wide square can therefore light more than 25 pixels when edges bisect pixels. Shift the two aligned sampling grids together by 0, ¼, ½ and ¾ pixel on each axis. Both views must meet the illustrative count threshold.
+
+| Center X, Z (mm) | Minimum bright pixels per view | Source passing phases | Export passing phases |
+|---|---:|---:|---:|
+| 225, 44.75 | 20 | 16/16 | 16/16 |
+| 225, 44.75 | 24 | 16/16 | 10/16 |
+| 45, 52 | 20 | 0/16 | 16/16 |
+| 45, 52 | 24 | 0/16 | 16/16 |
+
+At the first target the exported positive-Z view retained 86.14% of the area. At the second target the source negative-Z view retained 45% and the export was clear. The count decisions were unchanged at 8 and 32 subsamples per axis. Full visibility loss need not imply detection failure. These synthetic brightness decisions omit lens blur, noise, actual texture and correspondence matching.
+
+Run `python -m scripts.workcell_stereo_pixels workcell_glb.low.glb --samples 16` with the original job 400 export. The two witnesses were selected for changes in visibility and cannot estimate a failure rate.

@@ -1,0 +1,264 @@
+{
+  "sha256": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "pixel_pitch_mm": 0.1,
+  "subsamples_per_axis": 16,
+  "phase_fractions": [
+    0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "rows": [
+    {
+      "model": "source",
+      "witness": "persistent_loss",
+      "xz_mm": [
+        225.0,
+        44.75
+      ],
+      "views": [
+        {
+          "camera_z_m": 0.0515,
+          "blockers": [],
+          "visible_fraction": 1.0,
+          "bright_pixels": [
+            25,
+            25,
+            30,
+            25,
+            25,
+            25,
+            28,
+            25,
+            30,
+            28,
+            32,
+            28,
+            25,
+            25,
+            28,
+            25
+          ]
+        },
+        {
+          "camera_z_m": 0.0915,
+          "blockers": [],
+          "visible_fraction": 1.0,
+          "bright_pixels": [
+            25,
+            25,
+            30,
+            25,
+            25,
+            25,
+            28,
+            25,
+            30,
+            28,
+            32,
+            28,
+            25,
+            25,
+            28,
+            25
+          ]
+        }
+      ],
+      "phases_passing": {
+        "16": 16,
+        "20": 16,
+        "24": 16
+      }
+    },
+    {
+      "model": "source",
+      "witness": "persistent_gain",
+      "xz_mm": [
+        45.0,
+        52.0
+      ],
+      "views": [
+        {
+          "camera_z_m": 0.0515,
+          "blockers": [
+            "cable-6"
+          ],
+          "visible_fraction": 0.45,
+          "bright_pixels": [
+            10,
+            10,
+            15,
+            15,
+            10,
+            10,
+            14,
+            14,
+            12,
+            12,
+            14,
+            14,
+            10,
+            10,
+            14,
+            14
+          ]
+        },
+        {
+          "camera_z_m": 0.0915,
+          "blockers": [],
+          "visible_fraction": 1.0,
+          "bright_pixels": [
+            25,
+            25,
+            30,
+            25,
+            25,
+            25,
+            28,
+            25,
+            30,
+            28,
+            32,
+            28,
+            25,
+            25,
+            28,
+            25
+          ]
+        }
+      ],
+      "phases_passing": {
+        "16": 0,
+        "20": 0,
+        "24": 0
+      }
+    },
+    {
+      "model": "export",
+      "witness": "persistent_loss",
+      "xz_mm": [
+        225.0,
+        44.75
+      ],
+      "views": [
+        {
+          "camera_z_m": 0.0515,
+          "blockers": [],
+          "visible_fraction": 1.0,
+          "bright_pixels": [
+            25,
+            25,
+            30,
+            25,
+            25,
+            25,
+            28,
+            25,
+            30,
+            28,
+            32,
+            28,
+            25,
+            25,
+            28,
+            25
+          ]
+        },
+        {
+          "camera_z_m": 0.0915,
+          "blockers": [
+            "cable-6"
+          ],
+          "visible_fraction": 0.86140625,
+          "bright_pixels": [
+            20,
+            25,
+            25,
+            20,
+            20,
+            24,
+            24,
+            20,
+            24,
+            26,
+            26,
+            24,
+            20,
+            24,
+            24,
+            20
+          ]
+        }
+      ],
+      "phases_passing": {
+        "16": 16,
+        "20": 16,
+        "24": 10
+      }
+    },
+    {
+      "model": "export",
+      "witness": "persistent_gain",
+      "xz_mm": [
+        45.0,
+        52.0
+      ],
+      "views": [
+        {
+          "camera_z_m": 0.0515,
+          "blockers": [],
+          "visible_fraction": 1.0,
+          "bright_pixels": [
+            25,
+            25,
+            30,
+            25,
+            25,
+            25,
+            28,
+            25,
+            30,
+            28,
+            32,
+            28,
+            25,
+            25,
+            28,
+            25
+          ]
+        },
+        {
+          "camera_z_m": 0.0915,
+          "blockers": [],
+          "visible_fraction": 1.0,
+          "bright_pixels": [
+            25,
+            25,
+            30,
+            25,
+            25,
+            25,
+            28,
+            25,
+            30,
+            28,
+            32,
+            28,
+            25,
+            25,
+            28,
+            25
+          ]
+        }
+      ],
+      "phases_passing": {
+        "16": 16,
+        "20": 16,
+        "24": 16
+      }
+    }
+  ]
+}

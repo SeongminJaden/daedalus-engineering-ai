@@ -75,3 +75,5 @@ The [shoulder saturation experiment](embodiment.md#shoulder-torque-saturation) c
 The [offset point payload](embodiment.md#offset-point-payload) adds a matched load to the controller and plant. Under a restricted shoulder limit, clipping also occurred at joint 3. Retain per-joint saturation histories in subsequent attribution experiments.
 
 The [elbow limit sweep](embodiment.md#elbow-saturation-under-a-restricted-shoulder) isolates secondary saturation at a fixed shoulder limit. The first clipped sample depends on the integration step. The 20 N·m control avoids elbow saturation throughout the tested interval.
+
+The [shared Cartesian hold](embodiment.md#shared-cartesian-position-under-load) matches starting position across designs. It records instantaneous tool speed, position error and per-joint saturation. Orientation and load center remain unmatched.

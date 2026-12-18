@@ -15658,3 +15658,11 @@ WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports
 WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. [Job 400 stereo squares](pai-2-compression.md#finite-stereo-inspection-targets) had nine persistent losses and 161 persistent gains across seven rig poses. No upload, charge or additional report. Next, separate local cable geometry from the rest of the assembly at the two recorded witnesses and evaluate whether a realistic imaging criterion changes the inspection outcome.
 
 86 focused tests passed. Both archives reproduced exactly. Site build check passed.
+
+### Position-matched loaded hold and stereo pixel response
+
+2026-12-18 KST. [Independent IK](embodiment.md#shared-cartesian-position-under-load) reversed the drift ordering at one shared position. With the shoulder clipped at 2 N·m, sampled RMS errors were 23.312 mm for the shorter arm and 22.272 mm for the reference. The ordering persisted at 5 and 1.25 ms steps. Orientation remained free. Next, match tool orientation as well as position and check payload center agreement before comparing drift at multiple targets. Preserve failed solves.
+
+WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. [Pixel integration](pai-2-compression.md#stereo-pixel-response-at-the-two-witnesses) isolated cable 6 in job 400. At the first target the export passed all 16 phases at a 20-pixel threshold but only 10 at 24 pixels. At the second target the export passed all phases and the source none. No upload, charge or report. Next, check whether this is a systematic effect by evaluating the preset threshold on all targets without selecting on observed changes. Avoid a new report without evidence of a distinct mechanism.
+
+89 focused tests passed. Both archives reproduced exactly. Site build check passed.
