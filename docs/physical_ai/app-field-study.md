@@ -124,9 +124,11 @@ The [first-hit control](pai-2-compression.md#cable-classes-from-spatial-first-hi
 
 ## Matched source files
 
-The [input index](beta-input-index-v1.json) joins 18 workcell files and nine surface files to 21 WEB jobs by SHA-256. Two fixtures match. Start with `louver-8.glb` (350) for geometry and `surface-128-512.glb` (388) for surface displacement. Record build and preset differences before attributing any effect to the platform. Neither match is an APP result.
+The [input index](beta-input-index-v1.json) joins 18 workcell files and nine surface files to 23 WEB jobs by SHA-256. Two fixtures match. Start with `louver-8.glb` (350) for geometry and `surface-128-512.glb` (388) for surface displacement. Record build and preset differences before attributing any effect to the platform. Neither match is an APP result.
 
-Run `python scripts/beta_input_index.py` to verify the workcell archive and join the published surface manifest. Supply `--stress-dir artifacts/beta/app_workcell_stress` to verify the nine regenerated files as well. Jobs 339 and 396 are outside this extraction. Absence from the index cannot establish novelty.
+Run `python scripts/beta_input_index.py` to verify the workcell archive and join the published surface manifest. Supply `--stress-dir artifacts/beta/app_workcell_stress` to verify the nine regenerated files as well. The keyed hub comes from the frozen assembly archive. The material-sphere digest was checked against a fresh build and the original job input.
+
+Run `python scripts/beta_input_index.py --lookup candidate.glb` before considering a new upload. The check reads one local file. Renaming the workcell still returns job 400, and the cable returns both 617 and 619. A byte change can defeat exact matching without changing geometry. Review the task and failure mechanism against the current service history even when the command reports no exact match.
 
 ### Paired height measurements
 

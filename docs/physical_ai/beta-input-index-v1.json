@@ -2,6 +2,7 @@
   "schema": "daedalus.beta_input_index.v1",
   "app_fixture_count": 27,
   "web_jobs": [
+    339,
     346,
     348,
     350,
@@ -10,6 +11,7 @@
     388,
     390,
     392,
+    396,
     398,
     400,
     402,
@@ -24,7 +26,7 @@
     617,
     619
   ],
-  "web_distinct_inputs": 20,
+  "web_distinct_inputs": 22,
   "repeated_inputs": [
     [
       617,

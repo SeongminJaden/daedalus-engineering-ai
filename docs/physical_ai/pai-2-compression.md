@@ -11636,7 +11636,7 @@ The plot converts the input’s normalized linear vertex colors to sRGB for disp
 
 ### Source identity across platforms
 
-The [matched source audit](app-field-study.md#matched-source-files) covers 20 distinct inputs across 21 WEB jobs. Keep 617 and 619 together as two observations of the same cable geometry. Use the archived WEB results for comparisons with future APP runs.
+The [matched source audit](app-field-study.md#matched-source-files) covers 22 distinct inputs across 23 WEB jobs. Keep 617 and 619 together as two observations of the same cable geometry. Use the archived WEB results for comparisons with future APP runs.
 
 ### Signed displacement on the archived height field
 

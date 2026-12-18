@@ -806,3 +806,5 @@ The [reverse replay](embodiment-reverse-replay-v1.json) retains the failed basel
 The [reverse mass intervention](embodiment-reverse-swap-v1.json) adds two diagnostic holds to the baseline branch. Keep the archived baseline as a reference only. Exclude the known payload and cross-arm fitted mass from autonomous policy inputs. Both depend on information outside the baseline’s eligible measurements.
 
 The [fixture manifest](embodiment-task-family-v1.json) contains four synthetic task definitions and no episodes. Group the two station translations of each template in the same split. Pair designs by task ID, task digest and velocity grid origin. A station shift is a related observation within the fixture family. Keep both staggered slots reserved until the controller and design comparison are fixed.
+
+The [panel IK archive](embodiment-fixture-ik-v1.json) records 52 joint solutions for 26 prescribed poses across two arms. Retain these as four design–task paths with shared Cartesian references. Velocity-grid interventions enter during estimation and do not create additional IK samples.

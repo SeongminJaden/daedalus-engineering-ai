@@ -15856,3 +15856,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Four fixture-defined tasks](embodiment.md#fixture-defined-cartesian-tasks) were frozen before IK. Next validate the file digest and both design identifiers, solve the 13 knots of each development transfer with both frozen arms and retain failed knots. Leave the staggered slots untouched. Keep the original transfer scoring separate.
 
 [The job 388 replay](pai-2-compression.md#height-and-checker-labels-at-the-same-sites) separated geometric agreement from checker recovery. Prior height records reproduced byte for byte. Fifteen tests passed. No new organizer mail, authenticated retry, submission, debit or cloud action. APP eligibility and authenticated replies remain unverified.
+
+### Panel IK and source preflight — 2026-12-18 KST
+
+[All 52 development knots](embodiment.md#panel-transfer-kinematics) solved and the four interpolated joint paths passed. Next verify the frozen paths under 0.50 and 0.55 kg loads at eight subdivisions per segment with both knot accelerations. Measure the independent Cartesian interpolation errors before replay. Keep reserved slots outside development.
+
+[Local source lookup](app-field-study.md#matched-source-files) now covers 23 WEB jobs through 619. Matched all 22 distinct digests to archived source bytes, including the hub and material spheres. The 27 APP fixtures still share two exact inputs. Thirteen distinct focused tests passed. No new organizer email. No login retry, upload, debit or cloud provisioning. Authenticated replies and APP approval remain unverified.

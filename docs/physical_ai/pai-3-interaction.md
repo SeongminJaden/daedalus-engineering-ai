@@ -153,3 +153,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 ### Independent target specification
 
 [Fixture coordinates](embodiment.md#fixture-defined-cartesian-tasks) determine the tool frames for both arms. Start with the two panel-row transfers. Preserve the original target and record the failing knot if a design cannot reach it. The reserved slot family must remain outside model selection.
+
+### Panel transfers
+
+[All four development paths](embodiment.md#panel-transfer-kinematics) passed the prescribed joint constraints. Preserve the knots for inverse dynamics. Neither slot task was evaluated.

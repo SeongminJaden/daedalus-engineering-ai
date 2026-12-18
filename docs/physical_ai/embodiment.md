@@ -744,4 +744,19 @@ The [task manifest](embodiment-task-family-v1.json) fixes the target frames befo
 
 Each two-second move follows a straight Cartesian segment with quintic progress and shortest-path orientation interpolation. Score the two-second hold against the prescribed final tool position. A dwell requires 13 consecutive observations at 48 Hz within 0.5 mm and at most 1 mm/s. Record transfer orientation and position errors separately. Retain unreachable poses, torque clipping and unsuccessful mass fits in the assigned denominator.
 
-Run `python -S -m projects.manipulator.embodiment_task_family` to regenerate the specification. All eight target poses differ from the prior endpoints. Reachability and performance remain unmeasured.
+Run `python -S -m projects.manipulator.embodiment_task_family` to regenerate the specification. All eight target poses differ from the prior endpoints. The development screen below measures reachability. The reserved tasks remain unscored.
+
+## Panel transfer kinematics
+
+Both arms reached all 13 tool poses on each panel transfer. The solver started from the same joint angles for each arm and task and then used the last successful solution. Position and orientation tolerances at the knots were 10⁻⁷ m and 10⁻⁷ rad. All four interpolated paths stayed within joint travel limits.
+
+| Panel row | Design | Peak speed (rad/s) | Peak absolute acceleration (rad/s²) |
+|---|---|---:|---:|
+| 01 | Candidate | 0.560 | 1.217 |
+| 01 | Baseline | 0.588 | 1.293 |
+| 02 | Candidate | 0.539 | 1.139 |
+| 02 | Baseline | 0.560 | 1.195 |
+
+The extrema cover each joint cubic, including both one-sided accelerations at internal knots. Limits were 2 rad/s and 8 rad/s². Cartesian accuracy between knots, loaded torques and closed-loop tracking remain open.
+
+Run `python -m projects.manipulator.embodiment_fixture_ik` to reproduce the [development archive](embodiment-fixture-ik-v1.json).
