@@ -12325,3 +12325,9 @@ The edge rule matched geometric selection on all four export trays. The smallest
 Run `python -m scripts.workcell_edge_margin WEB_400.glb` for the [endpoint perturbation study](workcell-edge-margin-v1.json). Rotate the corrected edge toward the nearest angular bisector of the two diagonal estimates by moving the endpoints in opposite directions perpendicular to the edge. Each endpoint must move half the edge length times the absolute tangent of the required rotation. Test 99% and 101% of that distance and compare with a common translation.
 
 Tray 3 had the smallest threshold, 0.733 µm per endpoint. The opposing offsets crossed the decision boundary while the common offsets preserved the choice. Under a 5 µm translation bound all 20 targets still cleared after the switch. The smallest gap on tray 3 fell from 2.092 to 0.260 µm. A count alone misses this loss of margin. The perturbation acts after calibration and holds the observed diagonal markers fixed.
+
+### Two opposite edge observations
+
+Run `python -m scripts.workcell_edge_pair WEB_400.glb` for the [paired edge study](workcell-edge-pair-v1.json). Compare the disturbed edge alone with the circular mean of the rotations measured at the minimum and maximum Z edges. Offset the two endpoints of one corrected edge in opposite perpendicular directions. Keep all diagonal observations fixed. Score the five affected tray targets over both translation paths through 5 µm.
+
+On tray 3, signed offsets of −1 and −2 µm per endpoint on the minimum Z edge reduced the single-edge minimum gap to 0.260 µm. Averaging preserved 2.092 µm. At −5 µm on either edge, both rules gave 0.260 µm. Only two of the 56 paired conditions changed the choice. These conditions share one export and assume the opposite edge remains undisturbed.

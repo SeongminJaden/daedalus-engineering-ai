@@ -289,3 +289,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [Both arms at half a velocity step](embodiment.md#comparing-both-arms-at-a-half-step-origin) confirmed dwell under both update rules. Averaging reduced final position error on both arms. The modeled bending differences were below 0.4 nm.
 
 [Sampling phase](embodiment.md#sampling-resolution-of-modeled-peaks) affected the observed maximum on one candidate trace. The largest 48 Hz shortfall relative to the 192 Hz samples was 26.171 nm during transfer and 0.167 nm during hold. Preserve sample times with reported peaks.
+
+[State-matched torque changes](embodiment.md#loads-across-torque-changes) produced the largest modeled transfer response at 0.5104 s. The equivalent static tool displacement vector changed by 162.739 nm. A time-dependent elastic response has yet to be evaluated.

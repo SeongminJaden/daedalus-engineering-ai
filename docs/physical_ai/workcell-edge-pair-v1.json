@@ -1,0 +1,965 @@
+{
+  "schema": "daedalus.workcell_edge_pair.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "observations": {
+    "0": [
+      {
+        "edge_turn_urad": 8.549023828007726,
+        "signed_errors_urad": [
+          -33.465319626987515,
+          -316.21914274892737
+        ],
+        "choice": 0,
+        "length_um": 240029.45244585437,
+        "association_um": [
+          21.44350648953321,
+          14.756882575378889
+        ]
+      },
+      {
+        "edge_turn_urad": -5.3718952186801445,
+        "signed_errors_urad": [
+          -19.544400580299644,
+          -302.2982237022395
+        ],
+        "choice": 0,
+        "length_um": 240029.0402889434,
+        "association_um": [
+          20.94636391363494,
+          14.02468445204013
+        ]
+      }
+    ],
+    "1": [
+      {
+        "edge_turn_urad": -18.614605012558346,
+        "signed_errors_urad": [
+          224.08365446961355,
+          170.81205396616494
+        ],
+        "choice": 1,
+        "length_um": 240022.80827110753,
+        "association_um": [
+          26.404386714240648,
+          13.906799579085869
+        ]
+      },
+      {
+        "edge_turn_urad": 15.626681321616132,
+        "signed_errors_urad": [
+          189.84236813543907,
+          136.5707676319904
+        ],
+        "choice": 1,
+        "length_um": 240023.56647493478,
+        "association_um": [
+          26.002265831864403,
+          13.127271809810216
+        ]
+      }
+    ],
+    "2": [
+      {
+        "edge_turn_urad": 20.242844461223928,
+        "signed_errors_urad": [
+          -40.28368472874016,
+          345.01527863970784
+        ],
+        "choice": 0,
+        "length_um": 240020.93016115704,
+        "association_um": [
+          31.766158290060233,
+          15.628924347895783
+        ]
+      },
+      {
+        "edge_turn_urad": -17.21721609955677,
+        "signed_errors_urad": [
+          -2.8236241679594682,
+          382.4753392004885
+        ],
+        "choice": 0,
+        "length_um": 240021.21896318102,
+        "association_um": [
+          31.43270594691042,
+          14.939526997466311
+        ]
+      }
+    ],
+    "3": [
+      {
+        "edge_turn_urad": -6.984101296363711,
+        "signed_errors_urad": [
+          148.2095867659632,
+          -160.4215331456845
+        ],
+        "choice": 0,
+        "length_um": 240027.8758767155,
+        "association_um": [
+          37.358230464503436,
+          19.248609218549415
+        ]
+      },
+      {
+        "edge_turn_urad": 5.495310233555332,
+        "signed_errors_urad": [
+          135.73017523604412,
+          -172.90094467560357
+        ],
+        "choice": 0,
+        "length_um": 240028.75889876566,
+        "association_um": [
+          37.075107202471145,
+          18.693184519610366
+        ]
+      }
+    ]
+  },
+  "rows": [
+    {
+      "tray": "0",
+      "edge": 0,
+      "endpoint_um": 0.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 0,
+      "endpoint_um": -1.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 0,
+      "endpoint_um": 1.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 0,
+      "endpoint_um": -2.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 0,
+      "endpoint_um": 2.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 0,
+      "endpoint_um": -5.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 0,
+      "endpoint_um": 5.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 1,
+      "endpoint_um": 0.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 1,
+      "endpoint_um": -1.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 1,
+      "endpoint_um": 1.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 1,
+      "endpoint_um": -2.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 1,
+      "endpoint_um": 2.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 1,
+      "endpoint_um": -5.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "0",
+      "edge": 1,
+      "endpoint_um": 5.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.231477709823997,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 0,
+      "endpoint_um": 0.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 0,
+      "endpoint_um": -1.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 0,
+      "endpoint_um": 1.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 0,
+      "endpoint_um": -2.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 0,
+      "endpoint_um": 2.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 0,
+      "endpoint_um": -5.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 0,
+      "endpoint_um": 5.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 1,
+      "endpoint_um": 0.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 1,
+      "endpoint_um": -1.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 1,
+      "endpoint_um": 1.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 1,
+      "endpoint_um": -2.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 1,
+      "endpoint_um": 2.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 1,
+      "endpoint_um": -5.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "1",
+      "edge": 1,
+      "endpoint_um": 5.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 1.3247216648634872,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 0,
+      "endpoint_um": 0.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 0,
+      "endpoint_um": -1.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 0,
+      "endpoint_um": 1.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 0,
+      "endpoint_um": -2.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 0,
+      "endpoint_um": 2.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 0,
+      "endpoint_um": -5.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 0,
+      "endpoint_um": 5.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 1,
+      "endpoint_um": 0.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 1,
+      "endpoint_um": -1.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 1,
+      "endpoint_um": 1.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 1,
+      "endpoint_um": -2.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 1,
+      "endpoint_um": 2.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 1,
+      "endpoint_um": -5.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "2",
+      "edge": 1,
+      "endpoint_um": 5.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 10.572615310682712,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 0,
+      "endpoint_um": 0.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 0,
+      "endpoint_um": -1.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 0.2599472465906496,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 0,
+      "endpoint_um": 1.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 0,
+      "endpoint_um": -2.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 0.2599472465906496,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 0,
+      "endpoint_um": 2.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 0,
+      "endpoint_um": -5.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 0.2599472465906496,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 0.2599472465906496,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 0,
+      "endpoint_um": 5.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 1,
+      "endpoint_um": 0.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 1,
+      "endpoint_um": -1.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 1,
+      "endpoint_um": 1.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 1,
+      "endpoint_um": -2.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 1,
+      "endpoint_um": 2.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 1,
+      "endpoint_um": -5.0,
+      "single": {
+        "choice": 1,
+        "minimum_um": 0.2599472465906496,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 1,
+        "minimum_um": 0.2599472465906496,
+        "clear": 5
+      }
+    },
+    {
+      "tray": "3",
+      "edge": 1,
+      "endpoint_um": 5.0,
+      "single": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      },
+      "paired": {
+        "choice": 0,
+        "minimum_um": 2.092352749505105,
+        "clear": 5
+      }
+    }
+  ],
+  "scope": "Opposing perpendicular offsets after correction on one top edge, minimum Z (0) or maximum Z (1). Compare that edge alone against the circular mean. Each score covers five targets on the affected tray over both translation paths through 5 um."
+}

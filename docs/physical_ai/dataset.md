@@ -924,3 +924,5 @@ The [half-step replay](embodiment-fixture-tracked-half-v1.json) stores two trace
 The [baseline half-step record](embodiment-fixture-tracked-baseline-v1.json) joins its two replays to the frozen candidate archive by digest. Compare replacement minus averaging within each arm before subtracting the baseline effect from the candidate effect.
 
 The [sampling comparison](embodiment-fixture-peak-sampling-v1.json) reuses one 768-state trajectory. Sampling phase is the global plant tick modulo the stride. Keep the earliest tied peak and its original tick. These subsets add no independent episodes.
+
+The [torque switch archive](embodiment-fixture-switch-load-v1.json) retains the two applied torque vectors at one shared position and velocity for each maximum change. Associate each switch with its new command time. The first command has no preceding sample and is excluded.

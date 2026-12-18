@@ -16210,3 +16210,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Peak sampling](embodiment.md#sampling-resolution-of-modeled-peaks) found different optimal phases for transfer and hold at 48 Hz. Next measure one-sided acceleration and structural response immediately before and after each 96 Hz torque change on the archived candidate trace. Keep the state fixed across each switch and verify the right-hand samples against the archive.
 
 [Edge sensitivity](pai-2-compression.md#sensitivity-to-edge-endpoint-error) found a 0.733 µm endpoint threshold on tray 3. Next test whether averaging orientations from the two opposite tray edges protects the minimum gap against a single perturbed edge. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Torque switch response and two-edge observations — 2026-12-19 KST
+
+[The 383 torque changes](embodiment.md#loads-across-torque-changes) reproduced the archived right-hand states. Next estimate the candidate forearm's first bending frequencies in both planes using a uniform cantilever with a documented distal mass assumption. Check against the unloaded analytical solution and distinguish sensitivity from measured resonance.
+
+[Two-edge averaging](pai-2-compression.md#two-opposite-edge-observations) preserved tray 3 clearance for a single disturbed edge at −2 µm, but failed to preserve the margin at −5 µm. Next compare correlated and opposing errors across both edges under the same endpoint budget. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

@@ -25,7 +25,7 @@ def choose(nominal, observed, edge, measured):
                 choice=int(np.abs(errors).argmin()))
 
 
-def select(source, visual, *, selector=choose):
+def select(source, visual, *, selector=choose, opposite=False):
     design = load(source)
     points = np.vstack([m.vertices for m in load(visual).dump()])
     keys = sorted(ROSTER)
@@ -37,7 +37,7 @@ def select(source, visual, *, selector=choose):
     decisions = {}
     for g in np.unique(groups):
         lo,hi = design.geometry[f"bin-{g}"].bounds
-        edge = np.array([[x,hi[1],lo[2]] for x in (lo[0],hi[0])])
+        edge = np.array([[x,hi[1],hi[2] if opposite else lo[2]] for x in (lo[0],hi[0])])
         nearest = np.array([points[np.linalg.norm(points-p,axis=1).argmin()] for p in edge])
         distances = np.linalg.norm(nearest-edge,axis=1)
         if distances.max() > .001:

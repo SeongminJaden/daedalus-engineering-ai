@@ -1465,3 +1465,16 @@ Run `python -m projects.manipulator.embodiment_fixture_peak_sampling` for the [s
 | 48 Hz | 2309.349 / 26.171 | 16.229 / 0.167 |
 
 Each pair reports absolute root stress and tool displacement from forearm bending. At 48 Hz, phase 2 captured the transfer peaks and phase 0 captured the hold peaks. The 192 Hz trace provides a sampled reference. Continuous-time peaks and physical loads remain unknown.
+
+### Loads across torque changes
+
+Run `python -m projects.manipulator.embodiment_fixture_switch_load` to compare [both sides of each torque change](embodiment-fixture-switch-load-v1.json). For the candidate row 02 blend at zero velocity origin, hold the simulated position and velocity fixed and recompute acceleration with the preceding and new applied torques. The new torque reproduced all 383 archived switch responses. The 2 s transition belongs to the hold.
+
+| Largest absolute change | Transfer at 0.5104 s | Hold at 2.0000 s |
+| --- | ---: | ---: |
+| Joint acceleration (rad/s²) | 5.289 | 0.1065 |
+| Maximum absolute root stress (Pa) | 14638.13 | 51.71 |
+| Tool displacement magnitude (nm) | 162.318 | 0.095 |
+| Norm of the tool displacement vector difference (nm) | 162.739 | 0.715 |
+
+The model computes a separate static equilibrium for each applied load. The difference between equilibria does not measure how rapidly a flexible link moves or whether it vibrates.
