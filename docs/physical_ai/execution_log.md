@@ -15892,3 +15892,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Correcting the initial payload](embodiment.md#known-payload-diagnostic) reduced second-station transfer RMS from about 19 mm to 0.550 and 0.640 mm. Next define a separate causal variant using the first 48 eligible completed intervals at zero velocity phase. Verify observation timing and prior applied torques before updating the model once during motion. Keep original policy outcomes frozen. Use no true mass as a policy input.
 
 [Local translation search](pai-2-compression.md#translation-based-mesh-reuse) reduced stored bytes by 78.23% with 147 placements and 14 meshes. The archived WEB label check still reproduced byte for byte. Nineteen focused tests passed. No new organizer mail, login retry, service run, debit or cloud action. Authenticated replies and APP approval remain unverified.
+
+### Early payload update and unloaded trays — 2026-12-18 KST
+
+[The causal transfer](embodiment.md#one-payload-update-during-transfer) reduced position RMS to 8.232 and 8.293 mm. Next supply the known mass only at the same tick 49 on the two row-02 arms. Verify the pre-update evidence digest against the causal trial and compare with the initial oracle. Keep diagnostic data separate from adaptation.
+
+[Unloaded floor checks](pai-2-compression.md#tray-visibility-after-unloading) found five high samples on four seats in tray 3 of the archived WEB return. The shared-mesh control passed all 3,456 rays. Eighteen focused tests passed. No new organizer email, login retry, upload, debit or cloud activation. APP approval and authenticated replies remain unverified.

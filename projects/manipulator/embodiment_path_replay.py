@@ -34,7 +34,13 @@ def rk4_step(q, v, h, initial_acceleration, acceleration):
     return q + h*(v + 2*v2 + 2*v3 + v4)/6, v + h*(k1 + 2*k2 + 2*k3 + k4)/6
 
 
-def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None, actual_payload_kg=.5, terminal_hold_updates=0, hold_model_payload_kg=None, hold_mass_estimator=None, initial_model_payload_kg=.5):
+def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None, actual_payload_kg=.5, terminal_hold_updates=0, hold_model_payload_kg=None, hold_mass_estimator=None, initial_model_payload_kg=.5, early_payload_update=None):
+    if early_payload_update is not None:
+        intervals, early_estimator = early_payload_update
+        if (type(intervals) is not int or intervals < 1 or not callable(early_estimator)
+                or observation_delay_updates != 1 or plant_substeps is None
+                or hold_mass_estimator is not None or hold_model_payload_kg is not None):
+            raise ValueError("Early estimation requires a single delayed, traced update after positive intervals")
     if type(terminal_hold_updates) is not int or terminal_hold_updates < 0:
         raise ValueError("Terminal hold updates must be a nonnegative integer")
     if hold_mass_estimator is not None and (not callable(hold_mass_estimator) or not terminal_hold_updates
@@ -92,6 +98,15 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
     plant_dt = dt/count
     plant_steps = 0
     for i in range(steps):
+        if early_payload_update is not None and i == intervals+1:
+            # Delayed boundary state at t=0 has no preceding applied command.
+            evidence = [dict(start_s=0.,end_s=0.,q_rad=positions[0].tolist(),
+                             qd_rad_s=np.zeros(arm.dof).tolist(),applied_nm=None)]
+            fields = ("start_s","end_s","q_rad","qd_rad_s","applied_nm")
+            evidence.extend({k:r[k] for k in fields} for r in trace[:-1])
+            controller_payload = early_estimator(evidence)
+            if not np.isfinite(controller_payload) or controller_payload < 0:
+                raise ValueError("Invalid early payload estimate")
         if hold_model_payload_kg is not None and i == steps-terminal_hold_updates:
             controller_payload = hold_model_payload_kg
         if hold_mass_estimator is not None and i == steps-terminal_hold_updates:
@@ -140,7 +155,7 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
         if plant_substeps is not None:
             trace.append(dict(update=i, start_s=i*dt, end_s=plant_steps*plant_dt,
                               applied_nm=applied.tolist(), plant_steps=substep+1, q_rad=q.tolist()))
-            if terminal_hold_updates:
+            if terminal_hold_updates or early_payload_update is not None:
                 trace[-1]["qd_rad_s"] = v.tolist()
                 trace[-1]["clipped"] = clipped.tolist()
             if observation_delay_updates:

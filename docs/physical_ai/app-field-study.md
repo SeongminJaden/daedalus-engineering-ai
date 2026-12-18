@@ -185,3 +185,7 @@ Run `python -m scripts.workcell_instances --output instances.glb` to generate th
 ### Storage control for repeated assemblies
 
 Use `python -m scripts.workcell_reuse --output local.glb` to reproduce the [shared assembly](pai-2-compression.md#translation-based-mesh-reuse). When comparing a service export, record stored and expanded triangle counts separately. A loader that selects the mesh identifier instead of the node identifier may silently collapse independent placements. The local control retains two colour groups for the eight jackets and all 48 pin placements. It was produced offline and has no service job ID.
+
+### Unloaded seat control
+
+For the original workcell, run `python -m scripts.workcell_empty_tray candidate.glb` after checking the placement roster. Loss of a required bushing node stops the comparison. Keep the [floor witnesses](pai-2-compression.md#tray-visibility-after-unloading) separate from loaded camera measurements. Compare node identity and height independently. Excluding a placement is a rendering operation and does not simulate grasping.

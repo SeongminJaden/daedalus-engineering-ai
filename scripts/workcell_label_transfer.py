@@ -29,11 +29,13 @@ def sites():
             yield f"bushing-{i}-{j}", x + (j%3-1)*.07 + .014, -.62 - (j//3-1)*.07
 
 
-def sample(scene):
+def sample(scene, *, points=None, offsets=None, omit=()):
     # Cull only in projection. Keep every potential occluder regardless of height.
-    points = list(sites())
+    points = list(sites() if points is None else points)
     xy = np.asarray([p[1:] for p in points])
-    offsets = .001*np.array(list(product((-1, 0, 1), repeat=2)))
+    if offsets is None:
+        offsets = .001*np.array(list(product((-1, 0, 1), repeat=2)))
+    extent = np.max(np.abs(offsets), axis=0) + 1e-9
     depths = np.full((len(points), len(offsets)), -np.inf)
     owners = np.full(depths.shape, "", dtype=object)
     references = Counter(scene.graph[node][1] for node in scene.graph.nodes_geometry)
@@ -41,9 +43,11 @@ def sample(scene):
         name = mesh.metadata.get("name", "")
         if references[name] > 1:
             name = mesh.metadata.get("node", "")
+        if mesh.metadata.get("node", name) in omit:
+            continue
         triangles = mesh.triangles
-        lo = triangles.min(axis=1)[:, [0, 2]] - .001000001
-        hi = triangles.max(axis=1)[:, [0, 2]] + .001000001
+        lo = triangles.min(axis=1)[:, [0, 2]] - extent
+        hi = triangles.max(axis=1)[:, [0, 2]] + extent
         possible = ((xy >= lo.min(axis=0)) & (xy <= hi.max(axis=0))).all(axis=1)
         for i in np.flatnonzero(possible):
             keep = ((xy[i] >= lo) & (xy[i] <= hi)).all(axis=1)

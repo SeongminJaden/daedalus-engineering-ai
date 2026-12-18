@@ -177,3 +177,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 ### Payload model timing
 
 [Providing the true payload at the start](embodiment.md#known-payload-diagnostic) reduced position RMS below 0.65 mm on both arms. Evaluate an early estimate from delayed measurements under the same transfer conditions. Preserve the oracle comparison separately.
+
+### Causal transfer adaptation
+
+[One delayed update](embodiment.md#one-payload-update-during-transfer) reduced RMS by more than half on both arms at station two. A control that switches to the known mass at the same tick can separate the effect of the initial delay from the effect of estimation error.

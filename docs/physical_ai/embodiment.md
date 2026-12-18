@@ -833,3 +833,16 @@ How much of the transfer error changes when the controller has the right payload
 Neither arm clipped torque. Both gained more than 18 mm in position RMS from correcting the initial model. The diagnostic changes the controller and predictor together. It cannot separate their contributions or establish what a causal estimator could recover. No hold was scored.
 
 Run `python -m projects.manipulator.embodiment_fixture_oracle` to reproduce the [known-mass comparison](embodiment-fixture-oracle-v1.json).
+
+## One payload update during transfer
+
+On panel row 02, both controllers began with a 500 g model. An estimator read the initial rest state and the first 48 complete intervals of quantized joint measurements and applied torques. The latest observation was at 0.500 s. With one update of delay, the controller and predictor adopted the fitted mass at 0.510417 s. The simulated 550 g payload remained hidden from the estimator.
+
+| Arm | Estimate (g) | Nominal RMS (mm) | Early update RMS (mm) | Known mass RMS (mm) | Error at 2 s (mm) |
+|---|---:|---:|---:|---:|---:|
+| Candidate | 549.199 | 18.953 | 8.232 | 0.550 | 0.427 |
+| Baseline | 548.595 | 18.993 | 8.293 | 0.640 | 0.673 |
+
+The update reduced transfer position RMS by 56.6% and 56.3% respectively. Both arms completed without torque clipping. The known-mass diagnostic had accurate information from the start, so this gap combines estimation error and time spent under the initial model. This comparison covers one development station at the zero grid origin. The two-second endpoint is a single sample and cannot establish dwell.
+
+Run `python -m projects.manipulator.embodiment_fixture_early` to reproduce the [causal transfer records](embodiment-fixture-early-v1.json).

@@ -1,0 +1,193 @@
+{
+  "candidate": {
+    "failures": [
+      {
+        "observed": "bin-3",
+        "offset_mm": 0.5381264593828927,
+        "radius_mm": 14,
+        "ray": 14,
+        "station": 6,
+        "tray": "bin-3",
+        "xz_m": [
+          0.7866028352997492,
+          -0.6859360145184374
+        ]
+      },
+      {
+        "observed": "bin-3",
+        "offset_mm": 0.5344751232925216,
+        "radius_mm": 20,
+        "ray": 9,
+        "station": 7,
+        "tray": "bin-3",
+        "xz_m": [
+          0.8641943064549109,
+          -0.6708611932853558
+        ]
+      },
+      {
+        "observed": "bin-3",
+        "offset_mm": 0.5069300806038735,
+        "radius_mm": 24,
+        "ray": 1,
+        "station": 1,
+        "tray": "bin-3",
+        "xz_m": [
+          0.8929665680575731,
+          -0.5430331677458929
+        ]
+      },
+      {
+        "observed": "bin-3",
+        "offset_mm": 0.7791667569460037,
+        "radius_mm": 24,
+        "ray": 9,
+        "station": 7,
+        "tray": "bin-3",
+        "xz_m": [
+          0.863033167745893,
+          -0.6670334319424269
+        ]
+      },
+      {
+        "observed": "bin-3",
+        "offset_mm": 0.5003387236894863,
+        "radius_mm": 24,
+        "ray": 21,
+        "station": 8,
+        "tray": "bin-3",
+        "xz_m": [
+          0.9286864783161762,
+          -0.7111661103443605
+        ]
+      }
+    ],
+    "rings": [
+      {
+        "affected_sites": 1,
+        "high": 1,
+        "low": 0,
+        "maximum_mm": 0.5381264593828927,
+        "minimum_mm": 0.008157730102542615,
+        "missing": 0,
+        "other_owners": {},
+        "passed": 1151,
+        "radius_mm": 14,
+        "rays": 1152
+      },
+      {
+        "affected_sites": 1,
+        "high": 1,
+        "low": 0,
+        "maximum_mm": 0.5344751232925216,
+        "minimum_mm": 0.008157730102542615,
+        "missing": 0,
+        "other_owners": {},
+        "passed": 1151,
+        "radius_mm": 20,
+        "rays": 1152
+      },
+      {
+        "affected_sites": 3,
+        "high": 3,
+        "low": 0,
+        "maximum_mm": 0.7791667569460037,
+        "minimum_mm": 0.008157730102542615,
+        "missing": 0,
+        "other_owners": {},
+        "passed": 1149,
+        "radius_mm": 24,
+        "rays": 1152
+      }
+    ],
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "local": {
+    "failures": [],
+    "rings": [
+      {
+        "affected_sites": 0,
+        "high": 0,
+        "low": 0,
+        "maximum_mm": -8.106231685900411e-06,
+        "minimum_mm": -8.106231685900411e-06,
+        "missing": 0,
+        "other_owners": {},
+        "passed": 1152,
+        "radius_mm": 14,
+        "rays": 1152
+      },
+      {
+        "affected_sites": 0,
+        "high": 0,
+        "low": 0,
+        "maximum_mm": -8.106231685900411e-06,
+        "minimum_mm": -8.106231685900411e-06,
+        "missing": 0,
+        "other_owners": {},
+        "passed": 1152,
+        "radius_mm": 20,
+        "rays": 1152
+      },
+      {
+        "affected_sites": 0,
+        "high": 0,
+        "low": 0,
+        "maximum_mm": -8.106231685900411e-06,
+        "minimum_mm": -8.106231685900411e-06,
+        "missing": 0,
+        "other_owners": {},
+        "passed": 1152,
+        "radius_mm": 24,
+        "rays": 1152
+      }
+    ],
+    "sha256": "ea5627500f0730ccdfc96921884e799edd52396a2098e110090acc2851062e75"
+  },
+  "matches_web_400": true,
+  "schema": "daedalus.empty_tray.v1",
+  "source": {
+    "failures": [],
+    "rings": [
+      {
+        "affected_sites": 0,
+        "high": 0,
+        "low": 0,
+        "maximum_mm": -8.106231685900411e-06,
+        "minimum_mm": -8.106231685900411e-06,
+        "missing": 0,
+        "other_owners": {},
+        "passed": 1152,
+        "radius_mm": 14,
+        "rays": 1152
+      },
+      {
+        "affected_sites": 0,
+        "high": 0,
+        "low": 0,
+        "maximum_mm": -8.106231685900411e-06,
+        "minimum_mm": -8.106231685900411e-06,
+        "missing": 0,
+        "other_owners": {},
+        "passed": 1152,
+        "radius_mm": 20,
+        "rays": 1152
+      },
+      {
+        "affected_sites": 0,
+        "high": 0,
+        "low": 0,
+        "maximum_mm": -8.106231685900411e-06,
+        "minimum_mm": -8.106231685900411e-06,
+        "missing": 0,
+        "other_owners": {},
+        "passed": 1152,
+        "radius_mm": 24,
+        "rays": 1152
+      }
+    ],
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b"
+  },
+  "tolerance_mm": 0.5,
+  "top_y_m": 0.746
+}

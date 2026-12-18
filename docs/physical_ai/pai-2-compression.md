@@ -11715,3 +11715,11 @@ We searched the frozen workcell for vertex-coloured meshes with identical ordere
 The local GLB occupies 78.23% fewer bytes than the original. Its 15,738 stored triangles expand to the original 167,370 across placements. Loading the result recovered all 36 closed bushings, at least 16.957 µm radial clearance at the fixed pin axes, and all 1,080 sampled instance and depth checks. Maximum corresponding vertex displacement was 0.0673 µm rounded up. A deliberate 1 µm vertex edit prevented sharing of that bushing.
 
 This experiment measures storage on a repetitive assembly. It leaves the expanded rendering workload and actual GPU performance unmeasured. The procedure assumes the original flat scene, fixed vertex order and translations only. It does not establish performance on scanned objects or articulated hierarchies.
+
+### Tray visibility after unloading
+
+Would the camera see a flat seating surface once the robot removed the bushings? We excluded the 36 placement nodes from the first-hit calculation. At each seat we sampled 32 azimuths on each of three rings, at 14, 20 and 24 mm from the nominal axis. The overhead rays retained every other scene component. The criterion required the correct tray name and a height within 0.5 mm of the nominal 746 mm floor.
+
+The original and the local shared-mesh control passed all 3,456 rays. All archived WEB rays returned the expected tray label, yet five heights exceeded the upper bound at four seats on tray 3. The largest offset was +0.779 mm at station 7 on the 24 mm ring. One exceedance was only 0.34 µm beyond the threshold. The [five witnesses](workcell-empty-tray-400.json) describe those sampled locations. They do not measure the maximum over the entire seat or establish contact under load.
+
+Run `python -m scripts.workcell_empty_tray workcell_glb.low.glb` to reproduce the archived comparison. A local 1 mm shim at the largest witness changed exactly one sampled height and its first-hit owner.
