@@ -193,3 +193,5 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 The [second-station hold](embodiment.md#hold-after-early-estimation) separates transfer accuracy from settling. Only the candidate achieved sampled dwell with the early estimate unchanged. Compare a second estimate at hold onset against these same histories before opening reserved tasks.
 
 [Refitting payload at hold onset](embodiment.md#payload-refit-at-hold-onset) restored baseline dwell and reversed the final position error ranking. Track time to confirmed dwell and residual error separately in design selection.
+
+[Shifting the estimator velocity grid](embodiment.md#velocity-grid-sensitivity) reversed the final error ranking under refitting. The baseline had slightly lower transfer RMS but missed dwell. Retain the dwell constraint when screening arm designs.

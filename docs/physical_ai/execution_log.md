@@ -15922,3 +15922,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Both arms achieved dwell](embodiment.md#payload-refit-at-hold-onset) after a second fit at tick 192. The candidate qualified earlier and the baseline ended closer. Next test whether that ordering survives a half-step velocity grid shift on row 02. Match single-fit and refit histories within the shifted setting. Leave the reserved slots sealed.
 
 [Job 350](pai-2-compression.md#louver-yaw-tolerance) preserved first contact near 0.07162° at every slot. This supplies a matched offline APP control. The [OVHcloud voucher screen](app-field-study.md#cloud-credit-candidates) excludes the RTX PRO 6000 and the listed eligible RTX machines fall short on CPU. No new organizer email. Authenticated replies and APP approval remain unverified. No login retry, upload, debit, application or launch.
+
+### Velocity grid sensitivity and texture coordinates — 2026-12-18 KST
+
+[Half-step velocity shift](embodiment.md#velocity-grid-sensitivity) left only the refitted candidate within the dwell criterion. Next cross the two estimator origins on row 02. Run only the two missing off-diagonal settings per arm, verifying pre-hold hashes against the matching early origin. Treat mixed origins as diagnostics. Keep both reserved transfers sealed.
+
+[Job 388](pai-2-compression.md#planar-coordinates-encoded-in-colour) retained the raw planar address within 10 mm at one of 289 probes. The offline calibration control recovered a local channel inversion. No new organizer email, service access, debit or cloud launch. Authenticated replies and APP entitlement remain unverified.

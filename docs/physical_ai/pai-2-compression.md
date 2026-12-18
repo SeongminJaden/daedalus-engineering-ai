@@ -11756,3 +11756,11 @@ Run `python scripts/workcell_pin_budget.py` for the [limiting stations and margi
 For the 9.5 × 80 mm gauge, pivot the full stroke about the nominal slot centre at Y = 0. Clip each triangle to the gauge height. For each clipped vertex with absolute offsets x and y from the pivot, the earliest contact across the two yaw directions satisfies `x cos θ − y sin θ = 4.75 mm`. This works because each face starts to one side of the swept strip and a linear projection reaches its minimum at a vertex. Faces already touching the strip give zero allowance.
 
 [Job 350 and its source](louver-yaw-350-v1.json) agree at all seven slots. First contact occurs near 0.07162° in each. All seven clear a symmetric 0.06° error bound and none clear 0.08°. This is a passing geometry control. Reproduce with `python -m scripts.louver_yaw --archive source.glb returned.glb`.
+
+### Planar coordinates encoded in colour
+
+The source of job 388 stores two linear ramps in the red and green channels of a one-metre height field. A synthetic inspection tool reads the nearest raw texel and decodes the target in metres as `(R/255, 1 − G/255)`. A 10 mm lateral tolerance admitted all 289 source sites. Of the 256 WEB sites with a height change at most 0.1 mm, only one also met the lateral tolerance.
+
+Could a change in channel scale or offset account for this? We fitted a two-dimensional affine decoder on 153 sites in even X columns and scored the other 136. Source RMS fell from 3.46 to 1.28 mm. WEB RMS fell from 378.09 to 289.64 mm. Only one test site then met the lateral tolerance. A local red-channel inversion recovered all 136 test sites after calibration.
+
+[Probe results](surface-coordinates-388-v1.json) describe a raw texture data convention. The source material includes a colour factor and the export uses a different sampler and image encoding. These measurements do not establish rendered appearance, physical displacement or a specific cause of the changes. This is a secondary analysis of the archived export.

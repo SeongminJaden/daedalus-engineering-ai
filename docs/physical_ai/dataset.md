@@ -828,3 +828,5 @@ The [12-interval records](embodiment-fixture-quarter-v1.json) add two transfer-o
 The [four-second continuations](embodiment-fixture-quarter-hold-v1.json) reuse the two short-window transfers. Count each trajectory once. The pre-hold hash covers 49 delayed observations from ticks 143 through 191 inclusive and their applied torques. Tick 192 is unavailable at the decision time.
 
 The [hold refit records](embodiment-fixture-refit-v1.json) branch from the single-fit controls at tick 192. Keep both variants in the same development split. The first estimates, pre-hold histories and transfer scores must agree before comparing dwell. A failed refit retains the previous mass in the controller and counts as a failed task.
+
+The [shifted velocity trials](embodiment-fixture-refit-phase-v1.json) contain four development continuations. Pair by arm and grid origin. The raw initial window is shared across origins. After the first update, compare pre-hold hashes only within the same origin. Retain the three failed dwell outcomes.

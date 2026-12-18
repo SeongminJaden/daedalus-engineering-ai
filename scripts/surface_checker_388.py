@@ -12,7 +12,7 @@ from scripts.evaluate_app_surface import probe_hits
 from scripts.paired_surface_388 import ARCHIVE
 
 
-def measure(blob):
+def texel_probes(blob):
     scene = trimesh.load_scene(io.BytesIO(blob), file_type="glb")
     if len(scene.graph.nodes_geometry) != 1:
         raise ValueError("Expected one surface")
@@ -22,7 +22,6 @@ def measure(blob):
     if uv is None or texture is None:
         raise ValueError("Missing UV or base colour texture")
     image = np.asarray(texture.convert("RGB"))
-    samples = []
     for x, y, hits in probe_hits(mesh):
         if len(hits) != 1:
             raise ValueError("Need one triangle at each probe")
@@ -30,9 +29,12 @@ def measure(blob):
         u, v = weights @ uv[mesh.faces[face]]
         if not (0 < u < 1 and 0 < v < 1):
             raise ValueError("Unsupported UV range")
-        blue = image[int((1-v)*image.shape[0]), int(u*image.shape[1]), 2]
-        samples.append((height*1000, blue))
-    return np.asarray(samples)
+        rgb = image[int((1-v)*image.shape[0]), int(u*image.shape[1])]
+        yield x, y, height, rgb
+
+
+def measure(blob):
+    return np.asarray([(height*1000, rgb[2]) for _, _, height, rgb in texel_probes(blob)])
 
 
 def score(source, candidate):

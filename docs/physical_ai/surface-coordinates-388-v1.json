@@ -1,0 +1,77 @@
+{
+  "schema": "daedalus.surface_coordinates.v1",
+  "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+  "candidate_sha256": "8c8bf997beadc80e613a09b21e4388d77edfc836c500340f3a2db4b6934d5cd6",
+  "matches_web_388": true,
+  "decoder": "Nearest raw texel (R/255, 1-G/255) metres",
+  "probes": 289,
+  "source": {
+    "rms_mm": 3.4457599184059218,
+    "max_mm": 3.970285633591572,
+    "bias_xy_mm": [
+      -1.9261822376009066,
+      1.9492502883506584
+    ],
+    "within_10mm": 289
+  },
+  "candidate": {
+    "rms_mm": 378.0855787384796,
+    "max_mm": 912.6285176491316,
+    "bias_xy_mm": [
+      -172.0734106791505,
+      167.44216025510556
+    ],
+    "within_10mm": 1
+  },
+  "calibration": {
+    "split": "Even X columns fit, odd X columns score",
+    "source": {
+      "train": 153,
+      "test": 136,
+      "rank": 3,
+      "raw": {
+        "rms_mm": 3.458861714409714,
+        "max_mm": 3.970285633591572,
+        "bias_xy_mm": [
+          -2.156862745098015,
+          1.9492502883506542
+        ],
+        "within_10mm": 136
+      },
+      "affine": {
+        "rms_mm": 1.278957754616269,
+        "max_mm": 2.421949091978348,
+        "bias_xy_mm": [
+          -0.43475871855123777,
+          6.454118285566491e-13
+        ],
+        "within_10mm": 136
+      }
+    },
+    "candidate": {
+      "train": 153,
+      "test": 136,
+      "rank": 3,
+      "raw": {
+        "rms_mm": 378.0859112474071,
+        "max_mm": 912.6285176491316,
+        "bias_xy_mm": [
+          -168.6505190311419,
+          171.1534025374856
+        ],
+        "within_10mm": 0
+      },
+      "affine": {
+        "rms_mm": 289.64194539024794,
+        "max_mm": 782.9390521614292,
+        "bias_xy_mm": [
+          10.905061954862866,
+          10.092049918409927
+        ],
+        "within_10mm": 1
+      }
+    }
+  },
+  "height_within_100um": 256,
+  "both_pass": 1
+}

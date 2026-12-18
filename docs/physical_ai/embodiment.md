@@ -893,3 +893,16 @@ On the second development transfer, both arms repeated the first 12-interval est
 The baseline regained dwell and finished closer to the target. The candidate completed dwell 0.354 s earlier. Neither arm clipped torque or left the acceptance region at subsequent scoring times. The design preference therefore depends on whether the task values settling time or final accuracy. These results cover one simulated load and one encoder grid origin.
 
 Run `python -m projects.manipulator.embodiment_fixture_refit` for the [paired refit records](embodiment-fixture-refit-v1.json).
+
+### Velocity grid sensitivity
+
+We shifted the origin of the 0.01 rad/s velocity quantizer by 0.005 rad/s for both payload estimates. Position quantization stayed fixed. For each arm, the two branches reproduced the same transfer scores and delayed pre-hold observations. All four simulations completed without torque clipping.
+
+| Arm | Transfer RMS (mm) | Final error with one fit (mm) | Final error with two fits (mm) | Dwell after refit |
+|---|---:|---:|---:|---|
+| Candidate | 2.376 | 1.594 | 0.317 | 2.875 s |
+| Baseline | 2.355 | 1.393 | 0.794 | Missed |
+
+Neither single-fit run met the dwell criterion. The candidate passed after refitting at both tested grid origins. The baseline passed only at the original origin. Its earlier advantage in final accuracy therefore depends on the measurement grid. Moving both estimators together leaves their individual contributions unresolved.
+
+Run `python -m projects.manipulator.embodiment_fixture_refit_phase` for the [four shifted trials](embodiment-fixture-refit-phase-v1.json).

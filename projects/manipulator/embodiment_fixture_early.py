@@ -11,7 +11,7 @@ ORACLE_SHA256 = "203f6c24cc659a1f81d6359237c270de8af5820976aeefa75198da908f7607f
 HZ = 96
 
 
-def fit_first(arm, history, *, intervals=INTERVALS):
+def fit_first(arm, history, *, intervals=INTERVALS, velocity_phase=0.):
     if type(intervals) is not int or intervals < 1:
         raise ValueError("Expected positive number of complete intervals")
     fields = {"start_s","end_s","q_rad","qd_rad_s","applied_nm"}
@@ -28,7 +28,7 @@ def fit_first(arm, history, *, intervals=INTERVALS):
             tau=np.asarray(row["applied_nm"])
             if tau.shape!=(6,) or not np.isfinite(tau).all() or np.any(np.abs(tau)>10.):
                 raise ValueError("Expected the six previously applied bounded torques")
-    result=estimate(arm,quantized_history(history,0.,0.),intervals=intervals)
+    result=estimate(arm,quantized_history(history,0.,velocity_phase),intervals=intervals)
     return dict(**result,raw_history_sha256=history_digest(history),update_index=intervals+1,
                 update_s=(intervals+1)/HZ)
 
