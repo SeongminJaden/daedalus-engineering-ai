@@ -12,12 +12,18 @@ SCORE_HZ = 48
 
 def tick_states(run, initial_q):
     """Count integer plant steps so a truncated control interval keeps its actual timestamp."""
+    dt = run.get("plant_dt_s", 1/PLANT_HZ)
+    if not np.isfinite(dt) or dt <= 0:
+        raise ValueError("Invalid integration period")
+    stride = round(1/(dt*SCORE_HZ))
+    if stride < 1 or abs(stride*dt*SCORE_HZ - 1) > 1e-12:
+        raise ValueError("Plant grid must contain every observation tick")
     states = {0:initial_q}
     step = 0
     for item in run["control_trace"]:
         step += item["plant_steps"]
-        if step % (PLANT_HZ // SCORE_HZ) == 0:
-            states[step // (PLANT_HZ // SCORE_HZ)] = item["q_rad"]
+        if step % stride == 0:
+            states[step // stride] = item["q_rad"]
     return states
 
 

@@ -11446,3 +11446,20 @@ Three parked positions interfere at X = 675, 775 and 925 mm. The first requires 
 For parked rollers we clip world triangles to the swept slab and intersect the admissible shift intervals. For arbitrary phases we bound each roller by the maximum radial distance of its clipped vertices from the nominal Z axis. The norm is convex on each clipped polygon, so a vertex attains the maximum. Each exported gap admits an interfering phase. This does not imply simultaneous contact or a measured jam. The model assumes rigid parts and no phase synchronization.
 
 [Per-gap margins and input hashes](workcell-web-400-lift-bars.json) reproduce with `python -m scripts.workcell_lift_bars /path/to/workcell_glb.low.glb`. This calculation used the existing export only.
+
+### Lift clearance during conveyor rotation
+
+We kept the 9.8 mm bars across the roller midplane while all rollers turned through the same signed angle from the stored pose. Positive angles follow the right-hand rule about +Z. For each clipped vertex we evaluated both endpoints and any interior angle that aligns its radius with either X direction. Each count includes every gap with contact at some instant in the interval. Contacts need not occur simultaneously.
+
+| Angular interval from rest | Source blocked | Job 400 blocked | Job 400 common width limit |
+|---|---:|---:|---:|
+| Parked | 0 | 3 | 9.77714 mm |
+| +5° | 0 | 12 | 9.62115 mm |
+| −5° | 0 | 9 | 9.62121 mm |
+| +30° | 0 | 13 | 9.56491 mm |
+| −30° | 0 | 17 | 9.50347 mm |
+| Full turn | 0 | 23 | 9.47426 mm |
+
+The width limit permits one fixed lateral offset for the entire bank. Reversing direction changes which local surfaces reach a finger. For roller 12, the maximum leftward reach during −30° was 20.03983 mm in job 400 and 20.17761 mm in isolated job 405. Isolation did not uniformly reduce the radial deviation. The isolated model lacks neighboring rollers, so it supplies a one-sided support measurement only. These results assume rigid rotation about nominal axes and a stationary lift. No conveyor was operated.
+
+[Continuous sweeps](workcell-web-400-lift-rotation.json) reproduce with `python -m scripts.workcell_lift_rotation /path/to/workcell_glb.low.glb /path/to/roller-12_glb.low.glb`. The parked and full-turn results must reproduce the previous envelope.

@@ -9,15 +9,14 @@ from scripts.measure_bin_rim_sweep import clip
 from scripts.workcell_stereo import ROOT, scene
 
 
-def envelope(triangles, count=24):
+def profiles(triangles, count=24, start=0):
     """World mm. Clip to the lift span and continuous vertical sweep."""
     lo, hi = triangles.min(axis=1), triangles.max(axis=1)
     bounds = [(2, -350, 1), (2, -50, -1), (1, 750, 1), (1, 810, -1)]
     keep = np.ones(len(lo), dtype=bool)
     for axis, value, sign in bounds:
         keep &= hi[:, axis] >= value if sign == 1 else lo[:, axis] <= value
-    limits = []
-    for index in range(count):
+    for index in range(start, start+count):
         x = index*50
         polygons = []
         for p in triangles[keep & (hi[:, 0] >= x-25) & (lo[:, 0] <= x+25)]:
@@ -33,8 +32,12 @@ def envelope(triangles, count=24):
         radius = np.linalg.norm(offsets, axis=1).max()
         if radius >= 25:
             raise ValueError("Ambiguous attribution outside roller envelope")
-        limits.append((offsets[:, 0].min(), offsets[:, 0].max(), radius))
-    return np.array(limits)
+        yield offsets
+
+
+def envelope(triangles, count=24):
+    return np.array([(p[:, 0].min(), p[:, 0].max(), np.linalg.norm(p, axis=1).max())
+                     for p in profiles(triangles, count)])
 
 
 def bank(limits, width=9.8):

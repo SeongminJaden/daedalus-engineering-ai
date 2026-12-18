@@ -1,0 +1,271 @@
+{
+  "axis": "+Z",
+  "description": "Angle from parked pose while lift bars span the roller midplane.",
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "sweeps": [
+      {
+        "blocked_positions": 3,
+        "max_common_width_mm": 9.777139,
+        "roller_12_x_bounds_mm": [
+          -20.0398326,
+          20.0040579
+        ],
+        "rotation_deg": 0
+      },
+      {
+        "blocked_positions": 12,
+        "max_common_width_mm": 9.621153,
+        "roller_12_x_bounds_mm": [
+          -20.0398347,
+          20.0040579
+        ],
+        "rotation_deg": 5
+      },
+      {
+        "blocked_positions": 9,
+        "max_common_width_mm": 9.62121,
+        "roller_12_x_bounds_mm": [
+          -20.0398326,
+          20.00406
+        ],
+        "rotation_deg": -5
+      },
+      {
+        "blocked_positions": 12,
+        "max_common_width_mm": 9.574785,
+        "roller_12_x_bounds_mm": [
+          -20.0398347,
+          20.0040579
+        ],
+        "rotation_deg": 15
+      },
+      {
+        "blocked_positions": 12,
+        "max_common_width_mm": 9.560045,
+        "roller_12_x_bounds_mm": [
+          -20.0398326,
+          20.0173668
+        ],
+        "rotation_deg": -15
+      },
+      {
+        "blocked_positions": 13,
+        "max_common_width_mm": 9.564909,
+        "roller_12_x_bounds_mm": [
+          -20.0398347,
+          20.0122165
+        ],
+        "rotation_deg": 30
+      },
+      {
+        "blocked_positions": 17,
+        "max_common_width_mm": 9.503469,
+        "roller_12_x_bounds_mm": [
+          -20.0398326,
+          20.0173668
+        ],
+        "rotation_deg": -30
+      },
+      {
+        "blocked_positions": 23,
+        "max_common_width_mm": 9.531228,
+        "roller_12_x_bounds_mm": [
+          -20.1930658,
+          20.1633781
+        ],
+        "rotation_deg": 90
+      },
+      {
+        "blocked_positions": 23,
+        "max_common_width_mm": 9.476403,
+        "roller_12_x_bounds_mm": [
+          -20.1985173,
+          20.1866542
+        ],
+        "rotation_deg": -90
+      },
+      {
+        "blocked_positions": 23,
+        "max_common_width_mm": 9.474255,
+        "roller_12_x_bounds_mm": [
+          -20.1985173,
+          20.1985173
+        ],
+        "rotation_deg": 360
+      }
+    ]
+  },
+  "isolated": {
+    "sha256": "fcb4e96fe9828b30c1cf55dfd258e7fdd604b9d21d84a474b40a70612dbd7111",
+    "sweeps": [
+      {
+        "roller_12_x_bounds_mm": [
+          -19.9733734,
+          20.0156808
+        ],
+        "rotation_deg": 0
+      },
+      {
+        "roller_12_x_bounds_mm": [
+          -19.9733734,
+          20.0156828
+        ],
+        "rotation_deg": 5
+      },
+      {
+        "roller_12_x_bounds_mm": [
+          -19.9733754,
+          20.0156808
+        ],
+        "rotation_deg": -5
+      },
+      {
+        "roller_12_x_bounds_mm": [
+          -19.9922852,
+          20.0185258
+        ],
+        "rotation_deg": 15
+      },
+      {
+        "roller_12_x_bounds_mm": [
+          -19.9775027,
+          20.033151
+        ],
+        "rotation_deg": -15
+      },
+      {
+        "roller_12_x_bounds_mm": [
+          -19.9923084,
+          20.0185258
+        ],
+        "rotation_deg": 30
+      },
+      {
+        "roller_12_x_bounds_mm": [
+          -20.1776136,
+          20.0331605
+        ],
+        "rotation_deg": -30
+      },
+      {
+        "roller_12_x_bounds_mm": [
+          -20.166291,
+          20.0185258
+        ],
+        "rotation_deg": 90
+      },
+      {
+        "roller_12_x_bounds_mm": [
+          -20.1776136,
+          20.2189198
+        ],
+        "rotation_deg": -90
+      },
+      {
+        "roller_12_x_bounds_mm": [
+          -20.2189198,
+          20.2189198
+        ],
+        "rotation_deg": 360
+      }
+    ]
+  },
+  "schema": "daedalus.lift_rotation.v1",
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "sweeps": [
+      {
+        "blocked_positions": 0,
+        "max_common_width_mm": 9.999919,
+        "roller_12_x_bounds_mm": [
+          -20.0000167,
+          20.0000048
+        ],
+        "rotation_deg": 0
+      },
+      {
+        "blocked_positions": 0,
+        "max_common_width_mm": 9.999919,
+        "roller_12_x_bounds_mm": [
+          -20.0000167,
+          20.0000048
+        ],
+        "rotation_deg": 5
+      },
+      {
+        "blocked_positions": 0,
+        "max_common_width_mm": 9.999919,
+        "roller_12_x_bounds_mm": [
+          -20.0000167,
+          20.0000048
+        ],
+        "rotation_deg": -5
+      },
+      {
+        "blocked_positions": 0,
+        "max_common_width_mm": 9.999905,
+        "roller_12_x_bounds_mm": [
+          -20.0000167,
+          20.0000308
+        ],
+        "rotation_deg": 15
+      },
+      {
+        "blocked_positions": 0,
+        "max_common_width_mm": 9.999905,
+        "roller_12_x_bounds_mm": [
+          -20.0000167,
+          20.0000314
+        ],
+        "rotation_deg": -15
+      },
+      {
+        "blocked_positions": 0,
+        "max_common_width_mm": 9.999891,
+        "roller_12_x_bounds_mm": [
+          -20.0000167,
+          20.0000351
+        ],
+        "rotation_deg": 30
+      },
+      {
+        "blocked_positions": 0,
+        "max_common_width_mm": 9.999892,
+        "roller_12_x_bounds_mm": [
+          -20.0000167,
+          20.0000363
+        ],
+        "rotation_deg": -30
+      },
+      {
+        "blocked_positions": 0,
+        "max_common_width_mm": 9.999891,
+        "roller_12_x_bounds_mm": [
+          -20.0000167,
+          20.0000351
+        ],
+        "rotation_deg": 90
+      },
+      {
+        "blocked_positions": 0,
+        "max_common_width_mm": 9.999892,
+        "roller_12_x_bounds_mm": [
+          -20.0000167,
+          20.0000363
+        ],
+        "rotation_deg": -90
+      },
+      {
+        "blocked_positions": 0,
+        "max_common_width_mm": 9.999886,
+        "roller_12_x_bounds_mm": [
+          -20.0000363,
+          20.0000363
+        ],
+        "rotation_deg": 360
+      }
+    ]
+  },
+  "width_mm": 9.8
+}

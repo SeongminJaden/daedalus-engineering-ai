@@ -485,3 +485,16 @@ At 96 Hz a one-update delay supplies joint position and velocity from 10.417 ms 
 Both delayed simulations reached two seconds without torque clipping or a sampled travel violation. Peak orientation error exceeded 84° for each arm. Completion alone therefore gives a poor measure of pose tracking. The small difference in position RMS between arms changes sign with delay. This single path cannot establish a preferred design. The delay is an imposed simulation condition, with no measured hardware latency.
 
 Run `python -m projects.manipulator.embodiment_delay` for the [matched observations and control digest](embodiment-delay-v1.json).
+
+### Predicting the state from delayed observations
+
+The controller advances the previous measured position and velocity through the last hold using the applied torque after clipping. It takes one RK4 step per update while the simulated plant takes two. Both use identical mechanical parameters. The first command uses the known stationary history. A regression perturbs unobserved velocity and checks that the next command stays unchanged until feedback arrives.
+
+| Design | Current observation RMS | Delayed RMS | Predicted RMS | Predicted peak orientation error |
+|---|---:|---:|---:|---:|
+| Shorter | 1.383915 mm | 9.713501 mm | 1.384175 mm | 0.143 rad |
+| Reference | 1.409606 mm | 9.659649 mm | 1.409866 mm | 0.145 rad |
+
+At the same 97 observation times, predicted RMS was within 0.261 µm of the current-observation control. Halving the plant step independently changed uncompensated delayed RMS by less than 0.1 µm. Model agreement favors the predictor. Robustness to payload error, sensor noise and disturbances requires separate experiments.
+
+Run `python -m projects.manipulator.embodiment_predictor` for the [prediction comparison](embodiment-predictor-v1.json) and `python -m projects.manipulator.embodiment_delay_resolution` for the [384 Hz check](embodiment-delay-resolution-v1.json).

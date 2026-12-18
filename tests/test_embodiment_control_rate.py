@@ -32,3 +32,12 @@ def test_matched_48_and_96_hz_loaded_plant(monkeypatch):
     ignored = fast["control_trace"][0]["q_rad"]
     ignored[:] = np.zeros(6).tolist()
     assert study.matched_metrics(arm,design,runs)[1] == metrics
+
+
+def test_finer_plant_uses_same_observation_times():
+    trace = [dict(plant_steps=4, q_rad=[i]) for i in range(1, 5)]
+    run = dict(plant_dt_s=1/384, control_trace=trace)
+    assert study.tick_states(run, [0]) == {0: [0], 1: [2], 2: [4]}
+    for dt in (0, 1/200, 1/24, np.nan):
+        with pytest.raises(ValueError):
+            study.tick_states(dict(run, plant_dt_s=dt), [0])

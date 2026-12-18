@@ -15732,3 +15732,11 @@ WEB guide and changelog checked. Optimizer 2.0.16, 23 jobs through 619, 15 prior
 WEB guide and Optimizer 2.0.16 changelog reviewed. Session expired while opening the issue list. Replies remain unverified. Last confirmed 16 reports, 23 jobs through 619 and 231 credits. No upload or report. [Lift bars](pai-2-compression.md#vertical-lift-between-conveyor-rollers) interfered at three parked gaps on the existing export. Independent linear optimization confirmed opposing registration constraints at rollers 14 and 18. Next, compare the archived isolated roller 12 with the full scene and test whether a finite synchronized rotation interval changes the lift limit. Resume authenticated checks after sign-in.
 
 18 focused tests passed. The lift archive reproduced exactly. Both delayed records cover 384 plant steps and 97 shared ticks. Site check passed.
+
+### Causal prediction and rotating lift clearance
+
+2026-12-18 KST. [Prediction](embodiment.md#predicting-the-state-from-delayed-observations) brought RMS within 0.261 µm of the zero-delay reference on both arms. The uncompensated 384 Hz control changed RMS by less than 0.1 µm. Next, vary actual payload mass while keeping the controller and predictor nominal. Include matched no-prediction controls and record saturation.
+
+[Official event schedule](https://luma.com/h5lf5252) verified in both Korean and English. The test ends on 2027-02-07 at 23:59 KST, equivalent to 06:59 PST. This supersedes the January 30 fallback. Account entitlement previously displayed February 7 at 08:59 KST. Complete critical submissions by February 6 and stop earlier if access ends. Session still expired. Last verified 16 reports, 23 jobs through 619 and 231 credits. No service run or report. [Lift rotation](pai-2-compression.md#lift-clearance-during-conveyor-rotation) gave 12 blocked positions through +5° and nine through −5°. Next, test whether a common indexed start angle can clear a short rotation interval.
+
+27 focused tests passed. Both lift archives reproduced exactly. An independent 1,001-point sweep per direction confirmed both 5° counts and width limits. Generated site check passed.

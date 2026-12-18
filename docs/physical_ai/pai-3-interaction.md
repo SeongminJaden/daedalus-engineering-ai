@@ -101,3 +101,7 @@ The [48 and 96 Hz trials](embodiment.md#control-frequency-on-a-common-plant) use
 ### Observation delay
 
 With [one stale update](embodiment.md#delayed-observations-during-transfer), both simulated arms reached the scheduled end despite peak tool orientation errors above 84°. Record timing, travel, torque, position and orientation separately when assessing task completion.
+
+### Prediction with known applied torque
+
+[Predicting the delayed state](embodiment.md#predicting-the-state-from-delayed-observations) recovered near-current tracking in a matched rigid model. The controller has access to the previous clipped command and stale measurements. The current simulated state remains unavailable until the next observation.

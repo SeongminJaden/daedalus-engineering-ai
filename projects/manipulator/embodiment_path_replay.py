@@ -34,9 +34,11 @@ def rk4_step(q, v, h, initial_acceleration, acceleration):
     return q + h*(v + 2*v2 + 2*v3 + v4)/6, v + h*(k1 + 2*k2 + 2*k3 + k4)/6
 
 
-def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0):
+def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None):
     if type(observation_delay_updates) is not int or observation_delay_updates not in (0,1):
         raise ValueError("Observation delay must be zero or one controller update")
+    if predictor is not None and (not callable(predictor) or observation_delay_updates != 1):
+        raise ValueError("A callable predictor requires one delayed observation update")
     if integrator not in ("constant_acceleration", "rk4"):
         raise ValueError("Unsupported integration method")
     count = 1 if plant_substeps is None else plant_substeps
@@ -62,6 +64,7 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
         return (mass_matrix(arm,q,2700.) + extra_m,
                 inverse_dynamics(arm,q,v,np.zeros(6),2700.) + g + c)
 
+    last_applied = None
     previous_observation = (-1,q.copy(),v.copy())
     trace = []
     plant_dt = dt/count
@@ -72,12 +75,16 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
         if observation_delay_updates:
             observed_tick, sensed_q, sensed_v = previous_observation
             previous_observation = (i,q.copy(),v.copy())
+            if predictor is not None and last_applied is not None:
+                sensed_q, sensed_v = predictor(sensed_q,sensed_v,last_applied,dt,plant_terms)
             controller_m, controller_bias = plant_terms(sensed_q,sensed_v)
         else:
             observed_tick, sensed_q, sensed_v = i,q,v
             controller_m, controller_bias = inertia,bias
         requested = controller_m @ (goal_a + 36*(goal-sensed_q) + 12*(goal_v-sensed_v)) + controller_bias
         applied = np.clip(requested,-limits,limits)
+        if predictor is not None:
+            last_applied = applied.copy()
         clipped = requested != applied
         for axis in np.flatnonzero(clipped & (counts==0)):
             first_clip[axis] = i*dt
