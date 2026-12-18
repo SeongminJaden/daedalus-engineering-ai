@@ -842,3 +842,5 @@ The [integrated two-station archive](embodiment-fixture-integral-stations-v1.jso
 The [design selection record](embodiment-fixture-selection-v1.json) summarizes existing development trials and adds no episodes. Preserve its criteria and design digest with every reserved outcome. Keep reference beam predictions separate from the null fields for task-dependent stress, elastic tool displacement and physical tests.
 
 The [reserved slot qualification](embodiment-fixture-reserved-v1.json) records 52 IK solutions across four paths, with eight sampled load screens. These are planning records. Keep them out of training and count closed-loop episodes separately. Retain both assigned grid origins even if a future replay fails.
+
+The [first slot replay](embodiment-fixture-slot-v1.json) contributes four reserved episodes under the locked integrated rule. Each record includes the design, task and observation digests. Keep the pending second slot distinct from observed failures. Do not adapt either design or policy between slots.

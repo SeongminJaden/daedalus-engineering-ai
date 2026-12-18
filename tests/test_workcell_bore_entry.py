@@ -23,3 +23,15 @@ def test_known_shift_enters_then_contacts():
     bracket = approach(mesh, np.array([.00005, 0.]))
     assert classify(bracket, .95) == "clear"
     assert classify(bracket, .98) == "contact"
+
+
+def test_one_shifted_visual_node_on_export():
+    import pytest
+    pytest.importorskip("mujoco")
+    visual = load((ROOT/"complex-workcell-001.glb").read_bytes())
+    visual.geometry["bushing-0-1"].apply_translation([.00005, 0., 0.])
+    report = study(visual.export(file_type="glb"))
+    assert not report["matches_web_400"]
+    blocked = [row for row in report["cases"] if row["depth_bracket_mm"] is not None]
+    assert [(r["name"], r["axis"]) for r in blocked] == [("bushing-0-1", "visual")]
+    assert .966 < blocked[0]["depth_bracket_mm"][0] < .968

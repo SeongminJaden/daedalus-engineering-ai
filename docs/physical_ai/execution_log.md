@@ -15964,3 +15964,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Reserved slot qualification](embodiment.md#reserved-slot-paths) passed 52 knots and eight sampled load cases after selection commit `5c95914`. Freeze the qualification archive at SHA-256 `85c4f6cb014e534827934b29eeec38c1fa75a24aef5f0fc81ae672bec8c7be3c`. Next replay only slot 01 with both designs and both velocity origins under the locked integrated estimator. Preserve failures and keep slot 02 pending for the following cycle. No tuning between slots.
 
 [Chamfer entry](pai-2-compression.md#shallow-entry-and-full-passage) allowed all visual-axis pins through 0.5 mm and none through 1 mm. The offline APP identity control passed all sweeps. No new organizer email, login retry, upload, debit or cloud launch. Authenticated replies and APP access remain unverified.
+
+### First reserved replay and interactive entry depth — 2026-12-19 KST
+
+[Slot 01](embodiment.md#first-reserved-slot-replay) passed four of four simulations. The archive SHA-256 is `bf4c8324d932ef182ec68abd263184efef35a8d717e2a51db969a61b6007df68`. Next run only slot 02 for both designs and both common origins, preserving the same locks. Combine with slot 01 by digest and report all eight assigned outcomes separately from development.
+
+[Interactive entry depth](pai-2-compression.md#shallow-entry-and-full-passage) reproduced all four archived counts in local Chrome at 390 and 1366 px. The independent diameter control and reset passed. A local APP control displaced one visual node and identified the corresponding contact at 0.967 mm. No organizer email, login retry, upload, debit or cloud launch. Authenticated replies and APP access remain unverified.

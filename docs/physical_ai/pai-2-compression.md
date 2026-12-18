@@ -11841,3 +11841,5 @@ All 36 commands based on the visual bounding boxes cleared the first 0.5 mm of t
 | 1.00 | 36 | 0 |
 
 First contact on visual axes occurred between 0.657 and 0.997 mm. The [contact brackets](workcell-bore-entry-v1.json) resolve depth to 0.01 µm numerically. A shallow check would accept every misaligned command in this sample. No force, compliance or self-centring model is included. Reproduce with `python -m scripts.workcell_bore_entry`.
+
+The [interactive entry study](https://SeongminJaden.github.io/daedalus-engineering-ai/#entry-study) uses the two endpoints of every contact bracket. A query between them remains unresolved. Its depth slider holds the diameter at 19.960 mm independently of the preceding diameter study.

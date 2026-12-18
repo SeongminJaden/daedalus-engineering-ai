@@ -6,6 +6,16 @@ import json
 
 ROOT = Path(__file__).resolve().parents[1]
 
+def entry_limits(entry, visual_sha256, keys):
+    if (entry['visual_sha256'] != visual_sha256 or entry['diameter_mm'] != 19.96
+            or not entry['matches_web_400']):
+        raise ValueError("Unexpected entry study")
+    rows = {(row["axis"], row["name"]):row["depth_bracket_mm"] for row in entry["cases"]}
+    if len(rows) != len(entry["cases"]) or len(rows) != 2*len(keys):
+        raise ValueError("Incomplete or repeated entry records")
+    return [[rows[axis, key] for key in keys] for axis in ("source", "visual")]
+
+
 def render():
     data = json.loads((ROOT / 'docs/physical_ai/roadmap.json').read_text(encoding='utf-8'))
     rows = []
@@ -21,7 +31,10 @@ def render():
     keys = [f'bushing-{tray}-{slot}' for tray in range(4) for slot in range(9)]
     gaps = [[float(report[role]['bushings']['radial_gap_um'][key]) for key in keys]
             for role in ('source', 'local', 'candidate')]
+    entry = json.loads((ROOT / 'docs/physical_ai/workcell-bore-entry-v1.json').read_bytes())
+    limits = entry_limits(entry, report['candidate']['sha256'], keys)
     page = (ROOT / 'site/template.html').read_text(encoding='utf-8')
+    page = page.replace('{{ENTRY}}', json.dumps(limits, allow_nan=False))
     return page.replace('{{ROADMAP}}', '\n'.join(rows)).replace('{{GAPS}}', json.dumps(gaps, allow_nan=False))
 
 def main():

@@ -22,22 +22,27 @@ for (const tab of tabs) {
   });
 }
 
-function pinStudy() {
-  const control = document.getElementById('pin-diameter');
-  const gaps = JSON.parse(document.getElementById('pin-data').textContent);
-  const rows = ['Source', 'Local mesh sharing', 'WEB job 400'].map((name, i) => {
+function studyRows(panel, labels, data) {
+  return labels.map((name, i) => {
     const row = document.createElement('div');
     const title = document.createElement('strong');
     title.textContent = name;
     const grid = document.createElement('div');
     grid.className = 'pin-grid';
     grid.setAttribute('aria-hidden', 'true');
-    const cells = gaps[i].map(() => grid.appendChild(document.createElement('span')));
+    const cells = data[i].map(() => grid.appendChild(document.createElement('span')));
     const summary = document.createElement('span');
     row.append(title, grid, summary);
-    document.querySelector('.pin-results').append(row);
+    panel.querySelector('.pin-results').append(row);
     return {cells, summary};
   });
+}
+
+function pinStudy() {
+  const control = document.getElementById('pin-diameter');
+  const gaps = JSON.parse(document.getElementById('pin-data').textContent);
+  const panel = document.getElementById('diameter-panel');
+  const rows = studyRows(panel, ['Source', 'Local mesh sharing', 'WEB job 400'], gaps);
   function update() {
     const diameter = Number(control.value);
     const label = (diameter / 1000).toFixed(3) + ' mm';
@@ -59,6 +64,39 @@ function pinStudy() {
     update();
   });
   update();
-  document.querySelector('.pin-panel').hidden = false;
+  panel.hidden = false;
 }
 pinStudy();
+
+function entryStudy() {
+  const panel = document.getElementById('entry-study');
+  const control = document.getElementById('entry-depth');
+  const limits = JSON.parse(document.getElementById('entry-data').textContent);
+  const rows = studyRows(panel, ['Fixture axes', 'WEB box centres'], limits);
+  function update() {
+    const depth = Number(control.value) / 1000;
+    const label = depth.toFixed(3) + ' mm';
+    document.getElementById('entry-value').textContent = label;
+    control.setAttribute('aria-valuetext', label);
+    rows.forEach(({cells, summary}, i) => {
+      let clear = 0, unresolved = 0;
+      cells.forEach((cell, j) => {
+        const bracket = limits[i][j];
+        const passes = !bracket || depth <= bracket[0];
+        const uncertain = !passes && depth < bracket[1];
+        clear += Number(passes);
+        unresolved += Number(uncertain);
+        cell.classList.toggle('clear', passes);
+        cell.classList.toggle('unresolved', uncertain);
+        cell.title = 'Tray ' + Math.floor(j / 9) + ' · seat ' + j % 9 + ' · ' +
+          (bracket ? 'contact near ' + bracket[1].toFixed(4) + ' mm' : 'full passage');
+      });
+      summary.textContent = clear + ' / 36 clear · ' + (36 - clear - unresolved) + ' contact' +
+        (unresolved ? ' · ' + unresolved + ' unresolved' : '');
+    });
+  }
+  control.addEventListener('input', update);
+  update();
+  panel.hidden = false;
+}
+entryStudy();

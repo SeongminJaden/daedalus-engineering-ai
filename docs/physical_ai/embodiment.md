@@ -990,6 +990,21 @@ After verifying the selection committed in `5c95914`, we applied the frozen solv
 | 01 | 4.583 | 4.805 | 4.618 | 4.839 |
 | 02 | 4.463 | 4.677 | 4.499 | 4.712 |
 
-All eight peak torque magnitudes are in N·m and occurred at the shoulder. Both arms qualified for closed-loop replay under the 10 N·m limit. Tracking and dwell remain unassessed. The slot paths share one template, so their results describe two related transfers.
+All eight peak torque magnitudes are in N·m and occurred at the shoulder. Both arms qualified for closed-loop replay under the 10 N·m limit. These load checks precede the closed-loop dwell tests. The slot paths share one template, so their results describe two related transfers.
 
 Run `python -m projects.manipulator.embodiment_fixture_reserved` for the [frozen knots and load screens](embodiment-fixture-reserved-v1.json).
+
+### First reserved slot replay
+
+Both arms completed the first slot transfer and hold at both common velocity grid origins. The integrated estimator, controller gains and acceptance criteria remained fixed. No joint clipped torque.
+
+| Arm | Origin (steps) | Transfer RMS (mm) | Dwell confirmed (s) | Final error (mm) | Peak torque (N·m) |
+|---|---:|---:|---:|---:|---:|
+| Candidate | 0 | 2.391 | 2.417 | 0.014 | 5.021 |
+| Candidate | 0.5 | 2.452 | 2.896 | 0.382 | 5.043 |
+| Reference | 0 | 2.680 | 2.646 | 0.041 | 5.042 |
+| Reference | 0.5 | 2.350 | 2.750 | 0.088 | 5.069 |
+
+The candidate confirmed dwell 229 ms earlier at the original origin. The reference confirmed it 146 ms earlier at the shifted origin. The first four simulations therefore give no consistent advantage in dwell time. The second reserved slot is pending.
+
+Run `python -m projects.manipulator.embodiment_fixture_slot` to reproduce the [first slot records](embodiment-fixture-slot-v1.json).

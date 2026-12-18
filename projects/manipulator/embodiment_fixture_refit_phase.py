@@ -21,6 +21,10 @@ def source():
 def run(key, *, early_phase=PHASE, hold_phase=PHASE, expected_prehold_sha256=None, task_id=TASK, sum_over_time=False):
     role, repeat = key
     arm,task,design = inputs(role,task_id)
+    return run_loaded(role,repeat,arm,task,design,early_phase,hold_phase,expected_prehold_sha256,sum_over_time)
+
+
+def run_loaded(role,repeat,arm,task,design,early_phase,hold_phase,expected_prehold_sha256,sum_over_time):
     first = dict(status="update_not_reached",mass_kg=None)
     second = dict(status="hold_not_reached" if repeat else "not_requested",mass_kg=None)
     def early(history):
