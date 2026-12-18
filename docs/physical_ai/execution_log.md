@@ -15778,3 +15778,9 @@ The delayed estimator recovered the simulated mass under matched dynamics. Next,
 [Joint measurement quantization](embodiment.md#encoder-resolution-in-the-payload-fit) increased final position error by 0.489 mm in simulation. Next, vary position and velocity resolution independently on the same delayed history and replay the resulting fits.
 
 All 16 WEB reports remained New without replies. The [offline registration control](pai-2-compression.md#recovering-pin-axes-from-the-mesh) isolated bounding-box bias from tessellation error. Next, compare the actual polygonal pin perimeter with the ideal gauge across rotation angles before selecting a service input. APP device eligibility and billing remain unverified. No upload, provisioning or debit. Sixteen focused tests passed.
+
+### Crossed sensing and rotational fit — 2026-12-18 KST
+
+The [crossed sensing study](embodiment.md#separating-position-and-velocity-resolution) associated the coarser velocity channel with 0.429–0.430 mm additional endpoint error. Next, compare the two frozen arm designs under the same coarse estimator and payload. Preserve any travel or torque failures alongside tool errors.
+
+Both tester guides reviewed. All 16 WEB reports remained New without replies. The [offline rotation sweep](pai-2-compression.md#when-matching-facets-hide-interference) showed matched facets masking a round-gauge failure. Selected the fine input after topology and digest checks. Before a future upload, define a depth-resolved test for a non-extruded output and check whether transformed parts remain separable. No new job or spend. APP remains pending cloud authorization and service eligibility. Sixteen focused tests and the site consistency check passed.

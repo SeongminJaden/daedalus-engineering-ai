@@ -567,3 +567,18 @@ How much of the correction survives finite measurement resolution? We rounded th
 The coarse estimate undershot the simulated load by 1.318 g. Its one-second hold ended 0.489 mm farther from the target, with angular error 0.00665 rad. Both channel resolutions changed together. Separating their contributions requires a crossed comparison. This single trajectory cannot establish a minimum encoder specification.
 
 Run `python -m projects.manipulator.embodiment_encoder_sensitivity` to reproduce the [paired record](embodiment-encoder-sensitivity-v1.json).
+
+### Separating position and velocity resolution
+
+We crossed the two angular resolutions with both velocity increments. Three replays used identical histories of measured joint states and applied torque before the hold. We reused the archived 12-bit, 0.010 rad/s hold. All four completed without torque clipping during the hold.
+
+| Position bits per turn | Velocity step (rad/s) | Fitted mass (g) | Tool error at 3 s (mm) |
+|---:|---:|---:|---:|
+| 16 | 0.001 | 550.092 | 0.291 |
+| 16 | 0.010 | 548.934 | 0.719 |
+| 12 | 0.001 | 549.839 | 0.383 |
+| 12 | 0.010 | 548.682 | 0.814 |
+
+At fixed position resolution, coarsening velocity increased terminal error by 0.429 mm at 16 bits and 0.430 mm at 12 bits. Reducing position resolution increased error by 0.093 and 0.094 mm at the two velocity settings. These increments depend on the selected grids and trajectory. The fine pair ended slightly closer to the target than the unquantized control even though its mass estimate was less accurate. Residual motion at the scoring instant limits interpretation of that difference.
+
+Run `python -m projects.manipulator.embodiment_encoder_cross` to reproduce the [four conditions and paired differences](embodiment-encoder-cross-v1.json).

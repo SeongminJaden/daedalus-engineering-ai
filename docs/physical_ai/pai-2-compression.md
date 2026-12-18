@@ -11512,3 +11512,20 @@ The coarse pin has 21 vertices around each end ring. Its bounding box shifts the
 The axis fit removes 8.71 µm of apparent interference on the coarse plate. The sign reversal persists. This control assumes upright pins with two circular vertex rings and an ideal round gauge. Reject distorted or incomplete rings before interpreting the fit.
 
 Run `python -m scripts.dowel_registration` against the archived pair to reproduce the [offline measurements](dowel-registration-v1.json). No WEB output enters this comparison.
+
+### When matching facets hide interference
+
+The coarse plate failed the round-gauge test, yet **both coarse pins fit in their exported orientation**. Rotating each pin by 0.8° about its own axis changed the minimum margin from +9.55 to −0.37 µm. The analytic design has circular pins and bores, so the same rotation cannot change its clearance.
+
+![Signed clearance over the first 35 degrees of the common pin rotation](dowel-rotation.svg)
+
+For each convex extruded bore, we projected every pin vertex onto every outward edge normal. The smallest inward slack across both pins determines containment. The mesh centers and pitch remain fixed. Each angle represents a separate static assembly. Negative slack measures a violated edge constraint, not the force required to insert the pins.
+
+| Input | Ideal gauge | Polygon pair at 0° | Range across samples | Positive samples |
+|---|---:|---:|---:|---:|
+| Fine | +9.61 µm | +10.00 µm | +9.61 to +10.00 µm | 3,600 / 3,600 |
+| Coarse | −46.29 µm | +9.55 µm | −46.29 to +9.55 µm | 321 / 3,600 |
+
+Run `python -m scripts.dowel_rotation` for the [full 0.1° sweep](dowel-rotation-v1.json) over one turn. The sampled counts describe these two GLBs, not a physical success rate. A second calculation using wall triangle normals and nominal axes agreed within 0.001 µm at 0°, 0.7°, 0.8° and 8.6°. Select the fine assembly for any WEB comparison. Keep the coarse assembly as an offline example of a misleading initial fit.
+
+The prospective WEB input is `dowel-fine.glb` from [the fixture archive](dowel-pair.zip), 62,520 bytes and 4,044 triangles. After merging coincident vertices within each component, all three parts form closed, consistently wound solids. The plate has Euler characteristic −2 and each pin has 2. Check those properties before comparing any future output. The [rotation record](dowel-rotation-v1.json) stores the input digest. This is an input audit only.

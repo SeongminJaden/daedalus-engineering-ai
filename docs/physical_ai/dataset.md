@@ -780,3 +780,5 @@ The [transfer replay](embodiment-path-replay-v1.json) groups runs by design, sch
 [Held-torque records](embodiment-substeps-v1.json) pair each frozen design with three integration resolutions and two shoulder limits. Group all resolutions of this path together when splitting data. The control trace records applied torque and the state reached after each hold. A travel violation truncates the last hold. Use elapsed time and evaluated plant steps when aligning failed trials. These are simulated controller traces with shared path provenance.
 
 The [encoder sensitivity record](embodiment-encoder-sensitivity-v1.json) references the payload fit by file digest. Keep all three measurements in the same split. Only the coarse condition supplies a new simulated hold. The 16-bit estimate has no terminal outcome.
+
+The [crossed resolution study](embodiment-encoder-cross-v1.json) adds three simulated holds to the prior coarse hold. Join by design, position bits and velocity step. The archived row repeats an earlier outcome. Keep all four cells together for evaluation.

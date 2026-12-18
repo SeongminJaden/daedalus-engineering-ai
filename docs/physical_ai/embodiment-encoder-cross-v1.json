@@ -1,0 +1,213 @@
+{
+  "case_scope": "Candidate arm. Independent quantization of delayed estimator position and velocity only. All four levels use the same transfer, clipped torques, hold and servo sensing.",
+  "cases": [
+    {
+      "at_3s": {
+        "angle_rad": 0.0030461016213879834,
+        "position_base_m": [
+          6.745050733902858e-05,
+          -0.0002815405256108572,
+          2.4112797208902803e-05
+        ],
+        "position_norm_m": 0.00029051000927811035,
+        "rotation_vector_base_rad": [
+          0.0028701652459576918,
+          0.000579979100937516,
+          -0.0008393514110280828
+        ],
+        "time_s": 3.0,
+        "tool_speed_m_s": 0.0019268885626706836
+      },
+      "estimation": {
+        "first_sample_s": 1.7395833333333333,
+        "input_history_sha256": "d9a56be78038a58d96d12df65383f18d7bfef6fbfbf984aa8547eb08bb5762c8",
+        "intervals": 24,
+        "last_sample_s": 1.9895833333333333,
+        "mass_kg": 0.5500922886120063,
+        "residual_rms_nm": 0.004465486514862286,
+        "rms_sensitivity_nm_per_kg": 2.2904070449582736,
+        "status": "interior",
+        "unbounded_estimate_kg": 0.5500922886120063
+      },
+      "hold_clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hold_rms_position_m": 0.009243205295549782,
+      "position_bits": 16,
+      "position_step_rad": 9.587379924285257e-05,
+      "source": "replayed",
+      "status": "completed",
+      "velocity_step_rad_s": 0.001
+    },
+    {
+      "at_3s": {
+        "angle_rad": 0.0059524618533050985,
+        "position_base_m": [
+          7.151308171543524e-05,
+          -0.0007151270814600985,
+          2.503391556964163e-05
+        ],
+        "position_norm_m": 0.0007191297243354809,
+        "rotation_vector_base_rad": [
+          0.004518501132195006,
+          0.000909718040123465,
+          -0.0037666115702151633
+        ],
+        "time_s": 3.0,
+        "tool_speed_m_s": 0.0019004561126998451
+      },
+      "estimation": {
+        "first_sample_s": 1.7395833333333333,
+        "input_history_sha256": "d9a56be78038a58d96d12df65383f18d7bfef6fbfbf984aa8547eb08bb5762c8",
+        "intervals": 24,
+        "last_sample_s": 1.9895833333333333,
+        "mass_kg": 0.5489344285099711,
+        "residual_rms_nm": 0.031048075527923262,
+        "rms_sensitivity_nm_per_kg": 2.2936044320533298,
+        "status": "interior",
+        "unbounded_estimate_kg": 0.5489344285099711
+      },
+      "hold_clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hold_rms_position_m": 0.009362332584915534,
+      "position_bits": 16,
+      "position_step_rad": 9.587379924285257e-05,
+      "source": "replayed",
+      "status": "completed",
+      "velocity_step_rad_s": 0.01
+    },
+    {
+      "at_3s": {
+        "angle_rad": 0.003608140706021761,
+        "position_base_m": [
+          6.832426203995379e-05,
+          -0.0003762267280132958,
+          2.4247526962145605e-05
+        ],
+        "position_norm_m": 0.0003831484023438891,
+        "rotation_vector_base_rad": [
+          0.003225741590356753,
+          0.000651340576424129,
+          -0.0014795357380602144
+        ],
+        "time_s": 3.0,
+        "tool_speed_m_s": 0.0019210693032975228
+      },
+      "estimation": {
+        "first_sample_s": 1.7395833333333333,
+        "input_history_sha256": "d9a56be78038a58d96d12df65383f18d7bfef6fbfbf984aa8547eb08bb5762c8",
+        "intervals": 24,
+        "last_sample_s": 1.9895833333333333,
+        "mass_kg": 0.549839091261986,
+        "residual_rms_nm": 0.004497889738633442,
+        "rms_sensitivity_nm_per_kg": 2.291087565465469,
+        "status": "interior",
+        "unbounded_estimate_kg": 0.549839091261986
+      },
+      "hold_clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hold_rms_position_m": 0.009268372464839133,
+      "position_bits": 12,
+      "position_step_rad": 0.0015339807878856412,
+      "source": "replayed",
+      "status": "completed",
+      "velocity_step_rad_s": 0.001
+    },
+    {
+      "at_3s": {
+        "angle_rad": 0.006651444211061778,
+        "position_base_m": [
+          7.242284483377492e-05,
+          -0.0008099204299464313,
+          2.5337322414373253e-05
+        ],
+        "position_norm_m": 0.000813546649680004,
+        "rotation_vector_base_rad": [
+          0.004885769323991975,
+          0.0009828278241859163,
+          -0.004405112674337879
+        ],
+        "time_s": 3.0,
+        "tool_speed_m_s": 0.0018947439152866119
+      },
+      "estimation": {
+        "first_sample_s": 1.7395833333333333,
+        "intervals": 24,
+        "last_sample_s": 1.9895833333333333,
+        "mass_kg": 0.5486818274773658,
+        "mode": "12_bit",
+        "position_step_rad": 0.0015339807878856412,
+        "residual_rms_nm": 0.03104554307863365,
+        "rms_sensitivity_nm_per_kg": 2.294285390455003,
+        "status": "interior",
+        "unbounded_estimate_kg": 0.5486818274773658,
+        "velocity_step_rad_s": 0.01
+      },
+      "hold_clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hold_rms_position_m": 0.009389683316612865,
+      "position_bits": 12,
+      "position_step_rad": 0.0015339807878856412,
+      "source": "archived",
+      "status": "completed",
+      "velocity_step_rad_s": 0.01
+    }
+  ],
+  "controller_hz": 96,
+  "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "initial_model_kg": 0.5,
+  "paired_differences": {
+    "coarsen_position": [
+      {
+        "mass_change_kg": -0.0002531973500202733,
+        "terminal_position_norm_change_m": 9.263839306577874e-05,
+        "velocity_step_rad_s": 0.001
+      },
+      {
+        "mass_change_kg": -0.0002526010326052708,
+        "terminal_position_norm_change_m": 9.441692534452306e-05,
+        "velocity_step_rad_s": 0.01
+      }
+    ],
+    "coarsen_velocity": [
+      {
+        "mass_change_kg": -0.0011578601020352242,
+        "position_bits": 16,
+        "terminal_position_norm_change_m": 0.00042861971505737056
+      },
+      {
+        "mass_change_kg": -0.0011572637846202216,
+        "position_bits": 12,
+        "terminal_position_norm_change_m": 0.0004303982473361149
+      }
+    ]
+  },
+  "physical_payload_kg": 0.55,
+  "plant_hz": 192,
+  "schema": "daedalus.encoder_cross.v1",
+  "score_hz": 48,
+  "source_sha256": "9cfd207674779292bfe51e3066f62ddccedef7d055f366725495065b5730285a"
+}

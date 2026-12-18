@@ -119,3 +119,5 @@ The [continuous hold](embodiment.md#one-second-hold-under-excess-load) preserves
 The [payload identification experiment](embodiment.md#estimating-payload-before-the-hold) compares a delayed estimate with a known-mass hold under matched dynamics.
 
 [Encoder resolution](embodiment.md#encoder-resolution-in-the-payload-fit) changes the estimated load while leaving the simulated servo observations unchanged. The resulting 0.489 mm increase in endpoint error applies to the tested trajectory.
+
+The [crossed estimator study](embodiment.md#separating-position-and-velocity-resolution) held the servo measurements fixed. Of the two changes tested, the larger velocity step incurred the greater terminal error penalty at both position resolutions.
