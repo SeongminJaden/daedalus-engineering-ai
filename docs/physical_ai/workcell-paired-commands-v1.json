@@ -1,0 +1,2220 @@
+{
+  "schema": "daedalus.workcell_paired_commands.v1",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "offset_um": 250.0,
+  "diameter_mm": 19.96,
+  "commands": 5184,
+  "counts": {
+    "both_clear": 4972,
+    "source_only_blocked": 89,
+    "visual_only_blocked": 80,
+    "both_blocked": 43
+  },
+  "different_masks": 2329,
+  "fixed_mask_losses": 41,
+  "fixed_mask_gains": 22,
+  "flips_persisting_with_source_mask": 38,
+  "changes": [
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-1",
+      "source_gap_um": 16.966394133240136,
+      "visual_gap_um": -3.820483111446546,
+      "visual_with_source_mask_um": 15.421606447667962,
+      "source_drop": "bushing-0-0",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-2",
+      "source_gap_um": 16.96629855679234,
+      "visual_gap_um": -2.0710090554085236,
+      "visual_with_source_mask_um": 15.69079274924695,
+      "source_drop": "bushing-0-0",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-3",
+      "source_gap_um": 16.95936155281588,
+      "visual_gap_um": -1.9279109153818448,
+      "visual_with_source_mask_um": 11.855377167824601,
+      "source_drop": "bushing-0-0",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-4",
+      "source_gap_um": 16.959081390025347,
+      "visual_gap_um": -2.0941510236478083,
+      "visual_with_source_mask_um": 14.535608461393664,
+      "source_drop": "bushing-0-0",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": 16.953016045937254,
+      "visual_gap_um": -2.556665889118931,
+      "visual_with_source_mask_um": 12.332043270104828,
+      "source_drop": "bushing-0-0",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-7",
+      "source_gap_um": 16.952890681419877,
+      "visual_gap_um": -3.373678665451185,
+      "visual_with_source_mask_um": 16.331150860101825,
+      "source_drop": "bushing-0-0",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-1",
+      "source_gap_um": -5.482447982811667,
+      "visual_gap_um": 15.421606447667962,
+      "visual_with_source_mask_um": -7.421185861541946,
+      "source_drop": null,
+      "visual_drop": "bushing-0-0"
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-2",
+      "source_gap_um": -2.6287774098996546,
+      "visual_gap_um": 15.69079274924695,
+      "visual_with_source_mask_um": -3.383181670610011,
+      "source_drop": null,
+      "visual_drop": "bushing-0-0"
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-3",
+      "source_gap_um": -8.315092482120978,
+      "visual_gap_um": 11.855377167824601,
+      "visual_with_source_mask_um": -14.853256601344775,
+      "source_drop": null,
+      "visual_drop": "bushing-0-0"
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-4",
+      "source_gap_um": -5.282227820670865,
+      "visual_gap_um": 14.535608461393664,
+      "visual_with_source_mask_um": -8.835193553430667,
+      "source_drop": null,
+      "visual_drop": "bushing-0-0"
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-5",
+      "source_gap_um": -2.4193837989076177,
+      "visual_gap_um": 14.596794738277325,
+      "visual_with_source_mask_um": -6.150568520220389,
+      "source_drop": null,
+      "visual_drop": "bushing-0-0"
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": -8.492074001879846,
+      "visual_gap_um": 12.332043270104828,
+      "visual_with_source_mask_um": -14.68291383241796,
+      "source_drop": null,
+      "visual_drop": "bushing-0-0"
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-7",
+      "source_gap_um": -5.468410861613621,
+      "visual_gap_um": 16.331150860101825,
+      "visual_with_source_mask_um": -7.707453769503769,
+      "source_drop": null,
+      "visual_drop": "bushing-0-0"
+    },
+    {
+      "corrupt": "bushing-0-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-8",
+      "source_gap_um": -2.6159896977535206,
+      "visual_gap_um": 15.080452189236357,
+      "visual_with_source_mask_um": -6.030394096225022,
+      "source_drop": null,
+      "visual_drop": "bushing-0-0"
+    },
+    {
+      "corrupt": "bushing-0-1",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-0",
+      "source_gap_um": 16.966705663774146,
+      "visual_gap_um": -4.196471940831614,
+      "visual_with_source_mask_um": 15.464504019473482,
+      "source_drop": "bushing-0-1",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-1",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-2",
+      "source_gap_um": 16.96624735079803,
+      "visual_gap_um": -0.2602662243916809,
+      "visual_with_source_mask_um": 14.46623277611206,
+      "source_drop": "bushing-0-1",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-1",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-7",
+      "source_gap_um": 16.952839632494374,
+      "visual_gap_um": -1.1836266104528481,
+      "visual_with_source_mask_um": 14.860433382102995,
+      "source_drop": "bushing-0-1",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-0",
+      "source_gap_um": -5.870698281161893,
+      "visual_gap_um": 15.464504019473482,
+      "visual_with_source_mask_um": -7.604129798935086,
+      "source_drop": null,
+      "visual_drop": "bushing-0-1"
+    },
+    {
+      "corrupt": "bushing-0-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-2",
+      "source_gap_um": -0.8206701097197844,
+      "visual_gap_um": 14.46623277611206,
+      "visual_with_source_mask_um": -1.5984945829598807,
+      "source_drop": null,
+      "visual_drop": "bushing-0-1"
+    },
+    {
+      "corrupt": "bushing-0-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-3",
+      "source_gap_um": -5.712037638177028,
+      "visual_gap_um": 11.312503713202526,
+      "visual_with_source_mask_um": -12.256354564629813,
+      "source_drop": null,
+      "visual_drop": "bushing-0-1"
+    },
+    {
+      "corrupt": "bushing-0-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-4",
+      "source_gap_um": -3.1047963519603705,
+      "visual_gap_um": 13.301891035396793,
+      "visual_with_source_mask_um": -6.6733722246421765,
+      "source_drop": null,
+      "visual_drop": "bushing-0-1"
+    },
+    {
+      "corrupt": "bushing-0-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-5",
+      "source_gap_um": -0.6465176062234873,
+      "visual_gap_um": 13.967711608968077,
+      "visual_with_source_mask_um": -4.381901342734307,
+      "source_drop": null,
+      "visual_drop": "bushing-0-1"
+    },
+    {
+      "corrupt": "bushing-0-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": -5.8568013736968325,
+      "visual_gap_um": 11.421721801607374,
+      "visual_with_source_mask_um": -12.047633431436916,
+      "source_drop": null,
+      "visual_drop": "bushing-0-1"
+    },
+    {
+      "corrupt": "bushing-0-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-7",
+      "source_gap_um": -3.2572942148239443,
+      "visual_gap_um": 14.860433382102995,
+      "visual_with_source_mask_um": -5.493639238898437,
+      "source_drop": null,
+      "visual_drop": "bushing-0-1"
+    },
+    {
+      "corrupt": "bushing-0-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-8",
+      "source_gap_um": -0.8078928867335383,
+      "visual_gap_um": 13.99655547688894,
+      "visual_with_source_mask_um": -4.216125175694057,
+      "source_drop": null,
+      "visual_drop": "bushing-0-1"
+    },
+    {
+      "corrupt": "bushing-0-2",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-0",
+      "source_gap_um": 16.96658882505489,
+      "visual_gap_um": -1.561121292535661,
+      "visual_with_source_mask_um": 15.29907914549558,
+      "source_drop": "bushing-0-2",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-0",
+      "source_gap_um": -3.2354206814279305,
+      "visual_gap_um": 15.29907914549558,
+      "visual_with_source_mask_um": -4.978610302509151,
+      "source_drop": null,
+      "visual_drop": "bushing-0-2"
+    },
+    {
+      "corrupt": "bushing-0-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-1",
+      "source_gap_um": -1.0601993181910685,
+      "visual_gap_um": 14.418450852336784,
+      "visual_with_source_mask_um": -3.0647676438986386,
+      "source_drop": null,
+      "visual_drop": "bushing-0-2"
+    },
+    {
+      "corrupt": "bushing-0-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-3",
+      "source_gap_um": -3.108982244830541,
+      "visual_gap_um": 13.016148358687557,
+      "visual_with_source_mask_um": -9.659453340289323,
+      "source_drop": null,
+      "visual_drop": "bushing-0-2"
+    },
+    {
+      "corrupt": "bushing-0-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-4",
+      "source_gap_um": -0.9273644288685517,
+      "visual_gap_um": 14.40670766803681,
+      "visual_with_source_mask_um": -4.5115521164883905,
+      "source_drop": null,
+      "visual_drop": "bushing-0-2"
+    },
+    {
+      "corrupt": "bushing-0-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": -3.2215282016797437,
+      "visual_gap_um": 13.113444394677668,
+      "visual_with_source_mask_um": -9.412353177402563,
+      "source_drop": null,
+      "visual_drop": "bushing-0-2"
+    },
+    {
+      "corrupt": "bushing-0-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-7",
+      "source_gap_um": -1.0461768294670741,
+      "visual_gap_um": 15.383935047770873,
+      "visual_with_source_mask_um": -3.279824538465412,
+      "source_drop": null,
+      "visual_drop": "bushing-0-2"
+    },
+    {
+      "corrupt": "bushing-0-3",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": -8.529798766971144,
+      "visual_gap_um": 7.013504121093986,
+      "visual_with_source_mask_um": -2.556748505491008,
+      "source_drop": null,
+      "visual_drop": "bushing-0-3"
+    },
+    {
+      "corrupt": "bushing-0-3",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-7",
+      "source_gap_um": -5.506277890424821,
+      "visual_gap_um": 11.814241425172137,
+      "visual_with_source_mask_um": -3.373758966009055,
+      "source_drop": null,
+      "visual_drop": "bushing-0-3"
+    },
+    {
+      "corrupt": "bushing-0-3",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": 16.952378024346835,
+      "visual_gap_um": -14.682801279964492,
+      "visual_with_source_mask_um": 7.013504121093986,
+      "source_drop": "bushing-0-3",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-3",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-7",
+      "source_gap_um": 16.95232955501412,
+      "visual_gap_um": -7.7073737737611,
+      "visual_with_source_mask_um": 11.814241425172137,
+      "source_drop": "bushing-0-3",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-3",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-1-0",
+      "source_gap_um": 2.304128533560379,
+      "visual_gap_um": -0.16811197819238677,
+      "visual_with_source_mask_um": -0.16811197819238677,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-3",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-1-3",
+      "source_gap_um": 2.5556455874407162,
+      "visual_gap_um": -0.08494102240845514,
+      "visual_with_source_mask_um": -0.08494102240845514,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-3",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-1-6",
+      "source_gap_um": 2.317958998090952,
+      "visual_gap_um": -0.414282580598474,
+      "visual_with_source_mask_um": -0.414282580598474,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-4",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": -5.894535113105947,
+      "visual_gap_um": 9.804712715963046,
+      "visual_with_source_mask_um": 0.04100735084486273,
+      "source_drop": null,
+      "visual_drop": "bushing-0-4"
+    },
+    {
+      "corrupt": "bushing-0-4",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-7",
+      "source_gap_um": -3.295164944683293,
+      "visual_gap_um": 13.78949142647433,
+      "visual_with_source_mask_um": -1.183695442283708,
+      "source_drop": null,
+      "visual_drop": "bushing-0-4"
+    },
+    {
+      "corrupt": "bushing-0-4",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-0",
+      "source_gap_um": -5.870614168498878,
+      "visual_gap_um": 14.531665161998317,
+      "visual_with_source_mask_um": -7.604046746855983,
+      "source_drop": null,
+      "visual_drop": "bushing-0-4"
+    },
+    {
+      "corrupt": "bushing-0-4",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-1",
+      "source_gap_um": -3.2712545531676103,
+      "visual_gap_um": 13.293101463203449,
+      "visual_with_source_mask_um": -5.236281817779659,
+      "source_drop": null,
+      "visual_drop": "bushing-0-4"
+    },
+    {
+      "corrupt": "bushing-0-4",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-2",
+      "source_gap_um": -0.8206149142691438,
+      "visual_gap_um": 14.241847896426588,
+      "visual_with_source_mask_um": -1.5984431956054395,
+      "source_drop": null,
+      "visual_drop": "bushing-0-4"
+    },
+    {
+      "corrupt": "bushing-0-4",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": 16.952382461970714,
+      "visual_gap_um": -12.047534945984484,
+      "visual_with_source_mask_um": 9.804712715963046,
+      "source_drop": "bushing-0-4",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-5",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": -3.259271579628825,
+      "visual_gap_um": 9.94783652797683,
+      "visual_with_source_mask_um": 2.620708675517627,
+      "source_drop": null,
+      "visual_drop": "bushing-0-5"
+    },
+    {
+      "corrupt": "bushing-0-5",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": 16.952403672767723,
+      "visual_gap_um": -9.412268758942494,
+      "visual_with_source_mask_um": 9.94783652797683,
+      "source_drop": "bushing-0-5",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-5",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-8",
+      "source_gap_um": 1.000250720738574,
+      "visual_gap_um": -2.401807140341508,
+      "visual_with_source_mask_um": -2.401807140341508,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-0",
+      "source_gap_um": -8.515994945711494,
+      "visual_gap_um": 12.475873669801075,
+      "visual_with_source_mask_um": -6.832020149659737,
+      "source_drop": null,
+      "visual_drop": "bushing-0-6"
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-1",
+      "source_gap_um": -5.492321252126634,
+      "visual_gap_um": 11.90043708333005,
+      "visual_with_source_mask_um": -3.8206441154344657,
+      "source_drop": null,
+      "visual_drop": "bushing-0-6"
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-2",
+      "source_gap_um": -2.6398915037705724,
+      "visual_gap_um": 13.443611383601867,
+      "visual_with_source_mask_um": -2.071144556355792,
+      "source_drop": null,
+      "visual_drop": "bushing-0-6"
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-3",
+      "source_gap_um": -8.340313819110365,
+      "visual_gap_um": 7.187120355741511,
+      "visual_with_source_mask_um": -1.9280713135470806,
+      "source_drop": null,
+      "visual_drop": "bushing-0-6"
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-4",
+      "source_gap_um": -5.307470165947375,
+      "visual_gap_um": 10.381125089274287,
+      "visual_with_source_mask_um": -2.0942996208778153,
+      "source_drop": null,
+      "visual_drop": "bushing-0-6"
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-5",
+      "source_gap_um": -2.4446432043256223,
+      "visual_gap_um": 10.95691521806573,
+      "visual_with_source_mask_um": 1.207263238772391,
+      "source_drop": null,
+      "visual_drop": "bushing-0-6"
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-7",
+      "source_gap_um": -5.506358374445311,
+      "visual_gap_um": 12.015631241030569,
+      "visual_with_source_mask_um": -3.373839267564391,
+      "source_drop": null,
+      "visual_drop": "bushing-0-6"
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-8",
+      "source_gap_um": -2.652679216889886,
+      "visual_gap_um": 11.104126970029604,
+      "visual_with_source_mask_um": 0.6438853894785712,
+      "source_drop": null,
+      "visual_drop": "bushing-0-6"
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-0",
+      "source_gap_um": 16.96538024403317,
+      "visual_gap_um": -10.233102226912816,
+      "visual_with_source_mask_um": 12.475873669801075,
+      "source_drop": "bushing-0-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-1",
+      "source_gap_um": 16.965156631913032,
+      "visual_gap_um": -7.421027041215264,
+      "visual_with_source_mask_um": 11.90043708333005,
+      "source_drop": "bushing-0-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-2",
+      "source_gap_um": 16.965190313003934,
+      "visual_gap_um": -3.383060497899257,
+      "visual_with_source_mask_um": 13.443611383601867,
+      "source_drop": "bushing-0-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-3",
+      "source_gap_um": 16.957932688929297,
+      "visual_gap_um": -14.853030591288618,
+      "visual_with_source_mask_um": 7.187120355741511,
+      "source_drop": "bushing-0-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-4",
+      "source_gap_um": 16.95782665799353,
+      "visual_gap_um": -8.835027860610092,
+      "visual_with_source_mask_um": 10.381125089274287,
+      "source_drop": "bushing-0-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-5",
+      "source_gap_um": 16.95800342941395,
+      "visual_gap_um": -6.150433121458743,
+      "visual_with_source_mask_um": 10.95691521806573,
+      "source_drop": "bushing-0-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-7",
+      "source_gap_um": 16.951615571620877,
+      "visual_gap_um": -7.70729377902804,
+      "visual_with_source_mask_um": 12.015631241030569,
+      "source_drop": "bushing-0-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-8",
+      "source_gap_um": 16.951992896510962,
+      "visual_gap_um": -6.030258473921704,
+      "visual_with_source_mask_um": 11.104126970029604,
+      "source_drop": "bushing-0-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-1-0",
+      "source_gap_um": 16.965032833231657,
+      "visual_gap_um": -0.16807253648554177,
+      "visual_with_source_mask_um": 12.45649316349018,
+      "source_drop": "bushing-0-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-1-3",
+      "source_gap_um": 16.957953655253462,
+      "visual_gap_um": -0.08490294615449978,
+      "visual_with_source_mask_um": 12.653712035473607,
+      "source_drop": "bushing-0-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-1-6",
+      "source_gap_um": 16.952068468942954,
+      "visual_gap_um": -0.4142428519475494,
+      "visual_with_source_mask_um": 12.407693696184566,
+      "source_drop": "bushing-0-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-7",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-3",
+      "source_gap_um": -5.737258975154272,
+      "visual_gap_um": 0.6616072324924782,
+      "visual_with_source_mask_um": 0.6616072324924782,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-7",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-4",
+      "source_gap_um": -3.1300386972351464,
+      "visual_gap_um": 0.06752065442525157,
+      "visual_with_source_mask_um": 0.06752065442525157,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-7",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-5",
+      "source_gap_um": -0.6717770115322041,
+      "visual_gap_um": 2.9759297259755737,
+      "visual_with_source_mask_um": 2.9759297259755737,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-7",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": -5.8946192260048855,
+      "visual_gap_um": 0.04093860028926699,
+      "visual_with_source_mask_um": 0.04093860028926699,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-7",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-8",
+      "source_gap_um": -0.8445719167152199,
+      "visual_gap_um": 2.4285741518480926,
+      "visual_with_source_mask_um": 2.4285741518480926,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-8",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-1",
+      "source_gap_um": -1.0700872199575358,
+      "visual_gap_um": 0.5854148196517139,
+      "visual_with_source_mask_um": 0.5854148196517139,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-8",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-3",
+      "source_gap_um": -3.1342035818008456,
+      "visual_gap_um": 10.141002335444307,
+      "visual_with_source_mask_um": 3.2459870366388643,
+      "source_drop": null,
+      "visual_drop": "bushing-0-8"
+    },
+    {
+      "corrupt": "bushing-0-8",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-4",
+      "source_gap_um": -0.9526067742456762,
+      "visual_gap_um": 12.759963166386266,
+      "visual_with_source_mask_um": 2.2293397090988183,
+      "source_drop": null,
+      "visual_drop": "bushing-0-8"
+    },
+    {
+      "corrupt": "bushing-0-8",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": -3.2593416260974504,
+      "visual_gap_um": 10.39274751970208,
+      "visual_with_source_mask_um": 2.620654322792182,
+      "source_drop": null,
+      "visual_drop": "bushing-0-8"
+    },
+    {
+      "corrupt": "bushing-0-8",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-0-7",
+      "source_gap_um": -1.0841097097570584,
+      "visual_gap_um": 1.0063091997383062,
+      "visual_with_source_mask_um": 1.0063091997383062,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-8",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-3",
+      "source_gap_um": 16.958138572692462,
+      "visual_gap_um": -9.659282693058602,
+      "visual_with_source_mask_um": 10.141002335444307,
+      "source_drop": "bushing-0-8",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-8",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-4",
+      "source_gap_um": 16.958000944972476,
+      "visual_gap_um": -4.511431638714799,
+      "visual_with_source_mask_um": 12.759963166386266,
+      "source_drop": "bushing-0-8",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-8",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-5",
+      "source_gap_um": 16.958131044573708,
+      "visual_gap_um": -2.613135708226175,
+      "visual_with_source_mask_um": 13.144877272511234,
+      "source_drop": "bushing-0-8",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-0-8",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-0-6",
+      "source_gap_um": 16.951808899242153,
+      "visual_gap_um": -9.41218434126305,
+      "visual_with_source_mask_um": 10.39274751970208,
+      "source_drop": "bushing-0-8",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-2-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-3",
+      "source_gap_um": 4.4186125038592206,
+      "visual_gap_um": -1.6127620547350814,
+      "visual_with_source_mask_um": -1.6127620547350814,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-2-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-4",
+      "source_gap_um": 3.1164379720362985,
+      "visual_gap_um": -2.013383041569311,
+      "visual_with_source_mask_um": -2.013383041569311,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-2-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-5",
+      "source_gap_um": 1.7252098671784872,
+      "visual_gap_um": -0.994207269407188,
+      "visual_with_source_mask_um": -0.994207269407188,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-2-5",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-3",
+      "source_gap_um": 4.418640472824905,
+      "visual_gap_um": -1.612726795307759,
+      "visual_with_source_mask_um": -1.612726795307759,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-2-5",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-4",
+      "source_gap_um": 3.1164731956884184,
+      "visual_gap_um": -2.0133423277793328,
+      "visual_with_source_mask_um": -2.0133423277793328,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-2-5",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-5",
+      "source_gap_um": 1.725253184830036,
+      "visual_gap_um": -0.9941661154953124,
+      "visual_with_source_mask_um": -0.9941661154953124,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-2-8",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-3",
+      "source_gap_um": 16.957077553048787,
+      "visual_gap_um": -1.612691536262076,
+      "visual_with_source_mask_um": 9.874993021151413,
+      "source_drop": "bushing-2-8",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-2-8",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-4",
+      "source_gap_um": 16.957892268744736,
+      "visual_gap_um": -2.0133016145704867,
+      "visual_with_source_mask_um": 10.272759605607988,
+      "source_drop": "bushing-2-8",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-2-8",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-5",
+      "source_gap_um": 16.95792096242585,
+      "visual_gap_um": -0.9941249622200804,
+      "visual_with_source_mask_um": 12.568525530595732,
+      "source_drop": "bushing-2-8",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-0",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-1",
+      "source_gap_um": 16.966275539763085,
+      "visual_gap_um": -2.469673949633683,
+      "visual_with_source_mask_um": 11.625297468762646,
+      "source_drop": "bushing-3-0",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-0",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-2",
+      "source_gap_um": 16.966514261793076,
+      "visual_gap_um": -6.773212509358917,
+      "visual_with_source_mask_um": 8.7322642875233,
+      "source_drop": "bushing-3-0",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-0",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-5",
+      "source_gap_um": 16.95910127986859,
+      "visual_gap_um": -0.8307467027918874,
+      "visual_with_source_mask_um": 13.814070544576271,
+      "source_drop": "bushing-3-0",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-0",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": 16.952748364929686,
+      "visual_gap_um": -0.4731149990198219,
+      "visual_with_source_mask_um": 12.807894299875569,
+      "source_drop": "bushing-3-0",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-0",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": 16.952815108247158,
+      "visual_gap_um": -4.58011827104976,
+      "visual_with_source_mask_um": 11.148985112516621,
+      "source_drop": "bushing-3-0",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-1",
+      "source_gap_um": -1.060284209170731,
+      "visual_gap_um": 11.625297468762646,
+      "visual_with_source_mask_um": 0.18658823287658055,
+      "source_drop": null,
+      "visual_drop": "bushing-3-0"
+    },
+    {
+      "corrupt": "bushing-3-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-2",
+      "source_gap_um": -3.2349238224243377,
+      "visual_gap_um": 8.7322642875233,
+      "visual_with_source_mask_um": -0.18346421407425262,
+      "source_drop": null,
+      "visual_drop": "bushing-3-0"
+    },
+    {
+      "corrupt": "bushing-3-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-4",
+      "source_gap_um": -0.927364541930889,
+      "visual_gap_um": 12.88761953406603,
+      "visual_with_source_mask_um": -5.99897341046346,
+      "source_drop": null,
+      "visual_drop": "bushing-3-0"
+    },
+    {
+      "corrupt": "bushing-3-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-5",
+      "source_gap_um": -3.1090413841403097,
+      "visual_gap_um": 13.814070544576271,
+      "visual_with_source_mask_um": -5.788667801332956,
+      "source_drop": null,
+      "visual_drop": "bushing-3-0"
+    },
+    {
+      "corrupt": "bushing-3-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": -1.0460927515922036,
+      "visual_gap_um": 12.807894299875569,
+      "visual_with_source_mask_um": -2.118490843703094,
+      "source_drop": null,
+      "visual_drop": "bushing-3-0"
+    },
+    {
+      "corrupt": "bushing-3-0",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": -3.222025682148022,
+      "visual_gap_um": 11.148985112516621,
+      "visual_with_source_mask_um": -2.098946895606052,
+      "source_drop": null,
+      "visual_drop": "bushing-3-0"
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-0",
+      "source_gap_um": 16.965306836907306,
+      "visual_gap_um": -1.5796161877378034,
+      "visual_with_source_mask_um": 12.444499239943132,
+      "source_drop": "bushing-3-1",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-2",
+      "source_gap_um": 16.966521014879014,
+      "visual_gap_um": -9.370894194539458,
+      "visual_with_source_mask_um": 8.460449399947874,
+      "source_drop": "bushing-3-1",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-5",
+      "source_gap_um": 16.959098379912273,
+      "visual_gap_um": -3.4150776729441334,
+      "visual_with_source_mask_um": 13.892613616475064,
+      "source_drop": "bushing-3-1",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": 16.952772264254914,
+      "visual_gap_um": -2.67609937823661,
+      "visual_with_source_mask_um": 12.826773712622252,
+      "source_drop": "bushing-3-1",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": 16.952799836204846,
+      "visual_gap_um": -7.215371885900199,
+      "visual_with_source_mask_um": 10.938277559690777,
+      "source_drop": "bushing-3-1",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-0",
+      "source_gap_um": -0.8221698947919603,
+      "visual_gap_um": 12.444499239943132,
+      "visual_with_source_mask_um": -0.2649109598507754,
+      "source_drop": null,
+      "visual_drop": "bushing-3-1"
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-2",
+      "source_gap_um": -5.870200987873747,
+      "visual_gap_um": 8.460449399947874,
+      "visual_with_source_mask_um": -2.801707377878687,
+      "source_drop": null,
+      "visual_drop": "bushing-3-1"
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-3",
+      "source_gap_um": -0.6467124966987731,
+      "visual_gap_um": 12.952890828817065,
+      "visual_with_source_mask_um": -6.6401060029534085,
+      "source_drop": null,
+      "visual_drop": "bushing-3-1"
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-4",
+      "source_gap_um": -3.1047961218510363,
+      "visual_gap_um": 13.139929307784056,
+      "visual_with_source_mask_um": -8.149486908437877,
+      "source_drop": null,
+      "visual_drop": "bushing-3-1"
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-5",
+      "source_gap_um": -5.712100064421757,
+      "visual_gap_um": 13.892613616475064,
+      "visual_with_source_mask_um": -8.373026702306053,
+      "source_drop": null,
+      "visual_drop": "bushing-3-1"
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-6",
+      "source_gap_um": -0.8063939502984951,
+      "visual_gap_um": 13.750199637186864,
+      "visual_with_source_mask_um": -3.120507927252894,
+      "source_drop": null,
+      "visual_drop": "bushing-3-1"
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": -3.257209763853422,
+      "visual_gap_um": 12.826773712622252,
+      "visual_with_source_mask_um": -4.2845431504380525,
+      "source_drop": null,
+      "visual_drop": "bushing-3-1"
+    },
+    {
+      "corrupt": "bushing-3-1",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": -5.857298390943636,
+      "visual_gap_um": 10.938277559690777,
+      "visual_with_source_mask_um": -4.700389028736152,
+      "source_drop": null,
+      "visual_drop": "bushing-3-1"
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-0",
+      "source_gap_um": 16.96534090035902,
+      "visual_gap_um": -3.3642602386141363,
+      "visual_with_source_mask_um": 10.636459722969393,
+      "source_drop": "bushing-3-2",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-1",
+      "source_gap_um": 16.966353257394026,
+      "visual_gap_um": -6.850188119507036,
+      "visual_with_source_mask_um": 9.517989359726641,
+      "source_drop": "bushing-3-2",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-4",
+      "source_gap_um": 16.95900968131346,
+      "visual_gap_um": -0.8528950721994888,
+      "visual_with_source_mask_um": 11.961070062616736,
+      "source_drop": "bushing-3-2",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-5",
+      "source_gap_um": 16.959074546539497,
+      "visual_gap_um": -5.9994069425192,
+      "visual_with_source_mask_um": 11.692573434177525,
+      "source_drop": "bushing-3-2",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-6",
+      "source_gap_um": 16.951941614431686,
+      "visual_gap_um": -0.818930457884004,
+      "visual_with_source_mask_um": 11.758058437647684,
+      "source_drop": "bushing-3-2",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": 16.95278678436919,
+      "visual_gap_um": -4.879082612969585,
+      "visual_with_source_mask_um": 10.533801504692548,
+      "source_drop": "bushing-3-2",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": 16.952762109107358,
+      "visual_gap_um": -9.850625141900535,
+      "visual_with_source_mask_um": 8.496010947876483,
+      "source_drop": "bushing-3-2",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-0",
+      "source_gap_um": -2.630277151475374,
+      "visual_gap_um": 10.636459722969393,
+      "visual_with_source_mask_um": -2.0791760887237802,
+      "source_drop": null,
+      "visual_drop": "bushing-3-2"
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-1",
+      "source_gap_um": -5.482532403244117,
+      "visual_gap_um": 9.517989359726641,
+      "visual_with_source_mask_um": -4.236762613386846,
+      "source_drop": null,
+      "visual_drop": "bushing-3-2"
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-3",
+      "source_gap_um": -2.419575738033669,
+      "visual_gap_um": 12.499058512553326,
+      "visual_with_source_mask_um": -8.400233279354588,
+      "source_drop": null,
+      "visual_drop": "bushing-3-2"
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-4",
+      "source_gap_um": -5.28222742140691,
+      "visual_gap_um": 11.961070062616736,
+      "visual_with_source_mask_um": -10.311268568865758,
+      "source_drop": null,
+      "visual_drop": "bushing-3-2"
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-5",
+      "source_gap_um": -8.31515908377052,
+      "visual_gap_um": 11.692573434177525,
+      "visual_with_source_mask_um": -10.957383903130447,
+      "source_drop": null,
+      "visual_drop": "bushing-3-2"
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-6",
+      "source_gap_um": -2.614490647739193,
+      "visual_gap_um": 11.758058437647684,
+      "visual_with_source_mask_um": -4.886960981812308,
+      "source_drop": null,
+      "visual_drop": "bushing-3-2"
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": -5.468326213608002,
+      "visual_gap_um": 10.533801504692548,
+      "visual_with_source_mask_um": -6.456089660236003,
+      "source_drop": null,
+      "visual_drop": "bushing-3-2"
+    },
+    {
+      "corrupt": "bushing-3-2",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": -8.492570766332335,
+      "visual_gap_um": 8.496010947876483,
+      "visual_with_source_mask_um": -7.316988919420578,
+      "source_drop": null,
+      "visual_drop": "bushing-3-2"
+    },
+    {
+      "corrupt": "bushing-3-3",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": -1.0841372727835723,
+      "visual_gap_um": 10.474039141721015,
+      "visual_with_source_mask_um": -0.4731787372029561,
+      "source_drop": null,
+      "visual_drop": "bushing-3-3"
+    },
+    {
+      "corrupt": "bushing-3-3",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": -3.2587747202852264,
+      "visual_gap_um": 12.302889602596942,
+      "visual_with_source_mask_um": -4.580203529983354,
+      "source_drop": null,
+      "visual_drop": "bushing-3-3"
+    },
+    {
+      "corrupt": "bushing-3-3",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-2-2",
+      "source_gap_um": 4.523412272531418,
+      "visual_gap_um": -0.9098061352769138,
+      "visual_with_source_mask_um": -0.9098061352769138,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-3",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-1",
+      "source_gap_um": -1.0602268819999427,
+      "visual_gap_um": 0.18663023709612758,
+      "visual_with_source_mask_um": 0.18663023709612758,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-3",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-6",
+      "source_gap_um": 1.0017493990294168,
+      "visual_gap_um": -1.357998729514462,
+      "visual_with_source_mask_um": -1.357998729514462,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-3",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": 16.952215803108654,
+      "visual_gap_um": -2.118441613786076,
+      "visual_with_source_mask_um": 10.474039141721015,
+      "source_drop": "bushing-3-3",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-3",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": 16.952228276320355,
+      "visual_gap_um": -2.098892841769992,
+      "visual_with_source_mask_um": 12.302889602596942,
+      "source_drop": "bushing-3-3",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-4",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-6",
+      "source_gap_um": -0.8460165050998975,
+      "visual_gap_um": 10.388855141998942,
+      "visual_with_source_mask_um": 0.9874679620172633,
+      "source_drop": null,
+      "visual_drop": "bushing-3-4"
+    },
+    {
+      "corrupt": "bushing-3-4",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": -3.295249511200277,
+      "visual_gap_um": 11.090851292305803,
+      "visual_with_source_mask_um": -2.676174652792296,
+      "source_drop": null,
+      "visual_drop": "bushing-3-4"
+    },
+    {
+      "corrupt": "bushing-3-4",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": -5.894037819680759,
+      "visual_gap_um": 12.84098736139931,
+      "visual_with_source_mask_um": -7.215471211484415,
+      "source_drop": null,
+      "visual_drop": "bushing-3-4"
+    },
+    {
+      "corrupt": "bushing-3-4",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-2-2",
+      "source_gap_um": 3.4127590842879947,
+      "visual_gap_um": -2.027804904075614,
+      "visual_with_source_mask_um": -2.027804904075614,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-4",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-2-5",
+      "source_gap_um": 3.6177065866303817,
+      "visual_gap_um": -0.00594999650591066,
+      "visual_with_source_mask_um": -0.00594999650591066,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-4",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-6",
+      "source_gap_um": 16.95145197164877,
+      "visual_gap_um": -3.120456134545618,
+      "visual_with_source_mask_um": 10.388855141998942,
+      "source_drop": "bushing-3-4",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-4",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": 16.952231468360736,
+      "visual_gap_um": -4.284482004197204,
+      "visual_with_source_mask_um": 11.090851292305803,
+      "source_drop": "bushing-3-4",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-4",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": 16.952203589612814,
+      "visual_gap_um": -4.700320615136714,
+      "visual_with_source_mask_um": 12.84098736139931,
+      "source_drop": "bushing-3-4",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-5",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-6",
+      "source_gap_um": -2.6541144423977703,
+      "visual_gap_um": 12.398737514299901,
+      "visual_with_source_mask_um": -0.8189972541053359,
+      "source_drop": null,
+      "visual_drop": "bushing-3-5"
+    },
+    {
+      "corrupt": "bushing-3-5",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": -5.506362309849397,
+      "visual_gap_um": 13.078488679521897,
+      "visual_with_source_mask_um": -4.8791694236827166,
+      "source_drop": null,
+      "visual_drop": "bushing-3-5"
+    },
+    {
+      "corrupt": "bushing-3-5",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": -8.529301249431825,
+      "visual_gap_um": 14.10868280865389,
+      "visual_with_source_mask_um": -9.850738534281088,
+      "source_drop": null,
+      "visual_drop": "bushing-3-5"
+    },
+    {
+      "corrupt": "bushing-3-5",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-2-2",
+      "source_gap_um": 2.3021050081627887,
+      "visual_gap_um": -3.1458042850634333,
+      "visual_with_source_mask_um": -3.1458042850634333,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-5",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-2-5",
+      "source_gap_um": 2.5553843644148673,
+      "visual_gap_um": -1.0552244171079668,
+      "visual_with_source_mask_um": -1.0552244171079668,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-5",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-6",
+      "source_gap_um": 16.951473065221837,
+      "visual_gap_um": -4.886900084009882,
+      "visual_with_source_mask_um": 12.398737514299901,
+      "source_drop": "bushing-3-5",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-5",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": 16.952251564028924,
+      "visual_gap_um": -6.456017142353679,
+      "visual_with_source_mask_um": 13.078488679521897,
+      "source_drop": "bushing-3-5",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-5",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": 16.952172278849805,
+      "visual_gap_um": -7.3169065386968075,
+      "visual_with_source_mask_um": 14.10868280865389,
+      "source_drop": "bushing-3-5",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-1",
+      "source_gap_um": -1.0700031428806378,
+      "visual_gap_um": 14.471354353201571,
+      "visual_with_source_mask_um": -2.469817864945642,
+      "source_drop": null,
+      "visual_drop": "bushing-3-6"
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-2",
+      "source_gap_um": -3.2459466269216253,
+      "visual_gap_um": 12.133177073899923,
+      "visual_with_source_mask_um": -6.773398804869185,
+      "source_drop": null,
+      "visual_drop": "bushing-3-6"
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-4",
+      "source_gap_um": -0.9526068871987259,
+      "visual_gap_um": 10.026655047451829,
+      "visual_with_source_mask_um": 3.3742909471296683,
+      "source_drop": null,
+      "visual_drop": "bushing-3-6"
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-5",
+      "source_gap_um": -3.1342627212389838,
+      "visual_gap_um": 12.38961729089355,
+      "visual_with_source_mask_um": -0.8308869847359346,
+      "source_drop": null,
+      "visual_drop": "bushing-3-6"
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": -1.0841946000376272,
+      "visual_gap_um": 13.12230821295425,
+      "visual_with_source_mask_um": -0.4732424760400811,
+      "source_drop": null,
+      "visual_drop": "bushing-3-6"
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": -3.2588447667486475,
+      "visual_gap_um": 14.050542612668165,
+      "visual_with_source_mask_um": -4.580288789721859,
+      "source_drop": null,
+      "visual_drop": "bushing-3-6"
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-2-2",
+      "source_gap_um": 16.96331254912552,
+      "visual_gap_um": -0.9097759096354796,
+      "visual_with_source_mask_um": 10.636908458828628,
+      "source_drop": "bushing-3-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-2",
+      "source_gap_um": 16.965176695270255,
+      "visual_gap_um": -0.18337368632229123,
+      "visual_with_source_mask_um": 12.133177073899923,
+      "source_drop": "bushing-3-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-3",
+      "source_gap_um": 16.956989153518037,
+      "visual_gap_um": -4.879872925628651,
+      "visual_with_source_mask_um": 9.592468351546021,
+      "source_drop": "bushing-3-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-4",
+      "source_gap_um": 16.957783670727007,
+      "visual_gap_um": -5.998850304115427,
+      "visual_with_source_mask_um": 10.026655047451829,
+      "source_drop": "bushing-3-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-5",
+      "source_gap_um": 16.95778271586408,
+      "visual_gap_um": -5.788533732290629,
+      "visual_with_source_mask_um": 12.38961729089355,
+      "source_drop": "bushing-3-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-7",
+      "source_gap_um": 16.95156469992687,
+      "visual_gap_um": -2.118392384091103,
+      "visual_with_source_mask_um": 13.12230821295425,
+      "source_drop": "bushing-3-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-6",
+      "direction_xz": [
+        0,
+        -1
+      ],
+      "target": "bushing-3-8",
+      "source_gap_um": 16.9515124462654,
+      "visual_gap_um": -2.0988387882756725,
+      "visual_with_source_mask_um": 14.050542612668165,
+      "source_drop": "bushing-3-6",
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-7",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-3",
+      "source_gap_um": -0.6719719020577969,
+      "visual_gap_um": 4.871801344065799,
+      "visual_with_source_mask_um": 4.871801344065799,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-7",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-4",
+      "source_gap_um": -3.1300384673461217,
+      "visual_gap_um": 1.272614663700225,
+      "visual_with_source_mask_um": 1.272614663700225,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-7",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-6",
+      "source_gap_um": -0.846071700996362,
+      "visual_gap_um": 0.9874107487067851,
+      "visual_with_source_mask_um": 0.9874107487067851,
+      "source_drop": null,
+      "visual_drop": null
+    },
+    {
+      "corrupt": "bushing-3-8",
+      "direction_xz": [
+        0,
+        1
+      ],
+      "target": "bushing-3-3",
+      "source_gap_um": -2.4448351433961624,
+      "visual_gap_um": 3.138045477366416,
+      "visual_with_source_mask_um": 3.138045477366416,
+      "source_drop": null,
+      "visual_drop": null
+    }
+  ],
+  "scope": "Synthetic offsets at the rejection threshold. The counterfactual reuses the source rejection decision on visual centres for all commands. No physical insertion."
+}

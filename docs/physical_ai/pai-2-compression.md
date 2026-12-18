@@ -11905,3 +11905,16 @@ At 250 µm the fit absorbed enough error to leave many residuals below the cutof
 For [job 400 geometry](workcell-predictive-v1.json), repeat the single-centre experiment with `--predictive`. Withhold the command target throughout. Score each remaining observation against a rigid fit to the other 34. Use the existing 250 µm rejection threshold.
 
 At 250 µm of synthetic displacement, the number of fully clear trials rose from 107 to 122 of 144. The filter rejected 2,567 of 5,040 exposed corrupt observations. Across all trials 123 commands still failed, with minimum clearance −14.85 µm. The archive lists the affected command indices for each failed trial. All trials at 100 and 800 µm cleared. The intermediate case shows why checking only large errors can miss interference.
+
+### Paired command outcomes
+
+[Job 400 command pairs](workcell-paired-commands-v1.json) match the corrupted centre, offset direction and target at 250 µm. The aggregate count fell from 132 to 123 blocked commands, yet 80 previously clear commands became blocked.
+
+| Source outcome | Export clear | Export blocked |
+| --- | ---: | ---: |
+| Clear | 4,972 | 80 |
+| Blocked | 89 | 43 |
+
+The two fits chose different rejection masks in 2,329 of 5,184 commands. Applying the source mask to both geometries left 41 losses and 22 gains. Only 38 of the original 169 disagreements persisted, so fixing the mask also introduced new disagreements.
+
+For example, shifting bushing 0-6 along negative Z changed the gap at 0-3 from +16.96 µm on the source to −14.85 µm on the export. The source fit rejected 0-6. Forcing the same exclusion on the export restored +7.19 µm. This offline experiment probes a registration algorithm at its rejection boundary. The imposed observation error is synthetic.

@@ -1070,3 +1070,9 @@ Run `python -m projects.manipulator.embodiment_fixture_stress` to regenerate the
 | Baseline | 208.532 | 208.762 | 2.433 |
 
 Subtracting the first two column maxima would understate local changes during the motion. These sampled nominal stresses exclude shear, mounting details, fatigue and vibration. They do not establish allowable loads.
+
+### Distributed forearm loads
+
+A root wrench alone does not locate the loads along a beam. For each uniform tube under prescribed rigid motion, the centreline force per metre varies linearly with axial position. A constant couple per metre accounts for rotation of each cross section about its centroid. Integrate both terms along the forearm and apply the distal links and eccentric payload as an equivalent force and moment at its tip.
+
+Run `python -m projects.manipulator.embodiment_fixture_distributed` to regenerate the [development results](embodiment-fixture-distributed-v1.json). Peak force gradient norms were 1.040 and 1.157 N/m² for the candidate and baseline. Peak integrated rotary couples were 0.184 and 0.209 mN·m. These loads provide inputs for a bending calculation. The prescribed trajectories do not model vibration.

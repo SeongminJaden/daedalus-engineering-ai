@@ -16000,3 +16000,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Peak forearm stress](embodiment.md#forearm-root-normal-stress) reached 194.170 and 208.762 kPa on prescribed development trajectories. Next recover distributed rigid acceleration loads along the forearm, checking their integrated force and moment against the root wrench before estimating bending displacement. Preserve reserved results.
 
 [Independent centre predictions](pai-2-compression.md#predicting-each-visible-centre) left 22 of 144 archived WEB trials with interference at 250 µm. The source control also failed 24 trials. Next pair failed command identities across the two geometries to isolate cases that change clearance sign. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, cloud launch or debit.
+
+### Distributed forces and paired clearance changes — 2026-12-19 KST
+
+[Integrated line loads](embodiment.md#distributed-forearm-loads) reproduced all 864 development root wrenches. Next integrate beam curvature for these affine forces, rotary couples and tip loads. Verify the static limit and compare with numerical quadrature before propagating displacement to the tool. Keep reserved outcomes fixed.
+
+[Matched WEB commands](pai-2-compression.md#paired-command-outcomes) exposed 80 new interferences despite nine fewer in aggregate. The offline source identity control had no flips. Next isolate bushing 0-6 and target 0-3 by sweeping the imposed offset across the two rejection transitions. No new organizer email. Authenticated replies and APP access remain unverified. No login retry, upload, debit or cloud launch.

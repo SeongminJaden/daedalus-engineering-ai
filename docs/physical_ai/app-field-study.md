@@ -251,3 +251,5 @@ Use `python -m scripts.workcell_flange_centers candidate.glb --candidate` to rep
 For an offline source control run `python -m scripts.workcell_registration_outlier docs/physical_ai/complex-workcell-001.glb --candidate`. At 800 µm the uncompressed geometry cleared 936 of 5,184 commands before rejection and all afterward. This establishes sensitivity to registration errors even on source geometry. No APP output was used.
 
 Adding `--predictive` to the source control above cleared 120 of 144 trials at 250 µm and left a minimum clearance of −8.53 µm. Both other nonzero amplitudes cleared all trials. The uncompressed source therefore also exhibits threshold sensitivity. This offline control provides no evidence about APP performance.
+
+For a paired identity check run `python -m scripts.workcell_paired_commands docs/physical_ai/complex-workcell-001.glb --candidate`. Comparing the source to itself gives 132 commands blocked on both sides with zero mask changes or clearance flips. A future authorized APP export can replace the second input. Preserve its digest and keep this synthetic injection separate from native geometry measurements.
