@@ -8,7 +8,7 @@ import numpy as np
 import trimesh
 
 from scripts.prepare_interlocked_chain import inspect
-from scripts.workcell_cable_sweep import ROOT, contacts
+from scripts.workcell_cable_sweep import ROOT, contacts, clip, START, END, HALF_X
 
 DIGEST = "492400b4e672840513a21fed72407930f566796986f717c9f00ac39d7534595d"
 
@@ -29,18 +29,46 @@ def profile(mesh):
                         for h in (-100,100,500)])
 
 
-def study(export):
+def crown(triangles):
+    """Highest surface point inside the swept XZ footprint in world coordinates."""
+    bounds=((0,START-HALF_X,END+HALF_X),(2,.083,.087))
+    keep=np.ones(len(triangles),dtype=bool)
+    for axis,lo,hi in bounds:
+        keep &= (triangles[:,:,axis].min(axis=1)<=hi)&(triangles[:,:,axis].max(axis=1)>=lo)
+    best=None
+    for poly in triangles[keep]:
+        if best is not None and poly[:,1].max()<=best[1]:
+            continue
+        for axis,lo,hi in bounds:
+            poly=clip(clip(poly,axis,lo,1),axis,hi,-1)
+        if len(poly):
+            candidate=poly[poly[:,1].argmax()]
+            if best is None or candidate[1]>best[1]:
+                best=candidate
+    if best is None:
+        raise ValueError("No surface inside probe footprint")
+    return dict(point_mm=(best*1000).tolist(),clearance_um=float((.7701-best[1])*1e6))
+
+
+def study(export,render=None):
     result={}
-    for key,path,digest in (("source",ROOT/"cable-sweep-001.glb","839c3a8ef512e5d6c9fb768cfc4d152d90dc743e226153e259df4477611a9790"),
-                            ("job_617",export,DIGEST)):
+    files=[("source",ROOT/"cable-sweep-001.glb","839c3a8ef512e5d6c9fb768cfc4d152d90dc743e226153e259df4477611a9790"),
+                            ("job_617",export,DIGEST)]
+    if render is not None:
+        files.append(("job_619",render,"38a0fbf3fb157503f9744522a07937a9b47fd6d33bdc4140e47e6eb8ee520f20"))
+    for key,path,digest in files:
         if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
             raise ValueError("Unexpected isolated cable file")
         mesh=trimesh.load_scene(path,process=False).to_mesh()
         result[key]=dict(bytes=path.stat().st_size,**inspect(path),**profile(mesh))
+        if render is not None:
+            result[key]["crown"]=crown(mesh.triangles)
     return result
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("export",type=Path)
-    print(json.dumps(study(parser.parse_args().export),indent=2,allow_nan=False))
+    parser.add_argument("--render",type=Path)
+    args=parser.parse_args()
+    print(json.dumps(study(args.export,args.render),indent=2,allow_nan=False))

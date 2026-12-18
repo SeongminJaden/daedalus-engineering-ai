@@ -43,3 +43,13 @@ def test_section_registration_and_matched_source():
     assert [bool(s["intervals_s"]) for s in result["sweeps"]]==[True,False,False]
     with pytest.raises(ValueError,match="registration"):
         profile(mesh.apply_translation([0,.001,0]))
+
+
+def test_crown_clips_sloping_face_to_tip_footprint():
+    from scripts.compare_cable_simulation import crown
+    tri=np.array([[[.5,.769,.085],[.5,.773,.089],[.6,.769,.085]]])
+    witness=crown(tri)
+    assert witness["point_mm"][1:]==pytest.approx([771.,87.])
+    assert witness["clearance_um"]==pytest.approx(-900.)
+    with pytest.raises(ValueError,match="No surface"):
+        crown(tri+[0,0,.01])

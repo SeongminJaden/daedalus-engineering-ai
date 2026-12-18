@@ -83,3 +83,5 @@ The [full-pose study](embodiment.md#matching-the-initial-tool-frame) requires in
 The [timed pose path](embodiment.md#timed-pose-path) adds a common time-varying reference and continuous joint travel, speed and acceleration checks on each polynomial segment. Only the 2 s schedule is eligible for subsequent dynamic assessment.
 
 The [loaded path screen](embodiment.md#loaded-demand-between-waypoints) checks torque demand on each side of every internal knot. It separates joint interpolation error from the additional error a torque-limited controller may introduce during replay.
+
+The [closed-loop transfer](embodiment.md#closed-loop-loaded-transfer) compares two update intervals under matched computed torque. Both 10 N·m controls complete. Both restricted designs cross a sampled joint travel limit. The experiment excludes contact, friction and actuator delay.

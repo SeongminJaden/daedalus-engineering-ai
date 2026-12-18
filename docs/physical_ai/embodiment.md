@@ -415,3 +415,20 @@ The [loaded transfer archive](embodiment-path-load-v1.json) evaluates the two-se
 All three sampled geometric errors peaked at 1.89583 s for both arms. The spline passes through the solved waypoints but deviates from the Cartesian reference between them. Both arms stayed within 10 N·m at every sampled joint and exceeded the 2 N·m shoulder limit. The small difference in tool error does not establish a design advantage.
 
 Run `python -m projects.manipulator.embodiment_path_load` to regenerate the records. These are sampled estimates along prescribed motion. Continuous torque extrema and closed-loop tracking remain unverified.
+
+## Closed-loop loaded transfer
+
+The [eight replay records](embodiment-path-replay-v1.json) use the previous 2 s path, a 0.5 kg offset point mass and a computed-torque controller with proportional and derivative gains of 36 s⁻² and 12 s⁻¹. Controller and simulated plant share the same rigid model. Commands use the right-hand acceleration at internal knots. Each update integrates a constant acceleration computed at the beginning of the step.
+
+| Design | Steps | RMS tracking error | RMS interpolation error | RMS total error |
+|---|---:|---:|---:|---:|
+| Shorter | 96 | 176.145 µm | 22.583 µm | 168.693 µm |
+| Reference | 96 | 176.619 µm | 22.581 µm | 169.142 µm |
+| Shorter | 192 | 89.813 µm | 22.664 µm | 83.671 µm |
+| Reference | 192 | 90.058 µm | 22.662 µm | 83.888 µm |
+
+Both arms completed the path without clipping at 10 N·m per joint. Tracking measures tool displacement from the commanded spline. Interpolation measures spline displacement from the desired Cartesian path. Total error compares the simulated tool directly with that path. The component error vectors can partially cancel. The effect of time step and feedback update rate exceeds the difference between designs.
+
+With the shoulder capped at 2 N·m both arms saturated immediately. The first sampled travel violation occurred at 270.83 ms on the coarse grid and 250 ms on the fine grid. The reference elbow also crossed its travel limit on the coarse grid only. Replay stops at the first observed violation and retains the stopping state. No collision or physical hard stop is modeled.
+
+Run `python -m projects.manipulator.embodiment_path_replay` to reproduce the comparison. The integration and control intervals change together, so these results cannot isolate integration error from control frequency.

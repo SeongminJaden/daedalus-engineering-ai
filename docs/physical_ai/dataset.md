@@ -772,3 +772,5 @@ In the [pose comparison](embodiment-pose-v1.json), group by target ID and select
 The [path archive](embodiment-path-v1.json) stores the common Cartesian reference once per path. Join designs by path ID, waypoint index and schedule duration. A failed IK solve retains its residual and seed provenance. A schedule with unresolved poses has no interpolated joint extrema.
 
 The [loaded path samples](embodiment-path-load-v1.json) reference the timed path by file digest. Within each design retain segment, timestamp and side when joining records. Two samples at one internal knot describe different one-sided accelerations. Deduplicating by time discards torque demand.
+
+The [transfer replay](embodiment-path-replay-v1.json) groups runs by design, scheduled steps and torque limits. Use evaluated steps and elapsed time to identify truncated paths. RMS error through a stopping state covers a shorter interval than a completed transfer. Report completion separately.

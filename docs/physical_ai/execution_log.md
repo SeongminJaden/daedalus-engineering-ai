@@ -15690,3 +15690,11 @@ WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports
 WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. Checked all 21 existing jobs before the single authorized upload. [Job 617](pai-2-compression.md#isolated-cable-under-simulation) completed in 73 s, bringing the list to 22. Three credits quoted and charged, 237 to 234. No +100 µm contact on the Simulation export. No new manual issue. Next, after verifying the guide, list, quote and balance, use the same isolated source under Real-time Render to separate preset from scene effects. Prefer the existing asset. Do not rerun 400 or 617.
 
 78 focused tests passed. All five cable tests passed after adding the registration check. Both JSON files reproduced byte for byte. Site build check passed.
+
+### Closed-loop transfer and isolated rendering control
+
+2026-12-18 KST. [Computed-torque replay](embodiment.md#closed-loop-loaded-transfer) completed on both designs at 10 N·m. With 192 updates, RMS tracking errors were 89.81 and 90.06 µm. At 2 N·m both shoulders clipped immediately and crossed a sampled travel limit at 250 ms. Next, separate integration resolution from controller frequency using fixed command intervals, held applied torque and multiple plant substeps. Preserve truncated paths.
+
+WEB guide and changelog checked. Optimizer 2.0.16 remained the latest visible version. All previous 14 reports were New without replies. Verified 22 jobs before reusing the uploaded jacket. [Job 619](pai-2-compression.md#cable-crown-under-real-time-render) completed in 66 s, bringing the list to 23. Three credits quoted and charged, 234 to 231. Clearance was +100.97 µm versus −160.10 µm on job 400. Manual feedback “Jobs 400 and 619: cable crown crosses inspection path in workcell but clears it in isolation” verified New among 15 reports. No automatic log attached. Close the cable study pending replies. Next, review existing scene evidence for a distinct moving grasp or transfer problem using a local negative control first. Do not resubmit 400, 617 or 619.
+
+82 focused tests passed. All six cable tests passed after adding the crown regression. Replay, Simulation and paired export archives reproduced exactly. Site build check passed.

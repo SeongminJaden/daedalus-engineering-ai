@@ -11382,3 +11382,18 @@ Job 617 used the [single jacket](cable-sweep-001.glb) with Modeled Asset, Simula
 Section bounding-box centers at X = 287.5, 575 and 862.5 mm were within 0.055 mm of the nominal centerline. No alignment adjustment was applied. The isolated source and export both cleared the moving tip at +100 and +500 µm. At −100 µm the contact duration changed from 111.46 to 83.94 ms. Run `python -m scripts.compare_cable_simulation cable-sweep-001_glb.low.glb` to reproduce these results.
 
 The +100 µm contact seen in job 400 did not recur. Both the input scene and application preset changed between the jobs. Attribution requires a matched control.
+
+## Cable crown under Real-time Render
+
+Job 619 reused the uploaded isolated jacket from job 617. The target application changed to Real-time Render. Both runs used Modeled Asset, Triangle, automatic mesh style and quality, GLB only, normal maps off and emission off. The [paired measurements](cable-web-619.json) record one closed, consistently wound shell with 4,380 triangles and 18,312 bytes for job 619. No registration adjustment was applied.
+
+| Geometry | Highest Y in the swept footprint | Signed vertical clearance | Contact at +100 µm nominal |
+|---|---:|---:|---|
+| Source jacket | 770.000 mm | +100.02 µm | None |
+| Isolated Simulation 617 | 769.954 mm | +146.21 µm | None |
+| Isolated Real-time Render 619 | 769.999 mm | +100.97 µm | None |
+| Workcell Real-time Render 400 | 770.260 mm | −160.10 µm | 63.61 ms |
+
+Clip triangles to X from 24 to 1,126 mm and Z from 83 to 87 mm before measuring the maximum. The global maximum can lie at a terminal outside the path. Reproduce the isolated rows with `python -m scripts.compare_cable_simulation simulation.glb --render render.glb`. The [workcell sweep](workcell-web-400-cable-sweep.json) supplies the assembly comparison.
+
+At the same nominal application preset, only the mixed workcell obstructed the inspection tip. Scene context and execution date differ. Neither the internal mechanism nor a contractual error bound is established. A manual quality report requested local deviation warnings for thin components and was listed as New.
