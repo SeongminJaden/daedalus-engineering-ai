@@ -1164,3 +1164,14 @@ Run `python -m projects.manipulator.embodiment_fixture_matched` for the [paired 
 | Tool Jacobian | 19.0071 | 0.6288 | 0.1378 |
 
 Changing plant mass shifted position RMS by more than 18 mm in both replays. At matched mass the Jacobian rates improved position RMS by 4.85 µm. The ranking reversed under the heavier payload. These results isolate sensitivity on one simulated transfer. The controller never estimated the payload in this comparison.
+
+### Payload estimation during transfer
+
+Run `python -m projects.manipulator.embodiment_fixture_live_mass` to reproduce the [one-update experiment](embodiment-fixture-live-mass-v1.json). On candidate row 01, retain the 0.50 kg Jacobian commands and the heavier 0.55 kg simulated plant. Fit the mass from 48 completed intervals of quantized encoder observations and applied torques through 0.500 s. At 0.5104 s, the controller and predictor adopted the estimated 0.54951 kg. The reference remained fixed.
+
+| Candidate transfer | Position RMS (mm) | Terminal position error (mm) | Orientation RMS (mrad) |
+| --- | ---: | ---: | ---: |
+| Fixed model | 19.007 | 21.131 | 140.824 |
+| One mass update | 8.234 | 0.310 | 62.352 |
+
+The terminal error fell below 0.5 mm at the last sample. A single endpoint cannot establish sustained placement. This exploratory timing precedes the original hold-onset estimate. It covers one rigid development transfer with one encoder quantization origin.

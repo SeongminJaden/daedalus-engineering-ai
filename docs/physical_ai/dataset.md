@@ -872,3 +872,5 @@ The [slope comparison](embodiment-fixture-slopes-v1.json) pairs finite-differenc
 [Closed-loop slope records](embodiment-fixture-slope-tracking-v1.json) distinguish position RMS against the rigid interpolated command from position RMS against the original Cartesian path. Both include the initial state and every second controller update for 97 samples. Preserve the hidden plant mass separately from the nominal command and predictor mass.
 
 [Matched payload controls](embodiment-fixture-matched-v1.json) pair the original heavier-plant trace summary with a second run at the nominal model mass. Differences use matched minus heavier. An incomplete transfer retains its status without a paired score. The plant override leaves command generation, prediction and control unchanged.
+
+[In-motion estimation](embodiment-fixture-live-mass-v1.json) retains the frozen no-update result, fitted mass, history digest and observation cutoff. The initial observation has no preceding torque. The fit receives completed intervals only. If it returns no mass, the original controller model remains active. Keep the early update separate from the registered hold protocol.

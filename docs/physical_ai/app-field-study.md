@@ -269,3 +269,5 @@ Use `python -m scripts.workcell_pivot docs/physical_ai/complex-workcell-001.glb 
 Run `python -m scripts.workcell_marker_pair docs/physical_ai/complex-workcell-001.glb --candidate` to check both tray diagonals offline. The source control excludes each target from its own marker pair and clears all 56 combinations. Report marker error and signed clearance separately for future authorized exports.
 
 The offline control `python -m scripts.workcell_diagonal_check docs/physical_ai/complex-workcell-001.glb --candidate` compares two disjoint marker pairs. Shifting both pairs together by 30 µm along X while fixing the bores creates 20 missed interferences. Use an independent position reference before interpreting agreement as evidence of accurate registration.
+
+Run `python -m scripts.workcell_reference_check docs/physical_ai/complex-workcell-001.glb --candidate` for the bounded reference control. With 5 µm uncertainty it separates all 20 original targets from the shared 30 µm shift. With 10 µm uncertainty all shifted targets are inconclusive. Preserve this third outcome when scoring a future export.

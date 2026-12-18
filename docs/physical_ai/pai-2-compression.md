@@ -12019,3 +12019,16 @@ For the five noncorner targets on each tray, [predict the command twice](workcel
 | Source markers shifted together by 30 µm | 20 | 0 | 20 |
 
 A shared translation preserves the separation exactly, so agreement cannot certify clearance. Averaging both predictions still left 16 of 20 export commands blocked. These targets share markers and are statistically dependent.
+
+### Independent position check
+
+The [reference check](workcell-reference-check-v1.json) treats the nominal target as a synthetic independent position reading with a specified uncertainty radius. Measure the farther of the two diagonal predictions from that reading. If this distance plus uncertainty is below 16 µm, both pins clear. If the distance minus uncertainty exceeds 21 µm, at least one prediction is blocked. Otherwise the result is inconclusive. The fixed collision layer gives inner and outer clearance bounds of 16.947 and 20.051 µm, respectively.
+
+| Reference uncertainty | Export targets flagged | Additional detections beyond diagonal disagreement | Export targets inconclusive |
+| --- | ---: | ---: | ---: |
+| 2 µm | 20 | 13 | 0 |
+| 5 µm | 17 | 10 | 3 |
+| 10 µm | 12 | 7 | 8 |
+| 15 µm | 11 | 6 | 9 |
+
+The reading stays fixed as the uncertainty radius increases. At 5 µm the check detected every shared 30 µm marker offset. At 10 µm the same 20 cases were inconclusive. These results assume a registered independent reference. They do not establish that a camera achieves this precision.

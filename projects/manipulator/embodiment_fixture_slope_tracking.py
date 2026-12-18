@@ -29,7 +29,7 @@ def nominal_cell(cells, mass):
     return selected[0]
 
 
-def simulate(arm,spline,spec,*,plant_payload_kg=None):
+def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None):
     mass=spec["evaluator_only"]["physical_payload_kg"] if plant_payload_kg is None else plant_payload_kg
     if not np.isfinite(mass) or mass<0:
         raise ValueError("Expected a finite nonnegative plant payload")
@@ -42,11 +42,19 @@ def simulate(arm,spline,spec,*,plant_payload_kg=None):
         inertia,gravity,bias=point_terms(arm,q,v,mass,com)
         return (mass_matrix(arm,q,DENSITY)+inertia,
                 inverse_dynamics(arm,q,v,np.zeros(arm.dof),DENSITY)+gravity+bias)
+    model_mass=ctrl["nominal_payload_kg"]
     def nominal(q,v):
-        return terms(q,v,ctrl["nominal_payload_kg"])
+        return terms(q,v,model_mass)
 
     q=spline(0.)
     v=np.zeros_like(q)
+    fit=None
+    if early_fit is not None:
+        intervals,estimator=early_fit
+        if type(intervals) is not int or intervals<1 or not callable(estimator):
+            raise ValueError("An early fit requires positive completed intervals and an estimator")
+        evidence=[dict(start_s=0.,end_s=0.,q_rad=q.tolist(),qd_rad_s=v.tolist(),applied_nm=None)]
+        fit=dict(status="update_not_reached",mass_kg=None)
     sensed=(q.copy(),v.copy())
     last=None
     trace=[]
@@ -55,6 +63,12 @@ def simulate(arm,spline,spec,*,plant_payload_kg=None):
     tracking=[]
     status="completed"
     for i in range(round(spec["reference"]["transfer_s"]/dt)):
+        if early_fit is not None and i==intervals+1:
+            fit=estimator(arm,evidence)
+            if fit["mass_kg"] is not None:
+                if not np.isfinite(fit["mass_kg"]) or fit["mass_kg"]<0:
+                    raise ValueError("Invalid fitted payload mass")
+                model_mass=fit["mass_kg"]
         goal,goal_v,goal_a=(spline(i*dt,nu=order) for order in range(3))
         sq,sv=sensed if last is None else predict(*sensed,last,dt,nominal)
         sensed=q.copy(),v.copy()
@@ -74,15 +88,17 @@ def simulate(arm,spline,spec,*,plant_payload_kg=None):
         trace.append(dict(update=i,plant_steps=sub+1,q_rad=q.tolist()))
         if status!="completed":
             break
+        if early_fit is not None and i<intervals:
+            evidence.append(dict(start_s=i*dt,end_s=(i+1)*dt,q_rad=q.tolist(),qd_rad_s=v.tolist(),applied_nm=last.tolist()))
         if (i+1)%2==0:
             ref=spline((i+1)*dt)
             tracking.append(float(np.linalg.norm(forward_kinematics(arm,q).tool_position()-
                                                  forward_kinematics(arm,ref).tool_position())))
-    return dict(status=status,control_trace=trace,clip_counts=clips.tolist(),peak_requested_nm=peak.tolist(),
+    return dict(**({"fit":fit} if early_fit is not None else {}),status=status,control_trace=trace,clip_counts=clips.tolist(),peak_requested_nm=peak.tolist(),
                 rigid_command_tracking_rms_m=float(np.sqrt(np.mean(np.square([0.,*tracking])))))
 
 
-def case(mode,*,plant_payload_kg=None):
+def case(mode,*,plant_payload_kg=None,early_fit=None):
     spec=load_spec((ROOT/"embodiment-task-family-v1.json").read_bytes())
     arm,task,design=inputs(ROLE,TASK)
     nominal=spec["controller"]["nominal_payload_kg"]
@@ -108,7 +124,7 @@ def case(mode,*,plant_payload_kg=None):
         left=6*spline.c[0,k-1]*(times[k]-times[k-1])+2*spline.c[1,k-1]
         if not np.allclose(spline(times[k],nu=2)-left,witness["acceleration_jump_rad_s2"],atol=1e-12,rtol=0):
             raise ValueError("Frozen acceleration jump mismatch")
-    run=simulate(arm,spline,spec,plant_payload_kg=plant_payload_kg)
+    run=simulate(arm,spline,spec,plant_payload_kg=plant_payload_kg,early_fit=early_fit)
     score=score_transfer(arm,task,dict(waypoints=feed["command_ik"]),run)
     trace=run.pop("control_trace")
     return dict(mode=mode,task_sha256=task["task_sha256"],design_sha256=design["design_sha256"],

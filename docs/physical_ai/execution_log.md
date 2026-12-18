@@ -16054,3 +16054,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Plant mass control](embodiment.md#matched-payload-control) reduced candidate row 01 position RMS to 0.634 and 0.629 mm. Next evaluate a causal payload update during the heavier transfer using the existing delayed observation estimator and frozen Jacobian commands. Retain a no-update comparison, distinguish this exploratory timing from hold-onset estimation, and preserve reserved scores.
 
 [Diagonal disagreement](pai-2-compression.md#disagreement-between-tray-diagonals) flagged only seven of 20 affected WEB targets. The offline shared shift control missed all 20. Next test an independent position reference with bounded uncertainty to identify common offsets and retain an inconclusive category. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### In-motion payload estimate and independent reference — 2026-12-19 KST
+
+[One causal update](embodiment.md#payload-estimation-during-transfer) estimated 0.54951 kg and reduced terminal error to 0.310 mm. Next repeat the same transfer with the alternate half-step velocity quantization origin. Verify identical pre-update history and compare both estimates and terminal errors before extending to other arms. Keep hold and reserved outcomes fixed.
+
+[Independent reference](pai-2-compression.md#independent-position-check) flagged 17 of 20 blocked archived WEB targets at 5 µm uncertainty. The offline common shift control was fully detected at 5 µm and inconclusive at 10 µm. Next perturb the reference reading itself within the error disk and compare worst-case classification coverage. No new organizer email. Live replies and APP eligibility remain unverified. No login retry, upload, debit or cloud launch.

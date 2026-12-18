@@ -237,3 +237,5 @@ The [target-frame comparison](embodiment.md#loaded-position-in-the-target-frame)
 [Closed-loop transfer](embodiment.md#closed-loop-transfer-with-a-heavier-payload) gave slightly higher position RMS with Jacobian rates on the first candidate development row. The trial checks both interpolants against identical original targets. No terminal hold or reserved cases entered this comparison.
 
 The [matched payload control](embodiment.md#matched-payload-control) completed 192 updates per interpolation choice without torque clipping or sampled travel violations. The mismatch effect exceeded the difference between interpolation methods on this row. Replacing the simulated load does not demonstrate adaptation to an unknown payload.
+
+[Early payload estimation](embodiment.md#payload-estimation-during-transfer) reduced transfer position RMS by 56.7% in the candidate row 01 comparison. The controller completed 192 updates without torque clipping. The estimator used quantized history with zero phase. This replay does not test robustness across encoder origins.

@@ -1,0 +1,124 @@
+{
+  "control_hz": 96,
+  "estimator_intervals": 48,
+  "frozen_commands_kg": 0.5,
+  "initial_controller_predictor_kg": 0.5,
+  "latest_observation_s": 0.5,
+  "no_update": {
+    "at_2s": {
+      "angle_rad": 0.2002588224637293,
+      "position_base_m": [
+        -0.0016096461189220035,
+        -0.02097592679679644,
+        -0.0019846816888060143
+      ],
+      "position_norm_m": 0.02113100629450963,
+      "rotation_vector_base_rad": [
+        0.13872452849594824,
+        -0.009673018985216204,
+        -0.14410251167779117
+      ],
+      "tick": 96,
+      "time_s": 2.0
+    },
+    "clip_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+    "mode": "task_jacobian",
+    "peak_requested_nm": [
+      0.019559845308112236,
+      4.538557014191815,
+      2.4616386497565315,
+      0.36482980685277294,
+      1.2798572537643729,
+      0.03737888008583864
+    ],
+    "rigid_command_tracking_rms_m": 0.019008328195849803,
+    "status": "completed",
+    "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+    "transfer_orientation_rms_rad": 0.14082441038215762,
+    "transfer_position_rms_m": 0.019007088969329466,
+    "transfer_samples": 97,
+    "updates": 192
+  },
+  "no_update_sha256": "cf6bfd38ff565380e350f94e86f1268c5c1e3fb898913e9be1ae74926405e5ab",
+  "physical_plant_kg": 0.55,
+  "plant_hz": 192,
+  "position_phase": 0.0,
+  "predictor_hz": 96,
+  "role": "candidate",
+  "scheduled_update_tick": 49,
+  "schema": "daedalus.fixture_live_mass.v1",
+  "scope": "One transfer-only update at tick 49 from 48 completed delayed encoder and applied-torque intervals. The estimator quantizes its inputs. The controller and predictor adopt a valid fit without changing the position commands. Missing fit keeps the prior mass. No hold or reserved evaluation.",
+  "score_hz": 48,
+  "split": "development",
+  "task_id": "panel_rows-01",
+  "updated_minus_no_update": {
+    "rigid_command_tracking_rms_m": -0.010773165643908357,
+    "transfer_orientation_rms_rad": -0.07847251110474698,
+    "transfer_position_rms_m": -0.010773119503330531
+  },
+  "velocity_phase": 0.0,
+  "with_update": {
+    "at_2s": {
+      "angle_rad": 0.002250942735277642,
+      "position_base_m": [
+        -2.0403063856644366e-05,
+        -0.00030061276449150354,
+        7.18706114189796e-05
+      ],
+      "position_norm_m": 0.0003097574922026914,
+      "rotation_vector_base_rad": [
+        -0.0012330811985620416,
+        -0.0018724647752134886,
+        -0.0002003237899918298
+      ],
+      "tick": 96,
+      "time_s": 2.0
+    },
+    "clip_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+    "fit": {
+      "first_sample_s": 0.0,
+      "intervals": 48,
+      "last_sample_s": 0.5,
+      "mass_kg": 0.5495057789469987,
+      "raw_history_sha256": "9df32d770d0f1c99e3b06fa8c3f4d53437bc8f9b6ce6a6f0df57b50d47dee530",
+      "residual_rms_nm": 0.04205817574584154,
+      "rms_sensitivity_nm_per_kg": 2.0742241749560635,
+      "status": "interior",
+      "unbounded_estimate_kg": 0.5495057789469987,
+      "update_index": 49,
+      "update_s": 0.5104166666666666
+    },
+    "mode": "task_jacobian",
+    "peak_requested_nm": [
+      0.021225779639103163,
+      4.524426303367867,
+      2.6303166962871782,
+      0.36482980685277294,
+      1.3741447952202708,
+      0.022687381033274185
+    ],
+    "rigid_command_tracking_rms_m": 0.008235162551941446,
+    "status": "completed",
+    "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+    "transfer_orientation_rms_rad": 0.06235189927741064,
+    "transfer_position_rms_m": 0.008233969465998935,
+    "transfer_samples": 97,
+    "updates": 192
+  }
+}
