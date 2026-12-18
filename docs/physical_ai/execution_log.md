@@ -15868,3 +15868,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Eight panel load screens](embodiment.md#panel-transfer-loads) passed. Next implement a bounded feedback replay on panel_rows-01 for both arms at the zero velocity origin. Check against independent fixture poses, preserve signed terminal error and use the prescribed Cartesian endpoint for dwell. Leave the second row and half-step for matched follow-up and keep the slot split reserved.
 
 [Job 400 label audit](pai-2-compression.md#overhead-instance-label-transfer) linked 396 wrong background labels to the previously observed pin loss. No duplicate report. The local deletion control affected nine rays. Fifteen focused tests passed in the combined run. An unrelated rail area test skipped because Shapely was unavailable. No new organizer mail, login retry, upload, debit or cloud activity. APP eligibility and authenticated replies remain unverified.
+
+### First panel feedback and bushing inertia — 2026-12-18 KST
+
+[Both zero-origin trials](embodiment.md#first-panel-feedback-trial) passed the dwell criterion on row 01. Next replay the half-step velocity origin on the same row for both arms. Verify identical pre-estimation histories and transfer scores. Retain the second development row for replication and leave the reserved slots untouched.
+
+[Detached-body checks](pai-2-compression.md#detached-bushing-inertia) found open boundaries on all 36 workcell returns and a closed isolated control. Keep this evidence with the original report. Thirteen focused tests passed. No new organizer email, login retry, upload, debit or cloud activation. APP eligibility and authenticated replies remain unverified.

@@ -810,3 +810,5 @@ The [fixture manifest](embodiment-task-family-v1.json) contains four synthetic t
 The [panel IK archive](embodiment-fixture-ik-v1.json) records 52 joint solutions for 26 prescribed poses across two arms. Retain these as four design–task paths with shared Cartesian references. Velocity-grid interventions enter during estimation and do not create additional IK samples.
 
 [Panel load records](embodiment-fixture-load-v1.json) use the same four development paths at two masses. A torque witness includes its segment and boundary side to distinguish coincident timestamps. Keep evaluation payloads and inverse dynamics diagnostics out of the observation stream.
+
+[Panel row 01](embodiment-fixture-replay-v1.json) contributes two simulated episodes at the zero velocity grid origin. Both retain the signed pose errors at transfer end and hold end, the estimator input digest and the 48 Hz hold samples. The terminal target comes from the fixture manifest.

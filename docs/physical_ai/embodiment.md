@@ -757,7 +757,7 @@ Both arms reached all 13 tool poses on each panel transfer. The solver started f
 | 02 | Candidate | 0.539 | 1.139 |
 | 02 | Baseline | 0.560 | 1.195 |
 
-The extrema cover each joint cubic, including both one-sided accelerations at internal knots. Limits were 2 rad/s and 8 rad/s². The load screen below examines the interpolated reference. Closed-loop tracking remains open.
+The extrema cover each joint cubic, including both one-sided accelerations at internal knots. Limits were 2 rad/s and 8 rad/s². The load screen below examines the interpolated reference. The first feedback trial follows the load screen.
 
 Run `python -m projects.manipulator.embodiment_fixture_ik` to reproduce the [development archive](embodiment-fixture-ik-v1.json).
 
@@ -775,3 +775,20 @@ The shoulder set the peak absolute joint torque in all eight sampled cases. The 
 Each transfer used 97 distinct times. Evaluating both one-sided accelerations at the 11 interior knots gave 108 inverse dynamics evaluations per load. The largest sampled deviations from the prescribed Cartesian path were 27.144 µm in position and 0.131419 mrad in orientation. These estimates cover the interpolated commands before feedback, friction or contact.
 
 Run `python -m projects.manipulator.embodiment_fixture_load` to reproduce the [per-joint peak records](embodiment-fixture-load-v1.json).
+
+## First panel feedback trial
+
+Both arms completed the first development transfer and hold with a simulated 0.55 kg payload. The estimator used 48 intervals and the zero velocity grid origin. We scored tool poses against the prescribed Cartesian path and held the final target fixed for two seconds.
+
+| Measurement | Candidate | Baseline |
+|---|---:|---:|
+| Transfer position RMS (mm) | 18.997 | 19.044 |
+| Transfer orientation RMS (rad) | 0.14093 | 0.13947 |
+| Estimated payload (g) | 549.696 | 548.899 |
+| Peak requested torque (N·m) | 4.8065 | 4.7999 |
+| First confirmed dwell (s) | 3.396 | 3.583 |
+| Position error at 4 s (mm) | 0.1237 | 0.4395 |
+
+The candidate completed the 250 ms dwell 0.1875 s earlier. Neither arm clipped torque. Motion errors remained much larger than settled errors, so the dwell result alone cannot establish precision along the path. This comparison covers one station and one estimator grid origin.
+
+Run `python -m projects.manipulator.embodiment_fixture_replay` to reproduce the [paired replay](embodiment-fixture-replay-v1.json).

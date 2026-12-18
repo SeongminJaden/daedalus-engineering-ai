@@ -155,3 +155,9 @@ Run `python -m scripts.surface_checker_388 surface-128-512.glb candidate.glb` on
 ### Workcell annotation control
 
 For an export of the exact [workcell source](complex-workcell-001.glb), use `python -m scripts.workcell_label_transfer candidate.glb` in the original Y-up metre frame. Compare the name and depth columns independently against the [WEB baseline](pai-2-compression.md#overhead-instance-label-transfer). The identity control matched 1,080 rays. Deleting one pin locally exposed the bench at nine rays. A renamed instance can lose label agreement even when its surface depth is unchanged. This is an offline evaluator.
+
+### Detached part check
+
+Run `python -m scripts.bushing_inertia_screen --candidate workcell.glb` on a candidate export retaining the 36 original bushing names. If names change, establish correspondence separately before interpreting topology. The source control passes all 36 parts. Removing the downward-facing base triangles locally invalidates the solid. Removing vertical walls demonstrates why a small translation residual alone cannot establish closure.
+
+Use `python -m scripts.bushing_inertia_screen --archive workcell-return.glb isolated-return.glb` for the [two archived WEB returns](pai-2-compression.md#detached-bushing-inertia). This reproduces a diagnostic for the existing bushing report. APP behavior remains untested.

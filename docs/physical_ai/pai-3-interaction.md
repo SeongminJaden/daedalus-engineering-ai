@@ -161,3 +161,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 ### Loaded panel paths
 
 [All eight sampled checks](embodiment.md#panel-transfer-loads) passed. The ordering of the two designs by peak torque changed across the panel rows. Retain both arms for feedback simulation.
+
+### Feedback on the first panel
+
+[Both arms achieved dwell](embodiment.md#first-panel-feedback-trial). Retain the 19 mm transfer RMS alongside the endpoint result. Check the half-step velocity grid on the identical transfer before comparing stations.

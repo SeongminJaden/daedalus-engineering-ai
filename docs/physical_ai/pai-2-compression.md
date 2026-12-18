@@ -11671,3 +11671,19 @@ Can a synthetic inspection dataset reuse labels from the original workcell? At 1
 At all 396 mismatched rays, the archived WEB return exposed the bench in place of a pin. The 44 affected pin patches account for the previously observed missing pins. Reusing the original masks would label visible background as hardware. These targeted observations are spatially correlated and do not estimate whole-image accuracy. The name check also depends on how the decoder labels parts.
 
 Run `python -m scripts.workcell_label_transfer workcell_glb.low.glb` to reproduce the [job 400 result](workcell-labels-400-v1.json).
+
+### Detached bushing inertia
+
+A robot picking a bushing needs a separate rigid body. Can the detached mesh supply its mass properties? We examined 36 source parts and the corresponding parts in WEB job 400. We also compared the identical triangles of bushing-3-0 submitted in isolation for job 415.
+
+| Mesh | Closed bodies passing the screen | Boundary edges per part |
+|---|---:|---:|
+| Workcell source | 36 / 36 | 0 |
+| Workcell export | 0 / 36 | 19 to 119 |
+| Isolated source and export | 2 / 2 | 0 |
+
+All workcell export boundaries fell within 1.692 mm of each part’s lowest vertex. The counts remained in the same range when welding positions at six, seven and eight decimal places in metres. Translating the detached surfaces by one metre along Y changed their signed tetrahedral sums by 79.60 to 587.36 cm³. These differences diagnose origin dependence. They have no physical interpretation as a change in material volume.
+
+For the isolated part the source volume was 41.464 cm³ and the return measured 41.400 cm³. Axial inertia divided by mass changed from 290.036 to 289.825 mm² under a uniform-density assumption. The workcell export received no inferred solid properties. Retain the original rigid-body parameters for simulated picking. The screen checks connectivity, winding, volume sign and toroidal topology. It does not certify freedom from self-intersection or identify which optimizer operation opened the parts.
+
+[Per-part measurements](bushing-inertia-400-415-v1.json) · [Reproduction procedure](app-field-study.md#detached-part-check)

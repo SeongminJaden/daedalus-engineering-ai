@@ -1,0 +1,619 @@
+{
+  "schema": "daedalus.bushing_inertia.v1",
+  "weld_digits_m": 7,
+  "shift_y_m": 1.0,
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "parts": {
+      "bushing-0-0": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -6.098637220230962e-14,
+        "solid": {
+          "volume_cm3": 41.463926707631956,
+          "axial_inertia_per_mass_mm2": 290.03620564561567
+        }
+      },
+      "bushing-0-1": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 4.0657581468206416e-14,
+        "solid": {
+          "volume_cm3": 41.46392617929463,
+          "axial_inertia_per_mass_mm2": 290.0362050491992
+        }
+      },
+      "bushing-0-2": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -7.453889935837843e-14,
+        "solid": {
+          "volume_cm3": 41.463929614807604,
+          "axial_inertia_per_mass_mm2": 290.0362026188508
+        }
+      },
+      "bushing-0-3": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -8.809142651444724e-14,
+        "solid": {
+          "volume_cm3": 41.463915710839,
+          "axial_inertia_per_mass_mm2": 290.03621571971115
+        }
+      },
+      "bushing-0-4": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -4.0657581468206416e-14,
+        "solid": {
+          "volume_cm3": 41.46391518249897,
+          "axial_inertia_per_mass_mm2": 290.0362151232883
+        }
+      },
+      "bushing-0-5": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -2.0328790734103208e-14,
+        "solid": {
+          "volume_cm3": 41.46391861801246,
+          "axial_inertia_per_mass_mm2": 290.03621269304534
+        }
+      },
+      "bushing-0-6": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -4.743384504624082e-14,
+        "solid": {
+          "volume_cm3": 41.46391563273172,
+          "axial_inertia_per_mass_mm2": 290.0361875099668
+        }
+      },
+      "bushing-0-7": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -5.421010862427522e-14,
+        "solid": {
+          "volume_cm3": 41.46391510438936,
+          "axial_inertia_per_mass_mm2": 290.0361869135154
+        }
+      },
+      "bushing-0-8": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -2.710505431213761e-14,
+        "solid": {
+          "volume_cm3": 41.46391853987826,
+          "axial_inertia_per_mass_mm2": 290.0361844833497
+        }
+      },
+      "bushing-1-0": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.0842021724855044e-13,
+        "solid": {
+          "volume_cm3": 41.46392798290525,
+          "axial_inertia_per_mass_mm2": 290.03619565081027
+        }
+      },
+      "bushing-1-1": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 2.0328790734103208e-14,
+        "solid": {
+          "volume_cm3": 41.46393205583341,
+          "axial_inertia_per_mass_mm2": 290.03619304538216
+        }
+      },
+      "bushing-1-2": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 6.776263578034403e-15,
+        "solid": {
+          "volume_cm3": 41.46392571059609,
+          "axial_inertia_per_mass_mm2": 290.03620383863574
+        }
+      },
+      "bushing-1-3": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 5.421010862427522e-14,
+        "solid": {
+          "volume_cm3": 41.46391698610284,
+          "axial_inertia_per_mass_mm2": 290.03620572483493
+        }
+      },
+      "bushing-1-4": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -3.3881317890172014e-14,
+        "solid": {
+          "volume_cm3": 41.46392105907409,
+          "axial_inertia_per_mass_mm2": 290.0362031195167
+        }
+      },
+      "bushing-1-5": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -9.486769009248164e-14,
+        "solid": {
+          "volume_cm3": 41.463914713747954,
+          "axial_inertia_per_mass_mm2": 290.036213912631
+        }
+      },
+      "bushing-1-6": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 6.098637220230962e-14,
+        "solid": {
+          "volume_cm3": 41.46391690798004,
+          "axial_inertia_per_mass_mm2": 290.03617751513826
+        }
+      },
+      "bushing-1-7": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 0.0,
+        "solid": {
+          "volume_cm3": 41.46392098088779,
+          "axial_inertia_per_mass_mm2": 290.0361749096815
+        }
+      },
+      "bushing-1-8": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -1.0842021724855044e-13,
+        "solid": {
+          "volume_cm3": 41.46391463566556,
+          "axial_inertia_per_mass_mm2": 290.0361857028027
+        }
+      },
+      "bushing-2-0": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 0.0,
+        "solid": {
+          "volume_cm3": 41.46394692109946,
+          "axial_inertia_per_mass_mm2": 290.03621034140923
+        }
+      },
+      "bushing-2-1": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -7.453889935837843e-14,
+        "solid": {
+          "volume_cm3": 41.463935553429984,
+          "axial_inertia_per_mass_mm2": 290.0362088822574
+        }
+      },
+      "bushing-2-2": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.4230153513872246e-13,
+        "solid": {
+          "volume_cm3": 41.463917399974015,
+          "axial_inertia_per_mass_mm2": 290.0362208746113
+        }
+      },
+      "bushing-2-3": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -6.776263578034403e-14,
+        "solid": {
+          "volume_cm3": 41.46393592464922,
+          "axial_inertia_per_mass_mm2": 290.03622041563506
+        }
+      },
+      "bushing-2-4": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -3.3881317890172014e-14,
+        "solid": {
+          "volume_cm3": 41.46392455678435,
+          "axial_inertia_per_mass_mm2": 290.03621895649195
+        }
+      },
+      "bushing-2-5": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.3552527156068805e-13,
+        "solid": {
+          "volume_cm3": 41.463906403175024,
+          "axial_inertia_per_mass_mm2": 290.0362309488498
+        }
+      },
+      "bushing-2-6": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -7.453889935837843e-14,
+        "solid": {
+          "volume_cm3": 41.46393584639838,
+          "axial_inertia_per_mass_mm2": 290.0361922062405
+        }
+      },
+      "bushing-2-7": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": -6.776263578034403e-15,
+        "solid": {
+          "volume_cm3": 41.46392447862351,
+          "axial_inertia_per_mass_mm2": 290.03619074696405
+        }
+      },
+      "bushing-2-8": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.0842021724855044e-13,
+        "solid": {
+          "volume_cm3": 41.46390632510713,
+          "axial_inertia_per_mass_mm2": 290.036202739172
+        }
+      },
+      "bushing-3-0": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.3552527156068805e-13,
+        "solid": {
+          "volume_cm3": 41.46392889311793,
+          "axial_inertia_per_mass_mm2": 290.03618644596986
+        }
+      },
+      "bushing-3-1": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.0842021724855044e-13,
+        "solid": {
+          "volume_cm3": 41.46391789632842,
+          "axial_inertia_per_mass_mm2": 290.03619651975623
+        }
+      },
+      "bushing-3-2": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.2874900798265365e-13,
+        "solid": {
+          "volume_cm3": 41.46391781826645,
+          "axial_inertia_per_mass_mm2": 290.03616831009754
+        }
+      },
+      "bushing-3-3": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.4230153513872246e-13,
+        "solid": {
+          "volume_cm3": 41.46391789633374,
+          "axial_inertia_per_mass_mm2": 290.03619651976607
+        }
+      },
+      "bushing-3-4": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 6.776263578034403e-14,
+        "solid": {
+          "volume_cm3": 41.46390689935711,
+          "axial_inertia_per_mass_mm2": 290.0362065937183
+        }
+      },
+      "bushing-3-5": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.2197274440461925e-13,
+        "solid": {
+          "volume_cm3": 41.46390682127857,
+          "axial_inertia_per_mass_mm2": 290.03617838392034
+        }
+      },
+      "bushing-3-6": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.6940658945086007e-13,
+        "solid": {
+          "volume_cm3": 41.463917818263496,
+          "axial_inertia_per_mass_mm2": 290.03616831009265
+        }
+      },
+      "bushing-3-7": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.0842021724855044e-13,
+        "solid": {
+          "volume_cm3": 41.46390682127798,
+          "axial_inertia_per_mass_mm2": 290.0361783839196
+        }
+      },
+      "bushing-3-8": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.3552527156068805e-13,
+        "solid": {
+          "volume_cm3": 41.46390674315681,
+          "axial_inertia_per_mass_mm2": 290.0361501736625
+        }
+      }
+    }
+  },
+  "workcell": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "parts": {
+      "bushing-0-0": {
+        "boundary_edges": 19,
+        "overused_edges": 0,
+        "shift_delta_cm3": 79.60099191720963,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.48345327377319336
+      },
+      "bushing-0-1": {
+        "boundary_edges": 40,
+        "overused_edges": 0,
+        "shift_delta_cm3": 356.6686167628674,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.5639791488647461
+      },
+      "bushing-0-2": {
+        "boundary_edges": 28,
+        "overused_edges": 0,
+        "shift_delta_cm3": 423.3829083748475,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.6445646286010742
+      },
+      "bushing-0-3": {
+        "boundary_edges": 25,
+        "overused_edges": 0,
+        "shift_delta_cm3": 128.65164066822035,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.5639791488647461
+      },
+      "bushing-0-4": {
+        "boundary_edges": 26,
+        "overused_edges": 0,
+        "shift_delta_cm3": 214.33137219095684,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.08052587509155273
+      },
+      "bushing-0-5": {
+        "boundary_edges": 38,
+        "overused_edges": 0,
+        "shift_delta_cm3": 475.71936927267194,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.5639791488647461
+      },
+      "bushing-0-6": {
+        "boundary_edges": 20,
+        "overused_edges": 0,
+        "shift_delta_cm3": 148.14732889304838,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.08052587509155273
+      },
+      "bushing-0-7": {
+        "boundary_edges": 27,
+        "overused_edges": 0,
+        "shift_delta_cm3": 148.6298684554298,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.5639791488647461
+      },
+      "bushing-0-8": {
+        "boundary_edges": 40,
+        "overused_edges": 0,
+        "shift_delta_cm3": 400.5492214814349,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.7251501083374023
+      },
+      "bushing-1-0": {
+        "boundary_edges": 41,
+        "overused_edges": 0,
+        "shift_delta_cm3": 548.9772602782493,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.6445646286010742
+      },
+      "bushing-1-1": {
+        "boundary_edges": 43,
+        "overused_edges": 0,
+        "shift_delta_cm3": 578.4012800417552,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.8057355880737305
+      },
+      "bushing-1-2": {
+        "boundary_edges": 49,
+        "overused_edges": 0,
+        "shift_delta_cm3": 580.9945986433955,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.6445646286010742
+      },
+      "bushing-1-3": {
+        "boundary_edges": 36,
+        "overused_edges": 0,
+        "shift_delta_cm3": 555.9824199963259,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.6445646286010742
+      },
+      "bushing-1-4": {
+        "boundary_edges": 47,
+        "overused_edges": 0,
+        "shift_delta_cm3": 559.2909161370821,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.7251501083374023
+      },
+      "bushing-1-5": {
+        "boundary_edges": 58,
+        "overused_edges": 0,
+        "shift_delta_cm3": 581.8420481578102,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.1279582977294922
+      },
+      "bushing-1-6": {
+        "boundary_edges": 37,
+        "overused_edges": 0,
+        "shift_delta_cm3": 497.80576450153546,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.6445646286010742
+      },
+      "bushing-1-7": {
+        "boundary_edges": 52,
+        "overused_edges": 0,
+        "shift_delta_cm3": 519.2883540097171,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.4503002166748047
+      },
+      "bushing-1-8": {
+        "boundary_edges": 62,
+        "overused_edges": 0,
+        "shift_delta_cm3": 522.4251626341214,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.8863210678100586
+      },
+      "bushing-2-0": {
+        "boundary_edges": 77,
+        "overused_edges": 0,
+        "shift_delta_cm3": 480.97284581002003,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.8057355880737305
+      },
+      "bushing-2-1": {
+        "boundary_edges": 92,
+        "overused_edges": 0,
+        "shift_delta_cm3": 586.669695398001,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.1280179023742676
+      },
+      "bushing-2-2": {
+        "boundary_edges": 86,
+        "overused_edges": 0,
+        "shift_delta_cm3": 583.6694926871406,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.2891292572021484
+      },
+      "bushing-2-3": {
+        "boundary_edges": 76,
+        "overused_edges": 0,
+        "shift_delta_cm3": 454.9964401577475,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.8057355880737305
+      },
+      "bushing-2-4": {
+        "boundary_edges": 63,
+        "overused_edges": 0,
+        "shift_delta_cm3": 555.7352074395301,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.8057355880737305
+      },
+      "bushing-2-5": {
+        "boundary_edges": 83,
+        "overused_edges": 0,
+        "shift_delta_cm3": 582.0865713778526,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.8057355880737305
+      },
+      "bushing-2-6": {
+        "boundary_edges": 85,
+        "overused_edges": 0,
+        "shift_delta_cm3": 457.48985563065503,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.8863210678100586
+      },
+      "bushing-2-7": {
+        "boundary_edges": 80,
+        "overused_edges": 0,
+        "shift_delta_cm3": 576.3554636567154,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.0474324226379395
+      },
+      "bushing-2-8": {
+        "boundary_edges": 102,
+        "overused_edges": 0,
+        "shift_delta_cm3": 587.3644121958677,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.0474324226379395
+      },
+      "bushing-3-0": {
+        "boundary_edges": 82,
+        "overused_edges": 0,
+        "shift_delta_cm3": 579.8599263459416,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.8863210678100586
+      },
+      "bushing-3-1": {
+        "boundary_edges": 87,
+        "overused_edges": 0,
+        "shift_delta_cm3": 582.7412417206783,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.0474324226379395
+      },
+      "bushing-3-2": {
+        "boundary_edges": 99,
+        "overused_edges": 0,
+        "shift_delta_cm3": 585.5045792089916,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.0474324226379395
+      },
+      "bushing-3-3": {
+        "boundary_edges": 93,
+        "overused_edges": 0,
+        "shift_delta_cm3": 583.2821978929796,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 0.9668469429016113
+      },
+      "bushing-3-4": {
+        "boundary_edges": 112,
+        "overused_edges": 0,
+        "shift_delta_cm3": 583.4283637534317,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.3697147369384766
+      },
+      "bushing-3-5": {
+        "boundary_edges": 91,
+        "overused_edges": 0,
+        "shift_delta_cm3": 586.0572001612495,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.0474324226379395
+      },
+      "bushing-3-6": {
+        "boundary_edges": 115,
+        "overused_edges": 0,
+        "shift_delta_cm3": 581.8021241665859,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.6114115715026855
+      },
+      "bushing-3-7": {
+        "boundary_edges": 106,
+        "overused_edges": 0,
+        "shift_delta_cm3": 586.3443371089497,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.6919970512390137
+      },
+      "bushing-3-8": {
+        "boundary_edges": 119,
+        "overused_edges": 0,
+        "shift_delta_cm3": 584.9299313348174,
+        "solid": null,
+        "highest_boundary_above_bottom_mm": 1.1279582977294922
+      }
+    }
+  },
+  "control": {
+    "sha256": "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c",
+    "parts": {
+      "bushing-3-0": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 1.3552527156068805e-13,
+        "solid": {
+          "volume_cm3": 41.46392889311793,
+          "axial_inertia_per_mass_mm2": 290.03618644596986
+        }
+      }
+    }
+  },
+  "isolated": {
+    "sha256": "f414247eaa6b58f8415fde64ed9ca04a45fd71b4906f7d2bf777d34f67de7ebb",
+    "parts": {
+      "bushing-3-0": {
+        "boundary_edges": 0,
+        "overused_edges": 0,
+        "shift_delta_cm3": 4.743384504624082e-14,
+        "solid": {
+          "volume_cm3": 41.39973182045377,
+          "axial_inertia_per_mass_mm2": 289.82459568572784
+        }
+      }
+    }
+  }
+}
