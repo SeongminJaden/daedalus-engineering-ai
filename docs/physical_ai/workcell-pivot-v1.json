@@ -1,0 +1,777 @@
+{
+  "schema": "daedalus.workcell_pivot.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "site_order": [
+    "bushing-0-0",
+    "bushing-0-1",
+    "bushing-0-2",
+    "bushing-0-3",
+    "bushing-0-4",
+    "bushing-0-5",
+    "bushing-0-6",
+    "bushing-0-7",
+    "bushing-0-8",
+    "bushing-1-0",
+    "bushing-1-1",
+    "bushing-1-2",
+    "bushing-1-3",
+    "bushing-1-4",
+    "bushing-1-5",
+    "bushing-1-6",
+    "bushing-1-7",
+    "bushing-1-8",
+    "bushing-2-0",
+    "bushing-2-1",
+    "bushing-2-2",
+    "bushing-2-3",
+    "bushing-2-4",
+    "bushing-2-5",
+    "bushing-2-6",
+    "bushing-2-7",
+    "bushing-2-8",
+    "bushing-3-0",
+    "bushing-3-1",
+    "bushing-3-2",
+    "bushing-3-3",
+    "bushing-3-4",
+    "bushing-3-5",
+    "bushing-3-6",
+    "bushing-3-7",
+    "bushing-3-8"
+  ],
+  "source": {
+    "sufficient_angle_bounds_mrad": {
+      "pivot_0um": 0.17129266545266558,
+      "pivot_5um": 0.12078504009605694,
+      "pivot_10um": 0.07027741481647953,
+      "pivot_15um": 0.019769789581721934
+    },
+    "sites": [
+      {
+        "radius_mm": 98.99494451922922,
+        "rotation_error_mrad": 1.0557358247605105e-05,
+        "signed_margin_um": 16.965554604090812,
+        "limiting_normal_xz": [
+          -0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744266,
+        "rotation_error_mrad": 2.3457033071901624e-06,
+        "signed_margin_um": 16.966129053873694,
+        "limiting_normal_xz": [
+          -0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 98.99494583631831,
+        "rotation_error_mrad": -1.317372286265692e-05,
+        "signed_margin_um": 16.964765012389762,
+        "limiting_normal_xz": [
+          0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 70.00000029802322,
+        "rotation_error_mrad": 7.448346489165907e-07,
+        "signed_margin_um": 16.96450724322958,
+        "limiting_normal_xz": [
+          0.12240940219482677,
+          0.9924796916079971
+        ]
+      },
+      {
+        "radius_mm": 1.862645149230957e-06,
+        "rotation_error_mrad": -1.1210928876274915e-12,
+        "signed_margin_um": 16.964332108529433,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 70.00000216066837,
+        "rotation_error_mrad": -7.448368821238283e-07,
+        "signed_margin_um": 16.9642075715324,
+        "limiting_normal_xz": [
+          0.12240940219482677,
+          0.9924796916079971
+        ]
+      },
+      {
+        "radius_mm": 98.99494451922922,
+        "rotation_error_mrad": -1.1388139006536391e-05,
+        "signed_margin_um": 16.958077825942816,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744266,
+        "rotation_error_mrad": -2.3457063651530186e-06,
+        "signed_margin_um": 16.958766096404272,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 98.99494583631831,
+        "rotation_error_mrad": 1.4004499318795876e-05,
+        "signed_margin_um": 16.95751697013137,
+        "limiting_normal_xz": [
+          0.12240940219482677,
+          0.9924796916079971
+        ]
+      },
+      {
+        "radius_mm": 98.99494276311044,
+        "rotation_error_mrad": 3.9656176409272675e-06,
+        "signed_margin_um": 16.9657188027611,
+        "limiting_normal_xz": [
+          -0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744267,
+        "rotation_error_mrad": -4.724373631130543e-06,
+        "signed_margin_um": 16.96607972973517,
+        "limiting_normal_xz": [
+          -0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 98.99494100699172,
+        "rotation_error_mrad": 1.3038886905978462e-06,
+        "signed_margin_um": 16.96493305675291,
+        "limiting_normal_xz": [
+          -0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 69.99999781449634,
+        "rotation_error_mrad": 7.448400921895465e-07,
+        "signed_margin_um": 16.964299837865862,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 2.483526884144993e-06,
+        "rotation_error_mrad": 3.573964129819411e-12,
+        "signed_margin_um": 16.96423621586757,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 69.99999533096951,
+        "rotation_error_mrad": -7.448318051838549e-07,
+        "signed_margin_um": 16.96345431922465,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 98.99494276311044,
+        "rotation_error_mrad": -4.796386383802153e-06,
+        "signed_margin_um": 16.95832785791537,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744267,
+        "rotation_error_mrad": 4.7243839080067895e-06,
+        "signed_margin_um": 16.958730784810346,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 98.99494100699172,
+        "rotation_error_mrad": -4.731022149604888e-07,
+        "signed_margin_um": 16.957885474806062,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 98.99494627534798,
+        "rotation_error_mrad": 1.1685654823059323e-05,
+        "signed_margin_um": 16.965292906121963,
+        "limiting_normal_xz": [
+          0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744334,
+        "rotation_error_mrad": 1.4176911499053213e-05,
+        "signed_margin_um": 16.964964407338233,
+        "limiting_normal_xz": [
+          -0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 98.99495329982354,
+        "rotation_error_mrad": -2.7498342343828026e-05,
+        "signed_margin_um": 16.961510591452164,
+        "limiting_normal_xz": [
+          0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 70.00000278155005,
+        "rotation_error_mrad": 7.448415499792297e-07,
+        "signed_margin_um": 16.964299011483497,
+        "limiting_normal_xz": [
+          0.12240940219482677,
+          0.9924796916079971
+        ]
+      },
+      {
+        "radius_mm": 9.93410742555767e-06,
+        "rotation_error_mrad": 7.366106536152689e-12,
+        "signed_margin_um": 16.963599702331244,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 70.00001271565759,
+        "rotation_error_mrad": -7.44828909139624e-07,
+        "signed_margin_um": 16.962265613292352,
+        "limiting_normal_xz": [
+          0.4052386342473752,
+          0.9142109435536866
+        ]
+      },
+      {
+        "radius_mm": 98.99494627534798,
+        "rotation_error_mrad": -1.2516417898221033e-05,
+        "signed_margin_um": 16.957939040718184,
+        "limiting_normal_xz": [
+          0.12240940219482677,
+          0.9924796916079971
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744334,
+        "rotation_error_mrad": -1.4176897550068818e-05,
+        "signed_margin_um": 16.9579323128638,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 98.99495329982354,
+        "rotation_error_mrad": 2.8329137416837315e-05,
+        "signed_margin_um": 16.95449287535296,
+        "limiting_normal_xz": [
+          0.4052386342473752,
+          0.9142109435536866
+        ]
+      },
+      {
+        "radius_mm": 98.994939250873,
+        "rotation_error_mrad": -7.788229440201523e-14,
+        "signed_margin_um": 16.964466107946897,
+        "limiting_normal_xz": [
+          0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744263,
+        "rotation_error_mrad": -7.448366337493431e-07,
+        "signed_margin_um": 16.965631595358342,
+        "limiting_normal_xz": [
+          0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 98.994939250873,
+        "rotation_error_mrad": 8.307798742224133e-07,
+        "signed_margin_um": 16.966110349325366,
+        "limiting_normal_xz": [
+          -0.17098370334240726,
+          -0.9852738569511097
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744263,
+        "rotation_error_mrad": 7.448366526307027e-07,
+        "signed_margin_um": 16.96323023629709,
+        "limiting_normal_xz": [
+          0.12240940219482677,
+          0.9924796916079971
+        ]
+      },
+      {
+        "radius_mm": 0.0,
+        "rotation_error_mrad": -4.2664215885905397e-14,
+        "signed_margin_um": 16.96401925934711,
+        "limiting_normal_xz": [
+          0.12240940219482677,
+          0.9924796916079971
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744263,
+        "rotation_error_mrad": -7.448341933786028e-07,
+        "signed_margin_um": 16.96431646277738,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 98.994939250873,
+        "rotation_error_mrad": -8.307798515960764e-07,
+        "signed_margin_um": 16.957581978846793,
+        "limiting_normal_xz": [
+          0.12240940219482677,
+          0.9924796916079971
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744263,
+        "rotation_error_mrad": 7.448341920764575e-07,
+        "signed_margin_um": 16.958466964665796,
+        "limiting_normal_xz": [
+          0.12240940219482677,
+          0.9924796916079971
+        ]
+      },
+      {
+        "radius_mm": 98.994939250873,
+        "rotation_error_mrad": 4.266421588589642e-14,
+        "signed_margin_um": 16.958718803859394,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      }
+    ],
+    "minimum_um": 16.95449287535296,
+    "guaranteed_clear": [
+      {
+        "pivot_error_bound_um": 0,
+        "count": 36
+      },
+      {
+        "pivot_error_bound_um": 1,
+        "count": 36
+      },
+      {
+        "pivot_error_bound_um": 2,
+        "count": 36
+      },
+      {
+        "pivot_error_bound_um": 5,
+        "count": 36
+      },
+      {
+        "pivot_error_bound_um": 10,
+        "count": 36
+      },
+      {
+        "pivot_error_bound_um": 15,
+        "count": 36
+      },
+      {
+        "pivot_error_bound_um": 20,
+        "count": 0
+      }
+    ]
+  },
+  "visual": {
+    "sufficient_angle_bounds_mrad": {
+      "pivot_0um": 0.17129266545266558,
+      "pivot_5um": 0.12078504009605694,
+      "pivot_10um": 0.07027741481647953,
+      "pivot_15um": 0.019769789581721934
+    },
+    "sites": [
+      {
+        "radius_mm": 98.99494451922922,
+        "rotation_error_mrad": -0.12003444761224201,
+        "signed_margin_um": 5.113120334495139,
+        "limiting_normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744266,
+        "rotation_error_mrad": -0.1534678439930538,
+        "signed_margin_um": 6.249765482326669,
+        "limiting_normal_xz": [
+          0.9996988048246489,
+          -0.02454179358092141
+        ]
+      },
+      {
+        "radius_mm": 98.99494583631831,
+        "rotation_error_mrad": -0.08615288914457925,
+        "signed_margin_um": 8.464497439315128,
+        "limiting_normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ]
+      },
+      {
+        "radius_mm": 70.00000029802322,
+        "rotation_error_mrad": -0.07991786660303322,
+        "signed_margin_um": 11.381860749410528,
+        "limiting_normal_xz": [
+          0.024530444045786696,
+          0.9996990833820528
+        ]
+      },
+      {
+        "radius_mm": 1.862645149230957e-06,
+        "rotation_error_mrad": -0.11627542574873001,
+        "signed_margin_um": 16.964331893555563,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 70.00000216066837,
+        "rotation_error_mrad": -0.1447401733195943,
+        "signed_margin_um": 6.859360738707688,
+        "limiting_normal_xz": [
+          0.024530444045786696,
+          -0.9996990833820528
+        ]
+      },
+      {
+        "radius_mm": 98.99494451922922,
+        "rotation_error_mrad": -0.06535577878951934,
+        "signed_margin_um": 10.515917807304987,
+        "limiting_normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744266,
+        "rotation_error_mrad": -0.12879419038718332,
+        "signed_margin_um": 7.973010727767294,
+        "limiting_normal_xz": [
+          -0.9996987904126633,
+          0.0245423806395723
+        ]
+      },
+      {
+        "radius_mm": 98.99494583631831,
+        "rotation_error_mrad": -0.14691712617519093,
+        "signed_margin_um": 2.4639535894203926,
+        "limiting_normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ]
+      },
+      {
+        "radius_mm": 98.99494276311044,
+        "rotation_error_mrad": 0.29273091756093395,
+        "signed_margin_um": -11.978851109581413,
+        "limiting_normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744267,
+        "rotation_error_mrad": 0.234025672413109,
+        "signed_margin_um": 0.6085164267668336,
+        "limiting_normal_xz": [
+          -0.9996987904126633,
+          -0.0245423806395723
+        ]
+      },
+      {
+        "radius_mm": 98.99494100699172,
+        "rotation_error_mrad": 0.2818071045116721,
+        "signed_margin_um": -10.902336572337843,
+        "limiting_normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ]
+      },
+      {
+        "radius_mm": 69.99999781449634,
+        "rotation_error_mrad": 0.2825947614120503,
+        "signed_margin_um": -2.787528990940216,
+        "limiting_normal_xz": [
+          0.024530444045786696,
+          -0.9996990833820528
+        ]
+      },
+      {
+        "radius_mm": 2.483526884144993e-06,
+        "rotation_error_mrad": 0.27410331414237843,
+        "signed_margin_um": 16.964235540185836,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 69.99999533096951,
+        "rotation_error_mrad": 0.21795460987046206,
+        "signed_margin_um": 1.7219397782132495,
+        "limiting_normal_xz": [
+          -0.024530444045786696,
+          0.9996990833820528
+        ]
+      },
+      {
+        "radius_mm": 98.99494276311044,
+        "rotation_error_mrad": 0.3278473378446931,
+        "signed_margin_um": -15.44247783752048,
+        "limiting_normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744267,
+        "rotation_error_mrad": 0.2829771981392294,
+        "signed_margin_um": -2.8127287653913897,
+        "limiting_normal_xz": [
+          0.9996988048246489,
+          0.02454179358092141
+        ]
+      },
+      {
+        "radius_mm": 98.99494100699172,
+        "rotation_error_mrad": 0.28199179400464647,
+        "signed_margin_um": -10.91788688964944,
+        "limiting_normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ]
+      },
+      {
+        "radius_mm": 98.99494627534798,
+        "rotation_error_mrad": 0.33721201071399265,
+        "signed_margin_um": -16.378299518051907,
+        "limiting_normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744334,
+        "rotation_error_mrad": 0.2232223242794698,
+        "signed_margin_um": 1.3593287708259238,
+        "limiting_normal_xz": [
+          -0.9996987904126633,
+          -0.0245423806395723
+        ]
+      },
+      {
+        "radius_mm": 98.99495329982354,
+        "rotation_error_mrad": 0.27620140942276133,
+        "signed_margin_um": -10.33118684803068,
+        "limiting_normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ]
+      },
+      {
+        "radius_mm": 70.00000278155005,
+        "rotation_error_mrad": 0.19243530894035182,
+        "signed_margin_um": 3.521674272253736,
+        "limiting_normal_xz": [
+          0.024530444045786696,
+          -0.9996990833820528
+        ]
+      },
+      {
+        "radius_mm": 9.93410742555767e-06,
+        "rotation_error_mrad": 0.2893040484659741,
+        "signed_margin_um": 16.963602554695424,
+        "limiting_normal_xz": [
+          -0.12240917167416103,
+          0.9924797200396821
+        ]
+      },
+      {
+        "radius_mm": 70.00001271565759,
+        "rotation_error_mrad": 0.2803888832171094,
+        "signed_margin_um": -2.647178584285967,
+        "limiting_normal_xz": [
+          0.024530444045786696,
+          0.9996990833820528
+        ]
+      },
+      {
+        "radius_mm": 98.99494627534798,
+        "rotation_error_mrad": 0.2745852274915797,
+        "signed_margin_um": -10.174090437395368,
+        "limiting_normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744334,
+        "rotation_error_mrad": 0.364618659223293,
+        "signed_margin_um": -8.52075584578671,
+        "limiting_normal_xz": [
+          0.9996988048246489,
+          0.02454179358092141
+        ]
+      },
+      {
+        "radius_mm": 98.99495329982354,
+        "rotation_error_mrad": 0.37691721512485327,
+        "signed_margin_um": -20.328659467759927,
+        "limiting_normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ]
+      },
+      {
+        "radius_mm": 98.994939250873,
+        "rotation_error_mrad": -0.16023199985516692,
+        "signed_margin_um": 1.1277867762726768,
+        "limiting_normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744263,
+        "rotation_error_mrad": -0.07526965762172852,
+        "signed_margin_um": 11.716968714318988,
+        "limiting_normal_xz": [
+          0.9996988048246489,
+          -0.02454179358092141
+        ]
+      },
+      {
+        "radius_mm": 98.994939250873,
+        "rotation_error_mrad": -0.08204411786495776,
+        "signed_margin_um": 8.874207582554305,
+        "limiting_normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744263,
+        "rotation_error_mrad": -0.00588626608710109,
+        "signed_margin_um": 16.55423841462507,
+        "limiting_normal_xz": [
+          0.12240940219482677,
+          0.9924796916079971
+        ]
+      },
+      {
+        "radius_mm": 0.0,
+        "rotation_error_mrad": -0.09615534654258624,
+        "signed_margin_um": 16.96401925934711,
+        "limiting_normal_xz": [
+          0.12240940219482677,
+          0.9924796916079971
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744263,
+        "rotation_error_mrad": -0.1283029898432652,
+        "signed_margin_um": 8.00959684505581,
+        "limiting_normal_xz": [
+          -0.024530444045786696,
+          -0.9996990833820528
+        ]
+      },
+      {
+        "radius_mm": 98.994939250873,
+        "rotation_error_mrad": -0.08882029269127727,
+        "signed_margin_um": 8.200939325925944,
+        "limiting_normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ]
+      },
+      {
+        "radius_mm": 69.99999284744263,
+        "rotation_error_mrad": -0.10587206188599294,
+        "signed_margin_um": 9.582116739336247,
+        "limiting_normal_xz": [
+          -0.9996987904126633,
+          0.0245423806395723
+        ]
+      },
+      {
+        "radius_mm": 98.994939250873,
+        "rotation_error_mrad": -0.13081223603212552,
+        "signed_margin_um": 4.054687308316026,
+        "limiting_normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ]
+      }
+    ],
+    "minimum_um": -20.328659467759927,
+    "guaranteed_clear": [
+      {
+        "pivot_error_bound_um": 0,
+        "count": 24
+      },
+      {
+        "pivot_error_bound_um": 1,
+        "count": 23
+      },
+      {
+        "pivot_error_bound_um": 2,
+        "count": 20
+      },
+      {
+        "pivot_error_bound_um": 5,
+        "count": 17
+      },
+      {
+        "pivot_error_bound_um": 10,
+        "count": 8
+      },
+      {
+        "pivot_error_bound_um": 15,
+        "count": 5
+      },
+      {
+        "pivot_error_bound_um": 20,
+        "count": 0
+      }
+    ]
+  },
+  "scope": "Synthetic independent tray pivot. The orientation estimate uses eight neighbours without the target. A Euclidean pivot error bound must be strictly less than the smallest signed facet margin for guaranteed clearance. No sensor measurements."
+}

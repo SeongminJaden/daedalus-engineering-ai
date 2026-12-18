@@ -231,3 +231,5 @@ The [target-frame comparison](embodiment.md#loaded-position-in-the-target-frame)
 [Gravity compensation](embodiment.md#gravity-compensation-at-commanded-knots) restored all 104 knot passes in the prescribed-motion model while increasing all eight sampled path maxima. Keep knot and path metrics separate when testing trajectory changes. No held-out scores changed.
 
 [Task velocity interpolation](embodiment.md#joint-rates-from-the-tool-jacobian) reduced the peak sampled position error by about 90% for both designs. The comparison uses identical commanded knots. Continuous extrema cover the joint polynomials only. Neither interpolation method has been qualified in a closed-loop experiment on these corrected paths.
+
+[Loaded torque checks](embodiment.md#torque-at-interpolation-knots) passed for both interpolation methods on all eight development cases. The largest component discrepancy between torque jumps and the loaded inertia prediction was below 1.4 × 10⁻¹⁵ N·m. A stationary control independently checked payload gravity through the point Jacobian and rejected an artificially small torque limit.

@@ -1131,3 +1131,14 @@ Run `python -m projects.manipulator.embodiment_fixture_slopes` to reproduce the 
 | Baseline | 27.146 | 2.622 | 0.0218 |
 
 All eight development paths improved on the common 864-sample grid. Increasing subdivisions from eight to 32 per segment and solving the full-rank linear systems directly reproduced each Jacobian peak to three decimal places in µm. Sampling does not certify the continuous maximum. All 104 knot cases met the numerical position criterion. Joint travel, speed and acceleration stayed within limits over each cubic. The predictions assume prescribed motion and equivalent static bending. Torque limits and feedback tracking require separate evaluation.
+
+### Torque at interpolation knots
+
+Run `python -m projects.manipulator.embodiment_fixture_slope_load` to reproduce the [loaded inverse dynamics comparison](embodiment-fixture-slope-load-v1.json). Evaluate each cubic on the same motion grid with the eccentric point payload. Retain incoming and outgoing acceleration separately at every interior knot. Joint position and velocity are continuous, so the loaded mass matrix times the acceleration jump predicts the torque jump.
+
+| Arm | Minimum sampled margin (N·m), centred differences → Jacobian | Largest absolute torque jump (N·m), centred differences → Jacobian |
+| --- | ---: | ---: |
+| Candidate | 5.3853 → 5.3880 | 0.021488 → 0.000349 |
+| Baseline | 5.3740 → 5.3768 | 0.021383 → 0.000378 |
+
+The shoulder had the smallest margin against the 10 N·m output limit. Jacobian rates reduced the largest torque jump by over 98% in both arms while changing minimum margin by less than 0.003 N·m. The 1,728 samples do not establish a continuous torque bound. Motor bandwidth, friction and transmission losses remain unmodeled.

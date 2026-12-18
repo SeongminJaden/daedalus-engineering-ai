@@ -11981,3 +11981,17 @@ Each entry counts clear commands out of 36. A local rigid fit preserves every ga
 | Job 400, −30 µm along X | 12 | 5 | 2 |
 
 Entries count clear commands out of 36, pooling four independent tray moves. Across seven rotation-only settings the 35-site estimate cleared 24 or 25 commands on the export. Yet even on the source, both shared estimates missed all 36 commands when the moving tray translated by 30 µm in either direction. Calibration therefore needs independent evidence that the tray pivot stays fixed.
+
+### Independent pivot accuracy
+
+[Pivot sensitivity](workcell-pivot-v1.json) assumes an independent observation of the moving tray centre and estimates rotation from the eight visible neighbours. Since each bore facet has a unit normal, an unknown planar pivot displacement of norm at most ε can reduce the minimum gap by at most ε. A shift along the limiting normal attains this loss. Strictly positive remaining clearance is required.
+
+| Pivot error bound (µm) | Guaranteed clear on source | Guaranteed clear on job 400 |
+| --- | ---: | ---: |
+| 0 | 36 | 24 |
+| 2 | 36 | 20 |
+| 5 | 36 | 17 |
+| 10 | 36 | 8 |
+| 15 | 36 | 5 |
+
+With a perfect pivot, orientation estimates from the export still leave 12 blocked commands. The minimum signed gap is −20.33 µm at 2-8. For a separate orientation sensor, a sufficient condition at each site is that the pivot error plus the rotational chord length be smaller than the nominal gap. With 5 µm pivot error, an absolute angular error below 0.1207 mrad suffices across the 36 nominal sites. This bound assumes the same collision geometry and excludes further positioning errors.

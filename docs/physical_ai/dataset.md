@@ -866,3 +866,5 @@ The [curvature archive](embodiment-fixture-curvature-v1.json) retains local rota
 [Feedforward records](embodiment-fixture-feedforward-v1.json) retain corrected joint commands and compare both acceleration sides of each interior knot with the original loaded path. Command IK residuals refer to the shifted commands. Loaded position errors refer to the original task. The correction uses the known payload for each development case.
 
 The [slope comparison](embodiment-fixture-slopes-v1.json) pairs finite-difference and Jacobian interpolation using the same compensated commands. Match each case to its feedforward archive by task, design and payload. Rank-deficient or inconsistent Jacobian solves retain the finite-difference control and leave the alternate replay unresolved.
+
+[Interpolation torque records](embodiment-fixture-slope-load-v1.json) pair both slope choices by design, task and payload. Peaks retain signed joint torque at maximum absolute demand. Each interior knot retains both output vectors and the outgoing minus incoming difference. The 176 knot comparisons span eight development cases, two methods and eleven interior knots.

@@ -16036,3 +16036,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Jacobian rates](embodiment.md#joint-rates-from-the-tool-jacobian) reduced sampled peak error to 2.626 and 2.622 µm. Next compare loaded inverse dynamics for both slope choices, including torque margins and acceleration discontinuities at internal knots. Preserve reserved outcomes.
 
 [Hybrid registration](pai-2-compression.md#estimating-tray-rotation-and-translation-separately) cleared 24 or 25 archived WEB commands with pure rotation but lost all source clearances when an individual tray shifted by 30 µm. Next test an independent tray pivot observation and determine its required precision. No new organizer email. Live replies and APP eligibility remain unverified. No login retry, upload, debit or cloud launch.
+
+### Loaded torque and independent pivots — 2026-12-19 KST
+
+[Inverse dynamics](embodiment.md#torque-at-interpolation-knots) gave at least 5.3739 N·m of sampled margin. Next compare both compensated references in closed-loop rigid simulation with the existing controller and matched development payload. Score the original task, preserve the observation schedule, and distinguish rigid tracking from predicted bending. Keep reserved results fixed.
+
+[Independent pivot bounds](pai-2-compression.md#independent-pivot-accuracy) left 12 archived WEB commands blocked even at zero pivot error. The offline source control tolerated 15 µm. Next test a two-marker pose estimate with bounded observation error against the angular requirement. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
