@@ -11309,3 +11309,17 @@ A point detector can recover all counts at higher sampling rates. Does this stil
 Each listed count held across 64 sub-sample clock offsets. The source returned 2,048 counts throughout. At 180 µm and 50%, the six openings narrower than 90 µm never reach threshold. The deficit of 24 counts corresponds to 4.21875° per turn before index correction. This is a sensitivity calculation with illustrative parameters. It excludes radial extent, diffraction, detector noise and hysteresis.
 
 Run `python -m scripts.encoder_beam returned.glb` with the archived job 615 export. The zero-width control reproduces the previous sampling study. This is follow-up evidence for the existing report.
+
+## Stereo visibility beneath the cable harness
+
+The [job 400 visibility mask digests and counts](workcell-web-400-stereo.json) test a different property from cable spacing. Can two ideal cameras both see the same bench inspection point through the gaps? Cast segments to a plane at Y = 740.1 mm, just above the bench. Sample X from 25 to 1,125 mm every 5 mm and 13 Z offsets from −1.5 to +1.5 mm at each of seven nominal gap centers. Center a camera pair at (575, 1240, 71.5) mm with a baseline along Z. Treat every triangle as opaque and double-sided.
+
+| Baseline | Source visible to both | Export visible to both | Lost | Gained |
+|---|---:|---:|---:|---:|
+| 0 mm | 16,339 | 16,520 | 64 | 245 |
+| 40 mm | 9,867 | 10,597 | 69 | 799 |
+| 80 mm | 3,598 | 3,880 | 87 | 369 |
+
+The 40 mm pair loses 69 source correspondences despite the higher overall count. An independent segment–triangle calculation agreed on 128 rays per model at this baseline. As a control, shifting source cable 3 by +1 mm along Z changed common visibility only in its two neighboring gaps. The zero baseline tests single-view visibility. These are line-of-sight results with an unrestricted field of view. They do not measure image correspondence accuracy or depth error.
+
+Run `python -m scripts.workcell_stereo workcell_glb.low.glb` with the original job 400 export. Both files must match the earlier cable distance inventory. No additional WEB processing was required.

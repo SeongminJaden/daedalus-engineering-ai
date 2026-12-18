@@ -15642,3 +15642,11 @@ The embodiment, chain and encoder suites passed 67 tests. All three encoder test
 WEB guide and changelog checked. Optimizer 2.0.16 remained the latest visible version. All 14 reports were New without replies. Jobs remained at 21 through 615 with 237 credits. [Finite beam calculations](pai-2-compression.md#finite-beam-on-the-encoder-track) on the existing export predicted 2,024 counts against the source's 2,048 at a 180 µm footprint and 50% threshold. At 45% both returned 2,048. No hardware measurements, new upload, additional report or cost. Next, close the encoder study pending feedback. Review prior complex workcell evidence for a distinct task involving multi-view occlusion with a synthetic control before any further quote.
 
 79 focused tests passed. Forward, aperture and beam archives reproduced byte for byte. The generated site matched the template.
+
+### Offset payload and stereo cable inspection
+
+2026-12-18 KST. The [loaded control](embodiment.md#offset-point-payload) used a 0.5 kg point mass with a known tool offset. Initial shoulder demand reached 6.216 and 6.552 N·m on the shorter and reference models. Both held at 10 N·m. Under a 2 N·m shoulder limit, joint 3 also saturated. Next, isolate this secondary saturation by varying its limit under matched loaded conditions, log onset and verify step sensitivity. Avoid treating identical joint angles as equal reach.
+
+WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. Reused [job 400](pai-2-compression.md#stereo-visibility-beneath-the-cable-harness) with a local displaced-cable control. At 40 mm baseline, 69 of 9,867 originally shared targets lost binocular visibility. No new charge, upload or issue. Next, test whether visibility changes survive finite target size and plausible camera position perturbations before assigning task significance.
+
+81 embodiment, chain and encoder tests plus two stereo tests passed. Loaded and stereo records reproduced exactly. Site build check passed.

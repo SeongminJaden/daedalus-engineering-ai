@@ -329,3 +329,20 @@ The [forward dynamics control](embodiment-forward-v1.json) starts both arms at r
 Run `python -m projects.manipulator.embodiment_forward` for 20 steps of 5 ms. Only the shoulder limit changes. Both shoulders saturate at every step in the restricted condition. The equilibrium control uses the same rigid model for compensation and integration. The reported displacement is relative to each tool's starting point after 100 ms. A common posture gives different Cartesian reaches. There is no payload, contact, friction or motor dynamics.
 
 At the same 100 ms horizon, `--dt-s 0.0025 --steps 40` yields 40.149 and 47.415 mm. With `--dt-s 0.00125 --steps 80` the displacements fall to 39.664 and 46.858 mm. The ordering persists. The 5 ms estimates exceed the finest values by 1.465 and 1.684 mm, respectively. Both equilibrium controls remain stationary at every tested step size.
+
+## Offset point payload
+
+A 0.5 kg point mass is attached at (40, 20, 0) mm in the tool frame. Both the computed-torque controller and the rigid plant use the same payload. With point Jacobian J the added inertia is mJᵀJ and the added bias is mJᵀ(J̇q̇ − g). Finite differences of the tool-fixed point position check the Jacobian and directional acceleration independently.
+
+```sh
+python -m projects.manipulator.embodiment_forward --payload-kg .5 --payload-com-m .04 .02 0
+```
+
+The [loaded archive](embodiment-loaded-v1.json) uses the previous posture and 5 ms integration step. With 10 N·m available per joint both arms hold position. Limiting the shoulder to 2 N·m produces the following tool displacements over 100 ms.
+
+| Design | Initial shoulder demand | Unloaded drift | Loaded drift | Loaded drift at 1.25 ms steps |
+|---|---:|---:|---:|---:|
+| Shorter | 6.216 N·m | 41.129 mm | 127.651 mm | 125.735 mm |
+| Reference | 6.552 N·m | 48.542 mm | 137.854 mm | 135.193 mm |
+
+Append `--dt-s .00125 --steps 80` for the finer run. The shoulder saturated throughout. Joint 3 also reached its 10 N·m limit on 11 of 80 steps for the shorter arm and 18 for the reference. The displacement therefore includes coupled saturation. No rotational payload inertia about its own center, grasp compliance or uncertainty in mass is modeled. The common joint posture gives unequal reaches.
