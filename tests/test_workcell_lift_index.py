@@ -19,3 +19,10 @@ def test_asymmetric_support_shift():
     result = indexed([hull+[.3, 0], hull+[.3, 0]], 0)
     assert abs(result["lateral_shift_mm"]) == pytest.approx(.3)
     assert result["best_width_mm"] == 48.
+
+
+def test_every_half_degree_cell_including_wrap():
+    square = np.array([[-1., -1.], [-1., 1.], [1., -1.], [1., 1.]])
+    row = indexed([square, square], .5, subdivisions=2)
+    assert row["passing_starts"] == 720
+    assert row["best_width_mm"] == pytest.approx(50-2*(np.cos(np.deg2rad(.5))+np.sin(np.deg2rad(.5))))

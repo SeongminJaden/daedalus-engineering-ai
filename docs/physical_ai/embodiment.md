@@ -513,3 +513,9 @@ We increased the simulated point payload from 0.50 to 0.55 kg while retaining 0.
 Prediction lowered peak position and orientation errors while increasing position RMS in both designs. The choice of metric changes the controller ranking. This single load perturbation does not identify a general operating range.
 
 Run `python -m projects.manipulator.embodiment_payload_mismatch` for the [paired summary metrics](embodiment-payload-mismatch-v1.json).
+
+### Terminal pose under excess load
+
+At the two-second deadline the shorter arm carried 0.55 kg with a 0.50 kg controller model. Prediction reduced angular error from 1.212 to 0.233 rad but increased terminal position error from 17.963 to 20.016 mm. With prediction, the signed base-frame displacement was (0.739, −19.993, 0.609) mm. Position RMS over the 96 earlier ticks also rose from 17.781 to 18.232 mm. The endpoint alone cannot explain the ranking. Neither trace includes a subsequent hold to establish steady-state bias.
+
+Run `python -m projects.manipulator.embodiment_terminal_error` to reproduce the [terminal vectors](embodiment-terminal-error-v1.json).

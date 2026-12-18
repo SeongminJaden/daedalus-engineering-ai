@@ -11471,3 +11471,5 @@ We tested 360 one-degree starting positions for each angular travel. Each start 
 All source starts cleared 9.8 mm at 0°, 1°, 5° and 10° of travel. The export cleared only at rest at 196°, with a −0.01887 mm shift and 9.80339 mm limiting width. For 1° of travel the best width fell to 9.76757 mm. At 5° and 10° it fell to 9.67446 and 9.62018 mm. The search covers integer starting angles only. This geometric test assumes synchronized rigid rollers.
 
 [Indexed results](workcell-web-400-lift-index.json) reproduce with `python -m scripts.workcell_lift_index /path/to/workcell_glb.low.glb`.
+
+For a continuous starting angle, every 1° sweep contains at least one complete interval between consecutive half-degree marks. Evaluating all 720 aligned cells gave a best exported width of 9.78940 mm, even allowing a different lateral offset per cell. A 9.8 mm bank therefore cannot clear any full degree of motion at a fixed offset. This bound also covers reversal and wraparound.

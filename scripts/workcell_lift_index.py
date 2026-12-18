@@ -9,15 +9,16 @@ from scipy.spatial import ConvexHull
 from scripts.workcell_lift_rotation import ROOT, profiles, scene, support
 
 
-def indexed(parts, travel=5):
-    """One-degree detents. All bars share one fixed lateral adjustment."""
+def indexed(parts, travel=5, *, subdivisions=1):
+    """Uniform angular detents. All bars share one fixed lateral adjustment."""
     def hull(arrays):
         points = np.vstack(arrays)
         return points[ConvexHull(points).vertices]
 
     right, left = hull(parts[:-1]), hull(parts[1:])
     rows = []
-    for angle in range(360):
+    for index in range(360*subdivisions):
+        angle = index if subdivisions == 1 else index/subdivisions
         c, s = np.cos(np.deg2rad(angle)), np.sin(np.deg2rad(angle))
         rot = np.array([[c, s], [-s, c]])
         a = support(right@rot, travel)
@@ -34,7 +35,9 @@ def study(path):
     for key, file in (("source", ROOT/"complex-workcell-001.glb"), ("export", path)):
         digest = prior[key]["sha256"]
         parts = list(profiles(scene(file, digest)*1000))
-        result[key] = dict(sha256=digest, trials=[indexed(parts, deg) for deg in (0, 1, 5, 10)])
+        # Any one-degree sweep contains a full aligned half-degree cell.
+        bound = indexed(parts, .5, subdivisions=2)
+        result[key] = dict(sha256=digest, half_degree_cells=bound, trials=[indexed(parts, deg) for deg in (0, 1, 5, 10)])
     return result
 
 

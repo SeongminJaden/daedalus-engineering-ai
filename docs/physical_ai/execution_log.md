@@ -15748,3 +15748,7 @@ WEB guide and Optimizer 2.0.16 changelog reviewed. Session expired while opening
 WEB remains offline pending authenticated access. No upload, charge or feedback submission. [Indexed starts](pai-2-compression.md#indexed-conveyor-starts) yielded one passing parked detent and none with one degree of motion. Next, bound intermediate starts before generalizing beyond one-degree indexing. APP study resumed with [cloud workstation and credit candidates](app-field-study.md#cloud-gpu-shortlist). No instance or application initiated. All 18 archived inputs passed byte count, hash, node and triangle checks.
 
 25 focused tests passed and the indexed archive reproduced exactly. Generated site check passed.
+
+### Terminal error and continuous conveyor indexing
+
+2026-12-18 KST. [Terminal pose](embodiment.md#terminal-pose-under-excess-load) showed a 19.993 mm negative Y offset with prediction on the heavier candidate. Next, extend the terminal hold to distinguish residual bias from transient motion. [Half-degree coverage](pai-2-compression.md#indexed-conveyor-starts) excludes a full degree of motion at any starting angle for the 9.8 mm bank. Close the indexing study and prioritize organizer feedback when authenticated. No service job or submission. APP preparation covered temporary workspace costs and time-limited sessions. No machine launched.

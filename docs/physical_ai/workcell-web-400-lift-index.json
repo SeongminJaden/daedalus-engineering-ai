@@ -1,6 +1,13 @@
 {
   "detent_deg": 1,
   "export": {
+    "half_degree_cells": {
+      "best_start_deg": 196.0,
+      "best_width_mm": 9.7893965,
+      "lateral_shift_mm": -0.0241391,
+      "passing_starts": 0,
+      "travel_deg": 0.5
+    },
     "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
     "trials": [
       {
@@ -35,6 +42,13 @@
   },
   "schema": "daedalus.lift_index.v1",
   "source": {
+    "half_degree_cells": {
+      "best_start_deg": 97.5,
+      "best_width_mm": 10.2981951,
+      "lateral_shift_mm": -2.8e-06,
+      "passing_starts": 720,
+      "travel_deg": 0.5
+    },
     "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
     "trials": [
       {
