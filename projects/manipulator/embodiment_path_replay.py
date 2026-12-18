@@ -22,14 +22,17 @@ def errors(arm, actual, command, reference):
     return result
 
 
-def replay(arm, design, subdivisions, shoulder):
+def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None):
+    count = 1 if plant_substeps is None else plant_substeps
+    if type(count) is not int or count < 1:
+        raise ValueError("plant_substeps must be a positive integer")
     positions = np.array([row["q_rad"] for row in design["waypoints"]])
     times = np.linspace(0., 2., len(positions))
     steps = (len(times)-1)*subdivisions
     dt = 2./steps
-    reference = waypoints(TARGETS[0], TARGETS[1], steps)
-    commands = [(q,v,a) for i,j,q,v,a in segment_samples(positions,times,subdivisions)
-                if j < subdivisions or i == len(times)-2]
+    reference = waypoints(TARGETS[0], TARGETS[1], steps*count)
+    commands = [(q,v,a) for i,j,q,v,a in segment_samples(positions,times,subdivisions*count)
+                if j < subdivisions*count or i == len(times)-2]
     q, v = positions[0].copy(), np.zeros(6)
     limits = np.array([10.,shoulder,10.,10.,10.,10.])
     counts = np.zeros(6, dtype=int)
@@ -38,10 +41,17 @@ def replay(arm, design, subdivisions, shoulder):
     history = [errors(arm, q, positions[0], reference[0])]
     status = "completed"
     stopped_joints = []
-    for i,(goal,goal_v,goal_a) in enumerate(commands[:-1]):
+    def plant_terms():
         extra_m, g, c = point_terms(arm,q,v,.5,COM)
-        inertia = mass_matrix(arm,q,2700.) + extra_m
-        bias = inverse_dynamics(arm,q,v,np.zeros(6),2700.) + g + c
+        return (mass_matrix(arm,q,2700.) + extra_m,
+                inverse_dynamics(arm,q,v,np.zeros(6),2700.) + g + c)
+
+    trace = []
+    plant_dt = dt/count
+    plant_steps = 0
+    for i in range(steps):
+        goal,goal_v,goal_a = commands[i*count]
+        inertia, bias = plant_terms()
         requested = inertia @ (goal_a + 36*(goal-q) + 12*(goal_v-v)) + bias
         applied = np.clip(requested,-limits,limits)
         clipped = requested != applied
@@ -49,39 +59,57 @@ def replay(arm, design, subdivisions, shoulder):
             first_clip[axis] = i*dt
         counts += clipped
         peak_requested = np.maximum(peak_requested, np.abs(requested))
-        accel = np.linalg.solve(inertia, applied-bias)
-        q += dt*v + .5*dt**2*accel
-        v += dt*accel
-        history.append(errors(arm,q,commands[i+1][0],reference[i+1]))
-        if not arm.within_limits(q,tol=0.):
-            status = "sampled_joint_travel_violation"
-            stopped_joints = [j.name for j,val in zip(arm.actuated_joints(),q) if not j.within_limits(val,tol=0.)]
+        for substep in range(count):
+            if substep:
+                inertia, bias = plant_terms()
+            accel = np.linalg.solve(inertia, applied-bias)
+            q += plant_dt*v + .5*plant_dt**2*accel
+            v += plant_dt*accel
+            plant_steps += 1
+            if not arm.within_limits(q,tol=0.):
+                status = "sampled_joint_travel_violation"
+                stopped_joints = [j.name for j,val in zip(arm.actuated_joints(),q) if not j.within_limits(val,tol=0.)]
+                break
+        history.append(errors(arm,q,commands[plant_steps][0],reference[plant_steps]))
+        if plant_substeps is not None:
+            trace.append(dict(update=i, start_s=i*dt, end_s=plant_steps*plant_dt,
+                              applied_nm=applied.tolist(), plant_steps=substep+1, q_rad=q.tolist()))
+        if status != "completed":
             break
     metrics = {}
     for name in history[0]:
         data = np.array([row[name] for row in history])
         metrics[name] = dict(peak_position_m=float(data[:,0].max()), rms_position_m=float(np.mean(data[:,0]**2)**.5),
                              peak_orientation_rad=float(data[:,1].max()), final_position_m=float(data[-1,0]))
-    return dict(dt_s=dt, limits_nm=limits.tolist(), status=status, stop_joints=stopped_joints,
-                scheduled_steps=steps, evaluated_steps=len(history)-1, elapsed_s=(len(history)-1)*dt,
+    report = dict(dt_s=dt, limits_nm=limits.tolist(), status=status, stop_joints=stopped_joints,
+                scheduled_steps=steps, evaluated_steps=len(history)-1, elapsed_s=plant_steps*plant_dt,
                 first_clip_s=first_clip, clip_steps=counts.tolist(), peak_requested_nm=peak_requested.tolist(),
                 final_q_rad=q.tolist(), final_qd_rad_s=v.tolist(), errors=metrics)
+    if plant_substeps is not None:
+        report.update(plant_substeps_per_update=count, plant_dt_s=plant_dt, evaluated_plant_steps=plant_steps,
+                      control_trace=trace)
+    return report
 
 
-def study():
+def qualified_designs():
     raw = (ROOT/"embodiment-path-v1.json").read_bytes()
     if hashlib.sha256(raw).hexdigest()!=PATH_SHA256:
         raise ValueError("Frozen path digest mismatch")
     path = next(p for p in json.loads(raw)["paths"] if p["path_id"]=="forward_to_offset")
-    cases = []
     for role,choice,arm in frozen_arms():
         design = next(d for d in path["designs"] if d["role"]==role)
         if design["design_sha256"]!=choice["design_sha256"] or not any(
             s["duration_s"]==2. and s["status"]=="pass" for s in design["schedules"]):
             raise ValueError("Expected passing 2 s path for the frozen design")
+        yield role,choice,arm,design
+
+
+def study():
+    cases = []
+    for role,choice,arm,design in qualified_designs():
         cases.append(dict(role=role,design_sha256=choice["design_sha256"],
                           runs=[replay(arm,design,n,limit) for n in (8,16) for limit in (10.,2.)]))
-    return dict(schema="daedalus.path_replay.v1", path_sha256=PATH_SHA256, path_id=path["path_id"],
+    return dict(schema="daedalus.path_replay.v1", path_sha256=PATH_SHA256, path_id="forward_to_offset",
                 payload_kg=.5, payload_center_tool_m=COM, density_kg_m3=2700., duration_s=2., kp_s_inv2=36., kd_s_inv=12.,
                 model="Matched rigid plant and controller, ideal output torque clipping, no contact or friction.",
                 integration="Constant acceleration from step start, right-sided command acceleration at knots.",

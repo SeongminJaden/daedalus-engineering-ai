@@ -432,3 +432,17 @@ Both arms completed the path without clipping at 10 N·m per joint. Tracking mea
 With the shoulder capped at 2 N·m both arms saturated immediately. The first sampled travel violation occurred at 270.83 ms on the coarse grid and 250 ms on the fine grid. The reference elbow also crossed its travel limit on the coarse grid only. Replay stops at the first observed violation and retains the stopping state. No collision or physical hard stop is modeled.
 
 Run `python -m projects.manipulator.embodiment_path_replay` to reproduce the comparison. The integration and control intervals change together, so these results cannot isolate integration error from control frequency.
+
+### Fixed controller rate and held torque
+
+The [substep study](embodiment-substeps-v1.json) keeps all 96 control updates on the same two-second path. Each update computes and clips a torque vector once. The plant holds that vector for 20.833 ms while recomputing inertia and bias at each integration step. We compare tool tracking at the same controller boundaries for completed trials.
+
+| Plant steps per update | Shorter arm RMS (mm) | Reference RMS (mm) | First sampled travel violation at reduced shoulder torque, shorter / reference (ms) |
+|---:|---:|---:|---:|
+| 1 | 0.176 | 0.177 | 270.83 / 270.83 |
+| 2 | 1.370 | 1.394 | 260.42 / 250.00 |
+| 4 | 2.054 | 2.089 | 250.00 / 244.79 |
+
+Both arms completed all 10 N·m trials. The single-step model keeps acceleration constant between feedback samples. Under held torque, acceleration can change as the arm moves. The difference between two and four steps still exceeds the difference between designs. A design ranking based on these errors would be premature. At 2 N·m the shoulder clips immediately. We retain the first observed travel violation even when the final control interval is incomplete.
+
+Reproduce with `python -m projects.manipulator.embodiment_substeps`. These simulations use the same rigid model for control and plant dynamics. Friction, contact and hardware latency remain unmeasured.

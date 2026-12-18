@@ -11397,3 +11397,11 @@ Job 619 reused the uploaded isolated jacket from job 617. The target application
 Clip triangles to X from 24 to 1,126 mm and Z from 83 to 87 mm before measuring the maximum. The global maximum can lie at a terminal outside the path. Reproduce the isolated rows with `python -m scripts.compare_cable_simulation simulation.glb --render render.glb`. The [workcell sweep](workcell-web-400-cable-sweep.json) supplies the assembly comparison.
 
 At the same nominal application preset, only the mixed workcell obstructed the inspection tip. Scene context and execution date differ. Neither the internal mechanism nor a contractual error bound is established. A manual quality report requested local deviation warnings for thin components and was listed as New.
+
+### Parallel jaw closure on 36 bushings
+
+We replayed an open descent and inward stroke at each nominal barrel centre in the complete job 400 meshes. Two 3 × 30 × 12 mm fingers descend with a 56 mm inner opening to Y = 766 mm. Each then moves inward along X at 10 mm/s. Clipping the scene triangles against the finger sweep gives the first surface on each side. The midpoint of those supports measures the lateral correction needed for simultaneous contact with a stationary object.
+
+All 36 descents cleared in both meshes. Source widths were within 0.00005 mm of 38 mm. Export widths ranged from 37.949 to 38.788 mm. Seven exported midpoints exceeded an illustrative ±0.1 mm offset, compared with zero source midpoints. At bushing-1-2 the export supports were −18.96992 and +19.33814 mm. Independent linear optimization over triangle barycentric coordinates confirmed the +0.18411 mm midpoint. The implied 36.82 ms difference assumes each finger travels independently against a fixed target. Contact forces, part motion and grasp success remain unknown.
+
+A synthetic 0.5 mm shift produces a 100 ms gap. A high obstacle touching an open finger blocks descent, while the same obstacle above the closed workspace and between the open fingers leaves closure unchanged. [Per-target results and hashes](workcell-web-400-jaw-closure.json) reproduce with `python -m scripts.workcell_jaw_closure /path/to/workcell_glb.low.glb`. This offline comparison reuses job 400. No new service run or report.

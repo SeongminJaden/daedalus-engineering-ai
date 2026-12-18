@@ -15698,3 +15698,13 @@ WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports
 WEB guide and changelog checked. Optimizer 2.0.16 remained the latest visible version. All previous 14 reports were New without replies. Verified 22 jobs before reusing the uploaded jacket. [Job 619](pai-2-compression.md#cable-crown-under-real-time-render) completed in 66 s, bringing the list to 23. Three credits quoted and charged, 234 to 231. Clearance was +100.97 µm versus −160.10 µm on job 400. Manual feedback “Jobs 400 and 619: cable crown crosses inspection path in workcell but clears it in isolation” verified New among 15 reports. No automatic log attached. Close the cable study pending replies. Next, review existing scene evidence for a distinct moving grasp or transfer problem using a local negative control first. Do not resubmit 400, 617 or 619.
 
 82 focused tests passed. All six cable tests passed after adding the crown regression. Replay, Simulation and paired export archives reproduced exactly. Site build check passed.
+
+### Held torque and opposing finger contacts
+
+2026-12-18 KST. The [48 Hz study](embodiment.md#fixed-controller-rate-and-held-torque) found a larger integration effect than the difference between arms. Four substeps gave 2.054 and 2.089 mm RMS tracking error at 10 N·m. Both 2 N·m trials stopped on sampled travel violations. Next, test convergence against a higher-order reference under fixed torque holds before comparing feedback rates or ranking designs.
+
+WEB guide and changelog reviewed. Optimizer 2.0.16 remained visible. All 15 reports were New without replies. 23 jobs through 619, 231 credits. No upload or new report. [Offline jaw closure](pai-2-compression.md#parallel-jaw-closure-on-36-bushings) found seven exported midpoints beyond ±0.1 mm versus zero in the source. Confirmed the largest shift independently by linear programming. Next, check the effect of rotating the closing axis and varying finger depth on the same source poses before considering an isolated control. Avoid duplicating existing dimensional reports.
+
+19 focused tests passed. Both replay archives and the jaw measurements reproduced byte for byte. Generated site check passed.
+
+[ICRA 2027 workshop organizer schedule](https://2027.ieee-icra.org/contribute/call-for-workshop-and-tutorial/) lists 31 January 2027 for workshop acceptance notifications. No confirmed Daedalus-specific author deadline found as of 18 December. Check for individual calls after selection, particularly design and control co-optimization, cross-embodiment policy transfer and simulation validation. The late-breaking results page still describes 2025.

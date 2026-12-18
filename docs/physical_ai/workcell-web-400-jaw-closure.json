@@ -1,0 +1,525 @@
+{
+  "export": {
+    "contacts": {
+      "bushing-0-0": {
+        "first_stroke_mm": 8.882877,
+        "independent_contact_gap_ms": 8.401668,
+        "midpoint_mm": -0.042008,
+        "status": "opposed",
+        "width_mm": 38.150229
+      },
+      "bushing-0-1": {
+        "first_stroke_mm": 8.778138,
+        "independent_contact_gap_ms": 10.209284,
+        "midpoint_mm": -0.051046,
+        "status": "opposed",
+        "width_mm": 38.341632
+      },
+      "bushing-0-2": {
+        "first_stroke_mm": 8.853682,
+        "independent_contact_gap_ms": 8.187388,
+        "midpoint_mm": 0.040937,
+        "status": "opposed",
+        "width_mm": 38.210763
+      },
+      "bushing-0-3": {
+        "first_stroke_mm": 8.886323,
+        "independent_contact_gap_ms": 3.663495,
+        "midpoint_mm": 0.018317,
+        "status": "opposed",
+        "width_mm": 38.190719
+      },
+      "bushing-0-4": {
+        "first_stroke_mm": 8.858708,
+        "independent_contact_gap_ms": 15.239839,
+        "midpoint_mm": -0.076199,
+        "status": "opposed",
+        "width_mm": 38.130185
+      },
+      "bushing-0-5": {
+        "first_stroke_mm": 8.853682,
+        "independent_contact_gap_ms": 10.191441,
+        "midpoint_mm": 0.050957,
+        "status": "opposed",
+        "width_mm": 38.190722
+      },
+      "bushing-0-6": {
+        "first_stroke_mm": 8.886323,
+        "independent_contact_gap_ms": 3.663495,
+        "midpoint_mm": 0.018317,
+        "status": "opposed",
+        "width_mm": 38.190719
+      },
+      "bushing-0-7": {
+        "first_stroke_mm": 8.697567,
+        "independent_contact_gap_ms": 20.283027,
+        "midpoint_mm": -0.101415,
+        "status": "opposed",
+        "width_mm": 38.402035
+      },
+      "bushing-0-8": {
+        "first_stroke_mm": 8.864135,
+        "independent_contact_gap_ms": 4.128136,
+        "midpoint_mm": 0.020641,
+        "status": "opposed",
+        "width_mm": 38.230448
+      },
+      "bushing-1-0": {
+        "first_stroke_mm": 8.786089,
+        "independent_contact_gap_ms": 18.692574,
+        "midpoint_mm": -0.093463,
+        "status": "opposed",
+        "width_mm": 38.240896
+      },
+      "bushing-1-1": {
+        "first_stroke_mm": 8.876105,
+        "independent_contact_gap_ms": 13.765335,
+        "midpoint_mm": 0.068827,
+        "status": "opposed",
+        "width_mm": 38.110137
+      },
+      "bushing-1-2": {
+        "first_stroke_mm": 8.661862,
+        "independent_contact_gap_ms": 36.822029,
+        "midpoint_mm": 0.18411,
+        "status": "opposed",
+        "width_mm": 38.308055
+      },
+      "bushing-1-3": {
+        "first_stroke_mm": 8.916833,
+        "independent_contact_gap_ms": 5.618155,
+        "midpoint_mm": -0.028091,
+        "status": "opposed",
+        "width_mm": 38.110152
+      },
+      "bushing-1-4": {
+        "first_stroke_mm": 8.727305,
+        "independent_contact_gap_ms": 28.645284,
+        "midpoint_mm": 0.143226,
+        "status": "opposed",
+        "width_mm": 38.258936
+      },
+      "bushing-1-5": {
+        "first_stroke_mm": 8.770293,
+        "independent_contact_gap_ms": 17.920397,
+        "midpoint_mm": 0.089602,
+        "status": "opposed",
+        "width_mm": 38.28021
+      },
+      "bushing-1-6": {
+        "first_stroke_mm": 8.892429,
+        "independent_contact_gap_ms": 10.498941,
+        "midpoint_mm": 0.052495,
+        "status": "opposed",
+        "width_mm": 38.110152
+      },
+      "bushing-1-7": {
+        "first_stroke_mm": 8.802399,
+        "independent_contact_gap_ms": 5.515999,
+        "midpoint_mm": -0.02758,
+        "status": "opposed",
+        "width_mm": 38.340043
+      },
+      "bushing-1-8": {
+        "first_stroke_mm": 8.97056,
+        "independent_contact_gap_ms": 0.925765,
+        "midpoint_mm": 0.004629,
+        "status": "opposed",
+        "width_mm": 38.049622
+      },
+      "bushing-2-0": {
+        "first_stroke_mm": 8.749578,
+        "independent_contact_gap_ms": 34.018818,
+        "midpoint_mm": -0.170094,
+        "status": "opposed",
+        "width_mm": 38.160655
+      },
+      "bushing-2-1": {
+        "first_stroke_mm": 8.801678,
+        "independent_contact_gap_ms": 5.410915,
+        "midpoint_mm": 0.027055,
+        "status": "opposed",
+        "width_mm": 38.342535
+      },
+      "bushing-2-2": {
+        "first_stroke_mm": 8.890863,
+        "independent_contact_gap_ms": 13.306153,
+        "midpoint_mm": 0.066531,
+        "status": "opposed",
+        "width_mm": 38.085213
+      },
+      "bushing-2-3": {
+        "first_stroke_mm": 8.928735,
+        "independent_contact_gap_ms": 4.259641,
+        "midpoint_mm": 0.021298,
+        "status": "opposed",
+        "width_mm": 38.099934
+      },
+      "bushing-2-4": {
+        "first_stroke_mm": 8.924934,
+        "independent_contact_gap_ms": 0.208074,
+        "midpoint_mm": 0.00104,
+        "status": "opposed",
+        "width_mm": 38.148052
+      },
+      "bushing-2-5": {
+        "first_stroke_mm": 8.843152,
+        "independent_contact_gap_ms": 10.337206,
+        "midpoint_mm": -0.051686,
+        "status": "opposed",
+        "width_mm": 38.210324
+      },
+      "bushing-2-6": {
+        "first_stroke_mm": 8.730741,
+        "independent_contact_gap_ms": 22.068316,
+        "midpoint_mm": 0.110342,
+        "status": "opposed",
+        "width_mm": 38.317834
+      },
+      "bushing-2-7": {
+        "first_stroke_mm": 8.79625,
+        "independent_contact_gap_ms": 8.601311,
+        "midpoint_mm": -0.043007,
+        "status": "opposed",
+        "width_mm": 38.321487
+      },
+      "bushing-2-8": {
+        "first_stroke_mm": 8.782228,
+        "independent_contact_gap_ms": 24.48225,
+        "midpoint_mm": -0.122411,
+        "status": "opposed",
+        "width_mm": 38.190722
+      },
+      "bushing-3-0": {
+        "first_stroke_mm": 8.904686,
+        "independent_contact_gap_ms": 16.107559,
+        "midpoint_mm": 0.080538,
+        "status": "opposed",
+        "width_mm": 38.029552
+      },
+      "bushing-3-1": {
+        "first_stroke_mm": 8.888362,
+        "independent_contact_gap_ms": 11.313915,
+        "midpoint_mm": 0.05657,
+        "status": "opposed",
+        "width_mm": 38.110137
+      },
+      "bushing-3-2": {
+        "first_stroke_mm": 8.967652,
+        "independent_contact_gap_ms": 9.569158,
+        "midpoint_mm": -0.047846,
+        "status": "opposed",
+        "width_mm": 37.969005
+      },
+      "bushing-3-3": {
+        "first_stroke_mm": 8.837309,
+        "independent_contact_gap_ms": 10.826205,
+        "midpoint_mm": 0.054131,
+        "status": "opposed",
+        "width_mm": 38.21712
+      },
+      "bushing-3-4": {
+        "first_stroke_mm": 8.589392,
+        "independent_contact_gap_ms": 3.348994,
+        "midpoint_mm": -0.016745,
+        "status": "opposed",
+        "width_mm": 38.787725
+      },
+      "bushing-3-5": {
+        "first_stroke_mm": 8.9373,
+        "independent_contact_gap_ms": 4.558433,
+        "midpoint_mm": -0.022792,
+        "status": "opposed",
+        "width_mm": 38.079816
+      },
+      "bushing-3-6": {
+        "first_stroke_mm": 8.743515,
+        "independent_contact_gap_ms": 24.166107,
+        "midpoint_mm": 0.120831,
+        "status": "opposed",
+        "width_mm": 38.271308
+      },
+      "bushing-3-7": {
+        "first_stroke_mm": 8.888362,
+        "independent_contact_gap_ms": 11.313915,
+        "midpoint_mm": 0.05657,
+        "status": "opposed",
+        "width_mm": 38.110137
+      },
+      "bushing-3-8": {
+        "first_stroke_mm": 9.017766,
+        "independent_contact_gap_ms": 1.538277,
+        "midpoint_mm": -0.007691,
+        "status": "opposed",
+        "width_mm": 37.949085
+      }
+    },
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "final_bottom_mm": 766,
+  "finger_xyz_mm": [
+    3,
+    30,
+    12
+  ],
+  "opening_mm": 56,
+  "schema": "daedalus.jaw_closure.v1",
+  "source": {
+    "contacts": {
+      "bushing-0-0": {
+        "first_stroke_mm": 9.0,
+        "independent_contact_gap_ms": 4.5e-05,
+        "midpoint_mm": 0.0,
+        "status": "opposed",
+        "width_mm": 37.999999
+      },
+      "bushing-0-1": {
+        "first_stroke_mm": 8.999996,
+        "independent_contact_gap_ms": 0.000477,
+        "midpoint_mm": 2e-06,
+        "status": "opposed",
+        "width_mm": 38.000003
+      },
+      "bushing-0-2": {
+        "first_stroke_mm": 8.999996,
+        "independent_contact_gap_ms": 0.000536,
+        "midpoint_mm": 3e-06,
+        "status": "opposed",
+        "width_mm": 38.000003
+      },
+      "bushing-0-3": {
+        "first_stroke_mm": 9.0,
+        "independent_contact_gap_ms": 4.5e-05,
+        "midpoint_mm": 0.0,
+        "status": "opposed",
+        "width_mm": 37.999999
+      },
+      "bushing-0-4": {
+        "first_stroke_mm": 8.999996,
+        "independent_contact_gap_ms": 0.000477,
+        "midpoint_mm": 2e-06,
+        "status": "opposed",
+        "width_mm": 38.000003
+      },
+      "bushing-0-5": {
+        "first_stroke_mm": 8.999996,
+        "independent_contact_gap_ms": 0.000536,
+        "midpoint_mm": 3e-06,
+        "status": "opposed",
+        "width_mm": 38.000003
+      },
+      "bushing-0-6": {
+        "first_stroke_mm": 9.0,
+        "independent_contact_gap_ms": 4.5e-05,
+        "midpoint_mm": 0.0,
+        "status": "opposed",
+        "width_mm": 37.999999
+      },
+      "bushing-0-7": {
+        "first_stroke_mm": 8.999996,
+        "independent_contact_gap_ms": 0.000477,
+        "midpoint_mm": 2e-06,
+        "status": "opposed",
+        "width_mm": 38.000003
+      },
+      "bushing-0-8": {
+        "first_stroke_mm": 8.999996,
+        "independent_contact_gap_ms": 0.000536,
+        "midpoint_mm": 3e-06,
+        "status": "opposed",
+        "width_mm": 38.000003
+      },
+      "bushing-1-0": {
+        "first_stroke_mm": 8.999986,
+        "independent_contact_gap_ms": 0.001073,
+        "midpoint_mm": 5e-06,
+        "status": "opposed",
+        "width_mm": 38.000017
+      },
+      "bushing-1-1": {
+        "first_stroke_mm": 8.99999,
+        "independent_contact_gap_ms": 0.000358,
+        "midpoint_mm": -2e-06,
+        "status": "opposed",
+        "width_mm": 38.000017
+      },
+      "bushing-1-2": {
+        "first_stroke_mm": 9.0,
+        "independent_contact_gap_ms": 0.001192,
+        "midpoint_mm": 6e-06,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-1-3": {
+        "first_stroke_mm": 8.999986,
+        "independent_contact_gap_ms": 0.001073,
+        "midpoint_mm": 5e-06,
+        "status": "opposed",
+        "width_mm": 38.000017
+      },
+      "bushing-1-4": {
+        "first_stroke_mm": 8.99999,
+        "independent_contact_gap_ms": 0.000358,
+        "midpoint_mm": -2e-06,
+        "status": "opposed",
+        "width_mm": 38.000017
+      },
+      "bushing-1-5": {
+        "first_stroke_mm": 9.0,
+        "independent_contact_gap_ms": 0.001192,
+        "midpoint_mm": 6e-06,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-1-6": {
+        "first_stroke_mm": 8.999986,
+        "independent_contact_gap_ms": 0.001073,
+        "midpoint_mm": 5e-06,
+        "status": "opposed",
+        "width_mm": 38.000017
+      },
+      "bushing-1-7": {
+        "first_stroke_mm": 8.99999,
+        "independent_contact_gap_ms": 0.000358,
+        "midpoint_mm": -2e-06,
+        "status": "opposed",
+        "width_mm": 38.000017
+      },
+      "bushing-1-8": {
+        "first_stroke_mm": 9.0,
+        "independent_contact_gap_ms": 0.001192,
+        "midpoint_mm": 6e-06,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-2-0": {
+        "first_stroke_mm": 8.999975,
+        "independent_contact_gap_ms": 0.000238,
+        "midpoint_mm": 1e-06,
+        "status": "opposed",
+        "width_mm": 38.000047
+      },
+      "bushing-2-1": {
+        "first_stroke_mm": 8.99997,
+        "independent_contact_gap_ms": 0.001192,
+        "midpoint_mm": -6e-06,
+        "status": "opposed",
+        "width_mm": 38.000047
+      },
+      "bushing-2-2": {
+        "first_stroke_mm": 8.99999,
+        "independent_contact_gap_ms": 0.003338,
+        "midpoint_mm": 1.7e-05,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-2-3": {
+        "first_stroke_mm": 8.999975,
+        "independent_contact_gap_ms": 0.000238,
+        "midpoint_mm": 1e-06,
+        "status": "opposed",
+        "width_mm": 38.000047
+      },
+      "bushing-2-4": {
+        "first_stroke_mm": 8.99997,
+        "independent_contact_gap_ms": 0.001192,
+        "midpoint_mm": -6e-06,
+        "status": "opposed",
+        "width_mm": 38.000047
+      },
+      "bushing-2-5": {
+        "first_stroke_mm": 8.99999,
+        "independent_contact_gap_ms": 0.003338,
+        "midpoint_mm": 1.7e-05,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-2-6": {
+        "first_stroke_mm": 8.999975,
+        "independent_contact_gap_ms": 0.000238,
+        "midpoint_mm": 1e-06,
+        "status": "opposed",
+        "width_mm": 38.000047
+      },
+      "bushing-2-7": {
+        "first_stroke_mm": 8.99997,
+        "independent_contact_gap_ms": 0.001192,
+        "midpoint_mm": -6e-06,
+        "status": "opposed",
+        "width_mm": 38.000047
+      },
+      "bushing-2-8": {
+        "first_stroke_mm": 8.99999,
+        "independent_contact_gap_ms": 0.003338,
+        "midpoint_mm": 1.7e-05,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-3-0": {
+        "first_stroke_mm": 8.999994,
+        "independent_contact_gap_ms": 0.002384,
+        "midpoint_mm": 1.2e-05,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-3-1": {
+        "first_stroke_mm": 9.000001,
+        "independent_contact_gap_ms": 0.000954,
+        "midpoint_mm": 5e-06,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-3-2": {
+        "first_stroke_mm": 9.000004,
+        "independent_contact_gap_ms": 0.000477,
+        "midpoint_mm": -2e-06,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-3-3": {
+        "first_stroke_mm": 8.999994,
+        "independent_contact_gap_ms": 0.002384,
+        "midpoint_mm": 1.2e-05,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-3-4": {
+        "first_stroke_mm": 9.000001,
+        "independent_contact_gap_ms": 0.000954,
+        "midpoint_mm": 5e-06,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-3-5": {
+        "first_stroke_mm": 9.000004,
+        "independent_contact_gap_ms": 0.000477,
+        "midpoint_mm": -2e-06,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-3-6": {
+        "first_stroke_mm": 8.999994,
+        "independent_contact_gap_ms": 0.002384,
+        "midpoint_mm": 1.2e-05,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-3-7": {
+        "first_stroke_mm": 9.000001,
+        "independent_contact_gap_ms": 0.000954,
+        "midpoint_mm": 5e-06,
+        "status": "opposed",
+        "width_mm": 37.999988
+      },
+      "bushing-3-8": {
+        "first_stroke_mm": 9.000004,
+        "independent_contact_gap_ms": 0.000477,
+        "midpoint_mm": -2e-06,
+        "status": "opposed",
+        "width_mm": 37.999988
+      }
+    },
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b"
+  },
+  "speed_per_jaw_mm_s": 10
+}

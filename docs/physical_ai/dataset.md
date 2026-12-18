@@ -774,3 +774,7 @@ The [path archive](embodiment-path-v1.json) stores the common Cartesian referenc
 The [loaded path samples](embodiment-path-load-v1.json) reference the timed path by file digest. Within each design retain segment, timestamp and side when joining records. Two samples at one internal knot describe different one-sided accelerations. Deduplicating by time discards torque demand.
 
 The [transfer replay](embodiment-path-replay-v1.json) groups runs by design, scheduled steps and torque limits. Use evaluated steps and elapsed time to identify truncated paths. RMS error through a stopping state covers a shorter interval than a completed transfer. Report completion separately.
+
+### Transfer traces at fixed feedback frequency
+
+[Held-torque records](embodiment-substeps-v1.json) pair each frozen design with three integration resolutions and two shoulder limits. Group all resolutions of this path together when splitting data. The control trace records applied torque and the state reached after each hold. A travel violation truncates the last hold. Use elapsed time and evaluated plant steps when aligning failed trials. These are simulated controller traces with shared path provenance.
