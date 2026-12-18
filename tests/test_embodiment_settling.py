@@ -28,3 +28,14 @@ def test_insufficient_hold_samples_fail_even_at_relaxed_velocity():
     assert all(r["hold_samples"]==2 and not r["settled"] for r in rows)
     with pytest.raises(ValueError):
         next(settling_rows(*ARGS,consecutive=0))
+
+
+def test_combined_screen_matches_settling_and_assesses_hold():
+    rows = list(settling_rows(*ARGS,dynamic_limits=[4.]*6))
+    assert [r["settled_and_sampled_torque_pass"] for r in rows]==[True,False,False,True,False,False]
+    for row in rows:
+        move,hold = (row["sampled_dynamics"][k] for k in ("trajectory","hold"))
+        assert (move["assessed"],hold["assessed"])==(24,19)
+        assert move["unassessed"]==hold["unassessed"]==1
+    assert rows[4]["settled"] and rows[4]["sampled_dynamics"]["trajectory"]["exceedances"]==1
+    assert rows[4]["sampled_dynamics"]["hold"]["exceedances"]==1

@@ -30,6 +30,8 @@ The [acceleration comparison](embodiment-acceleration-v1.jsonl) adds per-joint a
 
 The [settling experiment](embodiment-settling-v1.jsonl) pairs the two velocity strategies by design and hold schedule. Within each pair, use `source_run_id` to trace the extended rollout. The first confirmation time can be null. A final streak shorter than the specified sample count fails even if the endpoint alone passes.
 
+For the [combined settling and torque records](embodiment-hold-dynamics-v1.jsonl), group by `source_run_id` when comparing limits. Twelve rows represent six motions at two thresholds. Both phases require interior samples. A phase with no assessed samples cannot support a combined pass.
+
 ## Existing capability and required extensions
 
 The current `generate_dataset` pipeline performs parameter generation, B-rep construction, STEP round-trip checks, optional solver labelling and PartRecord/JSONL export. Setting `labelled=False` produces geometry without physics labels. This is a CAD dataset foundation; it does not generate robot learning episodes with camera observations, actions and rewards.

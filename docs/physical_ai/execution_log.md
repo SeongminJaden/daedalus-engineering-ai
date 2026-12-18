@@ -15586,3 +15586,11 @@ The focused embodiment and chain run passed 38 tests. The expanded chain suite t
 [Job 613 mesh clearance](pai-2-compression.md#chain-surface-clearance) decreased from 0.399751 to 0.388242 mm at the global minimum. Reversing the triangle distance inputs reproduced all eleven pairs on both meshes. Next, compare the first contact displacement when the chain is pulled along its axis with the end link translated. Use the existing output, with no resubmission.
 
 WEB guide and changelog checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No upload, report or credit use. The embodiment and chain suites passed 43 tests. Both files reproduced byte for byte and the site build check passed.
+
+### Combined hold screen and constrained chain pull
+
+2026-12-18 KST. [Combined settling and sampled torque](embodiment.md#torque-during-settling) passed five of six synthetic motions at 10 N·m and two at 4 N·m. The braking long arm exceeded the lower limit only during the hold. Next, add a structural feasibility screen for the three forearms under a shared declared load, retaining stress and deflection alongside tracking and torque.
+
+[Job 613 end pulls](pai-2-compression.md#first-contact-during-an-axial-pull) contacted 5.817 and 9.119 µm earlier on the export. All four contact witnesses passed independent distance checks. Next, measure the accumulated travel difference for all eleven adjacent pairs under constrained axial translation. No distinct service failure established.
+
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No new upload, report or credit use. The embodiment and chain suites passed 46 tests. Both new output files reproduced byte for byte and the site build check passed.

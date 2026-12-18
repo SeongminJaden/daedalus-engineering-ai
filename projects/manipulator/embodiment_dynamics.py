@@ -23,9 +23,14 @@ def _derivatives(previous,current,following):
 
 
 def dynamics_rows(policy,demo,dt=.1,speeds=(1.,)*6,dynamic_limits=(10.,)*6,expected_split=None,accelerations=None,braking=False):
+    samples = rollout_rows(policy,demo,dt,speeds,expected_split=expected_split,accelerations=accelerations,braking=braking)
+    yield from assess_motion(samples,dynamic_limits)
+
+
+def assess_motion(samples,dynamic_limits):
+    """Assess the actual supplied rollout, retaining both unassessed endpoints."""
     if len(dynamic_limits)!=6 or not all(math.isfinite(x) and x>0 for x in dynamic_limits):
         raise ValueError("Supply six finite positive dynamic torque limits")
-    samples = rollout_rows(policy,demo,dt,speeds,expected_split=expected_split,accelerations=accelerations,braking=braking)
     reference = build_arm()
     for run,group in groupby(samples,key=lambda r:r["run_id"]):
         rows = list(group)
@@ -34,7 +39,7 @@ def dynamics_rows(policy,demo,dt=.1,speeds=(1.,)*6,dynamic_limits=(10.,)*6,expec
             record = dict(schema="daedalus.sampled_inverse_dynamics.v1",source_run_id=run,source_row_id=row["row_id"],
                           row_id=_digest(["sampled_id.v1",row["row_id"],list(dynamic_limits)]),pair_id=row["pair_id"],
                           design_sha256=row["design_sha256"],demo_sha256=row["demo_sha256"],policy_sha256=row["policy_sha256"],
-                          configured_dt_s=dt,speed_limits_rad_s=row["speed_limits_rad_s"],split=row["split"],
+                          configured_dt_s=row["configured_dt_s"],speed_limits_rad_s=row["speed_limits_rad_s"],split=row["split"],
                           terminal_kinematic_success=row["terminal_success"],goal_error_m=row["goal_error_m"],
                           forearm_change_m=row["forearm_change_m"],joint_names=row["joint_names"],step=i,time_s=row["time_s"],
                           q_rad=row["q_rad"],assumed_density_kg_m3=row["assumed_density_kg_m3"],payload_kg=0.,
@@ -42,10 +47,10 @@ def dynamics_rows(policy,demo,dt=.1,speeds=(1.,)*6,dynamic_limits=(10.,)*6,expec
                           static_limits_nm=row["torque_limits_nm"],dynamic_limits_nm=list(dynamic_limits),
                           qd_rad_s=None,qdd_rad_s2=None,dynamic_torque_nm=None,dynamic_headroom_nm=None,
                           dynamic_passes=None,status="endpoint_unassessed")
-            if braking:
+            if row.get("velocity_strategy")=="stopping_distance":
                 record["velocity_strategy"] = "stopping_distance"
-            if accelerations is not None:
-                record.update(acceleration_limits_rad_s2=list(accelerations),
+            if "acceleration_limits_rad_s2" in row:
+                record.update(acceleration_limits_rad_s2=row["acceleration_limits_rad_s2"],
                               termination_reason=row["termination_reason"],
                               interval_joint_limits_pass=row["interval_joint_limits_pass"])
             if 0<i<len(rows)-1:

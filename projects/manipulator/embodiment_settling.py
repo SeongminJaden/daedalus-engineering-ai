@@ -9,7 +9,7 @@ from .embodiment_pilot import _digest
 from .embodiment_rollout import rollout_rows
 
 
-def settling_rows(policy,demo,dt=.1,hold_s=2.,speed_tolerance=.05,consecutive=3,expected_split=None):
+def settling_rows(policy,demo,dt=.1,hold_s=2.,speed_tolerance=.05,consecutive=3,expected_split=None,dynamic_limits=None):
     if not math.isfinite(hold_s) or hold_s<=0 or not math.isfinite(speed_tolerance) or speed_tolerance<0:
         raise ValueError("Require positive hold duration and nonnegative finite velocity tolerance")
     if type(consecutive) is not int or consecutive<1:
@@ -34,7 +34,7 @@ def settling_rows(policy,demo,dt=.1,hold_s=2.,speed_tolerance=.05,consecutive=3,
                     first = row["time_s"]-end
             complete = last["termination_reason"]=="completed"
             limits_pass = all(r["torque_passes"] and r["interval_joint_limits_pass"] for r in states)
-            yield dict(schema="daedalus.settling.v1",source_run_id=run,
+            report = dict(schema="daedalus.settling.v1",source_run_id=run,
                        row_id=_digest([run,speed_tolerance,consecutive,"settling.v1"]),
                        pair_id=_digest([last["trajectory_group_id"],last["design_sha256"],dt,hold_s,speed_tolerance,consecutive]),
                        design_sha256=last["design_sha256"],policy_sha256=last["policy_sha256"],
@@ -46,6 +46,25 @@ def settling_rows(policy,demo,dt=.1,hold_s=2.,speed_tolerance=.05,consecutive=3,
                        first_confirmed_after_end_s=first,final_error_m=last["goal_error_m"],
                        final_max_speed_rad_s=max(map(abs,last["qd_rad_s"])),all_limits_pass=limits_pass,
                        termination_reason=last["termination_reason"],settled=complete and limits_pass and streak>=consecutive)
+            if dynamic_limits is not None:
+                from .embodiment_dynamics import assess_motion
+                evaluated = list(assess_motion(states,dynamic_limits))
+                phases = {}
+                for name,sites in (("trajectory",[r for r in evaluated if r["time_s"]<=end]),
+                                   ("hold",[r for r in evaluated if r["time_s"]>end])):
+                    assessed = [r for r in sites if r["dynamic_passes"] is not None]
+                    peak = max(assessed,key=lambda r:max(map(abs,r["dynamic_torque_nm"])),default=None)
+                    phases[name] = dict(assessed=len(assessed),unassessed=len(sites)-len(assessed),
+                        exceedances=sum(not r["dynamic_passes"] for r in assessed),
+                        peak_abs_nm=max(map(abs,peak["dynamic_torque_nm"])) if peak else None,
+                        peak_time_s=peak["time_s"] if peak else None)
+                covered = all(p["assessed"]>0 for p in phases.values())
+                passed = all(p["exceedances"]==0 for p in phases.values())
+                report.update(row_id=_digest([report["row_id"],list(dynamic_limits),"sampled_id.v1"]),
+                    dynamic_limits_nm=list(dynamic_limits),sampled_dynamics=phases,
+                    sampled_torque_passes=False if not passed else True if covered else None,
+                    settled_and_sampled_torque_pass=report["settled"] and covered and passed)
+            yield report
 
 
 def main():
@@ -56,10 +75,11 @@ def main():
     parser.add_argument("--hold-s",type=float,default=2.)
     parser.add_argument("--speed-tolerance-rad-s",type=float,default=.05)
     parser.add_argument("--consecutive",type=int,default=3)
+    parser.add_argument("--dynamic-limits-nm",nargs=6,type=float)
     parser.add_argument("--expect-split",choices=["development","held_out","negative_control"])
     args = parser.parse_args()
     try:
-        for row in settling_rows(args.policy,args.demo,args.dt_s,args.hold_s,args.speed_tolerance_rad_s,args.consecutive,args.expect_split):
+        for row in settling_rows(args.policy,args.demo,args.dt_s,args.hold_s,args.speed_tolerance_rad_s,args.consecutive,args.expect_split,args.dynamic_limits_nm):
             print(json.dumps(row,sort_keys=True,allow_nan=False))
     except (OSError,ValueError) as exc:
         parser.error(str(exc))

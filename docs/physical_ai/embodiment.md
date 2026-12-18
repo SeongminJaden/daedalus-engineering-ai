@@ -210,4 +210,29 @@ python -m projects.manipulator.embodiment_settling \
 | Reference | None | 0.9 s | 1 / 14 |
 | Long | 1.8 s | 0.9 s | 5 / 14 |
 
-Times start at the end of the original motion and identify the third consecutive passing sample. The [six records](embodiment-settling-v1.jsonl) retain the deadline decision separately. The reference baseline finished at zero speed and 0.035 mm error, yet only its last sample satisfied the combined test. All three braking runs met the deadline. These results describe one synthetic sequence with an extra time allowance. Intermediate tracking errors remain, and the hold has no dynamic torque screen yet.
+Times start at the end of the original motion and identify the third consecutive passing sample. The [six records](embodiment-settling-v1.jsonl) retain the deadline decision separately. The reference baseline finished at zero speed and 0.035 mm error, yet only its last sample satisfied the combined test. All three braking runs met the deadline. These results describe one synthetic sequence with an extra time allowance. Intermediate tracking errors remain.
+
+## Torque during settling
+
+A robot can reach its target and exceed the permitted torque while slowing down. We assessed the same six trajectories at two illustrative joint torque limits. The [paired results](embodiment-hold-dynamics-v1.jsonl) reuse the exact joint positions used to score settling. Changing the evaluation threshold leaves the motion unchanged.
+
+| Strategy and arm | Peak through 2.4 s (N·m) | Peak after 2.4 s (N·m) | Combined pass at 10 N·m | Combined pass at 4 N·m |
+|---|---:|---:|---|---|
+| Baseline, short | 3.456 | 3.597 | Yes | Yes |
+| Baseline, reference | 3.779 | 3.933 | No | No |
+| Baseline, long | 4.100 | 4.526 | Yes | No |
+| Braking, short | 3.258 | 3.607 | Yes | Yes |
+| Braking, reference | 4.181 | 4.133 | Yes | No |
+| Braking, long | 3.997 | 4.400 | Yes | No |
+
+The long arm with braking remained within 4 N·m during the return and exceeded it at 2.5 s. The reference arm with braking exceeded it at both 2.4 and 2.5 s. With the added hold, the 2.4 s transition now has samples on both sides. Each run contributes 24 assessed return samples and 19 assessed hold samples. The start and end lack centred estimates. The static screen remains at 10 N·m throughout.
+
+```sh
+for limit in 10 4; do
+  python -m projects.manipulator.embodiment_settling \
+    docs/physical_ai/embodiment-policy-v1.json docs/physical_ai/embodiment-return-v1.json \
+    --expect-split held_out --dynamic-limits-nm "$limit" "$limit" "$limit" "$limit" "$limit" "$limit"
+done
+```
+
+A combined pass requires settling at the deadline and no assessed dynamic exceedance in either phase. Intermediate tracking failures remain. The 4 N·m case is an exploratory sensitivity check on one synthetic return. Neither threshold establishes a motor rating or continuous safety margin.

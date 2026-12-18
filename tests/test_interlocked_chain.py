@@ -80,3 +80,32 @@ def test_chain_distance_witnesses():
         assert .388 < after["gap_mm"] < before["gap_mm"]
         x,y = np.array(after["witness_mm"])
         np.testing.assert_allclose(np.linalg.norm(x-y),after["gap_mm"])
+
+
+def test_swept_contact_crosses_between_endpoints():
+    from scripts.measure_chain_pull import swept_contact
+
+    a = np.array([[[0.,0,0],[0,1,0],[0,0,1]]])
+    b = a+[.4,0.,0.]
+    np.testing.assert_allclose(swept_contact(a,b,np.array([1.,0,0]))["travel_mm"],.4)
+    assert swept_contact(a,b,np.array([.39,0,0])) is None
+    assert swept_contact(a,b,np.array([-1.,0,0])) is None
+
+
+def test_axial_pull_source_and_short_stroke():
+    import json
+    from scripts.measure_chain_pull import measure, swept_contact
+    from scripts.prepare_interlocked_chain import shells
+
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    path = data/"interlocked-chain-001.glb"
+    ref = json.loads((data/"chain-web-613-clearance.json").read_text())
+    saved = json.loads((data/"chain-web-613-pull.json").read_text())
+    source = measure(path,ref["source"])
+    parts = shells(path)
+    for row,out in zip(source["rows"],saved["export"]["rows"],strict=True):
+        assert row["moving"]==out["moving"]
+        assert row["travel_mm"]>.395>out["travel_mm"]>=out["static_gap_mm"]
+        i,j = row["moving"],row["fixed"]
+        assert swept_contact(parts[i].triangles*1000,parts[j].triangles*1000,
+                             np.array(row["stroke_mm"])*.79) is None

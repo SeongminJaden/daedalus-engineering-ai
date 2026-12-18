@@ -4953,6 +4953,19 @@ python -m pytest -q tests/test_interlocked_chain.py
 
 Omit the export argument for source-only replay. The script checks the archived file digests. Coordinates and distances are in millimetres.
 
+### First contact during an axial pull
+
+Hold eleven links fixed and translate the remaining end link outward along X by up to 0.5 mm. Reset the assembly before testing the opposite end. The [first-contact records](chain-web-613-pull.json) retain triangle indices and witness coordinates.
+
+| Moving ring | Direction | Source travel (mm) | Job 613 travel (mm) | Earlier contact (µm) |
+|---|---|---:|---:|---:|
+| 0 | −X | 0.400000 | 0.394183 | 5.817 |
+| 11 | +X | 0.400007 | 0.390888 | 9.119 |
+
+At 0.395 mm both source pulls remained clear and both exported pulls reached contact. This stroke was selected after observing the thresholds. The calculation concerns constrained rigid motion. A free chain can rotate or redistribute slack. No service tolerance or physical load is inferred.
+
+Swept axis-aligned triangle boxes exclude distant pairs. For each candidate pair a linear program minimizes the stroke fraction subject to coincidence of two barycentric points. The other ten rings recede along the pull axis. An independent surface distance check at all four computed contacts returned residuals below 0.000001 mm. Run `python -m scripts.measure_chain_pull --export returned.glb` with the archived job 613 output, or omit the export argument for the public source.
+
 ### Common-ray depth and retest protocol
 
 At the finest grid, 62,229 of 166,410 rays intersected the source and both exported bushings. Among these same rays, absolute depth error exceeded 100 µm at 61,448 workcell hits and 9,933 isolated hits. At 250° no ray hit all three surfaces, so both depth summaries are undefined there. This separate coverage failure would disappear in a depth-only score.
