@@ -221,3 +221,7 @@ For the same height field, run `python -m scripts.surface_footprint_388 --candid
 ### Local planar repair
 
 Run `python -m scripts.surface_reproject_388 source.glb returned.glb --candidate --save-64 local.glb` for the matching one-metre height field. The source must match the job 388 digest. The optional output path must be new. Keep the local export distinct from any optimizer result. A control with reversed UVs and a 1 mm vertical offset recovered all 289 labels but failed every height check. See the [archived WEB comparison](pai-2-compression.md#restoring-a-planar-texture-on-the-exported-mesh).
+
+### Separate contact geometry
+
+Use `python -m scripts.workcell_collision_layer candidate.glb --candidate --save contacts.glb` on a metre-scale workcell with the original 36 bushing node names. The output must be a new file. Match names and explicitly check placement in the source frame. The 1 mm registration screen detects gross misalignment and cannot certify pin fit. A local 50 µm shift of one command reduced the passing count from 36 to 35. Compare [source and visual target axes](pai-2-compression.md#separate-bushing-geometry-and-insertion-axes) separately.

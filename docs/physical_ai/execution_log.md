@@ -15946,3 +15946,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Integrated torque balance](embodiment.md#integrated-torque-balance) passed four first-station conditions against two for the original fit. Next freeze the integrated rule and apply it to the four corresponding second-station histories. Check matched hashes and compare aggregate dwell, latency, terminal error and peak torque across both stations before using reserved tasks.
 
 [Local planar reprojection](pai-2-compression.md#restoring-a-planar-texture-on-the-exported-mesh) recovered all 289 labels at 64 × 64 with the archived WEB triangles unchanged. Only 137 labels retained a 0.1 margin. The APP control with a 1 mm offset failed all height checks. No new organizer email, login retry, upload, debit or cloud launch. Authenticated replies and APP access remain unverified.
+
+### Integrated estimator replication and collision geometry — 2026-12-19 KST
+
+[The integrated fit](embodiment.md#two-station-replication) passed eight of eight development conditions, with a 79 ms mean delay among the five paired successes. Next implement a deterministic design comparison using the frozen task, load and dynamics records. Report per-arm worst-case tracking, dwell, peak torque and structural evidence with missing values explicit. Freeze selection and evaluation criteria before opening either reserved task.
+
+[A separate bushing collision layer](pai-2-compression.md#separate-bushing-geometry-and-insertion-axes) passed all 36 source axes and none of the visual bounding-box axes. The offline APP control detected a single 50 µm command change. No new organizer email, login retry, upload, debit or cloud launch. Authenticated feedback and APP eligibility remain unverified.

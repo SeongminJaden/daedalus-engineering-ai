@@ -836,3 +836,5 @@ The [crossed estimator archive](embodiment-fixture-refit-cross-v1.json) adds fou
 The [two-station archive](embodiment-fixture-refit-stations-v1.json) adds four first-station runs. Its four second-station controls retain their earlier identity. Group by task, design, common velocity origin and rule digest. Keep the three failed dwell cases in the denominator and exclude mixed-origin diagnostics.
 
 The [integrated balance trials](embodiment-fixture-integral-v1.json) add four first-station continuations. Each interval-wise control references the preceding two-station study. Compare outcome metrics within each pair. Residual RMS spans six time averages for the integrated fit and 288 individual joint observations for its control.
+
+The [integrated two-station archive](embodiment-fixture-integral-stations-v1.json) adds four second-station continuations. Only the five pairs with two observed dwell confirmations enter the latency comparison. All eight enter the pass count. The first-station rows and interval-wise controls reuse earlier records.

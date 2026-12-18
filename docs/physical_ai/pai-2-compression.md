@@ -11808,3 +11808,17 @@ At 289 fixed probes we decoded XY from red and green. We classified the bilinear
 | 512 × 512 | 88,180 | 289 | 289 | 272 |
 
 The smallest tested grid recovering every label was 64 × 64. At that size only 256 sites also met the 0.1 mm height tolerance. The original WEB file occupied 22,096 bytes. The local export changed geometry encoding and texture storage, so the size difference cannot be attributed to texture alone. [Reprojection measurements and file hashes](surface-reproject-388-v1.json)
+
+### Separate bushing geometry and insertion axes
+
+We kept the archived job 400 visual GLB unchanged. A [separate collision GLB](workcell-bushing-collision-v1.glb) stores one 3,072-triangle source mesh at 36 named placements. The layer adds 60,796 bytes to the 460,556-byte visual asset. The table reports static passage of a 19.960 mm pin after decoding both files.
+
+| Surface used for contact | Pin axes | Closed and clear | Minimum radial gap (µm) |
+|---|---|---:|---:|
+| WEB | Source fixture | 0 / 36 | −398.260 |
+| Source-derived layer | Source fixture | 36 / 36 | 16.957 |
+| Source-derived layer | WEB bounding-box centres | 0 / 36 | −342.719 |
+
+The largest lateral change in a bounding-box centre was 359.709 µm. Restoring the contact surface alone did not recover passage when the controller derived its targets from visual bounds. Retain the fixture axes alongside the collision mesh. Bounding-box centring is a diagnostic targeting rule. These values do not measure a camera or a physical insertion.
+
+[Result and input hashes](workcell-bushing-collision-v1.json) · Run `python -m scripts.workcell_collision_layer workcell_glb.low.glb` to reproduce. A simulator must preserve the bore and disable duplicate contacts on the visual bushings. No dynamics engine was used in this check.

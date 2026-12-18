@@ -1,0 +1,39 @@
+{
+  "schema": "daedalus.workcell_collision_layer.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "visual_bytes": 460556,
+  "collision_bytes": 60796,
+  "combined_bytes": 521352,
+  "stored_collision_triangles": 3072,
+  "pin_diameter_mm": 19.96,
+  "placement_review_mm": 1.0,
+  "visual": {
+    "status": "measured",
+    "closed": 0,
+    "positive_gaps": 0,
+    "closed_and_clear": 0,
+    "worst": "bushing-3-4",
+    "min_radial_gap_um": -398.2597242649741
+  },
+  "collision": {
+    "status": "measured",
+    "closed": 36,
+    "positive_gaps": 36,
+    "closed_and_clear": 36,
+    "worst": "bushing-2-8",
+    "min_radial_gap_um": 16.957109396359762
+  },
+  "max_visual_center_shift_xz_um": 359.70919787747664,
+  "collision_at_visual_box_axes": {
+    "status": "measured",
+    "closed": 36,
+    "positive_gaps": 0,
+    "closed_and_clear": 0,
+    "worst": "bushing-3-7",
+    "min_radial_gap_um": -342.71897944465957
+  },
+  "scope": "Static bushing checks only. Bind collision nodes by name in the source frame. Disable visual bushing contacts and preserve nonconvex bores."
+}

@@ -949,3 +949,18 @@ At the first station we retained the early estimate and changed how the controll
 The integrated fit restored both missed dwell outcomes without torque clipping. Lower terminal error did not always imply faster settling. At the original origin the baseline confirmed dwell 0.146 s later. These four simulations cover one development station.
 
 Run `python -m projects.manipulator.embodiment_fixture_integral` to reproduce the [paired torque fits](embodiment-fixture-integral-v1.json).
+
+### Two-station replication
+
+We froze the integrated hold estimator before applying it to the second station. Both designs used the original and half-step velocity origins. Combining the four new simulations with the first station gave eight paired comparisons. Each pair shared its early estimate, transfer scores and delayed observations through the hold decision.
+
+| Measure | Interval-wise fit | Integrated fit |
+|---|---:|---:|
+| Sampled dwell passes | 5 / 8 | 8 / 8 |
+| Worst final position error (mm) | 0.794 | 0.431 |
+| Worst final orientation error (rad) | 0.00627 | 0.00339 |
+| Peak requested torque (N·m) | 4.635 | 4.639 |
+
+The integrated fit recovered three failures. Across the five cases in which both methods reached dwell, confirmation took 79 ms longer on average. The remaining three have no paired confirmation time. The worst integrated position error leaves 69 µm of margin. All eight cases are related development simulations. Neither reserved-task performance nor hardware reliability follows from this count.
+
+Run `python -m projects.manipulator.embodiment_fixture_integral_stations` for the [protocol, paired outcomes and latency records](embodiment-fixture-integral-stations-v1.json).

@@ -201,3 +201,5 @@ The [second-station hold](embodiment.md#hold-after-early-estimation) separates t
 [Two-station comparison](embodiment.md#two-station-comparison) recorded three passes for the candidate and two for the baseline across four conditions each. Both arms missed dwell at the first station with the shifted velocity grid. Defer design selection until the estimator has been evaluated on this shared failure.
 
 [Integrated torque balance](embodiment.md#integrated-torque-balance) recovered the two missed first-station dwell cases. Preserve latency as a separate objective because one previously passing case qualified later.
+
+[Replication at the second station](embodiment.md#two-station-replication) brought the integrated estimator to eight passes across eight development conditions. Both arms met the dwell requirement. Use the paired timing and worst-case errors alongside task success when comparing designs.
