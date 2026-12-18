@@ -1245,3 +1245,14 @@ Run `python -m projects.manipulator.embodiment_fixture_baseline_hold` to compare
 | 0.005 | 0.049 | 0.023 | 0.391 | 0.186 |
 
 The candidate finished closer in both pose measures at zero shift and the baseline finished closer at half a step. The dwell criterion gave the same outcome for all four runs. The finer ranking depends on the estimator setting in this rigid simulation.
+
+### Candidate hold on row 02
+
+Run `python -m projects.manipulator.embodiment_fixture_second_hold` for the [second candidate hold](embodiment-fixture-second-hold-v1.json). Continue the original rigid transfer from 2 to 4 seconds without changing the mass estimate. Both velocity grid origins met the position and speed criteria at all 97 samples and confirmed dwell at 2.25 s.
+
+| Velocity grid shift (rad/s) | Position at 2 s (mm) | Position at 4 s (mm) | Angle at 2 s (mrad) | Angle at 4 s (mrad) |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 0.337 | 0.239 | 1.716 | 1.888 |
+| 0.005 | 0.098 | 0.035 | 2.568 | 0.270 |
+
+As on row 01, the half-step run had greater angular error on arrival and smaller angular error after the hold. The dwell criterion excludes orientation. These results cover the two candidate development paths under the same simulation assumptions.

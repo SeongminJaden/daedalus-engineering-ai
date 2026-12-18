@@ -12112,3 +12112,15 @@ The [radial residual experiment](workcell-radial-v1.json) applies a synthetic di
 | −40 | 0 | 2 | 2 | 2 |
 
 At −40 µm the export retained the same count but neither originally clear command survived. The corner bound applies only to affine transformations. The chosen interior check depends on this synthetic radial model. The experiment supplies no evidence of optical distortion in the service itself.
+
+### Checking radial correction at a second radius
+
+The [radial calibration study](workcell-radial-fit-v1.json) fits the cubic distortion coefficient at normalized radius 1/√3. A second marker at 0.85 is excluded from fitting. For a deliberate model mismatch, replace the constant amplitude A with A + B(u² − 1/3), where u is normalized radius. This leaves the calibration marker unchanged.
+
+| A (µm) | B (µm) | Independent residual (µm) | Source clear | Job 400 clear |
+| ---: | ---: | ---: | ---: | ---: |
+| ±40 | 0 | 0 | 40 | 2 |
+| 40 | 100 | 23.85 | 38 | 5 |
+| 40 | −100 | 23.85 | 38 | 7 |
+
+The cubic inverse restored every original gap in the matched controls. With the additional term, the fitting residual remained zero within numerical precision while two source commands lost clearance. For B = 100 µm, the export lost both original clear commands and gained five others. A larger count alone would obscure the calibration error. The distortions are synthetic.

@@ -886,3 +886,5 @@ The [second candidate transfer](embodiment-fixture-second-phase-v1.json) preserv
 [Hold continuations](embodiment-fixture-phase-hold-v1.json) retain all 97 samples from 2 to 4 seconds inclusive. Tick 96 belongs to both transfer and hold. Count it once when assembling a full trace. The signed transfer endpoint, fit and transfer metrics must match the frozen transfer before the continuation is compared.
 
 [Baseline hold comparisons](embodiment-fixture-baseline-hold-v1.json) join the two new baseline continuations to the candidate archive by task and velocity phase. The confirmation-time difference is undefined when either run never qualifies. Final pose differences require both runs to complete the hold.
+
+[Second candidate hold records](embodiment-fixture-second-hold-v1.json) retain the sample ticks and violated limits for each threshold failure. An observed exit requires a passing sample immediately followed by a failing one. Missing ticks cannot establish an exit. Keep these transitions distinct from exits after dwell confirmation.

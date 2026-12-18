@@ -16096,3 +16096,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Both designs](embodiment.md#matched-stationary-holds-on-row-01) passed row 01 dwell at both estimator origins. Final pose ranking reversed across origins. Next extend candidate row 02 through the same two-second hold, verify its exact transfer endpoints and retain any threshold exits. Preserve reserved results.
 
 [Radial distortion](pai-2-compression.md#radial-distortion-between-check-markers) left all four corners fixed yet reversed all 40 source clearances at ±40 µm. At −40 µm the archived export retained two clear commands with entirely different identities. Next test correction from the off-axis marker with an independent marker at a second radius to detect model mismatch. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Second candidate hold and radial correction — 2026-12-19 KST
+
+[Candidate row 02](embodiment.md#candidate-hold-on-row-02) confirmed dwell at 2.25 s at both grid origins without an observed exit. Next complete the baseline row 02 holds and compare all eight continuations, including time to qualify, exits, and final errors. Preserve reserved results.
+
+[One-marker radial correction](pai-2-compression.md#checking-radial-correction-at-a-second-radius) restored all gaps under matched distortion. The second marker exposed a 23.85 µm residual under model mismatch. Next test fitting two radial coefficients with a third independent check and bounded marker noise. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
