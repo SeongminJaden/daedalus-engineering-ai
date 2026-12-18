@@ -30,7 +30,7 @@ def nominal_cell(cells, mass, *, role=ROLE,task_id=TASK):
     return selected[0]
 
 
-def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None,include_hold=False,hold_fit=None):
+def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None,include_hold=False,hold_fit=None,plant_sample=None):
     mass=spec["evaluator_only"]["physical_payload_kg"] if plant_payload_kg is None else plant_payload_kg
     if not np.isfinite(mass) or mass<0:
         raise ValueError("Expected a finite nonnegative plant payload")
@@ -99,7 +99,10 @@ def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None,include_hold
             m,b=terms(p,velocity,mass)
             return np.linalg.solve(m,last-b)
         for sub in range(substeps):
-            q,v=rk4_step(q,v,dt/substeps,acceleration(q,v),acceleration)
+            initial_acceleration=acceleration(q,v)
+            if plant_sample is not None:
+                plant_sample(i,sub,q.copy(),v.copy(),initial_acceleration.copy(),last.copy())
+            q,v=rk4_step(q,v,dt/substeps,initial_acceleration,acceleration)
             if not arm.within_limits(q,tol=0.):
                 status="sampled_joint_travel_violation"
                 break
@@ -120,7 +123,7 @@ def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None,include_hold
                 rigid_command_tracking_rms_m=float(np.sqrt(np.mean(np.square([0.,*tracking])))))
 
 
-def case(mode,*,plant_payload_kg=None,early_fit=None,role=ROLE,task_id=TASK,include_hold=False,hold_fit=None):
+def case(mode,*,plant_payload_kg=None,early_fit=None,role=ROLE,task_id=TASK,include_hold=False,hold_fit=None,plant_sample=None):
     spec=load_spec((ROOT/"embodiment-task-family-v1.json").read_bytes())
     arm,task,design=inputs(role,task_id)
     nominal=spec["controller"]["nominal_payload_kg"]
@@ -146,7 +149,7 @@ def case(mode,*,plant_payload_kg=None,early_fit=None,role=ROLE,task_id=TASK,incl
         left=6*spline.c[0,k-1]*(times[k]-times[k-1])+2*spline.c[1,k-1]
         if not np.allclose(spline(times[k],nu=2)-left,witness["acceleration_jump_rad_s2"],atol=1e-12,rtol=0):
             raise ValueError("Frozen acceleration jump mismatch")
-    run=simulate(arm,spline,spec,plant_payload_kg=plant_payload_kg,early_fit=early_fit,include_hold=include_hold,hold_fit=hold_fit)
+    run=simulate(arm,spline,spec,plant_payload_kg=plant_payload_kg,early_fit=early_fit,include_hold=include_hold,hold_fit=hold_fit,plant_sample=plant_sample)
     scorer=score_with_hold if include_hold else score_transfer
     score=scorer(arm,task,dict(waypoints=feed["command_ik"]),run)
     trace=run.pop("control_trace")

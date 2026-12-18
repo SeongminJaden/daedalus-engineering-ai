@@ -19,7 +19,9 @@ def fields(delta, reference):
 
 
 def study(visual, *, candidate=False):
-    ref, digest, _, _, commands, index, gaps, _ = registration(visual, candidate)
+    frame = registration(visual, candidate)
+    ref, digest = frame.ref, frame.digest
+    commands, index, gaps = frame.commands, frame.farthest, frame.gaps
     radius = np.linalg.norm(commands[index]-ORIGIN)
     cases = []
     for limit in (5, 10, 15, 20):

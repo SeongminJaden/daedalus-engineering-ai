@@ -27,7 +27,7 @@ def trial(cell):
     return development_trial(cell)
 
 
-def development_trial(cell):
+def development_trial(cell,*,plant_sample=None):
     task,role,phase=cell
     if task not in ("panel_rows-01","panel_rows-02") or role not in ("baseline","candidate") or phase not in (0.,.5):
         raise ValueError("Unknown development case")
@@ -38,7 +38,7 @@ def development_trial(cell):
     def at_hold(arm,history):
         return blend(first,hold_fit(arm,history,velocity_phase=phase))
     return case("task_jacobian",role=role,task_id=task,include_hold=True,
-                early_fit=(INTERVALS,early),hold_fit=at_hold)
+                early_fit=(INTERVALS,early),hold_fit=at_hold,plant_sample=plant_sample)
 
 
 def compare(control,cell,r):

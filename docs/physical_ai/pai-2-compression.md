@@ -12231,3 +12231,16 @@ Run `python -m scripts.workcell_yaw_components WEB_400.glb` for the [four displa
 | 20 | 6 / 6 | 8 / 6 | 23 / 24 | 25 / 20 |
 
 Each entry gives clear commands out of 40 for negative and positive yaw respectively. At 20 µm the change in length alone restored 17 or 18 net clearances relative to translation. Direction alone changed the count by two or zero. Their effects depend on each other. For positive yaw, adding local directions to the varying lengths reduced the count from 24 to 20.
+
+### Matched offsets at the bore axes
+
+Run `python -m scripts.workcell_paired_yaw WEB_400.glb` for the [paired displacement fields](workcell-paired-yaw-v1.json). Evaluate each offset once at the fixed collision axis and add it to both registered commands. The axes define the applied disturbance only. They never enter the marker fit. The two diagonal commands at each bore now receive identical offsets.
+
+At 15 µm, every source command cleared across all four fields and both signs. The export cleared 22 to 29 of 40. At 20 µm, a uniform translation blocked all source commands while six export commands cleared for each sign. The following counts separate gains and losses at that larger displacement.
+
+| Yaw direction | Source clear | Export clear | Lost | Gained |
+| --- | ---: | ---: | ---: | ---: |
+| Negative | 30 | 25 | 6 | 1 |
+| Positive | 30 | 20 | 12 | 2 |
+
+The positive yaw case lost ten clearances on balance, with 14 individual changes. A gain under one imposed bias can result from cancellation of registration errors. It provides no evidence of a larger physical bore.

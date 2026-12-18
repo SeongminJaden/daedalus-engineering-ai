@@ -1368,3 +1368,14 @@ Run `python -m projects.manipulator.embodiment_fixture_selection_audit` to repro
 | Station-specific, candidate | 145.46 | 4.613 | 0.194 | 2.12 |
 
 The shoulder had the smallest margin against the simulated 10 N·m joint limit. No joint clipped across the eight selected runs. The last two columns report maximum absolute root normal stress and bending-induced tool motion from an earlier prescribed transfer with a 0.55 kg load. Those calculations omit the selected controller's tracking deviations and hold. Stress and deflection along the actual simulated trajectories remain unverified, as do hardware loads, fatigue and thermal limits.
+
+### Forearm loads during tracking and hold
+
+Run `python -m projects.manipulator.embodiment_fixture_tracked_load` to regenerate the [768 sampled states](embodiment-fixture-tracked-load-v1.json). The candidate arm used equal weights on row 02 with zero velocity origin and a 0.55 kg payload. Capturing the true simulated state at the start of each 192 Hz integration step reproduced the archived rigid outcome exactly. The estimator retained its delayed observations.
+
+| Period | Peak absolute root normal stress (MPa) | Peak tool displacement from forearm bending (µm) | Time of both peaks (s) |
+| --- | ---: | ---: | ---: |
+| Transfer | 0.2012 | 2.086 | 0.5104 |
+| Hold | 0.1611 | 1.797 | 2.0000 |
+
+The projected root moment agreed with applied elbow torque to within 2.26 × 10⁻¹³ N·m. This checks internal consistency. The equivalent static calculation uses axial load and biaxial bending at the root and propagates forearm displacement and rotation to the tool. These sampled estimates exclude vibration, joint compliance and hardware measurements. No material allowable was applied.

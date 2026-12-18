@@ -16162,3 +16162,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The selection audit](embodiment.md#evidence-for-the-selected-arms) linked the eight rigid runs to design and actuator evidence. Both walls are 4 mm. Next capture the actual simulated joint positions, velocities and applied torque from the selected candidate row 02 zero-phase blend. Verify the archived endpoints, compute sampled forearm root stress and tool bend during transfer and hold, and label the structural model as an estimate.
 
 [Yaw components](pai-2-compression.md#separating-displacement-length-and-direction) isolated the benefit of smaller local offsets at 20 µm. Next compare the same four fields on source and export at matched physical coordinates. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Tracked structural estimates and paired offsets — 2026-12-19 KST
+
+[Candidate row 02 at zero phase](embodiment.md#forearm-loads-during-tracking-and-hold) reproduced the archived blend and yielded 768 structural samples. Next compare the baseline with full replacement at the same station and phase. Verify both rigid outcomes and separate arm and protocol differences from causal effects.
+
+[Identical bore-axis offsets](pai-2-compression.md#matched-offsets-at-the-bore-axes) yielded 12 losses and two gains under positive yaw at 20 µm. Next compute first clearance loss along continuous translation from zero to 20 µm for each paired command and verify the discrete counts. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

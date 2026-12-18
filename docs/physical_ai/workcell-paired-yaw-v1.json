@@ -1,0 +1,649 @@
+{
+  "schema": "daedalus.workcell_paired_yaw.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "diameter_mm": 19.96,
+  "matches_web_400": true,
+  "reference_index": 36,
+  "cases": [
+    {
+      "limit_um": 5,
+      "angle_urad": -10.195592376233332,
+      "comparisons": {
+        "translation": {
+          "source_clear": 40,
+          "visual_clear": 32,
+          "lost": [
+            1,
+            7,
+            9,
+            12,
+            21,
+            23,
+            27,
+            29
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.455535970179312
+        },
+        "local_direction": {
+          "source_clear": 40,
+          "visual_clear": 32,
+          "lost": [
+            1,
+            3,
+            9,
+            16,
+            21,
+            23,
+            27,
+            29
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.34910530478909
+        },
+        "local_length": {
+          "source_clear": 40,
+          "visual_clear": 33,
+          "lost": [
+            1,
+            7,
+            9,
+            21,
+            23,
+            27,
+            29
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.454719873443985
+        },
+        "yaw": {
+          "source_clear": 40,
+          "visual_clear": 32,
+          "lost": [
+            1,
+            3,
+            7,
+            9,
+            21,
+            23,
+            27,
+            29
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.43863885617445
+        }
+      }
+    },
+    {
+      "limit_um": 5,
+      "angle_urad": 10.195592376233332,
+      "comparisons": {
+        "translation": {
+          "source_clear": 40,
+          "visual_clear": 32,
+          "lost": [
+            1,
+            3,
+            9,
+            16,
+            21,
+            23,
+            27,
+            29
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.45553944078506
+        },
+        "local_direction": {
+          "source_clear": 40,
+          "visual_clear": 31,
+          "lost": [
+            1,
+            7,
+            9,
+            12,
+            18,
+            21,
+            23,
+            27,
+            29
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.443405090536494
+        },
+        "local_length": {
+          "source_clear": 40,
+          "visual_clear": 32,
+          "lost": [
+            1,
+            3,
+            7,
+            9,
+            21,
+            23,
+            27,
+            29
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.454528121097344
+        },
+        "yaw": {
+          "source_clear": 40,
+          "visual_clear": 33,
+          "lost": [
+            1,
+            7,
+            9,
+            21,
+            23,
+            27,
+            29
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.448336974474195
+        }
+      }
+    },
+    {
+      "limit_um": 10,
+      "angle_urad": -20.391184752731622,
+      "comparisons": {
+        "translation": {
+          "source_clear": 40,
+          "visual_clear": 28,
+          "lost": [
+            1,
+            7,
+            9,
+            10,
+            12,
+            13,
+            18,
+            21,
+            23,
+            29,
+            32,
+            37
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.455535970181046
+        },
+        "local_direction": {
+          "source_clear": 40,
+          "visual_clear": 30,
+          "lost": [
+            1,
+            3,
+            9,
+            16,
+            17,
+            21,
+            23,
+            29,
+            32,
+            37
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.267176809143407
+        },
+        "local_length": {
+          "source_clear": 40,
+          "visual_clear": 30,
+          "lost": [
+            1,
+            7,
+            9,
+            12,
+            21,
+            23,
+            27,
+            29,
+            32,
+            37
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.455062073826596
+        },
+        "yaw": {
+          "source_clear": 40,
+          "visual_clear": 31,
+          "lost": [
+            1,
+            3,
+            9,
+            21,
+            23,
+            27,
+            29,
+            32,
+            37
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.420539310499727
+        }
+      }
+    },
+    {
+      "limit_um": 10,
+      "angle_urad": 20.391184752731622,
+      "comparisons": {
+        "translation": {
+          "source_clear": 40,
+          "visual_clear": 28,
+          "lost": [
+            1,
+            3,
+            9,
+            10,
+            16,
+            17,
+            18,
+            21,
+            27,
+            29,
+            33,
+            36
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.455539440786794
+        },
+        "local_direction": {
+          "source_clear": 40,
+          "visual_clear": 26,
+          "lost": [
+            1,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            18,
+            19,
+            21,
+            27,
+            29,
+            33,
+            36
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.4332035360742
+        },
+        "local_length": {
+          "source_clear": 40,
+          "visual_clear": 31,
+          "lost": [
+            1,
+            3,
+            9,
+            21,
+            23,
+            27,
+            29,
+            33,
+            36
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.455448223244595
+        },
+        "yaw": {
+          "source_clear": 40,
+          "visual_clear": 30,
+          "lost": [
+            1,
+            7,
+            9,
+            12,
+            21,
+            23,
+            27,
+            29,
+            33,
+            36
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.444417317042237
+        }
+      }
+    },
+    {
+      "limit_um": 15,
+      "angle_urad": -30.58677712975983,
+      "comparisons": {
+        "translation": {
+          "source_clear": 40,
+          "visual_clear": 22,
+          "lost": [
+            1,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            18,
+            19,
+            21,
+            23,
+            29,
+            30,
+            31,
+            32,
+            37,
+            38,
+            39
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.455535970181046
+        },
+        "local_direction": {
+          "source_clear": 40,
+          "visual_clear": 28,
+          "lost": [
+            1,
+            3,
+            9,
+            16,
+            17,
+            21,
+            23,
+            29,
+            31,
+            32,
+            37,
+            39
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.1954135963493
+        },
+        "local_length": {
+          "source_clear": 40,
+          "visual_clear": 28,
+          "lost": [
+            1,
+            7,
+            9,
+            12,
+            21,
+            23,
+            27,
+            29,
+            31,
+            32,
+            37,
+            39
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.45540385317621
+        },
+        "yaw": {
+          "source_clear": 40,
+          "visual_clear": 29,
+          "lost": [
+            1,
+            3,
+            9,
+            21,
+            23,
+            27,
+            29,
+            31,
+            32,
+            37,
+            39
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.402438516925653
+        }
+      }
+    },
+    {
+      "limit_um": 15,
+      "angle_urad": 30.58677712975983,
+      "comparisons": {
+        "translation": {
+          "source_clear": 40,
+          "visual_clear": 22,
+          "lost": [
+            1,
+            3,
+            9,
+            10,
+            11,
+            16,
+            17,
+            18,
+            19,
+            21,
+            27,
+            29,
+            30,
+            31,
+            33,
+            36,
+            38,
+            39
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.455539440786794
+        },
+        "local_direction": {
+          "source_clear": 40,
+          "visual_clear": 22,
+          "lost": [
+            1,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            18,
+            19,
+            21,
+            27,
+            29,
+            30,
+            31,
+            33,
+            36,
+            38,
+            39
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.423004483490818
+        },
+        "local_length": {
+          "source_clear": 40,
+          "visual_clear": 29,
+          "lost": [
+            1,
+            3,
+            9,
+            21,
+            23,
+            27,
+            29,
+            31,
+            33,
+            36,
+            39
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.455539440786794
+        },
+        "yaw": {
+          "source_clear": 40,
+          "visual_clear": 27,
+          "lost": [
+            1,
+            7,
+            9,
+            12,
+            18,
+            21,
+            23,
+            27,
+            29,
+            30,
+            33,
+            36,
+            38
+          ],
+          "gained": [],
+          "min_gap_change_um": -24.43982309260906
+        }
+      }
+    },
+    {
+      "limit_um": 20,
+      "angle_urad": -40.782369507582914,
+      "comparisons": {
+        "translation": {
+          "source_clear": 0,
+          "visual_clear": 6,
+          "lost": [],
+          "gained": [
+            3,
+            16,
+            17,
+            27,
+            33,
+            36
+          ],
+          "min_gap_change_um": -24.455535970181046
+        },
+        "local_direction": {
+          "source_clear": 0,
+          "visual_clear": 8,
+          "lost": [],
+          "gained": [
+            7,
+            12,
+            13,
+            18,
+            19,
+            27,
+            33,
+            36
+          ],
+          "min_gap_change_um": -24.1500127703409
+        },
+        "local_length": {
+          "source_clear": 30,
+          "visual_clear": 23,
+          "lost": [
+            1,
+            7,
+            9,
+            12,
+            13,
+            21,
+            23,
+            29,
+            32
+          ],
+          "gained": [
+            3,
+            36
+          ],
+          "min_gap_change_um": -24.455535970179312
+        },
+        "yaw": {
+          "source_clear": 30,
+          "visual_clear": 25,
+          "lost": [
+            1,
+            9,
+            21,
+            23,
+            29,
+            32
+          ],
+          "gained": [
+            36
+          ],
+          "min_gap_change_um": -24.38433647545049
+        }
+      }
+    },
+    {
+      "limit_um": 20,
+      "angle_urad": 40.782369507582914,
+      "comparisons": {
+        "translation": {
+          "source_clear": 0,
+          "visual_clear": 6,
+          "lost": [],
+          "gained": [
+            7,
+            12,
+            13,
+            23,
+            32,
+            37
+          ],
+          "min_gap_change_um": -24.455539440786794
+        },
+        "local_direction": {
+          "source_clear": 0,
+          "visual_clear": 6,
+          "lost": [],
+          "gained": [
+            3,
+            16,
+            17,
+            23,
+            32,
+            37
+          ],
+          "min_gap_change_um": -24.4128079327742
+        },
+        "local_length": {
+          "source_clear": 30,
+          "visual_clear": 24,
+          "lost": [
+            1,
+            9,
+            21,
+            23,
+            27,
+            29,
+            33
+          ],
+          "gained": [
+            37
+          ],
+          "min_gap_change_um": -24.455539440786797
+        },
+        "yaw": {
+          "source_clear": 30,
+          "visual_clear": 20,
+          "lost": [
+            1,
+            7,
+            9,
+            10,
+            12,
+            13,
+            18,
+            21,
+            23,
+            27,
+            29,
+            33
+          ],
+          "gained": [
+            3,
+            37
+          ],
+          "min_gap_change_um": -24.435229995152866
+        }
+      }
+    }
+  ],
+  "axes_sha256": "dcc5266f0c29cd4a4c7e655825316c309fd46c0ed67b7e89595d966d01b0a739",
+  "scope": "Offsets evaluated at ordered collision axes and added identically to both command sets. Axes are evaluation inputs only. Loss and gain compare visual against source."
+}

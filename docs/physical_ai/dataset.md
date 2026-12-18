@@ -908,3 +908,5 @@ The [station selection record](embodiment-fixture-station-selection-v1.json) ref
 The [shared controller comparison](embodiment-fixture-shared-controller-v1.json) references both the station selection and matrix digests. Its 18 assignments are combinations of existing outcomes. Shared assignments form a subset. Keep worst-station and total dwell failures separate.
 
 The [selection audit](embodiment-fixture-selection-audit-v1.json) joins arm and task digests to each selected control run. A station's nominal structural predictions appear under both estimator origins. Count the prediction once per design and path. Keep simulated requests, inverse dynamics and physical measurements in separate fields.
+
+The [tracked load record](embodiment-fixture-tracked-load-v1.json) augments one existing development episode. Ticks 0–383 cover transfer and 384–767 cover hold. Each applied torque spans two consecutive states. Keep simulated joint states, accelerations and derived structural responses on the evaluation side of the delayed controller.
