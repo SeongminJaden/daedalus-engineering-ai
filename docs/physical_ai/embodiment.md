@@ -1076,3 +1076,14 @@ Subtracting the first two column maxima would understate local changes during th
 A root wrench alone does not locate the loads along a beam. For each uniform tube under prescribed rigid motion, the centreline force per metre varies linearly with axial position. A constant couple per metre accounts for rotation of each cross section about its centroid. Integrate both terms along the forearm and apply the distal links and eccentric payload as an equivalent force and moment at its tip.
 
 Run `python -m projects.manipulator.embodiment_fixture_distributed` to regenerate the [development results](embodiment-fixture-distributed-v1.json). Peak force gradient norms were 1.040 and 1.157 N/m² for the candidate and baseline. Peak integrated rotary couples were 0.184 and 0.209 mN·m. These loads provide inputs for a bending calculation. The prescribed trajectories do not model vibration.
+
+### Forearm bending during prescribed motion
+
+Run `python -m projects.manipulator.embodiment_fixture_curvature` to reproduce the [development cases](embodiment-fixture-curvature-v1.json). At each motion sample, integrate the bending moment divided by the corresponding flexural rigidity along the clamped tube. Its integral gives the end rotation. Weighting the curvature by distance to the free end gives transverse displacement.
+
+| Arm | Peak rotation (µrad) | Peak displacement (µm) |
+| --- | ---: | ---: |
+| Candidate | 7.524 | 0.5840 |
+| Baseline | 9.029 | 0.8079 |
+
+All four peaks occur at the start of the first path under 0.55 kg using the outgoing acceleration. Each sample is an equivalent static solution under gravity and rigid motion loads. The calculation omits vibration, joint compliance and motion of the tool relative to the forearm end.

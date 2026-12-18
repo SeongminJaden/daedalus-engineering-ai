@@ -16006,3 +16006,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Integrated line loads](embodiment.md#distributed-forearm-loads) reproduced all 864 development root wrenches. Next integrate beam curvature for these affine forces, rotary couples and tip loads. Verify the static limit and compare with numerical quadrature before propagating displacement to the tool. Keep reserved outcomes fixed.
 
 [Matched WEB commands](pai-2-compression.md#paired-command-outcomes) exposed 80 new interferences despite nine fewer in aggregate. The offline source identity control had no flips. Next isolate bushing 0-6 and target 0-3 by sweeping the imposed offset across the two rejection transitions. No new organizer email. Authenticated replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Beam curvature and offset transitions — 2026-12-19 KST
+
+[Forearm displacement](embodiment.md#forearm-bending-during-prescribed-motion) peaked at 0.5840 and 0.8079 µm under equivalent static loads. Next propagate rotation and translation together to the tool at each development sample. Compare gravity at matching poses and check the small-angle estimate against a finite rotation. Preserve reserved results.
+
+[Two offset probes](pai-2-compression.md#clearance-across-a-rejection-threshold) separated geometry and rejection effects on archived WEB data. At 120 µm neither fit rejected an observation, yet the source gap was +4.85 µm and the export gap was −1.72 µm. Next isolate which flange observations contribute most to that sign change by replacing one centre at a time. The offline source identity control matched all transitions. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.

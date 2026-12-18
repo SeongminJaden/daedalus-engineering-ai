@@ -1,0 +1,347 @@
+{
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "gravity_control_error_rad_m": [
+        2.576150136743263e-21,
+        3.1045621269245254e-22
+      ],
+      "payload_kg": 0.5,
+      "peaks": {
+        "displacement_m": {
+          "local_vector": [
+            0.0,
+            -5.036211330097478e-07,
+            2.1053677581133443e-07
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 5.458571054617263e-07
+        },
+        "rotation_rad": {
+          "local_vector": [
+            0.0,
+            -2.893481435213941e-06,
+            -6.395894771894855e-06
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 7.019950480529024e-06
+        }
+      },
+      "quadrature_error_rad_m": [
+        2.6785533665288553e-21,
+        2.1827539436923206e-22
+      ],
+      "role": "candidate",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "gravity_control_error_rad_m": [
+        3.492406309907713e-21,
+        2.6601799271553655e-22
+      ],
+      "payload_kg": 0.55,
+      "peaks": {
+        "displacement_m": {
+          "local_vector": [
+            0.0,
+            -5.376816794931383e-07,
+            2.2796442056454683e-07
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 5.840114429580053e-07
+        },
+        "rotation_rad": {
+          "local_vector": [
+            0.0,
+            -3.133048395270043e-06,
+            -6.840247673160317e-06
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 7.523628145866815e-06
+        }
+      },
+      "quadrature_error_rad_m": [
+        3.3881317890172014e-21,
+        2.134061856895356e-22
+      ],
+      "role": "candidate",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "gravity_control_error_rad_m": [
+        3.492406309907713e-21,
+        2.8508825112732966e-22
+      ],
+      "payload_kg": 0.5,
+      "peaks": {
+        "displacement_m": {
+          "local_vector": [
+            0.0,
+            -7.102248121318974e-07,
+            2.6066510430872074e-07
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 7.565484653160465e-07
+        },
+        "rotation_rad": {
+          "local_vector": [
+            0.0,
+            -3.149106197272643e-06,
+            -7.82840988341465e-06
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 8.438060863992695e-06
+        }
+      },
+      "quadrature_error_rad_m": [
+        3.492406309907713e-21,
+        3.187383545536201e-22
+      ],
+      "role": "baseline",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "gravity_control_error_rad_m": [
+        3.492406309907713e-21,
+        2.367529061553262e-22
+      ],
+      "payload_kg": 0.55,
+      "peaks": {
+        "displacement_m": {
+          "local_vector": [
+            0.0,
+            -7.569940604916852e-07,
+            2.822381868079316e-07
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 8.078975193131354e-07
+        },
+        "rotation_rad": {
+          "local_vector": [
+            0.0,
+            -3.409800417568075e-06,
+            -8.360183034773129e-06
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 9.028809404487164e-06
+        }
+      },
+      "quadrature_error_rad_m": [
+        3.4144989710325696e-21,
+        4.235164736271502e-22
+      ],
+      "role": "baseline",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "gravity_control_error_rad_m": [
+        2.6785533665288553e-21,
+        3.0063890458314057e-22
+      ],
+      "payload_kg": 0.5,
+      "peaks": {
+        "displacement_m": {
+          "local_vector": [
+            0.0,
+            -4.6403260351582154e-07,
+            2.4695601247335967e-07
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 5.256553331056519e-07
+        },
+        "rotation_rad": {
+          "local_vector": [
+            0.0,
+            -3.394143801363037e-06,
+            -5.91389790222956e-06
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 6.818680263975304e-06
+        }
+      },
+      "quadrature_error_rad_m": [
+        3.40298846738867e-21,
+        2.1827539436923206e-22
+      ],
+      "role": "candidate",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "gravity_control_error_rad_m": [
+        3.4144989710325696e-21,
+        4.1621571648864426e-22
+      ],
+      "payload_kg": 0.55,
+      "peaks": {
+        "displacement_m": {
+          "local_vector": [
+            0.0,
+            -4.957097879924433e-07,
+            2.673939701046227e-07
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 5.632297303586033e-07
+        },
+        "rotation_rad": {
+          "local_vector": [
+            0.0,
+            -3.67509748018977e-06,
+            -6.328304184332656e-06
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 7.318044502347564e-06
+        }
+      },
+      "quadrature_error_rad_m": [
+        2.549906836428961e-21,
+        2.117582368135751e-22
+      ],
+      "role": "candidate",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "gravity_control_error_rad_m": [
+        2.6785533665288553e-21,
+        3.899242020947695e-22
+      ],
+      "payload_kg": 0.5,
+      "peaks": {
+        "displacement_m": {
+          "local_vector": [
+            0.0,
+            -6.546105357089502e-07,
+            3.08935789102166e-07
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 7.238482404823104e-07
+        },
+        "rotation_rad": {
+          "local_vector": [
+            0.0,
+            -3.7324716096170246e-06,
+            -7.240298238046714e-06
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 8.145751217196573e-06
+        }
+      },
+      "quadrature_error_rad_m": [
+        3.394742784160134e-21,
+        3.348191708161069e-22
+      ],
+      "role": "baseline",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "gravity_control_error_rad_m": [
+        3.492406309907713e-21,
+        3.0411461432400437e-22
+      ],
+      "payload_kg": 0.55,
+      "peaks": {
+        "displacement_m": {
+          "local_vector": [
+            0.0,
+            -6.98106229405081e-07,
+            3.3449910261814295e-07
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 7.74107200061156e-07
+        },
+        "rotation_rad": {
+          "local_vector": [
+            0.0,
+            -4.041393687559934e-06,
+            -7.736231455457477e-06
+          ],
+          "segment": 0,
+          "subdivision": 0,
+          "time_s": 0.0,
+          "value": 8.728238085103946e-06
+        }
+      },
+      "quadrature_error_rad_m": [
+        3.4144989710325696e-21,
+        3.348191708161069e-22
+      ],
+      "role": "baseline",
+      "sites": 108,
+      "static_knots": 13,
+      "status": "verified",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+    }
+  ],
+  "distributed_sha256": "460228fe9e5d8efb87fc4fbd574c84b155c6a691ef844ce2c8233d4857809567",
+  "ik_sha256": "8ce1b1215032a9c7092cbd4f7faa488e85f07de80c87d35d0edd4fe8309968f3",
+  "schema": "daedalus.fixture_curvature.v1",
+  "scope": "Clamped uniform forearm, linear Euler\u2013Bernoulli bending under instantaneous gravity and prescribed rigid inertial loads. Free-end rotation and transverse displacement at sampled times only. Excludes vibration, shear, axial deformation, twist, and downstream tool motion.",
+  "split": "development",
+  "static_tcp_sha256": "92f7e7f263f82a9fb1cf32504ec701d279208c047be5fe35d8131bb4e9b0d18f",
+  "wrench_sha256": "bcc330b528a839f47894597a1f9bf34bc1b3e961309f4b5324715e616d6aa135"
+}

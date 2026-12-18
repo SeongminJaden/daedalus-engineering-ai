@@ -253,3 +253,5 @@ For an offline source control run `python -m scripts.workcell_registration_outli
 Adding `--predictive` to the source control above cleared 120 of 144 trials at 250 µm and left a minimum clearance of −8.53 µm. Both other nonzero amplitudes cleared all trials. The uncompressed source therefore also exhibits threshold sensitivity. This offline control provides no evidence about APP performance.
 
 For a paired identity check run `python -m scripts.workcell_paired_commands docs/physical_ai/complex-workcell-001.glb --candidate`. Comparing the source to itself gives 132 commands blocked on both sides with zero mask changes or clearance flips. A future authorized APP export can replace the second input. Preserve its digest and keep this synthetic injection separate from native geometry measurements.
+
+Run `python -m scripts.workcell_transition docs/physical_ai/complex-workcell-001.glb --candidate` for the offline identity control. Both profiles must agree at every transition. For a future export, record first interference separately from recovery by observation rejection. The sweep changes measured centres only and leaves the collision layer fixed.

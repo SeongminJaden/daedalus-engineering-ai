@@ -1,0 +1,202 @@
+{
+  "schema": "daedalus.workcell_transition.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "corrupt": "bushing-0-6",
+  "target": "bushing-0-3",
+  "direction_xz": [
+    0,
+    -1
+  ],
+  "diameter_mm": 19.96,
+  "cutoff_um": 250.0,
+  "source": {
+    "changes": [
+      {
+        "field": "clear",
+        "before": {
+          "offset_um": 167.86524200439453,
+          "drop": null,
+          "clear": true,
+          "gap_um": 7.145395386487507e-07,
+          "unfiltered_gap_um": 7.145395386487507e-07
+        },
+        "after": {
+          "offset_um": 167.86524963378906,
+          "drop": null,
+          "clear": false,
+          "gap_um": -5.7941498821101334e-08,
+          "unfiltered_gap_um": -5.7941498821101334e-08
+        }
+      },
+      {
+        "field": "clear",
+        "before": {
+          "offset_um": 249.99275970458984,
+          "drop": null,
+          "clear": false,
+          "gap_um": -8.314165859144712,
+          "unfiltered_gap_um": -8.314165859144712
+        },
+        "after": {
+          "offset_um": 249.99276733398438,
+          "drop": "bushing-0-6",
+          "clear": true,
+          "gap_um": 16.957932688929297,
+          "unfiltered_gap_um": -8.314166631518196
+        }
+      },
+      {
+        "field": "drop",
+        "before": {
+          "offset_um": 249.99275970458984,
+          "drop": null,
+          "clear": false,
+          "gap_um": -8.314165859144712,
+          "unfiltered_gap_um": -8.314165859144712
+        },
+        "after": {
+          "offset_um": 249.99276733398438,
+          "drop": "bushing-0-6",
+          "clear": true,
+          "gap_um": 16.957932688929297,
+          "unfiltered_gap_um": -8.314166631518196
+        }
+      }
+    ],
+    "at_cutoff": {
+      "offset_um": 250.0,
+      "drop": "bushing-0-6",
+      "clear": true,
+      "gap_um": 16.957932688929297,
+      "unfiltered_gap_um": -8.314898828326589
+    },
+    "probes": [
+      {
+        "offset_um": 120,
+        "drop": null,
+        "clear": true,
+        "gap_um": 4.845641565779518,
+        "unfiltered_gap_um": 4.845641565779518
+      },
+      {
+        "offset_um": 265,
+        "drop": "bushing-0-6",
+        "clear": true,
+        "gap_um": 16.957932688929297,
+        "unfiltered_gap_um": -9.833419060795503
+      }
+    ],
+    "forced_exclusion_gap_um": 16.957932688929297,
+    "start": {
+      "offset_um": 0,
+      "drop": null,
+      "clear": true,
+      "gap_um": 16.95867275900223,
+      "unfiltered_gap_um": 16.95867275900223
+    },
+    "end": {
+      "offset_um": 400,
+      "drop": "bushing-0-6",
+      "clear": true,
+      "gap_um": 16.957932688929297,
+      "unfiltered_gap_um": -23.500067080592032
+    }
+  },
+  "visual": {
+    "changes": [
+      {
+        "field": "clear",
+        "before": {
+          "offset_um": 102.89208221435547,
+          "drop": null,
+          "clear": true,
+          "gap_um": 6.342149028171207e-08,
+          "unfiltered_gap_um": 6.342149028171207e-08
+        },
+        "after": {
+          "offset_um": 102.89208984375,
+          "drop": null,
+          "clear": false,
+          "gap_um": -7.033592458460802e-07,
+          "unfiltered_gap_um": -7.033592458460802e-07
+        }
+      },
+      {
+        "field": "clear",
+        "before": {
+          "offset_um": 277.3626403808594,
+          "drop": null,
+          "clear": false,
+          "gap_um": -17.616492596491188,
+          "unfiltered_gap_um": -17.616492596491188
+        },
+        "after": {
+          "offset_um": 277.3626480102539,
+          "drop": "bushing-0-6",
+          "clear": true,
+          "gap_um": 7.187120355741511,
+          "unfiltered_gap_um": -17.616493367001578
+        }
+      },
+      {
+        "field": "drop",
+        "before": {
+          "offset_um": 277.3626403808594,
+          "drop": null,
+          "clear": false,
+          "gap_um": -17.616492596491188,
+          "unfiltered_gap_um": -17.616492596491188
+        },
+        "after": {
+          "offset_um": 277.3626480102539,
+          "drop": "bushing-0-6",
+          "clear": true,
+          "gap_um": 7.187120355741511,
+          "unfiltered_gap_um": -17.616493367001578
+        }
+      }
+    ],
+    "at_cutoff": {
+      "offset_um": 250.0,
+      "drop": null,
+      "clear": false,
+      "gap_um": -14.853030591288618,
+      "unfiltered_gap_um": -14.853030591288618
+    },
+    "probes": [
+      {
+        "offset_um": 120,
+        "drop": null,
+        "clear": false,
+        "gap_um": -1.723789465165465,
+        "unfiltered_gap_um": -1.723789465165465
+      },
+      {
+        "offset_um": 265,
+        "drop": null,
+        "clear": false,
+        "gap_um": -16.367940531614167,
+        "unfiltered_gap_um": -16.367940531614167
+      }
+    ],
+    "forced_exclusion_gap_um": 7.187120355741511,
+    "start": {
+      "offset_um": 0,
+      "drop": null,
+      "clear": true,
+      "gap_um": 10.289789036981716,
+      "unfiltered_gap_um": 10.289789036981716
+    },
+    "end": {
+      "offset_um": 400,
+      "drop": "bushing-0-6",
+      "clear": true,
+      "gap_um": 7.187120355741511,
+      "unfiltered_gap_um": -30.031901207237116
+    }
+  },
+  "scope": "Synthetic offsets from 0 to 400 micrometres. Bisect changes detected on a one-micrometre grid. Narrower intervals may be missed. Bracket widths describe numerical precision only."
+}

@@ -221,3 +221,5 @@ The [dynamic forearm wrench](embodiment.md#dynamic-forearm-wrench) recovered all
 [Matched stress replay](embodiment.md#forearm-root-normal-stress) evaluated 3,456 corner pairs. At the trajectory knots, signed gravity extrema agreed with the archived beam calculation within 9 × 10⁻¹¹ Pa. This checks numerical consistency under shared section assumptions. Experimental validation remains open.
 
 [Distributed load integration](embodiment.md#distributed-forearm-loads) reproduced the six root wrench components over 864 samples. Maximum discrepancies were 5.33 × 10⁻¹⁵ N and 1.34 × 10⁻¹⁵ N·m or less. The two calculations share kinematics and material density, so agreement checks force and moment integration only.
+
+[Forearm bending during prescribed motion](embodiment.md#forearm-bending-during-prescribed-motion) was checked against nested Gauss quadrature at 864 samples and against the archived gravity solution at 104 stationary knots. Differences stayed below 4 × 10⁻²¹ rad and 5 × 10⁻²² m. These values quantify numerical agreement within the beam model.

@@ -11918,3 +11918,14 @@ At 250 µm of synthetic displacement, the number of fully clear trials rose from
 The two fits chose different rejection masks in 2,329 of 5,184 commands. Applying the source mask to both geometries left 41 losses and 22 gains. Only 38 of the original 169 disagreements persisted, so fixing the mask also introduced new disagreements.
 
 For example, shifting bushing 0-6 along negative Z changed the gap at 0-3 from +16.96 µm on the source to −14.85 µm on the export. The source fit rejected 0-6. Forcing the same exclusion on the export restored +7.19 µm. This offline experiment probes a registration algorithm at its rejection boundary. The imposed observation error is synthetic.
+
+### Clearance across a rejection threshold
+
+For the paired 0-6 to 0-3 case, [sweep the imposed negative Z offset](workcell-transition-v1.json) from 0 to 400 µm. Refine changes detected on a 1 µm grid by bisection. The first loss of clearance is continuous. Recovery occurs when the registration algorithm drops 0-6 and the predicted target position jumps.
+
+| Geometry | First interference (µm offset) | Rejection (µm offset) | Gap before and after rejection (µm) |
+| --- | ---: | ---: | ---: |
+| Source | 167.87 | 249.99 | −8.31 to +16.96 |
+| Job 400 | 102.89 | 277.36 | −17.62 to +7.19 |
+
+The source rejection lies within 0.01 µm of the earlier 250 µm probe. That sample is sensitive to rounding. At 120 µm both fits still retain 0-6, yet only the export predicts interference. At 265 µm the fits disagree on whether to retain 0-6. These probes distinguish geometric sensitivity from a change in rejection. The numerical brackets give no estimate of sensor accuracy.
