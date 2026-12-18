@@ -1,0 +1,307 @@
+{
+  "schema": "daedalus.workcell_separation.v1",
+  "stage": "offline input",
+  "parent_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "binary_chunk_sha256": "fb21d4860f334aaa014d4b661961fbbd5025e696acca11108563d8675d32e19d",
+  "sha256": "8735fefa27577f51aba545664ae0e0422e8f6a7f0866a82aa2f2b04fa57daea4",
+  "bytes": 1221076,
+  "triangles": 167370,
+  "by_assigned_gap_mm": {
+    "0.0": [
+      {
+        "name": "bushing-0-0",
+        "boundary_edges": 0,
+        "top_offset_mm": 4.7683712534052347e-07,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7459999918937683
+      },
+      {
+        "name": "bushing-0-4",
+        "boundary_edges": 0,
+        "top_offset_mm": 4.7683712534052347e-07,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7459999918937683
+      },
+      {
+        "name": "bushing-0-8",
+        "boundary_edges": 0,
+        "top_offset_mm": 4.7683712534052347e-07,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7459999918937683
+      },
+      {
+        "name": "bushing-1-3",
+        "boundary_edges": 0,
+        "top_offset_mm": 4.7683712534052347e-07,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7459999918937683
+      },
+      {
+        "name": "bushing-1-7",
+        "boundary_edges": 0,
+        "top_offset_mm": 4.7683712534052347e-07,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7459999918937683
+      },
+      {
+        "name": "bushing-2-2",
+        "boundary_edges": 0,
+        "top_offset_mm": 4.7683712534052347e-07,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7459999918937683
+      },
+      {
+        "name": "bushing-2-6",
+        "boundary_edges": 0,
+        "top_offset_mm": 4.7683712534052347e-07,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7459999918937683
+      },
+      {
+        "name": "bushing-3-1",
+        "boundary_edges": 0,
+        "top_offset_mm": 4.7683712534052347e-07,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7459999918937683
+      },
+      {
+        "name": "bushing-3-5",
+        "boundary_edges": 0,
+        "top_offset_mm": 4.7683712534052347e-07,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7459999918937683
+      }
+    ],
+    "0.25": [
+      {
+        "name": "bushing-0-1",
+        "boundary_edges": 0,
+        "top_offset_mm": 0.2500004768370978,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7462499918937683
+      },
+      {
+        "name": "bushing-0-5",
+        "boundary_edges": 0,
+        "top_offset_mm": 0.2500004768370978,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7462499918937683
+      },
+      {
+        "name": "bushing-1-0",
+        "boundary_edges": 0,
+        "top_offset_mm": 0.2500004768370978,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7462499918937683
+      },
+      {
+        "name": "bushing-1-4",
+        "boundary_edges": 0,
+        "top_offset_mm": 0.2500004768370978,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7462499918937683
+      },
+      {
+        "name": "bushing-1-8",
+        "boundary_edges": 0,
+        "top_offset_mm": 0.2500004768370978,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7462499918937683
+      },
+      {
+        "name": "bushing-2-3",
+        "boundary_edges": 0,
+        "top_offset_mm": 0.2500004768370978,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7462499918937683
+      },
+      {
+        "name": "bushing-2-7",
+        "boundary_edges": 0,
+        "top_offset_mm": 0.2500004768370978,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7462499918937683
+      },
+      {
+        "name": "bushing-3-2",
+        "boundary_edges": 0,
+        "top_offset_mm": 0.2500004768370978,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7462499918937683
+      },
+      {
+        "name": "bushing-3-6",
+        "boundary_edges": 0,
+        "top_offset_mm": 0.2500004768370978,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7462499918937683
+      }
+    ],
+    "2.0": [
+      {
+        "name": "bushing-0-2",
+        "boundary_edges": 0,
+        "top_offset_mm": 2.000000476837127,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7479999918937683
+      },
+      {
+        "name": "bushing-0-6",
+        "boundary_edges": 0,
+        "top_offset_mm": 2.000000476837127,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7479999918937683
+      },
+      {
+        "name": "bushing-1-1",
+        "boundary_edges": 0,
+        "top_offset_mm": 2.000000476837127,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7479999918937683
+      },
+      {
+        "name": "bushing-1-5",
+        "boundary_edges": 0,
+        "top_offset_mm": 2.000000476837127,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7479999918937683
+      },
+      {
+        "name": "bushing-2-0",
+        "boundary_edges": 0,
+        "top_offset_mm": 2.000000476837127,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7479999918937683
+      },
+      {
+        "name": "bushing-2-4",
+        "boundary_edges": 0,
+        "top_offset_mm": 2.000000476837127,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7479999918937683
+      },
+      {
+        "name": "bushing-2-8",
+        "boundary_edges": 0,
+        "top_offset_mm": 2.000000476837127,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7479999918937683
+      },
+      {
+        "name": "bushing-3-3",
+        "boundary_edges": 0,
+        "top_offset_mm": 2.000000476837127,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7479999918937683
+      },
+      {
+        "name": "bushing-3-7",
+        "boundary_edges": 0,
+        "top_offset_mm": 2.000000476837127,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7479999918937683
+      }
+    ],
+    "8.0": [
+      {
+        "name": "bushing-0-3",
+        "boundary_edges": 0,
+        "top_offset_mm": 8.000000476837133,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7539999918937683
+      },
+      {
+        "name": "bushing-0-7",
+        "boundary_edges": 0,
+        "top_offset_mm": 8.000000476837133,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7539999918937683
+      },
+      {
+        "name": "bushing-1-2",
+        "boundary_edges": 0,
+        "top_offset_mm": 8.000000476837133,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7539999918937683
+      },
+      {
+        "name": "bushing-1-6",
+        "boundary_edges": 0,
+        "top_offset_mm": 8.000000476837133,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7539999918937683
+      },
+      {
+        "name": "bushing-2-1",
+        "boundary_edges": 0,
+        "top_offset_mm": 8.000000476837133,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7539999918937683
+      },
+      {
+        "name": "bushing-2-5",
+        "boundary_edges": 0,
+        "top_offset_mm": 8.000000476837133,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7539999918937683
+      },
+      {
+        "name": "bushing-3-0",
+        "boundary_edges": 0,
+        "top_offset_mm": 8.000000476837133,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7539999918937683
+      },
+      {
+        "name": "bushing-3-4",
+        "boundary_edges": 0,
+        "top_offset_mm": 8.000000476837133,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7539999918937683
+      },
+      {
+        "name": "bushing-3-8",
+        "boundary_edges": 0,
+        "top_offset_mm": 8.000000476837133,
+        "nearest_level_matches": true,
+        "closed_screen": true,
+        "bottom_y_m": 0.7539999918937683
+      }
+    ]
+  }
+}

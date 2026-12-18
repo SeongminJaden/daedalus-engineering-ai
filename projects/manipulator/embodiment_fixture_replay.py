@@ -59,12 +59,14 @@ def score(arm, task, design, run):
                 hold_samples=hold,criterion=dwell(hold),at_4s=hold[-1] if hold and hold[-1]["tick"]==192 else None)
 
 
-def case(role):
+def case(role, velocity_phase=0.):
+    if velocity_phase not in (0., .5):
+        raise ValueError("Expected a preregistered velocity grid phase")
     arm,task,design = inputs(role)
     fit = dict(mass_kg=None,status="hold_not_reached")
     def infer(history):
         samples = history[-(INTERVALS+1):]
-        fit.update(estimate(arm,quantized_history(samples,0.,0.),intervals=INTERVALS))
+        fit.update(estimate(arm,quantized_history(samples,0.,velocity_phase),intervals=INTERVALS))
         fit["raw_history_sha256"] = history_digest(samples)
         return .5 if fit["mass_kg"] is None else fit["mass_kg"]
     run = replay(arm,design,16,10.,plant_substeps=2,integrator="rk4",observation_delay_updates=1,

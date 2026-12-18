@@ -812,3 +812,5 @@ The [panel IK archive](embodiment-fixture-ik-v1.json) records 52 joint solutions
 [Panel load records](embodiment-fixture-load-v1.json) use the same four development paths at two masses. A torque witness includes its segment and boundary side to distinguish coincident timestamps. Keep evaluation payloads and inverse dynamics diagnostics out of the observation stream.
 
 [Panel row 01](embodiment-fixture-replay-v1.json) contributes two simulated episodes at the zero velocity grid origin. Both retain the signed pose errors at transfer end and hold end, the estimator input digest and the 48 Hz hold samples. The terminal target comes from the fixture manifest.
+
+[The first panel phase comparison](embodiment-fixture-phase-v1.json) adds two shifted-origin hold trajectories. The embedded zero-origin summaries refer to the prior runs. Group each design’s paired holds by the digest of its 49 pre-fit observations.

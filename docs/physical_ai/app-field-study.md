@@ -161,3 +161,19 @@ For an export of the exact [workcell source](complex-workcell-001.glb), use `pyt
 Run `python -m scripts.bushing_inertia_screen --candidate workcell.glb` on a candidate export retaining the 36 original bushing names. If names change, establish correspondence separately before interpreting topology. The source control passes all 36 parts. Removing the downward-facing base triangles locally invalidates the solid. Removing vertical walls demonstrates why a small translation residual alone cannot establish closure.
 
 Use `python -m scripts.bushing_inertia_screen --archive workcell-return.glb isolated-return.glb` for the [two archived WEB returns](pai-2-compression.md#detached-bushing-inertia). This reproduces a diagnostic for the existing bushing report. APP behavior remains untested.
+
+### Floor separation experiment
+
+[Offline fixture manifest](workcell-separation-001.json) · [Generator and evaluator](../../scripts/workcell_separation.py)
+
+Can separation from the bin floor preserve a closed bushing when all other parts remain in the scene? Jobs 400 and 415 changed both scene context and triangle budget. The proposed control keeps all 147 mesh nodes and the original binary chunk. Only 36 bushing translations are set. Each of nine station positions occurs once at each nominal gap of 0, 0.25, 2 and 8 mm across four trays. The raised poses represent static snapshots during pickup.
+
+```sh
+python -m scripts.workcell_separation --build separation.glb
+python scripts/beta_input_index.py --lookup separation.glb
+python -m scripts.workcell_separation --measure candidate.glb
+```
+
+The primary outcome is the number of closed parts out of nine at each assigned gap. Retain boundary counts, bottom heights and the original input and return hashes. Reject unmatched identities for review. Check that the optimizer preserved the translations before interpreting the groups. The small positive gap probes sensitivity near contact. Even a monotonic trend would leave spatial allocation and visibility as possible explanations.
+
+All source bodies passed. Removing base faces from one local part flagged only that part. Deleting it entirely prevented a comparison. The unshifted parent matched the nearest prescribed top height only at the nine contact sites. Top-surface distortion can also change this diagnostic. No service has processed this control.

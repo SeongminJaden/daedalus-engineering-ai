@@ -792,3 +792,16 @@ Both arms completed the first development transfer and hold with a simulated 0.5
 The candidate completed the 250 ms dwell 0.1875 s earlier. Neither arm clipped torque. Motion errors remained much larger than settled errors, so the dwell result alone cannot establish precision along the path. This comparison covers one station and one estimator grid origin.
 
 Run `python -m projects.manipulator.embodiment_fixture_replay` to reproduce the [paired replay](embodiment-fixture-replay-v1.json).
+
+## Panel estimator sensitivity
+
+Shifting the velocity grid by half a step reduced the candidate’s lead in dwell confirmation from 187.5 to 41.7 ms on the first panel row. Both designs still passed. Each arm reproduced its original 49 pre-fit state and torque records and its transfer scores exactly. Only the observations supplied to the hold estimator were quantized with the shifted origin.
+
+| Arm | Velocity origin | Fitted mass (g) | Dwell confirmed (s) | Final error (mm) |
+|---|---|---:|---:|---:|
+| Candidate | Zero | 549.696 | 3.396 | 0.124 |
+| Candidate | Half step | 549.168 | 3.417 | 0.333 |
+| Baseline | Zero | 548.899 | 3.583 | 0.440 |
+| Baseline | Half step | 549.075 | 3.458 | 0.370 |
+
+The shift increased final error on the candidate and decreased it on the baseline. The two-interval lead at 48 Hz is specific to this station and grid. Run `python -m projects.manipulator.embodiment_fixture_phase` to reproduce the [paired measurements](embodiment-fixture-phase-v1.json).

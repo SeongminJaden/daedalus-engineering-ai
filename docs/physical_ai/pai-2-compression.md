@@ -11687,3 +11687,7 @@ All workcell export boundaries fell within 1.692 mm of each part’s lowest vert
 For the isolated part the source volume was 41.464 cm³ and the return measured 41.400 cm³. Axial inertia divided by mass changed from 290.036 to 289.825 mm² under a uniform-density assumption. The workcell export received no inferred solid properties. Retain the original rigid-body parameters for simulated picking. The screen checks connectivity, winding, volume sign and toroidal topology. It does not certify freedom from self-intersection or identify which optimizer operation opened the parts.
 
 [Per-part measurements](bushing-inertia-400-415-v1.json) · [Reproduction procedure](app-field-study.md#detached-part-check)
+
+### Controlling floor separation
+
+[The separation fixture](app-field-study.md#floor-separation-experiment) preserves the job 400 mesh and image payload byte for byte across four gap levels in one synthetic scene. It tests a possible explanation for the detached openings. Use it once if a relevant fix or organizer follow-up warrants a controlled comparison. The translation schedule is a local input specification.

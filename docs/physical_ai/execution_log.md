@@ -15874,3 +15874,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Both zero-origin trials](embodiment.md#first-panel-feedback-trial) passed the dwell criterion on row 01. Next replay the half-step velocity origin on the same row for both arms. Verify identical pre-estimation histories and transfer scores. Retain the second development row for replication and leave the reserved slots untouched.
 
 [Detached-body checks](pai-2-compression.md#detached-bushing-inertia) found open boundaries on all 36 workcell returns and a closed isolated control. Keep this evidence with the original report. Thirteen focused tests passed. No new organizer email, login retry, upload, debit or cloud activation. APP eligibility and authenticated replies remain unverified.
+
+### Panel phase and separation control — 2026-12-18 KST
+
+[Both shifted-grid holds](embodiment.md#panel-estimator-sensitivity) passed and matched the frozen transfer scores. Next run panel_rows-02 at both velocity phases for both designs, with bounded concurrency and unchanged checks. Compare stations without touching the reserved split.
+
+[Offline separation input](app-field-study.md#floor-separation-experiment) keeps the 167,370 triangles and binary payload of job 400. No exact match across 23 indexed jobs. Local controls detected an opened base, a missing part and unchanged poses. Nineteen focused tests passed. No new organizer email. Public changelog unavailable during this check. No authenticated retries, service jobs, debits or cloud action. APP approval and issue replies remain unverified.

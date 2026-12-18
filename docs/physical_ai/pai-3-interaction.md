@@ -165,3 +165,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 ### Feedback on the first panel
 
 [Both arms achieved dwell](embodiment.md#first-panel-feedback-trial). Retain the 19 mm transfer RMS alongside the endpoint result. Check the half-step velocity grid on the identical transfer before comparing stations.
+
+### Grid sensitivity at the first station
+
+[All four development holds](embodiment.md#panel-estimator-sensitivity) passed. The lead changed by seven scoring intervals under a half-step shift. Preserve both origins for the station replication.
