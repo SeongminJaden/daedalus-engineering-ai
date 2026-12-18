@@ -4914,6 +4914,16 @@ At the same 176 azimuths, 126 of 352 near-edge rays first hit another object in 
 
 Run `python -m scripts.check_workcell_barrel_occlusion` for the public assembly. Add `--decoded artifacts/beta/complex-workcell-001/decoded.glb` for the archived export. The [paired hits](workcell-web-400-barrel-occlusion.json) follow the [held-out ray order](workcell-web-400-barrel-holdout.json). Each entry gives node identity and signed depth in µm relative to the source probe, positive toward the camera. The observed switches follow the same contour loss as the original four views.
 
+### Finite inspection pixels
+
+Does the bin still dominate a finite patch around the eight [missed ray centres](#inset-recovery-across-held-out-views)? At 30° elevation, centre a 100 µm square in the orthographic image plane at each 100 µm inset probe. Include the right probes at 245° and 253° as neighbouring controls. These ten locations were selected after inspecting centre-ray outcomes.
+
+At 33, 65 and 129 samples per side, every source sample hit the bushing. The bin received a majority in the export at all eight selected misses and a minority at both neighbouring controls. At 129 samples per side the bin share ranged from 51.57% to 100% across the eight misses. Median depth moved 47.902–47.984 mm away from the camera. At 250° all 16,641 export samples hit the bin. At 245° the bin and rim together covered 43.41% of samples, shifting the mean by 21.932 mm and the median by 3.192 mm.
+
+The [sample counts and depths](workcell-web-400-barrel-pixel.json) use uniform grids at subpixel centres. Depth increases toward the camera. Finite sampling cannot certify continuous coverage. The mean and median are hypothetical reductions of geometric intersections. Physical depth response, optical blur and calibration remain unmeasured.
+
+Run `python -m scripts.check_workcell_barrel_pixel` to replay the public source. Add `--decoded artifacts/beta/complex-workcell-001/decoded.glb` for the archived output. Both inputs are checked against the recovery study and every grid centre must reproduce the earlier object identity.
+
 ### Inset recovery across held-out views
 
 Moving the probes from 25 to 100 µm inside the source silhouette recovered all eight initial rays. The other 176 angles gave a different result. Of 55 previously lost rays, 46 recovered the bushing and eight still hit the bin. One probe at 307° right moved behind a rim in both assemblies. This leaves 225 source-visible probes at the larger inset.

@@ -14,6 +14,10 @@ The [input](embodiment-demo-v1.json) specifies one complete trajectory with 1–
 
 For the content digest, remove the top-level `content_sha256` field and hash the UTF-8 encoding of Python `json.dumps(doc, sort_keys=True, separators=(",", ":"))` using SHA-256. The [output](embodiment-demo-evaluation-v1.jsonl) also identifies the original file bytes. Keep all rows with the same `trajectory_group_id` together. This key covers frame, units and ordered samples and survives a change of split label. Use `--expect-split` to reject an unexpected assignment. The loader evaluates one file at a time. Cross-file split auditing remains open.
 
+### Frozen controller evaluation v1
+
+Join [policy evaluations](embodiment-policy-evaluation-v1.jsonl) to the direct demonstration control on `pair_id` and `design_sha256`. The policy and demonstration each have a file hash and a canonical content digest. The policy contract fixes frame, units, XYZ order, observation fields and displacement mapping. The v1 loader accepts only a synthetic controller. Preserve both `command_screen.success` and the top-level `success` when comparing controllers. The latter also requires agreement with the original goal.
+
 ## Existing capability and required extensions
 
 The current `generate_dataset` pipeline performs parameter generation, B-rep construction, STEP round-trip checks, optional solver labelling and PartRecord/JSONL export. Setting `labelled=False` produces geometry without physics labels. This is a CAD dataset foundation; it does not generate robot learning episodes with camera observations, actions and rewards.

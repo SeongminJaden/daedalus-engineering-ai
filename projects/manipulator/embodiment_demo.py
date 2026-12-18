@@ -15,7 +15,7 @@ from .startup_torque import _changed_forearm_length
 def _unique_fields(pairs):
     fields = dict(pairs)
     if len(fields) != len(pairs):
-        raise ValueError("Duplicate demonstration field")
+        raise ValueError("Duplicate JSON field")
     return fields
 
 

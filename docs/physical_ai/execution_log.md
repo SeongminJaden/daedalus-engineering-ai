@@ -15538,3 +15538,11 @@ WEB guide and changelog checked, latest visible optimizer 2.0.16. All 13 reports
 [Inset recovery](pai-2-compression.md#inset-recovery-across-held-out-views) at 100 µm left eight bin hits in 225 source-visible probes. Independent triangle solves confirmed the eight misses. Next, evaluate whether a finite inspection pixel footprint suppresses or retains the bin contribution around the 246°–252° sector before treating these ray errors as a sensing consequence.
 
 WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 19 through 415 with 243 credits. No upload, report or credit use. The embodiment and hinge suites passed 223 tests. Both new outputs reproduced byte for byte and the site build check passed.
+
+### Frozen controller scoring and finite pixel coverage
+
+2026-12-18 KST. The [synthetic policy adapter](embodiment.md#frozen-synthetic-controller) reproduced the direct IK result at unity gain (8/12). At zero gain all 12 commands passed while no original goal passed. No learned weights were used. Next, implement a bounded closed-loop kinematic rollout with explicit time steps, joint speed limits and terminal errors before adding dynamics.
+
+[Finite inspection pixels](pai-2-compression.md#finite-inspection-pixels) retained a bin majority at all eight selected misses across three grid resolutions. At 250° all 16,641 samples changed from bushing to bin. Next, isolate whether the barrel loss remains when comparing silhouette coverage on the isolated export at the same registered locations. Treat the pixel study as geometric evidence only.
+
+WEB guide checked. Latest visible optimizer 2.0.16, 13 reports New without replies, 19 jobs through 415 and 243 credits. No new service run, report or credit use. The embodiment and hinge suites passed 231 tests. Both new evaluation outputs reproduced byte for byte and the site build check passed.

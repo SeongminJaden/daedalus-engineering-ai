@@ -4651,3 +4651,25 @@ def test_barrel_inset_recovery_preserves_visibility_denominator():
     assert missed==[(a,"right") for a in range(246,253)]+[(274,"left")]
     assert len(errors)==217 and max(errors)==3961.28
     assert sum(error>100 for error in errors)==191
+
+
+def test_barrel_pixel_background_majority_and_neighbor_controls():
+    import json
+    from scripts.check_workcell_barrel_pixel import compare, TARGET
+
+    data = REFERENCE.parent
+    saved = json.loads((data/"workcell-web-400-barrel-pixel.json").read_text())
+    export = saved.pop("decoded.glb")
+    public = compare(data)
+    for src, ref, out in zip(public["workcell.glb"]["rows"],saved["workcell.glb"]["rows"],export["rows"],strict=True):
+        assert src["angle"] == ref["angle"] == out["angle"]
+        for a,b,c in zip(src["samples"],ref["samples"],out["samples"],strict=True):
+            area = a["n"]**2
+            assert a["counts"]==b["counts"]=={TARGET:area}
+            assert abs(a["median_mm"]-b["median_mm"])<1e-5
+            assert sum(c["counts"].values())==area
+            background = out["angle"] not in (245,253)
+            assert (c["counts"]["bin-3_9abccd"]>area/2)==background
+            assert (a["median_mm"]-c["median_mm"]>47)==background
+            if out["angle"]==250:
+                assert c["counts"]=={"bin-3_9abccd":area}

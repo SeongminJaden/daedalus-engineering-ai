@@ -1,0 +1,32 @@
+{
+  "schema": "daedalus.frozen_policy.v1",
+  "kind": "synthetic_fixture",
+  "observation": {
+    "version": "cartesian_observation.v1",
+    "fields": [
+      "tool_xyz",
+      "goal_xyz"
+    ],
+    "axes": [
+      "x",
+      "y",
+      "z"
+    ],
+    "frame": "arm_base",
+    "unit": "m"
+  },
+  "action": {
+    "version": "cartesian_action.v1",
+    "field": "tool_delta_xyz",
+    "axes": [
+      "x",
+      "y",
+      "z"
+    ],
+    "frame": "arm_base",
+    "unit": "m"
+  },
+  "mapping": "gain_times_goal_minus_tool",
+  "gain": 1.0,
+  "content_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306"
+}

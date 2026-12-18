@@ -104,3 +104,21 @@ The [synthetic transfer](embodiment-demo-v1.json) contains four manually specifi
 | 1.4 | Outside | Outside | Outside |
 
 The last waypoint deliberately exceeds every design's reach. The four exclusions remain in the output. Each solve restarts at the same joint angles. Timestamps establish ordering only. The test gives no evidence of tracking between points or of policy performance.
+
+## Frozen synthetic controller
+
+```sh
+python -m projects.manipulator.embodiment_policy docs/physical_ai/embodiment-policy-v1.json docs/physical_ai/embodiment-demo-v1.json --expect-split held_out
+python -m pytest -q tests/test_embodiment_policy.py
+```
+
+The [versioned controller](embodiment-policy-v1.json) reads the current tool position and the demonstrated goal in that order. Both are XYZ triples in metres in the arm base frame. The controller returns a displacement equal to the gain times the difference between goal and tool position. The adapter adds the displacement to the current position and sends that point to the static IK screen. Each sample starts from the same joint seed. No normalization, training, fine-tuning or time integration occurs.
+
+A command passes if it satisfies the position, joint and torque checks. A task passes only if the command passes and the resulting position also falls within 5 mm of the original demonstration goal. The [unity-gain records](embodiment-policy-evaluation-v1.jsonl) reproduce all twelve direct IK decisions. The zero-gain regression checks whether an idle controller can obtain credit by issuing trivial commands.
+
+| Fixed gain | Commands accepted | Original goals reached under all checks |
+|---|---:|---:|
+| 1 | 8/12 | 8/12 |
+| 0 | 12/12 | 0/12 |
+
+These are paired static observations from one synthetic demonstration. This fixture tests the scoring interface. A learned controller still requires a permitted checkpoint, observation preprocessing, a control rate and a closed-loop evaluation.
