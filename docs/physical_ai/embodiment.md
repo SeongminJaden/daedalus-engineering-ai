@@ -582,3 +582,16 @@ We crossed the two angular resolutions with both velocity increments. Three repl
 At fixed position resolution, coarsening velocity increased terminal error by 0.429 mm at 16 bits and 0.430 mm at 12 bits. Reducing position resolution increased error by 0.093 and 0.094 mm at the two velocity settings. These increments depend on the selected grids and trajectory. The fine pair ended slightly closer to the target than the unquantized control even though its mass estimate was less accurate. Residual motion at the scoring instant limits interpretation of that difference.
 
 Run `python -m projects.manipulator.embodiment_encoder_cross` to reproduce the [four conditions and paired differences](embodiment-encoder-cross-v1.json).
+
+### Paired arm replay under coarse sensing
+
+Does the same payload estimator favor one mechanical design? We replayed the frozen arms on the two-second forward-to-offset path with a simulated 550 g payload and an initial model of 500 g. Each arm supplied its own delayed history. Position and velocity were quantized only for mass estimation at 12 bits per revolution and 0.01 rad/s. We applied the estimate during the one-second hold.
+
+| Design | Fitted mass | Transfer RMS | Error at 2 s | Hold RMS | Error at 3 s | Minimum torque margin |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 549.479 g | 18.241 mm | 19.998 mm | 9.298 mm | 0.515 mm | 4.697 N·m |
+| Candidate | 548.682 g | 18.251 mm | 20.016 mm | 9.390 mm | 0.814 mm | 4.729 N·m |
+
+The baseline ended 0.298 mm closer to its target. The candidate retained 0.033 N·m more headroom at the 10 N·m limit. Neither arm clipped a command or exceeded sampled joint travel. Both tools still moved at approximately 1.9 mm/s. Completion therefore records elapsed simulation time, without a claim of settling or task success. Estimator error and arm dynamics both vary in this pair. Replaying both holds with the same mass estimate would isolate the contribution of the estimator.
+
+Run `python -m projects.manipulator.embodiment_encoder_pair` to reproduce the [paired measurements](embodiment-encoder-pair-v1.json). The candidate reproduced the archived coarse condition.

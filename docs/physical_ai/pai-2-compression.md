@@ -11529,3 +11529,17 @@ For each convex extruded bore, we projected every pin vertex onto every outward 
 Run `python -m scripts.dowel_rotation` for the [full 0.1° sweep](dowel-rotation-v1.json) over one turn. The sampled counts describe these two GLBs, not a physical success rate. A second calculation using wall triangle normals and nominal axes agreed within 0.001 µm at 0°, 0.7°, 0.8° and 8.6°. Select the fine assembly for any WEB comparison. Keep the coarse assembly as an offline example of a misleading initial fit.
 
 The prospective WEB input is `dowel-fine.glb` from [the fixture archive](dowel-pair.zip), 62,520 bytes and 4,044 triangles. After merging coincident vertices within each component, all three parts form closed, consistently wound solids. The plate has Euler characteristic −2 and each pin has 2. Check those properties before comparing any future output. The [rotation record](dowel-rotation-v1.json) stores the input digest. This is an input audit only.
+
+### A local constriction away from the midplane
+
+A midplane check can miss an obstruction between the entry face and the center of a bore. Starting with the fine GLB, we subdivided the plate twice and moved a ring of vertices on the positive-Y bore radially inward by 20 µm at Z = 3.5 mm. The other bore remains a control. This perturbation was introduced locally for validation.
+
+| Round gauge test | Center band (±0.05 mm) | Full depth | First contact below upper face |
+|---|---:|---:|---:|
+| Fine input, either bore | +9.61 µm | +9.61 µm | None |
+| Perturbed plate, negative Y | +9.61 µm | +9.61 µm | None |
+| Perturbed plate, positive Y | +9.32 µm | −10.39 µm | 1.68181–1.68187 mm |
+
+After applying node transforms, the test requires three named, closed solids with the expected topology and two registered upright gauge axes. We clip wall triangles to each of 14 contiguous axial bands and minimize their projected distance to the gauge axis. The lowest margin agrees with an independent pass over the full plate. Bisection brackets first contact during a straight descent from above. A linear taper calculation gives the same entry depth within 0.1 µm. These are numerical bounds for the mesh and rigid round gauges.
+
+Run `python -m scripts.dowel_depth` to reproduce the [depth profiles and contact bounds](dowel-depth-v1.json). The WEB comparison must first check part identity, registration and valid topology. A failed prerequisite leaves the gauge result unresolved. Neither the synthetic constriction nor the archived assembly is a service result.

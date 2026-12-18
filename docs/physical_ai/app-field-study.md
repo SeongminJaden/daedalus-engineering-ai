@@ -94,3 +94,5 @@ For the desktop CAD control, first compare the packaged tessellation with the or
 For the offline reference, [fit both end rings](pai-2-compression.md#recovering-pin-axes-from-the-mesh) and retain the box center as a bias control. A pitch check alone misses a common lateral shift. The APP comparison remains pending.
 
 The [offline rotation control](pai-2-compression.md#when-matching-facets-hide-interference) shows why a single assembled pose is insufficient. For a future desktop STEP conversion, retain part transforms, identify planar side walls and compare the round gauge and polygonal pins separately. Recheck the straight extrusion assumption before using a cap outline. No APP output has been evaluated for this fixture.
+
+For the separate offline [depth control](pai-2-compression.md#a-local-constriction-away-from-the-midplane), a 20 µm internal constriction stopped a straight gauge about 1.682 mm below the entry face while the center band stayed clear. In a future STEP trial, retain transformed component identities and compare both the full-depth margin and the first contact bracket. An inseparable export requires a separate identity audit.

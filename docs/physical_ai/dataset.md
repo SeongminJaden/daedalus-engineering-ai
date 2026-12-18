@@ -782,3 +782,5 @@ The [transfer replay](embodiment-path-replay-v1.json) groups runs by design, sch
 The [encoder sensitivity record](embodiment-encoder-sensitivity-v1.json) references the payload fit by file digest. Keep all three measurements in the same split. Only the coarse condition supplies a new simulated hold. The 16-bit estimate has no terminal outcome.
 
 The [crossed resolution study](embodiment-encoder-cross-v1.json) adds three simulated holds to the prior coarse hold. Join by design, position bits and velocity step. The archived row repeats an earlier outcome. Keep all four cells together for evaluation.
+
+The [paired arm replay](embodiment-encoder-pair-v1.json) joins designs by path digest, timing, payload and estimator settings. Each arm generates its own joint history. Treat the candidate as a reproduction of the coarse crossed condition when counting independent episodes. Missing terminal errors remain null after travel violations.
