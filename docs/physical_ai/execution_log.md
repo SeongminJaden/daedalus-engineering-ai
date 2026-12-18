@@ -15522,3 +15522,11 @@ Five pilot tests passed. A broader manipulator run timed out at 150 seconds with
 [Unseen barrel views](pai-2-compression.md#held-out-barrel-views) yielded 75 workcell misses and four isolated misses across 352 component rays. The fitted control disagreed with the workcell on 168 rays. Next, test occlusion and first-hit identity in the complete assembly. Both output files reproduced byte for byte. The pilot, IK and hinge suites passed 208 tests. The site build check passed.
 
 WEB guide and changelog checked. Latest visible optimizer release 2.0.16. All 13 reports remained New without replies. Jobs listed 19 entries through 415. The profile showed 243 monthly credits and zero accumulated, up from 43 total. The cause of the increase is unverified. No upload, new report or credit use.
+
+### Independent Cartesian targets and complete workcell visibility
+
+2026-12-18 KST. [Cartesian targets](embodiment.md#independent-cartesian-targets) produced 15 static samples. Six development cases passed. Five of six held-out cases passed and all three negative controls were excluded by reach. The far evaluation point exceeded the reference bound by 1.33 mm but passed at 5 mm tolerance. Next, ingest a versioned synthetic demonstration with timestamps, frame, units, provenance, permitted use, digest and split checks.
+
+[Assembly first hits](pai-2-compression.md#full-scene-barrel-visibility) changed from bushing to tray on 55 of 226 source-visible rays. The remaining 20 component misses were already occluded. Next, measure whether the observed 100 µm recovery on the four initial views holds across the 176 other angles. No distinct new mechanism established.
+
+WEB guide and changelog checked, latest visible optimizer 2.0.16. All 13 reports were New without replies. Jobs remained at 19 through 415, balance 243. No upload, new report or credit use. The embodiment and hinge suites passed 212 tests. IK, Cartesian and first-hit records reproduced byte for byte. Site generation check passed.

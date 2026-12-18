@@ -25,6 +25,38 @@ def _reach_sphere(arm):
     return center, radius + abs(arm.tip_link().length_m+arm.tool_offset_m)
 
 
+def solve_position(arm,target,seed_q,tolerance,limits,iterations,density):
+    center,radius = _reach_sphere(arm)
+    excess = math.dist(center,target)-radius
+    q = np.asarray(seed_q,dtype=float)
+    best = q.copy()
+    error = math.dist(target,forward_kinematics(arm,q).tool_position())
+    outside = excess > tolerance+1e-12
+    used = 0
+    # A deterministic bent seed also covers the straight-arm singularity.
+    bent = q.copy()
+    bent[2] = arm.actuated_joints()[2].clamp(q[2]+.4)
+    for seed in (q,bent):
+        if outside or error<=tolerance:
+            break
+        result = inverse_kinematics(arm,target,q0=seed,max_iterations=iterations,tolerance_m=tolerance)
+        used += result.iterations
+        residual = math.dist(target,forward_kinematics(arm,result.q).tool_position())
+        if residual<error:
+            best,error = result.q,residual
+    within = arm.within_limits(best,tol=0.)
+    torque = joint_torques(arm,best,density)
+    margins = np.asarray(limits)-np.abs(torque)
+    reached = within and error<=tolerance
+    passes = reached and bool(np.all(margins>=0))
+    return dict(retarget_q_rad=best.tolist(),retarget_error_m=error,
+                position_tolerance_m=tolerance,within_joint_limits=bool(within),iterations_used=used,
+                iterations_per_seed=iterations,outer_reach_excess_m=excess,
+                position_status="reached" if reached else "outside_reach_bound" if outside else "unresolved",
+                static_holding_torque_nm=torque.tolist(),output_limits_nm=list(limits),
+                output_headroom_nm=margins.tolist(),torque_passes=bool(np.all(margins>=0)),success=passes)
+
+
 def retarget_rows(changes=(0.,.02,-.02), tolerance=.005, limits=(10.,)*6, iterations=100):
     if not math.isfinite(tolerance) or tolerance<=0:
         raise ValueError("Tolerance must be finite and positive")
@@ -35,40 +67,12 @@ def retarget_rows(changes=(0.,.02,-.02), tolerance=.005, limits=(10.,)*6, iterat
     reference = build_arm()
     for row in pilot_rows(changes,tolerance):
         arm = _changed_forearm_length(reference,row["forearm_change_m"])
-        center,radius = _reach_sphere(arm)
         target = row["reference_target_m"]
-        excess = math.dist(center,target)-radius
-        q = np.array(row["q_rad"])
-        best = q.copy()
-        error = row["position_error_m"]
-        outside = excess > tolerance+1e-12
-        used = 0
-        # A deterministic bent seed also covers the straight-arm singularity.
-        bent = q.copy()
-        bent[2] = arm.actuated_joints()[2].clamp(q[2]+.4)
-        for seed in (q,bent):
-            if outside or error<=tolerance:
-                break
-            result = inverse_kinematics(arm,target,q0=seed,max_iterations=iterations,tolerance_m=tolerance)
-            used += result.iterations
-            residual = math.dist(target,forward_kinematics(arm,result.q).tool_position())
-            if residual<error:
-                best,error = result.q,residual
-        within = arm.within_limits(best,tol=0.)
-        torque = joint_torques(arm,best,row["assumed_density_kg_m3"])
-        margins = np.asarray(limits)-np.abs(torque)
-        reached = within and error<=tolerance
-        passes = reached and bool(np.all(margins>=0))
         yield dict(schema="daedalus.embodiment_ik.v1",pair_id=row["pair_id"],source_row_id=row["row_id"],
                    row_id=_digest(["ik.v1",row["row_id"],list(limits),iterations]),sample=row["sample"],
                    design_sha256=row["design_sha256"],joint_names=row["joint_names"],
                    forearm_change_m=row["forearm_change_m"],target_m=target,frozen_q_rad=row["q_rad"],
-                   frozen_error_m=row["position_error_m"],retarget_q_rad=best.tolist(),retarget_error_m=error,
-                   position_tolerance_m=tolerance,within_joint_limits=bool(within),iterations_used=used,
-                   iterations_per_seed=iterations,outer_reach_excess_m=excess,
-                   position_status="reached" if reached else "outside_reach_bound" if outside else "unresolved",
-                   static_holding_torque_nm=torque.tolist(),output_limits_nm=list(limits),
-                   output_headroom_nm=margins.tolist(),torque_passes=bool(np.all(margins>=0)),success=passes)
+                   frozen_error_m=row["position_error_m"],**solve_position(arm,target,row["q_rad"],tolerance,limits,iterations,row["assumed_density_kg_m3"]))
 
 
 def main():

@@ -4906,7 +4906,13 @@ We froze the three shifts above and tested every integer azimuth from 180° thro
 
 The control reproduced 31 of the 75 workcell misses, missed 124 additional rays and hit 44 rays that the export missed. The eight fitted observations therefore give poor guidance about unseen angles. The two exports also differ in triangle count. These results cannot attribute the difference to scene context alone.
 
-Run `python -m scripts.check_workcell_holdout` to reproduce the public source and control masks. Add `--archive artifacts/beta` with the original hash-checked exports to regenerate [all four masks](workcell-web-400-barrel-holdout.json). Each bit records a bushing hit in left then right order. The next check should distinguish visible misses from occlusion in the complete workcell.
+Run `python -m scripts.check_workcell_holdout` to reproduce the public source and control masks. Add `--archive artifacts/beta` with the original hash-checked exports to regenerate [all four masks](workcell-web-400-barrel-holdout.json). Each bit records a bushing hit in left then right order. The complete assembly changes the interpretation of these misses.
+
+### Full-scene barrel visibility
+
+At the same 176 azimuths, 126 of 352 near-edge rays first hit another object in the source assembly. These occlusions account for 20 of the 75 component misses. Of the 226 rays that saw the source bushing first, 171 retained it and 55 switched to the bin (42) or rim (13) across 50 angles. The first surface moved 46.884–47.984 mm farther from the camera on those 55 rays. These are geometric intersections at a deliberate 25 µm inset. The sample does not estimate an image-wide error rate or a physical depth sensor response.
+
+Run `python -m scripts.check_workcell_barrel_occlusion` for the public assembly. Add `--decoded artifacts/beta/complex-workcell-001/decoded.glb` for the archived export. The [paired hits](workcell-web-400-barrel-occlusion.json) follow the [held-out ray order](workcell-web-400-barrel-holdout.json). Each entry gives node identity and signed depth in µm relative to the source probe, positive toward the camera. The observed switches follow the same contour loss as the original four views.
 
 ### Equal-count contour controls
 

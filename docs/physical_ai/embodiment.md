@@ -65,4 +65,24 @@ Join the 15 [retargeted samples](embodiment-ik-v1.jsonl) by `source_row_id` to `
 
 The longer arm recovered the targets with residuals of 0.42–4.12 mm. For the shorter arm, samples 0–2 exceeded the outer reach radius plus tolerance. The radius sums the shoulder offset from the base axis and the remaining rigid lengths through the tool. The triangle inequality gives an upper bound for this revolute chain. Excluded rows retain the frozen configuration. Inside the sphere, a solver miss remains unresolved. A position match can separately fail the torque screen.
 
-These targets come from reference kinematics. Orientation, path continuity, collisions and dynamic loads remain untested. The next experiment will specify Cartesian targets independently of all three arms and keep the same task identifiers across designs.
+These targets come from reference kinematics. Orientation, path continuity, collisions and dynamic loads remain untested.
+
+## Independent Cartesian targets
+
+```sh
+python -m projects.manipulator.embodiment_cartesian
+python -m projects.manipulator.embodiment_cartesian --split held_out
+python -m pytest -q tests/test_embodiment_cartesian.py
+```
+
+Five prescribed world points in metres replace reference-derived targets. All three designs start each solve at (0, −0.25, 0.5, 0, −0.25, 0) radians and use the position and torque screens above. Each point has one task ID across designs. The [15 records](embodiment-cartesian-v1.jsonl) preserve failures and the control partition.
+
+| World point (m) | Partition | −20 mm | Reference | +20 mm |
+|---|---|---|---|---|
+| (0.40, 0.18, 0.02) | Development | Pass | Pass | Pass |
+| (0.42, 0.24, 0.08) | Development | Pass | Pass | Pass |
+| (0.50, 0.20, 0.06) | Held out | Pass | Pass | Pass |
+| (0.60, 0.15, 0.04) | Held out | Outside | Pass | Pass |
+| (0.85, 0.20, 0.10) | Negative control | Outside | Outside | Outside |
+
+The second held-out point lies 21.33 mm beyond the short arm's outer bound and 1.33 mm beyond the reference bound. The reference solution misses the exact point by 4.00 mm, within tolerance. The longer arm has a 2.32 mm residual. This illustrates how a tolerance can change a design decision. Two evaluation points cannot establish generalization. Each row represents an independent static solve. No policy was trained or adapted.

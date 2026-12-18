@@ -42,7 +42,7 @@ def first_hit(triangles,owner,point,view):
     return dict(node=owner[keep][valid][i],depth_um=float(depth[i]*1e6))
 
 
-def compare(data,decoded=None):
+def compare(data,decoded=None,*,angles=(180,270,190,280),insets=(25,100,250,500)):
     hashes = json.loads((data/"workcell-web-400-diagonal.json").read_text())["sha256"]
     paths = {"workcell.glb":data/"complex-workcell-001.glb"}
     if decoded is not None:
@@ -61,10 +61,10 @@ def compare(data,decoded=None):
         triangles = np.concatenate(list(parts.values()))
         owner = np.repeat(list(parts),[len(v) for v in parts.values()])
         rows = []
-        for angle in (180,270,190,280):
+        for angle in angles:
             t,e = np.deg2rad([angle,30])
             view = np.array([-np.sin(t)*np.cos(e),np.sin(e),np.cos(t)*np.cos(e)])
-            for inset in (25,100,250,500):
+            for inset in insets:
                 for side,point in zip(("left","right"),probes(cuts["bushing-3-0"],angle,inset),strict=True):
                     rows.append(dict(azimuth=angle,inset_um=inset,side=side,point_m=point.tolist(),
                                  hit=first_hit(triangles,owner,point,view)))

@@ -1055,9 +1055,10 @@ command. Proposed direction:
 ```sh
 python -m projects.manipulator.embodiment_pilot --forearm-change-m 0 0.020 --position-tolerance-m 0.005
 python -m projects.manipulator.embodiment_ik
+python -m projects.manipulator.embodiment_cartesian --split held_out
 ```
 
-Replay five reference poses on a six-axis arm and a variant with a 20 mm longer forearm. The expected 20 mm tool offset checks the kinematic model. With [position-only IK](docs/physical_ai/embodiment.md#position-only-retargeting), the longer arm recovers all five targets within 5 mm. Shortening the reference forearm by 20 mm puts three targets outside the reach bound. Subsequent comparisons will hold the robot fixed, hold the policy fixed, or adapt both under equal budgets.
+Replay five reference poses on a six-axis arm and a variant with a 20 mm longer forearm. The expected 20 mm tool offset checks the kinematic model. With [position-only IK](docs/physical_ai/embodiment.md#position-only-retargeting), the longer arm recovers all five targets within 5 mm. Shortening the reference forearm by 20 mm puts three targets outside the reach bound. On [independent Cartesian targets](docs/physical_ai/embodiment.md#independent-cartesian-targets), the reference arm passes the far target only because the 5 mm tolerance overlaps its reach envelope. Subsequent comparisons will hold the robot fixed, hold the policy fixed, or adapt both under equal budgets.
 
 ### Asset fidelity controls
 
@@ -1088,6 +1089,7 @@ Each row describes a task check on a synthetic source asset and its downloaded G
 | [AprilTag · 398](docs/physical_ai/fiducial-web-398.json) | All four readable reference views retained ID 17. Corner RMS displacement ranged from 1.50 to 2.29 pixels. Two additional views were readable only after optimization. |
 | [Mirrored gripper jaws · 409](docs/physical_ai/mirrored-jaws-web-409.json) | An instanced right jaw reflected across X retained its handed tip after optimization. The 44 mm stem and 30 mm tip gaps survived in a two-mesh return. Removing the reflection locally opened the tip to 37 mm. [Matched controls](docs/physical_ai/mirrored-jaws-001.json). The returned tips retained the same [120 mm² of opposed, inward-facing area](docs/physical_ai/mirrored-jaws-web-409-pads.json). A 32 mm gauge reached the 30 mm shoulder on both triangle meshes; using [one convex hull per jaw](docs/physical_ai/mirrored-jaws-web-409-entry.json) predicted contact 4.286 mm earlier. A [two-box-per-jaw MuJoCo fixture](docs/physical_ai/mirrored-jaws-web-409.xml) restored the 30 mm contact transition. A 29 mm gauge [cleared at ±0.4 mm lateral offset and contacted at ±0.6 mm](docs/physical_ai/execution_log.md#web-job-409--lateral-positioning-tolerance-during-jaw-entry) on both meshes. |
 | [Hinged fixture cover · 411](docs/physical_ai/pai-2-compression.md#web-job-411--hinge-replay) | The optimizer folded the cover into its named hinge. A 90° rotation about that node reproduced the reference tip within 0.000002 mm. The cover lost its independent node name. |
+| [Full-scene barrel visibility · 400](docs/physical_ai/pai-2-compression.md#full-scene-barrel-visibility) | Of 226 source-visible rays, 55 switched to the bin or rim in the export, shifting depth by 46.88–47.98 mm. |
 | [Held-out barrel views · 400 and 415](docs/physical_ai/pai-2-compression.md#held-out-barrel-views) | The fitted control disagreed with the workcell export on 168 of 352 new rays. |
 | [Asymmetric contour control · 400](docs/physical_ai/pai-2-compression.md#asymmetric-contour-control) | Moving three retained meridians reproduced the same three missed rays at 814 faces. The signed distances differed. |
 | [Equal-count contour controls · 400/415](docs/physical_ai/pai-2-compression.md#equal-count-contour-controls) | At 814 faces, rotating the retained meridians produced four, six or eight probe hits. All 2,638-face controls retained eight. |

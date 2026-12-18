@@ -4598,3 +4598,24 @@ def test_unseen_barrel_angles():
     assert masks["workcell"].count("0") == 75
     assert masks["isolated"].count("0") == 4
     assert sum(a!=b for a,b in zip(masks["workcell"],masks["control"],strict=True)) == 168
+
+
+def test_barrel_first_hits_exclude_source_occlusions():
+    import json
+    from collections import Counter
+    from scripts.check_workcell_barrel_occlusion import compare, TARGET
+
+    data = REFERENCE.parent
+    saved = json.loads((data/"workcell-web-400-barrel-occlusion.json").read_text())
+    decoded = saved.pop("decoded.glb")
+    assert compare(data) == saved
+    plan = json.loads((data/"workcell-web-400-barrel-holdout.json").read_text())
+    original = saved["workcell.glb"]["first_hits"]
+    visible = [(i,b,x-y,bit) for i,((a,x),(b,y),bit) in enumerate(
+        zip(original,decoded["first_hits"],plan["masks"]["workcell"],strict=True)) if a==TARGET]
+    assert len(visible)==226
+    assert all((node==TARGET)==(bit=="1") for _,node,_,bit in visible)
+    lost = [(i,b,d) for i,b,d,_ in visible if b!=TARGET]
+    assert len({i//2 for i,_,_ in lost})==50
+    assert Counter(b for _,b,_ in lost)=={"bin-3_9abccd":42,"rim-x-3-0":13}
+    assert all(46883 < d < 47984 for _,_,d in lost)
