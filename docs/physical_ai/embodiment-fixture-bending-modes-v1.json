@@ -1,0 +1,60 @@
+{
+  "area_m2": 0.0008960000000000001,
+  "density_kg_m3": 2700.0,
+  "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "distal_link_masses_kg": {
+    "tool_flange": 0.12519360000000004,
+    "wrist_pitch_body": 0.14258160000000003,
+    "wrist_roll_body": 0.15996960000000007
+  },
+  "inertia_about_y_m4": 3.4637866666666674e-07,
+  "inertia_about_z_m4": 5.950186666666669e-07,
+  "length_m": 0.14546153846153848,
+  "linear_mass_kg_m": 2.4192000000000005,
+  "payload_kg": 0.55,
+  "role": "candidate",
+  "scenarios": {
+    "bare": {
+      "modes": {
+        "deflection_y": {
+          "dimensionless_root": 1.8751040687118365,
+          "frequency_hz": 3470.18764509715
+        },
+        "deflection_z": {
+          "dimensionless_root": 1.8751040687118365,
+          "frequency_hz": 2647.666204881015
+        }
+      },
+      "tip_mass_kg": 0.0
+    },
+    "distal_links": {
+      "modes": {
+        "deflection_y": {
+          "dimensionless_root": 1.1988424491024792,
+          "frequency_hz": 1418.4904992407824
+        },
+        "deflection_z": {
+          "dimensionless_root": 1.1988424491024792,
+          "frequency_hz": 1082.272701330961
+        }
+      },
+      "tip_mass_kg": 0.42774480000000015
+    },
+    "distal_links_and_payload": {
+      "modes": {
+        "deflection_y": {
+          "dimensionless_root": 0.9987773028811608,
+          "frequency_hz": 984.5539884680434
+        },
+        "deflection_z": {
+          "dimensionless_root": 0.9987773028811608,
+          "frequency_hz": 751.1900187387917
+        }
+      },
+      "tip_mass_kg": 0.9777448000000002
+    }
+  },
+  "schema": "daedalus.fixture_bending_modes.v1",
+  "scope": "Linear uniform Euler\u2013Bernoulli beam, perfectly clamped forearm root, free end with specified translational point mass. Downstream masses are relocated to the tip. Joint compliance, distributed distal inertia, offsets, damping and excitation are omitted. Results are modeled frequencies, without measured resonance or response amplitude.",
+  "young_modulus_pa": 70000000000.0
+}

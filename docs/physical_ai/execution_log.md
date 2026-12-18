@@ -16216,3 +16216,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The 383 torque changes](embodiment.md#loads-across-torque-changes) reproduced the archived right-hand states. Next estimate the candidate forearm's first bending frequencies in both planes using a uniform cantilever with a documented distal mass assumption. Check against the unloaded analytical solution and distinguish sensitivity from measured resonance.
 
 [Two-edge averaging](pai-2-compression.md#two-opposite-edge-observations) preserved tray 3 clearance for a single disturbed edge at −2 µm, but failed to preserve the margin at −5 µm. Next compare correlated and opposing errors across both edges under the same endpoint budget. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Forearm modes and paired edge errors — 2026-12-19 KST
+
+[The point-mass model](embodiment.md#forearm-bending-frequencies) showed substantial sensitivity to distal inertia. Next compare a mesh-converged beam model with the analytical limit, then isolate transverse shear and rotary inertia on this short forearm. State material and shear assumptions.
+
+[Correlated errors](pai-2-compression.md#correlated-errors-on-opposite-edges) changed the tray 3 choice while preserving all 20 clearances. Next compute a bounded angular uncertainty interval for the two-edge mean and flag ambiguous choices before collision scoring. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

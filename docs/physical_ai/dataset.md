@@ -926,3 +926,5 @@ The [baseline half-step record](embodiment-fixture-tracked-baseline-v1.json) joi
 The [sampling comparison](embodiment-fixture-peak-sampling-v1.json) reuses one 768-state trajectory. Sampling phase is the global plant tick modulo the stride. Keep the earliest tied peak and its original tick. These subsets add no independent episodes.
 
 The [torque switch archive](embodiment-fixture-switch-load-v1.json) retains the two applied torque vectors at one shared position and velocity for each maximum change. Associate each switch with its new command time. The first command has no preceding sample and is excluded.
+
+The [bending frequencies](embodiment-fixture-bending-modes-v1.json) are design-level predictions indexed by arm digest, deflection direction and assumed tip mass. Keep the individual distal link masses separate from the payload. These scenarios add no episodes or measured resonances.

@@ -1478,3 +1478,15 @@ Run `python -m projects.manipulator.embodiment_fixture_switch_load` to compare [
 | Norm of the tool displacement vector difference (nm) | 162.739 | 0.715 |
 
 The model computes a separate static equilibrium for each applied load. The difference between equilibria does not measure how rapidly a flexible link moves or whether it vibrates.
+
+### Forearm bending frequencies
+
+Run `python -m projects.manipulator.embodiment_fixture_bending_modes` for the [first bending mode in each plane](embodiment-fixture-bending-modes-v1.json). Model the 145.46 mm candidate forearm as a uniform Euler–Bernoulli beam with a perfectly clamped root. Concentrate the specified downstream mass at the free end.
+
+| Tip model | Mass (kg) | Local Y deflection (Hz) | Local Z deflection (Hz) |
+| --- | ---: | ---: | ---: |
+| Bare forearm | 0 | 3470.2 | 2647.7 |
+| Wrist and flange | 0.4277 | 1418.5 | 1082.3 |
+| Wrist, flange and payload | 0.9777 | 984.6 | 751.2 |
+
+The unloaded dimensionless root was 1.875104. The heavy-mass check used the static cantilever stiffness. Both checks test the solver within its assumptions. The short tube may be sensitive to shear and rotary inertia. The model also omits joint flexibility, distal offsets and damping. The earlier 192 Hz rigid trajectory does not resolve these frequencies. Neither physical resonance nor vibration amplitude has been measured.

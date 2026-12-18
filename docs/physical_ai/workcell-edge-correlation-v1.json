@@ -1,0 +1,232 @@
+{
+  "schema": "daedalus.workcell_edge_correlation.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "cases": [
+    {
+      "endpoint_um": 0,
+      "relation": "same",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 2.092352749505105
+      }
+    },
+    {
+      "endpoint_um": -1,
+      "relation": "same",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 2.092352749505105
+      }
+    },
+    {
+      "endpoint_um": 1,
+      "relation": "same",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 2.092352749505105
+      }
+    },
+    {
+      "endpoint_um": -1,
+      "relation": "opposite",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 2.092352749505105
+      }
+    },
+    {
+      "endpoint_um": 1,
+      "relation": "opposite",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 2.092352749505105
+      }
+    },
+    {
+      "endpoint_um": -2,
+      "relation": "same",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 1
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 0.2599472465906496
+      }
+    },
+    {
+      "endpoint_um": 2,
+      "relation": "same",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 2.092352749505105
+      }
+    },
+    {
+      "endpoint_um": -2,
+      "relation": "opposite",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 2.092352749505105
+      }
+    },
+    {
+      "endpoint_um": 2,
+      "relation": "opposite",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 2.092352749505105
+      }
+    },
+    {
+      "endpoint_um": -5,
+      "relation": "same",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 1
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 0.2599472465906496
+      }
+    },
+    {
+      "endpoint_um": 5,
+      "relation": "same",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 2.092352749505105
+      }
+    },
+    {
+      "endpoint_um": -5,
+      "relation": "opposite",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 2.092352749505105
+      }
+    },
+    {
+      "endpoint_um": 5,
+      "relation": "opposite",
+      "choices": {
+        "0": 0,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "always_clear": 20,
+      "tray_minimum_um": {
+        "0": 10.231477709823997,
+        "1": 1.3247216648634872,
+        "2": 10.572615310682712,
+        "3": 2.092352749505105
+      }
+    }
+  ],
+  "scope": "Each edge endpoint moves perpendicularly, opposite its partner. Signed disturbance on the minimum-Z edge is repeated or reversed on the maximum-Z edge across all trays. Clear counts cover both translation paths through 5 um. One unperturbed control."
+}

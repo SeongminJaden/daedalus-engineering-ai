@@ -323,3 +323,5 @@ Use `python -m scripts.workcell_edge_rule docs/physical_ai/complex-workcell-001.
 Run `python -m scripts.workcell_edge_margin docs/physical_ai/complex-workcell-001.glb --candidate` to compare common and opposing endpoint offsets. Report the minimum signed tray gap alongside the number of clear targets. The error threshold concerns corrected edge observations only.
 
 Use `python -m scripts.workcell_edge_pair docs/physical_ai/complex-workcell-001.glb --candidate` for the two-edge identity control. Check association distances at both edges. Disturb one edge at a time and compare the two choices under the same offsets.
+
+Run `python -m scripts.workcell_edge_correlation docs/physical_ai/complex-workcell-001.glb --candidate` for the source control. Compare equal and reversed perturbations at the same absolute endpoint offset. Record the limiting tray even when all targets remain clear.

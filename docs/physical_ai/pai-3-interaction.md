@@ -291,3 +291,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [Sampling phase](embodiment.md#sampling-resolution-of-modeled-peaks) affected the observed maximum on one candidate trace. The largest 48 Hz shortfall relative to the 192 Hz samples was 26.171 nm during transfer and 0.167 nm during hold. Preserve sample times with reported peaks.
 
 [State-matched torque changes](embodiment.md#loads-across-torque-changes) produced the largest modeled transfer response at 0.5104 s. The equivalent static tool displacement vector changed by 162.739 nm. A time-dependent elastic response has yet to be evaluated.
+
+[The clamped forearm model](embodiment.md#forearm-bending-frequencies) predicted first bending frequencies of 984.6 and 751.2 Hz with downstream links and payload concentrated at the tip. These estimates depend on the ideal support and mass distribution. They provide no measurement of the assembled arm.

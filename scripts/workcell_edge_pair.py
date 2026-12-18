@@ -14,9 +14,15 @@ def observe(nominal, observed, edge, measured):
 
 
 def decide(edges, disturbed, displacement):
+    offsets = [0., 0.]
+    offsets[disturbed] = displacement
+    return paired_choice(edges, offsets, disturbed)
+
+
+def paired_choice(edges, offsets, disturbed=0):
     turns = np.array([e["edge_turn_urad"] for e in edges])*1e-6
     diagonals = turns[0] + np.array(edges[0]["signed_errors_urad"])*1e-6
-    turns[disturbed] += np.arctan2(2*displacement, edges[disturbed]["length_um"])
+    turns += [np.arctan2(2*d, e["length_um"]) for e,d in zip(edges,offsets,strict=True)]
     resultant = np.exp(1j*turns).sum()
     if abs(resultant) < 1e-12:
         raise ValueError("Opposed edge directions have no unique mean")

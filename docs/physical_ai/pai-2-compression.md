@@ -12331,3 +12331,9 @@ Tray 3 had the smallest threshold, 0.733 µm per endpoint. The opposing offsets 
 Run `python -m scripts.workcell_edge_pair WEB_400.glb` for the [paired edge study](workcell-edge-pair-v1.json). Compare the disturbed edge alone with the circular mean of the rotations measured at the minimum and maximum Z edges. Offset the two endpoints of one corrected edge in opposite perpendicular directions. Keep all diagonal observations fixed. Score the five affected tray targets over both translation paths through 5 µm.
 
 On tray 3, signed offsets of −1 and −2 µm per endpoint on the minimum Z edge reduced the single-edge minimum gap to 0.260 µm. Averaging preserved 2.092 µm. At −5 µm on either edge, both rules gave 0.260 µm. Only two of the 56 paired conditions changed the choice. These conditions share one export and assume the opposite edge remains undisturbed.
+
+### Correlated errors on opposite edges
+
+Run `python -m scripts.workcell_edge_correlation WEB_400.glb` for the [paired perturbations](workcell-edge-correlation-v1.json). Apply opposite perpendicular offsets to the two endpoints of each edge. On the second edge, repeat or reverse the first edge's signed perturbation. The endpoint magnitudes are 1, 2 and 5 µm in each direction. One unperturbed control brings the total to 13 cases.
+
+All cases retained 20 clear targets through 5 µm translation. Same-sign offsets of −2 and −5 µm changed the tray 3 diagonal and reduced the minimum gap across trays from 1.325 to 0.260 µm. Opposite signs preserved all choices at the tested magnitudes. The circular mean therefore remained sensitive to a common orientation error.
