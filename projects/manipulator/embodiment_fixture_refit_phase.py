@@ -18,9 +18,9 @@ def source():
     return json.loads(raw)
 
 
-def run(key, *, early_phase=PHASE, hold_phase=PHASE, expected_prehold_sha256=None):
+def run(key, *, early_phase=PHASE, hold_phase=PHASE, expected_prehold_sha256=None, task_id=TASK):
     role, repeat = key
-    arm,task,design = inputs(role,TASK)
+    arm,task,design = inputs(role,task_id)
     first = dict(status="update_not_reached",mass_kg=None)
     second = dict(status="hold_not_reached" if repeat else "not_requested",mass_kg=None)
     def early(history):

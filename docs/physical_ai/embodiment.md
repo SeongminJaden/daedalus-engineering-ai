@@ -921,3 +921,16 @@ We varied the velocity grid origin independently at the first payload estimate a
 The baseline missed dwell only when both estimates shifted. Neither shift alone reproduced the failure. With only the early shift, the baseline qualified two scoring intervals before the candidate. Mixed origins diagnose the two updates separately. They do not represent independent robot trials or a recommended encoder setting.
 
 Run `python -m projects.manipulator.embodiment_fixture_refit_cross` to recompute the four mixed settings and combine them with the [archived controls](embodiment-fixture-refit-cross-v1.json).
+
+### Two-station comparison
+
+We fixed the 12-interval transfer estimate and 48-interval hold estimate before replaying the first development station. Both estimates used the same velocity grid within each trial. At the original origin, the candidate and baseline confirmed dwell at 2.250 and 2.521 s on the first station. With the half-step shift both missed dwell, finishing at 0.619 and 0.572 mm respectively.
+
+| Design | Dwell passes | Worst transfer RMS (mm) | Worst orientation RMS (rad) | Peak requested torque (N·m) |
+|---|---:|---:|---:|---:|
+| Candidate | 3 / 4 | 2.613 | 0.03424 | 4.615 |
+| Baseline | 2 / 4 | 2.931 | 0.04051 | 4.635 |
+
+The candidate had lower worst-case tracking errors, but neither design met dwell in every case. All three failures occurred with the shifted grid. The two stations share a task family and informed development. These counts cannot estimate performance on unseen tasks.
+
+Run `python -m projects.manipulator.embodiment_fixture_refit_stations` to reproduce the [two-station comparison](embodiment-fixture-refit-stations-v1.json). The second station uses archived common-origin trials.

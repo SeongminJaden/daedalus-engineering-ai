@@ -197,3 +197,5 @@ The [second-station hold](embodiment.md#hold-after-early-estimation) separates t
 [Shifting the estimator velocity grid](embodiment.md#velocity-grid-sensitivity) reversed the final error ranking under refitting. The baseline had slightly lower transfer RMS but missed dwell. Retain the dwell constraint when screening arm designs.
 
 [Crossing the two estimator origins](embodiment.md#crossed-estimator-origins) isolated the baseline dwell failure to the joint shift among the four tested settings. Use common-origin trials for design screening and keep the mixed settings as diagnostics.
+
+[Two-station comparison](embodiment.md#two-station-comparison) recorded three passes for the candidate and two for the baseline across four conditions each. Both arms missed dwell at the first station with the shifted velocity grid. Defer design selection until the estimator has been evaluated on this shared failure.

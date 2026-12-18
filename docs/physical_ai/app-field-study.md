@@ -213,3 +213,7 @@ Run `python -m scripts.surface_coordinates_388 surface-128-512.glb candidate.glb
 ### Matched resolution control
 
 Use `python -m scripts.surface_filter_388 surface-128-512.glb candidate.glb --candidate` to compare an export with the [local box filter](pai-2-compression.md#matched-texture-dimensions) at its own texture dimensions. This protocol assumes one embedded textured primitive, a single untransformed UV set and no vertex colours. A local identity export and the source both passed 289 sites. Zeroing the red channel failed all sites. Record sampler settings separately because the evaluator fixes its own filter.
+
+### UV footprint control
+
+For the same height field, run `python -m scripts.surface_footprint_388 --candidate candidate.glb`. Only the first grid uses the file’s texture size. The other grids test geometric sensitivity to texel spacing. Confirm that the input occupies the same one-metre square before using the 50 mm neighbourhood. The [source layout](pai-2-compression.md#bilinear-sampling-across-uv-boundaries) retained local support at every site on a 31 × 32 grid. Compressing both UV axes locally by four left no fully local footprints. This control is independent of decoded colours.

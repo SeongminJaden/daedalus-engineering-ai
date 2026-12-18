@@ -15934,3 +15934,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Four mixed settings](embodiment.md#crossed-estimator-origins) passed. The baseline failed only with both grids shifted. Next freeze the two-update rule and test it at the first development station for both designs and both common origins. Compare dwell, transfer RMS and peak torque with row 02 before selecting an arm. Keep reserved tasks sealed.
 
 [Matched resolution](pai-2-compression.md#matched-texture-dimensions) preserved all 289 planar addresses under local filtering. The archived WEB surface retained one at the same dimensions. Identity and damaged controls exercised the offline APP evaluator. No new organizer email, login retry, upload, debit or cloud launch. Authenticated feedback and APP access remain unverified.
+
+### Two development stations and UV support — 2026-12-18 KST
+
+[The fixed two-update rule](embodiment.md#two-station-comparison) missed dwell on both arms at the shifted first station. Next test a hold estimator that sums the inverse-dynamics equations over time before fitting mass. Use the same 48 quantized intervals, freeze the initial estimate and check all four first-station history hashes. Retain the original least-squares controls and leave reserved tasks sealed.
+
+[UV support](pai-2-compression.md#bilinear-sampling-across-uv-boundaries) was local at 21 of 289 WEB probes and every matched source site. Finer grids are hypothetical. Offline APP controls covered identity and compressed UV coordinates. No new organizer email, login retry, upload, debit or cloud launch. Authenticated feedback and APP access remain unverified.

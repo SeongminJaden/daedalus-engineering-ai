@@ -1,0 +1,60 @@
+{
+  "schema": "daedalus.surface_footprint.v1",
+  "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+  "returned_sha256": "8c8bf997beadc80e613a09b21e4388d77edfc836c500340f3a2db4b6934d5cd6",
+  "probes": 289,
+  "radius_mm": 50,
+  "scope": "Geometric support only. Flags may overlap. Larger grids are hypothetical.",
+  "matched_source": {
+    "size_px": [
+      31,
+      32
+    ],
+    "local": 289,
+    "distant": 0,
+    "uncovered": 0,
+    "ambiguous": 0
+  },
+  "returned_layout": [
+    {
+      "size_px": [
+        31,
+        32
+      ],
+      "local": 21,
+      "distant": 78,
+      "uncovered": 240,
+      "ambiguous": 0
+    },
+    {
+      "size_px": [
+        62,
+        64
+      ],
+      "local": 128,
+      "distant": 2,
+      "uncovered": 161,
+      "ambiguous": 0
+    },
+    {
+      "size_px": [
+        124,
+        128
+      ],
+      "local": 181,
+      "distant": 0,
+      "uncovered": 108,
+      "ambiguous": 0
+    },
+    {
+      "size_px": [
+        248,
+        256
+      ],
+      "local": 240,
+      "distant": 0,
+      "uncovered": 49,
+      "ambiguous": 0
+    }
+  ]
+}

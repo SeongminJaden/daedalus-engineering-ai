@@ -11778,3 +11778,17 @@ We sampled a single level with bilinear interpolation and repeat wrapping. Follo
 | Archived WEB export | 272.581 | 1 / 289 |
 
 [Matched probes](surface-filter-388-v1.json) show that the reduced dimensions alone do not force the loss of coordinate accuracy. The control leaves UV layout and image codec effects unresolved. The measurements describe a synthetic decoder without lighting or mip selection. Reproduce with `python -m scripts.surface_filter_388 source.glb returned.glb`.
+
+### Bilinear sampling across UV boundaries
+
+For each job 388 probe we traced every positive-weight bilinear texel centre through the UV triangles back to the XY plane. A footprint is local if every centre maps to one position within 50 mm of the probe. This radius exceeds one texel diagonal on the original metre-square map at 31 × 32. Coincident edge hits count once. Uncovered and distant flags can overlap.
+
+| UV layout | Grid | Local / 289 | Any uncovered centre | Any centre beyond 50 mm |
+|---|---:|---:|---:|---:|
+| Source | 31 × 32 | 289 | 0 | 0 |
+| WEB | 31 × 32 | 21 | 240 | 78 |
+| WEB, hypothetical | 62 × 64 | 128 | 161 | 2 |
+| WEB, hypothetical | 124 × 128 | 181 | 108 | 0 |
+| WEB, hypothetical | 248 × 256 | 240 | 49 | 0 |
+
+The [footprint audit](surface-footprint-388-v1.json) uses no pixel colours. An uncovered centre may contain valid padding. A distant centre can carry little weight. Neither flag alone establishes a decoding error. The finer grids change only the sampling lattice and cannot predict an optimizer rerun. Reproduce with `python -m scripts.surface_footprint_388 --archive source.glb returned.glb`.
