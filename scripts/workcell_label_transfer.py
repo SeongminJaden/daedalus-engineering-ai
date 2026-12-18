@@ -10,7 +10,6 @@ from pathlib import Path
 import numpy as np
 import trimesh
 
-from scripts.measure_bushing_probe_tilt import bushing_name
 from scripts.measure_roller_visibility import first_hits
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/physical_ai"
@@ -37,7 +36,11 @@ def sample(scene):
     offsets = .001*np.array(list(product((-1, 0, 1), repeat=2)))
     depths = np.full((len(points), len(offsets)), -np.inf)
     owners = np.full(depths.shape, "", dtype=object)
+    references = Counter(scene.graph[node][1] for node in scene.graph.nodes_geometry)
     for mesh in scene.dump():
+        name = mesh.metadata.get("name", "")
+        if references[name] > 1:
+            name = mesh.metadata.get("node", "")
         triangles = mesh.triangles
         lo = triangles.min(axis=1)[:, [0, 2]] - .001000001
         hi = triangles.max(axis=1)[:, [0, 2]] + .001000001
@@ -47,7 +50,7 @@ def sample(scene):
             if not keep.any():
                 continue
             part = mesh.submesh([keep], append=True, repair=False)
-            z, labels = first_hits([(bushing_name(mesh), part)], 1, 1, *(xy[i]+offsets).T)
+            z, labels = first_hits([(name, part)], 1, 1, *(xy[i]+offsets).T)
             nearer = z > depths[i]
             depths[i, nearer], owners[i, nearer] = z[nearer], labels[nearer]
     return depths, owners

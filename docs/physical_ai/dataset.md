@@ -816,3 +816,5 @@ The [panel IK archive](embodiment-fixture-ik-v1.json) records 52 joint solutions
 [The first panel phase comparison](embodiment-fixture-phase-v1.json) adds two shifted-origin hold trajectories. The embedded zero-origin summaries refer to the prior runs. Group each design’s paired holds by the digest of its 49 pre-fit observations.
 
 The [replication record](embodiment-fixture-replication-v1.json) adds four simulated episodes on panel_rows-02, including the failed baseline hold at zero phase. Keep both panel stations in development. The accompanying first-station summaries refer to archived episodes and contribute no extra observations.
+
+The [known-mass diagnostic](embodiment-fixture-oracle-v1.json) adds two evaluator-only transfers without holds. Exclude them from autonomous policy success counts and training observations. The nominal reference comes from the prior row-02 runs.

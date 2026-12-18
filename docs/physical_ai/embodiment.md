@@ -820,3 +820,16 @@ Moving the panel target by +20 mm in Y and −15 mm in Z changed one of the four
 Both phases shared the same pre-fit observations and transfer scores within each arm. Transfer position RMS was 18.953 mm on the candidate and 18.993 mm on the baseline. The candidate qualified in all four station–phase combinations and the baseline in three. Both stations derive from one fixture template. These paired counts cannot establish performance on a new task family.
 
 Run `python -m projects.manipulator.embodiment_fixture_replication` to regenerate the [second station and matched comparisons](embodiment-fixture-replication-v1.json).
+
+## Known payload diagnostic
+
+How much of the transfer error changes when the controller has the right payload model before motion begins? On the second panel row, we held the simulated payload at 0.55 kg and changed the initial mass used by the controller and its predictor from 0.50 to 0.55 kg. Both arms used the original joint references, gains and one-update observation delay. Each trial scored 97 poses against the prescribed Cartesian reference.
+
+| Arm | Nominal position RMS (mm) | Known mass (mm) | Nominal orientation RMS (rad) | Known mass (rad) |
+|---|---:|---:|---:|---:|
+| Candidate | 18.953 | 0.550 | 0.14332 | 0.02308 |
+| Baseline | 18.993 | 0.640 | 0.14109 | 0.02787 |
+
+Neither arm clipped torque. Both gained more than 18 mm in position RMS from correcting the initial model. The diagnostic changes the controller and predictor together. It cannot separate their contributions or establish what a causal estimator could recover. No hold was scored.
+
+Run `python -m projects.manipulator.embodiment_fixture_oracle` to reproduce the [known-mass comparison](embodiment-fixture-oracle-v1.json).

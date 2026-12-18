@@ -15886,3 +15886,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Second panel station](embodiment.md#second-panel-station) yielded three passing holds and one retained failure. Next isolate the roughly 19 mm motion error with a known 0.55 kg controller model from the start on both row-02 arms. Compare transfer RMS with the archived nominal model. Keep the oracle separate from policy inputs and leave the slot family reserved.
 
 [Local mesh sharing](pai-2-compression.md#shared-geometry-for-detachable-parts) reduced the workcell by 53.38%. Corrected placement lookup for repeated meshes and reproduced the archived WEB label and inertia reports byte for byte. Twenty-three focused tests passed. No new organizer email, login retry, service job, debit or cloud activation. APP approval and authenticated replies remain unverified.
+
+### Known payload and workcell reuse — 2026-12-18 KST
+
+[Correcting the initial payload](embodiment.md#known-payload-diagnostic) reduced second-station transfer RMS from about 19 mm to 0.550 and 0.640 mm. Next define a separate causal variant using the first 48 eligible completed intervals at zero velocity phase. Verify observation timing and prior applied torques before updating the model once during motion. Keep original policy outcomes frozen. Use no true mass as a policy input.
+
+[Local translation search](pai-2-compression.md#translation-based-mesh-reuse) reduced stored bytes by 78.23% with 147 placements and 14 meshes. The archived WEB label check still reproduced byte for byte. Nineteen focused tests passed. No new organizer mail, login retry, service run, debit or cloud action. Authenticated replies and APP approval remain unverified.

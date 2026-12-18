@@ -11699,3 +11699,19 @@ Could we reduce storage while preserving independently movable solids? A local c
 All 36 placements passed the detached-body screen. Projecting the triangles along a fixed 19.96 mm pin axis at each original bounding-box centre gave minimum radial clearances of 16.953 µm before sharing and 16.955 µm afterwards. The largest paired change was 0.011 µm after rounding. The maximum vertex displacement was 0.061 µm rounded up. All 1,080 overhead rays retained the original label and met the 0.5 mm depth tolerance. The checks cover these task observables only.
 
 The [local measurements](workcell-instances-001.json) give a storage control for [job 400](workcell-web-400.json). Neither AeroPyle product generated this control. The evaluator now identifies a bushing by its placement node when available. Using only the shared mesh name had collapsed 36 independent placements into one dictionary entry.
+
+### Translation-based mesh reuse
+
+[Download the local GLB](workcell-reuse-001.glb) · [Placement map and measurements](workcell-reuse-001.json) · [Original scene](complex-workcell-001.glb)
+
+We searched the frozen workcell for vertex-coloured meshes with identical ordered face indices and RGBA arrays. For each candidate pair, we subtracted the mean vertex displacement and required every residual to be at most 0.15 µm. The search used no part class labels. The textured marker remained separate. The two cable colours produced distinct prototypes despite matching geometry.
+
+| File | Bytes | Unique meshes | Placed mesh nodes |
+|---|---:|---:|---:|
+| Original | 1,220,000 | 147 | 147 |
+| Bushing reuse only | 568,712 | 112 | 147 |
+| Translation search | 265,648 | 14 | 147 |
+
+The local GLB occupies 78.23% fewer bytes than the original. Its 15,738 stored triangles expand to the original 167,370 across placements. Loading the result recovered all 36 closed bushings, at least 16.957 µm radial clearance at the fixed pin axes, and all 1,080 sampled instance and depth checks. Maximum corresponding vertex displacement was 0.0673 µm rounded up. A deliberate 1 µm vertex edit prevented sharing of that bushing.
+
+This experiment measures storage on a repetitive assembly. It leaves the expanded rendering workload and actual GPU performance unmeasured. The procedure assumes the original flat scene, fixed vertex order and translations only. It does not establish performance on scanned objects or articulated hierarchies.

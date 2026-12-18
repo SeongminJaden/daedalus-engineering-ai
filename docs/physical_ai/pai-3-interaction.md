@@ -173,3 +173,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 ### Second station replication
 
 [Seven of eight panel holds](embodiment.md#second-panel-station) met the sampled criterion. Position RMS during motion remained close to 19 mm. Test the effect of supplying an accurate payload model from the start as a diagnostic before changing the adaptation policy.
+
+### Payload model timing
+
+[Providing the true payload at the start](embodiment.md#known-payload-diagnostic) reduced position RMS below 0.65 mm on both arms. Evaluate an early estimate from delayed measurements under the same transfer conditions. Preserve the oracle comparison separately.

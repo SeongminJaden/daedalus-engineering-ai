@@ -34,7 +34,7 @@ def rk4_step(q, v, h, initial_acceleration, acceleration):
     return q + h*(v + 2*v2 + 2*v3 + v4)/6, v + h*(k1 + 2*k2 + 2*k3 + k4)/6
 
 
-def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None, actual_payload_kg=.5, terminal_hold_updates=0, hold_model_payload_kg=None, hold_mass_estimator=None):
+def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrator="constant_acceleration", observation_delay_updates=0, predictor=None, actual_payload_kg=.5, terminal_hold_updates=0, hold_model_payload_kg=None, hold_mass_estimator=None, initial_model_payload_kg=.5):
     if type(terminal_hold_updates) is not int or terminal_hold_updates < 0:
         raise ValueError("Terminal hold updates must be a nonnegative integer")
     if hold_mass_estimator is not None and (not callable(hold_mass_estimator) or not terminal_hold_updates
@@ -43,6 +43,8 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
     if hold_model_payload_kg is not None and (not terminal_hold_updates or
             not np.isfinite(hold_model_payload_kg) or hold_model_payload_kg < 0):
         raise ValueError("Hold model payload requires a hold and finite nonnegative mass")
+    if not np.isfinite(initial_model_payload_kg) or initial_model_payload_kg < 0:
+        raise ValueError("Initial controller payload must be finite and nonnegative")
     if not np.isfinite(actual_payload_kg) or actual_payload_kg < 0:
         raise ValueError("Actual point payload mass must be finite and nonnegative")
     if type(observation_delay_updates) is not int or observation_delay_updates not in (0,1):
@@ -74,7 +76,7 @@ def replay(arm, design, subdivisions, shoulder, *, plant_substeps=None, integrat
     history = [errors(arm, q, positions[0], reference[0])]
     status = "completed"
     stopped_joints = []
-    controller_payload = .5
+    controller_payload = initial_model_payload_kg
     def model_terms(q, v, payload_kg=None):
         mass = controller_payload if payload_kg is None else payload_kg
         extra_m, g, c = point_terms(arm,q,v,mass,COM)

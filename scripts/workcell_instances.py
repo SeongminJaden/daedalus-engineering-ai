@@ -29,7 +29,7 @@ def build(raw):
     return scene.export(file_type="glb")
 
 
-def verify(source, candidate):
+def verify(source, candidate, *, placement_limit=0.):
     if set(source.graph.nodes_geometry) != set(candidate.graph.nodes_geometry):
         raise ValueError("Changed node roster")
     rows = []
@@ -42,7 +42,7 @@ def verify(source, candidate):
             raise ValueError("Changed triangle layout")
         error = np.linalg.norm(mesh.vertices-original.vertices, axis=1).max()
         if name not in ROSTER:
-            if error != 0:
+            if error > placement_limit:
                 raise ValueError("Moved unrelated geometry")
             continue
         if key != "bushing-0-0" or error > 1e-7 or screen(mesh)["solid"] is None:
