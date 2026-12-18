@@ -22,8 +22,8 @@ TASK = "panel_rows-01"
 ROLE = "candidate"
 
 
-def nominal_cell(cells, mass):
-    selected=[c for c in cells if (c["task_id"],c["role"],c["payload_kg"])==(TASK,ROLE,mass)]
+def nominal_cell(cells, mass, *, role=ROLE):
+    selected=[c for c in cells if (c["task_id"],c["role"],c["payload_kg"])==(TASK,role,mass)]
     if len(selected)!=1 or selected[0]["status"]!="evaluated":
         raise ValueError("Expected one assessed nominal command case")
     return selected[0]
@@ -98,12 +98,12 @@ def simulate(arm,spline,spec,*,plant_payload_kg=None,early_fit=None):
                 rigid_command_tracking_rms_m=float(np.sqrt(np.mean(np.square([0.,*tracking])))))
 
 
-def case(mode,*,plant_payload_kg=None,early_fit=None):
+def case(mode,*,plant_payload_kg=None,early_fit=None,role=ROLE):
     spec=load_spec((ROOT/"embodiment-task-family-v1.json").read_bytes())
-    arm,task,design=inputs(ROLE,TASK)
+    arm,task,design=inputs(role,TASK)
     nominal=spec["controller"]["nominal_payload_kg"]
-    feed=nominal_cell(frozen("embodiment-fixture-feedforward-v1.json",FEEDFORWARD_SHA)["cases"],nominal)
-    torque=nominal_cell(frozen("embodiment-fixture-slope-load-v1.json",TORQUE_SHA)["cases"],nominal)
+    feed=nominal_cell(frozen("embodiment-fixture-feedforward-v1.json",FEEDFORWARD_SHA)["cases"],nominal,role=role)
+    torque=nominal_cell(frozen("embodiment-fixture-slope-load-v1.json",TORQUE_SHA)["cases"],nominal,role=role)
     for cell in (feed,torque):
         if (cell["task_sha256"],cell["design_sha256"])!=(task["task_sha256"],design["design_sha256"]):
             raise ValueError("Unexpected task or design")

@@ -273,3 +273,5 @@ The offline control `python -m scripts.workcell_diagonal_check docs/physical_ai/
 Run `python -m scripts.workcell_reference_check docs/physical_ai/complex-workcell-001.glb --candidate` for the bounded reference control. With 5 µm uncertainty it separates all 20 original targets from the shared 30 µm shift. With 10 µm uncertainty all shifted targets are inconclusive. Preserve this third outcome when scoring a future export.
 
 Run `python -m scripts.workcell_reference_disk docs/physical_ai/complex-workcell-001.glb --candidate` to verify classification across possible reference readings. At 5 µm uncertainty the shared offset can yield an inconclusive result even when the nominal reading flags interference. Keep nominal and worst-case coverage separate.
+
+For a combined control run `python -m scripts.workcell_alarm_union docs/physical_ai/complex-workcell-001.glb --candidate`. At 5 µm reference uncertainty the original scene has 20 clear targets. Translating all observations together by 30 µm leaves 20 unresolved and zero certified clear. Report unresolved targets separately from successful checks.

@@ -12045,3 +12045,17 @@ The reading stays fixed as the uncertainty radius increases. At 5 µm the check 
 | 15 | 11 | 3 | 17 |
 
 With a 5 µm radius the source retained all 20 clear decisions. The shared 30 µm offset was detected at the nominal reading but no target was flagged for every possible reading. A 2 µm radius retained all 20 flags in that control. These are bounds on the classifier under synthetic reference error.
+
+### Combining diagonal and reference checks
+
+[Count each target once](workcell-alarm-union-v1.json) when either the diagonal predictions differ by more than 40 µm or the independent reference flags interference for every admissible reading. A clear decision requires both commands to clear across the reference disk. Keep the remaining cases unresolved.
+
+| Reference radius (µm) | Diagonal only | Reference only | Both | Total flagged | Unresolved |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 13 | 7 | 20 | 0 |
+| 2 | 0 | 11 | 7 | 18 | 2 |
+| 5 | 2 | 7 | 5 | 14 | 6 |
+| 10 | 3 | 3 | 4 | 10 | 10 |
+| 15 | 4 | 0 | 3 | 7 | 13 |
+
+Every evaluated target on the job 400 export had at least one blocked command. At 5 µm the combined decision recovered two targets beyond the reference check alone. The shared offset control still left all 20 unresolved at that radius. These counts describe the selected geometry and provide no estimate of field prevalence.

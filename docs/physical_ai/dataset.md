@@ -876,3 +876,5 @@ The [slope comparison](embodiment-fixture-slopes-v1.json) pairs finite-differenc
 [In-motion estimation](embodiment-fixture-live-mass-v1.json) retains the frozen no-update result, fitted mass, history digest and observation cutoff. The initial observation has no preceding torque. The fit receives completed intervals only. If it returns no mass, the original controller model remains active. Keep the early update separate from the registered hold protocol.
 
 [Velocity origin records](embodiment-fixture-live-phase-v1.json) store the original and shifted fits, a common digest of the unquantized history and signed differences computed as half-step minus zero. A history or timing mismatch invalidates pairing. A stopped replay retains its status without a terminal difference.
+
+[Paired arm records](embodiment-fixture-paired-phase-v1.json) report baseline minus candidate at each grid origin and half-step minus zero within each design. Compare raw history digests only within an arm. Different arms follow different joint commands for the same Cartesian targets.

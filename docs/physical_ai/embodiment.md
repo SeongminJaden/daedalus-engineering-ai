@@ -1186,3 +1186,16 @@ Run `python -m projects.manipulator.embodiment_fixture_live_phase` to reproduce 
 | 0.005 | 0.549872 | 8.209 | 0.178 | 2.750 |
 
 The half-step estimate was closer to the simulated mass. Terminal position error decreased by 0.132 mm while terminal orientation error increased by 0.499 mrad. These two grid origins on one development path do not establish an optimal encoder setting.
+
+### Paired arm comparison across encoder origins
+
+Run `python -m projects.manipulator.embodiment_fixture_paired_phase` to reproduce the [row 01 comparison](embodiment-fixture-paired-phase-v1.json). Each arm uses its own compensated Jacobian commands for the same nominal 0.50 kg payload. The simulated plant carries 0.55 kg. Both fits within each design use the same raw observation history.
+
+| Arm | Velocity grid shift (rad/s) | Estimated mass (kg) | Position RMS (mm) | Terminal position (mm) | Terminal angle (mrad) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Candidate | 0 | 0.549506 | 8.234 | 0.310 | 2.251 |
+| Baseline | 0 | 0.549227 | 8.274 | 0.428 | 2.519 |
+| Candidate | 0.005 | 0.549872 | 8.209 | 0.178 | 2.750 |
+| Baseline | 0.005 | 0.549938 | 8.224 | 0.172 | 3.248 |
+
+At zero shift the candidate had smaller terminal position and orientation errors. At half a step the baseline had 6 µm less terminal position error and 0.497 mrad more angular error. The candidate retained lower position RMS at both origins. The endpoint ranking depends on the estimator grid and the chosen metric. One rigid transfer cannot establish a preferred design.

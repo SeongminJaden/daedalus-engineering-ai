@@ -16066,3 +16066,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Half-step velocity quantization](embodiment.md#velocity-quantization-origin) lowered terminal position error to 0.178 mm while raising angular error to 2.750 mrad. Next run both estimator origins on the baseline arm for row 01 using its own frozen commands. Verify matching pre-update history within each design and retain both endpoint metrics. Preserve reserved scores.
 
 [Reference disk analysis](pai-2-compression.md#reference-uncertainty-across-possible-readings) reduced guaranteed WEB detections from 17 nominal to 12 at 5 µm. The offline shared offset control lost all guaranteed flags at that radius. Next combine the diagonal disagreement and reference checks, scoring their union against the same targets. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Arm pairing and combined registration checks — 2026-12-19 KST
+
+[Baseline and candidate](embodiment.md#paired-arm-comparison-across-encoder-origins) exchanged terminal position rank at the half-step origin. Next repeat both estimator origins on row 02 for the candidate using its row-specific frozen commands. Retain both terminal components, the raw history digest and the original timing. Keep reserved results fixed.
+
+[Combined registration checks](pai-2-compression.md#combining-diagonal-and-reference-checks) flagged 14 of 20 archived WEB targets at 5 µm. The offline shared offset control still left all 20 unresolved. Next examine whether a common calibration bias can be recovered using an independent datum, with a separate tray drift control. No new organizer email. Live replies and APP eligibility remain unverified. No login retry, upload, debit or cloud launch.

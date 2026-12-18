@@ -241,3 +241,5 @@ The [matched payload control](embodiment.md#matched-payload-control) completed 1
 [Early payload estimation](embodiment.md#payload-estimation-during-transfer) reduced transfer position RMS by 56.7% in the candidate row 01 comparison. The controller completed 192 updates without torque clipping. The estimator used quantized history with zero phase. This replay does not test robustness across encoder origins.
 
 The [velocity quantization comparison](embodiment.md#velocity-quantization-origin) held the first 48 completed intervals fixed. Both predictions used 97 transfer samples and neither run clipped torque. The terminal translation and orientation changes had opposite signs. Retain both measures in subsequent comparisons.
+
+[Both arms](embodiment.md#paired-arm-comparison-across-encoder-origins) completed the two-second development transfer under both velocity grid origins without torque clipping. Terminal position ranking reversed while angular ranking remained stable. No hold evaluation was performed.
