@@ -31,3 +31,15 @@ def test_isolated_control_matches_public_fixture():
     payload,info=prepare()
     assert info["faces"]==6188
     assert payload==(ROOT/"cable-sweep-001.glb").read_bytes()
+
+
+def test_section_registration_and_matched_source():
+    import trimesh
+    from scripts.compare_cable_simulation import profile
+    mesh=trimesh.load_scene(ROOT/"cable-sweep-001.glb",process=False).to_mesh()
+    data=json.loads((ROOT/"cable-web-617.json").read_bytes())
+    result=profile(mesh)
+    assert result["sweeps"]==data["source"]["sweeps"]
+    assert [bool(s["intervals_s"]) for s in result["sweeps"]]==[True,False,False]
+    with pytest.raises(ValueError,match="registration"):
+        profile(mesh.apply_translation([0,.001,0]))

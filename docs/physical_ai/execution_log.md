@@ -15682,3 +15682,11 @@ WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports
 WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. A [moving inspection tip](pai-2-compression.md#moving-inspection-tip-above-the-harness) intersected the job 400 Real-time Render export on cable 2 for 63.61 ms at +100 µm nominal clearance. Source and seven other export lanes remained clear. No new upload, charge or issue. Next, verify the guide, job list, quote and balance before testing the isolated source cable-sweep-001.glb (SHA-256 839c3a8ef512e5d6c9fb768cfc4d152d90dc743e226153e259df4477611a9790) under Simulation. Check registration before applying the same sweep. Do not repeat job 400.
 
 82 focused tests passed. All four sweep tests passed after adding the isolated fixture regression. Both JSON archives and the GLB reproduced byte for byte. Site build check passed.
+
+### Loaded transfer demand and WEB Simulation cable
+
+2026-12-18 KST. [Loaded inverse dynamics](embodiment.md#loaded-demand-between-waypoints) sampled 97 times per arm, including both accelerations at all 11 internal knots. Shoulder demand peaked at 4.999 and 5.032 N·m. Peak sampled interpolation errors stayed below 43 µm. Next, replay the verified two-second path under computed torque with explicit clipping, separate tracking and interpolation errors, retain early stops and verify integration step sensitivity.
+
+WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. Checked all 21 existing jobs before the single authorized upload. [Job 617](pai-2-compression.md#isolated-cable-under-simulation) completed in 73 s, bringing the list to 22. Three credits quoted and charged, 237 to 234. No +100 µm contact on the Simulation export. No new manual issue. Next, after verifying the guide, list, quote and balance, use the same isolated source under Real-time Render to separate preset from scene effects. Prefer the existing asset. Do not rerun 400 or 617.
+
+78 focused tests passed. All five cable tests passed after adding the registration check. Both JSON files reproduced byte for byte. Site build check passed.

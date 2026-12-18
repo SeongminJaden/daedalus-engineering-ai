@@ -81,3 +81,5 @@ The [shared Cartesian hold](embodiment.md#shared-cartesian-position-under-load) 
 The [full-pose study](embodiment.md#matching-the-initial-tool-frame) requires initial agreement in tool position, rotation and offset payload center. It retains two failed IK solutions at the distant control and evaluates both arms at two matched frames.
 
 The [timed pose path](embodiment.md#timed-pose-path) adds a common time-varying reference and continuous joint travel, speed and acceleration checks on each polynomial segment. Only the 2 s schedule is eligible for subsequent dynamic assessment.
+
+The [loaded path screen](embodiment.md#loaded-demand-between-waypoints) checks torque demand on each side of every internal knot. It separates joint interpolation error from the additional error a torque-limited controller may introduce during replay.

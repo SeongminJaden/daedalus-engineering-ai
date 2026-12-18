@@ -402,3 +402,16 @@ The [paired path records](embodiment-path-v1.json) connect the forward and offse
 The 2 s schedule passes the illustrative 2 rad/s and 8 rad/s² limits. The faster control violates both limits on both designs. Each joint follows a cubic Hermite spline with zero endpoint velocities and centered interior velocities. Segment extrema include stationary points and both one-sided accelerations at knots. Position and velocity are continuous. Acceleration can jump at a knot.
 
 Run `python -m projects.manipulator.embodiment_path` to regenerate the schedules. The distant control preserves failed solves at zero-based waypoints 2, 3 and 4 on both arms and skips interpolation. Cartesian errors are checked only at the waypoints. The joint screen does not establish intermediate tool accuracy or loaded torque feasibility.
+
+## Loaded demand between waypoints
+
+The [loaded transfer archive](embodiment-path-load-v1.json) evaluates the two-second joint splines against the intended Cartesian motion. Eight subdivisions of each segment give 97 distinct times per arm. Evaluating the left and right acceleration at each of the 11 internal knots gives 108 inverse dynamics samples per arm. The 0.5 kg point mass contributes inertia, gravity and velocity-dependent torque at the same tool offset as the earlier holds.
+
+| Design | Peak tool position error | Peak angular error | Peak payload center error | Peak shoulder demand |
+|---|---:|---:|---:|---:|
+| Shorter | 42.633 µm | 0.17485 mrad | 43.345 µm | 4.999 N·m |
+| Reference | 42.644 µm | 0.17539 mrad | 43.372 µm | 5.032 N·m |
+
+All three sampled geometric errors peaked at 1.89583 s for both arms. The spline passes through the solved waypoints but deviates from the Cartesian reference between them. Both arms stayed within 10 N·m at every sampled joint and exceeded the 2 N·m shoulder limit. The small difference in tool error does not establish a design advantage.
+
+Run `python -m projects.manipulator.embodiment_path_load` to regenerate the records. These are sampled estimates along prescribed motion. Continuous torque extrema and closed-loop tracking remain unverified.

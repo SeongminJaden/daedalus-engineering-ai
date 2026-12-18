@@ -11374,3 +11374,11 @@ The [sweep records](workcell-web-400-cable-sweep.json) show all eight source lan
 Both assemblies contact all lanes in the −100 µm control and clear all lanes at +500 µm. Run `python -m scripts.workcell_cable_sweep workcell_glb.low.glb` with the archived job 400 result. These are prescribed rigid sweeps without contact response. Job 400 used Real-time Render. This observation alone does not establish a defect in the Simulation preset.
 
 The [single-jacket control](cable-sweep-001.glb) preserves all 6,188 source triangles in world coordinates. The builder verifies the clear and contact cases after GLB serialization. A future Simulation run on this asset would test whether the effect can occur without other workcell parts. Comparing it with job 400 alone cannot separate preset and scene effects.
+
+## Isolated cable under Simulation
+
+Job 617 used the [single jacket](cable-sweep-001.glb) with Modeled Asset, Simulation, Triangle, Auto mesh style and quality, and GLB output. The service completed in 73 seconds. The [returned inventory and sweeps](cable-web-617.json) record 1,716 triangles and 12,068 bytes, down from 6,188 and 124,780. Both models had one closed, consistently wound shell with Euler characteristic 2 after exact vertex welding.
+
+Section bounding-box centers at X = 287.5, 575 and 862.5 mm were within 0.055 mm of the nominal centerline. No alignment adjustment was applied. The isolated source and export both cleared the moving tip at +100 and +500 µm. At −100 µm the contact duration changed from 111.46 to 83.94 ms. Run `python -m scripts.compare_cable_simulation cable-sweep-001_glb.low.glb` to reproduce these results.
+
+The +100 µm contact seen in job 400 did not recur. Both the input scene and application preset changed between the jobs. Attribution requires a matched control.
