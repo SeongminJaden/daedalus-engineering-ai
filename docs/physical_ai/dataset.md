@@ -802,3 +802,5 @@ The [window-by-origin comparison](embodiment-window-phase-v1.json) contributes t
 The [reverse transfer](embodiment-reverse-path-v1.json) retains each original knot index, design digest and parent path digest. Group both directions in the same split. The 108 evaluations per arm include paired one-sided samples at 11 interior boundaries, yielding 97 unique times.
 
 The [reverse replay](embodiment-reverse-replay-v1.json) retains the failed baseline half-step hold alongside three successful holds. Treat each pair of grid origins as one shared transfer followed by two estimator interventions. The controller, payload and split remain fixed.
+
+The [reverse mass intervention](embodiment-reverse-swap-v1.json) adds two diagnostic holds to the baseline branch. Keep the archived baseline as a reference only. Exclude the known payload and cross-arm fitted mass from autonomous policy inputs. Both depend on information outside the baseline’s eligible measurements.

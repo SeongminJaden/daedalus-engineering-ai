@@ -723,3 +723,17 @@ The frozen 48-interval estimator passed three of four reverse simulations, compa
 The baseline missed the shifted-grid criterion with 4.436 N·m of torque headroom. Within each design, the two runs shared the same pre-estimation history. Tracking RMS during motion was 19.028 mm for the candidate and 19.049 mm for the baseline. Endpoint success therefore leaves substantial error during transfer. The reversed trajectory shares all joint knots with the original, so these paired outcomes give no independent estimate of generalization.
 
 Run `python -m projects.manipulator.embodiment_reverse_replay` to regenerate the [four simulations](embodiment-reverse-replay-v1.json).
+
+## Reverse hold mass intervention
+
+Could the baseline recover without changing its links? At the start of the reverse hold we replaced only the mass used by the controller. The simulated payload remained 550 g. Both replays reproduced the baseline’s transfer scores and the digest of the 49 observations eligible for estimation. The two replays also produced identical full transfer histories of joint states and applied torques.
+
+| Mass source | Controller mass (g) | Final position error (mm) | First confirmed dwell (s) |
+|---|---:|---:|---:|
+| Baseline estimate, archived | 548.233 | 0.708399 | Never |
+| Candidate estimate | 548.828 | 0.469910 | 3.729 |
+| Known simulated payload | 550.000 | 0.002926 | 3.396 |
+
+A 0.596 g change in the controller estimate recovered the sampled dwell on the same baseline geometry. Torque headroom remained at least 4.425 N·m. This intervention isolates a sufficient change for this trajectory. It leaves open how the geometry shaped the estimator inputs. The known mass provides an oracle control and the borrowed estimate requires data from the other arm.
+
+Run `python -m projects.manipulator.embodiment_reverse_swap` to reproduce the [paired holds](embodiment-reverse-swap-v1.json).

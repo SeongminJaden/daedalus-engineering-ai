@@ -15844,3 +15844,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Reverse replay](embodiment.md#reverse-transfer-dwell) exposed a failure despite sufficient actuator margin. Next, hold the reverse baseline transfer fixed and substitute the known payload and candidate half-step estimate at the start of the hold. Check for identical transfer histories before comparing dwell.
 
 [Job 388 paired heights](pai-2-compression.md#signed-displacement-on-the-archived-height-field) reproduced the archived RMS and peak. Identity and shifted local controls verified coverage handling. The [cloud shortlist](app-field-study.md#cloud-gpu-shortlist) adds a conditional half-GPU G4 trial. Fifteen focused tests passed. No new organizer mail found. Authenticated replies and APP approval remain unverified. No login retries, service jobs, cloud resources or debits.
+
+### Reverse hold intervention and louver passage — 2026-12-18 KST
+
+[Holding baseline geometry fixed](embodiment.md#reverse-hold-mass-intervention), a 0.596 g change in controller mass restored dwell. Close the direction control here. Next define a new Cartesian task family independent of both previous endpoints and arm geometry. Freeze its targets, orientation, duration, split and evaluation criteria before IK. Preserve failures for both designs and keep diagnostic oracle data outside policy inputs.
+
+[Job 350](pai-2-compression.md#louver-through-stroke) retained all seven passages. A local end tab blocked one passage despite an unchanged central section. Added a conditional Nebius workstation check. No new organizer email found. No login retry, service job, cloud activation or debit. Authenticated replies and APP approval remain unverified. Twenty focused tests passed.

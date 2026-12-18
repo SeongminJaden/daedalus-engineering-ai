@@ -11643,3 +11643,9 @@ The [matched source audit](app-field-study.md#matched-source-files) covers 20 di
 At 289 paired locations in job 388, 149 heights increased and 140 decreased. The signed mean of +2.048 µm conceals an RMS displacement of 62.036 µm and a largest absolute displacement of 200.797 µm. These values compare the two meshes directly. They exclude interpolation error shared by both surfaces relative to the analytical field.
 
 Rebuild the [probe archive](surface-388-probes-v1.json) with `python -m scripts.paired_surface_388 --archive source.glb returned.glb`. Both files must match the original SHA-256 records. The [comparison procedure](app-field-study.md#paired-height-measurements) reuses the same locations without repeating the service job.
+
+### Louver through-stroke
+
+[Job 350](louver-sweep-350-v1.json) retained all seven straight passages at a minimum lateral margin of 0.250 mm (rounded) for the specified rectangular gauge. The source and archived WEB export agree at each slot despite the increase in file size. This check covers the full travel at fixed orientation. The [off-centre control](app-field-study.md#straight-gauge-through-the-louver) demonstrates an obstruction missed by a single section.
+
+Regenerate with `python -m scripts.louver_sweep --archive source.glb returned.glb`. The command rejects files that do not match the archived digests.

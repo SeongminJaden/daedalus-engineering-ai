@@ -145,3 +145,7 @@ Both designs cleared the [reverse reference screen](embodiment.md#reverse-transf
 ### Reverse dwell
 
 [Three reverse holds qualified](embodiment.md#reverse-transfer-dwell). Only the baseline failed at the shifted velocity origin. The candidate cleared that endpoint threshold by 30 µm at four seconds. Test the effect of the fitted mass before attributing the difference to geometry.
+
+### Hold mass as a controlled variable
+
+[Substituting the candidate estimate](embodiment.md#reverse-hold-mass-intervention) restored the reverse baseline dwell with unchanged mechanics. Compare designs with both the deployed estimator and a matched-mass diagnostic before interpreting the source of a performance gap.
