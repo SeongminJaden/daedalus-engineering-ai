@@ -15578,3 +15578,11 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 issues remained New w
 WEB guide and job list checked before uploading the verified synthetic chain. [Job 613](pai-2-compression.md#interlocked-chain-source-control) completed in 96 s. The three-credit quote matched the balance change from 243 to 240. Jobs now total 20. The export preserved all eleven links and twelve closed shells. No new issue. The 13 earlier reports were New without replies, latest visible optimizer 2.0.16. Next, quantify actual minimum clearance on the archived chain using triangle distances before any further run. Do not resubmit 613.
 
 The focused embodiment and chain run passed 38 tests. The expanded chain suite then passed all three tests. Site build check passed.
+
+### Settling and chain clearance
+
+2026-12-18 KST. [Two-second hold](embodiment.md#settling-at-the-return-point) at 100 ms updates gave three braking passes and two baseline passes. The nominal baseline met both thresholds only on the last sample. Next, extend inverse dynamics through the hold and compare the combined tracking and torque screen with identical deadlines.
+
+[Job 613 mesh clearance](pai-2-compression.md#chain-surface-clearance) decreased from 0.399751 to 0.388242 mm at the global minimum. Reversing the triangle distance inputs reproduced all eleven pairs on both meshes. Next, compare the first contact displacement when the chain is pulled along its axis with the end link translated. Use the existing output, with no resubmission.
+
+WEB guide and changelog checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No upload, report or credit use. The embodiment and chain suites passed 43 tests. Both files reproduced byte for byte and the site build check passed.

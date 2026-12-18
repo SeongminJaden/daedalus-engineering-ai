@@ -28,6 +28,8 @@ The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, p
 
 The [acceleration comparison](embodiment-acceleration-v1.jsonl) adds per-joint acceleration bounds, termination time and reason. Pair speed-only and acceleration-limited rows by design, demonstration, policy, update period, speed limits and step. The run IDs distinguish the integration rules. Keep early joint-limit stops as failures. The [braking records](embodiment-braking-v1.jsonl) use distinct run IDs and identify the stopping-distance strategy in the peak state.
 
+The [settling experiment](embodiment-settling-v1.jsonl) pairs the two velocity strategies by design and hold schedule. Within each pair, use `source_run_id` to trace the extended rollout. The first confirmation time can be null. A final streak shorter than the specified sample count fails even if the endpoint alone passes.
+
 ## Existing capability and required extensions
 
 The current `generate_dataset` pipeline performs parameter generation, B-rep construction, STEP round-trip checks, optional solver labelling and PartRecord/JSONL export. Setting `labelled=False` produces geometry without physics labels. This is a CAD dataset foundation; it does not generate robot learning episodes with camera observations, actions and rewards.

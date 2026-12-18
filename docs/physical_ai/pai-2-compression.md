@@ -4940,6 +4940,19 @@ python -m scripts.prepare_interlocked_chain returned.glb
 python -m scripts.check_chain_links returned.glb --refine
 ```
 
+### Chain surface clearance
+
+The [closest point pairs](chain-web-613-clearance.json) give the minimum separation between the two triangle surfaces for each adjacent pair. The smallest source gap was 0.399751 mm on rings 9 and 10, counting from zero. In job 613 the minimum moved to rings 1 and 2 at 0.388242 mm. The global minimum decreased by 11.51 µm. All eleven adjacent gaps remained positive and decreased. This static comparison does not establish joint motion under load or a service tolerance violation.
+
+First verify disjointness with the tube check. A nearest vertex pair supplies an upper bound. Centroid balls exclude triangle pairs that cannot improve that bound. For each remaining pair, test each vertex against the opposite face and all nine edge pairs for interior minima. Nonadjacent pairs are excluded by their axial bounds. Reversing the arguments reproduced all 22 distances.
+
+```sh
+python -m scripts.measure_chain_clearance --export returned.glb
+python -m pytest -q tests/test_interlocked_chain.py
+```
+
+Omit the export argument for source-only replay. The script checks the archived file digests. Coordinates and distances are in millimetres.
+
 ### Common-ray depth and retest protocol
 
 At the finest grid, 62,229 of 166,410 rays intersected the source and both exported bushings. Among these same rays, absolute depth error exceeded 100 µm at 61,448 workcell hits and 9,933 isolated hits. At 250° no ray hit all three surfaces, so both depth summaries are undefined there. This separate coverage failure would disappear in a depth-only score.

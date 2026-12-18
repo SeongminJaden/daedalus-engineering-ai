@@ -192,4 +192,22 @@ The [stopping-distance control](embodiment-braking-v1.jsonl) retains the precedi
 | 50 ms | 55.837 | 86.307 | 133.343 |
 | 25 ms | 65.040 | 85.233 | 134.350 |
 
-Append `--braking` to the acceleration-limited dynamics command. Six of nine terminal errors decreased relative to the matched baseline. All nine remained above 5 mm. The largest sampled absolute torque was 5.078 N·m. No setting in this comparison met both the position and sampled load criteria. A controlled next test should keep the same path and allow time to settle at the final point.
+Append `--braking` to the acceleration-limited dynamics command. Six of nine terminal errors decreased relative to the matched baseline. All nine remained above 5 mm. The largest sampled absolute torque was 5.078 N·m. No setting in this comparison met both the position and sampled load criteria.
+
+## Settling at the return point
+
+We held the final reference constant for 2 s after the 2.4 s return sequence. All joints retained the same 4 rad/s and 8 rad/s² caps. With 100 ms updates, the final three post-trajectory samples must each satisfy a tool error of at most 5 mm and absolute joint speeds of at most 0.05 rad/s. These samples span 200 ms. Joint travel and sampled static torque checks apply throughout. An early termination fails the test.
+
+```sh
+python -m projects.manipulator.embodiment_settling \
+  docs/physical_ai/embodiment-policy-v1.json docs/physical_ai/embodiment-return-v1.json \
+  --expect-split held_out --dt-s 0.1 --hold-s 2 --consecutive 3 --speed-tolerance-rad-s 0.05
+```
+
+| Arm | Baseline first confirmation | Braking first confirmation | Baseline / braking final streak |
+|---|---:|---:|---:|
+| Short | 1.5 s | 1.3 s | 8 / 10 |
+| Reference | None | 0.9 s | 1 / 14 |
+| Long | 1.8 s | 0.9 s | 5 / 14 |
+
+Times start at the end of the original motion and identify the third consecutive passing sample. The [six records](embodiment-settling-v1.jsonl) retain the deadline decision separately. The reference baseline finished at zero speed and 0.035 mm error, yet only its last sample satisfied the combined test. All three braking runs met the deadline. These results describe one synthetic sequence with an extra time allowance. Intermediate tracking errors remain, and the hold has no dynamic torque screen yet.

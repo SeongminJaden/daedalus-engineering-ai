@@ -54,3 +54,29 @@ def test_refinement_preserves_source_and_archived_inventory():
     assert sum(s["faces"] for s in report["shells"])==34730
     assert verify(shells(source),refine=True)["minimum_gap_bound_mm"]>.389
     assert report["refined"]["minimum_gap_bound_mm"]>.26
+
+
+def test_clearance_skew_edges_and_vertex_face():
+    from scripts.measure_chain_clearance import closest_features
+    a = np.array([[[-2.,0,0],[2,0,0],[0,0,-2]]])
+    b = np.array([[[0.,-2,1],[0,2,1],[0,0,3]]])
+    result = closest_features(a,b)
+    np.testing.assert_allclose(result["witness_mm"],[[0,0,0],[0,0,1]])
+    c = np.array([[[-2.,-2,0],[2,-2,0],[0,2,0]]])
+    d = np.array([[[0.,0,.4],[1,0,2],[0,1,2]]])
+    np.testing.assert_allclose(closest_features(d,c)["gap_mm"],.4)
+
+
+def test_chain_distance_witnesses():
+    import json
+    from scripts.measure_chain_clearance import measure
+    data = Path(__file__).resolve().parents[1]/"docs/physical_ai"
+    saved = json.loads((data/"chain-web-613-clearance.json").read_text())
+    source = measure(data/"interlocked-chain-001.glb",saved["source"]["sha256"])
+    assert len(source["rows"])==11
+    np.testing.assert_allclose(source["minimum_mm"],.399751204,atol=1e-8)
+    for before,after in zip(source["rows"],saved["export"]["rows"],strict=True):
+        assert before["pair"]==after["pair"]
+        assert .388 < after["gap_mm"] < before["gap_mm"]
+        x,y = np.array(after["witness_mm"])
+        np.testing.assert_allclose(np.linalg.norm(x-y),after["gap_mm"])
