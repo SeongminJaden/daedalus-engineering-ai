@@ -1454,3 +1454,14 @@ Run `python -m projects.manipulator.embodiment_fixture_tracked_baseline` for the
 | Peak hold tool displacement (nm) | −0.343 | −0.292 |
 
 The baseline position error rose from 0.01636 to 0.12125 mm. On both arms the more accurate update had slightly higher modeled structural peaks. These subnanometer displacement differences come from the sampled equivalent static model. Physical significance remains unverified.
+
+### Sampling resolution of modeled peaks
+
+Run `python -m projects.manipulator.embodiment_fixture_peak_sampling` for the [sampling phase comparison](embodiment-fixture-peak-sampling-v1.json). Subsample the candidate's 192 Hz row 02 trace at zero velocity origin with equal weights. Compare every second and every fourth sample at each possible starting phase. The controller and simulated trajectory remain fixed.
+
+| Rate | Largest transfer shortfall (Pa / nm) | Largest hold shortfall (Pa / nm) |
+| --- | ---: | ---: |
+| 96 Hz | 142.506 / 1.934 | 3.862 / 0.027 |
+| 48 Hz | 2309.349 / 26.171 | 16.229 / 0.167 |
+
+Each pair reports absolute root stress and tool displacement from forearm bending. At 48 Hz, phase 2 captured the transfer peaks and phase 0 captured the hold peaks. The 192 Hz trace provides a sampled reference. Continuous-time peaks and physical loads remain unknown.

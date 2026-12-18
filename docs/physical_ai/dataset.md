@@ -922,3 +922,5 @@ The [update interaction record](embodiment-fixture-update-interactions-v1.json) 
 The [half-step replay](embodiment-fixture-tracked-half-v1.json) stores two trace digests, a common pre-hold digest, separate structural peak states and frozen endpoint references. Preserve the time of each maximum. Stress and tool bend can peak at different samples.
 
 The [baseline half-step record](embodiment-fixture-tracked-baseline-v1.json) joins its two replays to the frozen candidate archive by digest. Compare replacement minus averaging within each arm before subtracting the baseline effect from the candidate effect.
+
+The [sampling comparison](embodiment-fixture-peak-sampling-v1.json) reuses one 768-state trajectory. Sampling phase is the global plant tick modulo the stride. Keep the earliest tied peak and its original tick. These subsets add no independent episodes.

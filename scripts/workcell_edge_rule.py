@@ -25,7 +25,7 @@ def choose(nominal, observed, edge, measured):
                 choice=int(np.abs(errors).argmin()))
 
 
-def select(source, visual):
+def select(source, visual, *, selector=choose):
     design = load(source)
     points = np.vstack([m.vertices for m in load(visual).dump()])
     keys = sorted(ROSTER)
@@ -43,7 +43,7 @@ def select(source, visual):
         if distances.max() > .001:
             raise ValueError("Tray edge endpoint outside the 1 mm association gate")
         measured = invert(alternate(nearest[:,[0,2]]),coefficients)
-        decision = choose(nominal[groups==g],observed[groups==g],edge[:,[0,2]],measured)
+        decision = selector(nominal[groups==g],observed[groups==g],edge[:,[0,2]],measured)
         decisions[str(g)] = dict(**decision, association_um=(distances*1e6).tolist())
     return decisions
 

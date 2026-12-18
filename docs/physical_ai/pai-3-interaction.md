@@ -287,3 +287,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [The half-step candidate replay](embodiment.md#candidate-loads-at-a-half-step-origin) reproduced the reversal in position error. The modeled peak stress and bending effects also changed sign. The displacement differences were below one nanometer.
 
 [Both arms at half a velocity step](embodiment.md#comparing-both-arms-at-a-half-step-origin) confirmed dwell under both update rules. Averaging reduced final position error on both arms. The modeled bending differences were below 0.4 nm.
+
+[Sampling phase](embodiment.md#sampling-resolution-of-modeled-peaks) affected the observed maximum on one candidate trace. The largest 48 Hz shortfall relative to the 192 Hz samples was 26.171 nm during transfer and 0.167 nm during hold. Preserve sample times with reported peaks.

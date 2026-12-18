@@ -319,3 +319,5 @@ Run `python -m scripts.workcell_diagonal_policy docs/physical_ai/complex-workcel
 Run `python -m scripts.workcell_length_rule docs/physical_ai/complex-workcell-001.glb --candidate` to verify identical decisions before scoring. Keep the nominal and observed marker inputs separate from the collision evaluator. Record marker disagreement even when total clearance counts match.
 
 Use `python -m scripts.workcell_edge_rule docs/physical_ai/complex-workcell-001.glb --candidate` for the identity control. Inspect both edge endpoint distances before interpreting the selected diagonal. A missing endpoint within 1 mm makes the comparison unavailable. This is an offline geometry test.
+
+Run `python -m scripts.workcell_edge_margin docs/physical_ai/complex-workcell-001.glb --candidate` to compare common and opposing endpoint offsets. Report the minimum signed tray gap alongside the number of clear targets. The error threshold concerns corrected edge observations only.

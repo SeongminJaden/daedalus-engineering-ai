@@ -16204,3 +16204,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The baseline half-step pair](embodiment.md#comparing-both-arms-at-a-half-step-origin) completed the row 02 structural comparisons. Next evaluate the effect of sampling resolution on modeled peaks using the candidate zero-origin blend archive. Compare 192 Hz against all phases of 96 and 48 Hz sampling before interpreting small peak differences.
 
 [Edge rotation agreement](pai-2-compression.md#rotation-agreement-with-a-tray-edge) matched the four geometric selections on WEB 400. Next test sensitivity to endpoint perturbations at the smallest angular decision margin. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Sampling resolution and edge sensitivity — 2026-12-19 KST
+
+[Peak sampling](embodiment.md#sampling-resolution-of-modeled-peaks) found different optimal phases for transfer and hold at 48 Hz. Next measure one-sided acceleration and structural response immediately before and after each 96 Hz torque change on the archived candidate trace. Keep the state fixed across each switch and verify the right-hand samples against the archive.
+
+[Edge sensitivity](pai-2-compression.md#sensitivity-to-edge-endpoint-error) found a 0.733 µm endpoint threshold on tray 3. Next test whether averaging orientations from the two opposite tray edges protects the minimum gap against a single perturbed edge. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.

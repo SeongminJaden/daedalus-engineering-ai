@@ -12319,3 +12319,9 @@ Run `python -m scripts.workcell_edge_rule WEB_400.glb` for the [edge comparison]
 | 20 | 0 | 0 | 0 |
 
 The edge rule matched geometric selection on all four export trays. The smallest remaining gap at 5 µm was 1.325 µm. The closest decision was on tray 3, where the absolute angular discrepancies differed by 12.21 µrad. Both observations came from one mesh. This result assumes known corner correspondences and does not establish robustness to noisy edge detection.
+
+### Sensitivity to edge endpoint error
+
+Run `python -m scripts.workcell_edge_margin WEB_400.glb` for the [endpoint perturbation study](workcell-edge-margin-v1.json). Rotate the corrected edge toward the nearest angular bisector of the two diagonal estimates by moving the endpoints in opposite directions perpendicular to the edge. Each endpoint must move half the edge length times the absolute tangent of the required rotation. Test 99% and 101% of that distance and compare with a common translation.
+
+Tray 3 had the smallest threshold, 0.733 µm per endpoint. The opposing offsets crossed the decision boundary while the common offsets preserved the choice. Under a 5 µm translation bound all 20 targets still cleared after the switch. The smallest gap on tray 3 fell from 2.092 to 0.260 µm. A count alone misses this loss of margin. The perturbation acts after calibration and holds the observed diagonal markers fixed.

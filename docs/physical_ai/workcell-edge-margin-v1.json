@@ -1,0 +1,203 @@
+{
+  "schema": "daedalus.workcell_edge_margin.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "decisions": {
+    "0": {
+      "edge_turn_urad": 8.549023828007726,
+      "signed_errors_urad": [
+        -33.465319626987515,
+        -316.21914274892737
+      ],
+      "choice": 0,
+      "boundary_urad": -174.84223118802157,
+      "endpoint_um": 20.983642722058114,
+      "trials": [
+        {
+          "mode": "common",
+          "factor": 0.99,
+          "choice": 0
+        },
+        {
+          "mode": "opposing",
+          "factor": 0.99,
+          "choice": 0
+        },
+        {
+          "mode": "common",
+          "factor": 1.01,
+          "choice": 0
+        },
+        {
+          "mode": "opposing",
+          "factor": 1.01,
+          "choice": 1
+        }
+      ],
+      "association_um": [
+        21.44350648953321,
+        14.756882575378889
+      ]
+    },
+    "1": {
+      "edge_turn_urad": -18.614605012558346,
+      "signed_errors_urad": [
+        224.08365446961355,
+        170.81205396616494
+      ],
+      "choice": 1,
+      "boundary_urad": 197.44785421793586,
+      "endpoint_um": 23.69599453618123,
+      "trials": [
+        {
+          "mode": "common",
+          "factor": 0.99,
+          "choice": 1
+        },
+        {
+          "mode": "opposing",
+          "factor": 0.99,
+          "choice": 1
+        },
+        {
+          "mode": "common",
+          "factor": 1.01,
+          "choice": 1
+        },
+        {
+          "mode": "opposing",
+          "factor": 1.01,
+          "choice": 0
+        }
+      ],
+      "association_um": [
+        26.404386714240648,
+        13.906799579085869
+      ]
+    },
+    "2": {
+      "edge_turn_urad": 20.242844461223928,
+      "signed_errors_urad": [
+        -40.28368472874016,
+        345.01527863970784
+      ],
+      "choice": 0,
+      "boundary_urad": 152.36579695554474,
+      "endpoint_um": 18.285490296509188,
+      "trials": [
+        {
+          "mode": "common",
+          "factor": 0.99,
+          "choice": 0
+        },
+        {
+          "mode": "opposing",
+          "factor": 0.99,
+          "choice": 0
+        },
+        {
+          "mode": "common",
+          "factor": 1.01,
+          "choice": 0
+        },
+        {
+          "mode": "opposing",
+          "factor": 1.01,
+          "choice": 1
+        }
+      ],
+      "association_um": [
+        31.766158290060233,
+        15.628924347895783
+      ]
+    },
+    "3": {
+      "edge_turn_urad": -6.984101296363711,
+      "signed_errors_urad": [
+        148.2095867659632,
+        -160.4215331456845
+      ],
+      "choice": 0,
+      "boundary_urad": -6.105973189951541,
+      "endpoint_um": 0.7328018874812277,
+      "trials": [
+        {
+          "mode": "common",
+          "factor": 0.99,
+          "choice": 0
+        },
+        {
+          "mode": "opposing",
+          "factor": 0.99,
+          "choice": 0
+        },
+        {
+          "mode": "common",
+          "factor": 1.01,
+          "choice": 0
+        },
+        {
+          "mode": "opposing",
+          "factor": 1.01,
+          "choice": 1
+        }
+      ],
+      "association_um": [
+        37.358230464503436,
+        19.248609218549415
+      ]
+    }
+  },
+  "smallest_margin_tray": "3",
+  "cases": [
+    {
+      "limit_um": 0,
+      "original": 20,
+      "switched": 20,
+      "tray_minimum_um": 7.091558588813093,
+      "alternate_minimum_um": 5.259286641362201,
+      "lost": [],
+      "gained": []
+    },
+    {
+      "limit_um": 5,
+      "original": 20,
+      "switched": 20,
+      "tray_minimum_um": 2.092352749505105,
+      "alternate_minimum_um": 0.2599472465906496,
+      "lost": [],
+      "gained": []
+    },
+    {
+      "limit_um": 10,
+      "original": 16,
+      "switched": 16,
+      "tray_minimum_um": -2.906987473782687,
+      "alternate_minimum_um": -4.739392976697142,
+      "lost": [],
+      "gained": []
+    },
+    {
+      "limit_um": 15,
+      "original": 12,
+      "switched": 12,
+      "tray_minimum_um": -7.906328525196953,
+      "alternate_minimum_um": -9.73873402811141,
+      "lost": [],
+      "gained": []
+    },
+    {
+      "limit_um": 20,
+      "original": 0,
+      "switched": 0,
+      "tray_minimum_um": -12.90567040434794,
+      "alternate_minimum_um": -14.738075907262395,
+      "lost": [],
+      "gained": []
+    }
+  ],
+  "scope": "Equal perpendicular perturbations after camera correction. Only the most sensitive tray changes in the score comparison. Common translations preserve edge direction."
+}
