@@ -15570,3 +15570,11 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New 
 The 13 WEB issue titles cover hinge offsets and lost roller spans. Job 407 also lost an animation clip, with no confirmed retention guarantee. A new [offline chain](pai-2-compression.md#interlocked-chain-source-control) tests the topology of twelve interlocked rings. Next, verify adjacent linking and nonintersection with independent controls before considering a quote.
 
 WEB guide checked. Latest visible optimizer 2.0.16. All 13 issues remained New without replies. Jobs remained at 19 through 415 with 243 credits. No new service run, report or credit use. The embodiment and chain suites passed 35 tests. Both dynamics conditions reproduced byte for byte and the site build check passed.
+
+### Matched braking and WEB job 613
+
+2026-12-18 KST. The [braking control](embodiment.md#braking-under-matched-integration) improved six of nine final errors with matched integration. No terminal pass. Next, test a fixed post-trajectory settling interval and require both position and velocity convergence.
+
+WEB guide and job list checked before uploading the verified synthetic chain. [Job 613](pai-2-compression.md#interlocked-chain-source-control) completed in 96 s. The three-credit quote matched the balance change from 243 to 240. Jobs now total 20. The export preserved all eleven links and twelve closed shells. No new issue. The 13 earlier reports were New without replies, latest visible optimizer 2.0.16. Next, quantify actual minimum clearance on the archived chain using triangle distances before any further run. Do not resubmit 613.
+
+The focused embodiment and chain run passed 38 tests. The expanded chain suite then passed all three tests. Site build check passed.

@@ -181,3 +181,15 @@ We repeated the nine speed-limited runs with the same references and a per-joint
 Each cell gives terminal error in mm and maximum sampled absolute torque in N·m. All [nine acceleration-limited runs](embodiment-acceleration-v1.jsonl) reached 2.4 s and missed the 5 mm terminal tolerance. All stayed below 10 N·m at assessed samples. The speed-only comparison passed the terminal test nine times and exceeded the torque threshold five times. This control changes the integration rule as well as limiting acceleration. It cannot isolate the effect of the cap alone.
 
 Add `--joint-accelerations-rad-s2 8 8 8 8 8 8` to the preceding dynamics command. The torque comparison uses the same centred estimator for both conditions. The rollout also records exact interval acceleration under the piecewise constant model. Centred estimates can smooth abrupt changes between intervals.
+
+## Braking under matched integration
+
+The [stopping-distance control](embodiment-braking-v1.jsonl) retains the preceding 4 rad/s speed cap, 8 rad/s² acceleration cap and constant-acceleration integration. For a frozen joint target at distance d, let u denote initial velocity toward the target. For update duration h and acceleration limit a, the requested end speed v reserves braking distance by solving h(u + v)/2 + v²/(2a) = d. A negative remaining distance requests zero speed. Speed and acceleration clipping still apply. A moving target or insufficient braking distance can invalidate the stopping assumption.
+
+| Period | Short arm error (mm) | Reference error (mm) | Long arm error (mm) |
+|---|---:|---:|---:|
+| 100 ms | 58.054 | 93.366 | 73.080 |
+| 50 ms | 55.837 | 86.307 | 133.343 |
+| 25 ms | 65.040 | 85.233 | 134.350 |
+
+Append `--braking` to the acceleration-limited dynamics command. Six of nine terminal errors decreased relative to the matched baseline. All nine remained above 5 mm. The largest sampled absolute torque was 5.078 N·m. No setting in this comparison met both the position and sampled load criteria. A controlled next test should keep the same path and allow time to settle at the final point.

@@ -4923,7 +4923,22 @@ python -m scripts.prepare_interlocked_chain docs/physical_ai/interlocked-chain-0
 python -m pytest -q tests/test_interlocked_chain.py
 ```
 
-The [source inventory](interlocked-chain-001.json) records twelve closed, consistently wound shells with Euler characteristic zero. The checker merges only identical coordinates and splits along connected faces without hole repair. Removing one triangle locally makes exactly one shell fail closure. This screen cannot establish pairwise linking or exclude intersections. Check those independently before a WEB run. No service output exists for this case.
+The [source inventory](interlocked-chain-001.json) records twelve closed, consistently wound shells with Euler characteristic zero. The checker merges only identical coordinates and splits along connected faces without hole repair. Removing one triangle locally makes exactly one shell fail closure. This screen cannot establish pairwise linking or exclude intersections. A separate [link check](../../scripts/check_chain_links.py) bounds each triangle inside a tube around its authored centre circle. The tube radius adds the maximum radial interpolation sagitta to the largest vertex distance from the circle. The largest tube radius was 2.005135 mm. Adjacent orthogonal centre circles are 4.4 mm apart at their closest points. The resulting lower bound across 66 shell pairs is 0.38973 mm.
+
+Lifting polar angles along mesh edges found a unit winding cycle on each ring. Each cycle deforms to its reference circle inside its own disjoint tube. Adjacent reference circles intersect each other's spanning disks once, giving eleven linked pairs. The test rejects a displaced ring and leaves a 26.2 mm pitch control unresolved when the bounding tubes overlap. An unresolved bound alone cannot prove collision.
+
+```sh
+python -m scripts.check_chain_links docs/physical_ai/interlocked-chain-001.glb
+```
+
+Job 613 used Optimize Asset, Measurement · Digital Twin, Auto and GLB. The confirmation quoted three credits. After submission the balance fell from 243 to 240.
+
+The [returned inventory](chain-web-613.json) records 34,730 triangles and 422,588 bytes after 96 seconds, down from 73,728 triangles and 522,188 bytes. All twelve shells remained closed, consistently wound and of Euler characteristic zero. The original angular bound was inconclusive on the longer exported edges. Splitting each triangle into four at edge midpoints without smoothing preserved the piecewise planar surface and gave a positive lower bound of 0.26015 mm across all 66 pairs. All eleven adjacent links survived. The bound is conservative. Differences between bounds do not measure clearance loss.
+
+```sh
+python -m scripts.prepare_interlocked_chain returned.glb
+python -m scripts.check_chain_links returned.glb --refine
+```
 
 ### Common-ray depth and retest protocol
 

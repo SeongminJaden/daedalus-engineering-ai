@@ -63,3 +63,28 @@ def test_acceleration_integration_and_paired_speed_only_control():
         assert max(abs(after-before))<=8*h+1e-12
         assert row["q_rad"]==pytest.approx(np.array(row["q_before_rad"])+(after+before)*h/2)
         assert row["interval_joint_limits_pass"]
+
+
+def test_braking_law_reserves_stopping_distance_and_requires_limits():
+    from projects.manipulator.embodiment_rollout import _braking_velocity
+    delta = np.array([.3,-.3])
+    initial = np.array([.4,-.4])
+    final = _braking_velocity(delta,initial,.1,[2.,2.],[8.,8.])
+    assert (np.abs(initial+final)*.05+final**2/4)==pytest.approx(abs(delta))
+    with pytest.raises(ValueError,match="acceleration limits"):
+        next(rollout_rows(*ARGS,braking=True))
+
+
+def test_braking_and_velocity_share_interval_and_integration():
+    args = dict(dt=.3,speeds=(4.,)*6,accelerations=(8.,)*6)
+    baseline = list(rollout_rows(*ARGS,**args))
+    braking = list(rollout_rows(*ARGS,**args,braking=True))
+    assert [r["pair_id"] for r in baseline]==[r["pair_id"] for r in braking]
+    assert any(a["q_rad"]!=b["q_rad"] for a,b in zip(baseline,braking))
+    for a,b in zip(baseline,braking):
+        assert a["run_id"]!=b["run_id"]
+        for r in (a,b):
+            v0,v1 = np.array(r["qd_before_rad_s"]),np.array(r["qd_rad_s"])
+            h = r["elapsed_step_s"]
+            assert r["q_rad"]==pytest.approx(np.array(r["q_before_rad"])+(v0+v1)*h/2)
+            assert max(abs(v1-v0))<=8*h+1e-12

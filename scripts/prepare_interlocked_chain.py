@@ -20,14 +20,18 @@ def build(count=12):
     return scene.export(file_type="glb")
 
 
-def inspect(path):
+def shells(path):
     # Weld exact coordinate duplicates only, including splits at attribute seams.
     scene = trimesh.load_scene(path,process=False)
     mesh = scene.to_mesh()
     vertices, inverse = np.unique(mesh.vertices,axis=0,return_inverse=True)
     welded = trimesh.Trimesh(vertices,inverse.ravel()[mesh.faces],process=False)
-    parts = sorted(welded.split(only_watertight=False,repair=False),key=lambda m:m.bounds[0,0])
-    return dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),faces=len(welded.faces),
+    return sorted(welded.split(only_watertight=False,repair=False),key=lambda m:m.bounds[0,0])
+
+
+def inspect(path):
+    parts = shells(path)
+    return dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),faces=sum(len(m.faces) for m in parts),
                 shells=[dict(faces=len(m.faces),closed=bool(m.is_watertight),
                              oriented=bool(m.is_winding_consistent),euler=int(m.euler_number),
                              center_mm=(m.bounds.mean(axis=0)*1000).round(5).tolist()) for m in parts])

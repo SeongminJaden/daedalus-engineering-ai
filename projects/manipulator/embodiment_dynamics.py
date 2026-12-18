@@ -22,10 +22,10 @@ def _derivatives(previous,current,following):
     return (b*v_left+a*v_right)/(a+b),2*(v_right-v_left)/(a+b)
 
 
-def dynamics_rows(policy,demo,dt=.1,speeds=(1.,)*6,dynamic_limits=(10.,)*6,expected_split=None,accelerations=None):
+def dynamics_rows(policy,demo,dt=.1,speeds=(1.,)*6,dynamic_limits=(10.,)*6,expected_split=None,accelerations=None,braking=False):
     if len(dynamic_limits)!=6 or not all(math.isfinite(x) and x>0 for x in dynamic_limits):
         raise ValueError("Supply six finite positive dynamic torque limits")
-    samples = rollout_rows(policy,demo,dt,speeds,expected_split=expected_split,accelerations=accelerations)
+    samples = rollout_rows(policy,demo,dt,speeds,expected_split=expected_split,accelerations=accelerations,braking=braking)
     reference = build_arm()
     for run,group in groupby(samples,key=lambda r:r["run_id"]):
         rows = list(group)
@@ -42,6 +42,8 @@ def dynamics_rows(policy,demo,dt=.1,speeds=(1.,)*6,dynamic_limits=(10.,)*6,expec
                           static_limits_nm=row["torque_limits_nm"],dynamic_limits_nm=list(dynamic_limits),
                           qd_rad_s=None,qdd_rad_s2=None,dynamic_torque_nm=None,dynamic_headroom_nm=None,
                           dynamic_passes=None,status="endpoint_unassessed")
+            if braking:
+                record["velocity_strategy"] = "stopping_distance"
             if accelerations is not None:
                 record.update(acceleration_limits_rad_s2=list(accelerations),
                               termination_reason=row["termination_reason"],
@@ -84,13 +86,14 @@ def main():
     parser.add_argument("demo")
     parser.add_argument("--dt-s",type=float,default=.1)
     parser.add_argument("--joint-speeds-rad-s",type=float,nargs=6,default=[1.]*6)
+    parser.add_argument("--braking",action="store_true")
     parser.add_argument("--joint-accelerations-rad-s2",type=float,nargs=6)
     parser.add_argument("--dynamic-limits-nm",type=float,nargs=6,default=[10.]*6)
     parser.add_argument("--expect-split",choices=["development","held_out","negative_control"])
     parser.add_argument("--summary",action="store_true")
     args = parser.parse_args()
     try:
-        rows = dynamics_rows(args.policy,args.demo,args.dt_s,args.joint_speeds_rad_s,args.dynamic_limits_nm,args.expect_split,args.joint_accelerations_rad_s2)
+        rows = dynamics_rows(args.policy,args.demo,args.dt_s,args.joint_speeds_rad_s,args.dynamic_limits_nm,args.expect_split,args.joint_accelerations_rad_s2,args.braking)
         for row in summaries(rows) if args.summary else rows:
             print(json.dumps(row,allow_nan=False,sort_keys=True))
     except (OSError,ValueError) as exc:

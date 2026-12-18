@@ -32,7 +32,20 @@ def _schedule(samples,dt):
             now = following
 
 
-def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expected_split=None,accelerations=None):
+def _braking_velocity(distance,velocity,h,accelerations,speeds):
+    """Reserve stopping distance beyond this update for each frozen joint target."""
+    direction = np.sign(distance)
+    a = np.asarray(accelerations)
+    # h*(v0+v1)/2 + v1^2/(2*a) <= distance, in the target direction.
+    remaining = np.maximum(0.,np.abs(distance)-h*direction*velocity/2)
+    half = a*h/2
+    speed = 2*a*remaining/(np.sqrt(half**2+2*a*remaining)+half)
+    return direction*np.minimum(speed,speeds)
+
+
+def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expected_split=None,accelerations=None,braking=False):
+    if braking and accelerations is None:
+        raise ValueError("Braking requires explicit acceleration limits")
     if not math.isfinite(dt) or dt<=0:
         raise ValueError("dt must be finite and positive")
     for values in ((speeds,limits) if accelerations is None else (speeds,limits,accelerations)):
@@ -51,6 +64,8 @@ def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expe
         run_id = _digest(["kinematic.v1",policy["content_sha256"],demo["content_sha256"],design,dt,list(speeds),list(limits)])
         if accelerations is not None:
             run_id = _digest(["constant_acceleration.v1",run_id,list(accelerations)])
+        if braking:
+            run_id = _digest(["stopping_distance.v1",run_id])
         velocity = np.zeros(6)
         q = np.array(SEED)
         all_limits_pass = True
@@ -66,6 +81,8 @@ def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expe
             if accelerations is not None:
                 motion_fields = dict(acceleration_limits_rad_s2=list(accelerations),qd_before_rad_s=velocity.tolist(),
                                      qd_rad_s=velocity.tolist(),interval_qdd_rad_s2=None,acceleration_clipped=False)
+            if braking:
+                motion_fields["velocity_strategy"] = "stopping_distance"
             if h:
                 ik = solve_position(arm,command,q,.005,limits,100,2700.)
                 status = ik["position_status"]
@@ -74,6 +91,8 @@ def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expe
                 clipped = bool(np.any(motion!=requested))
                 if accelerations is not None:
                     desired = motion/h
+                    if braking:
+                        desired = _braking_velocity(requested,velocity,h,accelerations,speeds)
                     new_velocity = np.clip(desired,velocity-np.asarray(accelerations)*h,velocity+np.asarray(accelerations)*h)
                     acc = (new_velocity-velocity)/h
                     motion = (velocity+new_velocity)*h/2
@@ -120,13 +139,14 @@ def main():
     parser.add_argument("demo")
     parser.add_argument("--dt-s",type=float,default=.1)
     parser.add_argument("--joint-speeds-rad-s",type=float,nargs=6,default=[1.]*6)
+    parser.add_argument("--braking",action="store_true")
     parser.add_argument("--joint-accelerations-rad-s2",type=float,nargs=6)
     parser.add_argument("--holding-limits-nm",type=float,nargs=6,default=[10.]*6)
     parser.add_argument("--expect-split",choices=["development","held_out","negative_control"])
     parser.add_argument("--terminal-only",action="store_true")
     args = parser.parse_args()
     try:
-        for row in rollout_rows(args.policy,args.demo,args.dt_s,args.joint_speeds_rad_s,args.holding_limits_nm,args.expect_split,args.joint_accelerations_rad_s2):
+        for row in rollout_rows(args.policy,args.demo,args.dt_s,args.joint_speeds_rad_s,args.holding_limits_nm,args.expect_split,args.joint_accelerations_rad_s2,args.braking):
             if args.terminal_only and not row["terminal"]:
                 continue
             print(json.dumps(row,sort_keys=True,allow_nan=False))
