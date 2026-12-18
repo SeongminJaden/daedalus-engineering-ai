@@ -259,3 +259,5 @@ In the [eight development holds](embodiment.md#dwell-across-both-development-pat
 [The exact mass replay](embodiment.md#exact-payload-diagnostic) met both limits at all 97 hold samples. The same controller with the measured estimate missed all 97 position checks. This comparison isolates one intervention in the selected failure case. It supplies no estimate of generalization.
 
 [Refitting at hold onset](embodiment.md#causal-refit-at-hold-onset) restored dwell on the selected baseline failure using delayed encoder and torque history. The transfer was unchanged. The effect on previously successful holds remains untested.
+
+Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02), the second fit recovered one failed hold and retained three passes. Both half-step runs finished farther from the target. Report the continuous errors alongside dwell.

@@ -1286,3 +1286,16 @@ Correcting the 1.40 g underestimate was sufficient to recover dwell in this repl
 Run `python -m projects.manipulator.embodiment_fixture_hold_refit` to reproduce the [second estimate](embodiment-fixture-hold-refit-v1.json) on baseline row 02. At 2.000 s the controller used 49 delayed encoder states spanning 48 applied torque intervals from 1.489583 to 1.989583 s. The same quantized estimator yielded 0.549625 kg after the initial 0.548601 kg estimate. The controller and predictor retain their previous mass if the fit is unavailable.
 
 All archived transfer scores and the initial hold state matched exactly. The arm entered both limits at 2.250 s and confirmed dwell at 2.500 s with no observed exit or torque clipping. At 4 s the position error fell from 0.553 to 0.147 mm and the angular error from 4.364 to 1.160 mrad. This targeted rigid simulation used the known failure to select the case. The frozen development tally remains seven of eight.
+
+### Matched refits on row 02
+
+Run `python -m projects.manipulator.embodiment_fixture_refit_matrix` to reproduce the [four comparisons](embodiment-fixture-refit-matrix-v1.json). Each arm uses the same velocity quantization origin for the early fit and the update at hold onset. All four transfers and hold-entry states matched their single-update controls.
+
+| Arm | Origin (steps) | Original error at 4 s (mm) | Refit error at 4 s (mm) | Dwell confirmed after refit (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | 0 | 0.5533 | 0.1470 | 2.50 |
+| Baseline | 0.5 | 0.0885 | 0.1212 | 2.25 |
+| Candidate | 0 | 0.2388 | 0.0485 | 2.25 |
+| Candidate | 0.5 | 0.0352 | 0.2137 | 2.25 |
+
+The refit recovered one failure and retained three passes without clipping or observed exits. Final position error increased on both half-step runs. Dwell alone conceals this sensitivity. This exploratory comparison reuses the baseline zero-origin replay and leaves the original development score unchanged.

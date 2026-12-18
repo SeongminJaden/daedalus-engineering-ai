@@ -12152,3 +12152,11 @@ The closer layout gave a smaller validation error with exact markers. It was mor
 Run `python -m scripts.workcell_radial_checks` to reproduce the [signed residuals](workcell-radial-checks-v1.json) from the archived seventh-degree profile. The two checks lie at 0.25 and 0.95 of the reference radius. Each fit has five paired readings with zero, shared or opposing 5 µm offsets. Neither check enters the fit.
 
 Seven of 18 fits had at least one pair with both absolute residuals at most 5 µm. The source cleared all 40 commands in each of these seven fits. The corresponding WEB 400 geometry cleared only two to four. Even with exact calibration readings at the closer spacing, shared −5 µm noise produced residuals of 0.31 and 2.10 µm with only two clear export commands. This exploratory screen uses the noise magnitude as a reference. It cannot certify insertion clearance. The 90 pairs reuse 18 command sets.
+
+### Swapping registration markers
+
+Run `python -m scripts.workcell_marker_swap WEB_400.glb` with the original low-detail export. The [40 paired commands](workcell-marker-swap-v1.json) use the same 19.96 mm pin, collision layer, nominal targets and exact two-marker calibration at normalized radii 0.57735 and 0.62. Each command depends on two observed corner centers. Replace either observation or both with the corresponding export measurement. No target center is observed.
+
+All source commands cleared. Of 38 commands blocked with both export observations, 20 were blocked with only the first observation replaced, five with only the second, seven with either alone and six only with both. The two clear export commands each failed under one single replacement. The joint effect can therefore conceal or amplify a marker error. The endpoint order follows the archived diagonals and has no physical priority.
+
+These synthetic commands isolate registration effects against fixed collision geometry. They do not measure a physical jam or a change in the collision surface.

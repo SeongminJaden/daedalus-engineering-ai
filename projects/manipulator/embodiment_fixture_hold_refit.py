@@ -11,7 +11,9 @@ from .embodiment_fixture_slope_tracking import case
 from .embodiment_fixture_wrench import frozen
 
 
-def hold_fit(arm,rows):
+def hold_fit(arm,rows,*,velocity_phase=0.):
+    if velocity_phase not in (0.,.5):
+        raise ValueError("Expected zero or half-step velocity origin")
     fields={"start_s","end_s","q_rad","qd_rad_s","applied_nm"}
     if len(rows)!=49:
         raise ValueError("Expected 49 delayed encoder states")
@@ -23,7 +25,7 @@ def hold_fit(arm,rows):
             v=np.asarray(row[key])
             if v.shape!=(6,) or not np.isfinite(v).all() or (key=="applied_nm" and np.max(np.abs(v))>10):
                 raise ValueError("Invalid delayed encoders or applied torque")
-    fit=estimate(arm,quantized_history(rows,0.,0.),intervals=INTERVALS)
+    fit=estimate(arm,quantized_history(rows,0.,velocity_phase),intervals=INTERVALS)
     return dict(**fit,raw_history_sha256=history_digest(rows),update_index=192,update_s=2.)
 
 

@@ -894,3 +894,5 @@ The [hold matrix](embodiment-fixture-hold-matrix-v1.json) joins two new baseline
 The [exact payload diagnostic](embodiment-fixture-hold-oracle-v1.json) preserves both the observed fit and the mass supplied by the evaluator. Its inclusion flag is false. Keep the failed development sample in the policy denominator and exclude the intervention from policy inputs and training targets.
 
 The [hold refit](embodiment-fixture-hold-refit-v1.json) pairs a frozen control digest with two timestamped history digests. The second fit uses observations through tick 191 at controller tick 192. Preserve missing fits and keep this selected development replay outside policy scores.
+
+The [row 02 refit comparison](embodiment-fixture-refit-matrix-v1.json) contains three new continuations and one reused record identified by digest. Pair on role, task and velocity origin. Preserve continuous endpoint errors alongside the dwell transition to capture regressions within the passing set.

@@ -16120,3 +16120,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The second estimate](embodiment.md#causal-refit-at-hold-onset) recovered baseline row 02 without access to the simulated mass. Next apply the identical update to both designs on row 02 at zero and half-step velocity origins. Check for regressions on previously successful holds and preserve the original scores.
 
 [Two withheld radii](pai-2-compression.md#paired-residuals-at-withheld-radii) showed small residuals can coexist with large source/export clearance differences. Next isolate visual registration from collision geometry by checking which inputs differ between the two command sets. No new organizer email. Live replies and APP eligibility remain unverified. No login retry, debit, upload or cloud launch.
+
+### Matched refits and registration inputs — 2026-12-19 KST
+
+[Row 02](embodiment.md#matched-refits-on-row-02) reached dwell in all four exploratory refits. Both half-step endpoint errors increased. Next apply the same estimator unchanged to row 01 for both designs and origins. Retain all regressions and compare worst endpoint errors before proposing a policy change.
+
+[Marker swaps](pai-2-compression.md#swapping-registration-markers) isolated six commands that lost clearance only when both observations changed, with the collision layer fixed. Next decompose their command displacement into translation and rotation about the nominal marker midpoint. No new organizer email. Live reports and APP access remain unverified. No login retry, cloud launch, upload or debit.
