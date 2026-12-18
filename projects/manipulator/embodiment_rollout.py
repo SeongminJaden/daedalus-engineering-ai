@@ -32,10 +32,10 @@ def _schedule(samples,dt):
             now = following
 
 
-def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expected_split=None):
+def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expected_split=None,accelerations=None):
     if not math.isfinite(dt) or dt<=0:
         raise ValueError("dt must be finite and positive")
-    for values in (speeds,limits):
+    for values in ((speeds,limits) if accelerations is None else (speeds,limits,accelerations)):
         if len(values)!=6 or any(not math.isfinite(v) or v<=0 for v in values):
             raise ValueError("Supply six finite positive ratings")
     policy,_ = load_policy(policy_path)
@@ -49,6 +49,9 @@ def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expe
         arm = _changed_forearm_length(reference,delta)
         design = _digest(arm.model_dump(mode="json"))
         run_id = _digest(["kinematic.v1",policy["content_sha256"],demo["content_sha256"],design,dt,list(speeds),list(limits)])
+        if accelerations is not None:
+            run_id = _digest(["constant_acceleration.v1",run_id,list(accelerations)])
+        velocity = np.zeros(6)
         q = np.array(SEED)
         all_limits_pass = True
         all_goals_pass = True
@@ -58,21 +61,44 @@ def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expe
             command = observed+policy["gain"]*(goal-observed)
             status = "initial_sample"
             clipped = False
+            motion_fields = {}
+            segment_within = True
+            if accelerations is not None:
+                motion_fields = dict(acceleration_limits_rad_s2=list(accelerations),qd_before_rad_s=velocity.tolist(),
+                                     qd_rad_s=velocity.tolist(),interval_qdd_rad_s2=None,acceleration_clipped=False)
             if h:
                 ik = solve_position(arm,command,q,.005,limits,100,2700.)
                 status = ik["position_status"]
                 requested = np.asarray(ik["retarget_q_rad"])-q
                 motion = np.clip(requested,-np.asarray(speeds)*h,np.asarray(speeds)*h)
                 clipped = bool(np.any(motion!=requested))
+                if accelerations is not None:
+                    desired = motion/h
+                    new_velocity = np.clip(desired,velocity-np.asarray(accelerations)*h,velocity+np.asarray(accelerations)*h)
+                    acc = (new_velocity-velocity)/h
+                    motion = (velocity+new_velocity)*h/2
+                    # Constant acceleration can reverse direction inside a step.
+                    for j,joint in enumerate(arm.actuated_joints()):
+                        if velocity[j]*new_velocity[j]<0:
+                            turn = q[j]-velocity[j]**2/(2*acc[j])
+                            segment_within &= joint.lower_limit<=turn<=joint.upper_limit
+                    motion_fields.update(qd_rad_s=new_velocity.tolist(),interval_qdd_rad_s2=acc.tolist(),
+                                         acceleration_clipped=bool(np.any(new_velocity!=desired)))
+                    velocity = new_velocity
                 q = q+motion
             actual = forward_kinematics(arm,q).tool_position()
             torque = joint_torques(arm,q,2700.)
             within = bool(arm.within_limits(q,tol=0.))
             torque_ok = bool(np.all(np.abs(torque)<=limits))
-            all_limits_pass &= within and torque_ok
+            if accelerations is not None:
+                motion_fields["interval_joint_limits_pass"] = bool(segment_within and within)
+            all_limits_pass &= bool(segment_within and within and torque_ok)
             error = math.dist(actual,goal)
             all_goals_pass &= error<=.005
-            terminal = i==len(schedule)-1
+            stop = accelerations is not None and not (segment_within and within)
+            terminal = i==len(schedule)-1 or stop
+            if accelerations is not None:
+                motion_fields["termination_reason"] = "joint_limit" if stop else "completed" if terminal else None
             yield dict(schema="daedalus.kinematic_rollout.v1",run_id=run_id,row_id=_digest([run_id,i]),
                        policy_sha256=policy["content_sha256"],demo_sha256=demo["content_sha256"],design_sha256=design,
                        trajectory_group_id=group,pair_id=_digest([group,dt,i]),joint_names=[j.name for j in arm.actuated_joints()],
@@ -83,7 +109,9 @@ def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expe
                        target_m=goal.tolist(),command_m=command.tolist(),command_status=status,speed_clipped=clipped,
                        tool_after_m=actual.tolist(),goal_error_m=error,position_tolerance_m=.005,
                        within_joint_limits=within,static_holding_torque_nm=torque.tolist(),torque_passes=torque_ok,
-                       terminal=terminal,terminal_success=(all_limits_pass and error<=.005) if terminal else None)
+                       terminal=terminal,terminal_success=(all_limits_pass and error<=.005) if terminal else None,**motion_fields)
+            if stop:
+                break
 
 
 def main():
@@ -92,12 +120,13 @@ def main():
     parser.add_argument("demo")
     parser.add_argument("--dt-s",type=float,default=.1)
     parser.add_argument("--joint-speeds-rad-s",type=float,nargs=6,default=[1.]*6)
+    parser.add_argument("--joint-accelerations-rad-s2",type=float,nargs=6)
     parser.add_argument("--holding-limits-nm",type=float,nargs=6,default=[10.]*6)
     parser.add_argument("--expect-split",choices=["development","held_out","negative_control"])
     parser.add_argument("--terminal-only",action="store_true")
     args = parser.parse_args()
     try:
-        for row in rollout_rows(args.policy,args.demo,args.dt_s,args.joint_speeds_rad_s,args.holding_limits_nm,args.expect_split):
+        for row in rollout_rows(args.policy,args.demo,args.dt_s,args.joint_speeds_rad_s,args.holding_limits_nm,args.expect_split,args.joint_accelerations_rad_s2):
             if args.terminal_only and not row["terminal"]:
                 continue
             print(json.dumps(row,sort_keys=True,allow_nan=False))

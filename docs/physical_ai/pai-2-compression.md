@@ -4914,6 +4914,17 @@ At the same 176 azimuths, 126 of 352 near-edge rays first hit another object in 
 
 Run `python -m scripts.check_workcell_barrel_occlusion` for the public assembly. Add `--decoded artifacts/beta/complex-workcell-001/decoded.glb` for the archived export. The [paired hits](workcell-web-400-barrel-occlusion.json) follow the [held-out ray order](workcell-web-400-barrel-holdout.json). Each entry gives node identity and signed depth in µm relative to the source probe, positive toward the camera. The observed switches follow the same contour loss as the original four views.
 
+### Interlocked chain source control
+
+A review of thirteen WEB issue titles found reports on missing pin spans, object selection and hinge placement. The new question is whether linked closed shells survive export individually. The [synthetic GLB](interlocked-chain-001.glb) has twelve alternating circular links at 25.6 mm pitch, each with 15 mm major radius and 2 mm tube radius. Adjacent ideal centre circles cross the spanning disk of their neighbour once. The nominal axial gap between facing inner surfaces is 0.4 mm.
+
+```sh
+python -m scripts.prepare_interlocked_chain docs/physical_ai/interlocked-chain-001.glb
+python -m pytest -q tests/test_interlocked_chain.py
+```
+
+The [source inventory](interlocked-chain-001.json) records twelve closed, consistently wound shells with Euler characteristic zero. The checker merges only identical coordinates and splits along connected faces without hole repair. Removing one triangle locally makes exactly one shell fail closure. This screen cannot establish pairwise linking or exclude intersections. Check those independently before a WEB run. No service output exists for this case.
+
 ### Common-ray depth and retest protocol
 
 At the finest grid, 62,229 of 166,410 rays intersected the source and both exported bushings. Among these same rays, absolute depth error exceeded 100 µm at 61,448 workcell hits and 9,933 isolated hits. At 250° no ray hit all three surfaces, so both depth summaries are undefined there. This separate coverage failure would disappear in a depth-only score.

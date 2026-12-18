@@ -41,3 +41,14 @@ def test_update_period_changes_the_sampled_screen():
     for a,b in zip(coarse,fine,strict=True):
         assert a["source_run_id"]!=b["source_run_id"]
         assert a["peak_row"]["design_sha256"]==b["peak_row"]["design_sha256"]
+
+
+def test_matched_acceleration_summary_preserves_tracking_failures():
+    from projects.manipulator.embodiment_dynamics import summaries
+    runs = list(summaries(dynamics_rows(*ARGS,speeds=(4.,)*6,accelerations=(8.,)*6)))
+    assert len(runs)==3
+    for row in runs:
+        assert row["acceleration_limits_rad_s2"]==[8.]*6
+        assert row["termination_reason"]=="completed" and row["terminal_time_s"]==2.4
+        assert not row["terminal_kinematic_success"] and row["terminal_error_m"]>.005
+        assert row["dynamic_max_nm"]<5 and row["assessed"]==23

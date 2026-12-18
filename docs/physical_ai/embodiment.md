@@ -167,3 +167,17 @@ done
 The [nine summaries](embodiment-dynamics-v1.jsonl) retain the state of maximum demand. Omit `--summary` for every state. The estimator fits a quadratic through three consecutive speed-limited joint positions and evaluates its derivatives at the middle time. Rigid-link inverse dynamics includes inertia, Coriolis and gravity terms. The two endpoints lack centred estimates and remain unassessed.
 
 Changing the period changes both the controller trajectory and the derivative estimates. The controller can switch joint speed abruptly. These observations cannot establish a continuous peak or a preferred control frequency. The model omits payload, motor inertia, friction and contact. A follow-up should bound acceleration and compare the results at matched update periods.
+
+## Acceleration and tracking
+
+We repeated the nine speed-limited runs with the same references and a per-joint acceleration cap of 8 rad/s². The arm starts at rest. Each update converts the speed-limited displacement to a desired velocity, limits the change in velocity, and integrates the mean of the two endpoint velocities. A reversal within an interval triggers an additional joint travel check. With velocity carried across steps, an excluded target requests braking and the arm can continue moving.
+
+| Update period | Short arm | Reference | Long arm |
+|---|---:|---:|---:|
+| 100 ms | 131.176 / 3.456 | 92.610 / 3.779 | 68.793 / 4.100 |
+| 50 ms | 85.334 / 3.053 | 186.958 / 4.396 | 173.378 / 4.502 |
+| 25 ms | 7.019 / 3.439 | 243.183 / 4.381 | 195.600 / 4.651 |
+
+Each cell gives terminal error in mm and maximum sampled absolute torque in N·m. All [nine acceleration-limited runs](embodiment-acceleration-v1.jsonl) reached 2.4 s and missed the 5 mm terminal tolerance. All stayed below 10 N·m at assessed samples. The speed-only comparison passed the terminal test nine times and exceeded the torque threshold five times. This control changes the integration rule as well as limiting acceleration. It cannot isolate the effect of the cap alone.
+
+Add `--joint-accelerations-rad-s2 8 8 8 8 8 8` to the preceding dynamics command. The torque comparison uses the same centred estimator for both conditions. The rollout also records exact interval acceleration under the piecewise constant model. Centred estimates can smooth abrupt changes between intervals.

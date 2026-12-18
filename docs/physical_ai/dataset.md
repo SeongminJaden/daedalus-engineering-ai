@@ -26,6 +26,8 @@ The [return fixture](embodiment-return-v1.json) extends `bench-transfer-001` and
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.
 
+The [acceleration comparison](embodiment-acceleration-v1.jsonl) adds per-joint acceleration bounds, termination time and reason. Pair speed-only and acceleration-limited rows by design, demonstration, policy, update period, speed limits and step. The run IDs distinguish the integration rules. Keep early joint-limit stops as failures.
+
 ## Existing capability and required extensions
 
 The current `generate_dataset` pipeline performs parameter generation, B-rep construction, STEP round-trip checks, optional solver labelling and PartRecord/JSONL export. Setting `labelled=False` produces geometry without physics labels. This is a CAD dataset foundation; it does not generate robot learning episodes with camera observations, actions and rewards.

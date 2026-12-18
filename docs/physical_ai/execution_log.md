@@ -15562,3 +15562,11 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 issues remained New w
 [Common-ray depth](pai-2-compression.md#common-ray-depth-and-retest-protocol) exceeded 100 µm error at 61,448 workcell and 9,933 isolated hits out of 62,229 shared samples. The 250° patch had no shared depth. The contour study is closed pending a relevant revision. Next, audit prior reports and outstanding complex assembly cases for a distinct connectivity or joint-motion mechanism before considering a new WEB run.
 
 WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 19 through 415 with 243 credits. No new service run, report or credit use. The embodiment and hinge suites passed 238 tests. Both output files reproduced byte for byte and the site build check passed.
+
+### Acceleration-limited returns and interlocked rings
+
+2026-12-18 KST. [Acceleration-limited replay](embodiment.md#acceleration-and-tracking) kept all nine sampled torque maxima below 10 N·m, but none reached the terminal tolerance. The integration rule changed with the cap. Next, hold the integration rule fixed and compare an explicit braking strategy against the velocity request baseline, preserving tracking and load failures.
+
+The 13 WEB issue titles cover hinge offsets and lost roller spans. Job 407 also lost an animation clip, with no confirmed retention guarantee. A new [offline chain](pai-2-compression.md#interlocked-chain-source-control) tests the topology of twelve interlocked rings. Next, verify adjacent linking and nonintersection with independent controls before considering a quote.
+
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 issues remained New without replies. Jobs remained at 19 through 415 with 243 credits. No new service run, report or credit use. The embodiment and chain suites passed 35 tests. Both dynamics conditions reproduced byte for byte and the site build check passed.

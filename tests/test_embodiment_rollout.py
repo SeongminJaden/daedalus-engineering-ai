@@ -43,3 +43,23 @@ def test_default_terminal_negative_and_budget():
         next(rollout_rows(ARGS[0],DATA/"embodiment-demo-v1.json"))
     with pytest.raises(ValueError,match="2000"):
         list(rollout_rows(*ARGS,dt=1e-6))
+
+
+def test_acceleration_integration_and_paired_speed_only_control():
+    options = dict(dt=.3,speeds=(4.,)*6)
+    baseline = list(rollout_rows(*ARGS,**options))
+    limited = list(rollout_rows(*ARGS,**options,accelerations=(8.,)*6))
+    assert [r["pair_id"] for r in baseline]==[r["pair_id"] for r in limited]
+    assert {r["run_id"] for r in baseline}.isdisjoint(r["run_id"] for r in limited)
+    assert any(r["acceleration_clipped"] for r in limited)
+    for row in limited:
+        h = row["elapsed_step_s"]
+        if not h:
+            assert row["qd_rad_s"]==[0]*6
+            continue
+        before = np.array(row["qd_before_rad_s"])
+        after = np.array(row["qd_rad_s"])
+        assert max(abs(after))<=4.+1e-12
+        assert max(abs(after-before))<=8*h+1e-12
+        assert row["q_rad"]==pytest.approx(np.array(row["q_before_rad"])+(after+before)*h/2)
+        assert row["interval_joint_limits_pass"]

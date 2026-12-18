@@ -1,0 +1,138 @@
+{
+  "sha256": "c2ac25ac5caf907f586ac55e5b1e5555a5f62c22ed01333b5968e2d2e95f878f",
+  "faces": 73728,
+  "shells": [
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        25.6,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        51.2,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        76.8,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        102.4,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        128.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        153.6,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        179.2,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        204.8,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        230.4,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        256.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "faces": 6144,
+      "closed": true,
+      "oriented": true,
+      "euler": 0,
+      "center_mm": [
+        281.6,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
