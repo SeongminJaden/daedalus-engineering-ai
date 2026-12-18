@@ -16042,3 +16042,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [Inverse dynamics](embodiment.md#torque-at-interpolation-knots) gave at least 5.3739 N·m of sampled margin. Next compare both compensated references in closed-loop rigid simulation with the existing controller and matched development payload. Score the original task, preserve the observation schedule, and distinguish rigid tracking from predicted bending. Keep reserved results fixed.
 
 [Independent pivot bounds](pai-2-compression.md#independent-pivot-accuracy) left 12 archived WEB commands blocked even at zero pivot error. The offline source control tolerated 15 µm. Next test a two-marker pose estimate with bounded observation error against the angular requirement. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.
+
+### Rigid transfer and marker pairs — 2026-12-19 KST
+
+[Candidate row 01](embodiment.md#closed-loop-transfer-with-a-heavier-payload) gave 18.996 and 19.007 mm position RMS with a hidden 0.55 kg plant and a 0.50 kg command model. Next rerun both references with a matched 0.50 kg plant as a diagnostic control. Keep commands, controller, observation schedule and original task fixed. Preserve reserved outcomes.
+
+[Two-marker registration](pai-2-compression.md#two-markers-on-a-tray-diagonal) cleared three of 56 combinations on archived WEB geometry and all 56 on the offline source control. Next compare the two predicted positions when both diagonals are visible and test whether their disagreement flags interference without consulting collision geometry. No new organizer email. Live replies and APP access remain unverified. No login retry, upload, debit or cloud launch.

@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "at_2s": {
+        "angle_rad": 0.20033478685922101,
+        "position_base_m": [
+          -0.0016131157471430124,
+          -0.020991125525140875,
+          -0.0019915016417470927
+        ],
+        "position_norm_m": 0.021146999125525655,
+        "rotation_vector_base_rad": [
+          0.13886107386015026,
+          -0.009773270342516913,
+          -0.1440698170303117
+        ],
+        "tick": 96,
+        "time_s": 2.0
+      },
+      "clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "mode": "finite_difference",
+      "peak_requested_nm": [
+        0.024462176744799658,
+        4.541442733836158,
+        2.46497645741324,
+        0.3646811291699266,
+        1.2799580818982597,
+        0.03739153543690883
+      ],
+      "rigid_command_tracking_rms_m": 0.018996289486204725,
+      "status": "completed",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+      "transfer_orientation_rms_rad": 0.14092847403797934,
+      "transfer_position_rms_m": 0.01899556112360754,
+      "transfer_samples": 97,
+      "updates": 192
+    },
+    {
+      "at_2s": {
+        "angle_rad": 0.2002588224637293,
+        "position_base_m": [
+          -0.0016096461189220035,
+          -0.02097592679679644,
+          -0.0019846816888060143
+        ],
+        "position_norm_m": 0.02113100629450963,
+        "rotation_vector_base_rad": [
+          0.13872452849594824,
+          -0.009673018985216204,
+          -0.14410251167779117
+        ],
+        "tick": 96,
+        "time_s": 2.0
+      },
+      "clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "mode": "task_jacobian",
+      "peak_requested_nm": [
+        0.019559845308112236,
+        4.538557014191815,
+        2.4616386497565315,
+        0.36482980685277294,
+        1.2798572537643729,
+        0.03737888008583864
+      ],
+      "rigid_command_tracking_rms_m": 0.019008328195849803,
+      "status": "completed",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+      "transfer_orientation_rms_rad": 0.14082441038215762,
+      "transfer_position_rms_m": 0.019007088969329466,
+      "transfer_samples": 97,
+      "updates": 192
+    }
+  ],
+  "command_model_payload_kg": 0.5,
+  "control_hz": 96,
+  "controller_predictor_payload_kg": 0.5,
+  "delay_updates": 1,
+  "feedforward_sha256": "84738de084342ed9751acbfe10230ec163d4aff4b9e380c3f201c9816d472266",
+  "physical_plant_payload_kg": 0.55,
+  "plant_rk4_hz": 192,
+  "predictor_rk4_hz": 96,
+  "role": "candidate",
+  "schema": "daedalus.fixture_slope_tracking.v1",
+  "scope": "One preselected matched transfer lasting two seconds. Original Cartesian targets scored on rigid FK. Static bending enters only the frozen known-nominal-mass commands. Actual plant is rigid. No hold, estimator update, contact or elastic tracking measurement.",
+  "score_hz": 48,
+  "split": "development",
+  "task_id": "panel_rows-01",
+  "torque_sha256": "dd39e45549e606a0a384bd16943ff75ed35ac3c5beeeac5677360668a202a2a8"
+}

@@ -265,3 +265,5 @@ Use `python -m scripts.workcell_tray_motion docs/physical_ai/complex-workcell-00
 Run `python -m scripts.workcell_hybrid docs/physical_ai/complex-workcell-001.glb --candidate` to check the shared translation assumption offline. On source geometry the local rigid estimate clears all 36 commands even under independent tray displacement. Both shared translation estimates fail all 36 under ±30 µm drift. This failure alone cannot identify an APP regression.
 
 Use `python -m scripts.workcell_pivot docs/physical_ai/complex-workcell-001.glb --candidate` for the independent pivot control. The source minimum gap is 16.95 µm. All 36 commands tolerate a 15 µm planar pivot uncertainty under the source rotation estimates. This calculation does not measure sensor accuracy or APP behaviour.
+
+Run `python -m scripts.workcell_marker_pair docs/physical_ai/complex-workcell-001.glb --candidate` to check both tray diagonals offline. The source control excludes each target from its own marker pair and clears all 56 combinations. Report marker error and signed clearance separately for future authorized exports.

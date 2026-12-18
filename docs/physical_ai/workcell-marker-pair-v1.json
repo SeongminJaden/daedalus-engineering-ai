@@ -1,0 +1,1075 @@
+{
+  "schema": "daedalus.workcell_marker_pair.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "cases": [
+    {
+      "target": "bushing-0-0",
+      "markers": [
+        "bushing-0-2",
+        "bushing-0-6"
+      ],
+      "available_um": 16.966249854860962,
+      "sufficient_error_um": 11.996950312661959,
+      "source": {
+        "marker_error_um": 0.012125297561013137,
+        "gap_um": 16.967315369077753,
+        "bound_um": 0.017147760258594203
+      },
+      "visual": {
+        "marker_error_um": 39.5510970560461,
+        "gap_um": -1.9644804236142177,
+        "bound_um": 55.93369842140837
+      }
+    },
+    {
+      "target": "bushing-0-1",
+      "markers": [
+        "bushing-0-0",
+        "bushing-0-8"
+      ],
+      "available_um": 16.96615712926293,
+      "sufficient_error_um": 13.852809552679785,
+      "source": {
+        "marker_error_um": 0.011843549107615928,
+        "gap_um": 16.96567224099797,
+        "bound_um": 0.014505325739145519
+      },
+      "visual": {
+        "marker_error_um": 43.82044161894061,
+        "gap_um": -10.863563152042206,
+        "bound_um": 53.66886050201319
+      }
+    },
+    {
+      "target": "bushing-0-1",
+      "markers": [
+        "bushing-0-2",
+        "bushing-0-6"
+      ],
+      "available_um": 16.96615712926293,
+      "sufficient_error_um": 13.852809552679785,
+      "source": {
+        "marker_error_um": 0.012125297561013137,
+        "gap_um": 16.9650108578015,
+        "bound_um": 0.014850395705579727
+      },
+      "visual": {
+        "marker_error_um": 39.5510970560461,
+        "gap_um": -1.8493085718121471,
+        "bound_um": 48.440002632759644
+      }
+    },
+    {
+      "target": "bushing-0-2",
+      "markers": [
+        "bushing-0-0",
+        "bushing-0-8"
+      ],
+      "available_um": 16.965831267616235,
+      "sufficient_error_um": 11.996654326782963,
+      "source": {
+        "marker_error_um": 0.011843549107615928,
+        "gap_um": 16.96723705764229,
+        "bound_um": 0.016749307774622225
+      },
+      "visual": {
+        "marker_error_um": 43.82044161894061,
+        "gap_um": -12.334820884779552,
+        "bound_um": 61.97146360560996
+      }
+    },
+    {
+      "target": "bushing-0-3",
+      "markers": [
+        "bushing-0-0",
+        "bushing-0-8"
+      ],
+      "available_um": 16.964455496922685,
+      "sufficient_error_um": 13.851419622795078,
+      "source": {
+        "marker_error_um": 0.011843549107615928,
+        "gap_um": 16.955133191703247,
+        "bound_um": 0.014505326318108577
+      },
+      "visual": {
+        "marker_error_um": 43.82044161894061,
+        "gap_um": -6.961041779792939,
+        "bound_um": 53.66886264414286
+      }
+    },
+    {
+      "target": "bushing-0-3",
+      "markers": [
+        "bushing-0-2",
+        "bushing-0-6"
+      ],
+      "available_um": 16.964455496922685,
+      "sufficient_error_um": 13.851419622795078,
+      "source": {
+        "marker_error_um": 0.012125297561013137,
+        "gap_um": 16.962527593571835,
+        "bound_um": 0.014850396298315851
+      },
+      "visual": {
+        "marker_error_um": 39.5510970560461,
+        "gap_um": 5.691435686119503,
+        "bound_um": 48.44000456618558
+      }
+    },
+    {
+      "target": "bushing-0-4",
+      "markers": [
+        "bushing-0-0",
+        "bushing-0-8"
+      ],
+      "available_um": 16.964332108529433,
+      "sufficient_error_um": 16.964332108514004,
+      "source": {
+        "marker_error_um": 0.011843549107615928,
+        "gap_um": 16.958650006764636,
+        "bound_um": 0.011843549107615934
+      },
+      "visual": {
+        "marker_error_um": 43.82044161894061,
+        "gap_um": -8.306583793998845,
+        "bound_um": 43.820441618940634
+      }
+    },
+    {
+      "target": "bushing-0-4",
+      "markers": [
+        "bushing-0-2",
+        "bushing-0-6"
+      ],
+      "available_um": 16.964332108529433,
+      "sufficient_error_um": 16.964332108514004,
+      "source": {
+        "marker_error_um": 0.012125297561013137,
+        "gap_um": 16.95865000724342,
+        "bound_um": 0.01212529756101314
+      },
+      "visual": {
+        "marker_error_um": 39.5510970560461,
+        "gap_um": 5.89801385157511,
+        "bound_um": 39.551097056046125
+      }
+    },
+    {
+      "target": "bushing-0-5",
+      "markers": [
+        "bushing-0-0",
+        "bushing-0-8"
+      ],
+      "available_um": 16.964155825003463,
+      "sufficient_error_um": 13.851174941702716,
+      "source": {
+        "marker_error_um": 0.011843549107615928,
+        "gap_um": 16.962528534465033,
+        "bound_um": 0.014505326318108577
+      },
+      "visual": {
+        "marker_error_um": 43.82044161894061,
+        "gap_um": -9.905644801194367,
+        "bound_um": 53.66886264414286
+      }
+    },
+    {
+      "target": "bushing-0-5",
+      "markers": [
+        "bushing-0-2",
+        "bushing-0-6"
+      ],
+      "available_um": 16.964155825003463,
+      "sufficient_error_um": 13.851174941702716,
+      "source": {
+        "marker_error_um": 0.012125297561013137,
+        "gap_um": 16.955134133243497,
+        "bound_um": 0.014850396298315851
+      },
+      "visual": {
+        "marker_error_um": 39.5510970560461,
+        "gap_um": -13.893668291270478,
+        "bound_um": 48.44000456618558
+      }
+    },
+    {
+      "target": "bushing-0-6",
+      "markers": [
+        "bushing-0-0",
+        "bushing-0-8"
+      ],
+      "available_um": 16.958909584472924,
+      "sufficient_error_um": 11.991759957699603,
+      "source": {
+        "marker_error_um": 0.011843549107615928,
+        "gap_um": 16.94913127849029,
+        "bound_um": 0.016749307774622225
+      },
+      "visual": {
+        "marker_error_um": 43.82044161894061,
+        "gap_um": -4.327060314118433,
+        "bound_um": 61.97146360560996
+      }
+    },
+    {
+      "target": "bushing-0-7",
+      "markers": [
+        "bushing-0-0",
+        "bushing-0-8"
+      ],
+      "available_um": 16.95878619592181,
+      "sufficient_error_um": 13.846791210693322,
+      "source": {
+        "marker_error_um": 0.011843549107615928,
+        "gap_um": 16.95264809355168,
+        "bound_um": 0.014505325739145519
+      },
+      "visual": {
+        "marker_error_um": 43.82044161894061,
+        "gap_um": -5.828728952396098,
+        "bound_um": 53.66886050201319
+      }
+    },
+    {
+      "target": "bushing-0-7",
+      "markers": [
+        "bushing-0-2",
+        "bushing-0-6"
+      ],
+      "available_um": 16.95878619592181,
+      "sufficient_error_um": 13.846791210693322,
+      "source": {
+        "marker_error_um": 0.012125297561013137,
+        "gap_um": 16.95330947803879,
+        "bound_um": 0.014850395705579727
+      },
+      "visual": {
+        "marker_error_um": 39.5510970560461,
+        "gap_um": -9.949843720578194,
+        "bound_um": 48.440002632759644
+      }
+    },
+    {
+      "target": "bushing-0-8",
+      "markers": [
+        "bushing-0-2",
+        "bushing-0-6"
+      ],
+      "available_um": 16.958609912553698,
+      "sufficient_error_um": 11.99154805765358,
+      "source": {
+        "marker_error_um": 0.012125297561013137,
+        "gap_um": 16.949132219359203,
+        "bound_um": 0.017147760258594203
+      },
+      "visual": {
+        "marker_error_um": 39.5510970560461,
+        "gap_um": -22.452575813285137,
+        "bound_um": 55.93369842140837
+      }
+    },
+    {
+      "target": "bushing-1-0",
+      "markers": [
+        "bushing-1-2",
+        "bushing-1-6"
+      ],
+      "available_um": 16.966039771972376,
+      "sufficient_error_um": 11.996801761626966,
+      "source": {
+        "marker_error_um": 0.016354867231636715,
+        "gap_um": 16.965883710506542,
+        "bound_um": 0.023129275049791998
+      },
+      "visual": {
+        "marker_error_um": 58.932054461721236,
+        "gap_um": -2.3458307631032267,
+        "bound_um": 83.34251252424257
+      }
+    },
+    {
+      "target": "bushing-1-1",
+      "markers": [
+        "bushing-1-0",
+        "bushing-1-8"
+      ],
+      "available_um": 16.966023184376496,
+      "sufficient_error_um": 13.85270003354061,
+      "source": {
+        "marker_error_um": 0.01186746742491025,
+        "gap_um": 16.965240193249702,
+        "bound_um": 0.014534619736147301
+      },
+      "visual": {
+        "marker_error_um": 56.99580712972751,
+        "gap_um": -3.086255866983217,
+        "bound_um": 69.80532281793639
+      }
+    },
+    {
+      "target": "bushing-1-1",
+      "markers": [
+        "bushing-1-2",
+        "bushing-1-6"
+      ],
+      "available_um": 16.966023184376496,
+      "sufficient_error_um": 13.85270003354061,
+      "source": {
+        "marker_error_um": 0.016354867231636715,
+        "gap_um": 16.965369872088548,
+        "bound_um": 0.020030539586571784
+      },
+      "visual": {
+        "marker_error_um": 58.932054461721236,
+        "gap_um": -7.705067687401035,
+        "bound_um": 72.17673188814337
+      }
+    },
+    {
+      "target": "bushing-1-2",
+      "markers": [
+        "bushing-1-0",
+        "bushing-1-8"
+      ],
+      "available_um": 16.964858734690516,
+      "sufficient_error_um": 11.995966642156894,
+      "source": {
+        "marker_error_um": 0.01186746742491025,
+        "gap_um": 16.966046977064803,
+        "bound_um": 0.016783133383329
+      },
+      "visual": {
+        "marker_error_um": 56.99580712972751,
+        "gap_um": -7.555618350692933,
+        "bound_um": 80.60424511118998
+      }
+    },
+    {
+      "target": "bushing-1-3",
+      "markers": [
+        "bushing-1-0",
+        "bushing-1-8"
+      ],
+      "available_um": 16.964248091116616,
+      "sufficient_error_um": 13.851250430246285,
+      "source": {
+        "marker_error_um": 0.01186746742491025,
+        "gap_um": 16.957950594058065,
+        "bound_um": 0.01453461999398388
+      },
+      "visual": {
+        "marker_error_um": 56.99580712972751,
+        "gap_um": -21.764541823315888,
+        "bound_um": 69.80532405624649
+      }
+    },
+    {
+      "target": "bushing-1-3",
+      "markers": [
+        "bushing-1-2",
+        "bushing-1-6"
+      ],
+      "available_um": 16.964248091116616,
+      "sufficient_error_um": 13.851250430246285,
+      "source": {
+        "marker_error_um": 0.016354867231636715,
+        "gap_um": 16.959002019879474,
+        "bound_um": 0.020030539941903115
+      },
+      "visual": {
+        "marker_error_um": 58.932054461721236,
+        "gap_um": -11.7586476927143,
+        "bound_um": 72.17673316852103
+      }
+    },
+    {
+      "target": "bushing-1-4",
+      "markers": [
+        "bushing-1-0",
+        "bushing-1-8"
+      ],
+      "available_um": 16.96423621586757,
+      "sufficient_error_um": 16.96423621585214,
+      "source": {
+        "marker_error_um": 0.01186746742491025,
+        "gap_um": 16.958488182356596,
+        "bound_um": 0.01186746742491026
+      },
+      "visual": {
+        "marker_error_um": 56.99580712972751,
+        "gap_um": -18.244601514285154,
+        "bound_um": 56.995807129727545
+      }
+    },
+    {
+      "target": "bushing-1-4",
+      "markers": [
+        "bushing-1-2",
+        "bushing-1-6"
+      ],
+      "available_um": 16.96423621586757,
+      "sufficient_error_um": 16.96423621585214,
+      "source": {
+        "marker_error_um": 0.016354867231636715,
+        "gap_um": 16.95848818146148,
+        "bound_um": 0.016354867231636726
+      },
+      "visual": {
+        "marker_error_um": 58.932054461721236,
+        "gap_um": -15.62094455323515,
+        "bound_um": 58.93205446172128
+      }
+    },
+    {
+      "target": "bushing-1-5",
+      "markers": [
+        "bushing-1-0",
+        "bushing-1-8"
+      ],
+      "available_um": 16.96340257313633,
+      "sufficient_error_um": 13.850560067712959,
+      "source": {
+        "marker_error_um": 0.01186746742491025,
+        "gap_um": 16.95916528645161,
+        "bound_um": 0.01453461999398388
+      },
+      "visual": {
+        "marker_error_um": 56.99580712972751,
+        "gap_um": -20.956664537941094,
+        "bound_um": 69.80532405624649
+      }
+    },
+    {
+      "target": "bushing-1-5",
+      "markers": [
+        "bushing-1-2",
+        "bushing-1-6"
+      ],
+      "available_um": 16.96340257313633,
+      "sufficient_error_um": 13.850560067712959,
+      "source": {
+        "marker_error_um": 0.016354867231636715,
+        "gap_um": 16.958113858836498,
+        "bound_um": 0.020030539941903115
+      },
+      "visual": {
+        "marker_error_um": 58.932054461721236,
+        "gap_um": -21.657753221044143,
+        "bound_um": 72.17673316852103
+      }
+    },
+    {
+      "target": "bushing-1-6",
+      "markers": [
+        "bushing-1-0",
+        "bushing-1-8"
+      ],
+      "available_um": 16.958702178507256,
+      "sufficient_error_um": 11.991613299534954,
+      "source": {
+        "marker_error_um": 0.01186746742491025,
+        "gap_um": 16.95246952142758,
+        "bound_um": 0.016783133383329
+      },
+      "visual": {
+        "marker_error_um": 56.99580712972751,
+        "gap_um": -35.92508363410747,
+        "bound_um": 80.60424511118998
+      }
+    },
+    {
+      "target": "bushing-1-7",
+      "markers": [
+        "bushing-1-0",
+        "bushing-1-8"
+      ],
+      "available_um": 16.958690303259942,
+      "sufficient_error_um": 13.846712761147803,
+      "source": {
+        "marker_error_um": 0.01186746742491025,
+        "gap_um": 16.953007109733047,
+        "bound_um": 0.014534619736147301
+      },
+      "visual": {
+        "marker_error_um": 56.99580712972751,
+        "gap_um": -33.4052550358694,
+        "bound_um": 69.80532281793639
+      }
+    },
+    {
+      "target": "bushing-1-7",
+      "markers": [
+        "bushing-1-2",
+        "bushing-1-6"
+      ],
+      "available_um": 16.958690303259942,
+      "sufficient_error_um": 13.846712761147803,
+      "source": {
+        "marker_error_um": 0.016354867231636715,
+        "gap_um": 16.952877429103967,
+        "bound_um": 0.020030539586571784
+      },
+      "visual": {
+        "marker_error_um": 58.932054461721236,
+        "gap_um": -24.37548123374912,
+        "bound_um": 72.17673188814337
+      }
+    },
+    {
+      "target": "bushing-1-8",
+      "markers": [
+        "bushing-1-2",
+        "bushing-1-6"
+      ],
+      "available_um": 16.957856660526975,
+      "sufficient_error_um": 11.991015428038033,
+      "source": {
+        "marker_error_um": 0.016354867231636715,
+        "gap_um": 16.952632786013456,
+        "bound_um": 0.023129275049791998
+      },
+      "visual": {
+        "marker_error_um": 58.932054461721236,
+        "gap_um": -29.293347486568713,
+        "bound_um": 83.34251252424257
+      }
+    },
+    {
+      "target": "bushing-2-0",
+      "markers": [
+        "bushing-2-2",
+        "bushing-2-6"
+      ],
+      "available_um": 16.96595899216072,
+      "sufficient_error_um": 11.99674464167441,
+      "source": {
+        "marker_error_um": 0.017591402182521136,
+        "gap_um": 16.96392053427212,
+        "bound_um": 0.024877999547681103
+      },
+      "visual": {
+        "marker_error_um": 73.9554871169421,
+        "gap_um": 11.507036377278803,
+        "bound_um": 104.58885654090179
+      }
+    },
+    {
+      "target": "bushing-2-1",
+      "markers": [
+        "bushing-2-0",
+        "bushing-2-8"
+      ],
+      "available_um": 16.965134088893496,
+      "sufficient_error_um": 13.85197445871287,
+      "source": {
+        "marker_error_um": 0.013032370139661235,
+        "gap_um": 16.964778765882897,
+        "bound_um": 0.01596132792433585
+      },
+      "visual": {
+        "marker_error_um": 28.38007110721204,
+        "gap_um": -9.340677239875333,
+        "bound_um": 34.75834542412487
+      }
+    },
+    {
+      "target": "bushing-2-1",
+      "markers": [
+        "bushing-2-2",
+        "bushing-2-6"
+      ],
+      "available_um": 16.965134088893496,
+      "sufficient_error_um": 13.85197445871287,
+      "source": {
+        "marker_error_um": 0.017591402182521136,
+        "gap_um": 16.961093833756102,
+        "bound_um": 0.021544978839236385
+      },
+      "visual": {
+        "marker_error_um": 73.9554871169421,
+        "gap_um": -12.71452186021177,
+        "bound_um": 90.57660245047566
+      }
+    },
+    {
+      "target": "bushing-2-2",
+      "markers": [
+        "bushing-2-0",
+        "bushing-2-8"
+      ],
+      "available_um": 16.963736253436736,
+      "sufficient_error_um": 11.99517292805132,
+      "source": {
+        "marker_error_um": 0.013032370139661235,
+        "gap_um": 16.96340791540983,
+        "bound_um": 0.018430554601375087
+      },
+      "visual": {
+        "marker_error_um": 28.38007110721204,
+        "gap_um": -9.225508207621678,
+        "bound_um": 40.135481667094446
+      }
+    },
+    {
+      "target": "bushing-2-3",
+      "markers": [
+        "bushing-2-0",
+        "bushing-2-8"
+      ],
+      "available_um": 16.964247264624962,
+      "sufficient_error_um": 13.85124938683786,
+      "source": {
+        "marker_error_um": 0.013032370139661235,
+        "gap_um": 16.952316781825363,
+        "bound_um": 0.01596132905691824
+      },
+      "visual": {
+        "marker_error_um": 28.38007110721204,
+        "gap_um": -9.713200598853236,
+        "bound_um": 34.758347890504275
+      }
+    },
+    {
+      "target": "bushing-2-3",
+      "markers": [
+        "bushing-2-2",
+        "bushing-2-6"
+      ],
+      "available_um": 16.964247264624962,
+      "sufficient_error_um": 13.85124938683786,
+      "source": {
+        "marker_error_um": 0.017591402182521136,
+        "gap_um": 16.964363317363564,
+        "bound_um": 0.021544980368022947
+      },
+      "visual": {
+        "marker_error_um": 73.9554871169421,
+        "gap_um": -6.2392008257274725,
+        "bound_um": 90.57660887760225
+      }
+    },
+    {
+      "target": "bushing-2-4",
+      "markers": [
+        "bushing-2-0",
+        "bushing-2-8"
+      ],
+      "available_um": 16.963599702331244,
+      "sufficient_error_um": 16.963599702315815,
+      "source": {
+        "marker_error_um": 0.013032370139661235,
+        "gap_um": 16.957219024794565,
+        "bound_um": 0.013032370139661383
+      },
+      "visual": {
+        "marker_error_um": 28.38007110721204,
+        "gap_um": -9.627766750964703,
+        "bound_um": 28.380071107212363
+      }
+    },
+    {
+      "target": "bushing-2-4",
+      "markers": [
+        "bushing-2-2",
+        "bushing-2-6"
+      ],
+      "available_um": 16.963599702331244,
+      "sufficient_error_um": 16.963599702315815,
+      "source": {
+        "marker_error_um": 0.017591402182521136,
+        "gap_um": 16.957219026007138,
+        "bound_um": 0.017591402182521334
+      },
+      "visual": {
+        "marker_error_um": 73.9554871169421,
+        "gap_um": -20.299474441902095,
+        "bound_um": 73.95548711694293
+      }
+    },
+    {
+      "target": "bushing-2-5",
+      "markers": [
+        "bushing-2-0",
+        "bushing-2-8"
+      ],
+      "available_um": 16.96221794809591,
+      "sufficient_error_um": 13.849592456905834,
+      "source": {
+        "marker_error_um": 0.013032370139661235,
+        "gap_um": 16.96405333228082,
+        "bound_um": 0.01596132905691824
+      },
+      "visual": {
+        "marker_error_um": 28.38007110721204,
+        "gap_um": -9.512597718639922,
+        "bound_um": 34.758347890504275
+      }
+    },
+    {
+      "target": "bushing-2-5",
+      "markers": [
+        "bushing-2-2",
+        "bushing-2-6"
+      ],
+      "available_um": 16.96221794809591,
+      "sufficient_error_um": 13.849592456905834,
+      "source": {
+        "marker_error_um": 0.017591402182521136,
+        "gap_um": 16.95200679422207,
+        "bound_um": 0.021544980368022947
+      },
+      "visual": {
+        "marker_error_um": 73.9554871169421,
+        "gap_um": -41.6804731002314,
+        "bound_um": 90.57660887760225
+      }
+    },
+    {
+      "target": "bushing-2-6",
+      "markers": [
+        "bushing-2-0",
+        "bushing-2-8"
+      ],
+      "available_um": 16.958701352175197,
+      "sufficient_error_um": 11.991612715229952,
+      "source": {
+        "marker_error_um": 0.013032370139661235,
+        "gap_um": 16.946027979152305,
+        "bound_um": 0.018430554601375087
+      },
+      "visual": {
+        "marker_error_um": 28.38007110721204,
+        "gap_um": -9.999888416968583,
+        "bound_um": 40.135481667094446
+      }
+    },
+    {
+      "target": "bushing-2-7",
+      "markers": [
+        "bushing-2-0",
+        "bushing-2-8"
+      ],
+      "available_um": 16.958053789721887,
+      "sufficient_error_um": 13.846193418446916,
+      "source": {
+        "marker_error_um": 0.013032370139661235,
+        "gap_um": 16.9497060173128,
+        "bound_um": 0.01596132792433585
+      },
+      "visual": {
+        "marker_error_um": 28.38007110721204,
+        "gap_um": -9.914454569185867,
+        "bound_um": 34.75834542412487
+      }
+    },
+    {
+      "target": "bushing-2-7",
+      "markers": [
+        "bushing-2-2",
+        "bushing-2-6"
+      ],
+      "available_um": 16.958053789721887,
+      "sufficient_error_um": 13.846193418446916,
+      "source": {
+        "marker_error_um": 0.017591402182521136,
+        "gap_um": 16.95241600299137,
+        "bound_um": 0.021544978839236385
+      },
+      "visual": {
+        "marker_error_um": 73.9554871169421,
+        "gap_um": -38.68114654331095,
+        "bound_um": 90.57660245047566
+      }
+    },
+    {
+      "target": "bushing-2-8",
+      "markers": [
+        "bushing-2-2",
+        "bushing-2-6"
+      ],
+      "available_um": 16.957109396358028,
+      "sufficient_error_um": 11.990487032477315,
+      "source": {
+        "marker_error_um": 0.017591402182521136,
+        "gap_um": 16.94571799022715,
+        "bound_um": 0.024877999547681103
+      },
+      "visual": {
+        "marker_error_um": 73.9554871169421,
+        "gap_um": -54.76792550713691,
+        "bound_um": 104.58885654090179
+      }
+    },
+    {
+      "target": "bushing-3-0",
+      "markers": [
+        "bushing-3-2",
+        "bushing-3-6"
+      ],
+      "available_um": 16.964466107946897,
+      "sufficient_error_um": 11.995689013124261,
+      "source": {
+        "marker_error_um": 0.011863329666883225,
+        "gap_um": 16.96517080450148,
+        "bound_um": 0.016777281709809362
+      },
+      "visual": {
+        "marker_error_um": 77.04888356917041,
+        "gap_um": -12.376031981994885,
+        "bound_um": 108.96358023464661
+      }
+    },
+    {
+      "target": "bushing-3-1",
+      "markers": [
+        "bushing-3-0",
+        "bushing-3-8"
+      ],
+      "available_um": 16.965640510194223,
+      "sufficient_error_um": 13.852387458506296,
+      "source": {
+        "marker_error_um": 0.016743756446508634,
+        "gap_um": 16.9655835267242,
+        "bound_um": 0.02050682983569133
+      },
+      "visual": {
+        "marker_error_um": 48.31713465345484,
+        "gap_um": -22.425782801592174,
+        "bound_um": 59.17616345452592
+      }
+    },
+    {
+      "target": "bushing-3-1",
+      "markers": [
+        "bushing-3-2",
+        "bushing-3-6"
+      ],
+      "available_um": 16.965640510194223,
+      "sufficient_error_um": 13.852387458506296,
+      "source": {
+        "marker_error_um": 0.011863329666883225,
+        "gap_um": 16.965583527714724,
+        "bound_um": 0.014529552167142927
+      },
+      "visual": {
+        "marker_error_um": 77.04888356917041,
+        "gap_um": -18.707920963792827,
+        "bound_um": 94.36522737960169
+      }
+    },
+    {
+      "target": "bushing-3-2",
+      "markers": [
+        "bushing-3-0",
+        "bushing-3-8"
+      ],
+      "available_um": 16.9660629946132,
+      "sufficient_error_um": 11.996818182513753,
+      "source": {
+        "marker_error_um": 0.016743756446508634,
+        "gap_um": 16.964899512174338,
+        "bound_um": 0.02367924745172449
+      },
+      "visual": {
+        "marker_error_um": 48.31713465345484,
+        "gap_um": -14.3790656692757,
+        "bound_um": 68.33074813927804
+      }
+    },
+    {
+      "target": "bushing-3-3",
+      "markers": [
+        "bushing-3-0",
+        "bushing-3-8"
+      ],
+      "available_um": 16.963178489879173,
+      "sufficient_error_um": 13.85037722735395,
+      "source": {
+        "marker_error_um": 0.016743756446508634,
+        "gap_um": 16.958353953010207,
+        "bound_um": 0.02050682983569133
+      },
+      "visual": {
+        "marker_error_um": 48.31713465345484,
+        "gap_um": -29.921101314549226,
+        "bound_um": 59.17616345452592
+      }
+    },
+    {
+      "target": "bushing-3-3",
+      "markers": [
+        "bushing-3-2",
+        "bushing-3-6"
+      ],
+      "available_um": 16.963178489879173,
+      "sufficient_error_um": 13.85037722735395,
+      "source": {
+        "marker_error_um": 0.011863329666883225,
+        "gap_um": 16.95835395378216,
+        "bound_um": 0.014529552167142927
+      },
+      "visual": {
+        "marker_error_um": 77.04888356917041,
+        "gap_um": -21.192349212660265,
+        "bound_um": 94.36522737960169
+      }
+    },
+    {
+      "target": "bushing-3-4",
+      "markers": [
+        "bushing-3-0",
+        "bushing-3-8"
+      ],
+      "available_um": 16.96401925934711,
+      "sufficient_error_um": 16.964019259331682,
+      "source": {
+        "marker_error_um": 0.016743756446508634,
+        "gap_um": 16.958766675808853,
+        "bound_um": 0.016743756446508634
+      },
+      "visual": {
+        "marker_error_um": 48.31713465345484,
+        "gap_um": -21.68202712351554,
+        "bound_um": 48.31713465345484
+      }
+    },
+    {
+      "target": "bushing-3-4",
+      "markers": [
+        "bushing-3-2",
+        "bushing-3-6"
+      ],
+      "available_um": 16.96401925934711,
+      "sufficient_error_um": 16.964019259331682,
+      "source": {
+        "marker_error_um": 0.011863329666883225,
+        "gap_um": 16.95876667679938,
+        "bound_um": 0.011863329666883225
+      },
+      "visual": {
+        "marker_error_um": 77.04888356917041,
+        "gap_um": -26.24577141208291,
+        "bound_um": 77.04888356917041
+      }
+    },
+    {
+      "target": "bushing-3-5",
+      "markers": [
+        "bushing-3-0",
+        "bushing-3-8"
+      ],
+      "available_um": 16.964264716467017,
+      "sufficient_error_um": 13.851264127648314,
+      "source": {
+        "marker_error_um": 0.016743756446508634,
+        "gap_um": 16.95808266125899,
+        "bound_um": 0.02050682983569133
+      },
+      "visual": {
+        "marker_error_um": 48.31713465345484,
+        "gap_um": -13.442984345395786,
+        "bound_um": 59.17616345452592
+      }
+    },
+    {
+      "target": "bushing-3-5",
+      "markers": [
+        "bushing-3-2",
+        "bushing-3-6"
+      ],
+      "available_um": 16.964264716467017,
+      "sufficient_error_um": 13.851264127648314,
+      "source": {
+        "marker_error_um": 0.011863329666883225,
+        "gap_um": 16.958082662249517,
+        "bound_um": 0.014529552167142927
+      },
+      "visual": {
+        "marker_error_um": 77.04888356917041,
+        "gap_um": -32.82250808912465,
+        "bound_um": 94.36522737960169
+      }
+    },
+    {
+      "target": "bushing-3-6",
+      "markers": [
+        "bushing-3-0",
+        "bushing-3-8"
+      ],
+      "available_um": 16.95763257742941,
+      "sufficient_error_um": 11.990856977360343,
+      "source": {
+        "marker_error_um": 0.016743756446508634,
+        "gap_um": 16.952808040560445,
+        "bound_um": 0.02367924745172449
+      },
+      "visual": {
+        "marker_error_um": 48.31713465345484,
+        "gap_um": -30.76111634484763,
+        "bound_um": 68.33074813927804
+      }
+    },
+    {
+      "target": "bushing-3-7",
+      "markers": [
+        "bushing-3-0",
+        "bushing-3-8"
+      ],
+      "available_um": 16.958473346897346,
+      "sufficient_error_um": 13.846535494199646,
+      "source": {
+        "marker_error_um": 0.016743756446508634,
+        "gap_um": 16.95322076320123,
+        "bound_um": 0.02050682983569133
+      },
+      "visual": {
+        "marker_error_um": 48.31713465345484,
+        "gap_um": -22.696982661421853,
+        "bound_um": 59.17616345452592
+      }
+    },
+    {
+      "target": "bushing-3-7",
+      "markers": [
+        "bushing-3-2",
+        "bushing-3-6"
+      ],
+      "available_um": 16.958473346897346,
+      "sufficient_error_um": 13.846535494199646,
+      "source": {
+        "marker_error_um": 0.011863329666883225,
+        "gap_um": 16.95322076419002,
+        "bound_um": 0.014529552167142927
+      },
+      "visual": {
+        "marker_error_um": 77.04888356917041,
+        "gap_um": -34.63944202740377,
+        "bound_um": 94.36522737960169
+      }
+    },
+    {
+      "target": "bushing-3-8",
+      "markers": [
+        "bushing-3-2",
+        "bushing-3-6"
+      ],
+      "available_um": 16.958718803859394,
+      "sufficient_error_um": 11.99162505543418,
+      "source": {
+        "marker_error_um": 0.011863329666883225,
+        "gap_um": 16.952536749641894,
+        "bound_um": 0.016777281709809362
+      },
+      "visual": {
+        "marker_error_um": 77.04888356917041,
+        "gap_um": -40.25914398560378,
+        "bound_um": 108.96358023464661
+      }
+    }
+  ],
+  "scope": "Opposite tray corners excluding the target. Two rigid observations without scale fitting. The sufficient per-marker bound assumes Euclidean errors around nominal sites and fixed collision geometry. Alternative diagonals on one target are dependent."
+}

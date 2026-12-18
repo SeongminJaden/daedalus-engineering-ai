@@ -868,3 +868,5 @@ The [curvature archive](embodiment-fixture-curvature-v1.json) retains local rota
 The [slope comparison](embodiment-fixture-slopes-v1.json) pairs finite-difference and Jacobian interpolation using the same compensated commands. Match each case to its feedforward archive by task, design and payload. Rank-deficient or inconsistent Jacobian solves retain the finite-difference control and leave the alternate replay unresolved.
 
 [Interpolation torque records](embodiment-fixture-slope-load-v1.json) pair both slope choices by design, task and payload. Peaks retain signed joint torque at maximum absolute demand. Each interior knot retains both output vectors and the outgoing minus incoming difference. The 176 knot comparisons span eight development cases, two methods and eleven interior knots.
+
+[Closed-loop slope records](embodiment-fixture-slope-tracking-v1.json) distinguish position RMS against the rigid interpolated command from position RMS against the original Cartesian path. Both include the initial state and every second controller update for 97 samples. Preserve the hidden plant mass separately from the nominal command and predictor mass.

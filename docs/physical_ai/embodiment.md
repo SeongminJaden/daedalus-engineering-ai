@@ -1142,3 +1142,14 @@ Run `python -m projects.manipulator.embodiment_fixture_slope_load` to reproduce 
 | Baseline | 5.3740 → 5.3768 | 0.021383 → 0.000378 |
 
 The shoulder had the smallest margin against the 10 N·m output limit. Jacobian rates reduced the largest torque jump by over 98% in both arms while changing minimum margin by less than 0.003 N·m. The 1,728 samples do not establish a continuous torque bound. Motor bandwidth, friction and transmission losses remain unmodeled.
+
+### Closed-loop transfer with a heavier payload
+
+Run `python -m projects.manipulator.embodiment_fixture_slope_tracking` to reproduce the [paired simulation](embodiment-fixture-slope-tracking-v1.json) on the candidate arm and the first development row. Both references, the controller and the predictor used 0.50 kg. Only the rigid plant used 0.55 kg. The 96 Hz controller received state observations one update late. The plant integrated at 192 Hz. Both two-second transfers completed without clipping or sampled joint travel violations.
+
+| Joint rates | Position RMS (mm) | Terminal position error (mm) | Orientation RMS (mrad) |
+| --- | ---: | ---: | ---: |
+| Centred differences | 18.996 | 21.147 | 140.928 |
+| Tool Jacobian | 19.007 | 21.131 | 140.824 |
+
+The Jacobian rates reduced interpolation error under prescribed motion. In this feedback experiment, position RMS against the original Cartesian targets increased by 0.01153 mm. Both errors were near 19 mm. A matched-mass control is needed to isolate the contribution of the payload mismatch. The plant excludes elastic deformation. This trial ends before payload estimation and hold evaluation.

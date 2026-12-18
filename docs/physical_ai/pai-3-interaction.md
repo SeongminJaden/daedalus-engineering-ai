@@ -233,3 +233,5 @@ The [target-frame comparison](embodiment.md#loaded-position-in-the-target-frame)
 [Task velocity interpolation](embodiment.md#joint-rates-from-the-tool-jacobian) reduced the peak sampled position error by about 90% for both designs. The comparison uses identical commanded knots. Continuous extrema cover the joint polynomials only. Neither interpolation method has been qualified in a closed-loop experiment on these corrected paths.
 
 [Loaded torque checks](embodiment.md#torque-at-interpolation-knots) passed for both interpolation methods on all eight development cases. The largest component discrepancy between torque jumps and the loaded inertia prediction was below 1.4 × 10⁻¹⁵ N·m. A stationary control independently checked payload gravity through the point Jacobian and rejected an artificially small torque limit.
+
+[Closed-loop transfer](embodiment.md#closed-loop-transfer-with-a-heavier-payload) gave slightly higher position RMS with Jacobian rates on the first candidate development row. The trial checks both interpolants against identical original targets. No terminal hold or reserved cases entered this comparison.

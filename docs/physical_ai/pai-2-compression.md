@@ -11995,3 +11995,15 @@ Entries count clear commands out of 36, pooling four independent tray moves. Acr
 | 15 | 36 | 5 |
 
 With a perfect pivot, orientation estimates from the export still leave 12 blocked commands. The minimum signed gap is −20.33 µm at 2-8. For a separate orientation sensor, a sufficient condition at each site is that the pivot error plus the rotational chord length be smaller than the nominal gap. With 5 µm pivot error, an absolute angular error below 0.1207 mrad suffices across the 36 nominal sites. This bound assumes the same collision geometry and excludes further positioning errors.
+
+### Two markers on a tray diagonal
+
+The [two-marker study](workcell-marker-pair-v1.json) uses opposite corner centres to infer translation and rotation without fitting scale. Exclude any pair containing the target. Four trays provide 56 admissible pair and target combinations across 36 distinct commands. Both diagonals can contribute to the same target.
+
+For endpoint errors bounded by ε, let m and d be the norms of their mean and half-difference. The parallelogram identity gives m² + d² ≤ ε². A baseline of length L limits angular error to arcsin(2d/L) when 2ε < L. At radius r from the midpoint, applying Cauchy–Schwarz to the translation and rotational chord gives the following sufficient bound on position error.
+
+```
+ε sqrt(1 + [2r / (L cos(0.5 arcsin(2ε/L)))]²)
+```
+
+With the fixed collision layer and 19.96 mm pin, 11.99 µm per marker suffices across all 56 combinations. The source cleared all 56. Job 400 cleared three, with a worst gap of −54.77 µm. None of the export pairs satisfied its sufficient bound. The three clear cases illustrate that exceeding a sufficient bound alone does not prove interference. This experiment treats flange centres as proxy markers and makes no claim about camera precision.

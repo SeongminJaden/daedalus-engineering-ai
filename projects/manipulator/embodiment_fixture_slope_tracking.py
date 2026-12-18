@@ -1,0 +1,128 @@
+"""Paired rigid-plant transfer on the first development panel and the frozen candidate."""
+import json
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+from scipy.interpolate import CubicHermiteSpline
+
+from core.assembly import forward_kinematics, geometric_jacobian
+from physics.dynamics.equations import inverse_dynamics, mass_matrix
+from .embodiment_fixture_load import load_spec
+from .embodiment_fixture_oracle import score_transfer
+from .embodiment_fixture_replay import inputs
+from .embodiment_fixture_slopes import FEEDFORWARD_SHA, task_twist
+from .embodiment_fixture_wrench import DENSITY, ROOT, frozen
+from .embodiment_forward import point_terms
+from .embodiment_path import waypoints
+from .embodiment_path_replay import rk4_step
+from .embodiment_predictor import predict
+
+TORQUE_SHA = "dd39e45549e606a0a384bd16943ff75ed35ac3c5beeeac5677360668a202a2a8"
+TASK = "panel_rows-01"
+ROLE = "candidate"
+
+
+def nominal_cell(cells, mass):
+    selected=[c for c in cells if (c["task_id"],c["role"],c["payload_kg"])==(TASK,ROLE,mass)]
+    if len(selected)!=1 or selected[0]["status"]!="evaluated":
+        raise ValueError("Expected one assessed nominal command case")
+    return selected[0]
+
+
+def simulate(arm,spline,spec):
+    ctrl=spec["controller"]
+    dt=1/ctrl["hz"]
+    substeps=ctrl["plant_rk4_hz"]//ctrl["hz"]
+    limits=np.array(spec["qualification"]["output_limits_nm"])
+    com=ctrl["known_payload_center_tool_m"]
+    def terms(q,v,mass):
+        inertia,gravity,bias=point_terms(arm,q,v,mass,com)
+        return (mass_matrix(arm,q,DENSITY)+inertia,
+                inverse_dynamics(arm,q,v,np.zeros(arm.dof),DENSITY)+gravity+bias)
+    def nominal(q,v):
+        return terms(q,v,ctrl["nominal_payload_kg"])
+
+    q=spline(0.)
+    v=np.zeros_like(q)
+    sensed=(q.copy(),v.copy())
+    last=None
+    trace=[]
+    peak=np.zeros_like(q)
+    clips=np.zeros(arm.dof,dtype=int)
+    tracking=[]
+    status="completed"
+    for i in range(round(spec["reference"]["transfer_s"]/dt)):
+        goal,goal_v,goal_a=(spline(i*dt,nu=order) for order in range(3))
+        sq,sv=sensed if last is None else predict(*sensed,last,dt,nominal)
+        sensed=q.copy(),v.copy()
+        inertia,bias=nominal(sq,sv)
+        request=inertia@(goal_a+ctrl["gain_kp"]*(goal-sq)+ctrl["gain_kd"]*(goal_v-sv))+bias
+        last=np.clip(request,-limits,limits)
+        clips+=last!=request
+        peak=np.maximum(peak,np.abs(request))
+        def acceleration(p,velocity):
+            m,b=terms(p,velocity,spec["evaluator_only"]["physical_payload_kg"])
+            return np.linalg.solve(m,last-b)
+        for sub in range(substeps):
+            q,v=rk4_step(q,v,dt/substeps,acceleration(q,v),acceleration)
+            if not arm.within_limits(q,tol=0.):
+                status="sampled_joint_travel_violation"
+                break
+        trace.append(dict(update=i,plant_steps=sub+1,q_rad=q.tolist()))
+        if status!="completed":
+            break
+        if (i+1)%2==0:
+            ref=spline((i+1)*dt)
+            tracking.append(float(np.linalg.norm(forward_kinematics(arm,q).tool_position()-
+                                                 forward_kinematics(arm,ref).tool_position())))
+    return dict(status=status,control_trace=trace,clip_counts=clips.tolist(),peak_requested_nm=peak.tolist(),
+                rigid_command_tracking_rms_m=float(np.sqrt(np.mean(np.square([0.,*tracking])))))
+
+
+def case(mode):
+    spec=load_spec((ROOT/"embodiment-task-family-v1.json").read_bytes())
+    arm,task,design=inputs(ROLE,TASK)
+    nominal=spec["controller"]["nominal_payload_kg"]
+    feed=nominal_cell(frozen("embodiment-fixture-feedforward-v1.json",FEEDFORWARD_SHA)["cases"],nominal)
+    torque=nominal_cell(frozen("embodiment-fixture-slope-load-v1.json",TORQUE_SHA)["cases"],nominal)
+    for cell in (feed,torque):
+        if (cell["task_sha256"],cell["design_sha256"])!=(task["task_sha256"],design["design_sha256"]):
+            raise ValueError("Unexpected task or design")
+    q=np.array([r["q_rad"] for r in feed["command_ik"]])
+    duration=spec["reference"]["transfer_s"]
+    times=np.linspace(0.,duration,len(q))
+    ends=waypoints(*[(k,task[k]["position_m"],task[k]["extrinsic_xyz_deg"]) for k in ("start","finish")],1)
+    if mode=="finite_difference":
+        rates=np.gradient(q,times,axis=0)
+        rates[[0,-1]]=0.
+    elif mode=="task_jacobian":
+        rates=[np.linalg.solve(geometric_jacobian(arm,p),task_twist(*ends,t/duration,duration)) for p,t in zip(q,times)]
+    else:
+        raise ValueError("Unknown slope choice")
+    spline=CubicHermiteSpline(times,q,rates)
+    for witness in torque[mode]["internal_knots"]:
+        k=witness["knot"]
+        left=6*spline.c[0,k-1]*(times[k]-times[k-1])+2*spline.c[1,k-1]
+        if not np.allclose(spline(times[k],nu=2)-left,witness["acceleration_jump_rad_s2"],atol=1e-12,rtol=0):
+            raise ValueError("Frozen acceleration jump mismatch")
+    run=simulate(arm,spline,spec)
+    score=score_transfer(arm,task,dict(waypoints=feed["command_ik"]),run)
+    trace=run.pop("control_trace")
+    return dict(mode=mode,task_sha256=task["task_sha256"],design_sha256=design["design_sha256"],
+                updates=len(trace),**run,**score)
+
+
+def study():
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        cases=list(pool.map(case,("finite_difference","task_jacobian")))
+    return dict(schema="daedalus.fixture_slope_tracking.v1",split="development",task_id=TASK,role=ROLE,
+                feedforward_sha256=FEEDFORWARD_SHA,torque_sha256=TORQUE_SHA,command_model_payload_kg=.5,
+                controller_predictor_payload_kg=.5,physical_plant_payload_kg=.55,control_hz=96,plant_rk4_hz=192,
+                predictor_rk4_hz=96,delay_updates=1,score_hz=48,cases=cases,
+                scope="One preselected matched transfer lasting two seconds. Original Cartesian targets scored on "
+                      "rigid FK. Static bending enters only the frozen known-nominal-mass commands. Actual plant "
+                      "is rigid. No hold, estimator update, contact or elastic tracking measurement.")
+
+
+if __name__=="__main__":
+    print(json.dumps(study(),indent=2,sort_keys=True,allow_nan=False))
