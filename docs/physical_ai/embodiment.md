@@ -1544,8 +1544,14 @@ Run `python -m projects.manipulator.embodiment_fixture_moment_budget` for the [p
 
 For a beam along X, Mz contributes to Y displacement and −My to Z. Write the displacement vector as a + b/K, where a is the clamped response and b/K is the root rotation contribution. Intersect the admissible stiffness intervals across samples. Opposing contributions can impose an upper bound. The model omits distributed forearm loads, axial strain, torsion and dynamic flexibility. These calculations cannot establish a hardware rating.
 
-### Distributed forearm loads
+### Distributed load budget
 
 Run `python -m projects.manipulator.embodiment_fixture_body_budget` for the [distributed load replay](embodiment-fixture-body-budget-v1.json). Integrating the forearm body force and distributed rotary couple raises the 1 µm stiffness threshold from 914,444 to 1,009,276 N·m/rad. Tick 98 still governs. During the hold the threshold reaches 778,983.1 N·m/rad. Across 768 states, the maximum component discrepancy between integrated and independently calculated rigid-body root moments is below 1.4 × 10⁻¹⁵ N·m.
 
 The comparison checks equilibrium. The displacement calculation remains quasi-static and excludes axial displacement, torsion and elastic vibration. The threshold applies at the forearm end, before propagating rotation to an offset tool.
+
+### Tool center feasibility
+
+Run `python -m projects.manipulator.embodiment_fixture_tool_budget` for the [tool-origin replay](embodiment-fixture-tool-budget-v1.json). At each state, forward kinematics gives the offset from the forearm end to the tool origin. Add the cross product of section rotation and that offset to the end translation. Apply the same operation to the contribution from root rotation.
+
+At the stiffness sized for 1 µm of forearm-end motion, the tool origin moves up to 2.893 µm. Even a rigid clamp gives a peak of 2.117 µm at tick 98. None of the 768 states admits a positive finite root stiffness meeting the illustrative 1 µm tool limit. The next design variable is the forearm section. This first-order calculation treats downstream links as rigid and omits torsion, axial strain and elastic dynamics.

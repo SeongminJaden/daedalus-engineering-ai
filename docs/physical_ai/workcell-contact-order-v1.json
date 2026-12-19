@@ -1,0 +1,430 @@
+{
+  "schema": "daedalus.workcell_contact_order.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "cases": [
+    {
+      "witness_index": 11,
+      "tray": "1",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 3,
+      "joint": {
+        "clear_scale": 0.7427277285605669,
+        "blocked_scale": 0.7427277294918895,
+        "facet": 30,
+        "clear_gap_um": 4.06751166082131e-09,
+        "blocked_gap_um": -3.868930953387917e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.5608934685587883,
+        "blocked_scale": 0.5608934694901109,
+        "facet": 30,
+        "clear_gap_um": 2.3979653818173574e-09,
+        "blocked_gap_um": -2.258031539525973e-09
+      },
+      "translation_first": {
+        "clear_scale": 0.3787204409018159,
+        "blocked_scale": 0.37872044183313847,
+        "facet": 30,
+        "clear_gap_um": 2.057166437197111e-09,
+        "blocked_gap_um": -1.2300855889435525e-09
+      }
+    },
+    {
+      "witness_index": 13,
+      "tray": "1",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 3,
+      "joint": {
+        "clear_scale": 0.7427277285605669,
+        "blocked_scale": 0.7427277294918895,
+        "facet": 30,
+        "clear_gap_um": 4.06751166082131e-09,
+        "blocked_gap_um": -3.868930953387917e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.5608934685587883,
+        "blocked_scale": 0.5608934694901109,
+        "facet": 30,
+        "clear_gap_um": 2.3979653818173574e-09,
+        "blocked_gap_um": -2.258031539525973e-09
+      },
+      "translation_first": {
+        "clear_scale": 0.3787204409018159,
+        "blocked_scale": 0.37872044183313847,
+        "facet": 30,
+        "clear_gap_um": 2.057166437197111e-09,
+        "blocked_gap_um": -1.2300855889435525e-09
+      }
+    },
+    {
+      "witness_index": 15,
+      "tray": "1",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 5,
+      "joint": {
+        "clear_scale": 0.7411505589261651,
+        "blocked_scale": 0.7411505598574877,
+        "facet": 94,
+        "clear_gap_um": 5.8492064525239584e-09,
+        "blocked_gap_um": -2.087237938042108e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.558201627805829,
+        "blocked_scale": 0.5582016287371516,
+        "facet": 94,
+        "clear_gap_um": 2.7091773269205532e-09,
+        "blocked_gap_um": -1.946820482601197e-09
+      },
+      "translation_first": {
+        "clear_scale": 0.37491170689463615,
+        "blocked_scale": 0.37491170782595873,
+        "facet": 94,
+        "clear_gap_um": 3.292555117440088e-10,
+        "blocked_gap_um": -2.9579965143966547e-09
+      }
+    },
+    {
+      "witness_index": 17,
+      "tray": "1",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 5,
+      "joint": {
+        "clear_scale": 0.7411505589261651,
+        "blocked_scale": 0.7411505598574877,
+        "facet": 94,
+        "clear_gap_um": 5.8492064525239584e-09,
+        "blocked_gap_um": -2.087237938042108e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.558201627805829,
+        "blocked_scale": 0.5582016287371516,
+        "facet": 94,
+        "clear_gap_um": 2.7091773269205532e-09,
+        "blocked_gap_um": -1.946820482601197e-09
+      },
+      "translation_first": {
+        "clear_scale": 0.37491170689463615,
+        "blocked_scale": 0.37491170782595873,
+        "facet": 94,
+        "clear_gap_um": 3.292555117440088e-10,
+        "blocked_gap_um": -2.9579965143966547e-09
+      }
+    },
+    {
+      "witness_index": 19,
+      "tray": "1",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 5,
+      "joint": {
+        "clear_scale": 0.7411505589261651,
+        "blocked_scale": 0.7411505598574877,
+        "facet": 94,
+        "clear_gap_um": 5.8492064525239584e-09,
+        "blocked_gap_um": -2.087237938042108e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.558201627805829,
+        "blocked_scale": 0.5582016287371516,
+        "facet": 94,
+        "clear_gap_um": 2.7091773269205532e-09,
+        "blocked_gap_um": -1.946820482601197e-09
+      },
+      "translation_first": {
+        "clear_scale": 0.37491170689463615,
+        "blocked_scale": 0.37491170782595873,
+        "facet": 94,
+        "clear_gap_um": 3.292555117440088e-10,
+        "blocked_gap_um": -2.9579965143966547e-09
+      }
+    },
+    {
+      "witness_index": 30,
+      "tray": "3",
+      "markers": [
+        0,
+        8
+      ],
+      "target": 3,
+      "joint": {
+        "clear_scale": 0.832653165794909,
+        "blocked_scale": 0.8326531667262316,
+        "facet": 30,
+        "clear_gap_um": 2.5774102851983116e-09,
+        "blocked_gap_um": -5.374054090623304e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.7143439874053001,
+        "blocked_scale": 0.7143439883366227,
+        "facet": 30,
+        "clear_gap_um": 3.9454093325730355e-09,
+        "blocked_gap_um": -7.105880328595049e-10
+      },
+      "translation_first": {
+        "clear_scale": 0.5959432478994131,
+        "blocked_scale": 0.5959432488307357,
+        "facet": 30,
+        "clear_gap_um": 1.9046924037979807e-09,
+        "blocked_gap_um": -1.391542436834925e-09
+      }
+    },
+    {
+      "witness_index": 31,
+      "tray": "3",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 3,
+      "joint": {
+        "clear_scale": 0.6162074254825711,
+        "blocked_scale": 0.6162074264138937,
+        "facet": 94,
+        "clear_gap_um": 4.072465031867978e-09,
+        "blocked_gap_um": -3.8747876018874194e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.34478478878736496,
+        "blocked_scale": 0.34478478971868753,
+        "facet": 94,
+        "clear_gap_um": 4.0906662501782876e-09,
+        "blocked_gap_um": -5.653315593434627e-10
+      },
+      "translation_first": {
+        "clear_scale": 0.07352305017411709,
+        "blocked_scale": 0.07352305110543966,
+        "facet": 94,
+        "clear_gap_um": 3.5478170401503917e-10,
+        "blocked_gap_um": -2.9294696113346674e-09
+      }
+    },
+    {
+      "witness_index": 32,
+      "tray": "3",
+      "markers": [
+        0,
+        8
+      ],
+      "target": 3,
+      "joint": {
+        "clear_scale": 0.832653165794909,
+        "blocked_scale": 0.8326531667262316,
+        "facet": 30,
+        "clear_gap_um": 2.5774102851983116e-09,
+        "blocked_gap_um": -5.374054090623304e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.7143439874053001,
+        "blocked_scale": 0.7143439883366227,
+        "facet": 30,
+        "clear_gap_um": 3.9454093325730355e-09,
+        "blocked_gap_um": -7.105880328595049e-10
+      },
+      "translation_first": {
+        "clear_scale": 0.5959432478994131,
+        "blocked_scale": 0.5959432488307357,
+        "facet": 30,
+        "clear_gap_um": 1.9046924037979807e-09,
+        "blocked_gap_um": -1.391542436834925e-09
+      }
+    },
+    {
+      "witness_index": 33,
+      "tray": "3",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 3,
+      "joint": {
+        "clear_scale": 0.6162074254825711,
+        "blocked_scale": 0.6162074264138937,
+        "facet": 94,
+        "clear_gap_um": 4.072465031867978e-09,
+        "blocked_gap_um": -3.8747876018874194e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.34478478878736496,
+        "blocked_scale": 0.34478478971868753,
+        "facet": 94,
+        "clear_gap_um": 4.0906662501782876e-09,
+        "blocked_gap_um": -5.653315593434627e-10
+      },
+      "translation_first": {
+        "clear_scale": 0.07352305017411709,
+        "blocked_scale": 0.07352305110543966,
+        "facet": 94,
+        "clear_gap_um": 3.5478170401503917e-10,
+        "blocked_gap_um": -2.9294696113346674e-09
+      }
+    },
+    {
+      "witness_index": 35,
+      "tray": "3",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 3,
+      "joint": {
+        "clear_scale": 0.6162074254825711,
+        "blocked_scale": 0.6162074264138937,
+        "facet": 94,
+        "clear_gap_um": 4.072465031867978e-09,
+        "blocked_gap_um": -3.8747876018874194e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.34478478878736496,
+        "blocked_scale": 0.34478478971868753,
+        "facet": 94,
+        "clear_gap_um": 4.0906662501782876e-09,
+        "blocked_gap_um": -5.653315593434627e-10
+      },
+      "translation_first": {
+        "clear_scale": 0.07352305017411709,
+        "blocked_scale": 0.07352305110543966,
+        "facet": 94,
+        "clear_gap_um": 3.5478170401503917e-10,
+        "blocked_gap_um": -2.9294696113346674e-09
+      }
+    },
+    {
+      "witness_index": 36,
+      "tray": "3",
+      "markers": [
+        0,
+        8
+      ],
+      "target": 5,
+      "joint": {
+        "clear_scale": 0.8310196679085493,
+        "blocked_scale": 0.8310196688398719,
+        "facet": 94,
+        "clear_gap_um": 4.690834387588438e-10,
+        "blocked_gap_um": -7.476147700913316e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.7115556756034493,
+        "blocked_scale": 0.7115556765347719,
+        "facet": 94,
+        "clear_gap_um": 4.936677733269335e-10,
+        "blocked_gap_um": -4.162329592105607e-09
+      },
+      "translation_first": {
+        "clear_scale": 0.5919991489499807,
+        "blocked_scale": 0.5919991498813033,
+        "facet": 94,
+        "clear_gap_um": 2.5283566351674835e-09,
+        "blocked_gap_um": -7.606852925334806e-10
+      }
+    },
+    {
+      "witness_index": 37,
+      "tray": "3",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 5,
+      "joint": {
+        "clear_scale": 0.6178406719118357,
+        "blocked_scale": 0.6178406728431582,
+        "facet": 30,
+        "clear_gap_um": 3.349676092057052e-11,
+        "blocked_gap_um": -7.927762446513498e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.347573040984571,
+        "blocked_scale": 0.34757304191589355,
+        "facet": 30,
+        "clear_gap_um": 1.5093961636125641e-09,
+        "blocked_gap_um": -3.1466007577307664e-09
+      },
+      "translation_first": {
+        "clear_scale": 0.07746580429375172,
+        "blocked_scale": 0.07746580522507429,
+        "facet": 30,
+        "clear_gap_um": 1.076173428149474e-09,
+        "blocked_gap_um": -2.2150814515953243e-09
+      }
+    },
+    {
+      "witness_index": 38,
+      "tray": "3",
+      "markers": [
+        0,
+        8
+      ],
+      "target": 5,
+      "joint": {
+        "clear_scale": 0.8310196679085493,
+        "blocked_scale": 0.8310196688398719,
+        "facet": 94,
+        "clear_gap_um": 4.690834387588438e-10,
+        "blocked_gap_um": -7.476147700913316e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.7115556756034493,
+        "blocked_scale": 0.7115556765347719,
+        "facet": 94,
+        "clear_gap_um": 4.936677733269335e-10,
+        "blocked_gap_um": -4.162329592105607e-09
+      },
+      "translation_first": {
+        "clear_scale": 0.5919991489499807,
+        "blocked_scale": 0.5919991498813033,
+        "facet": 94,
+        "clear_gap_um": 2.5283566351674835e-09,
+        "blocked_gap_um": -7.606852925334806e-10
+      }
+    },
+    {
+      "witness_index": 39,
+      "tray": "3",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 5,
+      "joint": {
+        "clear_scale": 0.6178406719118357,
+        "blocked_scale": 0.6178406728431582,
+        "facet": 30,
+        "clear_gap_um": 3.349676092057052e-11,
+        "blocked_gap_um": -7.927762446513498e-09
+      },
+      "markers_first": {
+        "clear_scale": 0.347573040984571,
+        "blocked_scale": 0.34757304191589355,
+        "facet": 30,
+        "clear_gap_um": 1.5093961636125641e-09,
+        "blocked_gap_um": -3.1466007577307664e-09
+      },
+      "translation_first": {
+        "clear_scale": 0.07746580429375172,
+        "blocked_scale": 0.07746580522507429,
+        "facet": 30,
+        "clear_gap_um": 1.076173428149474e-09,
+        "blocked_gap_um": -2.2150814515953243e-09
+      }
+    }
+  ],
+  "scope": "Joint scale applies to both offsets. Sequential scales refer to the second leg only, with the first offset fixed at full amplitude. No timing model."
+}

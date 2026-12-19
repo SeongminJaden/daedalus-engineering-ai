@@ -339,3 +339,5 @@ Run `python -m scripts.workcell_tray_replay docs/physical_ai/complex-workcell-00
 Use `python -m scripts.workcell_tray_ablation docs/physical_ai/complex-workcell-001.glb --candidate` to check all four local controls. Preserve the zero-offset baseline before attributing a contact to combined perturbations.
 
 Run `python -m scripts.workcell_joint_contact docs/physical_ai/complex-workcell-001.glb --candidate` as an offline identity control. The source yields no combined-only contact brackets. For future exports keep the witness indices with the geometry hash.
+
+For the local order control run `python -m scripts.workcell_contact_order docs/physical_ai/complex-workcell-001.glb --candidate`. No sequential cases should appear for the source. Keep the first offset fixed while replaying each second leg.

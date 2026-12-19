@@ -12379,3 +12379,9 @@ In 14 other rows, a target clears each individual control and loses clearance on
 Run `python -m scripts.workcell_joint_contact WEB_400.glb` for the [first-contact brackets](workcell-joint-contact-v1.json). Scale both corrected marker offsets and the translation vector linearly from zero to their recorded values. The rotation follows the changing marker direction. A curvature bound checks that each facet remains clear or decreases throughout the ramp before bisection.
 
 For the 14 combined-only cases, contact starts between 61.62% and 83.27% of the specified ramps. Independent marker refits at scales one millionth below and above each bracket reproduced all 28 clearance decisions. These are path-specific thresholds for six distinct tray, target and diagonal combinations.
+
+### Perturbation order
+
+Run `python -m scripts.workcell_contact_order WEB_400.glb` for the [sequential paths](workcell-contact-order-v1.json). Apply one offset fully and ramp the other. The first leg remains clear in all 14 cases. Both orders and the joint ramp reach the same limiting facet in each case. Independent refits reproduced the 56 decisions on opposite sides of the sequential brackets.
+
+For witness 31, applying translation first leaves only 7.35% of the marker ramp before contact. Applying marker error first allows 34.48% of the translation ramp. The fractions refer to different second-leg offsets and cannot be interpreted as elapsed time.

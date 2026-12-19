@@ -40,7 +40,7 @@ def bracket(slack, normals, lever, span, delta, translation):
                 clear_gap_um=float(gaps(lo).min()),blocked_gap_um=float(gaps(hi).min()))
 
 
-def study(visual, *, candidate=False):
+def study(visual, *, candidate=False, solver=bracket):
     raw = (ROOT/"complex-workcell-001.glb").read_bytes()
     report = witnesses(visual,candidate=candidate)
     frame = registration(visual,candidate)
@@ -56,7 +56,7 @@ def study(visual, *, candidate=False):
             span = np.diff(points[tray]["observed"][pair],axis=0)[0]*1e6
             delta = np.diff(w["marker_offsets_um"],axis=0)[0]
             lever = (frame.commands[j]-locations[j][1])*1e6
-            result = bracket(frame.slack[j],frame.normals,lever,span,delta,np.array(w["translation_um"]))
+            result = solver(frame.slack[j],frame.normals,lever,span,delta,np.array(w["translation_um"]))
             cases.append(dict(witness_index=i,tray=tray,markers=pair,target=target,**result))
     keys = ("source_sha256","visual_sha256","collision_sha256","matches_web_400")
     return dict(schema="daedalus.workcell_joint_contact.v1",**{k:report[k] for k in keys},cases=cases,

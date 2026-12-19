@@ -306,4 +306,6 @@ The [time-paired replay](embodiment.md#time-paired-force-budget) compares transf
 
 The [distal moment replay](embodiment.md#distal-bending-moments) supersedes the force-only estimate for this simulated trajectory. Translation of the applied wrench to the root must include the transverse force lever arm exactly once.
 
-The [distributed forearm replay](embodiment.md#distributed-forearm-loads) includes the link's own gravity and inertial loading. Compare the resulting forearm-end motion with the tool offset before applying an assembly tolerance.
+The [distributed forearm replay](embodiment.md#distributed-load-budget) includes the link's own gravity and inertial loading. Compare the resulting forearm-end motion with the tool offset before applying an assembly tolerance.
+
+[Tool center feasibility](embodiment.md#tool-center-feasibility) shows why a forearm-end displacement threshold alone is insufficient for insertion. Compare section changes under the same tool-origin criterion and trajectory.

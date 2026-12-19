@@ -16267,6 +16267,12 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 
 ### Distributed loads and contact ramps — 2026-12-20 KST
 
-[Forearm self-loading](embodiment.md#distributed-forearm-loads) raises the simulated threshold by 10.37% relative to distal loading alone. Next propagate bending slope and root rotation to the tool center at each state, separating lever-arm motion from end displacement.
+[Forearm self-loading](embodiment.md#distributed-load-budget) raises the simulated threshold by 10.37% relative to distal loading alone. Next propagate bending slope and root rotation to the tool center at each state, separating lever-arm motion from end displacement.
 
 [Joint ramps](pai-2-compression.md#first-contact-under-combined-offsets) locate the first contact on all 14 combined-only paths. Next compare the contact thresholds with marker-first and translation-first paths at fixed endpoints. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.
+
+### Tool feasibility and perturbation order — 2026-12-20 KST
+
+[Tool motion](embodiment.md#tool-center-feasibility) reaches 2.117 µm even at rigid support. Next screen manufacturable changes to the hollow forearm section under the same trajectory. Recompute mass, inertia and gravity before assessing whether the tool budget is attainable.
+
+[Sequential paths](pai-2-compression.md#perturbation-order) preserve the limiting facet in all 14 archived cases. Next evaluate a practical mitigation by switching diagonals at fixed translation with explicit bounds on the alternate markers. No new organizer email. Live access and APP eligibility remain unverified. No spending or uploads.
