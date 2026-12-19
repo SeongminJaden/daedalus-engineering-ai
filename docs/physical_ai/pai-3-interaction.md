@@ -295,3 +295,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 [The clamped forearm model](embodiment.md#forearm-bending-frequencies) predicted first bending frequencies of 984.6 and 751.2 Hz with downstream links and payload concentrated at the tip. These estimates depend on the ideal support and mass distribution. They provide no measurement of the assembled arm.
 
 The [beam mesh study](embodiment.md#beam-mesh-convergence) isolates transverse shear and rotary inertia before introducing joint compliance. Retain the clamped solution as a reference for the rigid limit.
+
+[Equal joint stiffness](embodiment.md#shared-joint-stiffness) separates rotational support compliance from the section contribution. Use the full compliance when predicting incremental tip motion under a transverse force.

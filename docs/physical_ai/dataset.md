@@ -930,3 +930,5 @@ The [torque switch archive](embodiment-fixture-switch-load-v1.json) retains the 
 The [bending frequencies](embodiment-fixture-bending-modes-v1.json) are design-level predictions indexed by arm digest, deflection direction and assumed tip mass. Keep the individual distal link masses separate from the payload. These scenarios add no episodes or measured resonances.
 
 The [beam convergence record](embodiment-fixture-beam-convergence-v1.json) pairs model variants by design hash, tip scenario, plane and element count. Mesh refinements belong to the same design split. Frequencies are computed labels.
+
+The [joint compliance sweep](embodiment-fixture-joint-compliance-v1.json) groups both planes by design digest and dimensional stiffness. A null stiffness denotes a rigid clamp. Keep bending, shear and support contributions in m/N.

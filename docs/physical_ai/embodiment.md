@@ -1507,3 +1507,15 @@ For the last row, doubling the mesh from 16 elements changed each estimate by le
 #### Root rotation
 
 Run `python -m projects.manipulator.embodiment_fixture_root_spring` for the [spring sweep](embodiment-fixture-root-spring-v1.json). Holding root translation fixed and setting rotational stiffness to EI/L in each plane reduces the loaded frequencies to 466.77 and 362.23 Hz. At ten times that stiffness they reach 769.44 and 613.26 Hz. At 100,000 times EI/L the deviation from the rigid limit falls below 0.0014%. EI/L differs by plane, so the two springs have different dimensional stiffnesses. Joint stiffness has yet to be measured.
+
+### Shared joint stiffness
+
+Run `python -m projects.manipulator.embodiment_fixture_joint_compliance` to reproduce the [paired predictions](embodiment-fixture-joint-compliance-v1.json). Under a tip force, rotation adds L²/K to the bending and shear compliance in each plane. Holding K constant across planes isolates section geometry.
+
+| K (N·m/rad) | Y compliance (µm/N) | Z compliance (µm/N) | Y mode (Hz) | Z mode (Hz) |
+| ---: | ---: | ---: | ---: | ---: |
+| 100,000 | 0.244 | 0.261 | 307.1 | 297.5 |
+| 1,000,000 | 0.053 | 0.071 | 661.0 | 574.9 |
+| Rigid | 0.032 | 0.050 | 855.1 | 688.6 |
+
+At 100,000 N·m/rad the root accounts for more than 80% of compliance in both planes. The stiffness values are hypothetical. The frequencies use the same loaded tip and 32 elements as the preceding study.

@@ -16234,3 +16234,9 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 The [root spring sweep](embodiment.md#root-rotation) recovered the rigid limit within 0.0014%. Next compare both planes under one dimensional stiffness and report static deflection alongside frequency.
 
 Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20 at 1 µm. The source control defers every choice at that radius. Next distinguish interchangeable registrations from conflicting choices using agreement across both translation paths. No new organizer email. Session and APP eligibility remain unverified. No chargeable actions.
+
+### Common joint stiffness and registration agreement — 2026-12-20 KST
+
+[Joint compliance](embodiment.md#shared-joint-stiffness) shows that a hypothetical 100,000 N·m/rad support contributes over 80% of the static deflection in both planes. Next solve for minimum stiffness under an explicit incremental tip force and displacement budget, including infeasible rigid limits.
+
+[Registration agreement](pai-2-compression.md#registration-agreement) isolates ten conflicting targets in the archived export at 10 µm observation uncertainty and 5 µm translation. Next bound actual command displacement from marker midpoint and rotation errors. No new organizer email. Live reports and APP access remain unverified. No uploads, cloud resources or debits.

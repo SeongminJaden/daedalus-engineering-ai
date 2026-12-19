@@ -1,0 +1,130 @@
+{
+  "cases": [
+    {
+      "planes": {
+        "deflection_y": {
+          "bending_m_per_n": 2.4631714631276205e-08,
+          "first_frequency_hz": 103.27640172070538,
+          "root_rotation_m_per_n": 2.1159059171597637e-06,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 2.1481075689966915e-06
+        },
+        "deflection_z": {
+          "bending_m_per_n": 4.2313027354309146e-08,
+          "first_frequency_hz": 103.08296490858712,
+          "root_rotation_m_per_n": 2.1159059171597637e-06,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 2.165788881719724e-06
+        }
+      },
+      "root_model": "elastic",
+      "stiffness_nm_rad": 10000.0
+    },
+    {
+      "planes": {
+        "deflection_y": {
+          "bending_m_per_n": 2.4631714631276205e-08,
+          "first_frequency_hz": 307.1275705616307,
+          "root_rotation_m_per_n": 2.1159059171597636e-07,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 2.4379224355290406e-07
+        },
+        "deflection_z": {
+          "bending_m_per_n": 4.2313027354309146e-08,
+          "first_frequency_hz": 297.4623992291743,
+          "root_rotation_m_per_n": 2.1159059171597636e-07,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 2.61473556275937e-07
+        }
+      },
+      "root_model": "elastic",
+      "stiffness_nm_rad": 100000.0
+    },
+    {
+      "planes": {
+        "deflection_y": {
+          "bending_m_per_n": 2.4631714631276205e-08,
+          "first_frequency_hz": 474.42318959158376,
+          "root_rotation_m_per_n": 7.053019723865878e-08,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 1.0273184907558647e-07
+        },
+        "deflection_z": {
+          "bending_m_per_n": 4.2313027354309146e-08,
+          "first_frequency_hz": 439.8054700162061,
+          "root_rotation_m_per_n": 7.053019723865878e-08,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 1.204131617986194e-07
+        }
+      },
+      "root_model": "elastic",
+      "stiffness_nm_rad": 300000.0
+    },
+    {
+      "planes": {
+        "deflection_y": {
+          "bending_m_per_n": 2.4631714631276205e-08,
+          "first_frequency_hz": 660.9691357823417,
+          "root_rotation_m_per_n": 2.1159059171597635e-08,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 5.336071100852533e-08
+        },
+        "deflection_z": {
+          "bending_m_per_n": 4.2313027354309146e-08,
+          "first_frequency_hz": 574.8638752272196,
+          "root_rotation_m_per_n": 2.1159059171597635e-08,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 7.104202373155827e-08
+        }
+      },
+      "root_model": "elastic",
+      "stiffness_nm_rad": 1000000.0
+    },
+    {
+      "planes": {
+        "deflection_y": {
+          "bending_m_per_n": 2.4631714631276205e-08,
+          "first_frequency_hz": 827.7004106141412,
+          "root_rotation_m_per_n": 2.1159059171597637e-09,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 3.431755775408746e-08
+        },
+        "deflection_z": {
+          "bending_m_per_n": 4.2313027354309146e-08,
+          "first_frequency_hz": 674.0954864698771,
+          "root_rotation_m_per_n": 2.1159059171597637e-09,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 5.19988704771204e-08
+        }
+      },
+      "root_model": "elastic",
+      "stiffness_nm_rad": 10000000.0
+    },
+    {
+      "planes": {
+        "deflection_y": {
+          "bending_m_per_n": 2.4631714631276205e-08,
+          "first_frequency_hz": 855.0776575423868,
+          "root_rotation_m_per_n": 0.0,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 3.2201651836927696e-08
+        },
+        "deflection_z": {
+          "bending_m_per_n": 4.2313027354309146e-08,
+          "first_frequency_hz": 688.5731953769789,
+          "root_rotation_m_per_n": 0.0,
+          "shear_m_per_n": 7.56993720565149e-09,
+          "total_m_per_n": 4.9882964559960636e-08
+        }
+      },
+      "root_model": "rigid",
+      "stiffness_nm_rad": null
+    }
+  ],
+  "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "length_m": 0.14546153846153848,
+  "schema": "daedalus.fixture_joint_compliance.v1",
+  "scope": "Each row imposes the same dimensional root stiffness on both independent bending planes. Tip compliance is incremental transverse translation per unit force at the tip, with fixed root translation and a linear rotational spring. Frequency uses the frozen tip mass, 32 elements, distributed rotary inertia and illustrative 5A/6 shear area. Stiffnesses are hypothetical.",
+  "source_sha256": "8b699784a3070b965fc60685ea18a4c78302ee398594764b9384d86fe2456cd4",
+  "tip_mass_kg": 0.9777448000000002
+}

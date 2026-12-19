@@ -327,3 +327,5 @@ Use `python -m scripts.workcell_edge_pair docs/physical_ai/complex-workcell-001.
 Run `python -m scripts.workcell_edge_correlation docs/physical_ai/complex-workcell-001.glb --candidate` for the source control. Compare equal and reversed perturbations at the same absolute endpoint offset. Record the limiting tray even when all targets remain clear.
 
 For an offline source control run `python -m scripts.workcell_edge_interval docs/physical_ai/complex-workcell-001.glb --candidate`. Record deferred trays separately from collisions. The source control supplies no APP measurement.
+
+For a local identity check run `python -m scripts.workcell_registration_agreement docs/physical_ai/complex-workcell-001.glb --candidate`. Source and candidate partitions must match at every radius and translation limit before comparing a future APP export.
