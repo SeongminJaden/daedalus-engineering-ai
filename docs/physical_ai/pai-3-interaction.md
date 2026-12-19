@@ -313,3 +313,5 @@ The [distributed forearm replay](embodiment.md#distributed-load-budget) includes
 The [section comparison](embodiment.md#forearm-section-comparison) identifies two candidates for a separate drive-load check. Evaluate the same trajectory with updated link inertia before comparing control policies.
 
 The [prescribed torque comparison](embodiment.md#section-torque-comparison) provides a baseline for tracking tests. Keep the payload and initial state fixed when comparing controller behavior across sections.
+
+In the [controller transfer test](embodiment.md#controller-transfer-across-sections) the heavier plant exits on joint travel before payload fitting. Keep that failure distinct from output clipping and structural feasibility.

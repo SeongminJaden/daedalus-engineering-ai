@@ -345,3 +345,5 @@ For the local order control run `python -m scripts.workcell_contact_order docs/p
 Run `python -m scripts.workcell_alternate_bound docs/physical_ai/complex-workcell-001.glb --candidate` for the source control. An empty case list means no combined-only event triggered a switch. Compare both the affected bore and the complete tray on future exports.
 
 Run `python -m scripts.workcell_corner_bound docs/physical_ai/complex-workcell-001.glb --candidate` for the source identity check. Compare a four-corner estimate with the alternate diagonal at identical translations and endpoint radii. An empty control list means no combined-only failures.
+
+Run `python -m scripts.workcell_corner_yaw docs/physical_ai/complex-workcell-001.glb --candidate` to check that the identity control has zero angular bias. Report any source-informed correction separately from an independently measured calibration.

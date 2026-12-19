@@ -24,7 +24,7 @@ def fit(nominal, observed):
     return np.array([[a,b],[-b,a]])/norm, 2*norm/np.linalg.norm(x,axis=1).sum()
 
 
-def evaluate(raw, visual, records, candidate):
+def evaluate(raw, visual, records, candidate, *, rotation_override=None):
     frame = registration(visual,candidate)
     points = select(raw,visual,selector=lambda n,o,*_:dict(nominal=n,observed=o))
     corners = [0,2,6,8]
@@ -34,6 +34,8 @@ def evaluate(raw, visual, records, candidate):
         data = points[str(group)]
         nominal = data["nominal"]
         rotation,span = fit(nominal[corners],data["observed"][corners])
+        if rotation_override is not None:
+            rotation = rotation_override(str(group),rotation)
         lever = (nominal[list(TARGETS)]-center)@rotation*1e6
         ix = slice(start,start+len(commands),2)
         change = lever-(frame.commands[ix]-center)*1e6

@@ -948,3 +948,5 @@ The [tool-origin replay](embodiment-fixture-tool-budget-v1.json) distinguishes t
 Each [section variant](embodiment-fixture-section-screen-v1.json) carries a digest of the reference design hash, parameter name and width, height and wall thickness in millimetres. Keep all four variants paired on the same frozen state history. They are prescribed-motion estimates.
 
 The [section torque comparison](embodiment-fixture-section-drive-v1.json) links each section to the source screen and trajectory. Preserve the signed arm and payload contributions at the same peak sample. Keep torque compliance separate from the structural verdict.
+
+The [section tracking comparison](embodiment-fixture-section-tracking-v1.json) separates controller geometry from physical section dimensions. Keep early travel-limit exits and null endpoints. Compare tracking errors over a matched time window when one run stops early.

@@ -12397,3 +12397,9 @@ At 5 µm, the affected target on tray 3 clears in all nine of its replays, but a
 Run `python -m scripts.workcell_corner_bound WEB_400.glb` for the [four-corner comparison](workcell-corner-bound-v1.json). Fit the rotation from centered dot and cross products. Each corrected corner can move within a disk of radius e. Its contribution to the two rotation coefficients lies in a disk of radius e times its nominal distance from the centroid. Summing these radii bounds the angle without assuming independent errors average away. Keep the separate tray datum and each archived translation fixed.
 
 At 5 µm per corner, all five targets on tray 3 retain positive margins in nine replays, with a minimum of 7.526 µm. The alternate diagonal alone guaranteed none of those trays. All five tray 1 replays still fail at zero added marker error. The cases are targeted replays of job 400.
+
+### Source orientation control
+
+Run `python -m scripts.workcell_corner_yaw WEB_400.glb` for the [yaw correction sweep](workcell-corner-yaw-v1.json). Hold the tray datum, collision geometry, translation and observed marker spans fixed. Remove a fraction of the signed four-corner rotation relative to the source. The angular offset on tray 1 is +178.82 µrad, compared with −12.42 µrad on tray 3.
+
+At 5 µm per corner, removing one quarter of the offset leaves the worst tray 1 margin at −0.945 µm. Removing half raises it to +2.184 µm and all 14 selected cases clear. This retrospective comparison uses the known source orientation. An independent reference would be needed to apply the correction to a new scene.

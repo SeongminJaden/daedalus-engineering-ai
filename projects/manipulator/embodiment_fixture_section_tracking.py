@@ -1,0 +1,122 @@
+"""Frozen-geometry adaptive controller on alternate rigid plant forearm sections."""
+from collections import deque
+from concurrent.futures import ProcessPoolExecutor
+import json
+import numpy as np
+
+from . import embodiment_fixture_slope_tracking as ref
+from .embodiment_fixture_refit_blend import INTERVALS, estimate_delayed, blend, hold_fit
+from .embodiment_fixture_selection_audit import MATRIX_SHA
+from .embodiment_fixture_section_screen import section_arm, SECTIONS
+from .embodiment_fixture_tracked_load import CELL
+
+DRIVE_SHA="6ce0de5e6cd129f24a03a43e6918ecb18a01759b062fcae1626daa1f2ba1a4c2"
+
+
+def terms(arm,q,v,mass,com):
+    inertia,gravity,bias=ref.point_terms(arm,q,v,mass,com)
+    return (ref.mass_matrix(arm,q,ref.DENSITY)+inertia,
+            ref.inverse_dynamics(arm,q,v,np.zeros(arm.dof),ref.DENSITY)+gravity+bias)
+
+
+def trial(dims):
+    task_id,role,_=CELL
+    spec=ref.load_spec((ref.ROOT/"embodiment-task-family-v1.json").read_bytes())
+    model,task,design=ref.inputs(role,task_id)
+    plant=section_arm(model,dims)
+    ctrl=spec["controller"]
+    com=ctrl["known_payload_center_tool_m"]
+    nominal_mass=ctrl["nominal_payload_kg"]
+    physical_mass=spec["evaluator_only"]["physical_payload_kg"]
+    feed=ref.nominal_cell(ref.frozen("embodiment-fixture-feedforward-v1.json",ref.FEEDFORWARD_SHA)["cases"],
+                          nominal_mass,role=role,task_id=task_id)
+    if (feed["design_sha256"],feed["task_sha256"])!=(design["design_sha256"],task["task_sha256"]):
+        raise ValueError("Frozen command identity mismatch")
+    duration=spec["reference"]["transfer_s"]
+    knots=np.array([r["q_rad"] for r in feed["command_ik"]])
+    times=np.linspace(0.,duration,len(knots))
+    ends=ref.waypoints(*[(k,task[k]["position_m"],task[k]["extrinsic_xyz_deg"]) for k in ("start","finish")],1)
+    rates=[np.linalg.solve(ref.geometric_jacobian(model,p),ref.task_twist(*ends,t/duration,duration)) for p,t in zip(knots,times)]
+    spline=ref.CubicHermiteSpline(times,knots,rates)
+    q=spline(0.)
+    v=np.zeros_like(q)
+    dt=1/ctrl["hz"]
+    substeps=ctrl["plant_rk4_hz"]//ctrl["hz"]
+    transfer=round(duration/dt)
+    limits=np.array(spec["qualification"]["output_limits_nm"])
+    window=deque(maxlen=49)
+    early=[dict(start_s=0.,end_s=0.,q_rad=q.tolist(),qd_rad_s=v.tolist(),applied_nm=None)]
+    sensed=(q.copy(),v.copy())
+    last=None
+    trace=[]
+    clips=np.zeros(model.dof,dtype=int)
+    peak=np.zeros(model.dof)
+    tracking=[]
+    first=second=None
+    status="completed"
+    for i in range(transfer+round(spec["reference"]["hold_s"]/dt)):
+        if i==INTERVALS+1:
+            first=estimate_delayed(model,early)
+            if first["mass_kg"] is not None:
+                nominal_mass=first["mass_kg"]
+        if i==transfer:
+            second=blend(first,hold_fit(model,list(window)))
+            if second["mass_kg"] is not None:
+                nominal_mass=second["mass_kg"]
+        goal,gv,ga=((spline(i*dt,nu=o) for o in range(3)) if i<transfer else
+                    (spline(duration),np.zeros_like(q),np.zeros_like(q)))
+        def nominal(p,vel):
+            return terms(model,p,vel,nominal_mass,com)
+        sq,sv=sensed if last is None else ref.predict(*sensed,last,dt,nominal)
+        sensed=q.copy(),v.copy()
+        m,b=nominal(sq,sv)
+        request=m@(ga+ctrl["gain_kp"]*(goal-sq)+ctrl["gain_kd"]*(gv-sv))+b
+        last=np.clip(request,-limits,limits)
+        peak=np.maximum(peak,np.abs(request))
+        clips+=last!=request
+        def acceleration(p,vel):
+            m,b=terms(plant,p,vel,physical_mass,com)
+            return np.linalg.solve(m,last-b)
+        for sub in range(substeps):
+            q,v=ref.rk4_step(q,v,dt/substeps,acceleration(q,v),acceleration)
+            if not plant.within_limits(q,tol=0.):
+                status="sampled_joint_travel_violation"
+                break
+        trace.append(dict(update=i,plant_steps=sub+1,q_rad=q.tolist(),qd_rad_s=v.tolist()))
+        if status!="completed":
+            break
+        row=dict(start_s=i*dt,end_s=(i+1)*dt,q_rad=q.tolist(),qd_rad_s=v.tolist(),applied_nm=last.tolist())
+        if i<transfer-1:
+            window.append(row)
+        if i<INTERVALS:
+            early.append(row)
+        if (i+1)%2==0 and i<transfer:
+            tracking.append(float(np.linalg.norm(ref.forward_kinematics(plant,q).tool_position()-
+                                                 ref.forward_kinematics(model,spline((i+1)*dt)).tool_position())))
+    run=dict(status=status,control_trace=trace)
+    score=ref.score_with_hold(plant,task,dict(waypoints=feed["command_ik"]),run)
+    return dict(width_height_wall_mm=list(dims),fit=first,hold_fit=second,status=status,updates=len(trace),
+                clip_counts=clips.tolist(),peak_requested_nm=peak.tolist(),
+                rigid_command_tracking_rms_m=float(np.sqrt(np.mean(np.square([0.,*tracking])))),
+                **{k:score[k] for k in ("at_2s","at_4s","criterion","transfer_position_rms_m","transfer_orientation_rms_rad")})
+
+
+def study():
+    archive=ref.frozen("embodiment-fixture-blend-matrix-v1.json",MATRIX_SHA)
+    baseline,=(r["blended"] for r in archive["cases"] if (r["task_id"],r["role"],r["velocity_phase"])==CELL)
+    drives=ref.frozen("embodiment-fixture-section-drive-v1.json",DRIVE_SHA)
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        cases=list(pool.map(trial,(SECTIONS[0],SECTIONS[-1])))
+    if any(v!=baseline[k] for k,v in cases[0].items() if k!="width_height_wall_mm"):
+        raise ValueError("Reference replay differs from archive")
+    return dict(schema="daedalus.fixture_section_tracking.v1",source_sha256=MATRIX_SHA,drive_source_sha256=DRIVE_SHA,
+                controller_section_mm=SECTIONS[0],controller_design_sha256=baseline["design_sha256"],
+                task_sha256=baseline["task_sha256"],task_id=CELL[0],payload_kg=drives["payload_kg"],
+                reference_metrics_verified=True,cases=cases,scope="Reference and heaviest section only. "
+                "Same feedforward, reference geometry, delayed predictor, mass estimator, feedback, torque limits "
+                "and clock rates. Only physical rigid plant section changes. Payload adaptation remains active. "
+                "No structural flexibility, physical hardware qualification or reserved task.")
+
+
+if __name__=="__main__":
+    print(json.dumps(study(),indent=2,sort_keys=True,allow_nan=False))

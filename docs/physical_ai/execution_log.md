@@ -16288,3 +16288,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Shoulder torque](embodiment.md#section-torque-comparison) peaks at 5.379 N·m for the heaviest section under a synthetic 10 N·m cap. Next replay the original controller against the changed plant and compare tracking, saturation and terminal errors with the reference design.
 
 [Four-corner registration](pai-2-compression.md#four-corner-yaw-fit) retains all five clearances in the nine tray 3 replays at 5 µm. Tray 1 fails even at zero added error. Next isolate its nominal yaw contribution by holding translation fixed and using the source orientation. No new organizer email. Live access and APP eligibility remain unverified. No uploads or spending.
+
+### Controller transfer and source yaw — 2026-12-20 KST
+
+[Closed-loop section transfer](embodiment.md#controller-transfer-across-sections) stops on update 49 without torque saturation. Next replay a matched prefix to record the limiting joint, signed overshoot and time-aligned errors, then separate prediction and feedforward model changes.
+
+[Source orientation](pai-2-compression.md#source-orientation-control) restores all 14 targeted cases at half correction and 5 µm marker error. Next estimate yaw independently from the two tray edges and test the same correction without source marker observations. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

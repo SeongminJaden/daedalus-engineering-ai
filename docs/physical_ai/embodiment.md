@@ -1581,3 +1581,9 @@ Run `python -m projects.manipulator.embodiment_fixture_section_drive` for [joint
 | 80 × 100 × 6 | 5.379 | 4.621 |
 
 All sampled demands lie within the synthetic joint-output limits. These limits omit motor speed curves, gearbox losses and thermal constraints. Reproducing the trajectory with the original controller remains an independent test.
+
+### Controller transfer across sections
+
+Run `python -m projects.manipulator.embodiment_fixture_section_tracking` for the [closed-loop comparison](embodiment-fixture-section-tracking-v1.json). Keep the original controller geometry, feedforward, predictor, feedback gains and payload estimation schedule. Change only the rigid plant from the 50 × 70 × 4 mm section to 80 × 100 × 6 mm on development task `panel_rows-02`.
+
+The reference completes 384 updates and finishes with 0.144 mm position error. The heavier plant crosses a sampled joint travel limit on update 49, before the first payload estimate. Neither run clips a torque request. The heavier design has no terminal pose, and its partial tracking error covers a shorter interval. The prescribed torque screen established that the specified motion fits the output limits. The original controller fails to realize that motion on the larger section.

@@ -1,0 +1,159 @@
+{
+  "cases": [
+    {
+      "at_2s": {
+        "angle_rad": 0.0017164915556221328,
+        "position_base_m": [
+          -6.620481293517777e-06,
+          -0.00033339100477944306,
+          5.057773838117868e-05
+        ],
+        "position_norm_m": 0.0003372706635036012,
+        "rotation_vector_base_rad": [
+          -0.00038048634756775466,
+          -0.0015734258423749697,
+          -0.0005708804764425352
+        ],
+        "tick": 96,
+        "time_s": 2.0
+      },
+      "at_4s": {
+        "angle_rad": 0.0011374778905259477,
+        "position_base_m": [
+          -1.6997571554377977e-05,
+          -0.00014241476184298496,
+          -7.170746901388747e-06
+        ],
+        "position_norm_m": 0.00014360467067844312,
+        "rotation_vector_base_rad": [
+          0.0005321431071687582,
+          6.168779012791058e-06,
+          -0.001005306724882327
+        ],
+        "speed_m_s": 6.825249136466922e-07,
+        "tick": 192,
+        "time_s": 4.0
+      },
+      "clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "criterion": {
+        "ever_qualified": true,
+        "first_confirmed_s": 2.25,
+        "first_entry_s": 2.0,
+        "first_qualifying_interval_start_s": 2.0,
+        "last_sample_finishes_dwell": true,
+        "longest_observed_residence_s": 2.0,
+        "observed_exits_after_confirmation_s": []
+      },
+      "fit": {
+        "first_sample_s": 0.0,
+        "intervals": 48,
+        "last_sample_s": 0.5,
+        "mass_kg": 0.5493935130376347,
+        "raw_history_sha256": "7a7e756db81571a54c55d738c7f7ae2d26a29db5fa66696010b5793be9c09b75",
+        "residual_rms_nm": 0.04389782124007794,
+        "rms_sensitivity_nm_per_kg": 2.022490609584785,
+        "status": "interior",
+        "unbounded_estimate_kg": 0.5493935130376347,
+        "update_index": 49,
+        "update_s": 0.5104166666666666
+      },
+      "hold_fit": {
+        "late_fit": {
+          "first_sample_s": 1.4895833333333333,
+          "intervals": 48,
+          "last_sample_s": 1.9895833333333333,
+          "mass_kg": 0.5498741153767763,
+          "raw_history_sha256": "9d831b1b9d9e7c1ad22205737c20e3e98ca0952170b4ceba6624d8b506043fe8",
+          "residual_rms_nm": 0.04892121860734205,
+          "rms_sensitivity_nm_per_kg": 2.2892525829409127,
+          "status": "interior",
+          "unbounded_estimate_kg": 0.5498741153767763,
+          "update_index": 192,
+          "update_s": 2.0
+        },
+        "mass_kg": 0.5496338142072055,
+        "status": "equal_weight"
+      },
+      "peak_requested_nm": [
+        0.0225439737167279,
+        4.612525756256968,
+        2.417771268166601,
+        0.3578657345151657,
+        1.3784689192104977,
+        0.02289726183767276
+      ],
+      "rigid_command_tracking_rms_m": 0.00822361380037758,
+      "status": "completed",
+      "transfer_orientation_rms_rad": 0.06043435328550205,
+      "transfer_position_rms_m": 0.008222503743222176,
+      "updates": 384,
+      "width_height_wall_mm": [
+        50,
+        70,
+        4
+      ]
+    },
+    {
+      "at_2s": null,
+      "at_4s": null,
+      "clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "criterion": {
+        "ever_qualified": false,
+        "first_confirmed_s": null,
+        "first_entry_s": null,
+        "first_qualifying_interval_start_s": null,
+        "last_sample_finishes_dwell": false,
+        "longest_observed_residence_s": 0.0,
+        "observed_exits_after_confirmation_s": []
+      },
+      "fit": null,
+      "hold_fit": null,
+      "peak_requested_nm": [
+        0.4482261346242612,
+        4.908675717118234,
+        4.1213525787272305,
+        0.5539393345805873,
+        1.1453821567003866,
+        0.11327738423336664
+      ],
+      "rigid_command_tracking_rms_m": 0.01997939158741517,
+      "status": "sampled_joint_travel_violation",
+      "transfer_orientation_rms_rad": 0.6951485246120507,
+      "transfer_position_rms_m": 0.019977853001728697,
+      "updates": 49,
+      "width_height_wall_mm": [
+        80,
+        100,
+        6
+      ]
+    }
+  ],
+  "controller_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "controller_section_mm": [
+    50,
+    70,
+    4
+  ],
+  "drive_source_sha256": "6ce0de5e6cd129f24a03a43e6918ecb18a01759b062fcae1626daa1f2ba1a4c2",
+  "payload_kg": 0.55,
+  "reference_metrics_verified": true,
+  "schema": "daedalus.fixture_section_tracking.v1",
+  "scope": "Reference and heaviest section only. Same feedforward, reference geometry, delayed predictor, mass estimator, feedback, torque limits and clock rates. Only physical rigid plant section changes. Payload adaptation remains active. No structural flexibility, physical hardware qualification or reserved task.",
+  "source_sha256": "319a9ee12b76f039e9b060f5c0194da9b716fd4078ff719e99244dac40dc463f",
+  "task_id": "panel_rows-02",
+  "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+}
