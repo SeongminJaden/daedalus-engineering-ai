@@ -1,0 +1,81 @@
+{
+  "cases": {
+    "one_newton_rigid_boundary": {
+      "governing_planes": [
+        "deflection_z"
+      ],
+      "minimum_common_stiffness_nm_rad": null,
+      "planes": {
+        "deflection_y": {
+          "budget_m": 4.9882964559960636e-08,
+          "force_n": 1.0,
+          "minimum_stiffness_nm_rad": 1196690.5117873028,
+          "rigid_floor_m": 3.2201651836927696e-08,
+          "status": "finite"
+        },
+        "deflection_z": {
+          "budget_m": 4.9882964559960636e-08,
+          "force_n": 1.0,
+          "minimum_stiffness_nm_rad": null,
+          "rigid_floor_m": 4.9882964559960636e-08,
+          "status": "rigid_only"
+        }
+      },
+      "status": "rigid_only"
+    },
+    "ten_newtons_one_micrometre": {
+      "governing_planes": [
+        "deflection_z"
+      ],
+      "minimum_common_stiffness_nm_rad": 422192.95267200307,
+      "planes": {
+        "deflection_y": {
+          "budget_m": 1e-06,
+          "displacement_m": 8.231868727696705e-07,
+          "force_n": 10.0,
+          "margin_m": 1.7681312723032943e-07,
+          "minimum_stiffness_nm_rad": 312088.1222755562,
+          "rigid_floor_m": 3.2201651836927697e-07,
+          "status": "finite"
+        },
+        "deflection_z": {
+          "budget_m": 1e-06,
+          "displacement_m": 1e-06,
+          "force_n": 10.0,
+          "margin_m": 1.4209238778899435e-23,
+          "minimum_stiffness_nm_rad": 422192.95267200307,
+          "rigid_floor_m": 4.988296455996063e-07,
+          "status": "finite"
+        }
+      },
+      "status": "finite"
+    },
+    "ten_newtons_tight_budget": {
+      "governing_planes": [
+        "deflection_z"
+      ],
+      "minimum_common_stiffness_nm_rad": null,
+      "planes": {
+        "deflection_y": {
+          "budget_m": 4e-07,
+          "force_n": 10.0,
+          "minimum_stiffness_nm_rad": 2713274.4946926865,
+          "rigid_floor_m": 3.2201651836927697e-07,
+          "status": "finite"
+        },
+        "deflection_z": {
+          "budget_m": 4e-07,
+          "force_n": 10.0,
+          "minimum_stiffness_nm_rad": null,
+          "rigid_floor_m": 4.988296455996063e-07,
+          "status": "infeasible"
+        }
+      },
+      "status": "infeasible"
+    }
+  },
+  "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "schema": "daedalus.fixture_stiffness_budget.v1",
+  "scope": "Illustrative independent transverse tip force magnitudes and displacement budgets. The same rotational stiffness must satisfy both principal planes. No simultaneous resultant-motion or dynamic requirement. Arithmetic uses exact ratios of the supplied binary floating point inputs and rounds finite minimum stiffness upward before replay.",
+  "source_sha256": "1722f56ee9b57324d402a84033f4a70906a1108a2fbace9d097a8d44a48e0ca2"
+}

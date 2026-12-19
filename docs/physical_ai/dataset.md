@@ -932,3 +932,5 @@ The [bending frequencies](embodiment-fixture-bending-modes-v1.json) are design-l
 The [beam convergence record](embodiment-fixture-beam-convergence-v1.json) pairs model variants by design hash, tip scenario, plane and element count. Mesh refinements belong to the same design split. Frequencies are computed labels.
 
 The [joint compliance sweep](embodiment-fixture-joint-compliance-v1.json) groups both planes by design digest and dimensional stiffness. A null stiffness denotes a rigid clamp. Keep bending, shear and support contributions in m/N.
+
+[Inverse stiffness cases](embodiment-fixture-stiffness-budget-v1.json) preserve each plane's force, displacement allowance and rigid floor. Interpret a null common stiffness through its status. An infeasible design, a rigid-only solution and an unloaded design have different meanings.

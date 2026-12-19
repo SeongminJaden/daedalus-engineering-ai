@@ -16240,3 +16240,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Joint compliance](embodiment.md#shared-joint-stiffness) shows that a hypothetical 100,000 N·m/rad support contributes over 80% of the static deflection in both planes. Next solve for minimum stiffness under an explicit incremental tip force and displacement budget, including infeasible rigid limits.
 
 [Registration agreement](pai-2-compression.md#registration-agreement) isolates ten conflicting targets in the archived export at 10 µm observation uncertainty and 5 µm translation. Next bound actual command displacement from marker midpoint and rotation errors. No new organizer email. Live reports and APP access remain unverified. No uploads, cloud resources or debits.
+
+### Inverse stiffness and command motion — 2026-12-20 KST
+
+[Minimum joint stiffness](embodiment.md#minimum-joint-stiffness) identifies a 0.499 µm Z displacement floor at 10 N. Next solve the simultaneous Y/Z load case with a resultant displacement limit and check the single-axis limit.
+
+[Command uncertainty](pai-2-compression.md#command-uncertainty) removes both clearance guarantees for four archived job 400 targets at 5 µm marker and translation limits. Next construct explicit marker and translation witnesses and replay the limiting facet. No new organizer email. Live reports and APP approval remain unverified. No uploads, provisioning or debits.

@@ -1519,3 +1519,9 @@ Run `python -m projects.manipulator.embodiment_fixture_joint_compliance` to repr
 | Rigid | 0.032 | 0.050 | 855.1 | 688.6 |
 
 At 100,000 N·m/rad the root accounts for more than 80% of compliance in both planes. The stiffness values are hypothetical. The frequencies use the same loaded tip and 32 elements as the preceding study.
+
+### Minimum joint stiffness
+
+Run `python -m projects.manipulator.embodiment_fixture_stiffness_budget` to reproduce the [inverse design cases](embodiment-fixture-stiffness-budget-v1.json). For each independent transverse force F, subtract the rigid-clamp displacement from its budget. With positive slack s, the required stiffness is FL²/s. Take the larger requirement and replay both loads at that stiffness.
+
+Separate 10 N loads and a 1 µm limit require 422,193 N·m/rad, rounded up to a whole unit. Local Z governs. The predicted Y and Z displacements are 0.823 and 1.000 µm. At a 0.4 µm limit, the Z beam alone deflects 0.499 µm even with a rigid clamp. A stiffer joint cannot resolve that case. These illustrative static loads exclude simultaneous components, dynamic response and manufacturing variation.

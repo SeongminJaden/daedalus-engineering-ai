@@ -329,3 +329,5 @@ Run `python -m scripts.workcell_edge_correlation docs/physical_ai/complex-workce
 For an offline source control run `python -m scripts.workcell_edge_interval docs/physical_ai/complex-workcell-001.glb --candidate`. Record deferred trays separately from collisions. The source control supplies no APP measurement.
 
 For a local identity check run `python -m scripts.workcell_registration_agreement docs/physical_ai/complex-workcell-001.glb --candidate`. Source and candidate partitions must match at every radius and translation limit before comparing a future APP export.
+
+Run `python -m scripts.workcell_command_bound docs/physical_ai/complex-workcell-001.glb --candidate` before comparing any APP export. Check that all paired source margins reproduce under the identity control, including targets at the fixed tray centers.

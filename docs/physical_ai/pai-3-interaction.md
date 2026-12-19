@@ -297,3 +297,5 @@ Across [four matched row 02 comparisons](embodiment.md#matched-refits-on-row-02)
 The [beam mesh study](embodiment.md#beam-mesh-convergence) isolates transverse shear and rotary inertia before introducing joint compliance. Retain the clamped solution as a reference for the rigid limit.
 
 [Equal joint stiffness](embodiment.md#shared-joint-stiffness) separates rotational support compliance from the section contribution. Use the full compliance when predicting incremental tip motion under a transverse force.
+
+Use the [inverse stiffness calculation](embodiment.md#minimum-joint-stiffness) before ranking joints. A displacement allowance below the rigid floor requires changes to the link or load case.
