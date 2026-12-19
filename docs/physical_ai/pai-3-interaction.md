@@ -299,3 +299,5 @@ The [beam mesh study](embodiment.md#beam-mesh-convergence) isolates transverse s
 [Equal joint stiffness](embodiment.md#shared-joint-stiffness) separates rotational support compliance from the section contribution. Use the full compliance when predicting incremental tip motion under a transverse force.
 
 Use the [inverse stiffness calculation](embodiment.md#minimum-joint-stiffness) before ranking joints. A displacement allowance below the rigid floor requires changes to the link or load case.
+
+Use the [resultant displacement limit](embodiment.md#resultant-displacement-limit) when both transverse forces act at the same instant. Pair forces by time before evaluating the norm.

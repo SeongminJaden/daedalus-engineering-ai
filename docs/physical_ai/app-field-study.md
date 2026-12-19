@@ -331,3 +331,5 @@ For an offline source control run `python -m scripts.workcell_edge_interval docs
 For a local identity check run `python -m scripts.workcell_registration_agreement docs/physical_ai/complex-workcell-001.glb --candidate`. Source and candidate partitions must match at every radius and translation limit before comparing a future APP export.
 
 Run `python -m scripts.workcell_command_bound docs/physical_ai/complex-workcell-001.glb --candidate` before comparing any APP export. Check that all paired source margins reproduce under the identity control, including targets at the fixed tray centers.
+
+Run `python -m scripts.workcell_command_witness docs/physical_ai/complex-workcell-001.glb --candidate` as a local replay control. All 40 source commands should remain clear. Preserve the per-command marker offsets separately from the shared translation.

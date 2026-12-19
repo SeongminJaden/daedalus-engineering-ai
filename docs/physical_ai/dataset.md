@@ -934,3 +934,5 @@ The [beam convergence record](embodiment-fixture-beam-convergence-v1.json) pairs
 The [joint compliance sweep](embodiment-fixture-joint-compliance-v1.json) groups both planes by design digest and dimensional stiffness. A null stiffness denotes a rigid clamp. Keep bending, shear and support contributions in m/N.
 
 [Inverse stiffness cases](embodiment-fixture-stiffness-budget-v1.json) preserve each plane's force, displacement allowance and rigid floor. Interpret a null common stiffness through its status. An infeasible design, a rigid-only solution and an unloaded design have different meanings.
+
+The [resultant budget](embodiment-fixture-resultant-budget-v1.json) stores signed Y and Z components in the declared order. Compare simultaneous loads using the Euclidean norm. Retain infeasible and rigid-only cases when grouping by design.

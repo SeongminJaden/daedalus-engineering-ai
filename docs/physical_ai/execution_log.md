@@ -16246,3 +16246,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Minimum joint stiffness](embodiment.md#minimum-joint-stiffness) identifies a 0.499 µm Z displacement floor at 10 N. Next solve the simultaneous Y/Z load case with a resultant displacement limit and check the single-axis limit.
 
 [Command uncertainty](pai-2-compression.md#command-uncertainty) removes both clearance guarantees for four archived job 400 targets at 5 µm marker and translation limits. Next construct explicit marker and translation witnesses and replay the limiting facet. No new organizer email. Live reports and APP approval remain unverified. No uploads, provisioning or debits.
+
+### Simultaneous loads and limiting marker offsets — 2026-12-20 KST
+
+[Resultant motion](embodiment.md#resultant-displacement-limit) requires 726,778 N·m/rad for simultaneous +10 and −10 N transverse forces at 1 µm. Next evaluate temporally paired force components from the frozen fixture trace and compare the governing instant with a componentwise peak envelope.
+
+[Command replay](pai-2-compression.md#replaying-marker-perturbations) reproduces eight additional contact cases under separate perturbations in archived job 400. Next replay each realization across all five targets sharing a tray and diagonal to quantify co-occurrence. No new organizer email. Live reports and APP eligibility remain unverified. No spending or uploads.

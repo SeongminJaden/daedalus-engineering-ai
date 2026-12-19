@@ -1,0 +1,82 @@
+{
+  "cases": {
+    "rigid_boundary": {
+      "budget_m": 4.9882964559960636e-08,
+      "forces_n": {
+        "deflection_y": 0.0,
+        "deflection_z": -1.0
+      },
+      "minimum_common_stiffness_nm_rad": null,
+      "rigid_displacement_m": [
+        0.0,
+        -4.9882964559960636e-08
+      ],
+      "rigid_resultant_m": 4.9882964559960636e-08,
+      "status": "rigid_only"
+    },
+    "simultaneous": {
+      "budget_m": 1e-06,
+      "displacement_m": [
+        6.131519011686035e-07,
+        -7.899650283989329e-07
+      ],
+      "forces_n": {
+        "deflection_y": 10.0,
+        "deflection_z": -10.0
+      },
+      "minimum_common_stiffness_nm_rad": 726777.3146688298,
+      "previous_float_nm_rad": 726777.3146688297,
+      "previous_float_passes": false,
+      "resultant_m": 1e-06,
+      "rigid_displacement_m": [
+        3.2201651836927697e-07,
+        -4.988296455996063e-07
+      ],
+      "rigid_resultant_m": 5.937387080456349e-07,
+      "status": "finite"
+    },
+    "single_z": {
+      "budget_m": 1e-06,
+      "displacement_m": [
+        0.0,
+        1e-06
+      ],
+      "forces_n": {
+        "deflection_y": 0.0,
+        "deflection_z": 10.0
+      },
+      "minimum_common_stiffness_nm_rad": 422192.95267200307,
+      "previous_float_nm_rad": 422192.952672003,
+      "previous_float_passes": false,
+      "resultant_m": 1e-06,
+      "rigid_displacement_m": [
+        0.0,
+        4.988296455996063e-07
+      ],
+      "rigid_resultant_m": 4.988296455996063e-07,
+      "status": "finite"
+    },
+    "too_tight": {
+      "budget_m": 5.5e-07,
+      "forces_n": {
+        "deflection_y": 10.0,
+        "deflection_z": -10.0
+      },
+      "minimum_common_stiffness_nm_rad": null,
+      "rigid_displacement_m": [
+        3.2201651836927697e-07,
+        -4.988296455996063e-07
+      ],
+      "rigid_resultant_m": 5.937387080456349e-07,
+      "status": "infeasible"
+    }
+  },
+  "component_order": [
+    "deflection_y",
+    "deflection_z"
+  ],
+  "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "schema": "daedalus.fixture_resultant_budget.v1",
+  "scope": "Simultaneous signed transverse tip forces in two independent principal planes. Euclidean tip translation under equal dimensional rotational stiffness; fixed root translation. Exact squared-displacement comparison on binary input values. Quasi-static, without cross-axis coupling.",
+  "source_sha256": "1722f56ee9b57324d402a84033f4a70906a1108a2fbace9d097a8d44a48e0ca2"
+}

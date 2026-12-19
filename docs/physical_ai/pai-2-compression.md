@@ -12355,3 +12355,9 @@ Run `python -m scripts.workcell_registration_agreement WEB_400.glb` for the [tar
 Run `python -m scripts.workcell_command_bound WEB_400.glb` for [paired margins](workcell-command-bound-v1.json). The tray datum is fixed independently. Subtracting its fitted location cancels the marker midpoint. For a corrected diagonal span D and marker disk radius e, the remaining rotation is bounded by asin(2e/D). For each facet, add the maximum projected rotation of the target about its tray center to the independent maximum projected translation over both 5 µm paths.
 
 At e = 5 µm, both registrations retain positive margins on all 20 source targets. In job 400, both retain clearance on six targets, one on ten and neither on four. At zero error those counts are ten, ten and zero. A loss of guaranteed clearance identifies a possible contact. Different targets can attain their minimum margins at different perturbations.
+
+### Replaying marker perturbations
+
+Run `python -m scripts.workcell_command_witness WEB_400.glb` for [40 per-command realizations](workcell-command-witness-v1.json). Project the measured diagonal onto the limiting ray and split the change equally between its endpoints. Refit the command from the perturbed markers, apply the independent reference chord and check every facet. The marker and chord limits are each 5 µm.
+
+Eight commands that cleared the translation sweep alone admit contact after perturbing the markers. For tray 3, target 3, diagonal 2–6, the minimum changes from +0.260 to −3.276 µm. Each record uses its own offsets. These synthetic perturbations do not establish simultaneous contact or measured sensor noise.

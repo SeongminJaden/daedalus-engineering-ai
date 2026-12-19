@@ -1525,3 +1525,9 @@ At 100,000 N·m/rad the root accounts for more than 80% of compliance in both pl
 Run `python -m projects.manipulator.embodiment_fixture_stiffness_budget` to reproduce the [inverse design cases](embodiment-fixture-stiffness-budget-v1.json). For each independent transverse force F, subtract the rigid-clamp displacement from its budget. With positive slack s, the required stiffness is FL²/s. Take the larger requirement and replay both loads at that stiffness.
 
 Separate 10 N loads and a 1 µm limit require 422,193 N·m/rad, rounded up to a whole unit. Local Z governs. The predicted Y and Z displacements are 0.823 and 1.000 µm. At a 0.4 µm limit, the Z beam alone deflects 0.499 µm even with a rigid clamp. A stiffer joint cannot resolve that case. These illustrative static loads exclude simultaneous components, dynamic response and manufacturing variation.
+
+### Resultant displacement limit
+
+Run `python -m projects.manipulator.embodiment_fixture_resultant_budget` for the [signed force cases](embodiment-fixture-resultant-budget-v1.json). For each stiffness, compute displacement in each principal plane and compare the sum of squares with the squared budget. The solver checks the adjacent smaller representable stiffness as well.
+
+Simultaneous forces of +10 N in Y and −10 N in Z require 726,778 N·m/rad rounded upward to keep tip motion within 1 µm. The limiting displacement components are +0.613 and −0.790 µm. A Z-only load of 10 N recovers the earlier 422,193 N·m/rad threshold. The simultaneous rigid floor of 0.594 µm precludes a 0.55 µm budget. The calculation assumes quasi-static loading and uncoupled principal planes.
