@@ -1543,3 +1543,9 @@ This quasi-static replay represents downstream forces as a tip load. It omits di
 Run `python -m projects.manipulator.embodiment_fixture_moment_budget` for the [paired force and moment replay](embodiment-fixture-moment-budget-v1.json). At 0.5104 s, local bending moments My = −0.640 and Mz = −1.589 N·m accompany the transverse forces. At the earlier force-only stiffness the predicted displacement reaches 3.446 µm. Meeting the illustrative 1 µm limit across all 768 samples requires 914,444 N·m/rad, 7.46 times the force-only estimate. During the hold the threshold is 709,724.4 N·m/rad.
 
 For a beam along X, Mz contributes to Y displacement and −My to Z. Write the displacement vector as a + b/K, where a is the clamped response and b/K is the root rotation contribution. Intersect the admissible stiffness intervals across samples. Opposing contributions can impose an upper bound. The model omits distributed forearm loads, axial strain, torsion and dynamic flexibility. These calculations cannot establish a hardware rating.
+
+### Distributed forearm loads
+
+Run `python -m projects.manipulator.embodiment_fixture_body_budget` for the [distributed load replay](embodiment-fixture-body-budget-v1.json). Integrating the forearm body force and distributed rotary couple raises the 1 µm stiffness threshold from 914,444 to 1,009,276 N·m/rad. Tick 98 still governs. During the hold the threshold reaches 778,983.1 N·m/rad. Across 768 states, the maximum component discrepancy between integrated and independently calculated rigid-body root moments is below 1.4 × 10⁻¹⁵ N·m.
+
+The comparison checks equilibrium. The displacement calculation remains quasi-static and excludes axial displacement, torsion and elastic vibration. The threshold applies at the forearm end, before propagating rotation to an offset tool.

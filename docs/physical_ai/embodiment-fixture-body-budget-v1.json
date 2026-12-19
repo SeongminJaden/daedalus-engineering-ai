@@ -1,0 +1,103 @@
+{
+  "budget_m": 1e-06,
+  "compliance_source_sha256": "1722f56ee9b57324d402a84033f4a70906a1108a2fbace9d097a8d44a48e0ca2",
+  "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "distal_source_sha256": "398a7dc46e95464416ecdb275a2946e22ee2ec5abeaec7ef12b588da602a6375",
+  "max_root_moment_component_error_nm": 1.3322676295501878e-15,
+  "periods": {
+    "entire_trace": {
+      "distal_only_nm_rad": 914443.9959106923,
+      "increase_nm_rad": 94831.77915734379,
+      "lower_witness": {
+        "integrated_rotary_couple_nm": [
+          0.0001676868081323806,
+          3.315333440889372e-05,
+          8.023255576128634e-05
+        ],
+        "rigid_displacement_m": [
+          -5.820174508564816e-07,
+          2.7565974646831737e-07
+        ],
+        "root_coefficient_nm2": [
+          -0.35169272831562104,
+          0.09152938802503521
+        ],
+        "root_moment_nm": [
+          0.35104849699725205,
+          -0.6292342910235101,
+          -2.417771268166617
+        ],
+        "tick": 98,
+        "time_s": 0.5104166666666666
+      },
+      "maximum_nm_rad": null,
+      "minimum_nm_rad": 1009275.775068036,
+      "status": "finite",
+      "upper_witness": null
+    },
+    "hold": {
+      "distal_only_nm_rad": 709724.387856027,
+      "increase_nm_rad": 69258.6809117886,
+      "lower_witness": {
+        "integrated_rotary_couple_nm": [
+          1.3342855542251392e-06,
+          2.4179798948103156e-07,
+          2.1495208561228483e-06
+        ],
+        "rigid_displacement_m": [
+          -5.61427502260339e-07,
+          6.943131030315524e-08
+        ],
+        "root_coefficient_nm2": [
+          -0.33780310764522214,
+          0.023140343208298542
+        ],
+        "root_moment_nm": [
+          0.07869447802571154,
+          -0.15908221137381334,
+          -2.3222847167572116
+        ],
+        "tick": 384,
+        "time_s": 2.0
+      },
+      "maximum_nm_rad": null,
+      "minimum_nm_rad": 778983.0687678156,
+      "status": "finite",
+      "upper_witness": null
+    },
+    "transfer": {
+      "distal_only_nm_rad": 914443.9959106923,
+      "increase_nm_rad": 94831.77915734379,
+      "lower_witness": {
+        "integrated_rotary_couple_nm": [
+          0.0001676868081323806,
+          3.315333440889372e-05,
+          8.023255576128634e-05
+        ],
+        "rigid_displacement_m": [
+          -5.820174508564816e-07,
+          2.7565974646831737e-07
+        ],
+        "root_coefficient_nm2": [
+          -0.35169272831562104,
+          0.09152938802503521
+        ],
+        "root_moment_nm": [
+          0.35104849699725205,
+          -0.6292342910235101,
+          -2.417771268166617
+        ],
+        "tick": 98,
+        "time_s": 0.5104166666666666
+      },
+      "maximum_nm_rad": null,
+      "minimum_nm_rad": 1009275.775068036,
+      "status": "finite",
+      "upper_witness": null
+    }
+  },
+  "sample_count": 768,
+  "schema": "daedalus.fixture_body_budget.v1",
+  "scope": "Paired rigid-state equivalent-static loading on [0,4) s. Distal wrench, affine forearm body force and distributed rotary couple. Beam-end transverse bending, shear and root rotation only. Omits axial displacement, torsional twist, elastic dynamics and hardware validation.",
+  "source_sha256": "e576d8f4093aa2a660b1225b07428b0ef20e62d19d1845fd6b4d212cbc6fb164"
+}

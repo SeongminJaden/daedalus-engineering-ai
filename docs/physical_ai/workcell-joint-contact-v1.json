@@ -1,0 +1,206 @@
+{
+  "schema": "daedalus.workcell_joint_contact.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "cases": [
+    {
+      "witness_index": 11,
+      "tray": "1",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 3,
+      "clear_scale": 0.7427277285605669,
+      "blocked_scale": 0.7427277294918895,
+      "facet": 30,
+      "clear_gap_um": 4.06751166082131e-09,
+      "blocked_gap_um": -3.868930953387917e-09
+    },
+    {
+      "witness_index": 13,
+      "tray": "1",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 3,
+      "clear_scale": 0.7427277285605669,
+      "blocked_scale": 0.7427277294918895,
+      "facet": 30,
+      "clear_gap_um": 4.06751166082131e-09,
+      "blocked_gap_um": -3.868930953387917e-09
+    },
+    {
+      "witness_index": 15,
+      "tray": "1",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 5,
+      "clear_scale": 0.7411505589261651,
+      "blocked_scale": 0.7411505598574877,
+      "facet": 94,
+      "clear_gap_um": 5.8492064525239584e-09,
+      "blocked_gap_um": -2.087237938042108e-09
+    },
+    {
+      "witness_index": 17,
+      "tray": "1",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 5,
+      "clear_scale": 0.7411505589261651,
+      "blocked_scale": 0.7411505598574877,
+      "facet": 94,
+      "clear_gap_um": 5.8492064525239584e-09,
+      "blocked_gap_um": -2.087237938042108e-09
+    },
+    {
+      "witness_index": 19,
+      "tray": "1",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 5,
+      "clear_scale": 0.7411505589261651,
+      "blocked_scale": 0.7411505598574877,
+      "facet": 94,
+      "clear_gap_um": 5.8492064525239584e-09,
+      "blocked_gap_um": -2.087237938042108e-09
+    },
+    {
+      "witness_index": 30,
+      "tray": "3",
+      "markers": [
+        0,
+        8
+      ],
+      "target": 3,
+      "clear_scale": 0.832653165794909,
+      "blocked_scale": 0.8326531667262316,
+      "facet": 30,
+      "clear_gap_um": 2.5774102851983116e-09,
+      "blocked_gap_um": -5.374054090623304e-09
+    },
+    {
+      "witness_index": 31,
+      "tray": "3",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 3,
+      "clear_scale": 0.6162074254825711,
+      "blocked_scale": 0.6162074264138937,
+      "facet": 94,
+      "clear_gap_um": 4.072465031867978e-09,
+      "blocked_gap_um": -3.8747876018874194e-09
+    },
+    {
+      "witness_index": 32,
+      "tray": "3",
+      "markers": [
+        0,
+        8
+      ],
+      "target": 3,
+      "clear_scale": 0.832653165794909,
+      "blocked_scale": 0.8326531667262316,
+      "facet": 30,
+      "clear_gap_um": 2.5774102851983116e-09,
+      "blocked_gap_um": -5.374054090623304e-09
+    },
+    {
+      "witness_index": 33,
+      "tray": "3",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 3,
+      "clear_scale": 0.6162074254825711,
+      "blocked_scale": 0.6162074264138937,
+      "facet": 94,
+      "clear_gap_um": 4.072465031867978e-09,
+      "blocked_gap_um": -3.8747876018874194e-09
+    },
+    {
+      "witness_index": 35,
+      "tray": "3",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 3,
+      "clear_scale": 0.6162074254825711,
+      "blocked_scale": 0.6162074264138937,
+      "facet": 94,
+      "clear_gap_um": 4.072465031867978e-09,
+      "blocked_gap_um": -3.8747876018874194e-09
+    },
+    {
+      "witness_index": 36,
+      "tray": "3",
+      "markers": [
+        0,
+        8
+      ],
+      "target": 5,
+      "clear_scale": 0.8310196679085493,
+      "blocked_scale": 0.8310196688398719,
+      "facet": 94,
+      "clear_gap_um": 4.690834387588438e-10,
+      "blocked_gap_um": -7.476147700913316e-09
+    },
+    {
+      "witness_index": 37,
+      "tray": "3",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 5,
+      "clear_scale": 0.6178406719118357,
+      "blocked_scale": 0.6178406728431582,
+      "facet": 30,
+      "clear_gap_um": 3.349676092057052e-11,
+      "blocked_gap_um": -7.927762446513498e-09
+    },
+    {
+      "witness_index": 38,
+      "tray": "3",
+      "markers": [
+        0,
+        8
+      ],
+      "target": 5,
+      "clear_scale": 0.8310196679085493,
+      "blocked_scale": 0.8310196688398719,
+      "facet": 94,
+      "clear_gap_um": 4.690834387588438e-10,
+      "blocked_gap_um": -7.476147700913316e-09
+    },
+    {
+      "witness_index": 39,
+      "tray": "3",
+      "markers": [
+        2,
+        6
+      ],
+      "target": 5,
+      "clear_scale": 0.6178406719118357,
+      "blocked_scale": 0.6178406728431582,
+      "facet": 30,
+      "clear_gap_um": 3.349676092057052e-11,
+      "blocked_gap_um": -7.927762446513498e-09
+    }
+  ],
+  "scope": "Linear scaling of corrected marker offsets and the translation vector together. Only targets clear in all three controls. Fixed datum. Numerical brackets in double precision."
+}

@@ -305,3 +305,5 @@ Use the [resultant displacement limit](embodiment.md#resultant-displacement-limi
 The [time-paired replay](embodiment.md#time-paired-force-budget) compares transfer and hold under the same 1 µm budget. Both phases use forces reconstructed from the frozen simulated trajectory.
 
 The [distal moment replay](embodiment.md#distal-bending-moments) supersedes the force-only estimate for this simulated trajectory. Translation of the applied wrench to the root must include the transverse force lever arm exactly once.
+
+The [distributed forearm replay](embodiment.md#distributed-forearm-loads) includes the link's own gravity and inertial loading. Compare the resulting forearm-end motion with the tool offset before applying an assembly tolerance.

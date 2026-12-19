@@ -12373,3 +12373,9 @@ For example, witness 1 uses tray 0 and markers 2 and 6. Targets 1, 3, 5 and 7 lo
 Run `python -m scripts.workcell_tray_ablation WEB_400.glb` for the [four controls](workcell-tray-ablation-v1.json). Keep the diagonal fixed and remove the marker offsets, the translation or both. In all ten replays with four blocked targets, those same four targets were already blocked before either perturbation. The four-target pattern therefore cannot be attributed to the added errors.
 
 In 14 other rows, a target clears each individual control and loses clearance only with both perturbations present. These rows represent six distinct tray, diagonal and target combinations. The source stays clear in every control. The counts describe selected geometric cases and do not estimate incidence.
+
+### First contact under combined offsets
+
+Run `python -m scripts.workcell_joint_contact WEB_400.glb` for the [first-contact brackets](workcell-joint-contact-v1.json). Scale both corrected marker offsets and the translation vector linearly from zero to their recorded values. The rotation follows the changing marker direction. A curvature bound checks that each facet remains clear or decreases throughout the ramp before bisection.
+
+For the 14 combined-only cases, contact starts between 61.62% and 83.27% of the specified ramps. Independent marker refits at scales one millionth below and above each bracket reproduced all 28 clearance decisions. These are path-specific thresholds for six distinct tray, target and diagonal combinations.
