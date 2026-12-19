@@ -16258,3 +16258,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Paired forces](embodiment.md#time-paired-force-budget) govern at tick 98. Combining peaks from distinct instants increases the requirement by 4.1 N·m/rad. Next include distal tip moments with consistent signs and compare against the force-only trace.
 
 [Shared offsets](pai-2-compression.md#shared-tray-perturbations) reproduce four simultaneous losses of clearance on one tray in ten targeted replays of archived job 400. Next isolate the marker and translation contributions in those same rows. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.
+
+### Distal moments and tray controls — 2026-12-20 KST
+
+[Distal moments](embodiment.md#distal-bending-moments) raise the simulated stiffness threshold by a factor of 7.46. Next integrate the forearm distributed body force and rotary couple and check the root moment balance before recomputing stiffness.
+
+[Tray controls](pai-2-compression.md#separating-marker-and-translation-effects) show all ten four-target blocks predate the perturbations. Six distinct combinations require both perturbations in at least one replay. Next locate the first contact along a joint scaling of the two offsets for these cases. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.

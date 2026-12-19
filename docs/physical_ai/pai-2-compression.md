@@ -12367,3 +12367,9 @@ Eight commands that cleared the translation sweep alone admit contact after pert
 Run `python -m scripts.workcell_tray_replay WEB_400.glb` to [replay each witness](workcell-tray-replay-v1.json) across all five targets on the same tray and diagonal. The source receives the identical corrected marker offsets and translation. All 40 source replays retain positive margins. On the archived export, 11 replays block no targets, 14 block one, five block three and ten block four.
 
 For example, witness 1 uses tray 0 and markers 2 and 6. Targets 1, 3, 5 and 7 lose clearance together while the central target retains 11.97 µm. These deliberately selected offsets can repeat and do not estimate a failure rate.
+
+### Separating marker and translation effects
+
+Run `python -m scripts.workcell_tray_ablation WEB_400.glb` for the [four controls](workcell-tray-ablation-v1.json). Keep the diagonal fixed and remove the marker offsets, the translation or both. In all ten replays with four blocked targets, those same four targets were already blocked before either perturbation. The four-target pattern therefore cannot be attributed to the added errors.
+
+In 14 other rows, a target clears each individual control and loses clearance only with both perturbations present. These rows represent six distinct tray, diagonal and target combinations. The source stays clear in every control. The counts describe selected geometric cases and do not estimate incidence.

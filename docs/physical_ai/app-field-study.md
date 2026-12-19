@@ -335,3 +335,5 @@ Run `python -m scripts.workcell_command_bound docs/physical_ai/complex-workcell-
 Run `python -m scripts.workcell_command_witness docs/physical_ai/complex-workcell-001.glb --candidate` as a local replay control. All 40 source commands should remain clear. Preserve the per-command marker offsets separately from the shared translation.
 
 Run `python -m scripts.workcell_tray_replay docs/physical_ai/complex-workcell-001.glb --candidate` as an identity control. Verify equal margins on all five targets for every shared perturbation before interpreting a future APP comparison.
+
+Use `python -m scripts.workcell_tray_ablation docs/physical_ai/complex-workcell-001.glb --candidate` to check all four local controls. Preserve the zero-offset baseline before attributing a contact to combined perturbations.

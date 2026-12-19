@@ -303,3 +303,5 @@ Use the [inverse stiffness calculation](embodiment.md#minimum-joint-stiffness) b
 Use the [resultant displacement limit](embodiment.md#resultant-displacement-limit) when both transverse forces act at the same instant. Pair forces by time before evaluating the norm.
 
 The [time-paired replay](embodiment.md#time-paired-force-budget) compares transfer and hold under the same 1 µm budget. Both phases use forces reconstructed from the frozen simulated trajectory.
+
+The [distal moment replay](embodiment.md#distal-bending-moments) supersedes the force-only estimate for this simulated trajectory. Translation of the applied wrench to the root must include the transverse force lever arm exactly once.

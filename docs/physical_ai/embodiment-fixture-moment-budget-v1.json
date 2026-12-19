@@ -1,0 +1,105 @@
+{
+  "budget_m": 1e-06,
+  "force_source_sha256": "1782d1ba9101a3fca801effc19ec8f053d62d4c9ad9e622028aac1f4671c3fc0",
+  "periods": {
+    "entire_trace": {
+      "force_only_nm_rad": 122530.69877122669,
+      "increase_over_force_only_nm_rad": 791913.2971394656,
+      "lower_witness": {
+        "force_n": [
+          -9.09074239479486,
+          -4.880397989975167,
+          -0.05602752945104573
+        ],
+        "rigid_displacement_m": [
+          -5.606957264254959e-07,
+          2.7625138687011925e-07
+        ],
+        "root_coefficient_nm2": [
+          -0.334362424516237,
+          0.09184110359580534
+        ],
+        "tick": 98,
+        "time_s": 0.5104166666666666,
+        "tip_moment_nm": [
+          0.35088081018911965,
+          -0.6395270831766683,
+          -1.5887209575094032
+        ]
+      },
+      "maximum_nm_rad": null,
+      "minimum_nm_rad": 914443.9959106923,
+      "rigid_pass": true,
+      "sample_count": 768,
+      "status": "finite",
+      "upper_witness": null
+    },
+    "hold": {
+      "force_only_nm_rad": 103882.55566600605,
+      "increase_over_force_only_nm_rad": 605841.8321900209,
+      "lower_witness": {
+        "force_n": [
+          -8.602709370799191,
+          -4.239368897877154,
+          -0.0011387490514539248
+        ],
+        "rigid_displacement_m": [
+          -5.415596324700215e-07,
+          6.943671503432496e-08
+        ],
+        "root_coefficient_nm2": [
+          -0.32166136322763833,
+          0.023143198636430357
+        ],
+        "tick": 384,
+        "time_s": 2.0,
+        "tip_moment_nm": [
+          0.07869314374015732,
+          -0.15926748568740967,
+          -1.5946504369507797
+        ]
+      },
+      "maximum_nm_rad": null,
+      "minimum_nm_rad": 709724.387856027,
+      "rigid_pass": true,
+      "sample_count": 384,
+      "status": "finite",
+      "upper_witness": null
+    },
+    "transfer": {
+      "force_only_nm_rad": 122530.69877122669,
+      "increase_over_force_only_nm_rad": 791913.2971394656,
+      "lower_witness": {
+        "force_n": [
+          -9.09074239479486,
+          -4.880397989975167,
+          -0.05602752945104573
+        ],
+        "rigid_displacement_m": [
+          -5.606957264254959e-07,
+          2.7625138687011925e-07
+        ],
+        "root_coefficient_nm2": [
+          -0.334362424516237,
+          0.09184110359580534
+        ],
+        "tick": 98,
+        "time_s": 0.5104166666666666,
+        "tip_moment_nm": [
+          0.35088081018911965,
+          -0.6395270831766683,
+          -1.5887209575094032
+        ]
+      },
+      "maximum_nm_rad": null,
+      "minimum_nm_rad": 914443.9959106923,
+      "rigid_pass": true,
+      "sample_count": 384,
+      "status": "finite",
+      "upper_witness": null
+    }
+  },
+  "schema": "daedalus.fixture_moment_budget.v1",
+  "scope": "Signed local tip bending moments and transverse forces from the same distal wrench. Superposed linear bending, shear from transverse force, and root rotation. Excludes forearm body loads, axial force, torsion and dynamic flexibility. Bounds use rounded model coefficients and exact quadratic comparisons over positive finite stiffness values.",
+  "trace_source_sha256": "e576d8f4093aa2a660b1225b07428b0ef20e62d19d1845fd6b4d212cbc6fb164"
+}

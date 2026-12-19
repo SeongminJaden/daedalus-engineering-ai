@@ -938,3 +938,5 @@ The [joint compliance sweep](embodiment-fixture-joint-compliance-v1.json) groups
 The [resultant budget](embodiment-fixture-resultant-budget-v1.json) stores signed Y and Z components in the declared order. Compare simultaneous loads using the Euclidean norm. Retain infeasible and rigid-only cases when grouping by design.
 
 The [trace stiffness record](embodiment-fixture-trace-budget-v1.json) links the trajectory and compliance digests. Preserve each governing tick and phase. The independent component envelope may combine two different states and must remain separate from paired training observations.
+
+The [moment budget](embodiment-fixture-moment-budget-v1.json) preserves the trajectory and force-only reference hashes. Use signed local moments about the forearm tip. Retain both interval bounds and their governing samples when cancellation limits the feasible range.

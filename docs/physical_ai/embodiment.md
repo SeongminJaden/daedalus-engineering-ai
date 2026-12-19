@@ -1537,3 +1537,9 @@ Simultaneous forces of +10 N in Y and −10 N in Z require 726,778 N·m/rad roun
 Run `python -m projects.manipulator.embodiment_fixture_trace_budget` for the [trace comparison](embodiment-fixture-trace-budget-v1.json). The 768 sampled states span four seconds at 192 Hz. At tick 98 (0.5104 s), distal transverse forces of −4.8804 and −0.0560 N set the largest stiffness requirement for a 1 µm limit, 122,530.7 N·m/rad. Combining the largest absolute Y and Z components from ticks 98 and 107 increases the estimate by just 4.1 N·m/rad. During the hold the paired requirement peaks at 103,882.6 N·m/rad.
 
 This quasi-static replay represents downstream forces as a tip load. It omits distal moments, distributed forearm loading and axial force. The observed peak applies only to the sampled trajectory.
+
+### Distal bending moments
+
+Run `python -m projects.manipulator.embodiment_fixture_moment_budget` for the [paired force and moment replay](embodiment-fixture-moment-budget-v1.json). At 0.5104 s, local bending moments My = −0.640 and Mz = −1.589 N·m accompany the transverse forces. At the earlier force-only stiffness the predicted displacement reaches 3.446 µm. Meeting the illustrative 1 µm limit across all 768 samples requires 914,444 N·m/rad, 7.46 times the force-only estimate. During the hold the threshold is 709,724.4 N·m/rad.
+
+For a beam along X, Mz contributes to Y displacement and −My to Z. Write the displacement vector as a + b/K, where a is the clamped response and b/K is the root rotation contribution. Intersect the admissible stiffness intervals across samples. Opposing contributions can impose an upper bound. The model omits distributed forearm loads, axial strain, torsion and dynamic flexibility. These calculations cannot establish a hardware rating.
