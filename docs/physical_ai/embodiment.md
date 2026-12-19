@@ -1490,3 +1490,20 @@ Run `python -m projects.manipulator.embodiment_fixture_bending_modes` for the [f
 | Wrist, flange and payload | 0.9777 | 984.6 | 751.2 |
 
 The unloaded dimensionless root was 1.875104. The heavy-mass check used the static cantilever stiffness. Both checks test the solver within its assumptions. The short tube may be sensitive to shear and rotary inertia. The model also omits joint flexibility, distal offsets and damping. The earlier 192 Hz rigid trajectory does not resolve these frequencies. Neither physical resonance nor vibration amplitude has been measured.
+
+### Beam mesh convergence
+
+Run `python -m projects.manipulator.embodiment_fixture_beam_convergence` to reproduce the [mesh study](embodiment-fixture-beam-convergence-v1.json). With a 0.977745 kg translational tip mass, the candidate forearm gives the following first bending frequencies at 32 elements.
+
+| Model | Local Y (Hz) | Local Z (Hz) |
+| --- | ---: | ---: |
+| Classical bending | 984.554 | 751.190 |
+| With transverse shear | 858.151 | 690.353 |
+| With rotary inertia | 978.477 | 748.481 |
+| With both | 855.078 | 688.573 |
+
+For the last row, doubling the mesh from 16 elements changed each estimate by less than 0.00070 Hz. All six classical cases agree with their analytical references within 0.00002%. Transverse shear accounts for most of the modeled shift. The effective shear area of 5A/6 in each plane remains uncalibrated for this hollow section. The calculation assumes a rigid clamp and omits distal rotary inertia and damping.
+
+#### Root rotation
+
+Run `python -m projects.manipulator.embodiment_fixture_root_spring` for the [spring sweep](embodiment-fixture-root-spring-v1.json). Holding root translation fixed and setting rotational stiffness to EI/L in each plane reduces the loaded frequencies to 466.77 and 362.23 Hz. At ten times that stiffness they reach 769.44 and 613.26 Hz. At 100,000 times EI/L the deviation from the rigid limit falls below 0.0014%. EI/L differs by plane, so the two springs have different dimensional stiffnesses. Joint stiffness has yet to be measured.

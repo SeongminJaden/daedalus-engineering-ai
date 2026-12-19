@@ -1,0 +1,239 @@
+{
+  "assumed_isotropic_shear_modulus_pa": 25735294117.64706,
+  "cases": [
+    {
+      "analytical_classical_hz": 3470.18764509715,
+      "frequency_hz": {
+        "16": {
+          "both": 2754.1414584927365,
+          "classical": 3470.1881016015777,
+          "rotary_only": 3239.895011216366,
+          "shear_only": 2845.639135594735
+        },
+        "2": {
+          "both": 2775.2859231165667,
+          "classical": 3471.865263438731,
+          "rotary_only": 3241.004436989587,
+          "shear_only": 2870.1732066325435
+        },
+        "32": {
+          "both": 2753.8856196343945,
+          "classical": 3470.187718527265,
+          "rotary_only": 3239.894723910632,
+          "shear_only": 2845.3434362372764
+        },
+        "4": {
+          "both": 2759.2437913317967,
+          "classical": 3470.3011482454135,
+          "rotary_only": 3239.971046409083,
+          "shear_only": 2851.540835470393
+        },
+        "8": {
+          "both": 2755.1641901368844,
+          "classical": 3470.1948736880113,
+          "rotary_only": 3239.8995831818265,
+          "shear_only": 2846.8212785274713
+        }
+      },
+      "plane": "deflection_y",
+      "scenario": "bare",
+      "tip_mass_kg": 0.0
+    },
+    {
+      "analytical_classical_hz": 2647.666204881015,
+      "frequency_hz": {
+        "16": {
+          "both": 2280.160305738952,
+          "classical": 2647.6665500650497,
+          "rotary_only": 2541.3811493855915,
+          "shear_only": 2339.0123738908846
+        },
+        "2": {
+          "both": 2292.5039735593873,
+          "classical": 2648.946185631893,
+          "rotary_only": 2542.3810164094066,
+          "shear_only": 2352.863935063061
+        },
+        "32": {
+          "both": 2280.0134718169493,
+          "classical": 2647.6661896138708,
+          "rotary_only": 2541.3808925742615,
+          "shear_only": 2338.848137163559
+        },
+        "4": {
+          "both": 2283.101962602752,
+          "classical": 2647.7528049507578,
+          "rotary_only": 2541.449187012689,
+          "shear_only": 2342.3052581202173
+        },
+        "8": {
+          "both": 2280.747926423795,
+          "classical": 2647.6717201018546,
+          "rotary_only": 2541.3852344611278,
+          "shear_only": 2339.6698466008665
+        }
+      },
+      "plane": "deflection_z",
+      "scenario": "bare",
+      "tip_mass_kg": 0.0
+    },
+    {
+      "analytical_classical_hz": 1418.4904992407824,
+      "frequency_hz": {
+        "16": {
+          "both": 1222.4146921353663,
+          "classical": 1418.490502196308,
+          "rotary_only": 1400.5526462465489,
+          "shear_only": 1231.3564317355895
+        },
+        "2": {
+          "both": 1222.751989714368,
+          "classical": 1418.509010234764,
+          "rotary_only": 1400.5685262449585,
+          "shear_only": 1231.698077500966
+        },
+        "32": {
+          "both": 1222.4104959182505,
+          "classical": 1418.490513053111,
+          "rotary_only": 1400.552642087479,
+          "shear_only": 1231.3520935807455
+        },
+        "4": {
+          "both": 1222.497800900794,
+          "classical": 1418.491764638743,
+          "rotary_only": 1400.5537470699346,
+          "shear_only": 1231.440621535934
+        },
+        "8": {
+          "both": 1222.4314390734726,
+          "classical": 1418.4905800878157,
+          "rotary_only": 1400.5527126059105,
+          "shear_only": 1231.3734029974837
+        }
+      },
+      "plane": "deflection_y",
+      "scenario": "distal_links",
+      "tip_mass_kg": 0.42774480000000015
+    },
+    {
+      "analytical_classical_hz": 1082.272701330961,
+      "frequency_hz": {
+        "16": {
+          "both": 986.8434602841884,
+          "classical": 1082.2727065762247,
+          "rotary_only": 1074.2436099731697,
+          "shear_only": 992.0624232234592
+        },
+        "2": {
+          "both": 987.0194217672343,
+          "classical": 1082.2868247564893,
+          "rotary_only": 1074.2564939874724,
+          "shear_only": 992.2400452499065
+        },
+        "32": {
+          "both": 986.8413178263568,
+          "classical": 1082.2726740252278,
+          "rotary_only": 1074.2436065890429,
+          "shear_only": 992.0603767966641
+        },
+        "4": {
+          "both": 986.8861372306015,
+          "classical": 1082.2736667997458,
+          "rotary_only": 1074.2444963655116,
+          "shear_only": 992.1054679148754
+        },
+        "8": {
+          "both": 986.8520226163508,
+          "classical": 1082.2727627905272,
+          "rotary_only": 1074.243663323638,
+          "shear_only": 992.0710570926382
+        }
+      },
+      "plane": "deflection_z",
+      "scenario": "distal_links",
+      "tip_mass_kg": 0.42774480000000015
+    },
+    {
+      "analytical_classical_hz": 984.5539884680434,
+      "frequency_hz": {
+        "16": {
+          "both": 855.0783525926742,
+          "classical": 984.5539906242209,
+          "rotary_only": 978.4773043825816,
+          "shear_only": 858.1519851869715
+        },
+        "2": {
+          "both": 855.1341678214762,
+          "classical": 984.5569538041665,
+          "rotary_only": 978.4799275504935,
+          "shear_only": 858.2074072182866
+        },
+        "32": {
+          "both": 855.0776575423868,
+          "classical": 984.5539852194696,
+          "rotary_only": 978.4773036592094,
+          "shear_only": 858.1512285625599
+        },
+        "4": {
+          "both": 855.0921155337154,
+          "classical": 984.5541913672495,
+          "rotary_only": 978.4774864522268,
+          "shear_only": 858.1656629450665
+        },
+        "8": {
+          "both": 855.0811264354289,
+          "classical": 984.5540016637091,
+          "rotary_only": 978.4773153576526,
+          "shear_only": 858.1547516582735
+        }
+      },
+      "plane": "deflection_y",
+      "scenario": "distal_links_and_payload",
+      "tip_mass_kg": 0.9777448000000002
+    },
+    {
+      "analytical_classical_hz": 751.1900187387917,
+      "frequency_hz": {
+        "16": {
+          "both": 688.5735466439196,
+          "classical": 751.1900179932027,
+          "rotary_only": 748.480788434506,
+          "shear_only": 690.3533880448728
+        },
+        "2": {
+          "both": 688.6023665226759,
+          "classical": 751.1922812145056,
+          "rotary_only": 748.4828897857294,
+          "shear_only": 690.3820523307336
+        },
+        "32": {
+          "both": 688.5731953769789,
+          "classical": 751.1900535754335,
+          "rotary_only": 748.4807877645848,
+          "shear_only": 690.3531865603004
+        },
+        "4": {
+          "both": 688.5805421661031,
+          "classical": 751.1901735632032,
+          "rotary_only": 748.4809331506966,
+          "shear_only": 690.3603300736837
+        },
+        "8": {
+          "both": 688.5749504427152,
+          "classical": 751.1900286297497,
+          "rotary_only": 748.4807971260134,
+          "shear_only": 690.3547694340948
+        }
+      },
+      "plane": "deflection_z",
+      "scenario": "distal_links_and_payload",
+      "tip_mass_kg": 0.9777448000000002
+    }
+  ],
+  "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "poisson_ratio": 0.36,
+  "schema": "daedalus.fixture_beam_convergence.v1",
+  "scope": "Two transverse-displacement/section-rotation DOFs per node, exact static interpolation, four-point consistent energy integration. Distributed rotary inertia is rho I per unit length. Illustrative common effective shear area 5A/6 for both planes, uncalibrated for this hollow section. Fixed clamp, translational tip mass only. Local wall deformation, distal rotary inertia, joint compliance and damping omitted. Mesh convergence addresses discretization only.",
+  "shear_area_factor": 0.8333333333333334,
+  "source_sha256": "d814dcaa465a8ecccc28841193bb55d7a0edcc27d9c13b78b6601091fa416da1"
+}

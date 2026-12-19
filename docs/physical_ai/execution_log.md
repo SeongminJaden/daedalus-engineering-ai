@@ -16222,3 +16222,15 @@ Verified all 27 offline fixture files against their manifests. [Two source match
 [The point-mass model](embodiment.md#forearm-bending-frequencies) showed substantial sensitivity to distal inertia. Next compare a mesh-converged beam model with the analytical limit, then isolate transverse shear and rotary inertia on this short forearm. State material and shear assumptions.
 
 [Correlated errors](pai-2-compression.md#correlated-errors-on-opposite-edges) changed the tray 3 choice while preserving all 20 clearances. Next compute a bounded angular uncertainty interval for the two-edge mean and flag ambiguous choices before collision scoring. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Beam convergence and uncertain marker choices — 2026-12-19 KST
+
+[Beam convergence](embodiment.md#beam-mesh-convergence) places the loaded first modes at 855.08 and 688.57 Hz under the assumed shear area. Next vary root rotational stiffness relative to EI/L and verify the rigid limit.
+
+[The edge interval](pai-2-compression.md#uncertainty-in-the-two-edge-mean) defers five archived job 400 targets at 2 µm endpoint uncertainty. Next propagate uncertainty in the two marker diagonals into the selection rule. No new organizer email. Live reports and APP access remain unverified. No login retry, debit, cloud launch or upload.
+
+### Root compliance and uncertain diagonals — 2026-12-20 KST
+
+The [root spring sweep](embodiment.md#root-rotation) recovered the rigid limit within 0.0014%. Next compare both planes under one dimensional stiffness and report static deflection alongside frequency.
+
+Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20 at 1 µm. The source control defers every choice at that radius. Next distinguish interchangeable registrations from conflicting choices using agreement across both translation paths. No new organizer email. Session and APP eligibility remain unverified. No chargeable actions.

@@ -12337,3 +12337,11 @@ On tray 3, signed offsets of −1 and −2 µm per endpoint on the minimum Z edg
 Run `python -m scripts.workcell_edge_correlation WEB_400.glb` for the [paired perturbations](workcell-edge-correlation-v1.json). Apply opposite perpendicular offsets to the two endpoints of each edge. On the second edge, repeat or reverse the first edge's signed perturbation. The endpoint magnitudes are 1, 2 and 5 µm in each direction. One unperturbed control brings the total to 13 cases.
 
 All cases retained 20 clear targets through 5 µm translation. Same-sign offsets of −2 and −5 µm changed the tray 3 diagonal and reduced the minimum gap across trays from 1.325 to 0.260 µm. Opposite signs preserved all choices at the tested magnitudes. The circular mean therefore remained sensitive to a common orientation error.
+
+### Uncertainty in the two-edge mean
+
+Run `python -m scripts.workcell_edge_interval WEB_400.glb` for the [bounded choices](workcell-edge-interval-v1.json). Each corrected endpoint can move within a planar disk of radius e. An edge of length L can rotate by at most asin(2e/L). Average the two angular bounds on a common branch and defer if antipodal edges are possible or the interval touches a diagonal decision boundary. The observed diagonals stay fixed.
+
+In archived job 400, tray 3 has a margin of 12.346 µrad. A 2 µm endpoint radius gives a half-width of 16.665 µrad. All 20 targets clear the separate 5 µm translation test at radii of 0 and 1 µm. At 2, 5, 10 and 20 µm, 15 clear and five remain unassessed. At 25 and 50 µm every choice is deferred. These are conditional geometry checks, with no measured camera error distribution.
+
+The same record includes `joint_cases`. Give marker centers and edge endpoints the same disk radius. Each diagonal contributes half its angular uncertainty to the bisector displacement. Also defer if the two directions can coincide. For job 400 the selector retains 20, 15, 10 and zero targets at 0.5, 1, 5 and 10 µm. On the original source, nearly identical rotations make every choice ambiguous from 0.25 µm onward. Ambiguity alone cannot establish a collision. Only selection varies here. Clearance still uses nominal marker coordinates.

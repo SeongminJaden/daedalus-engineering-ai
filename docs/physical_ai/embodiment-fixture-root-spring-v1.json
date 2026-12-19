@@ -1,0 +1,119 @@
+{
+  "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "planes": {
+    "deflection_y": {
+      "cases": [
+        {
+          "fraction_of_rigid": 0.0,
+          "frequency_16_hz": 0.0,
+          "frequency_32_hz": 0.0,
+          "normalized_stiffness": 0.0,
+          "stiffness_nm_rad": 0.0
+        },
+        {
+          "fraction_of_rigid": 0.20166854905962242,
+          "frequency_16_hz": 172.44227771731374,
+          "frequency_32_hz": 172.44227052987384,
+          "normalized_stiffness": 0.1,
+          "stiffness_nm_rad": 28633.896703684128
+        },
+        {
+          "fraction_of_rigid": 0.5458811876372269,
+          "frequency_16_hz": 466.7709401689068,
+          "frequency_32_hz": 466.77080722129614,
+          "normalized_stiffness": 1.0,
+          "stiffness_nm_rad": 286338.96703684126
+        },
+        {
+          "fraction_of_rigid": 0.8998436788166428,
+          "frequency_16_hz": 769.4367540208717,
+          "frequency_32_hz": 769.4362250368588,
+          "normalized_stiffness": 10.0,
+          "stiffness_nm_rad": 2863389.670368413
+        },
+        {
+          "fraction_of_rigid": 0.9884626246038388,
+          "frequency_16_hz": 845.2129804320765,
+          "frequency_32_hz": 845.2123056144501,
+          "normalized_stiffness": 100.0,
+          "stiffness_nm_rad": 28633896.703684125
+        },
+        {
+          "fraction_of_rigid": 0.9988281667461306,
+          "frequency_16_hz": 854.0763420059828,
+          "frequency_32_hz": 854.0756491086379,
+          "normalized_stiffness": 1000.0,
+          "stiffness_nm_rad": 286338967.0368413
+        },
+        {
+          "fraction_of_rigid": 0.9999882813931517,
+          "frequency_16_hz": 855.0683103142732,
+          "frequency_32_hz": 855.0676372234932,
+          "normalized_stiffness": 100000.0,
+          "stiffness_nm_rad": 28633896703.684128
+        }
+      ],
+      "rigid_frequency_hz": 855.0776575423868,
+      "stiffness_scale_nm_rad": 286338.96703684126
+    },
+    "deflection_z": {
+      "cases": [
+        {
+          "fraction_of_rigid": 0.0,
+          "frequency_16_hz": 0.0,
+          "frequency_32_hz": 0.0,
+          "normalized_stiffness": 0.0,
+          "stiffness_nm_rad": 0.0
+        },
+        {
+          "fraction_of_rigid": 0.19185841083117147,
+          "frequency_16_hz": 132.10856199697963,
+          "frequency_32_hz": 132.1085590059689,
+          "normalized_stiffness": 0.1,
+          "stiffness_nm_rad": 16668.671954873967
+        },
+        {
+          "fraction_of_rigid": 0.5260565189883163,
+          "frequency_16_hz": 362.22847982880387,
+          "frequency_32_hz": 362.2284182286753,
+          "normalized_stiffness": 1.0,
+          "stiffness_nm_rad": 166686.71954873967
+        },
+        {
+          "fraction_of_rigid": 0.8906303850346777,
+          "frequency_16_hz": 613.264471661931,
+          "frequency_32_hz": 613.2642101231571,
+          "normalized_stiffness": 10.0,
+          "stiffness_nm_rad": 1666867.1954873966
+        },
+        {
+          "fraction_of_rigid": 0.9872268759167259,
+          "frequency_16_hz": 679.7783046327781,
+          "frequency_32_hz": 679.7779645120122,
+          "normalized_stiffness": 100.0,
+          "stiffness_nm_rad": 16668671.954873964
+        },
+        {
+          "fraction_of_rigid": 0.9987004784464538,
+          "frequency_16_hz": 687.6787298903292,
+          "frequency_32_hz": 687.6783796683924,
+          "normalized_stiffness": 1000.0,
+          "stiffness_nm_rad": 166686719.54873967
+        },
+        {
+          "fraction_of_rigid": 0.9999869770753904,
+          "frequency_16_hz": 688.5645701485244,
+          "frequency_32_hz": 688.5642281401673,
+          "normalized_stiffness": 100000.0,
+          "stiffness_nm_rad": 16668671954.873964
+        }
+      ],
+      "rigid_frequency_hz": 688.5731953769789,
+      "stiffness_scale_nm_rad": 166686.71954873967
+    }
+  },
+  "schema": "daedalus.fixture_root_spring.v1",
+  "scope": "Fixed root translation, linear rotational spring about each bending axis independently. Equal normalized stiffness implies different physical stiffnesses in the two planes. A zero spring admits rigid rotation at zero frequency. Shear, rotary inertia, tip mass and material follow the frozen beam model. No measured joint stiffness.",
+  "source_sha256": "141ec8608eaf35fc4bd12cfbfdb824a2e7c2affdecc9b0afc052698da0617af8",
+  "tip_mass_kg": 0.9777448000000002
+}

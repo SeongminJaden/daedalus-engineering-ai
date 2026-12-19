@@ -325,3 +325,5 @@ Run `python -m scripts.workcell_edge_margin docs/physical_ai/complex-workcell-00
 Use `python -m scripts.workcell_edge_pair docs/physical_ai/complex-workcell-001.glb --candidate` for the two-edge identity control. Check association distances at both edges. Disturb one edge at a time and compare the two choices under the same offsets.
 
 Run `python -m scripts.workcell_edge_correlation docs/physical_ai/complex-workcell-001.glb --candidate` for the source control. Compare equal and reversed perturbations at the same absolute endpoint offset. Record the limiting tray even when all targets remain clear.
+
+For an offline source control run `python -m scripts.workcell_edge_interval docs/physical_ai/complex-workcell-001.glb --candidate`. Record deferred trays separately from collisions. The source control supplies no APP measurement.

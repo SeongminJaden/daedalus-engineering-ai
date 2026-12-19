@@ -1,0 +1,877 @@
+{
+  "schema": "daedalus.workcell_edge_interval.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "diameter_mm": 19.96,
+  "cases": [
+    {
+      "error_um": 0,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            1.5885643046637905,
+            1.5885643046637905
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": 1,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -1.493961845471106,
+            -1.493961845471106
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            1.5128141808335773,
+            1.5128141808335773
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -0.7443955314041906,
+            -0.7443955314041906
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 20,
+      "clear": 20,
+      "minimum_um": 1.3247216648634872
+    },
+    {
+      "error_um": 1,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -6.743753653637559,
+            9.92088226296514
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": 1,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -9.826490139580972,
+            6.838566448638761
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -6.819787461218642,
+            9.845415822885796
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -9.076745738230493,
+            7.587954675422112
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 20,
+      "clear": 20,
+      "minimum_um": 1.3247216648634872
+    },
+    {
+      "error_um": 2,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -15.076071612517403,
+            18.253200221844985
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": 1,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -18.159018434269377,
+            15.171094743327165
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -15.152389103849412,
+            18.178017465516564
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -17.409095945635297,
+            15.920304882826915
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 15,
+      "clear": 15,
+      "minimum_um": 1.3247216648634872
+    },
+    {
+      "error_um": 5,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -40.07302549841281,
+            43.250154107740386
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": 1,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -43.156603327591164,
+            40.168679636648946
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -40.15019404099855,
+            43.175822402665695
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -42.40614657710568,
+            40.9173555142973
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 15,
+      "clear": 15,
+      "minimum_um": 1.3247216648634872
+    },
+    {
+      "error_um": 10,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -81.73461537380092,
+            84.91174398312849
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": 1,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -84.81924488202822,
+            81.83132119108602
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -81.81320233514958,
+            84.83883069681673
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -84.06789769511953,
+            82.57910663231115
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 15,
+      "clear": 15,
+      "minimum_um": 1.3247216648634872
+    },
+    {
+      "error_um": 20,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -165.05779563075785,
+            168.23492424008543
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": 1,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -168.14452849712134,
+            165.1566048061791
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -165.13921942968406,
+            168.1648477913512
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -167.3914004373338,
+            165.9026093745254
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 15,
+      "clear": 15,
+      "minimum_um": 1.3247216648634872
+    },
+    {
+      "error_um": 25,
+      "trays": {
+        "0": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -206.71938615694967,
+            209.89651476627725
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -209.80717070241144,
+            206.8192470114692
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -206.80222837470532,
+            209.82785673637247
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -209.05315220615893,
+            207.56436114335057
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 0,
+      "clear": 0,
+      "minimum_um": null
+    },
+    {
+      "error_um": 50,
+      "trays": {
+        "0": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -415.0273456575045,
+            418.20447426683205
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -418.1203885989777,
+            415.1324649080355
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -415.11727997010877,
+            418.14290833177597
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -417.36191791996004,
+            415.87312685715165
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 0,
+      "clear": 0,
+      "minimum_um": null
+    }
+  ],
+  "joint_cases": [
+    {
+      "error_um": 0,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            1.5885643046637905,
+            1.5885643046637905
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": 1,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -1.493961845471106,
+            -1.493961845471106
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            1.5128141808335773,
+            1.5128141808335773
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 0.0,
+          "interval_urad": [
+            -0.7443955314041906,
+            -0.7443955314041906
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 20,
+      "clear": 20,
+      "minimum_um": 1.3247216648634872
+    },
+    {
+      "error_um": 0.25,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 2.525703945208662,
+          "interval_urad": [
+            -0.49451518488894936,
+            3.6716437942165303
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": 1,
+          "ambiguous": false,
+          "bisector_shift_urad": 2.5248700080630284,
+          "interval_urad": [
+            -3.5770939189759736,
+            0.5891702280337613
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 2.524993701386261,
+          "interval_urad": [
+            -0.5703362296568777,
+            3.5959645913240323
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 2.5257503406383677,
+          "interval_urad": [
+            -2.8274830830881688,
+            1.3386920202797876
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 20,
+      "clear": 20,
+      "minimum_um": 1.3247216648634872
+    },
+    {
+      "error_um": 0.5,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 5.0514078904334365,
+          "interval_urad": [
+            -2.5775946744507285,
+            5.7547232837783096
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": 1,
+          "ambiguous": false,
+          "bisector_shift_urad": 5.049740016142152,
+          "interval_urad": [
+            -5.66022599248988,
+            2.6723023015476683
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 5.049987402788621,
+          "interval_urad": [
+            -2.6534866401563733,
+            5.6791150018235275
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 5.051500681292847,
+          "interval_urad": [
+            -4.910570634781186,
+            3.421779571972804
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 20,
+      "clear": 20,
+      "minimum_um": 1.3247216648634872
+    },
+    {
+      "error_um": 1,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 10.102815780995767,
+          "interval_urad": [
+            -6.743753653637559,
+            9.92088226296514
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": 1,
+          "ambiguous": false,
+          "bisector_shift_urad": 10.099480032413073,
+          "interval_urad": [
+            -9.826490139580972,
+            6.838566448638761
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 10.099974805706028,
+          "interval_urad": [
+            -6.819787461218642,
+            9.845415822885796
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 10.103001362714597,
+          "interval_urad": [
+            -9.076745738230493,
+            7.587954675422112
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 15,
+      "clear": 15,
+      "minimum_um": 1.3247216648634872
+    },
+    {
+      "error_um": 2,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 20.205631563022695,
+          "interval_urad": [
+            -15.076071612517403,
+            18.253200221844985
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": 1,
+          "ambiguous": false,
+          "bisector_shift_urad": 20.198960065856287,
+          "interval_urad": [
+            -18.159018434269377,
+            15.171094743327165
+          ],
+          "bisector_distance_urad": 180.32721105076808
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 20.199949612442353,
+          "interval_urad": [
+            -15.152389103849412,
+            18.178017465516564
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 20.206002726460415,
+          "interval_urad": [
+            -17.409095945635297,
+            15.920304882826915
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 15,
+      "clear": 15,
+      "minimum_um": 1.3247216648634872
+    },
+    {
+      "error_um": 5,
+      "trays": {
+        "0": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 50.51407892560208,
+          "interval_urad": [
+            -40.07302549841281,
+            43.250154107740386
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 50.4974001826682,
+          "interval_urad": [
+            -43.156603327591164,
+            40.168679636648946
+          ],
+          "bisector_distance_urad": null
+        },
+        "2": {
+          "choice": 0,
+          "ambiguous": false,
+          "bisector_shift_urad": 50.49987404913601,
+          "interval_urad": [
+            -40.15019404099855,
+            43.175822402665695
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 50.515006834197386,
+          "interval_urad": [
+            -42.40614657710568,
+            40.9173555142973
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 10,
+      "clear": 10,
+      "minimum_um": 10.231477709823997
+    },
+    {
+      "error_um": 10,
+      "trays": {
+        "0": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 101.02815798009954,
+          "interval_urad": [
+            -81.73461537380092,
+            84.91174398312849
+          ],
+          "bisector_distance_urad": 167.88177166460196
+        },
+        "1": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 100.99480049410414,
+          "interval_urad": [
+            -84.81924488202822,
+            81.83132119108602
+          ],
+          "bisector_distance_urad": null
+        },
+        "2": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 100.99974822705867,
+          "interval_urad": [
+            -81.81320233514958,
+            84.83883069681673
+          ],
+          "bisector_distance_urad": 171.09582723584538
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 101.03001379729726,
+          "interval_urad": [
+            -84.06789769511953,
+            82.57910663231115
+          ],
+          "bisector_distance_urad": 12.345678954917005
+        }
+      },
+      "assessed": 0,
+      "clear": 0,
+      "minimum_um": null
+    },
+    {
+      "error_um": 20,
+      "trays": {
+        "0": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 202.05631699136205,
+          "interval_urad": [
+            -165.05779563075785,
+            168.23492424008543
+          ],
+          "bisector_distance_urad": null
+        },
+        "1": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 201.98960201835024,
+          "interval_urad": [
+            -168.14452849712134,
+            165.1566048061791
+          ],
+          "bisector_distance_urad": null
+        },
+        "2": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 201.9994974844107,
+          "interval_urad": [
+            -165.13921942968406,
+            168.1648477913512
+          ],
+          "bisector_distance_urad": null
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 202.0600286258144,
+          "interval_urad": [
+            -167.3914004373338,
+            165.9026093745254
+          ],
+          "bisector_distance_urad": null
+        }
+      },
+      "assessed": 0,
+      "clear": 0,
+      "minimum_um": null
+    },
+    {
+      "error_um": 25,
+      "trays": {
+        "0": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 252.5703972059179,
+          "interval_urad": [
+            -206.71938615694967,
+            209.89651476627725
+          ],
+          "bisector_distance_urad": null
+        },
+        "1": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 252.4870034886958,
+          "interval_urad": [
+            -209.80717070241144,
+            206.8192470114692
+          ],
+          "bisector_distance_urad": null
+        },
+        "2": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 252.4993728214135,
+          "interval_urad": [
+            -206.80222837470532,
+            209.82785673637247
+          ],
+          "bisector_distance_urad": null
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 252.57503674903666,
+          "interval_urad": [
+            -209.05315220615893,
+            207.56436114335057
+          ],
+          "bisector_distance_urad": null
+        }
+      },
+      "assessed": 0,
+      "clear": 0,
+      "minimum_um": null
+    },
+    {
+      "error_um": 50,
+      "trays": {
+        "0": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 505.1408105237593,
+          "interval_urad": [
+            -415.0273456575045,
+            418.20447426683205
+          ],
+          "bisector_distance_urad": null
+        },
+        "1": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 504.9740230733613,
+          "interval_urad": [
+            -418.1203885989777,
+            415.1324649080355
+          ],
+          "bisector_distance_urad": null
+        },
+        "2": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 504.9987617411625,
+          "interval_urad": [
+            -415.11727997010877,
+            418.14290833177597
+          ],
+          "bisector_distance_urad": null
+        },
+        "3": {
+          "choice": null,
+          "ambiguous": true,
+          "bisector_shift_urad": 505.15008961088597,
+          "interval_urad": [
+            -417.36191791996004,
+            415.87312685715165
+          ],
+          "bisector_distance_urad": null
+        }
+      },
+      "assessed": 0,
+      "clear": 0,
+      "minimum_um": null
+    }
+  ],
+  "scope": "Independent planar disks at corrected edge endpoints. Fixed diagonals in cases. In joint_cases marker centers have the same disk radius as edge endpoints for selection only. Clearance scores use nominal observations. Defer uncertain choices before evaluating the 5 um translation bound. Unassessed targets contribute no clearance claim."
+}
