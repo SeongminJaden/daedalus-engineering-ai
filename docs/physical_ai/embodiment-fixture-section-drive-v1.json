@@ -1,0 +1,336 @@
+{
+  "cases": [
+    {
+      "exceeded_sample_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "joint_peaks": {
+        "j1_base_yaw": {
+          "arm_nm": -0.016649462335894125,
+          "limit_nm": 10.0,
+          "margin_nm": 9.977456026283273,
+          "payload_nm": -0.005894511380833771,
+          "signed_demand_nm": -0.022543973716727894,
+          "tick": 108,
+          "time_s": 0.5625
+        },
+        "j2_shoulder": {
+          "arm_nm": 2.2100743968526295,
+          "limit_nm": 10.0,
+          "margin_nm": 5.387474243743031,
+          "payload_nm": 2.4024513594043393,
+          "signed_demand_nm": 4.612525756256969,
+          "tick": 767,
+          "time_s": 3.9947916666666665
+        },
+        "j3_elbow": {
+          "arm_nm": 0.734871986107717,
+          "limit_nm": 10.0,
+          "margin_nm": 7.582228731833399,
+          "payload_nm": 1.682899282058884,
+          "signed_demand_nm": 2.417771268166601,
+          "tick": 98,
+          "time_s": 0.5104166666666666
+        },
+        "j4_wrist_roll": {
+          "arm_nm": -0.056606650171788016,
+          "limit_nm": 10.0,
+          "margin_nm": 9.642134265484835,
+          "payload_nm": -0.30125908434337767,
+          "signed_demand_nm": -0.3578657345151657,
+          "tick": 38,
+          "time_s": 0.19791666666666666
+        },
+        "j5_wrist_pitch": {
+          "arm_nm": 0.20931060226713327,
+          "limit_nm": 10.0,
+          "margin_nm": 8.621531080789502,
+          "payload_nm": 1.1691583169433644,
+          "signed_demand_nm": 1.3784689192104977,
+          "tick": 98,
+          "time_s": 0.5104166666666666
+        },
+        "j6_tool_roll": {
+          "arm_nm": -4.1109784436178125e-07,
+          "limit_nm": 10.0,
+          "margin_nm": 9.977102738162328,
+          "payload_nm": -0.0228968507398284,
+          "signed_demand_nm": -0.022897261837672763,
+          "tick": 428,
+          "time_s": 2.2291666666666665
+        }
+      },
+      "mass_kg": 0.35190055384615393,
+      "minimum_margin_joint": "j2_shoulder",
+      "minimum_support_nm_rad": null,
+      "passes_sampled_torque": true,
+      "specified_support_structural_pass": false,
+      "width_height_wall_mm": [
+        50,
+        70,
+        4
+      ]
+    },
+    {
+      "exceeded_sample_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "joint_peaks": {
+        "j1_base_yaw": {
+          "arm_nm": -0.018328274355604773,
+          "limit_nm": 10.0,
+          "margin_nm": 9.975777214263562,
+          "payload_nm": -0.005894511380833771,
+          "signed_demand_nm": -0.024222785736438546,
+          "tick": 108,
+          "time_s": 0.5625
+        },
+        "j2_shoulder": {
+          "arm_nm": 2.4838858706021236,
+          "limit_nm": 10.0,
+          "margin_nm": 5.113662752623707,
+          "payload_nm": 2.402451376774169,
+          "signed_demand_nm": 4.886337247376293,
+          "tick": 766,
+          "time_s": 3.9895833333333335
+        },
+        "j3_elbow": {
+          "arm_nm": 0.7880661885664895,
+          "limit_nm": 10.0,
+          "margin_nm": 7.529034529374627,
+          "payload_nm": 1.682899282058884,
+          "signed_demand_nm": 2.4709654706253734,
+          "tick": 98,
+          "time_s": 0.5104166666666666
+        },
+        "j4_wrist_roll": {
+          "arm_nm": -0.05660665017178764,
+          "limit_nm": 10.0,
+          "margin_nm": 9.642134265484835,
+          "payload_nm": -0.30125908434337767,
+          "signed_demand_nm": -0.3578657345151653,
+          "tick": 38,
+          "time_s": 0.19791666666666666
+        },
+        "j5_wrist_pitch": {
+          "arm_nm": 0.20910237073091809,
+          "limit_nm": 10.0,
+          "margin_nm": 8.621531080789497,
+          "payload_nm": 1.1693665484795857,
+          "signed_demand_nm": 1.3784689192105037,
+          "tick": 99,
+          "time_s": 0.515625
+        },
+        "j6_tool_roll": {
+          "arm_nm": -4.1109784436178125e-07,
+          "limit_nm": 10.0,
+          "margin_nm": 9.977102738162328,
+          "payload_nm": -0.0228968507398284,
+          "signed_demand_nm": -0.022897261837672763,
+          "tick": 428,
+          "time_s": 2.2291666666666665
+        }
+      },
+      "mass_kg": 0.5089990153846153,
+      "minimum_margin_joint": "j2_shoulder",
+      "minimum_support_nm_rad": null,
+      "passes_sampled_torque": true,
+      "specified_support_structural_pass": false,
+      "width_height_wall_mm": [
+        50,
+        70,
+        6
+      ]
+    },
+    {
+      "exceeded_sample_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "joint_peaks": {
+        "j1_base_yaw": {
+          "arm_nm": -0.018917106082259376,
+          "limit_nm": 10.0,
+          "margin_nm": 9.975188382536906,
+          "payload_nm": -0.005894511380833771,
+          "signed_demand_nm": -0.024811617463093148,
+          "tick": 108,
+          "time_s": 0.5625
+        },
+        "j2_shoulder": {
+          "arm_nm": 2.555076858008227,
+          "limit_nm": 10.0,
+          "margin_nm": 5.042471765217604,
+          "payload_nm": 2.402451376774169,
+          "signed_demand_nm": 4.957528234782396,
+          "tick": 766,
+          "time_s": 3.9895833333333335
+        },
+        "j3_elbow": {
+          "arm_nm": 0.801825840319958,
+          "limit_nm": 10.0,
+          "margin_nm": 7.515274877621158,
+          "payload_nm": 1.682899282058884,
+          "signed_demand_nm": 2.484725122378842,
+          "tick": 98,
+          "time_s": 0.5104166666666666
+        },
+        "j4_wrist_roll": {
+          "arm_nm": -0.05660665017178789,
+          "limit_nm": 10.0,
+          "margin_nm": 9.642134265484835,
+          "payload_nm": -0.30125908434337767,
+          "signed_demand_nm": -0.35786573451516557,
+          "tick": 38,
+          "time_s": 0.19791666666666666
+        },
+        "j5_wrist_pitch": {
+          "arm_nm": 0.20931060226713327,
+          "limit_nm": 10.0,
+          "margin_nm": 8.621531080789502,
+          "payload_nm": 1.1691583169433644,
+          "signed_demand_nm": 1.3784689192104977,
+          "tick": 98,
+          "time_s": 0.5104166666666666
+        },
+        "j6_tool_roll": {
+          "arm_nm": -4.1109784436178125e-07,
+          "limit_nm": 10.0,
+          "margin_nm": 9.977102738162328,
+          "payload_nm": -0.0228968507398284,
+          "signed_demand_nm": -0.022897261837672763,
+          "tick": 428,
+          "time_s": 2.2291666666666665
+        }
+      },
+      "mass_kg": 0.5498446153846152,
+      "minimum_margin_joint": "j2_shoulder",
+      "minimum_support_nm_rad": 8082439.882519179,
+      "passes_sampled_torque": true,
+      "specified_support_structural_pass": false,
+      "width_height_wall_mm": [
+        65,
+        85,
+        5
+      ]
+    },
+    {
+      "exceeded_sample_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "joint_peaks": {
+        "j1_base_yaw": {
+          "arm_nm": -0.02182095255569331,
+          "limit_nm": 10.0,
+          "margin_nm": 9.972284536063473,
+          "payload_nm": -0.005894511380833771,
+          "signed_demand_nm": -0.02771546393652708,
+          "tick": 108,
+          "time_s": 0.5625
+        },
+        "j2_shoulder": {
+          "arm_nm": 2.9767465537468265,
+          "limit_nm": 10.0,
+          "margin_nm": 4.620802069479005,
+          "payload_nm": 2.402451376774169,
+          "signed_demand_nm": 5.379197930520995,
+          "tick": 766,
+          "time_s": 3.9895833333333335
+        },
+        "j3_elbow": {
+          "arm_nm": 0.8835994215249385,
+          "limit_nm": 10.0,
+          "margin_nm": 7.4335012964161775,
+          "payload_nm": 1.682899282058884,
+          "signed_demand_nm": 2.5664987035838225,
+          "tick": 98,
+          "time_s": 0.5104166666666666
+        },
+        "j4_wrist_roll": {
+          "arm_nm": -0.05660665017178788,
+          "limit_nm": 10.0,
+          "margin_nm": 9.642134265484835,
+          "payload_nm": -0.30125908434337767,
+          "signed_demand_nm": -0.35786573451516557,
+          "tick": 38,
+          "time_s": 0.19791666666666666
+        },
+        "j5_wrist_pitch": {
+          "arm_nm": 0.20910237073091203,
+          "limit_nm": 10.0,
+          "margin_nm": 8.621531080789502,
+          "payload_nm": 1.1693665484795857,
+          "signed_demand_nm": 1.3784689192104977,
+          "tick": 99,
+          "time_s": 0.515625
+        },
+        "j6_tool_roll": {
+          "arm_nm": -4.1109784436178125e-07,
+          "limit_nm": 10.0,
+          "margin_nm": 9.977102738162328,
+          "payload_nm": -0.0228968507398284,
+          "signed_demand_nm": -0.022897261837672763,
+          "tick": 428,
+          "time_s": 2.2291666666666665
+        }
+      },
+      "mass_kg": 0.7917762461538461,
+      "minimum_margin_joint": "j2_shoulder",
+      "minimum_support_nm_rad": 1531934.7691426566,
+      "passes_sampled_torque": true,
+      "specified_support_structural_pass": false,
+      "width_height_wall_mm": [
+        80,
+        100,
+        6
+      ]
+    }
+  ],
+  "joint_order": [
+    "j1_base_yaw",
+    "j2_shoulder",
+    "j3_elbow",
+    "j4_wrist_roll",
+    "j5_wrist_pitch",
+    "j6_tool_roll"
+  ],
+  "output_limits_nm": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "payload_com_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "payload_kg": 0.55,
+  "reference_max_abs_error_nm": 1.7763568394002505e-15,
+  "sample_count": 768,
+  "schema": "daedalus.fixture_section_drive.v1",
+  "scope": "Prescribed rigid states at 192 Hz. Includes link gravity and inertia and an offset point payload. Six symmetric synthetic joint-output torque caps; no motor curve, rotor, gearbox loss or thermal rating. No closed-loop retracking or continuous-time guarantee for redesigned sections.",
+  "stock_sha256": "15411de840090b41434d9e68798a03b39e196d84ccdfddd69bc7ff66cb7140c4",
+  "trace_sha256": "e576d8f4093aa2a660b1225b07428b0ef20e62d19d1845fd6b4d212cbc6fb164"
+}

@@ -12391,3 +12391,9 @@ For witness 31, applying translation first leaves only 7.35% of the marker ramp 
 Run `python -m scripts.workcell_alternate_bound WEB_400.glb` for the [alternate marker test](workcell-alternate-bound-v1.json). Keep each of the 14 combined-only translations fixed and bound independent errors on the other marker pair. At endpoint radii of 0, 1, 2 and 5 µm, the alternate registration guarantees clearance across the tray in nine, five, five and zero replays respectively.
 
 At 5 µm, the affected target on tray 3 clears in all nine of its replays, but another target loses its guarantee. On tray 1 even nominal alternate markers fail at the affected target. A local recovery cannot certify the five-target operation.
+
+### Four-corner yaw fit
+
+Run `python -m scripts.workcell_corner_bound WEB_400.glb` for the [four-corner comparison](workcell-corner-bound-v1.json). Fit the rotation from centered dot and cross products. Each corrected corner can move within a disk of radius e. Its contribution to the two rotation coefficients lies in a disk of radius e times its nominal distance from the centroid. Summing these radii bounds the angle without assuming independent errors average away. Keep the separate tray datum and each archived translation fixed.
+
+At 5 µm per corner, all five targets on tray 3 retain positive margins in nine replays, with a minimum of 7.526 µm. The alternate diagonal alone guaranteed none of those trays. All five tray 1 replays still fail at zero added marker error. The cases are targeted replays of job 400.

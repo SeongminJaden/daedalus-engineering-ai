@@ -311,3 +311,5 @@ The [distributed forearm replay](embodiment.md#distributed-load-budget) includes
 [Tool center feasibility](embodiment.md#tool-center-feasibility) shows why a forearm-end displacement threshold alone is insufficient for insertion. Compare section changes under the same tool-origin criterion and trajectory.
 
 The [section comparison](embodiment.md#forearm-section-comparison) identifies two candidates for a separate drive-load check. Evaluate the same trajectory with updated link inertia before comparing control policies.
+
+The [prescribed torque comparison](embodiment.md#section-torque-comparison) provides a baseline for tracking tests. Keep the payload and initial state fixed when comparing controller behavior across sections.

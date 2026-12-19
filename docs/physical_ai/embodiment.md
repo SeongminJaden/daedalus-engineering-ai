@@ -1568,3 +1568,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_screen` for the [
 | 80 × 100 × 6 | 0.792 | 1.285 | 0.452 | 1.532 |
 
 Minimum stiffness values round upward. Increasing wall thickness alone leaves the original outer dimensions infeasible. The larger sections trade mass against support stiffness. Neither has been qualified for mount clearance, strength or closed-loop tracking.
+
+### Section torque comparison
+
+Run `python -m projects.manipulator.embodiment_fixture_section_drive` for [joint demands](embodiment-fixture-section-drive-v1.json). Inverse dynamics uses the 0.55 kg offset payload and 768 prescribed states per design. Replaying the original design reproduces the recorded joint torques within 2 × 10⁻¹⁵ N·m. The shoulder has the smallest margin in all four designs.
+
+| Width × height × wall (mm) | Shoulder peak (N·m) | Margin to 10 N·m (N·m) |
+| --- | ---: | ---: |
+| 50 × 70 × 4 | 4.613 | 5.387 |
+| 50 × 70 × 6 | 4.886 | 5.114 |
+| 65 × 85 × 5 | 4.958 | 5.042 |
+| 80 × 100 × 6 | 5.379 | 4.621 |
+
+All sampled demands lie within the synthetic joint-output limits. These limits omit motor speed curves, gearbox losses and thermal constraints. Reproducing the trajectory with the original controller remains an independent test.

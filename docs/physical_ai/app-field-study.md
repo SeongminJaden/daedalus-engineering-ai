@@ -343,3 +343,5 @@ Run `python -m scripts.workcell_joint_contact docs/physical_ai/complex-workcell-
 For the local order control run `python -m scripts.workcell_contact_order docs/physical_ai/complex-workcell-001.glb --candidate`. No sequential cases should appear for the source. Keep the first offset fixed while replaying each second leg.
 
 Run `python -m scripts.workcell_alternate_bound docs/physical_ai/complex-workcell-001.glb --candidate` for the source control. An empty case list means no combined-only event triggered a switch. Compare both the affected bore and the complete tray on future exports.
+
+Run `python -m scripts.workcell_corner_bound docs/physical_ai/complex-workcell-001.glb --candidate` for the source identity check. Compare a four-corner estimate with the alternate diagonal at identical translations and endpoint radii. An empty control list means no combined-only failures.
