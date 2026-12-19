@@ -936,3 +936,5 @@ The [joint compliance sweep](embodiment-fixture-joint-compliance-v1.json) groups
 [Inverse stiffness cases](embodiment-fixture-stiffness-budget-v1.json) preserve each plane's force, displacement allowance and rigid floor. Interpret a null common stiffness through its status. An infeasible design, a rigid-only solution and an unloaded design have different meanings.
 
 The [resultant budget](embodiment-fixture-resultant-budget-v1.json) stores signed Y and Z components in the declared order. Compare simultaneous loads using the Euclidean norm. Retain infeasible and rigid-only cases when grouping by design.
+
+The [trace stiffness record](embodiment-fixture-trace-budget-v1.json) links the trajectory and compliance digests. Preserve each governing tick and phase. The independent component envelope may combine two different states and must remain separate from paired training observations.

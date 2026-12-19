@@ -301,3 +301,5 @@ The [beam mesh study](embodiment.md#beam-mesh-convergence) isolates transverse s
 Use the [inverse stiffness calculation](embodiment.md#minimum-joint-stiffness) before ranking joints. A displacement allowance below the rigid floor requires changes to the link or load case.
 
 Use the [resultant displacement limit](embodiment.md#resultant-displacement-limit) when both transverse forces act at the same instant. Pair forces by time before evaluating the norm.
+
+The [time-paired replay](embodiment.md#time-paired-force-budget) compares transfer and hold under the same 1 µm budget. Both phases use forces reconstructed from the frozen simulated trajectory.

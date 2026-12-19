@@ -12361,3 +12361,9 @@ At e = 5 µm, both registrations retain positive margins on all 20 source target
 Run `python -m scripts.workcell_command_witness WEB_400.glb` for [40 per-command realizations](workcell-command-witness-v1.json). Project the measured diagonal onto the limiting ray and split the change equally between its endpoints. Refit the command from the perturbed markers, apply the independent reference chord and check every facet. The marker and chord limits are each 5 µm.
 
 Eight commands that cleared the translation sweep alone admit contact after perturbing the markers. For tray 3, target 3, diagonal 2–6, the minimum changes from +0.260 to −3.276 µm. Each record uses its own offsets. These synthetic perturbations do not establish simultaneous contact or measured sensor noise.
+
+### Shared tray perturbations
+
+Run `python -m scripts.workcell_tray_replay WEB_400.glb` to [replay each witness](workcell-tray-replay-v1.json) across all five targets on the same tray and diagonal. The source receives the identical corrected marker offsets and translation. All 40 source replays retain positive margins. On the archived export, 11 replays block no targets, 14 block one, five block three and ten block four.
+
+For example, witness 1 uses tray 0 and markers 2 and 6. Targets 1, 3, 5 and 7 lose clearance together while the central target retains 11.97 µm. These deliberately selected offsets can repeat and do not estimate a failure rate.

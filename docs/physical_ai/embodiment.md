@@ -1531,3 +1531,9 @@ Separate 10 N loads and a 1 µm limit require 422,193 N·m/rad, rounded up to a 
 Run `python -m projects.manipulator.embodiment_fixture_resultant_budget` for the [signed force cases](embodiment-fixture-resultant-budget-v1.json). For each stiffness, compute displacement in each principal plane and compare the sum of squares with the squared budget. The solver checks the adjacent smaller representable stiffness as well.
 
 Simultaneous forces of +10 N in Y and −10 N in Z require 726,778 N·m/rad rounded upward to keep tip motion within 1 µm. The limiting displacement components are +0.613 and −0.790 µm. A Z-only load of 10 N recovers the earlier 422,193 N·m/rad threshold. The simultaneous rigid floor of 0.594 µm precludes a 0.55 µm budget. The calculation assumes quasi-static loading and uncoupled principal planes.
+
+### Time-paired force budget
+
+Run `python -m projects.manipulator.embodiment_fixture_trace_budget` for the [trace comparison](embodiment-fixture-trace-budget-v1.json). The 768 sampled states span four seconds at 192 Hz. At tick 98 (0.5104 s), distal transverse forces of −4.8804 and −0.0560 N set the largest stiffness requirement for a 1 µm limit, 122,530.7 N·m/rad. Combining the largest absolute Y and Z components from ticks 98 and 107 increases the estimate by just 4.1 N·m/rad. During the hold the paired requirement peaks at 103,882.6 N·m/rad.
+
+This quasi-static replay represents downstream forces as a tip load. It omits distal moments, distributed forearm loading and axial force. The observed peak applies only to the sampled trajectory.

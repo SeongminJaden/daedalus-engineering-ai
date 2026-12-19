@@ -1,0 +1,242 @@
+{
+  "budget_m": 1e-06,
+  "compliance_source_sha256": "1722f56ee9b57324d402a84033f4a70906a1108a2fbace9d097a8d44a48e0ca2",
+  "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "periods": {
+    "entire_trace": {
+      "componentwise": {
+        "magnitudes_cooccur": false,
+        "result": {
+          "budget_m": 1e-06,
+          "displacement_m": [
+            9.99893881425819e-07,
+            1.4567974712023688e-08
+          ],
+          "forces_n": {
+            "deflection_y": 4.880397989975167,
+            "deflection_z": 0.06545613047467988
+          },
+          "minimum_common_stiffness_nm_rad": 122534.82319646102,
+          "previous_float_nm_rad": 122534.823196461,
+          "previous_float_passes": false,
+          "resultant_m": 1e-06,
+          "rigid_displacement_m": [
+            1.5715687689882209e-07,
+            3.2651458367006157e-09
+          ],
+          "rigid_resultant_m": 1.5719079214103618e-07,
+          "status": "finite"
+        },
+        "witness_by_axis": {
+          "deflection_y": {
+            "forces_n": {
+              "deflection_y": -4.880397989975167,
+              "deflection_z": -0.05602752945104573
+            },
+            "tick": 98,
+            "time_s": 0.5104166666666666
+          },
+          "deflection_z": {
+            "forces_n": {
+              "deflection_y": -4.721474269299457,
+              "deflection_z": -0.06545613047467988
+            },
+            "tick": 107,
+            "time_s": 0.5572916666666666
+          }
+        }
+      },
+      "paired": {
+        "result": {
+          "budget_m": 1e-06,
+          "displacement_m": [
+            -9.999222482416638e-07,
+            -1.2469862522752404e-08
+          ],
+          "forces_n": {
+            "deflection_y": -4.880397989975167,
+            "deflection_z": -0.05602752945104573
+          },
+          "minimum_common_stiffness_nm_rad": 122530.69877122669,
+          "previous_float_nm_rad": 122530.69877122667,
+          "previous_float_passes": false,
+          "resultant_m": 1e-06,
+          "rigid_displacement_m": [
+            -1.5715687689882209e-07,
+            -2.794819265988665e-09
+          ],
+          "rigid_resultant_m": 1.5718172594586517e-07,
+          "status": "finite"
+        },
+        "witness": {
+          "forces_n": {
+            "deflection_y": -4.880397989975167,
+            "deflection_z": -0.05602752945104573
+          },
+          "tick": 98,
+          "time_s": 0.5104166666666666
+        }
+      },
+      "sample_count": 768
+    },
+    "hold": {
+      "componentwise": {
+        "magnitudes_cooccur": false,
+        "result": {
+          "budget_m": 1e-06,
+          "displacement_m": [
+            9.99999957764246e-07,
+            2.9063982190752974e-10
+          ],
+          "forces_n": {
+            "deflection_y": 4.239368897877154,
+            "deflection_z": 0.0011462121497642776
+          },
+          "minimum_common_stiffness_nm_rad": 103882.55573195926,
+          "previous_float_nm_rad": 103882.55573195925,
+          "previous_float_passes": false,
+          "resultant_m": 1e-06,
+          "rigid_displacement_m": [
+            1.3651468125773999e-07,
+            5.717646004488775e-11
+          ],
+          "rigid_resultant_m": 1.3651469323135122e-07,
+          "status": "finite"
+        },
+        "witness_by_axis": {
+          "deflection_y": {
+            "forces_n": {
+              "deflection_y": -4.239368897877154,
+              "deflection_z": -0.0011387490514539248
+            },
+            "tick": 384,
+            "time_s": 2.0
+          },
+          "deflection_z": {
+            "forces_n": {
+              "deflection_y": -4.239347212150635,
+              "deflection_z": -0.0011462121497642776
+            },
+            "tick": 385,
+            "time_s": 2.0052083333333335
+          }
+        }
+      },
+      "paired": {
+        "result": {
+          "budget_m": 1e-06,
+          "displacement_m": [
+            -9.999999583124576e-07,
+            -2.8874743802775847e-10
+          ],
+          "forces_n": {
+            "deflection_y": -4.239368897877154,
+            "deflection_z": -0.0011387490514539248
+          },
+          "minimum_common_stiffness_nm_rad": 103882.55566600605,
+          "previous_float_nm_rad": 103882.55566600604,
+          "previous_float_passes": false,
+          "resultant_m": 1e-06,
+          "rigid_displacement_m": [
+            -1.3651468125773999e-07,
+            -5.680417857636492e-11
+          ],
+          "rigid_resultant_m": 1.3651469307593616e-07,
+          "status": "finite"
+        },
+        "witness": {
+          "forces_n": {
+            "deflection_y": -4.239368897877154,
+            "deflection_z": -0.0011387490514539248
+          },
+          "tick": 384,
+          "time_s": 2.0
+        }
+      },
+      "sample_count": 384
+    },
+    "transfer": {
+      "componentwise": {
+        "magnitudes_cooccur": false,
+        "result": {
+          "budget_m": 1e-06,
+          "displacement_m": [
+            9.99893881425819e-07,
+            1.4567974712023688e-08
+          ],
+          "forces_n": {
+            "deflection_y": 4.880397989975167,
+            "deflection_z": 0.06545613047467988
+          },
+          "minimum_common_stiffness_nm_rad": 122534.82319646102,
+          "previous_float_nm_rad": 122534.823196461,
+          "previous_float_passes": false,
+          "resultant_m": 1e-06,
+          "rigid_displacement_m": [
+            1.5715687689882209e-07,
+            3.2651458367006157e-09
+          ],
+          "rigid_resultant_m": 1.5719079214103618e-07,
+          "status": "finite"
+        },
+        "witness_by_axis": {
+          "deflection_y": {
+            "forces_n": {
+              "deflection_y": -4.880397989975167,
+              "deflection_z": -0.05602752945104573
+            },
+            "tick": 98,
+            "time_s": 0.5104166666666666
+          },
+          "deflection_z": {
+            "forces_n": {
+              "deflection_y": -4.721474269299457,
+              "deflection_z": -0.06545613047467988
+            },
+            "tick": 107,
+            "time_s": 0.5572916666666666
+          }
+        }
+      },
+      "paired": {
+        "result": {
+          "budget_m": 1e-06,
+          "displacement_m": [
+            -9.999222482416638e-07,
+            -1.2469862522752404e-08
+          ],
+          "forces_n": {
+            "deflection_y": -4.880397989975167,
+            "deflection_z": -0.05602752945104573
+          },
+          "minimum_common_stiffness_nm_rad": 122530.69877122669,
+          "previous_float_nm_rad": 122530.69877122667,
+          "previous_float_passes": false,
+          "resultant_m": 1e-06,
+          "rigid_displacement_m": [
+            -1.5715687689882209e-07,
+            -2.794819265988665e-09
+          ],
+          "rigid_resultant_m": 1.5718172594586517e-07,
+          "status": "finite"
+        },
+        "witness": {
+          "forces_n": {
+            "deflection_y": -4.880397989975167,
+            "deflection_z": -0.05602752945104573
+          },
+          "tick": 98,
+          "time_s": 0.5104166666666666
+        }
+      },
+      "sample_count": 384
+    }
+  },
+  "protocol": "blended",
+  "schema": "daedalus.fixture_trace_budget.v1",
+  "scope": "Signed local Y/Z resultant of modeled downstream gravity and rigid inertial forces, applied as a pure force at the forearm tip. Excludes distal tip moment, axial force and forearm distributed loads. Incremental static principal-plane compliance only, 192 Hz samples on [0,4) s. The independent magnitude envelope can combine forces from different times.",
+  "source_sha256": "e576d8f4093aa2a660b1225b07428b0ef20e62d19d1845fd6b4d212cbc6fb164",
+  "task_id": "panel_rows-02",
+  "trace_sha256": "964bfe257dda1228d69d44b0dbbf6fb2958351839676ab0a33b097899cf5ade7",
+  "velocity_phase": 0.0
+}

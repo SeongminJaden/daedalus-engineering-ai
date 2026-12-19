@@ -16252,3 +16252,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Resultant motion](embodiment.md#resultant-displacement-limit) requires 726,778 N·m/rad for simultaneous +10 and −10 N transverse forces at 1 µm. Next evaluate temporally paired force components from the frozen fixture trace and compare the governing instant with a componentwise peak envelope.
 
 [Command replay](pai-2-compression.md#replaying-marker-perturbations) reproduces eight additional contact cases under separate perturbations in archived job 400. Next replay each realization across all five targets sharing a tray and diagonal to quantify co-occurrence. No new organizer email. Live reports and APP eligibility remain unverified. No spending or uploads.
+
+### Trace-derived stiffness and shared perturbations — 2026-12-20 KST
+
+[Paired forces](embodiment.md#time-paired-force-budget) govern at tick 98. Combining peaks from distinct instants increases the requirement by 4.1 N·m/rad. Next include distal tip moments with consistent signs and compare against the force-only trace.
+
+[Shared offsets](pai-2-compression.md#shared-tray-perturbations) reproduce four simultaneous losses of clearance on one tray in ten targeted replays of archived job 400. Next isolate the marker and translation contributions in those same rows. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.
