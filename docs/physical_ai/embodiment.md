@@ -1587,3 +1587,9 @@ All sampled demands lie within the synthetic joint-output limits. These limits o
 Run `python -m projects.manipulator.embodiment_fixture_section_tracking` for the [closed-loop comparison](embodiment-fixture-section-tracking-v1.json). Keep the original controller geometry, feedforward, predictor, feedback gains and payload estimation schedule. Change only the rigid plant from the 50 × 70 × 4 mm section to 80 × 100 × 6 mm on development task `panel_rows-02`.
 
 The reference completes 384 updates and finishes with 0.144 mm position error. The heavier plant crosses a sampled joint travel limit on update 49, before the first payload estimate. Neither run clips a torque request. The heavier design has no terminal pose, and its partial tracking error covers a shorter interval. The prescribed torque screen established that the specified motion fits the output limits. The original controller fails to realize that motion on the larger section.
+
+### Matched tracking interval
+
+Run `python -m projects.manipulator.embodiment_fixture_section_prefix` for the [paired joint states and tracking errors](embodiment-fixture-section-prefix-v1.json). Across the same 25 position samples from 0 to 0.5 s, RMS error was 10.772 mm for the reference section and 19.978 mm for the heavier section. Neither run reached torque saturation.
+
+At 0.500000 s, the heavy plant's tool-roll joint was at 3.133431 rad. The next plant sample at 0.505208 s recorded 3.158290 rad against a 3.140000 rad upper bound. The signed excess was +0.018290 rad. The 192 Hz samples bracket the crossing. They do not determine its exact time.

@@ -19,7 +19,7 @@ def terms(arm,q,v,mass,com):
             ref.inverse_dynamics(arm,q,v,np.zeros(arm.dof),ref.DENSITY)+gravity+bias)
 
 
-def trial(dims):
+def trial(dims, *, prefix_updates=None):
     task_id,role,_=CELL
     spec=ref.load_spec((ref.ROOT/"embodiment-task-family-v1.json").read_bytes())
     model,task,design=ref.inputs(role,task_id)
@@ -54,7 +54,11 @@ def trial(dims):
     tracking=[]
     first=second=None
     status="completed"
-    for i in range(transfer+round(spec["reference"]["hold_s"]/dt)):
+    steps=transfer+round(spec["reference"]["hold_s"]/dt)
+    if prefix_updates is not None and not (type(prefix_updates) is int and 0<prefix_updates<steps):
+        raise ValueError("Invalid prefix length")
+    violation=None
+    for i in range(steps if prefix_updates is None else prefix_updates):
         if i==INTERVALS+1:
             first=estimate_delayed(model,early)
             if first["mass_kg"] is not None:
@@ -78,8 +82,18 @@ def trial(dims):
             m,b=terms(plant,p,vel,physical_mass,com)
             return np.linalg.solve(m,last-b)
         for sub in range(substeps):
+            previous=q
             q,v=ref.rk4_step(q,v,dt/substeps,acceleration(q,v),acceleration)
             if not plant.within_limits(q,tol=0.):
+                if prefix_updates is not None:
+                    tick=i*substeps+sub+1
+                    violation=dict(plant_tick=tick,time_s=tick*dt/substeps,previous_time_s=(tick-1)*dt/substeps,
+                                   previous_q_rad=previous.tolist(),q_rad=q.tolist(),joints=[])
+                    for item in plant.limit_violations(q,tol=0.):
+                        lower=item.lower_limit is not None and item.value<item.lower_limit
+                        limit=item.lower_limit if lower else item.upper_limit
+                        violation["joints"].append(dict(name=item.joint,side="lower" if lower else "upper",
+                                                        value_rad=item.value,limit_rad=limit,signed_excess_rad=item.value-limit))
                 status="sampled_joint_travel_violation"
                 break
         trace.append(dict(update=i,plant_steps=sub+1,q_rad=q.tolist(),qd_rad_s=v.tolist()))
@@ -95,7 +109,9 @@ def trial(dims):
                                                  ref.forward_kinematics(model,spline((i+1)*dt)).tool_position())))
     run=dict(status=status,control_trace=trace)
     score=ref.score_with_hold(plant,task,dict(waypoints=feed["command_ik"]),run)
-    return dict(width_height_wall_mm=list(dims),fit=first,hold_fit=second,status=status,updates=len(trace),
+    extra={} if prefix_updates is None else dict(first_violation=violation,observations=score["transfer_samples"],
+                   last_scored_time_s=(score["transfer_samples"]-1)/48,joint_names=[j.name for j in plant.actuated_joints()])
+    return dict(**extra,width_height_wall_mm=list(dims),fit=first,hold_fit=second,status=status,updates=len(trace),
                 clip_counts=clips.tolist(),peak_requested_nm=peak.tolist(),
                 rigid_command_tracking_rms_m=float(np.sqrt(np.mean(np.square([0.,*tracking])))),
                 **{k:score[k] for k in ("at_2s","at_4s","criterion","transfer_position_rms_m","transfer_orientation_rms_rad")})

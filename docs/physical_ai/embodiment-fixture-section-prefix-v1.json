@@ -1,0 +1,142 @@
+{
+  "controller_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "heavy": {
+    "at_2s": null,
+    "at_4s": null,
+    "clip_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "criterion": {
+      "ever_qualified": false,
+      "first_confirmed_s": null,
+      "first_entry_s": null,
+      "first_qualifying_interval_start_s": null,
+      "last_sample_finishes_dwell": false,
+      "longest_observed_residence_s": 0.0,
+      "observed_exits_after_confirmation_s": []
+    },
+    "first_violation": {
+      "joints": [
+        {
+          "limit_rad": 3.14,
+          "name": "j6_tool_roll",
+          "side": "upper",
+          "signed_excess_rad": 0.018289700395625275,
+          "value_rad": 3.1582897003956254
+        }
+      ],
+      "plant_tick": 97,
+      "previous_q_rad": [
+        0.34536811955227603,
+        -1.3387642044460288,
+        1.8793083424514516,
+        -1.9833034664800888,
+        -0.3560911276773046,
+        3.1334314831920222
+      ],
+      "previous_time_s": 0.5,
+      "q_rad": [
+        0.34332493033767847,
+        -1.337626253730346,
+        1.8775788121509802,
+        -2.0021882305334913,
+        -0.360660111324993,
+        3.1582897003956254
+      ],
+      "time_s": 0.5052083333333333
+    },
+    "fit": null,
+    "hold_fit": null,
+    "joint_names": [
+      "j1_base_yaw",
+      "j2_shoulder",
+      "j3_elbow",
+      "j4_wrist_roll",
+      "j5_wrist_pitch",
+      "j6_tool_roll"
+    ],
+    "last_scored_time_s": 0.5,
+    "observations": 25,
+    "peak_requested_nm": [
+      0.4482261346242612,
+      4.908675717118234,
+      4.1213525787272305,
+      0.5539393345805873,
+      1.1453821567003866,
+      0.11327738423336664
+    ],
+    "rigid_command_tracking_rms_m": 0.01997939158741517,
+    "status": "sampled_joint_travel_violation",
+    "transfer_orientation_rms_rad": 0.6951485246120507,
+    "transfer_position_rms_m": 0.019977853001728697,
+    "updates": 49,
+    "width_height_wall_mm": [
+      80,
+      100,
+      6
+    ]
+  },
+  "heavy_minus_reference_position_rms_m": 0.009205516181853697,
+  "reference": {
+    "at_2s": null,
+    "at_4s": null,
+    "clip_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "criterion": {
+      "ever_qualified": false,
+      "first_confirmed_s": null,
+      "first_entry_s": null,
+      "first_qualifying_interval_start_s": null,
+      "last_sample_finishes_dwell": false,
+      "longest_observed_residence_s": 0.0,
+      "observed_exits_after_confirmation_s": []
+    },
+    "first_violation": null,
+    "fit": null,
+    "hold_fit": null,
+    "joint_names": [
+      "j1_base_yaw",
+      "j2_shoulder",
+      "j3_elbow",
+      "j4_wrist_roll",
+      "j5_wrist_pitch",
+      "j6_tool_roll"
+    ],
+    "last_scored_time_s": 0.5,
+    "observations": 25,
+    "peak_requested_nm": [
+      0.02015911182834228,
+      3.849385186697776,
+      2.255780698014748,
+      0.3578657345151657,
+      1.2606170228771765,
+      0.01339785879220702
+    ],
+    "rigid_command_tracking_rms_m": 0.010774048556298061,
+    "status": "completed",
+    "transfer_orientation_rms_rad": 0.07716651610524862,
+    "transfer_position_rms_m": 0.010772336819875,
+    "updates": 49,
+    "width_height_wall_mm": [
+      50,
+      70,
+      4
+    ]
+  },
+  "schema": "daedalus.fixture_section_prefix.v1",
+  "scope": "25 Cartesian scores including the initial pose at 48 Hz through 0.5 s. Reference stops at the chosen prefix. Travel checked at plant substep endpoints; continuous time of first contact is not identified.",
+  "task_id": "panel_rows-02",
+  "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179",
+  "tracking_source_sha256": "3013103856a50bf71ccf701475dcd94f0935aa906fe421532ee55e5e21f9a97e"
+}

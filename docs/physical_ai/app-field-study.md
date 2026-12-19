@@ -347,3 +347,5 @@ Run `python -m scripts.workcell_alternate_bound docs/physical_ai/complex-workcel
 Run `python -m scripts.workcell_corner_bound docs/physical_ai/complex-workcell-001.glb --candidate` for the source identity check. Compare a four-corner estimate with the alternate diagonal at identical translations and endpoint radii. An empty control list means no combined-only failures.
 
 Run `python -m scripts.workcell_corner_yaw docs/physical_ai/complex-workcell-001.glb --candidate` to check that the identity control has zero angular bias. Report any source-informed correction separately from an independently measured calibration.
+
+Run `python -m scripts.workcell_edge_blend docs/physical_ai/complex-workcell-001.glb --candidate` for a local identity check. An empty list of eligible failures is expected. Retain the same edge weights for independent exports.

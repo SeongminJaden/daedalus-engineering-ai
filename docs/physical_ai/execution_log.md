@@ -16294,3 +16294,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Closed-loop section transfer](embodiment.md#controller-transfer-across-sections) stops on update 49 without torque saturation. Next replay a matched prefix to record the limiting joint, signed overshoot and time-aligned errors, then separate prediction and feedforward model changes.
 
 [Source orientation](pai-2-compression.md#source-orientation-control) restores all 14 targeted cases at half correction and 5 µm marker error. Next estimate yaw independently from the two tray edges and test the same correction without source marker observations. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Matched tracking and visual edge estimates — 2026-12-20 KST
+
+[The matched interval](embodiment.md#matched-tracking-interval) locates the heavy plant failure at tool roll, +0.018290 rad at tick 97. Next vary the predictor and requested-torque dynamics models independently on that plant while keeping the same reference commands and observation delay.
+
+[Visual edge estimates](pai-2-compression.md#edge-and-corner-yaw) restore clearance on the 14 selected job 400 replays. Next evaluate the same weights across all four trays and both continuous translation paths without filtering by failure. No new organizer email. Live access and APP eligibility remain unverified. No uploads or spending.

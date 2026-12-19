@@ -24,7 +24,7 @@ def fit(nominal, observed):
     return np.array([[a,b],[-b,a]])/norm, 2*norm/np.linalg.norm(x,axis=1).sum()
 
 
-def evaluate(raw, visual, records, candidate, *, rotation_override=None):
+def evaluate(raw, visual, records, candidate, *, rotation_override=None, span_override=None):
     frame = registration(visual,candidate)
     points = select(raw,visual,selector=lambda n,o,*_:dict(nominal=n,observed=o))
     corners = [0,2,6,8]
@@ -48,7 +48,8 @@ def evaluate(raw, visual, records, candidate, *, rotation_override=None):
         shift = frame.normals@w["translation_um"]
         rows = []
         for radius in (0.,1.,2.,5.):
-            gaps = [float((g-shift-projection(v,frame.normals,span,radius)).min())
+            effective = span if span_override is None else span_override(w["tray"],span,radius)
+            gaps = [float((g-shift-projection(v,frame.normals,effective,radius)).min())
                     for v,g in zip(lever,slack,strict=True)]
             rows.append(dict(radius_um=radius,margins_um=gaps,tray_clear=min(gaps)>0))
         results.append(rows)

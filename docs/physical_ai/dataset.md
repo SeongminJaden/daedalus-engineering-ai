@@ -950,3 +950,5 @@ Each [section variant](embodiment-fixture-section-screen-v1.json) carries a dige
 The [section torque comparison](embodiment-fixture-section-drive-v1.json) links each section to the source screen and trajectory. Preserve the signed arm and payload contributions at the same peak sample. Keep torque compliance separate from the structural verdict.
 
 The [section tracking comparison](embodiment-fixture-section-tracking-v1.json) separates controller geometry from physical section dimensions. Keep early travel-limit exits and null endpoints. Compare tracking errors over a matched time window when one run stops early.
+
+The [matched tracking interval](embodiment-fixture-section-prefix-v1.json) includes two adjacent joint-state vectors and the signed excess at the first sampled violation. Distinguish plant ticks at 192 Hz from Cartesian scoring at 48 Hz. The reference prefix ends by design.

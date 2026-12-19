@@ -12403,3 +12403,9 @@ At 5 µm per corner, all five targets on tray 3 retain positive margins in nine 
 Run `python -m scripts.workcell_corner_yaw WEB_400.glb` for the [yaw correction sweep](workcell-corner-yaw-v1.json). Hold the tray datum, collision geometry, translation and observed marker spans fixed. Remove a fraction of the signed four-corner rotation relative to the source. The angular offset on tray 1 is +178.82 µrad, compared with −12.42 µrad on tray 3.
 
 At 5 µm per corner, removing one quarter of the offset leaves the worst tray 1 margin at −0.945 µm. Removing half raises it to +2.184 µm and all 14 selected cases clear. This retrospective comparison uses the known source orientation. An independent reference would be needed to apply the correction to a new scene.
+
+### Edge and corner yaw
+
+Run `python -m scripts.workcell_edge_blend WEB_400.glb` for the [edge weight sweep](workcell-edge-blend-v1.json). Blend the visual four-corner rotation with the circular mean of two opposite visual edges. Apply the same weights to their angular uncertainty bounds. The fit retains nominal CAD associations and an independent tray datum. No source marker observations enter the yaw estimate.
+
+At 5 µm endpoint error, equal weights retain clearance on every target in the 14 selected replays. The smallest margin is 2.546 µm. Using the edges alone raises that minimum to 8.955 µm. These translations were selected from known failures, so the comparison does not establish performance on independent scenes.
