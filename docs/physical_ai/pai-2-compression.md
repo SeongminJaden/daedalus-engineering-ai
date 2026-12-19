@@ -12385,3 +12385,9 @@ For the 14 combined-only cases, contact starts between 61.62% and 83.27% of the 
 Run `python -m scripts.workcell_contact_order WEB_400.glb` for the [sequential paths](workcell-contact-order-v1.json). Apply one offset fully and ramp the other. The first leg remains clear in all 14 cases. Both orders and the joint ramp reach the same limiting facet in each case. Independent refits reproduced the 56 decisions on opposite sides of the sequential brackets.
 
 For witness 31, applying translation first leaves only 7.35% of the marker ramp before contact. Applying marker error first allows 34.48% of the translation ramp. The fractions refer to different second-leg offsets and cannot be interpreted as elapsed time.
+
+### Alternate diagonal clearance
+
+Run `python -m scripts.workcell_alternate_bound WEB_400.glb` for the [alternate marker test](workcell-alternate-bound-v1.json). Keep each of the 14 combined-only translations fixed and bound independent errors on the other marker pair. At endpoint radii of 0, 1, 2 and 5 µm, the alternate registration guarantees clearance across the tray in nine, five, five and zero replays respectively.
+
+At 5 µm, the affected target on tray 3 clears in all nine of its replays, but another target loses its guarantee. On tray 1 even nominal alternate markers fail at the affected target. A local recovery cannot certify the five-target operation.

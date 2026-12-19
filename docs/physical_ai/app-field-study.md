@@ -341,3 +341,5 @@ Use `python -m scripts.workcell_tray_ablation docs/physical_ai/complex-workcell-
 Run `python -m scripts.workcell_joint_contact docs/physical_ai/complex-workcell-001.glb --candidate` as an offline identity control. The source yields no combined-only contact brackets. For future exports keep the witness indices with the geometry hash.
 
 For the local order control run `python -m scripts.workcell_contact_order docs/physical_ai/complex-workcell-001.glb --candidate`. No sequential cases should appear for the source. Keep the first offset fixed while replaying each second leg.
+
+Run `python -m scripts.workcell_alternate_bound docs/physical_ai/complex-workcell-001.glb --candidate` for the source control. An empty case list means no combined-only event triggered a switch. Compare both the affected bore and the complete tray on future exports.

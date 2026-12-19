@@ -1555,3 +1555,16 @@ The comparison checks equilibrium. The displacement calculation remains quasi-st
 Run `python -m projects.manipulator.embodiment_fixture_tool_budget` for the [tool-origin replay](embodiment-fixture-tool-budget-v1.json). At each state, forward kinematics gives the offset from the forearm end to the tool origin. Add the cross product of section rotation and that offset to the end translation. Apply the same operation to the contribution from root rotation.
 
 At the stiffness sized for 1 µm of forearm-end motion, the tool origin moves up to 2.893 µm. Even a rigid clamp gives a peak of 2.117 µm at tick 98. None of the 768 states admits a positive finite root stiffness meeting the illustrative 1 µm tool limit. The next design variable is the forearm section. This first-order calculation treats downstream links as rigid and omits torsion, axial strain and elastic dynamics.
+
+### Forearm section comparison
+
+Run `python -m projects.manipulator.embodiment_fixture_section_screen` for the [four section variants](embodiment-fixture-section-screen-v1.json). Recompute mass, inertia, distributed loads and bending response for the same 768 prescribed states. The reference support stiffness is 1.009276 MN·m/rad.
+
+| Width × height × wall (mm) | Mass (kg) | Peak at reference support (µm) | Peak at rigid support (µm) | Minimum support for 1 µm (MN·m/rad) |
+| --- | ---: | ---: | ---: | ---: |
+| 50 × 70 × 4 | 0.352 | 2.893 | 2.117 | Infeasible |
+| 50 × 70 × 6 | 0.509 | 2.363 | 1.570 | Infeasible |
+| 65 × 85 × 5 | 0.550 | 1.704 | 0.900 | 8.083 |
+| 80 × 100 × 6 | 0.792 | 1.285 | 0.452 | 1.532 |
+
+Minimum stiffness values round upward. Increasing wall thickness alone leaves the original outer dimensions infeasible. The larger sections trade mass against support stiffness. Neither has been qualified for mount clearance, strength or closed-loop tracking.

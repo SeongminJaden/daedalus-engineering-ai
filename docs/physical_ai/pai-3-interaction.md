@@ -309,3 +309,5 @@ The [distal moment replay](embodiment.md#distal-bending-moments) supersedes the 
 The [distributed forearm replay](embodiment.md#distributed-load-budget) includes the link's own gravity and inertial loading. Compare the resulting forearm-end motion with the tool offset before applying an assembly tolerance.
 
 [Tool center feasibility](embodiment.md#tool-center-feasibility) shows why a forearm-end displacement threshold alone is insufficient for insertion. Compare section changes under the same tool-origin criterion and trajectory.
+
+The [section comparison](embodiment.md#forearm-section-comparison) identifies two candidates for a separate drive-load check. Evaluate the same trajectory with updated link inertia before comparing control policies.

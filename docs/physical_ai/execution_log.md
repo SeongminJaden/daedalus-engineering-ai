@@ -16276,3 +16276,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Tool motion](embodiment.md#tool-center-feasibility) reaches 2.117 µm even at rigid support. Next screen manufacturable changes to the hollow forearm section under the same trajectory. Recompute mass, inertia and gravity before assessing whether the tool budget is attainable.
 
 [Sequential paths](pai-2-compression.md#perturbation-order) preserve the limiting facet in all 14 archived cases. Next evaluate a practical mitigation by switching diagonals at fixed translation with explicit bounds on the alternate markers. No new organizer email. Live access and APP eligibility remain unverified. No spending or uploads.
+
+### Section redesign and alternate markers — 2026-12-20 KST
+
+[Four sections](embodiment.md#forearm-section-comparison) produce two feasible stiffness intervals under prescribed motion. None passes at the reference stiffness. Next recompute inverse dynamics and actuator margins across the four designs before accepting additional mass.
+
+[Alternate markers](pai-2-compression.md#alternate-diagonal-clearance) recover nine individual targets at 5 µm but no complete tray in the 14 archived cases. Next test a four-corner fit at the same translations with a bounded rotation error. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

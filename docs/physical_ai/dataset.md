@@ -944,3 +944,5 @@ The [moment budget](embodiment-fixture-moment-budget-v1.json) preserves the traj
 The [distributed load budget](embodiment-fixture-body-budget-v1.json) links the trajectory, design, compliance and distal references. Keep the root moment residual separate from the predicted forearm displacement. It measures numerical agreement between two loading calculations.
 
 The [tool-origin replay](embodiment-fixture-tool-budget-v1.json) distinguishes the local end-to-tool offset, section rotation, end translation and lever contribution. Preserve infeasible states when comparing tool and forearm criteria. The tool metric uses three displacement components.
+
+Each [section variant](embodiment-fixture-section-screen-v1.json) carries a digest of the reference design hash, parameter name and width, height and wall thickness in millimetres. Keep all four variants paired on the same frozen state history. They are prescribed-motion estimates.
