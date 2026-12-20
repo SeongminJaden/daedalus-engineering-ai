@@ -16,7 +16,7 @@ The [execution log](execution_log.md) records 16 manual submissions through 18 D
 | [400](roller-web-405.json) | Axle pins lose central spans | Use isolated job 405 and both ends |
 | [400](workcell-web-400-tray-nodes.json) | Named floor selection includes unrelated geometry | Compare selected projected areas |
 | [413](pai-2-compression.md#web-job-413--offset-hinge) | Hinge pivot lost during export | Compare the tip after a quarter turn |
-| [400](workcell-web-400-probe-tilt.json) | Flat bushing faces produce apparent approach tilt | Preserve the four-ray depth test |
+| [400](workcell-web-400-probe-tilt.json) | Flat bushing faces produce apparent approach tilt | Replay [site 15 on bushing-2-5](pai-2-compression.md#registration-sensitivity-at-two-bushing-sites) with the same four rays |
 | [615](encoder-web-615.json) | Encoder slots lose optical width | Compare aperture width and clock offsets |
 | [400 and 619](cable-web-619.json) | Cable inspection path changes with scene context | Hold preset and path fixed |
 | [400](workcell-web-400-jaw-center.json) | Cylindrical parts lose a common grasp center | Compare the center across jaw orientations |

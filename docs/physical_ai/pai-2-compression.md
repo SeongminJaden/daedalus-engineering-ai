@@ -13248,3 +13248,14 @@ Run `python -m scripts.workcell_orientation_rotation RETURNED.glb` on WEB 400. R
 Of 47 sites flagged at all four spans at 0°, only 20 exceeded 5° across all 72 configurations. Site 15 on `bushing-2-5` had the highest minimum tilt, 7.167°. At the earlier depth-only example (`bushing-1-0`, site 13), the 4 mm span exceeded 5° at only seven of 18 rotations. All three sites previously flagged exclusively at 1 mm also exceeded the threshold at another spacing after rotation.
 
 A plane with slopes 0.1 and −0.2 reproduced its analytic tilt at every configuration. The sweep tests sensitivity to probe orientation on a mesh. It does not bound intermediate angles or measure a physical sensor.
+
+### Registration sensitivity at two bushing sites
+
+Run `python -m scripts.workcell_probe_registration RETURNED.glb` with WEB 400. Select two sites from the prior rotation study before shifting the probe. Translate the four rays together in the XZ plane by −200, −100, 0, 100 or 200 µm along each axis independently. At each of 25 positions, evaluate four spans and 18 orientations. Both original faces yielded zero tilt throughout.
+
+| Placement and zero-based site | Minimum tilt | Maximum tilt | Configurations above 5° |
+|---|---:|---:|---:|
+| bushing-2-5, 15 | 6.519° | 9.248° | 1,800 / 1,800 |
+| bushing-1-0, 13 | 1.184° | 9.711° | 1,479 / 1,800 |
+
+Use site 15 on `bushing-2-5` for the next controlled retest. Its smallest tilt occurred at (+200, +200) µm with a 4 mm span and 20° rotation. The second site had a larger peak but crossed the threshold as the configuration changed. The [registration record](workcell-probe-registration-v1.json) describes discrete perturbations of the archived mesh. These measurements share geometry and do not estimate a physical failure rate.

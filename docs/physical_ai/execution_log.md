@@ -16756,3 +16756,9 @@ Only [one of 21 depth-only flags](pai-2-compression.md#sensitivity-of-depth-only
 [Station 01](embodiment.md#geometry-assignment-factorial) yielded 2/8 passes for A and 4/8 for B. Next transfer matched and torque-only assignments to a distinct development station at the same phase with unchanged schedules and thresholds. Verify the task digest and split first.
 
 [WEB 400](pai-2-compression.md#directional-sensitivity-of-the-depth-probe) retained 20 of 47 flags across all 72 configurations. The local source control was flat. Next test small lateral registration offsets at the strongest site and the earlier depth-only site to select a reproducible regression case. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Assignment transfer and registration — 2026-12-20 KST
+
+[Station 02](embodiment.md#transfer-of-the-torque-correction) accepted both matched and torque-only profiles. Only B passed torque-only at both development stations. Next test B on station 01 at a half-tick encoder phase under both assignments, preserving thresholds and checking archived coverage first.
+
+[WEB 400 registration](pai-2-compression.md#registration-sensitivity-at-two-bushing-sites) selected bushing-2-5 site 15 for retest. All 1,800 sampled configurations exceeded 5°. The local source control remained flat. Next determine whether the archived isolated bushing preserves this feature in local coordinates before recommending a smaller reproducer. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

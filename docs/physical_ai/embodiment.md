@@ -2431,3 +2431,16 @@ Run `python -m projects.manipulator.embodiment_wall_profile_factorial` for the [
 Across all eight assignments, A passed only when torque and estimator both used 5.94 mm. B passed all four assignments with correct torque geometry and failed the other four. In the torque and estimator pair, only 1.08 µm and 1.16 µm separated A and B respectively from the tracking limit.
 
 All eight estimator contrasts matched on their first 98 samples. Correcting the estimator reduced fitted mass by about 0.508 g and increased stiffness margin by 2,040 to 2,086 N·m/rad, while tracking RMS increased by 36.6 to 37.1 µm. Feedback after adoption can change the trajectories. These discrete outcomes do not establish robustness to encoder phase, another station or physical measurements.
+
+### Transfer of the torque correction
+
+Run `python -m projects.manipulator.embodiment_wall_profile_assignment_transfer` for the [two-station comparison](embodiment-wall-profile-assignment-transfer-v1.json). The task manifest identifies both rows as development tasks in the same panel family. Freeze the schedules, zero encoder phase, 5.94 mm wall and acceptance limits. For torque-only correction, both the predictor and estimator use 5.92 mm.
+
+| Station 02 configuration | Tracking RMS (mm) | Effective stiffness margin (N·m/rad) | Passed both stations |
+|---|---:|---:|---|
+| Matched A | 8.395338 | 316,647 | Yes |
+| Matched B | 8.395258 | 318,785 | Yes |
+| Torque only A | 8.360530 | 314,004 | No |
+| Torque only B | 8.360448 | 316,170 | Yes |
+
+All four configurations passed station 02. Torque-only A missed the station 01 stiffness requirement by 1,353 N·m/rad. Selecting on station 02 alone would have missed this failure. The two new simulations shared a 98-sample history and fitted 0.549502 kg. The matched controls fitted 0.548954 kg on a different history. Transfer within this family leaves generalization to held-out tasks untested.

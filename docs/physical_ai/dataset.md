@@ -1106,3 +1106,5 @@ The [predictor comparison](embodiment-wall-profile-predictor-v1.json) adds two d
 The [paired intervention](embodiment-wall-profile-pair-v1.json) adds two development simulations to ten archived controls. Pair each new run with the matched row of the same profile for a fixed-history estimator comparison. The two schedules share pre-adoption samples and do not constitute independent payload fits.
 
 The [geometry factorial](embodiment-wall-profile-factorial-v1.json) adds four development simulations to twelve archived controls. Use the three model dimensions and schedule as the assignment key. All eight estimator contrasts match pre-adoption hashes within each pair. The two schedules reuse the same four histories, so the sixteen decisions cannot be treated as independent trials.
+
+The [assignment transfer](embodiment-wall-profile-assignment-transfer-v1.json) contributes two new station 02 torque-only trials. The other six comparison cells reuse archived simulations. Keep task digests separate and group the stations by panel lineage for split assignment.

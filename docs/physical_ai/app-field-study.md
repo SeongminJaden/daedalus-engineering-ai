@@ -515,3 +515,18 @@ assert len(control) == 576 and all((row == 0).all() for row in control.values())
 The four columns represent 0.5, 1, 2 and 4 mm. Inspect all sites before comparing the preselected WEB witness at `("bushing-1-0", 13)`. No APP output has been evaluated here.
 
 The [rotated probe](pai-2-compression.md#directional-sensitivity-of-the-depth-probe) extends the local source control to 72 configurations per site. Use `scripts.workcell_orientation_rotation.sweep(candidate[name], parts[name].bounds.mean(axis=0)[[0, 2]])` on each matched placement. Preserve all 16 × 4 × 18 values per part. Compare the full population before examining the WEB-selected site 15 on `bushing-2-5`. An incomplete ray set invalidates that comparison.
+
+### Local registration control
+
+Before any desktop comparison, verify source placement and units with the following control. Distances in the mesh are meters. The sampling function derives the ring center from the original part even when the candidate bounds have changed.
+
+```python
+from scripts.workcell_probe_registration import ROOT, bushings, sample, summarize
+
+parts = bushings(ROOT / "complex-workcell-001.glb")
+for name, site in [("bushing-2-5", 15), ("bushing-1-0", 13)]:
+    values = sample(parts[name], parts[name], site)
+    assert summarize(values)["max_deg"] == 0
+```
+
+For a future candidate, replace only the second part argument with the corresponding exported placement. Record its digest separately. Retain failed ray casts as missing observations. This control uses no APP output.
