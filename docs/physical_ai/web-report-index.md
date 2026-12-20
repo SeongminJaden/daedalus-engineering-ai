@@ -64,3 +64,5 @@ The [parent control](pai-2-compression.md#portable-parent-control) is a local so
 [Merged bushing controls](pai-2-compression.md#registration-after-mesh-concatenation) recover fixed-axis clearance after local mesh concatenation. The change in representation is synthetic and has no WEB receipt.
 
 [Exact seam welding](pai-2-compression.md#exact-welding-at-a-duplicated-seam) is a local collision diagnostic. An open patch yields an unknown placement assessment. No new WEB issue was submitted.
+
+[Coordinate quantization](pai-2-compression.md#seam-visibility-after-coordinate-quantization) erased the input difference in a synthetic pair at 4096 m. The files were identical before any WEB processing. No service defect is inferred.

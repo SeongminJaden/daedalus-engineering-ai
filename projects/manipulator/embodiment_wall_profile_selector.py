@@ -18,15 +18,9 @@ def finite(value):
     return type(value) in (int, float) and math.isfinite(value)
 
 
-def select(evidence, *, min_stiffness_margin_nm_rad=36500., max_displacement_um=1., max_tracking_rms_mm=8.42):
-    """Compare the eight required development conditions for each discrete physical wall."""
-    limits = {"effective_margin_nm_rad": min_stiffness_margin_nm_rad,
-              "peak_displacement_um": max_displacement_um, "transfer_rms_mm": max_tracking_rms_mm}
-    if not all(finite(x) and x >= 0 for x in limits.values()):
-        raise ValueError("Limits must be finite and nonnegative")
-    if evidence["schema"] != "daedalus.wall_profile_evidence.v7" or evidence["split"] != "development":
-        raise ValueError("Expected development v7 evidence")
-    coordinates = set(product(grid.STATIONS, grid.WALLS, grid.ASSIGNMENTS, grid.PHASES))
+def assess_walls(evidence, limits, walls):
+    """Assess required station, model and phase coordinates for the supplied walls."""
+    coordinates = set(product(grid.STATIONS, walls, grid.ASSIGNMENTS, grid.PHASES))
     indexed = {}
     for row in evidence["records"]:
         key = tuple(row[k] for k in grid.KEYS)
@@ -34,7 +28,7 @@ def select(evidence, *, min_stiffness_margin_nm_rad=36500., max_displacement_um=
             raise ValueError("Unexpected or duplicate evidence coordinate")
         indexed[key] = row
     candidates = []
-    for wall in grid.WALLS:
+    for wall in walls:
         problems, unknown, observed = [], [], []
         for key in sorted(k for k in coordinates if k[1] == wall):
             coord = dict(zip(grid.KEYS, key))
@@ -72,6 +66,18 @@ def select(evidence, *, min_stiffness_margin_nm_rad=36500., max_displacement_um=
         status = "infeasible" if problems else "unknown" if unknown else "feasible"
         candidates.append(dict(wall_mm=wall, forearm_mass_kg=mass, status=status,
                                constraints=constraints, failures=problems, unknowns=unknown))
+    return candidates
+
+
+def select(evidence, *, min_stiffness_margin_nm_rad=36500., max_displacement_um=1., max_tracking_rms_mm=8.42):
+    """Compare the eight required development conditions for each discrete physical wall."""
+    limits = {"effective_margin_nm_rad": min_stiffness_margin_nm_rad,
+              "peak_displacement_um": max_displacement_um, "transfer_rms_mm": max_tracking_rms_mm}
+    if not all(finite(x) and x >= 0 for x in limits.values()):
+        raise ValueError("Limits must be finite and nonnegative")
+    if evidence["schema"] != "daedalus.wall_profile_evidence.v7" or evidence["split"] != "development":
+        raise ValueError("Expected development v7 evidence")
+    candidates = assess_walls(evidence, limits, grid.WALLS)
     feasible = [r for r in candidates if r["status"] == "feasible"]
     best = min((r["forearm_mass_kg"] for r in feasible), default=None)
     winners = [r["wall_mm"] for r in feasible if r["forearm_mass_kg"] == best]

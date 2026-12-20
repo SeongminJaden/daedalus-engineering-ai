@@ -599,3 +599,5 @@ When an export retains individual translated instances but drops names, the [reg
 The [merged control](pai-2-compression.md#registration-after-mesh-concatenation) checks connected shells without automatic hole repair. Keep the rejected geometry when a component cannot be assigned. These results precede any APP execution.
 
 The [seam controls](pai-2-compression.md#exact-welding-at-a-duplicated-seam) separate duplicated vertex indices from a translated triangle before component registration. All three files were generated locally. No APP results are implied.
+
+[Paired seam exports](pai-2-compression.md#seam-visibility-after-coordinate-quantization) provide a preflight check for information lost before an upload. Exclude byte-identical pairs from comparative APP trials. This control ran locally.

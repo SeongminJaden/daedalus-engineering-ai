@@ -1,0 +1,51 @@
+{
+  "bore_offset_um": 500,
+  "patch_offset_um": 2,
+  "pin_radius_mm": 9.6,
+  "results": [
+    {
+      "blocked": null,
+      "closed_after_welding": false,
+      "control_sha256": "06cd863ae6cd7f7bbd907b912ba5838623248e8b80a4e860e714321cdf1ac957",
+      "identical_bytes": false,
+      "recovered_offsets_um": [
+        2.0265579223632812,
+        1.9669532775878906,
+        2.0265579223632812
+      ],
+      "shifted_sha256": "eb696f15360eca1bb4ed5816a32a1a21751bf8410d4aa5c9335abc5cd7ab82a7",
+      "x_origin_m": 0
+    },
+    {
+      "blocked": null,
+      "closed_after_welding": false,
+      "control_sha256": "1371b9162af955c21c5c4158082957d7f0ae2b662a7df077df839287d2b195fa",
+      "identical_bytes": false,
+      "recovered_offsets_um": [
+        7.62939453125,
+        0.0,
+        0.0
+      ],
+      "shifted_sha256": "9405a5ac844b66ffbaf90f013e3aaa0e83b227b80e46393fe742ac98260815eb",
+      "x_origin_m": 64
+    },
+    {
+      "blocked": [
+        "bushing-1-7"
+      ],
+      "closed_after_welding": true,
+      "control_sha256": "37e27aee1233562cc4183f3a69df807a482f4eccbdd7a73f9b3d10fefe3564ce",
+      "identical_bytes": true,
+      "minimum_clearance_um": -284.4976239259651,
+      "recovered_offsets_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shifted_sha256": "37e27aee1233562cc4183f3a69df807a482f4eccbdd7a73f9b3d10fefe3564ce",
+      "x_origin_m": 4096
+    }
+  ],
+  "schema": "daedalus.seam_precision.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

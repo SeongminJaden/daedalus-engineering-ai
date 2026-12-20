@@ -1142,3 +1142,5 @@ The [third checkpoint](embodiment-wall-profile-evidence-v3.json) fills two previ
 The [minimum-mass query](embodiment.md#minimum-mass-under-explicit-constraints) consumes the pinned development index. Save the input digest, limits, candidate failures and trial coordinates with each decision. A query adds no episodes. Selection on this split cannot be counted as held-out evaluation.
 
 The [tolerance query](embodiment.md#sampled-manufacturing-tolerances) assigns each physical wall a role within a nominal design. Link repeated roles to the same archived trial. A zero-width tolerance uses one physical wall and eight simulations. Keep unsupported thicknesses explicit when ranking nominal designs.
+
+The [5.92 mm failure](embodiment-wall-profile-supplement-v1.json) is a single development simulation outside the original grid. Preserve its failed verdict, seven missing coordinates and reference to the frozen index. Never infer the physical wall from a predictor reading.

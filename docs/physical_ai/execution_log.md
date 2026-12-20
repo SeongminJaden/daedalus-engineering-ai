@@ -16864,3 +16864,9 @@ The [selector](embodiment.md#minimum-mass-under-explicit-constraints) chooses 5.
 [Sampled tolerance selection](embodiment.md#sampled-manufacturing-tolerances) verifies 5.96 ± 0.02 mm at the original limits but leaves the minimum unresolved. Next check existing 5.92 mm evidence for exact schedule and model compatibility. If absent, test the limiting station 01 torque-only half-bin condition at 5.92 mm first, preserving the v7 grid and all limits. One failure can exclude the scenario. One pass cannot certify it.
 
 [Exact seam welding](pai-2-compression.md#exact-welding-at-a-duplicated-seam) recovered both closed controls and rejected the 2 µm offset. Next test whether rebasing before binary32 serialization changes detection of the open patch. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Lower endpoint failure and seam precision — 2026-12-21 KST
+
+The [supplement](embodiment.md#lower-endpoint-failure) misses the stiffness margin by 415.537 N·m/rad. The lightest qualifying offer is 5.96 ± 0.02 mm among the three sampled nominal choices. Next freeze the chosen embodiment, schedule, limits and source digests into a transfer protocol. Audit task lineage for unused compatible evaluation targets before any held-out execution. Keep the original development trials separate.
+
+[Seam precision](pai-2-compression.md#seam-visibility-after-coordinate-quantization) yielded identical files for distinct source patches at 4096 m. Next implement a local paired input check for collapsed perturbations before comparative testing. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

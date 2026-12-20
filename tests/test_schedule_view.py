@@ -41,13 +41,17 @@ def test_wall_selection_examples_match_frozen_evidence():
 
 
 def test_tolerance_example_distinguishes_nominal_and_endpoint():
-    from projects.manipulator.embodiment_wall_profile_tolerance import select, single
+    from projects.manipulator.embodiment_wall_profile_tolerance import extra, select, single
 
     section = render().split('id="wall-tolerance"', 1)[1].split("<script", 1)[0]
     evidence = single.checkpoint()
     report = select(evidence)
-    assert report["status"] == "unknown" and "remains unresolved" in section
+    assert report["status"] == "unknown" and "minimum unresolved" in section
     assert report["lightest_verified_scenarios"] == [{"nominal_wall_mm": 5.96, "tolerance_mm": .02}]
+    updated = select(evidence, supplement=extra.checkpoint())
+    assert updated["selected_scenarios"] == report["lightest_verified_scenarios"]
+    observed = updated["candidates"][0]["constraints"]["effective_margin_nm_rad"]["worst_observed"]
+    assert f"{observed:,.0f} N·m/rad" in section and "5.96 ± 0.02 mm" in section
     case, = select(evidence, [(5.96, .02)], min_stiffness_margin_nm_rad=42000)["candidates"]
     assert [s["status"] for s in case["samples"]] == ["infeasible", "feasible", "feasible"]
     margin = case["constraints"]["effective_margin_nm_rad"]["worst_observed"]

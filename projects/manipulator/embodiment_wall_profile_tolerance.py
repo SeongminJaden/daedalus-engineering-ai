@@ -4,6 +4,7 @@ from fractions import Fraction
 import json
 
 from . import embodiment_wall_profile_selector as single
+from . import embodiment_wall_profile_supplement as extra
 
 DEFAULT_SCENARIOS = tuple((wall, .02) for wall in single.grid.WALLS)
 
@@ -30,10 +31,15 @@ def worst_constraints(samples, limits):
     return result
 
 
-def select(evidence, scenarios=DEFAULT_SCENARIOS, **limits):
+def select(evidence, scenarios=DEFAULT_SCENARIOS, *, supplement=None, **limits):
     """Compare paired nominal and symmetric ± tolerance values on the frozen development grid."""
     base = single.select(evidence, **limits)
     rows = {mm(row["wall_mm"]): row for row in base["candidates"]}
+    if supplement is not None:
+        record = extra.verified_record(evidence, supplement)
+        supplemental_evidence = dict(records=[record], sources={extra.PRIMARY: extra.PRIMARY_SHA})
+        row, = single.assess_walls(supplemental_evidence, base["limits"], (extra.WALL,))
+        rows[mm(extra.WALL)] = row
     candidates = []
     seen = set()
     for nominal_raw, tolerance_raw in scenarios:
@@ -68,12 +74,16 @@ def select(evidence, scenarios=DEFAULT_SCENARIOS, **limits):
     unresolved = any(r["status"] == "unknown" and (
         best is None or r["nominal_forearm_mass_kg"] is None or r["nominal_forearm_mass_kg"] <= best)
                      for r in candidates)
-    return dict(schema="daedalus.wall_profile_tolerance.v1", split=base["split"],
+    report = dict(schema="daedalus.wall_profile_tolerance.v1", split=base["split"],
                 scope="Nominal and endpoint samples only. Interior manufacturing values are unassessed.",
                 fixed_support=base["fixed_support"], limits=base["limits"],
                 status="unknown" if unresolved else "selected" if winners else "infeasible",
                 selected_scenarios=[] if unresolved else winners, lightest_verified_scenarios=winners,
                 candidates=candidates)
+    if supplement is not None:
+        report["supplement"] = dict(file=extra.PRIMARY, sha256=extra.PRIMARY_SHA,
+                                    trial={k:record[k] for k in single.grid.KEYS}, status=record["status"])
+    return report
 
 
 def main():
@@ -82,10 +92,12 @@ def main():
     parser.add_argument("--min-stiffness-margin-nm-rad", type=float, default=36500.)
     parser.add_argument("--max-displacement-um", type=float, default=1.)
     parser.add_argument("--max-tracking-rms-mm", type=float, default=8.42)
+    parser.add_argument("--with-supplement", action="store_true", help="Include the verified station 01 5.92 mm trial")
     args = vars(parser.parse_args())
     scenarios = args.pop("scenario") or DEFAULT_SCENARIOS
     try:
-        result = select(single.checkpoint(), scenarios, **args)
+        supplement = extra.checkpoint() if args.pop("with_supplement") else None
+        result = select(single.checkpoint(), scenarios, supplement=supplement, **args)
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps(dict(result, source_file=single.FILE, source_sha256=single.SHA), indent=2, allow_nan=False))

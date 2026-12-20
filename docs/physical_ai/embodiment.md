@@ -2688,3 +2688,21 @@ python -m projects.manipulator.embodiment_wall_profile_tolerance --scenario 5.96
 | 5.98 | 5.96, 5.98, 6.00 | Unknown at 6.00 |
 
 The 5.96 ± 0.02 mm design has a nominal mass of 786.87 g. Its lower endpoint governs all three constraints. At a 42,000 N·m/rad stiffness margin requirement, the nominal sample clears the requirement by 1,410 N·m/rad while the lower endpoint falls short by 2,157 N·m/rad. The default comparison withholds a minimum because the lighter 5.94 mm option lacks lower endpoint evidence. These discrete checks cannot establish continuous tolerance coverage or production yield.
+
+### Lower endpoint failure
+
+A [supplemental simulation](embodiment-wall-profile-supplement-v1.json) tests the 5.92 mm lower endpoint of the 5.94 ± 0.02 mm offer. This trial uses a physical and torque-model wall of 5.92 mm, a predictor and estimator reading of 5.90 mm, station 01 and half-bin encoder phase. The control schedule and original limits remain fixed.
+
+| Quantity | Simulation | Limit |
+|---|---:|---:|
+| Tracking RMS | 8.282960 mm | ≤ 8.420 mm |
+| Peak displacement | 0.989831 µm | ≤ 1.000 µm |
+| Effective stiffness margin | 36,084.463 N·m/rad | ≥ 36,500 N·m/rad |
+
+The 415.537 N·m/rad shortfall excludes the lighter offer even though its tracking and displacement passed. Seven other conditions at 5.92 mm remain untested. The supplement leaves the original 24-condition index intact.
+
+```sh
+python -m projects.manipulator.embodiment_wall_profile_tolerance --with-supplement
+```
+
+With this trial included, the minimum qualifying nominal thickness among the three offers is 5.96 ± 0.02 mm at 786.87 g. The unresolved 5.98 mm offer is heavier. This conclusion applies to the sampled development tasks and the frozen controller. Support model uncertainty could matter at this small shortfall.

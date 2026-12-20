@@ -13466,3 +13466,15 @@ Run `python -m scripts.workcell_parent_seam` to reproduce the [seam controls](wo
 | 500 | 2 | 0 | Unavailable |
 
 Both exact seams recovered 36 components and the original clearance decisions. The 2 µm translation left an open shell. The pipeline withheld the entire placement assessment, including the deliberately displaced bore. Treat missing clearance as unknown. Equality is evaluated after GLB decoding, so a gap lost during coordinate quantization cannot be recovered. This operation applies to collision geometry only and discards visual seam attributes.
+
+### Seam visibility after coordinate quantization
+
+Run `python -m scripts.workcell_seam_precision` to reproduce [three paired exports](workcell-seam-precision-v1.json). In each pair the same bushing is displaced by 500 µm. Only one triangle differs between files, with a 2 µm translation along X. Serialize coordinates as binary32 at each X origin, subtract the origin after loading, then weld exact duplicates. Compare the entire GLB byte sequences before welding.
+
+| X origin (m) | Recovered vertex offsets (µm) | Identical files | Closed after welding |
+|---:|---|---|---|
+| 0 | 2.027, 1.967, 2.027 | No | No |
+| 64 | 7.629, 0, 0 | No | No |
+| 4096 | 0, 0, 0 | Yes | Yes |
+
+At 4096 m the two exports were byte-identical. The decoded mesh yielded −284.498 µm minimum clearance, compared with −102.872 µm for the local closed control. The distant file cannot reveal which source had the open patch. Preserve local geometry before serialization and store the world placement separately. This synthetic comparison measures the exporter and decoding path used here. It does not establish the arithmetic of either beta product.
