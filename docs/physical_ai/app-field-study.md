@@ -659,3 +659,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Positive edge retention](pai-2-compression.md#positive-edge-retention) detects exact collapse in the local controls independently of the subdivision check.
 
 [Partial edge narrowing](pai-2-compression.md#partial-edge-narrowing) records 28 local positive misses despite distinct edge pairs.
+
+[Projected opening coverage](pai-2-compression.md#projected-opening-coverage) reproduces 40 lost local signals across 192 depth-valid observations.

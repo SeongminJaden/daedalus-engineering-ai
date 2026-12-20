@@ -3045,3 +3045,18 @@ The [inverse dynamics evaluation](embodiment-riser-branch-load-v1.json) uses the
 The 1 µm limit applies to structural displacement. Loaded position error includes the rigid interpolation residual and deformation, summed as vectors in the base frame at each sample. The modeled effective support exceeds the sampled minimum by 395,480 N·m/rad before the required 36,500 N·m/rad reserve.
 
 Run `python -m projects.manipulator.embodiment_riser_branch_load`. This exploratory calculation assumes prescribed motion. Feedback tracking, collision clearance, continuous load peaks and hardware performance remain unverified.
+
+### Closed-loop branch replay
+
+The [feedback replay](embodiment-riser-branch-feedback-v1.json) starts on branch 1 → 4 and tracks the uncorrected task-target spline with the frozen adaptive controller. The physical and torque models use a 5.94 mm wall. Prediction and estimation use 5.92 mm with half-bin encoder phase. The 0.55 kg payload and nominal 2,030,000 N·m/rad support are unchanged.
+
+| Simulated quantity | Result | Criterion |
+|---|---:|---:|
+| Transfer tracking RMS | 8.3020 mm | ≤ 8.420 mm |
+| Peak requested joint torque | 5.0559 N·m | ≤ 10 N·m |
+| Peak sampled deformation | 0.961593 µm | ≤ 1 µm |
+| Effective stiffness margin | 132,357 N·m/rad | ≥ 36,500 N·m/rad |
+
+Dwell was confirmed at 2.25 s with no subsequent exit. No torque command clipped. The sampled structural peak increased by 85.84 nm relative to the prescribed spline, leaving 38.41 nm of displacement headroom. The one-way calculation uses 768 simulated states over the transfer and hold.
+
+Run `python -m projects.manipulator.embodiment_riser_branch_feedback`. This exploratory pass reuses one scored condition. The original failed trial used another posture and compensated commands, so the comparison cannot isolate either change. The original register remains unchanged. Collision clearance and hardware performance remain unverified.

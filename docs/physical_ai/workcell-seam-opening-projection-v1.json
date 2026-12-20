@@ -1,0 +1,1971 @@
+{
+  "cases": [
+    {
+      "disagreements": 0,
+      "excluded": 0,
+      "group": "intermediate",
+      "max_error": 0.0,
+      "results": [
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.31640625,
+          "predicted": 0.31640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.28125,
+          "predicted": 0.28125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.33203125,
+          "predicted": 0.33203125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.3125,
+          "predicted": 0.3125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.28125,
+          "predicted": 0.28125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.33203125,
+          "predicted": 0.33203125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.30859375,
+          "predicted": 0.30859375,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.28515625,
+          "predicted": 0.28515625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 12,
+          "mode": "relative_first",
+          "observed": 0.26953125,
+          "predicted": 0.26953125,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.30078125,
+          "predicted": 0.30078125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 12,
+          "mode": "both_first",
+          "observed": 0.28515625,
+          "predicted": 0.28515625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.31640625,
+          "predicted": 0.31640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.171875,
+          "predicted": 0.171875,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.2109375,
+          "predicted": 0.2109375,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.18359375,
+          "predicted": 0.18359375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.3125,
+          "predicted": 0.3125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.171875,
+          "predicted": 0.171875,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.20703125,
+          "predicted": 0.20703125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.1875,
+          "predicted": 0.1875,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.234375,
+          "predicted": 0.234375,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.2578125,
+          "predicted": 0.2578125,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 16,
+          "mode": "relative_first",
+          "observed": 0.26953125,
+          "predicted": 0.26953125,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.27734375,
+          "predicted": 0.27734375,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.234375,
+          "predicted": 0.234375,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 16,
+          "mode": "both_first",
+          "observed": 0.2578125,
+          "predicted": 0.2578125,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.31640625,
+          "predicted": 0.31640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.171875,
+          "predicted": 0.171875,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.2109375,
+          "predicted": 0.2109375,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.18359375,
+          "predicted": 0.18359375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.3125,
+          "predicted": 0.3125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.171875,
+          "predicted": 0.171875,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.20703125,
+          "predicted": 0.20703125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.1875,
+          "predicted": 0.1875,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.234375,
+          "predicted": 0.234375,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.2578125,
+          "predicted": 0.2578125,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 24,
+          "mode": "relative_first",
+          "observed": 0.26953125,
+          "predicted": 0.26953125,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.27734375,
+          "predicted": 0.27734375,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.234375,
+          "predicted": 0.234375,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 24,
+          "mode": "both_first",
+          "observed": 0.2578125,
+          "predicted": 0.2578125,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.31640625,
+          "predicted": 0.31640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.13671875,
+          "predicted": 0.13671875,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.1640625,
+          "predicted": 0.1640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.140625,
+          "predicted": 0.140625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.3125,
+          "predicted": 0.3125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.1328125,
+          "predicted": 0.1328125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.1640625,
+          "predicted": 0.1640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.13671875,
+          "predicted": 0.13671875,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.53125,
+          "predicted": 0.53125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.47265625,
+          "predicted": 0.47265625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.50390625,
+          "predicted": 0.50390625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 32,
+          "mode": "relative_first",
+          "observed": 0.26953125,
+          "predicted": 0.26953125,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.53125,
+          "predicted": 0.53125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.46484375,
+          "predicted": 0.46484375,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 32,
+          "mode": "both_first",
+          "observed": 0.50390625,
+          "predicted": 0.50390625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.31640625,
+          "predicted": 0.31640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.13671875,
+          "predicted": 0.13671875,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.1640625,
+          "predicted": 0.1640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.140625,
+          "predicted": 0.140625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.3125,
+          "predicted": 0.3125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.1328125,
+          "predicted": 0.1328125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.1640625,
+          "predicted": 0.1640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.13671875,
+          "predicted": 0.13671875,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.53125,
+          "predicted": 0.53125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.47265625,
+          "predicted": 0.47265625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.50390625,
+          "predicted": 0.50390625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 48,
+          "mode": "relative_first",
+          "observed": 0.26953125,
+          "predicted": 0.26953125,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.53125,
+          "predicted": 0.53125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.46484375,
+          "predicted": 0.46484375,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 48,
+          "mode": "both_first",
+          "observed": 0.50390625,
+          "predicted": 0.50390625,
+          "roll_deg": 109
+        }
+      ],
+      "valid": 120
+    },
+    {
+      "disagreements": 0,
+      "excluded": 24,
+      "group": "outer",
+      "max_error": 0.0,
+      "results": [
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.31640625,
+          "predicted": 0.31640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.28125,
+          "predicted": 0.28125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.33203125,
+          "predicted": 0.33203125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.3203125,
+          "predicted": 0.3203125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.28125,
+          "predicted": 0.28125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.33203125,
+          "predicted": 0.33203125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.3125,
+          "predicted": 0.3125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.28125,
+          "predicted": 0.28125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.328125,
+          "predicted": 0.328125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.28515625,
+          "predicted": 0.28515625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.3125,
+          "predicted": 0.3125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.28125,
+          "predicted": 0.28125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.33203125,
+          "predicted": 0.33203125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.30078125,
+          "predicted": 0.30078125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.27734375,
+          "predicted": 0.27734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.30859375,
+          "predicted": 0.30859375,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.28515625,
+          "predicted": 0.28515625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "relative_first",
+          "observed": 0.26953125,
+          "predicted": 0.26953125,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.30078125,
+          "predicted": 0.30078125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "vertices_first",
+          "observed": 0.28515625,
+          "predicted": 0.28515625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "camera_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.30078125,
+          "predicted": 0.30078125,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 8.0,
+          "mode": "both_first",
+          "observed": 0.28515625,
+          "predicted": 0.28515625,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.31640625,
+          "predicted": 0.31640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 13
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 51
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 109
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.3125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-2",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.265625,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.3125,
+          "predicted": 0.3125,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 13
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 51
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 109
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.265625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.31640625,
+          "roll_deg": 51
+        },
+        {
+          "agrees": null,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-0-view-38",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 13
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 51
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 109
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.29296875,
+          "roll_deg": 13
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.27734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-33",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.2890625,
+          "predicted": 0.2890625,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.25,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "relative_first",
+          "observed": 0.26953125,
+          "predicted": 0.26953125,
+          "roll_deg": 109
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 13
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 51
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "vertices_first",
+          "observed": null,
+          "predicted": 0.0,
+          "roll_deg": 109
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.29296875,
+          "roll_deg": 13
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.25,
+          "roll_deg": 51
+        },
+        {
+          "agrees": null,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "camera_first",
+          "observed": null,
+          "predicted": 0.27734375,
+          "roll_deg": 109
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 13
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 51
+        },
+        {
+          "agrees": true,
+          "base": "edge-384-view-3",
+          "distance_m": 64.0,
+          "mode": "both_first",
+          "observed": 0.0,
+          "predicted": 0.0,
+          "roll_deg": 109
+        }
+      ],
+      "valid": 72
+    }
+  ],
+  "intermediate_sha256": "ab772889233166ac9ae1014b82d381804c93c62534c6d460e83324871764b5e8",
+  "node_sha256": "5efa9b2647b408a3667e0ac394c1acf7dc669bd3020e259a9b3b9ac95d2ee61b",
+  "outer_sha256": "b576a08faa6d046eacd93951728e2f668b1803a708285943b3667c3c8eedc179",
+  "schema": "daedalus.seam_opening_projection.v1",
+  "threshold": 0.25
+}

@@ -13782,3 +13782,16 @@ The [intermediate translation study](workcell-seam-intermediate-offsets-v1.json)
 All 120 depth checks passed. No pair collapsed at both endpoints, so the exact coincidence rule missed all 28 losses. Twenty-four losses had zero projected separation at one endpoint. The remaining four shared a projected separation of 1.854 µm at both endpoints with eight detected views. Separation alone cannot explain which camera poses retained the signal.
 
 Run `python -m scripts.seam_intermediate_offsets /path/to/new-dir`. The comparisons reuse local synthetic geometry and simulated arithmetic.
+
+### Projected opening coverage
+
+The [two-segment model](workcell-seam-opening-projection-v1.json) projects each subray along the zero-gap edge and linearly interpolates the opposing edge at that coordinate. We count rays strictly between the segments within their common extent. The largest pixel fraction is compared with the existing 25% threshold. The calculation uses no fitted parameters.
+
+| Archived views | Depth-valid | Excluded | Missed positives reproduced | Maximum absolute coverage error |
+|---|---:|---:|---:|---:|
+| Intermediate translations | 120 | 0 | 28 | 0 |
+| Outer translations | 72 | 24 | 12 | 0 |
+
+The intermediate comparisons motivated the model. The outer set provides a separate replay of previously inspected cases. Both use the same mesh family. Agreement on these observations does not establish generalization to new geometry or scenes with occlusion.
+
+Run `python -m scripts.seam_opening_projection /path/to/new-dir` using the exported controls.

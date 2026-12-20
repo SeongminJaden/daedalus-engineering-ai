@@ -174,3 +174,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Branch 1 to 4](embodiment.md#interpolation-of-branch-1-to-4) passes continuous joint limits and sampled static gravity. The largest sampled Cartesian deviation occurs between knots. Test loaded dynamics before interpreting the static displacement margin as available during motion.
 
 [Loaded dynamics](embodiment.md#loaded-branch-dynamics) place the alternative posture below the structural displacement limit under the prescribed motion. Replay the feedback controller before comparing its outcome with the original closed-loop failures.
+
+[Feedback replay](embodiment.md#closed-loop-branch-replay) retained 38.41 nm of sampled displacement headroom on one previously scored condition. Evaluate geometric clearance before expanding the posture search. Control for command compensation in subsequent paired comparisons.

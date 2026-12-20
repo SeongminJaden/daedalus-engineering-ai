@@ -17044,3 +17044,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Loaded branch 1 → 4](embodiment.md#loaded-branch-dynamics) passed all sampled structural and torque checks under prescribed motion. Next replay this spline with frozen feedback, estimator, payload and governing physical/model wall assignments. Verify actual travel, tracking, torque, dwell and support against the same criteria. Distinguish raw from compensated commands and preserve exploratory lineage. Collision remains open.
 
 [Intermediate translations](pai-2-compression.md#partial-edge-narrowing) produced 28 missed signals without full edge collapse. Next test a projected opening model using both edge segments and camera rays. Compare peak coverage and classification with the actual measurements. Retain depth exclusions and separate calibration from validation. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Closed-loop posture replay and projected openings — 2026-12-21 KST
+
+[Branch feedback](embodiment.md#closed-loop-branch-replay) passed one exploratory replay with unchanged support. Next check self-collision and attachment clearance along tracked states. Capture the state history through the existing observer, verify replay against the pinned result and identify the geometry covered by the check. Keep missing environment or payload geometry explicitly unassessed. Leave the original transfer archive intact.
+
+[Projected opening coverage](pai-2-compression.md#projected-opening-coverage) reproduced all 192 valid archived peak fractions. Next freeze the model and validate on previously unused translations and rotations with independent mesh intersections. Report exclusions, false alarms and missed positives separately. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
