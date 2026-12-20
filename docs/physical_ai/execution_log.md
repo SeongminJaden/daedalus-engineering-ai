@@ -16618,3 +16618,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Thin-wall three-update recovery](embodiment.md#revised-two-station-ranking) changes the decision at 2.07 MN·m/rad. Next resolve the remaining 0.79 kg and 2.05 MN·m/rad case by recovering the thin-wall four-update station 02 intervals, starting at 5.88 mm and both origins. Preserve the existing three-update evidence.
 
 [Direct projection](pai-2-compression.md#projected-area-without-subray-sampling) attributes all 240 source alerts at −1 mm camera Z to sampling in the 32-subray replay. Next determine whether the fixed area threshold can separate both meshes at gap 1–2 across the tested camera positions and whether the second view restores separation. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Four-update replay and camera decisions — 2026-12-20 KST
+
+[Four-update station 02 recovery](embodiment.md#four-update-thin-wall-replay) confirms the low-reading pair. Next recover matched 5.90 mm readings at both origins and reconcile the remaining high-reading cases without repeating the three-update runs.
+
+[Paired polygon decisions](pai-2-compression.md#single-and-paired-camera-decisions) show that the 51.5 mm camera alone separates the sampled cases. Next quantify whether a bounded obstruction of the inspection window can cause false alerts or missed changes. Keep source and candidate occlusion controls paired. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

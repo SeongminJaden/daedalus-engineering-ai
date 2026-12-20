@@ -56,11 +56,11 @@ def integrate(uv):
     return total
 
 
-def inspect(path,digest,offsets,limit):
+def inspect(path,digest,offsets,limit,*,camera_z=.0915):
     if sha256(path.read_bytes()).hexdigest()!=digest:
         raise ValueError("Changed geometry")
     tri = clip(trimesh.load_scene(path,process=False).to_mesh().triangles)
-    nominal = np.array([.575,1.240,.0915])
+    nominal = np.array([.575,1.240,camera_z])
     if tri[:,:,1].max()>=nominal[1]:
         raise ValueError("Camera behind geometry")
     start = np.rint(project(np.array([.50801,.765,.0895]),nominal)*10000)-[NX//2,NZ//2]

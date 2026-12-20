@@ -12,7 +12,7 @@ TRADE_SHA="69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3"
 READING=5.88
 
 
-def replay(phase,*,original_effective,new_effective,reading=READING):
+def replay(phase,*,original_effective,new_effective,reading=READING,updates=3):
     peaks=[{},{}]
     def capture(state,link,moment,static,coef):
         if link.genome.section.wall_thickness_m!=5.90/1000:
@@ -22,7 +22,7 @@ def replay(phase,*,original_effective,new_effective,reading=READING):
             for key in ("bending_pa","displacement_m"):
                 if key not in table or abs(sample[key])>abs(table[key][key]):
                     table[key]=sample
-    out=run_case(3,dims=(80,100,5.90),controller_dims=(80,100,reading),velocity_phase=phase,task_id=TASK,observe=capture)
+    out=run_case(updates,dims=(80,100,5.90),controller_dims=(80,100,reading),velocity_phase=phase,task_id=TASK,observe=capture)
     return out,peaks
 
 

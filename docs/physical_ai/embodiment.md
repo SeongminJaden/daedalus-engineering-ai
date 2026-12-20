@@ -2172,3 +2172,9 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_recovery_hig
 At a 2.07 MN·m/rad ceiling, the 5.90 mm three-update design replaces the 6.10 mm three-update choice under the 0.81 kg cap and qualifies under 0.79 kg. It saves 24.51 g of forearm mass and reduces worst RMS from 8.415869 to 8.410848 mm while requiring 41,043 N·m/rad more nominal stiffness. The comparison excludes support mass. A 5.021 µm difference in simulated tracking error does not establish a hardware advantage.
 
 Lower stiffness ceilings retain their previous decisions. Under 0.79 kg and 2.05 MN·m/rad the four-update thin-wall candidate still lacks station 02 upper-bound evidence.
+
+### Four-update thin-wall replay
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_four` for the [5.88 mm reading on the 5.90 mm plant](embodiment-fixture-section-wall-four-v1.json). The station 01 four-update design requires 2,046,779.897 N·m/rad nominal stiffness. After 10% loss, the station 02 margins were 322,413 N·m/rad at zero encoder origin and 318,792 N·m/rad at half-step. Both intervals were unbounded above. Peak displacements were 0.903994 and 0.905180 µm respectively.
+
+The archived motion summary, prefix digest, original support verdict and peak witnesses matched. A full historical state digest was unavailable. The 0.79 kg and 2.05 MN·m/rad decision still requires both origins at 5.90 and 5.92 mm indicated thickness.

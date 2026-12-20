@@ -1058,3 +1058,5 @@ The [thin-wall replay](embodiment-fixture-section-wall-recovery-v1.json) restore
 The [matched recovery](embodiment-fixture-section-wall-recovery-matched-v1.json) links the low-reading replay by digest. Its four reconciled verdicts include two previously recovered intervals. Count each reading and origin once.
 
 The [revised ranking](embodiment-fixture-section-wall-recovery-high-v1.json) reconciles all six thin-wall three-update intervals and retains the provisional decisions. Replay verification uses the archived run summaries, pre-adoption hashes and original peaks. Full historical state hashes were unavailable.
+
+The [four-update low-reading replay](embodiment-fixture-section-wall-four-v1.json) restores two support intervals for existing development episodes. Preserve the update count and rating in the pairing key so these records remain distinct from the three-update replays.

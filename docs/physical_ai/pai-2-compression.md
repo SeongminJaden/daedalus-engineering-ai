@@ -12997,3 +12997,16 @@ Run `python -m scripts.jacket_separator_polygon` for the [gap 1–2 polygon repl
 | Export, +8 mm | 0 | 12 | 0 |
 
 Each row covers 240 offsets with the threshold frozen at 1,829.625 px². At −1 mm the source opening spans 1,829.993 to 1,830.016 px². An independent edge scan at 256 horizontal samples per pixel reproduced both endpoints to six decimal places. The source alerts at 32 subrays per axis came from sampling. Increasing sampling density alone did not guarantee a more accurate verdict. The model still assumes ideal projection.
+
+### Single and paired camera decisions
+
+Run `python -m scripts.jacket_separator_fusion` for the [two-view projection study](jacket-separator-fusion-v1.json). At gap 1–2, each camera uses its own frozen area threshold. A smaller opening triggers an alert. The 13 shared camera translations and 240 offsets per camera give 3,120 scenarios per view.
+
+| Camera Z (mm) | Minimum source area (px²) | Maximum export area (px²) | Source alerts | Export alerts |
+| ---: | ---: | ---: | ---: | ---: |
+| 51.5 | 1,829.892 | 1,797.184 | 0 | 3,120 |
+| 91.5 | 1,829.892 | 1,831.855 | 0 | 2,040 |
+
+At 91.5 mm, no single lower-area threshold detects every export while accepting every source. At 51.5 mm the minimum source area exceeds the maximum export area by 32.708 px². This camera alone separates the sampled cases.
+
+Pairing all offsets independently within each shared translation gives 748,800 phase pairs. Flagging either view detects every export pair. Requiring agreement detects 489,600. Neither rule flags a source pair. These counts enumerate correlated projections of one workcell and do not estimate field accuracy.

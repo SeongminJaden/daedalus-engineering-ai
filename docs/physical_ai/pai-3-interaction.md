@@ -423,3 +423,5 @@ The [thin-wall support replay](embodiment.md#thin-wall-support-replay) confirms 
 [Matched thin-wall recovery](embodiment.md#matched-thin-wall-replay) confirms the higher rating for both origins with a correct reading. The high reading still determines whether the lighter design can enter the two-station ranking.
 
 [Revised two-station decisions](embodiment.md#revised-two-station-ranking) now admit the lighter three-update design under the 0.79 kg and 2.07 MN·m/rad caps. The four-update alternative requires its own support evidence.
+
+The [four-update thin-wall replay](embodiment.md#four-update-thin-wall-replay) clears the low-reading pair at the lower nominal rating. The matched and high readings remain open.

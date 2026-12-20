@@ -1,0 +1,694 @@
+{
+  "schema": "daedalus.separator_fusion.v1",
+  "position_sha256": "84a9cd277df95233b6e4510023efbd4134a433b7cc3ee147436926674235a0ae",
+  "polygon_sha256": "f00f0a583baef9217feb02db6371de98c9c88900786009e93235a3fcc6442868",
+  "comparison": "WEB 400",
+  "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "views": [
+    {
+      "camera_z_m": 0.0515,
+      "summary": {
+        "limit_px2": 1828.984375,
+        "min_source_px2": 1829.8920005048253,
+        "max_candidate_px2": 1797.1842931589408,
+        "min_source_offset_mm": [
+          -8,
+          0
+        ],
+        "max_candidate_offset_mm": [
+          0,
+          8
+        ],
+        "separation_px2": 32.7077073458845,
+        "frozen_limit_separates": true,
+        "source_alerts": 0,
+        "candidate_alerts": 3120,
+        "trials": 3120
+      },
+      "source": [
+        {
+          "offset_xz_mm": [
+            0,
+            0
+          ],
+          "area_px2": [
+            1829.9928219261888,
+            1830.0156915103541
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.0084469261887534
+        },
+        {
+          "offset_xz_mm": [
+            -8,
+            0
+          ],
+          "area_px2": [
+            1829.8920005048253,
+            1829.9148444677962
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.9076255048253188
+        },
+        {
+          "offset_xz_mm": [
+            -4,
+            0
+          ],
+          "area_px2": [
+            1829.9423829616812,
+            1829.965239728069
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.9580079616812327
+        },
+        {
+          "offset_xz_mm": [
+            -1,
+            0
+          ],
+          "area_px2": [
+            1829.980206882271,
+            1830.0030732606444
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.9958318822709771
+        },
+        {
+          "offset_xz_mm": [
+            1,
+            0
+          ],
+          "area_px2": [
+            1830.0054405077785,
+            1830.0283132986349
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.0210655077785304
+        },
+        {
+          "offset_xz_mm": [
+            4,
+            0
+          ],
+          "area_px2": [
+            1830.0433174934692,
+            1830.0661999097963
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.0589424934692033
+        },
+        {
+          "offset_xz_mm": [
+            8,
+            0
+          ],
+          "area_px2": [
+            1830.0938697588556,
+            1830.1167650217521
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.1094947588555897
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -8
+          ],
+          "area_px2": [
+            1829.9928219261876,
+            1830.0156915103537
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.0084469261876166
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -4
+          ],
+          "area_px2": [
+            1829.9928219261892,
+            1830.0156915103548
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.0084469261892082
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -1
+          ],
+          "area_px2": [
+            1829.9928219261847,
+            1830.0156915103505
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.0084469261846607
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            1
+          ],
+          "area_px2": [
+            1829.9928219261917,
+            1830.0156915103573
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.0084469261917093
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            4
+          ],
+          "area_px2": [
+            1829.9928219261951,
+            1830.0156915103607
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.0084469261951199
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            8
+          ],
+          "area_px2": [
+            1829.9928219261856,
+            1830.0156915103512
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.0084469261855702
+        }
+      ],
+      "candidate": [
+        {
+          "offset_xz_mm": [
+            0,
+            0
+          ],
+          "area_px2": [
+            1788.4872177524478,
+            1789.2447568975754
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 39.73961810242463
+        },
+        {
+          "offset_xz_mm": [
+            -8,
+            0
+          ],
+          "area_px2": [
+            1785.5524170010438,
+            1786.1875286479033
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 42.796846352096736
+        },
+        {
+          "offset_xz_mm": [
+            -4,
+            0
+          ],
+          "area_px2": [
+            1786.951751938067,
+            1787.6480313056456
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 41.336343694354355
+        },
+        {
+          "offset_xz_mm": [
+            -1,
+            0
+          ],
+          "area_px2": [
+            1788.0905722083542,
+            1788.832787767075
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 40.15158723292507
+        },
+        {
+          "offset_xz_mm": [
+            1,
+            0
+          ],
+          "area_px2": [
+            1788.8923907140393,
+            1789.6652592124976
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 39.31911578750237
+        },
+        {
+          "offset_xz_mm": [
+            4,
+            0
+          ],
+          "area_px2": [
+            1790.1591223214064,
+            1790.978013514919
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 38.006361485081015
+        },
+        {
+          "offset_xz_mm": [
+            8,
+            0
+          ],
+          "area_px2": [
+            1791.9566180307575,
+            1792.798363830718
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 36.18601116928198
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -8
+          ],
+          "area_px2": [
+            1780.5156362324797,
+            1781.3052206362302
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 47.67915436376984
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -4
+          ],
+          "area_px2": [
+            1784.501426992463,
+            1785.2749887669024
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 43.709386233097575
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -1
+          ],
+          "area_px2": [
+            1787.4907700624606,
+            1788.2523148649163
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 40.73206013508366
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            1
+          ],
+          "area_px2": [
+            1789.4836654424591,
+            1790.2371989302585
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 38.7471760697415
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            4
+          ],
+          "area_px2": [
+            1792.4730085124443,
+            1793.2145250282601
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 35.76984997173986
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            8
+          ],
+          "area_px2": [
+            1796.4587992724369,
+            1797.1842931589408
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 31.800081841059182
+        }
+      ]
+    },
+    {
+      "camera_z_m": 0.0915,
+      "summary": {
+        "limit_px2": 1829.625,
+        "min_source_px2": 1829.892000504823,
+        "max_candidate_px2": 1831.8547869167855,
+        "min_source_offset_mm": [
+          -8,
+          0
+        ],
+        "max_candidate_offset_mm": [
+          8,
+          0
+        ],
+        "separation_px2": -1.9627864119624974,
+        "frozen_limit_separates": false,
+        "source_alerts": 0,
+        "candidate_alerts": 2040,
+        "trials": 3120
+      },
+      "source": [
+        {
+          "offset_xz_mm": [
+            0,
+            0
+          ],
+          "area_px2": [
+            1829.9928219261853,
+            1830.015691510351
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.3678219261853428
+        },
+        {
+          "offset_xz_mm": [
+            -8,
+            0
+          ],
+          "area_px2": [
+            1829.892000504823,
+            1829.9148444677935
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.26700050482304505
+        },
+        {
+          "offset_xz_mm": [
+            -4,
+            0
+          ],
+          "area_px2": [
+            1829.9423829616765,
+            1829.9652397280647
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.31738296167645785
+        },
+        {
+          "offset_xz_mm": [
+            -1,
+            0
+          ],
+          "area_px2": [
+            1829.980206882268,
+            1830.003073260641
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.3552068822680212
+        },
+        {
+          "offset_xz_mm": [
+            1,
+            0
+          ],
+          "area_px2": [
+            1830.005440507775,
+            1830.0283132986308
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.38044050777489247
+        },
+        {
+          "offset_xz_mm": [
+            4,
+            0
+          ],
+          "area_px2": [
+            1830.043317493466,
+            1830.0661999097922
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.4183174934660201
+        },
+        {
+          "offset_xz_mm": [
+            8,
+            0
+          ],
+          "area_px2": [
+            1830.0938697588524,
+            1830.1167650217483
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.46886975885240645
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -8
+          ],
+          "area_px2": [
+            1829.992821926187,
+            1830.0156915103526
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.36782192618693443
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -4
+          ],
+          "area_px2": [
+            1829.9928219261851,
+            1830.0156915103507
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.36782192618511544
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -1
+          ],
+          "area_px2": [
+            1829.9928219261856,
+            1830.0156915103514
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.3678219261855702
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            1
+          ],
+          "area_px2": [
+            1829.9928219261924,
+            1830.015691510358
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.3678219261923914
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            4
+          ],
+          "area_px2": [
+            1829.9928219261958,
+            1830.0156915103612
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.367821926195802
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            8
+          ],
+          "area_px2": [
+            1829.9928219261928,
+            1830.0156915103585
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.36782192619284615
+        }
+      ],
+      "candidate": [
+        {
+          "offset_xz_mm": [
+            0,
+            0
+          ],
+          "area_px2": [
+            1828.345125352365,
+            1828.942438204375
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 0.6825617956249062
+        },
+        {
+          "offset_xz_mm": [
+            -8,
+            0
+          ],
+          "area_px2": [
+            1826.1230766267388,
+            1826.5877530244659
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 3.037246975534117
+        },
+        {
+          "offset_xz_mm": [
+            -4,
+            0
+          ],
+          "area_px2": [
+            1827.1604720734254,
+            1827.6886160935421
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 1.936383906457877
+        },
+        {
+          "offset_xz_mm": [
+            -1,
+            0
+          ],
+          "area_px2": [
+            1828.0345916599713,
+            1828.6146009132028
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 1.0103990867971788
+        },
+        {
+          "offset_xz_mm": [
+            1,
+            0
+          ],
+          "area_px2": [
+            1828.6652498067047,
+            1829.27987386016
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 0.34512613983997653
+        },
+        {
+          "offset_xz_mm": [
+            4,
+            0
+          ],
+          "area_px2": [
+            1829.6832309392746,
+            1830.3498342659375
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.05823093927460832
+        },
+        {
+          "offset_xz_mm": [
+            8,
+            0
+          ],
+          "area_px2": [
+            1831.162539988406,
+            1831.8547869167855
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.5375399884060243
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -8
+          ],
+          "area_px2": [
+            1820.3735438323872,
+            1821.0029019430208
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 8.622098056979212
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -4
+          ],
+          "area_px2": [
+            1824.3593345923691,
+            1824.9726700736915
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 4.652329926308539
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            -1
+          ],
+          "area_px2": [
+            1827.3486776623681,
+            1827.9499961717067
+          ],
+          "alerts": 240,
+          "nearest_limit_px2": 1.6750038282932564
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            1
+          ],
+          "area_px2": [
+            1829.3194625120755,
+            1829.9273083907692
+          ],
+          "alerts": 120,
+          "nearest_limit_px2": 0.015697494379764976
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            4
+          ],
+          "area_px2": [
+            1830.8948118099645,
+            1831.6207198742413
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 1.2698118099644944
+        },
+        {
+          "offset_xz_mm": [
+            0,
+            8
+          ],
+          "area_px2": [
+            1829.6376760052003,
+            1830.5210003169207
+          ],
+          "alerts": 0,
+          "nearest_limit_px2": 0.012676005200319196
+        }
+      ]
+    }
+  ],
+  "source": {
+    "phase_pairs": 748800,
+    "either_alerts": 0,
+    "both_alerts": 0
+  },
+  "candidate": {
+    "phase_pairs": 748800,
+    "either_alerts": 748800,
+    "both_alerts": 489600
+  },
+  "scope": "Direct projected area. Cartesian product of 240 phases per camera at each shared translation. Counts enumerate scenarios without a probability model."
+}
