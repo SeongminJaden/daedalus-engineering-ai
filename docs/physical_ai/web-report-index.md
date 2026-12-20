@@ -52,3 +52,5 @@ The [lateral tolerance](pai-2-compression.md#lateral-collision-proxy-tolerance) 
 The [transform precision experiment](pai-2-compression.md#precision-of-collision-transforms) is a downstream control for the local proxy. The 22 reserve misses at a 4,096 m offset arose after deliberately rounding collision transforms. They are excluded from service defect counts.
 
 The [parent-origin replay](pai-2-compression.md#parent-origin-and-local-child-transforms) reproduces the far-origin issue locally with one fixed GLB by changing only transform composition. Treat it as a downstream integration check.
+
+The [parent control](pai-2-compression.md#portable-parent-control) is a local source fixture for distinguishing scene flattening from missing node names. It has no WEB job or issue receipt.

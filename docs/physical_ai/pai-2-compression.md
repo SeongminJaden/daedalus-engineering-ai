@@ -13403,3 +13403,14 @@ Run `python -m scripts.workcell_proxy_hierarchy RETURNED_400.glb` to reproduce t
 | Add parent and child in binary32 before rebasing | 222.904 | −19.727 | 22 / 900 |
 
 The two hierarchical rows use the same 60,972-byte GLB. Reading the child translations in the parent frame preserved the reserve. Forming the large world coordinate in single precision first lost the advantage. This local calculation does not establish how AeroPyle or a particular simulator processes transforms.
+
+### Portable parent control
+
+The [synthetic GLB](workcell-parent-control-v1.glb) stores 36 named bushing placements under a common parent at (4096, 0, 4096) m. All placements reference one mesh. Run the following from the repository root to compare the active default scene of a static, translation-only export with the pinned source.
+
+```sh
+python -m scripts.check_workcell_parent docs/physical_ai/workcell-parent-control-v1.glb
+python -m scripts.check_workcell_parent CANDIDATE.glb
+```
+
+The source has zero origin error. Moving all 36 placements to scene roots while retaining their world origins within 0.001 µm triggers the flattening flag. A synthetic 20 µm displacement clears that flag. Changing only the parent name also leaves the flag clear. Missing names can indicate renaming or removal. Check the active count and unexpected names before inferring loss. The comparison measures node origins only. Baked vertex offsets, bore shape and camera performance require independent checks.

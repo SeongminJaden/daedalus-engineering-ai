@@ -16828,3 +16828,9 @@ The [proxy translation study](pai-2-compression.md#lateral-collision-proxy-toler
 [Checkpoint three](embodiment.md#midpoint-at-station-02) covers 16/24 conditions. Next complete station 01 at 5.96 mm with matched half-bin and torque-only zero, keeping all control limits fixed and using the shared batch extension.
 
 [Local parent coordinates](pai-2-compression.md#parent-origin-and-local-child-transforms) retained the reserve in 900/900 cases. Binary32 composition before rebasing reproduced the 22 misses. Next turn the verified parent layout into a portable source-only control with a validator that distinguishes flattened transforms from lost placements. Keep separate from service evidence. No organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Station 01 midpoint and portable parent control — 2026-12-20 KST
+
+[Checkpoint four](embodiment.md#complete-midpoint-at-station-01) covers 18/24 simulated conditions. Both new trials passed. Next complete station 02 at 5.96 mm with matched half-bin and torque-only zero using the frozen schedule and linked batch extension.
+
+The [portable parent control](pai-2-compression.md#portable-parent-control) distinguishes 36 preserved root placements from missing names and detects a 20 µm shift. Next test baked vertex offsets against node-only diagnostics using local bore geometry. No new organizer email, uploads or spending. Live reports and APP eligibility remain unverified.

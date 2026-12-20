@@ -2587,3 +2587,20 @@ The forearm mass was 0.786872 kg in both cases. The torque-only predictor and es
 ```sh
 python -m projects.manipulator.embodiment_wall_profile_evidence_v3 --station panel_rows-02 --wall-mm 5.96 --assignment torque_only --velocity-phase 0.5
 ```
+
+### Complete midpoint at station 01
+
+The [two additional simulations](embodiment-wall-profile-first-midpoint-v1.json) complete the four combinations at a physical wall thickness of 5.96 mm and a forearm mass of 0.786872 kg. The schedule and acceptance limits remain fixed. The torque-only correction retains a 5.94 mm estimate for prediction.
+
+| Assignment and phase | Transfer RMS (mm) | Effective stiffness margin (N·m/rad) | Peak displacement (µm) |
+|---|---:|---:|---:|
+| Matched, zero | 8.417469 | 52,567 | 0.985076 |
+| Matched, half bin | 8.311311 | 46,529 | 0.986813 |
+| Torque only, zero | 8.382953 | 49,547 | 0.985945 |
+| Torque only, half bin | 8.283128 | 43,410 | 0.987708 |
+
+At both assignments, the half-bin phase reduced tracking error while reducing the effective stiffness margin by about 6,000 N·m/rad. Ranking designs by tracking error alone would favor the condition with the smallest margin. This comparison concerns a single simulated development station.
+
+```sh
+python -m projects.manipulator.embodiment_wall_profile_evidence_v4 --station panel_rows-01 --wall-mm 5.96 --assignment matched --velocity-phase 0.5
+```
