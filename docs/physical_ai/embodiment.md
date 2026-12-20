@@ -1973,3 +1973,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_adoption_transfer
 | 5.90 | 0.911831 / 0.911725 | 8.293343 / 8.358752 |
 
 Both designs pass the 1 µm screen and confirm dwell at 2.25 s without clipping. The 98-sample pre-update histories and estimator fits agree within each pair. The three-update controller reduces transfer RMS error by about 0.065 mm at the cost of a higher specified support stiffness. The displacement comparison changes both schedule and rating. The rigid controller simulation receives no structural feedback.
+
+### Revised support at zero velocity offset
+
+Run `python -m projects.manipulator.embodiment_fixture_section_adoption_zero` for the [station 02 replay](embodiment-fixture-section-adoption-zero-v1.json). Keep each schedule's support rating fixed across velocity offsets. The three-update design uses 1,823,289.3 N·m/rad after loss and the four-update design uses 1,805,602.5 N·m/rad.
+
+| Reading (mm) | Peak displacement, three / four (µm) | Transfer RMS error, three / four (mm) | Three-update terminal error change from half bin (µm) |
+|---|---:|---:|---:|
+| 5.88 | 0.913144 / 0.913139 | 8.401428 / 8.466698 | +110.966 |
+| 5.90 | 0.910129 / 0.910131 | 8.391629 / 8.456516 | +224.356 |
+
+All four zero-offset trajectories confirm dwell at 2.25 s without torque clipping and pass the displacement check. At each reading, the schedules agree on the first 98 samples and the estimator fit. Changing the velocity offset shifts terminal error by more than 100 µm in both three-update runs, while changing the schedule at zero offset shifts it by less than 0.001 µm.

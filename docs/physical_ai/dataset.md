@@ -1020,3 +1020,5 @@ The [low-reading transfer](embodiment-fixture-section-adoption-low-v1.json) adds
 The [six-condition support screen](embodiment-fixture-section-adoption-matrix-v1.json) adds two half-bin runs and reuses ten archived trajectories. Preserve the original rating checks separately from retrospective sizing. The revised values are development outputs.
 
 The [revised support transfer](embodiment-fixture-section-adoption-transfer-v1.json) adds two station 02 trajectories and reuses two four-update controls. Preserve each design's stiffness separately. The target is part of development and the reserved split remains sealed.
+
+The [zero-offset replay](embodiment-fixture-section-adoption-zero-v1.json) adds two development runs. Compare schedules within a reading and offset, then compare offsets within a schedule. The prefix checks pair schedules only.

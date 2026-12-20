@@ -8,9 +8,9 @@ SOURCE = "6f00e479ed2ab522854eeba9a2a83b51307fb59ce67e059cac53c8d4fc23686b"
 PAIRS = (3,4,6)
 
 
-def screen(extents):
+def screen(extents,indices=PAIRS):
     result = []
-    for i in PAIRS:
+    for i in indices:
         center = 98.5-9*i
         lower = extents[i+1][1]
         upper = extents[i][0]

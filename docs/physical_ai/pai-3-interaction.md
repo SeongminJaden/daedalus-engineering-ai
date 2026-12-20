@@ -385,3 +385,5 @@ The [low-reading transfer](embodiment.md#support-transfer-to-a-low-wall-reading)
 [Six-condition sizing](embodiment.md#six-condition-support-comparison) gives a 19,652 N·m/rad difference between the rounded three- and four-update requirements. At the original common rating only four updates cover every sampled condition.
 
 [Revised support at station 02](embodiment.md#revised-support-at-station-02) compares two controller and support combinations. Both satisfy the modeled allowance at the low and exact readings with half-bin velocity offset.
+
+[Station 02 at zero offset](embodiment.md#revised-support-at-zero-velocity-offset) retains the three-update transfer RMS advantage at both readings. The encoder offset has a larger observed effect on terminal position than schedule duration in these cases.

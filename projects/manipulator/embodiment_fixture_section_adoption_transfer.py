@@ -1,5 +1,6 @@
 """Transfer a station 01 three-update support design to two station 02 readings."""
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 import json
 import math
 
@@ -12,20 +13,20 @@ EFFECTIVE=NOMINAL*9/10
 READINGS=(5.88,5.90)
 
 
-def simulate(reading):
-    return measure(5.90,controller_wall_mm=reading,velocity_phase=.5,support=EFFECTIVE,
+def simulate(reading, *, phase=.5):
+    return measure(5.90,controller_wall_mm=reading,velocity_phase=phase,support=EFFECTIVE,
                    adoption_updates=3,task_id="panel_rows-02")
 
 
-def study():
+def study(*, phase=.5):
     matrix=ref.frozen("embodiment-fixture-section-adoption-matrix-v1.json",MATRIX_SHA)
     prior=ref.frozen("embodiment-fixture-section-station-matched-v1.json",MATCHED_SHA)
     if math.ceil(matrix["common_sizing"]["three"]["minimum_nominal_nm_rad"])!=NOMINAL:
         raise ValueError("Unexpected frozen rating")
     rows=[]
     with ProcessPoolExecutor(max_workers=2) as pool:
-        for reading,case in zip(READINGS,pool.map(simulate,READINGS),strict=True):
-            four,=(r["station02"] for r in prior["cases"] if (r["indicated_mm"],r["velocity_phase"])==(reading,.5))
+        for reading,case in zip(READINGS,pool.map(partial(simulate,phase=phase),READINGS),strict=True):
+            four,=(r["station02"] for r in prior["cases"] if (r["indicated_mm"],r["velocity_phase"])==(reading,phase))
             out=case["outcome"]
             run=out["run"]
             struct=out["structure"]
@@ -43,7 +44,7 @@ def study():
                              required_stiffness_nm_rad=struct["minimum_nm_rad"] if complete else None),
                              four_updates=four,same_prefix_and_fit_verified=verified))
     return dict(schema="daedalus.fixture_section_adoption_transfer.v1",split="development",task_id="panel_rows-02",
-                source_sha256=[MATRIX_SHA,MATCHED_SHA],actual_mm=5.90,velocity_phase=.5,budget_m=1e-6,
+                source_sha256=[MATRIX_SHA,MATCHED_SHA],actual_mm=5.90,velocity_phase=phase,budget_m=1e-6,
                 three_nominal_stiffness_nm_rad=NOMINAL,three_effective_stiffness_nm_rad=EFFECTIVE,
                 archived_four_nominal_stiffness_nm_rad=prior["nominal_stiffness_nm_rad"],
                 archived_four_effective_stiffness_nm_rad=prior["effective_stiffness_nm_rad"],cases=rows,

@@ -16504,3 +16504,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 02 transfer](embodiment.md#revised-support-at-station-02) passed both half-bin conditions at the frozen revised ratings. Next test the low and exact readings at zero offset with the same ratings and compare archived controls. Keep held-out targets sealed.
 
 [WEB 400 blade fit](pai-2-compression.md#local-separator-clearance-at-the-pitch-peak) separates independent placement from rigid-head clearance. Next vary blade count and axial span independently to explain the local versus full-run 2.60 mm verdict. Reuse the existing job and issue history. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Zero-offset transfer and separator coverage — 2026-12-20 KST
+
+[Station 02](embodiment.md#revised-support-at-zero-velocity-offset) passed both zero-offset transfers at the revised ratings. Next complete the 5.92 mm reading at both offsets and summarize all six station 02 comparisons without retuning.
+
+[WEB 400 separator coverage](pai-2-compression.md#blade-positions-and-axial-coverage) identified three conflicting pairs over the long span. Next locate the opposing surface witnesses for each pair and determine the shortest span retaining the strongest conflict. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

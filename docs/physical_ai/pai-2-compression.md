@@ -12795,3 +12795,14 @@ Run `python -m scripts.workcell_jacket_blades` for the [three-blade comparison](
 | 2.90 | +0.05000 | −0.10294 | −0.05057 |
 
 Every sampled export gap exceeds 2.90 mm and independent placement fits all three blades. The 4–5 and 6–7 gaps impose opposing limits on the rigid head. Its best common shift is −0.05236 mm, with a limiting width of 2.79886 mm. This local check cannot establish clearance over the full run. The [seven-blade analysis](workcell-web-400-cable-comb.json) covers a longer span and limits the rigid width to 2.56963 mm. Both observations concern the same archived export.
+
+### Blade positions and axial coverage
+
+Run `python -m scripts.workcell_jacket_span` for the [crossed separator study](workcell-jacket-span-v1.json). Clip each jacket to the stated X span and use the extrema of the clipped triangles. Each 2.60 mm blade occupies its nominal 9 mm grid position plus one shared Z shift. Blade index i denotes the gap between cables i and i + 1. The table reports the best minimum side clearance on the WEB 400 export.
+
+| Span (mm) | Blades 3, 4, 6 | All seven blades |
+|---|---:|---:|
+| 345 to 347.5 | +0.09943 mm | +0.09943 mm |
+| 100 to 1050 | +0.02942 mm | −0.01519 mm |
+
+The source retains about 0.200 mm clearance in all four configurations. On the export, extending the three-blade head still leaves positive clearance. The full-length seven-blade head fails even after translation. Pairs (0, 4), (1, 4) and (1, 5) have disjoint admissible shifts. Enumerating all subsets shows that at most five positions can share a shift over the long span. Three five-blade subsets fit. This checks rigid projected clearance and excludes approach motion and cable compliance.
