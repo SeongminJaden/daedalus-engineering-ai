@@ -12860,3 +12860,16 @@ Run `python -m scripts.workcell_jacket_commands` for the [command tables](workce
 | 128 | 0.015625 | 8 |
 
 The source needs one command at every resolution. On the export, 129 individual placements require at least seven commands even if X is known exactly. Direct clipping of each 64- and 128-bin footprint verified the selected shifts, but the smallest side margins are only about 7 nm. These counts assume exact bin identification and ideal lateral execution. They provide no hardware accuracy guarantee.
+
+### Lateral execution error at fixed command count
+
+Run `python -m scripts.workcell_jacket_margin` for the [optimized commands](workcell-jacket-margin-v1.json). Shrink each permissible shift interval by the trial error on both sides and test whether the available commands still cover all axial bins. A group's maximum symmetric error is half the difference between its smallest upper endpoint and largest lower endpoint. Search those candidate differences using rational arithmetic on the archived values.
+
+| Maximum commands | WEB 400 margin at 64 bins (µm) | WEB 400 margin at 128 bins (µm) |
+|---:|---:|---:|
+| 8 | Infeasible | 0.0070 |
+| 9 | 0.0074 | 0.0657 |
+| 10 | 0.0074 | 0.1585 |
+| 12 | 0.0074 | 0.1693 |
+
+At 64 bins, a lateral execution error of ±0.01 µm leaves one bin without a valid shift regardless of command count. At 128 bins, ten commands cover ±0.10 µm, while ±0.25 µm leaves two bins empty. The source clears ±1 µm with one command. The search assumes exact bin identification, a rigid 3.5 mm head and 2.60 mm blade width. The small margins describe the numerical geometry and do not demonstrate physical positioning accuracy.

@@ -16540,3 +16540,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 01 thicker forearm](embodiment.md#six-thicker-forearm-conditions) passed all six comparisons per schedule. Next extend the design selector to rank the four wall and schedule combinations on matched station 01 conditions, reporting physical mass and worst tracking under stiffness and mass caps. Preserve missing station 02 evidence for the thick wall.
 
 [WEB 400 command tables](pai-2-compression.md#discrete-lateral-commands-for-a-short-separator) require nine lateral shifts at 64 bins and eight at 128. Next optimize the minimum side margin at a fixed command count and test explicit lateral execution error. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Wall selection and bounded lateral error — 2026-12-20 KST
+
+[Four-candidate selector](embodiment.md#forearm-and-controller-selection) ranks the lighter wall first at each feasible schedule. Next add a minimum effective stiffness margin constraint at 10% loss and identify the cap combinations where the thicker wall becomes preferable. Preserve the original zero-margin result and missing transfer evidence.
+
+[WEB 400 lateral margins](pai-2-compression.md#lateral-execution-error-at-fixed-command-count) allow ±0.10 µm with 128 bins and ten commands. Next test a practical geometric change by reducing blade width under an explicit ±10 µm execution error and comparing source and export. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

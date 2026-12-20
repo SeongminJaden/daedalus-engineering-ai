@@ -2041,3 +2041,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_design_thick_matr
 | 4 | 6/6 | 8.481249 | 36,107 |
 
 Both schedules have their largest transfer RMS error at the 6.08 mm reading with zero offset. Their smallest stiffness margins occur at the same reading with half-bin offset. The high reading at zero offset gives a smaller three-update transfer RMS error of 8.393635 mm but increases terminal position error from 289.659 to 473.671 µm relative to the low reading. The four-update controls retain their archived support labels and lack pre-update hashes.
+
+### Forearm and controller selection
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_selector --mass-cap-kg 0.77 0.79 0.81 --cap-nm-rad 2000000 2010000 2030000` for the [four-candidate screen](embodiment-fixture-section-wall-selector-v1.json). Each candidate faces the same three signed reading errors and two encoder offsets at station 01. The mass cap applies to the modeled forearm link alone. The support cap applies before the 10% loss check.
+
+| Wall (mm) | Link mass (kg) | Updates | Nominal stiffness (N·m/rad) | Worst transfer RMS (mm) |
+|---|---:|---:|---:|---:|
+| 5.90 | 0.779507 | 3 | 2,025,877 | 8.410848 |
+| 5.90 | 0.779507 | 4 | 2,006,225 | 8.475853 |
+| 6.10 | 0.804014 | 3 | 2,025,877 | 8.415869 |
+| 6.10 | 0.804014 | 4 | 2,006,225 | 8.481249 |
+
+No candidate meets a 0.77 kg cap. At 0.81 kg, the 5.90 mm wall ranks first with four updates under 2.01 MN·m/rad and three under 2.03 MN·m/rad. Increasing the wall adds 24.51 g and slightly increases worst transfer RMS at each schedule. This ranking treats structural feasibility as a pass condition and assigns no additional value to stiffness margin. Station 02 results exist only for the thinner plant and are excluded from the ranking.

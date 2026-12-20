@@ -397,3 +397,5 @@ The [controller and support selector](embodiment.md#selecting-a-controller-and-s
 [Thick-wall measurement errors](embodiment.md#thicker-forearm-with-signed-reading-errors) separate the reading that governs support from the reading with the largest transfer RMS error at half-bin offset. Retain both extremes for design screening.
 
 [Six thicker forearm conditions](embodiment.md#six-thicker-forearm-conditions) preserve both rating checks. The low reading governs worst tracking and support at different encoder offsets, so both offsets matter when ranking designs.
+
+[Forearm and controller selection](embodiment.md#forearm-and-controller-selection) ranks wall thickness and payload adoption jointly under link mass and nominal stiffness limits. The objective ranks only the matched station 01 cases.

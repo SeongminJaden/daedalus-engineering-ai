@@ -431,3 +431,5 @@ For the [centered span experiment](pai-2-compression.md#centered-separator-lengt
 For [placement uncertainty](pai-2-compression.md#axial-error-and-lateral-adjustment), distinguish a lateral command selected before insertion from one adjusted after measuring axial error. Check both signs of the same offset on each mesh and retain signed clearance.
 
 For the [discrete command test](pai-2-compression.md#discrete-lateral-commands-for-a-short-separator), record the number of axial bins separately from the number of lateral commands. Check each command against the entire bin footprint and report the smallest side margin before considering physical use.
+
+For [lateral execution error](pai-2-compression.md#lateral-execution-error-at-fixed-command-count), first count bins that admit no shift after applying the error bound. Additional commands cannot recover those bins. Only compare command counts among settings with complete coverage.
