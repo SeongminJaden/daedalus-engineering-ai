@@ -132,6 +132,8 @@
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#bracket-geometry">Check the mounting footprints</a></p>
 <p>Under illustrative tolerances, the strut can be 0.25 mm too short or too long. Lateral placement error reduces minimum projected rim support to 21 mm².</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#bracket-tolerance-stack">Bracket tolerances</a></p>
+<p>With 50 µm adjustment steps and ±10 µm measurement error, the modeled worst axial mismatch falls from 250 to 35 µm. Restricting extension leaves up to 100 µm of gap.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#discrete-mount-adjustment">Discrete adjustment</a></p>
 <p>In the preliminary command screen, the largest sampled shoulder torque was 4.5423 N·m at station 02 with a 0.55 kg load. The command used a 0.50 kg model. The 10 N·m limit applies to shoulder output.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-commands-v1.json">Compensated commands and sampled load checks</a></p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-qualification-v1.json">Joint trajectories and kinematic limits</a></p>
@@ -197,6 +199,8 @@
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#subpixel-sampling-density">Compare seven sampling densities</a></p>
 <p>At 37° roll, shifting the camera by 0.25 µm in either direction removed all seven detections on unchanged geometry.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#camera-alignment-on-tilted-jaws">Camera alignment</a></p>
+<p>With the backing beyond the depth gate, the parallel 2 µm opening exceeded the threshold in all 75 camera placements. The 1 µm opening stayed below it in every placement.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#deep-backing-controls">Deep backing controls</a></p>
 <h3>Where does coordinate precision matter?</h3>
 <p>With translation (64, 64, −64) m stored on a GLB node, all 12 local comparisons recovered the original signal using double precision. Rounding world positions to single precision before inversion moved the reference 2.205 µm in depth. All 12 comparisons then failed the ±1 µm depth check.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#glb-node-precision">Review node and vertex precision controls</a></p>

@@ -1,0 +1,165 @@
+{
+  "adjustable": {
+    "allowed_settings": 11,
+    "effective_travel_mm": [
+      -0.25,
+      0.25
+    ],
+    "measurement_error_bound_mm": 0.01,
+    "requested_extend_mm": 0.25,
+    "requested_shorten_mm": 0.25,
+    "residuals": {
+      "gap": {
+        "maximum_mm": 0.035,
+        "witness": {
+          "command_mm": -0.25,
+          "index": -5,
+          "measured_mm": -0.225,
+          "measurement_error_mm": -0.01,
+          "signed_residual_mm": 0.035,
+          "true_mismatch_mm": -0.215
+        }
+      },
+      "interference": {
+        "maximum_mm": 0.035,
+        "witness": {
+          "command_mm": -0.2,
+          "index": -4,
+          "measured_mm": -0.225,
+          "measurement_error_mm": 0.01,
+          "signed_residual_mm": -0.035,
+          "true_mismatch_mm": -0.235
+        }
+      }
+    },
+    "step_mm": 0.05
+  },
+  "exact_measurement_control": {
+    "allowed_settings": 11,
+    "effective_travel_mm": [
+      -0.25,
+      0.25
+    ],
+    "measurement_error_bound_mm": 0.0,
+    "requested_extend_mm": 0.25,
+    "requested_shorten_mm": 0.25,
+    "residuals": {
+      "gap": {
+        "maximum_mm": 0.025,
+        "witness": {
+          "command_mm": -0.25,
+          "index": -5,
+          "measured_mm": -0.225,
+          "measurement_error_mm": 0.0,
+          "signed_residual_mm": 0.025,
+          "true_mismatch_mm": -0.225
+        }
+      },
+      "interference": {
+        "maximum_mm": 0.025,
+        "witness": {
+          "command_mm": -0.2,
+          "index": -4,
+          "measured_mm": -0.225,
+          "measurement_error_mm": 0.0,
+          "signed_residual_mm": -0.025,
+          "true_mismatch_mm": -0.225
+        }
+      }
+    },
+    "step_mm": 0.05
+  },
+  "fixed": {
+    "allowed_settings": 1,
+    "effective_travel_mm": [
+      0.0,
+      0.0
+    ],
+    "measurement_error_bound_mm": 0.01,
+    "requested_extend_mm": 0.0,
+    "requested_shorten_mm": 0.0,
+    "residuals": {
+      "gap": {
+        "maximum_mm": 0.25,
+        "witness": {
+          "command_mm": 0.0,
+          "index": 0,
+          "measured_mm": 0.25,
+          "measurement_error_mm": 0.0,
+          "signed_residual_mm": 0.25,
+          "true_mismatch_mm": 0.25
+        }
+      },
+      "interference": {
+        "maximum_mm": 0.25,
+        "witness": {
+          "command_mm": 0.0,
+          "index": 0,
+          "measured_mm": -0.25,
+          "measurement_error_mm": 0.0,
+          "signed_residual_mm": -0.25,
+          "true_mismatch_mm": -0.25
+        }
+      }
+    },
+    "step_mm": 0.05
+  },
+  "installed_mismatch_mm": [
+    -0.25,
+    0.25
+  ],
+  "lateral_footprints_from_parent": {
+    "rim": {
+      "area_mm2": 21.0,
+      "witness_center_yz_mm": [
+        16.5,
+        -0.5
+      ]
+    },
+    "tool": {
+      "area_mm2": 28.0,
+      "witness_center_yz_mm": [
+        16.5,
+        -0.5
+      ]
+    }
+  },
+  "limited_travel_control": {
+    "allowed_settings": 8,
+    "effective_travel_mm": [
+      -0.2,
+      0.15
+    ],
+    "measurement_error_bound_mm": 0.01,
+    "requested_extend_mm": 0.15,
+    "requested_shorten_mm": 0.2,
+    "residuals": {
+      "gap": {
+        "maximum_mm": 0.1,
+        "witness": {
+          "command_mm": 0.15,
+          "index": 3,
+          "measured_mm": 0.25,
+          "measurement_error_mm": 0.0,
+          "signed_residual_mm": 0.1,
+          "true_mismatch_mm": 0.25
+        }
+      },
+      "interference": {
+        "maximum_mm": 0.05,
+        "witness": {
+          "command_mm": -0.2,
+          "index": -4,
+          "measured_mm": -0.25,
+          "measurement_error_mm": 0.0,
+          "signed_residual_mm": -0.05,
+          "true_mismatch_mm": -0.25
+        }
+      }
+    },
+    "step_mm": 0.05
+  },
+  "parent_sha256": "55e8c901cc4533a4fd655353138ca83dd5e4d58099c2f0e15ebe25132aa262b5",
+  "schema": "daedalus.riser_bracket_adjustment.v1",
+  "scope": "Measure the complete signed mismatch (standoff minus strut length) with bounded net additive error. Set and lock the nearest available zero-origin axial increment, saturating at travel limits. Either adjacent command is allowed at exact ties. Positive residual is a gap, negative is interference. Exact commanded travel assumed; lateral footprints are conditional on axial contact. No preload, backlash, seating deformation, adjustment repeatability or hardware fit qualification."
+}

@@ -188,3 +188,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Bracket geometry](embodiment.md#bracket-geometry) narrows four mounting variants to one nominal contact case. Specify fabrication tolerances and joining assumptions before evaluating load transfer.
 
 [Assembly variation](embodiment.md#bracket-tolerance-stack) requires at least 0.50 mm of axial adjustment under the assumed tolerances. Include measurement error and adjustment resolution before selecting a joint.
+
+[Discrete adjustment](embodiment.md#discrete-mount-adjustment) reduces the illustrative axial mismatch bound to 35 µm in either direction with full travel. A residual gap still interrupts a rigid load path.

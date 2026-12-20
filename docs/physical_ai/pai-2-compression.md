@@ -13860,3 +13860,18 @@ The [registration sweep](workcell-seam-tilt-registration-v1.json) holds each syn
 At 37° either sign of a 0.25 µm displacement removed all seven detections. Each original positive survived seven settings. All 17 original negatives stayed below threshold. The selected grid measures sensitivity, with no probability distribution over camera errors. A change in the binary result alone cannot establish a change in geometry.
 
 Run `python -m scripts.seam_tilt_registration` to reproduce the local control.
+
+### Deep backing controls
+
+The [paired jaw study](workcell-seam-deep-jaw-v1.json) moves the backing to 2 µm depth at X = 0 while retaining its −0.12 slope. The entire strip lies beyond the 1 µm depth gate. Each comparison uses the same closed reference and the same camera registration for both meshes. Three axial stations each use the previous 25 combinations of roll and lateral shift.
+
+| Jaw widths at the two ends | Detections at −3 mm | At 0 mm | At +3 mm |
+| --- | ---: | ---: | ---: |
+| 1 and 1 µm | 0 | 0 | 0 |
+| 2 and 2 µm | 25 | 25 | 25 |
+| 0.5 and 3.5 µm | 0 | 25 | 25 |
+| 3.5 and 0.5 µm | 25 | 25 | 0 |
+
+The parallel 2 µm opening retained at least 30.627% continuous peak coverage, 5.627 percentage points above threshold. The 1 µm opening reached at most 15.756%. Continuous polygon integration and 16 × 16 ray sampling against decoded triangles agreed on all 300 classifications. The largest peak difference was 1.089 percentage points. These controls cover the tested camera grid only.
+
+Run `python -m scripts.seam_deep_jaw` to regenerate the local comparison.

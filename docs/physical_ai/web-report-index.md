@@ -138,3 +138,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Sampling density](pai-2-compression.md#subpixel-sampling-density) checks seven local threshold detections against continuous pixel coverage. All share a 37° camera roll.
 
 [Camera alignment](pai-2-compression.md#camera-alignment-on-tilted-jaws) changed seven local classifications with geometry held fixed. Match camera registration before attributing a visibility change to compression.
+
+[Deep backing controls](pai-2-compression.md#deep-backing-controls) separate parallel 1 and 2 µm openings across 75 local camera placements per opening. All comparisons include a closed reference.

@@ -1216,3 +1216,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Bracket geometry](embodiment.md#bracket-geometry) records axial fit, flange rim overlap and link separation for four variants of one tracked episode. Preserve failed contacts even when non-mounting clearance is positive.
 
 [Bracket tolerances](embodiment.md#bracket-tolerance-stack) record independent bounded inputs and witnesses for gap, interference and minimum support. The bounds describe one synthetic design without an assumed frequency distribution.
+
+[Discrete adjustment](embodiment.md#discrete-mount-adjustment) retains separate worst-case witnesses for residual gap and interference under a bounded measurement model. These variants share one parent tolerance range.

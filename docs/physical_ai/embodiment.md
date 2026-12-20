@@ -3118,3 +3118,18 @@ The [illustrative tolerance study](embodiment-riser-bracket-tolerance-v1.json) a
 With independent placement errors of ±1.5 mm in Y and ±0.5 mm in Z, the minimum projected support after axial adjustment falls from 28 to 21 mm² on the rim. The tool retains 28 mm². The area calculation partitions the placement range at rectangle edge crossings and evaluates each bilinear region at its corners. A guide limiting Y error to ±1 mm would retain full support under the stated Z tolerance.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_tolerance --y-tol-mm 1.5`. These are assumed tolerances. Locking, preload, joint strength and clearance under adjustment remain open.
+
+### Discrete mount adjustment
+
+The [adjustment study](embodiment-riser-bracket-adjustment-v1.json) selects the nearest available extension to the measured standoff minus strut length. It evaluates every reachable setting over a continuous ±0.25 mm mismatch range, including both choices at a tie. Positive residuals leave a gap. Negative residuals indicate interference.
+
+| Adjustment under assumed errors | Maximum gap | Maximum interference |
+| --- | ---: | ---: |
+| Fixed length | 250 µm | 250 µm |
+| ±250 µm travel, 50 µm steps, exact measurement | 25 µm | 25 µm |
+| Same travel and steps, ±10 µm measurement error | 35 µm | 35 µm |
+| 200 µm shortening and 150 µm extension, same steps and error | 100 µm | 50 µm |
+
+With full travel, half a step and the measurement error can add in the same direction. Restricted travel makes the two endpoints govern. The calculation assumes an exact locking position and leaves seating, preload and strength unverified.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_adjustment --step-mm 0.05 --error-mm 0.01`.

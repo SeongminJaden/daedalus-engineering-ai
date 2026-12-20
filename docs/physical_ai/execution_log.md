@@ -17086,3 +17086,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Bracket tolerances](embodiment.md#bracket-tolerance-stack) expose 0.25 mm axial mismatch in either direction and 21 mm² minimum projected rim support. Next compare fixed and adjustable mounts with bounded measurement error, travel limits and discrete adjustment steps. Preserve residual gap and interference separately.
 
 [Camera alignment](pai-2-compression.md#camera-alignment-on-tilted-jaws) removed seven detections without a geometry change. Next test whether a deeper backing gives a reliable positive control under the same 25 camera settings, pairing each with a closed reference and threshold margin. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Adjustment resolution and deep jaw controls — 2026-12-21 KST
+
+[Discrete adjustment](embodiment.md#discrete-mount-adjustment) retained 35 µm of possible gap or interference. Next model the nominal bracket mass and inertia in tool coordinates using an explicit synthetic material assumption. Keep the original payload separate, compare nominal and endpoint lengths and bound the added static gravity moment before dynamic replay. Do not assume the joint is qualified.
+
+[Deep backing](pai-2-compression.md#deep-backing-controls) identified robust local positive and negative controls. Next package the 1 µm, 2 µm and closed GLBs with a deterministic manifest and independently verify decoded dimensions, hashes, connectivity and registration before any service use. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
