@@ -17,20 +17,23 @@ def measurements(case):
                 effective_margin_nm_rad=support.get("effective_margin_nm_rad") if complete else None)
 
 
-def compare(report):
+def compare(report, *, phase=0.):
+    if phase not in (0., .5):
+        raise ValueError("Unsupported matched encoder phase")
     comparisons = []
     for nominal in report["cases"][-2:]:
         condition = nominal["condition"]
-        if condition["physical_wall_mm"] != 5.96 or condition["assignment"] != "matched" or condition["velocity_phase"] != 0:
-            raise ValueError("Expected nominal-wall matched zero-phase case")
+        if condition["physical_wall_mm"] != 5.96 or condition["assignment"] != "matched" or condition["velocity_phase"] != phase:
+            raise ValueError("Expected nominal-wall matched case at requested phase")
         lower, = (r for r in report["cases"] if r["task_sha256"] == nominal["task_sha256"]
                   and r["condition"]["physical_wall_mm"] == 5.94 and r["condition"]["assignment"] == "matched"
-                  and r["condition"]["velocity_phase"] == 0)
+                  and r["condition"]["velocity_phase"] == phase)
         lo, hi = measurements(lower), measurements(nominal)
         delta = {key:hi[key]-lo[key] if hi[key] is not None and lo[key] is not None else None for key in lo}
         comparisons.append(dict(task_id=nominal["task_id"], lower_status=lower["status"],
                                 nominal_status=nominal["status"], nominal_minus_lower=delta))
-    return dict(report, matched_zero_wall_comparison=comparisons)
+    field = "matched_zero_wall_comparison" if phase == 0 else "matched_half_wall_comparison"
+    return {**report, field: comparisons}
 
 
 def study():

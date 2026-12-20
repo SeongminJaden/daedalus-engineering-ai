@@ -2805,3 +2805,14 @@ Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v5` to repro
 | 02 | 8.177409 | 1.179748 | 1.138 | −744,141 |
 
 The 0.02 mm increase in wall thickness reduced estimated displacement by about 1.2 nm. The remaining excess above the 1 µm limit was 264 nm and 180 nm respectively. Both simulations passed tracking and dwell without torque clipping and failed both structural criteria. Fourteen conditions remain unexecuted.
+
+### Nominal wall at half bin
+
+Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v6` to reproduce [checkpoint six](embodiment-transfer-closed-loop-v6.json). The matched 5.96 mm half-bin trials completed 768 samples per station. Both passed tracking and dwell without torque clipping.
+
+| Station | RMS (mm) | Peak displacement (µm) | Reduction from 5.94 mm (nm) | Effective stiffness margin (N·m/rad) |
+|---|---:|---:|---:|---:|
+| 01 | 8.160681 | 1.264686 | 1.203 | −1,192,614 |
+| 02 | 8.168458 | 1.179817 | 1.137 | −744,469 |
+
+The nominal wall reduced estimated displacement at both encoder phases on each station. The largest reduction across those four comparisons was 1.203 nm. Each nominal-wall matched trial still exceeded the 1 µm limit by at least 179 nm. All 12 executed conditions failed both structural criteria. Twelve remain untested.

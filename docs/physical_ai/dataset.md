@@ -1162,3 +1162,5 @@ The [third feedback checkpoint](embodiment-transfer-closed-loop-v3.json) adds tw
 The [fourth transfer checkpoint](embodiment-transfer-closed-loop-v4.json) completes a balanced eight-condition subset at 5.94 mm. Its two new records use torque-only correction with half-bin encoder origin. The other 16 scheduled conditions have no outcomes yet.
 
 [Checkpoint five](embodiment-transfer-closed-loop-v5.json) adds two nominal-wall simulations and pairs each with its lower-wall counterpart. Differences are nominal minus lower in SI units. Incomplete measurements remain null.
+
+[Checkpoint six](embodiment-transfer-closed-loop-v6.json) retains the zero-phase comparisons and adds half-bin nominal-minus-lower differences. Its 12 executed cases include eight lower-wall and four nominal-wall trials. Group by station, model assignment and encoder phase before comparing thicknesses.

@@ -16924,3 +16924,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Checkpoint five](embodiment.md#inspection-riser-nominal-wall) records ten failures. Next evaluate the registered matched half-bin pair at 5.96 mm. Compare each to its 5.94 mm counterpart and preserve the zero-phase comparisons in the linked evidence. Refresh the site digest.
 
 [Normal scans](pai-2-compression.md#constant-projected-scan-spacing) matched aggregate counts across both edges while individual roll responses differed. Next evaluate a bounded range of known opening widths with these fixed views and retain the first missed and detected samples per layout. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Matched nominal half-bin trials and opening widths — 2026-12-21 KST
+
+[Checkpoint six](embodiment.md#nominal-wall-at-half-bin) retains 12 structural failures. Next run the registered nominal torque-only zero-phase pair at 5.96 mm physical and 5.94 mm indicated, pairing with 5.94 mm physical and 5.92 mm indicated under the same model bias. Preserve previous comparisons and refresh the site digest.
+
+[Width sampling](pai-2-compression.md#opening-width-and-missed-views) retained outcomes on two edges and four intermediate rolls. Next compare visibility with finite spatial integration using the same fixed field and an explicit subray budget. Keep change thresholds and the no-opening control documented. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

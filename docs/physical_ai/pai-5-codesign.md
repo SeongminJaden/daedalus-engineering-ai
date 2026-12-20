@@ -134,3 +134,5 @@ The [torque-only comparison](embodiment.md#inspection-riser-torque-correction) p
 At the [lower endpoint](embodiment.md#inspection-riser-lower-wall), every model and encoder combination failed the displacement and support criteria on both risers. Keep the controller fixed for the nominal-wall comparison.
 
 [Matched nominal-wall transfer](embodiment.md#inspection-riser-nominal-wall) reduced estimated displacement by less than 1% of the excess above the limit at both stations. These two comparisons do not isolate support compliance from forearm bending.
+
+[Nominal half-bin results](embodiment.md#nominal-wall-at-half-bin) complete the matched-model comparison between lower and nominal walls. The displacement reduction remains small relative to the excess at both encoder phases.

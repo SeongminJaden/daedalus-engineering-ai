@@ -13582,3 +13582,20 @@ Run `python -m scripts.workcell_seam_normal --normal-scan` for the [normal scan 
 | 384 | 32/32 | 32/32 | 32/32 | 29/32 |
 
 Equalizing projected spacing changed the vertical count on face 384 from 31 to 32 and the stratified count from 30 to 29. The two edges now agree in aggregate, but the stratified misses occur at different rolls. Exposure layout comparisons should retain per-angle results and specify scan direction.
+
+### Opening width and missed views
+
+Run `python -m scripts.workcell_seam_width` to reproduce the [width sweep](workcell-seam-width-v1.json). The 2 µm rows reuse the pinned normal scan. Each cell below reports the number of detections on face 0 and face 384, respectively, out of 32 positions per face. The archive preserves the decoded displacements, changed ray counts, and first hit and miss in roll and scan order.
+
+| Intended opening (µm) | Square | Horizontal | Vertical | Stratified |
+|---:|---:|---:|---:|---:|
+| 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| 0.25 | 13 / 13 | 11 / 12 | 14 / 15 | 9 / 10 |
+| 0.5 | 20 / 22 | 17 / 18 | 21 / 21 | 16 / 16 |
+| 1 | 27 / 27 | 29 / 29 | 30 / 30 | 22 / 22 |
+| 1.5 | 32 / 31 | 32 / 32 | 31 / 31 | 28 / 28 |
+| 2 | 32 / 32 | 32 / 32 | 32 / 32 | 29 / 29 |
+| 3 | 32 / 32 | 32 / 32 | 32 / 32 | 32 / 32 |
+| 4 | 32 / 32 | 32 / 32 | 32 / 32 | 32 / 32 |
+
+The smallest sampled opening detected at every view across both faces was 1.5 µm for horizontal, 2 µm for square and vertical, and 3 µm for stratified sampling. These discrete observations apply only to the four intermediate rolls. Earlier axis-aligned views already exposed a directional failure. The sweep establishes neither a continuous resolution threshold nor sensor performance.

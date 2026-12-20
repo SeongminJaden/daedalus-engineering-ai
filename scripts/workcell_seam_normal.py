@@ -22,21 +22,14 @@ def inward(triangle):
     return normal * np.sign(np.dot(normal, c-a)) / length
 
 
-def study(*, normal_scan=False):
+def controls_for_edges():
     raw = (ROOT / "workcell-seam-edge-v1.json").read_bytes()
     if sha256(raw).hexdigest() != PREVIOUS:
         raise ValueError("Unexpected base-X comparison")
     prior = json.loads(raw)
-    if normal_scan:
-        archived = (ROOT / "workcell-seam-normal-v1.json").read_bytes()
-        baseline = sha256(archived).hexdigest()
-        if baseline != "25d6b3cdf56c24641aeebfdf2ed20708a951e3e294cc7d19d891361617308879":
-            raise ValueError("Unexpected normal opening controls")
-        controls = {row["face"]: row for row in json.loads(archived)["results"]}
     base, source, _ = fixture()
     scene = trimesh.load_scene(BytesIO(variant(source, TARGET, 500, True)), file_type="glb", process=False)
     original = merge(scene)
-    results = []
     for face, old in zip(EDGES, prior["results"], strict=True):
         mesh = original.copy()
         faces = mesh.faces.copy()
@@ -48,13 +41,32 @@ def study(*, normal_scan=False):
         ref = control[1]
         normal = inward(ref.triangles[0])
         center = ref.triangles[0, :2].mean(axis=0)
-        ideal = ref.copy()
-        ideal.vertices[-3:, [0, 2]] += normal*2e-6
-        blob = ideal.export(file_type="glb", include_normals=False)
-        saved = trimesh.load_mesh(BytesIO(blob), file_type="glb", process=False)
-        if not np.array_equal(saved.faces, ref.faces) or not np.array_equal(saved.vertices[:-3], ref.vertices[:-3]):
-            raise ValueError("Change outside isolated face")
-        projected = (saved.vertices[-3:] - ref.vertices[-3:])[:, [0, 2]] @ normal * 1e6
+        yield base, face, ref, normal, center
+
+
+def opening(ref, normal, width_um):
+    if not np.isfinite(width_um) or width_um < 0:
+        raise ValueError("Expected a finite nonnegative width")
+    ideal = ref.copy()
+    ideal.vertices[-3:, [0, 2]] += normal*(width_um*1e-6)
+    blob = ideal.export(file_type="glb", include_normals=False)
+    saved = trimesh.load_mesh(BytesIO(blob), file_type="glb", process=False)
+    if not np.array_equal(saved.faces, ref.faces) or not np.array_equal(saved.vertices[:-3], ref.vertices[:-3]):
+        raise ValueError("Change outside isolated face")
+    projected = (saved.vertices[-3:] - ref.vertices[-3:])[:, [0, 2]] @ normal * 1e6
+    return ideal, blob, saved, projected
+
+
+def study(*, normal_scan=False):
+    if normal_scan:
+        archived = (ROOT / "workcell-seam-normal-v1.json").read_bytes()
+        baseline = sha256(archived).hexdigest()
+        if baseline != "25d6b3cdf56c24641aeebfdf2ed20708a951e3e294cc7d19d891361617308879":
+            raise ValueError("Unexpected normal opening controls")
+        controls = {row["face"]: row for row in json.loads(archived)["results"]}
+    results = []
+    for base, face, ref, normal, center in controls_for_edges():
+        ideal, blob, saved, projected = opening(ref, normal, 2)
         if normal_scan:
             if sha256(blob).hexdigest() != controls[face]["candidate_sha256"]:
                 raise ValueError("Different patch geometry")

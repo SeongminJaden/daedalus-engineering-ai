@@ -84,3 +84,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Equal normal openings](pai-2-compression.md#equal-normal-openings) control for projected gap width in the local camera comparison. No WEB evidence or issue status changed.
 
 [Normal scans](pai-2-compression.md#constant-projected-scan-spacing) compare the same local geometry at equal projected step sizes. No WEB job or issue was created.
+
+[Opening width sweep](pai-2-compression.md#opening-width-and-missed-views) retains missed and detected local views at each sampled width. No new WEB receipt is associated with the sweep.
