@@ -150,3 +150,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Contiguous opening](pai-2-compression.md#contiguous-opening-under-partial-obstruction) distinguishes centered and side obstructions with equal nominal total opening in a study of eight synthetic variants.
 
 [Probe routes](pai-2-compression.md#straight-and-laterally-movable-probes) distinguish fixed and laterally movable probes on synthetic patches with equal local bottlenecks.
+
+[Lateral slope limits](pai-2-compression.md#lateral-slope-limits) include verified paths and blocked cases for the two synthetic opposing gates.

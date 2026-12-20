@@ -3191,3 +3191,19 @@ The [forward calculation](embodiment-riser-bracket-forward-v1.json) adds the rig
 Across 396 prescribed states the smallest eigenvalues of the added and combined mass matrices were 1.48 × 10⁻⁸ and 6.77 × 10⁻⁵ kg·m² respectively. The largest absolute difference between recovered and prescribed acceleration was 1.87 × 10⁻¹³ rad/s² or less. All six previously recorded torque peaks retained their sample locations.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_forward`. This checks numerical consistency at individual states. Tracking error after time integration remains unmeasured.
+
+### Bracket tracking
+
+The [closed-loop comparison](embodiment-riser-bracket-tracking-v1.json) adds a 1.6632 g rigid bracket only to the simulated arm. The raw joint reference, initial conditions, 0.55 kg payload, controller gains and estimation algorithm remain fixed. The estimator can still adapt to the measured motion. This exploratory replay reuses a previously evaluated condition.
+
+| Measure | Baseline | With bracket |
+| --- | ---: | ---: |
+| Transfer RMS error | 8.302 mm | 8.538 mm |
+| Margin to the 8.420 mm limit | +0.118 mm | −0.118 mm |
+| Minimum requested torque margin | 4.944 N·m | 4.938 N·m |
+| Terminal position error at 4 s | 10.26 µm | 44.80 µm |
+| Estimated payload | 550.05 g | 551.40 g |
+
+The bracket changed the tracking verdict from pass to fail. Both runs completed 384 controller updates without clipping and confirmed dwell at 2.25 s. The modified simulation evaluated bracket mass and bias at all 3,072 Runge–Kutta stages. A first-step regression checks identical initial commands and different accelerations.
+
+The existing beam calculation omits the force and moment transmitted directly by the bracket. Its displacement estimate cannot qualify the modified structure. Run `python -m projects.manipulator.embodiment_riser_bracket_tracking` to reproduce the rigid simulation.

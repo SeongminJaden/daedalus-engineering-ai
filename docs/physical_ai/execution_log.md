@@ -17122,3 +17122,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Forward dynamics](embodiment.md#bracket-forward-dynamics) recovered accelerations at all 396 prescribed samples. Next integrate the added bracket terms into the tracked plant only, holding feedback gains, reference, initial conditions and payload fixed. Compare against the frozen baseline, retain failure cases and check tracking, actuator and structural limits separately.
 
 [Probe routes](pai-2-compression.md#straight-and-laterally-movable-probes) found a lateral route for the short probe alone between opposing patches. Next bound lateral travel per unit axial advance, produce a path witness and test just above and below the feasibility threshold. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Plant-only tracking failure and slope-limited passage — 2026-12-21 KST
+
+[Bracket tracking](embodiment.md#bracket-tracking) increased transfer RMS from 8.302 to 8.538 mm against the 8.420 mm cap. Next include the bracket force and moment in the tracked forearm structural calculation. Cross-check the transmitted load with the bracket inverse dynamics and preserve the failed rigid case. Then compare a bracket-aware control model against the same physical plant without changing gains.
+
+[Lateral slope](pai-2-compression.md#lateral-slope-limits) produced two verified positive-clearance paths at 101% of the limiting slopes. Next quantify the minimum gap along each witness and sensitivity to bounded registration error, including contact at equality. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

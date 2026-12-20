@@ -105,6 +105,7 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
     if prefix_updates is not None and not (type(prefix_updates) is int and 0<prefix_updates<steps):
         raise ValueError("Invalid prefix length")
     violation=None
+    plant_addition = command_input.get("plant_addition") if command_input is not None else None
     for i in range(steps if prefix_updates is None else prefix_updates):
         if i==INTERVALS+1:
             first=(estimate_delayed if velocity_phase==0. else fit_shifted)(estimator_model,early)
@@ -136,6 +137,9 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
         clips+=last!=request
         def acceleration(p,vel):
             m,b=terms(plant,p,vel,physical_mass,com)
+            if plant_addition is not None:
+                extra_m, extra_b = plant_addition(plant, p, vel)
+                m, b = m + extra_m, b + extra_b
             return np.linalg.solve(m,last-b)
         for sub in range(substeps):
             previous=q

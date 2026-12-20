@@ -13933,3 +13933,16 @@ The [route study](workcell-deep-jaw-route-v1.json) places two half-width patches
 The outcomes held at both 1 and 2 µm nominal widths. For the shorter probe, motion between opposing patches requires a lateral shift. The longer probe spans both patches simultaneously and cannot shift across. The calculation expands decoded rectangular obstacles by the probe footprint. It propagates reachable open X intervals in increasing Z, requiring positive clearance at each transition. A separate central-divider regression leaves local openings without a connected route.
 
 Run `python -m scripts.deep_jaw_route artifacts/beta/deep-jaw-v1` after creating the [registered bundle](#registered-jaw-bundle). This planar model permits arbitrary lateral speed. It excludes depth, tilt, deformation and robot dynamics.
+
+### Lateral slope limits
+
+The [bounded route study](workcell-deep-jaw-slope-v1.json) revisits the two opposing rectangular obstructions. The 0.4 mm probe has approximately 0.2 mm of axial travel available between clearing the first patch and reaching the second. Its left edge must move laterally by more than the probe width to avoid touching either patch.
+
+| Nominal aperture | Probe width | Limiting lateral shift per axial advance |
+| --- | ---: | ---: |
+| 1 µm | 0.3 µm | 1.5 µm/mm |
+| 2 µm | 0.6 µm | 3.0 µm/mm |
+
+The values are rounded. The calculation uses decoded coordinates for the exact comparison. At 99% of the limit the available shift is insufficient. Equality would require contact. At 101% a four-point path clears both gates. Verification checks each complete line segment against the expanded obstacles. The 0.8 mm probe remains blocked at every slope because it spans both patches simultaneously.
+
+Run `python -m scripts.deep_jaw_slope`. This planar calculation bounds lateral displacement per unit advance. It imposes no acceleration or force limits.

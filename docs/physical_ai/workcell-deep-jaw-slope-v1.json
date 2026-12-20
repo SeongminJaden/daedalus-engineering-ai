@@ -1,0 +1,108 @@
+{
+  "parent_sha256": "2415fc347681140ea34cc95a26d70c2e815feac13d166e95f1e7c7f6cdd6185c",
+  "results": [
+    {
+      "free_advance_mm": 0.20000002849847076,
+      "length_mm": 0.4,
+      "mesh_sha256": "f4089d7c758eb53c217f986be203d132bdfe3104be84c480a7e639cf5ca5b648",
+      "shift_infimum_um": 0.2999999992425728,
+      "status": "strict_lower_bound",
+      "threshold_um_per_mm": 1.4999997824743643,
+      "trials": [
+        {
+          "limit_um_per_mm": 1.4849997846496206,
+          "path_zx_m": null,
+          "ratio": 0.99
+        },
+        {
+          "limit_um_per_mm": 1.4999997824743643,
+          "path_zx_m": null,
+          "ratio": 1.0
+        },
+        {
+          "limit_um_per_mm": 1.514999780299108,
+          "path_zx_m": [
+            [
+              -0.003,
+              5.007499987357278e-07
+            ],
+            [
+              -0.00010000001424923538,
+              5.007499987357278e-07
+            ],
+            [
+              0.00010000001424923538,
+              1.9924999949694212e-07
+            ],
+            [
+              0.003,
+              1.9924999949694212e-07
+            ]
+          ],
+          "ratio": 1.01
+        }
+      ],
+      "width_um": 1
+    },
+    {
+      "length_mm": 0.8,
+      "mesh_sha256": "f4089d7c758eb53c217f986be203d132bdfe3104be84c480a7e639cf5ca5b648",
+      "status": "blocked",
+      "threshold_um_per_mm": null,
+      "trials": [],
+      "width_um": 1
+    },
+    {
+      "free_advance_mm": 0.20000002849847076,
+      "length_mm": 0.4,
+      "mesh_sha256": "b5ee66bca1e83d3876f7920f43f3156d872daba8d9fb13e89eab17a8ad652e94",
+      "shift_infimum_um": 0.5999999984851456,
+      "status": "strict_lower_bound",
+      "threshold_um_per_mm": 2.9999995649487285,
+      "trials": [
+        {
+          "limit_um_per_mm": 2.969999569299241,
+          "path_zx_m": null,
+          "ratio": 0.99
+        },
+        {
+          "limit_um_per_mm": 2.9999995649487285,
+          "path_zx_m": null,
+          "ratio": 1.0
+        },
+        {
+          "limit_um_per_mm": 3.029999560598216,
+          "path_zx_m": [
+            [
+              -0.003,
+              1.0014999974714555e-06
+            ],
+            [
+              -0.00010000001424923538,
+              1.0014999974714555e-06
+            ],
+            [
+              0.00010000001424923538,
+              3.9849999899388423e-07
+            ],
+            [
+              0.003,
+              3.9849999899388423e-07
+            ]
+          ],
+          "ratio": 1.01
+        }
+      ],
+      "width_um": 2
+    },
+    {
+      "length_mm": 0.8,
+      "mesh_sha256": "b5ee66bca1e83d3876f7920f43f3156d872daba8d9fb13e89eab17a8ad652e94",
+      "status": "blocked",
+      "threshold_um_per_mm": null,
+      "trials": [],
+      "width_um": 2
+    }
+  ],
+  "schema": "daedalus.deep_jaw_slope.v1"
+}

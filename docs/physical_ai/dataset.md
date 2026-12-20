@@ -1228,3 +1228,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Bracket inverse dynamics](embodiment.md#bracket-inverse-dynamics) retains the prescribed command and inertia hashes alongside peak gravity, translation and rotation components. Segment and subdivision identify which side of an acceleration discontinuity was evaluated.
 
 [Forward dynamics checks](embodiment.md#bracket-forward-dynamics) record extrema with their command segment, subdivision and time. The solves reuse the prescribed samples and do not add independent episodes.
+
+[Bracket tracking](embodiment.md#bracket-tracking) retains the failed transfer, trajectory digest, baseline hash and individual rigid checks. The unassessed structural label must remain distinct from a pass.

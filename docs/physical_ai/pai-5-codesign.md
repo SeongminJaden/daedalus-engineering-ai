@@ -200,3 +200,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Prescribed bracket loads](embodiment.md#bracket-inverse-dynamics) leave a sampled shoulder margin of 4.93852 N·m on the two-second spline. Evaluate tracking under unchanged commands before tuning feedback.
 
 [Bracket forward dynamics](embodiment.md#bracket-forward-dynamics) reproduced commanded accelerations under the prescribed torques. Keep controller settings fixed in the first integrated comparison to isolate the effect of the added mass.
+
+[Plant-only bracket tracking](embodiment.md#bracket-tracking) failed transfer accuracy despite surviving torque and travel checks. Preserve the fixed-controller case when testing model compensation and include the direct bracket load before scoring deflection.
