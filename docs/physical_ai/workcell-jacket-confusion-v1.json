@@ -1,0 +1,1424 @@
+{
+  "schema": "daedalus.jacket_confusion.v1",
+  "source_sha256": "ffd1d813ed86524456adf136b671bce2b4fcbafc0b0dec1ed082d71befa5b4bb",
+  "layout": "ACDAAABA",
+  "frozen": [
+    {
+      "width": 1,
+      "views": 16,
+      "worst_correct": 0,
+      "conditions": {
+        "clean": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 12,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 14,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 14,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 14,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 14,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 2,
+          "wrong": 2,
+          "ambiguous": 12,
+          "unseen": 0
+        },
+        "DC": {
+          "correct": 2,
+          "wrong": 2,
+          "ambiguous": 12,
+          "unseen": 0
+        },
+        "erase_0": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 16,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 2,
+      "views": 14,
+      "worst_correct": 2,
+      "conditions": {
+        "clean": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 8,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 10,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 10,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 10,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 10,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 2,
+          "wrong": 2,
+          "ambiguous": 8,
+          "unseen": 2
+        },
+        "DC": {
+          "correct": 2,
+          "wrong": 2,
+          "ambiguous": 8,
+          "unseen": 2
+        },
+        "erase_0": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 8,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 8,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 3,
+      "views": 12,
+      "worst_correct": 4,
+      "conditions": {
+        "clean": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 2,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 2,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 2,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 4,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 2,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 2,
+          "unseen": 4
+        },
+        "DC": {
+          "correct": 4,
+          "wrong": 2,
+          "ambiguous": 2,
+          "unseen": 4
+        },
+        "erase_0": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 4,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 12,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 4,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 4,
+      "views": 10,
+      "worst_correct": 4,
+      "conditions": {
+        "clean": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 2,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 4
+        },
+        "DC": {
+          "correct": 4,
+          "wrong": 2,
+          "ambiguous": 0,
+          "unseen": 4
+        },
+        "erase_0": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_3": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 5,
+      "views": 8,
+      "worst_correct": 2,
+      "conditions": {
+        "clean": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 4
+        },
+        "DC": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 6
+        },
+        "erase_0": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_3": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_4": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 6,
+      "views": 6,
+      "worst_correct": 0,
+      "conditions": {
+        "clean": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 4
+        },
+        "DC": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 6
+        },
+        "erase_0": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_3": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_4": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_5": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 7,
+      "views": 4,
+      "worst_correct": 0,
+      "conditions": {
+        "clean": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 4
+        },
+        "DC": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 4
+        },
+        "erase_0": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_3": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_4": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_5": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_6": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 8,
+      "views": 2,
+      "worst_correct": 0,
+      "conditions": {
+        "clean": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 2
+        },
+        "DC": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 2
+        },
+        "erase_0": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_3": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_4": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_5": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_6": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_7": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        }
+      }
+    }
+  ],
+  "expanded": [
+    {
+      "width": 1,
+      "views": 16,
+      "worst_correct": 0,
+      "conditions": {
+        "clean": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 16,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 16,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 16,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 16,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 16,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 16,
+          "unseen": 0
+        },
+        "DC": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 16,
+          "unseen": 0
+        },
+        "erase_0": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 16,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 2,
+      "views": 14,
+      "worst_correct": 0,
+      "conditions": {
+        "clean": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 12,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 14,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 12,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 14,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 12,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 14,
+          "unseen": 0
+        },
+        "DC": {
+          "correct": 0,
+          "wrong": 0,
+          "ambiguous": 14,
+          "unseen": 0
+        },
+        "erase_0": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 8,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 8,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 3,
+      "views": 12,
+      "worst_correct": 4,
+      "conditions": {
+        "clean": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 2,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 2,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 2,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 6,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 2,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 6,
+          "unseen": 0
+        },
+        "DC": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 8,
+          "unseen": 0
+        },
+        "erase_0": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 4,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 12,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 4,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 4,
+      "views": 10,
+      "worst_correct": 6,
+      "conditions": {
+        "clean": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 4,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 2,
+          "unseen": 0
+        },
+        "DC": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 4,
+          "unseen": 0
+        },
+        "erase_0": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_3": {
+          "correct": 10,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 5,
+      "views": 8,
+      "worst_correct": 8,
+      "conditions": {
+        "clean": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DC": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_0": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_3": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_4": {
+          "correct": 8,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 6,
+      "views": 6,
+      "worst_correct": 6,
+      "conditions": {
+        "clean": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DC": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_0": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_3": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_4": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_5": {
+          "correct": 6,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 7,
+      "views": 4,
+      "worst_correct": 4,
+      "conditions": {
+        "clean": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DC": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_0": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_3": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_4": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_5": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_6": {
+          "correct": 4,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        }
+      }
+    },
+    {
+      "width": 8,
+      "views": 2,
+      "worst_correct": 2,
+      "conditions": {
+        "clean": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CA": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CB": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DA": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DB": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "CD": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "DC": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_0": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_1": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_2": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_3": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_4": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_5": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_6": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        },
+        "erase_7": {
+          "correct": 2,
+          "wrong": 0,
+          "ambiguous": 0,
+          "unseen": 0
+        }
+      }
+    }
+  ],
+  "placements": [
+    {
+      "indices": [
+        0,
+        1
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        0,
+        2
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        0,
+        3
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        0,
+        4
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        0,
+        5
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        0,
+        6
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        0,
+        7
+      ],
+      "minimum_width": null
+    },
+    {
+      "indices": [
+        1,
+        2
+      ],
+      "minimum_width": 5
+    },
+    {
+      "indices": [
+        1,
+        3
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        1,
+        4
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        1,
+        5
+      ],
+      "minimum_width": 6
+    },
+    {
+      "indices": [
+        1,
+        6
+      ],
+      "minimum_width": null
+    },
+    {
+      "indices": [
+        1,
+        7
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        2,
+        3
+      ],
+      "minimum_width": 5
+    },
+    {
+      "indices": [
+        2,
+        4
+      ],
+      "minimum_width": 5
+    },
+    {
+      "indices": [
+        2,
+        5
+      ],
+      "minimum_width": null
+    },
+    {
+      "indices": [
+        2,
+        6
+      ],
+      "minimum_width": 6
+    },
+    {
+      "indices": [
+        2,
+        7
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        3,
+        4
+      ],
+      "minimum_width": null
+    },
+    {
+      "indices": [
+        3,
+        5
+      ],
+      "minimum_width": 5
+    },
+    {
+      "indices": [
+        3,
+        6
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        3,
+        7
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        4,
+        5
+      ],
+      "minimum_width": 5
+    },
+    {
+      "indices": [
+        4,
+        6
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        4,
+        7
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        5,
+        6
+      ],
+      "minimum_width": 5
+    },
+    {
+      "indices": [
+        5,
+        7
+      ],
+      "minimum_width": 7
+    },
+    {
+      "indices": [
+        6,
+        7
+      ],
+      "minimum_width": 7
+    }
+  ],
+  "scope": "Synthetic observations. CD means C read as D, DC means D read as C. Only one code changes. Erased slots retain position. Evaluate all contiguous views in both directions, including views outside the changed strand."
+}

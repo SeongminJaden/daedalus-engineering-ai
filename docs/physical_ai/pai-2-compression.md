@@ -12553,3 +12553,11 @@ The smallest width that resolves every view is five strands. Nine placements rea
 | 5 | 8/8 | 8/8 |
 
 Each error condition fixes the erased slot or a single landmark substitution across all views. With only the original landmark at index 2, the minimum count is zero at every width under the same rule. The two-landmark result assumes the remaining codes are exact, the order is intact and the layout is known. It describes a synthetic control derived from the WEB 400 code pattern.
+
+### Confusing one landmark with the other
+
+Run `python -m scripts.workcell_jacket_confusion` for the [classification replay](workcell-jacket-confusion-v1.json). Keep the [two-landmark fixture](jacket-pair.glb) and the original lookup fixed. Allow one C to be read as D, or one D as C. At width five, the original lookup rejects four of eight views in the first case and six in the second. Rejected sequences never appeared in calibration.
+
+At width four, reading D as C leads to two wrong decisions in ten views. For example, `D A A A` becomes `C A A A`. The original lookup associates this reading with `C D A A` after a D-to-A substitution. The two crops start on opposite classes.
+
+Adding both substitutions to calibration restores all eight width-five decisions on the selected layout. At width four the expanded lookup abstains on four of ten views when D becomes C. Six of 28 placements reach full coverage at width five. The four mirror-symmetric placements remain ambiguous even at full width when the two marks collapse to one code. This is an offline error model with at most one changed strand.

@@ -345,3 +345,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 [Four-update adoption](embodiment.md#gradual-adoption-of-the-payload-estimate) reduces the required support stiffness by 3.05% at station 01 with half-bin offset. Transfer RMS increases by 0.199 mm and the reference support still exceeds the displacement budget.
 
 [Pre-estimation displacement](embodiment.md#displacement-before-the-first-estimate) already exceeds the 1 µm allowance at the reference support. Evaluate support sizing and tolerance alongside the payload schedule.
+
+[Support tolerance](embodiment.md#support-stiffness-tolerance) gives a nominal requirement of 2,037,061 N·m/rad for a 10% stiffness shortfall across the five sampled trajectories. The governing case is the immediate update at station 01 with half-bin offset.

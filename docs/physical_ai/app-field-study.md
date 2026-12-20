@@ -379,3 +379,5 @@ The [local control pair](jacket-landmark-controls.zip) contains an unmarked bund
 Run `python -m scripts.workcell_jacket_dropout` to reproduce the [offline landmark failure controls](pai-2-compression.md#when-a-jacket-landmark-disappears). Score incorrect labels and abstentions separately. The unknown-code test assumes the strand remains localized. Reject a missing strand position before applying that test.
 
 The [two-landmark control](jacket-pair.glb) changes only the vertex colors of the straight bundle. The [placement archive](workcell-jacket-pair-v1.json) records its digest and 936 local first hits. Verify the four distinct uniform codes before testing the [single-error lookup](pai-2-compression.md#two-landmarks-with-one-lost-code). If two landmarks merge, preserve that outcome separately from simulated single errors.
+
+For the [landmark confusion control](pai-2-compression.md#confusing-one-landmark-with-the-other), retain the original lookup before adding C-to-D and D-to-C readings. Distinguish unseen observations from ambiguous matches and wrong labels. A full-width crop can still be ambiguous with symmetric landmark placement.

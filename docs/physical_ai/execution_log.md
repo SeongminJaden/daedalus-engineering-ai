@@ -16384,3 +16384,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Phase screening](embodiment.md#displacement-before-the-first-estimate) rules out adoption timing alone at the specified support. Next evaluate a nominal 2 MN·m/rad support across the four early-only trajectories and the station 01 ramp. Calculate allowable stiffness loss and test 5% and 10% shortfalls as illustrative manufacturing sensitivities.
 
 [Two distinct landmarks](pai-2-compression.md#two-landmarks-with-one-lost-code) resolve every width-five crop with one allowed loss. Test whether misreading one landmark as the other breaks this guarantee, retaining the original classifier before broadening its error model. GLB verified locally only. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Support tolerance and landmark confusion — 2026-12-20 KST
+
+[Stiffness tolerance](embodiment.md#support-stiffness-tolerance) passes five trajectories at 5% loss and three at 10% for a nominal 2 MN·m/rad. Next replicate four-update adoption on the other three station and origin combinations. Check whether a uniform ramp policy can retain dwell and satisfy the 1.8 MN·m/rad support case without selecting by condition.
+
+[Landmark confusion](pai-2-compression.md#confusing-one-landmark-with-the-other) exposes wrong four-strand classifications under the original lookup. Next test the selected layout when a strand disappears without retaining its slot. Compare order alone with known relative pitch. Local control only. No organizer email update. Live issue reports and APP eligibility remain unverified. No uploads or spending.

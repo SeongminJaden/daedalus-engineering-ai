@@ -1735,3 +1735,15 @@ Run `python -m projects.manipulator.embodiment_fixture_section_ramp_phases` for 
 | 384–767, hold | 1,502,185 | 1,502,154 |
 
 Stiffnesses are in N·m/rad, rounded up. The ramp lowers the adoption peak but raises the requirement during the remaining transfer. At 0.1875 s, both trajectories already reach 1.357 µm at the reference support. A change starting at tick 98 cannot meet the 1 µm allowance while those earlier samples and the support remain fixed. This bound uses the equivalent-static model and does not establish hardware performance.
+
+### Support stiffness tolerance
+
+Run `python -m projects.manipulator.embodiment_fixture_section_support_tolerance` for the [one-sided tolerance screen](embodiment-fixture-section-support-tolerance-v1.json). Intersect the allowable stiffness intervals from four early-only trajectories and the four-update ramp at station 01. The same root stiffness applies in both bending planes. The test covers the full interval between the reduced stiffness and the nominal value.
+
+| Assumed shortfall | Minimum stiffness at a 2 MN·m/rad nominal rating | Trajectories within 1 µm |
+|---|---:|---:|
+| 0% | 2.0 MN·m/rad | 5/5 |
+| 5% | 1.9 MN·m/rad | 5/5 |
+| 10% | 1.8 MN·m/rad | 3/5 |
+
+Both immediate station 01 updates miss the limit at 10%. The ramp retains 22,590 N·m/rad of stiffness margin in the half-bin case. The common loss limit is approximately 8.3323%. Dividing the governing 1,833,354.1224 N·m/rad by 0.90 and rounding up gives a nominal requirement of 2,037,061 N·m/rad. The next lower integer fails. These shortfalls are illustrative sensitivities. The calculation uses frozen sampled loads and contains no production measurements or flexible feedback.

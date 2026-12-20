@@ -1,0 +1,177 @@
+{
+  "budget_m": 1e-06,
+  "governing": [
+    "panel_rows-01/early/0.5"
+  ],
+  "intervals_nm_rad": {
+    "panel_rows-01/early/0.0": [
+      1825553.1273684339,
+      null
+    ],
+    "panel_rows-01/early/0.5": [
+      1833354.1223984356,
+      null
+    ],
+    "panel_rows-01/ramp/0.5": [
+      1777409.8733609272,
+      null
+    ],
+    "panel_rows-02/early/0.0": [
+      1540431.3691613688,
+      null
+    ],
+    "panel_rows-02/early/0.5": [
+      1546622.9938219602,
+      null
+    ]
+  },
+  "loss_cases": {
+    "0": {
+      "panel_rows-01/early/0.0": {
+        "effective_minimum_nm_rad": 2000000.0,
+        "lower_margin_nm_rad": 174446.87263156613,
+        "passes": true
+      },
+      "panel_rows-01/early/0.5": {
+        "effective_minimum_nm_rad": 2000000.0,
+        "lower_margin_nm_rad": 166645.8776015644,
+        "passes": true
+      },
+      "panel_rows-01/ramp/0.5": {
+        "effective_minimum_nm_rad": 2000000.0,
+        "lower_margin_nm_rad": 222590.12663907278,
+        "passes": true
+      },
+      "panel_rows-02/early/0.0": {
+        "effective_minimum_nm_rad": 2000000.0,
+        "lower_margin_nm_rad": 459568.6308386312,
+        "passes": true
+      },
+      "panel_rows-02/early/0.5": {
+        "effective_minimum_nm_rad": 2000000.0,
+        "lower_margin_nm_rad": 453377.0061780398,
+        "passes": true
+      }
+    },
+    "0.05": {
+      "panel_rows-01/early/0.0": {
+        "effective_minimum_nm_rad": 1900000.0,
+        "lower_margin_nm_rad": 74446.87263156613,
+        "passes": true
+      },
+      "panel_rows-01/early/0.5": {
+        "effective_minimum_nm_rad": 1900000.0,
+        "lower_margin_nm_rad": 66645.8776015644,
+        "passes": true
+      },
+      "panel_rows-01/ramp/0.5": {
+        "effective_minimum_nm_rad": 1900000.0,
+        "lower_margin_nm_rad": 122590.12663907278,
+        "passes": true
+      },
+      "panel_rows-02/early/0.0": {
+        "effective_minimum_nm_rad": 1900000.0,
+        "lower_margin_nm_rad": 359568.6308386312,
+        "passes": true
+      },
+      "panel_rows-02/early/0.5": {
+        "effective_minimum_nm_rad": 1900000.0,
+        "lower_margin_nm_rad": 353377.0061780398,
+        "passes": true
+      }
+    },
+    "0.1": {
+      "panel_rows-01/early/0.0": {
+        "effective_minimum_nm_rad": 1800000.0,
+        "lower_margin_nm_rad": -25553.127368433867,
+        "passes": false
+      },
+      "panel_rows-01/early/0.5": {
+        "effective_minimum_nm_rad": 1800000.0,
+        "lower_margin_nm_rad": -33354.122398435604,
+        "passes": false
+      },
+      "panel_rows-01/ramp/0.5": {
+        "effective_minimum_nm_rad": 1800000.0,
+        "lower_margin_nm_rad": 22590.126639072783,
+        "passes": true
+      },
+      "panel_rows-02/early/0.0": {
+        "effective_minimum_nm_rad": 1800000.0,
+        "lower_margin_nm_rad": 259568.6308386312,
+        "passes": true
+      },
+      "panel_rows-02/early/0.5": {
+        "effective_minimum_nm_rad": 1800000.0,
+        "lower_margin_nm_rad": 253377.00617803982,
+        "passes": true
+      }
+    }
+  },
+  "lower_bound_replay": {
+    "panel_rows-01/early/0.0": {
+      "effective_minimum_nm_rad": 1833354.1223984356,
+      "lower_margin_nm_rad": 7800.995030001737,
+      "passes": true
+    },
+    "panel_rows-01/early/0.5": {
+      "effective_minimum_nm_rad": 1833354.1223984356,
+      "lower_margin_nm_rad": 0.0,
+      "passes": true
+    },
+    "panel_rows-01/ramp/0.5": {
+      "effective_minimum_nm_rad": 1833354.1223984356,
+      "lower_margin_nm_rad": 55944.24903750839,
+      "passes": true
+    },
+    "panel_rows-02/early/0.0": {
+      "effective_minimum_nm_rad": 1833354.1223984356,
+      "lower_margin_nm_rad": 292922.7532370668,
+      "passes": true
+    },
+    "panel_rows-02/early/0.5": {
+      "effective_minimum_nm_rad": 1833354.1223984356,
+      "lower_margin_nm_rad": 286731.1285764754,
+      "passes": true
+    }
+  },
+  "maximum_supported_loss_fraction": 0.08332293880078219,
+  "minimum_nominal_nm_rad": 2037060.1359982619,
+  "nominal_nm_rad": 2000000.0,
+  "previous_nominal_nm_rad": 2037060.1359982616,
+  "previous_replay": {
+    "panel_rows-01/early/0.0": {
+      "effective_minimum_nm_rad": 1833354.1223984354,
+      "lower_margin_nm_rad": 7800.995030001504,
+      "passes": true
+    },
+    "panel_rows-01/early/0.5": {
+      "effective_minimum_nm_rad": 1833354.1223984354,
+      "lower_margin_nm_rad": -2.3283064365386963e-10,
+      "passes": false
+    },
+    "panel_rows-01/ramp/0.5": {
+      "effective_minimum_nm_rad": 1833354.1223984354,
+      "lower_margin_nm_rad": 55944.249037508154,
+      "passes": true
+    },
+    "panel_rows-02/early/0.0": {
+      "effective_minimum_nm_rad": 1833354.1223984354,
+      "lower_margin_nm_rad": 292922.75323706656,
+      "passes": true
+    },
+    "panel_rows-02/early/0.5": {
+      "effective_minimum_nm_rad": 1833354.1223984354,
+      "lower_margin_nm_rad": 286731.1285764752,
+      "passes": true
+    }
+  },
+  "requested_loss_fraction": 0.1,
+  "required_effective_nm_rad": 1833354.1223984356,
+  "schema": "daedalus.fixture_section_support_tolerance.v1",
+  "scope": "One common root rotational stiffness, with independent scenario replay over the full one-sided shortfall interval. Thresholds are archived binary floats and shortfalls use decimal fractions. Five sampled rigid trajectories with one-way compliance. No measured production or dynamic flexible-arm evidence.",
+  "source_sha256": [
+    "8f6856eea8cf01cd218e1f9851d43caf4acc6cb69d0f4af7672d1ad845a74e83",
+    "dee07a6fe9af88c1ba32c67fc6a53913f17294ef28eea85d22d65db778acaa02"
+  ]
+}
