@@ -52,11 +52,16 @@ def foreground(mesh, rays, plane, tolerance):
     return (abs(nearest-plane) <= tolerance).reshape(rays.shape[:-1]).mean(axis=1)
 
 
-def replay(directory):
+def load_bundle(directory):
     spec = json.loads(checked(ROOT / "workcell-seam-diagnostics-v1.json", PIN))
     blobs = {name: checked(directory / name, digest) for name, digest in spec["files"].items()}
     meshes = {name: trimesh.load_mesh(BytesIO(raw), file_type="glb", process=False)
               for name, raw in blobs.items()}
+    return spec, meshes
+
+
+def replay(directory):
+    spec, meshes = load_bundle(directory)
     rows = []
     for view in spec["views"]:
         rays = samples(spec, view)

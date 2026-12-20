@@ -2863,3 +2863,14 @@ A further 0.02 mm of wall thickness recovered less than 1% of the nominal displa
 | 02 | 8.1685 | 1.1787 | −737,479 | −1.127 |
 
 The estimated reduction from increasing thickness rounds to the same thousandth of a nanometre at both encoder phases for each station. This numerical agreement concerns one fixture lineage. Reproduce with `python -m projects.manipulator.embodiment_transfer_closed_loop_v10`.
+
+### Upper wall with model bias
+
+[Checkpoint eleven](embodiment-transfer-closed-loop-v11.json) uses 5.98 mm for physical geometry and torque, and 5.96 mm for prediction and estimation at zero encoder phase. The nominal controls retain the same −0.02 mm bias. Both synthetic controller trials passed tracking and dwell without clipping over 768 samples. Both failed the one-way displacement and stiffness checks.
+
+| Station | Tracking RMS (mm) | Peak displacement (µm) | Effective stiffness margin (N·m/rad) | RMS change from nominal (µm) |
+|---|---:|---:|---:|---:|
+| 01 | 8.1662 | 1.2638 | −1,184,427 | −1.008 |
+| 02 | 8.1589 | 1.1791 | −739,212 | +0.063 |
+
+Increasing thickness reduced estimated peak displacement by 1.173 and 1.128 nm respectively. The tracking changes have opposite signs across stations. Reproduce with `python -m projects.manipulator.embodiment_transfer_closed_loop_v11`.

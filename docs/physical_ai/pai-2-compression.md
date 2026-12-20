@@ -13641,3 +13641,18 @@ Run `python -m scripts.workcell_seam_diagnostics --export /path/to/new-dir` to w
 After exporting the six controls, run `python -m scripts.replay_seam_bundle /path/to/new-dir`. The reader verifies the pinned manifest and every GLB digest before parsing geometry. It reconstructs the orthographic rays from the saved camera poses, solves triangle intersections in world coordinates and compares each image with the corresponding zero-gap file. The reader has no dependency on the fixture generator.
 
 The [replay archive](workcell-seam-replay-v1.json) reproduces all 12 peak changes and decisions exactly. At 2 µm, 6, 10, 7 and 10 of the 32 pixel samples per view reached the threshold in manifest order. At 0 and 1.5 µm none did. The 32 samples comprise four offset images of eight pixels each. They overlap spatially and cannot be treated as independent observations. These results concern synthetic local files only.
+
+### Registration sensitivity
+
+The [registration sweep](workcell-seam-registration-v1.json) holds the zero-gap reference fixed and perturbs the camera for both the zero and 2 µm candidates. Each axis uses signed offsets of 0.5, 0.99, 1.01, 2 and 4 µm across four poses. X and Z translate the ray grid. Depth moves the center of the ±1 µm foreground gate. The paired comparison instead evaluates both files at the same perturbed coordinates.
+
+| Perturbation | Cases | Zero false alarms | Gap flags against fixed reference | Gap flags at shared coordinates |
+|---|---:|---:|---:|---:|
+| Aligned | 4 | 0 | 4 | 4 |
+| X | 40 | 12 | 22 | 40 |
+| Z | 40 | 4 | 30 | 40 |
+| Depth | 40 | 24 | 32 | 16 |
+
+Across 80 lateral shifts, mismatched coordinates produced 16 false alarms and missed 28 gaps. Matching the grid recovered all 80 gap signals. At all 24 depth shifts beyond 1 µm, both candidates differed maximally from the fixed reference yet became indistinguishable from each other. A shared camera therefore needs a separate foreground validity check.
+
+Run `python -m scripts.seam_registration /path/to/new-dir` on the exported diagnostic controls. These are local sensitivity measurements at selected poses. The counts cannot estimate the frequency of errors in service outputs.

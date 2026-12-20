@@ -1172,3 +1172,5 @@ The [fourth transfer checkpoint](embodiment-transfer-closed-loop-v4.json) comple
 [Checkpoint nine](embodiment.md#upper-wall-at-zero-phase) preserves the first 16 records and adds two matched 5.98 mm zero-phase trials. Both are simulated structural failures from the same fixture lineage.
 
 [Checkpoint ten](embodiment.md#upper-wall-at-half-bin-phase) adds the two upper-wall matched half-bin trials to the previous 18 simulated failures. The four remaining rows are unexecuted and should be excluded from outcome rates.
+
+[Checkpoint eleven](embodiment.md#upper-wall-with-model-bias) preserves the first 20 simulations and adds two upper-wall torque-only failures. The last two registered conditions use the same model bias at half-bin phase.

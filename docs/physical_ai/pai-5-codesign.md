@@ -144,3 +144,5 @@ At the [lower endpoint](embodiment.md#inspection-riser-lower-wall), every model 
 The [upper-wall pair](embodiment.md#upper-wall-at-zero-phase) reduced estimated displacement by only 1.13–1.18 nm relative to nominal. The remaining excess exceeds 178 nm at both stations, motivating a separate support redesign study after the registered sweep.
 
 [Matched half-bin trials](embodiment.md#upper-wall-at-half-bin-phase) reproduced the small displacement reduction under the second encoder origin. Neither station passed the support constraints at either phase.
+
+[Upper-wall torque-only trials](embodiment.md#upper-wall-with-model-bias) show opposite tracking responses to increasing wall thickness across the two stations. Retain station-level contrasts when reporting the full sweep.

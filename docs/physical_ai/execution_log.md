@@ -16954,3 +16954,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Checkpoint ten](embodiment.md#upper-wall-at-half-bin-phase) records 20 structural failures. Next run the registered 5.98 mm torque-only zero-phase pair with v10 pinned. Compare against nominal under the same assignment, preserve prior summaries and refresh the site digest.
 
 [Independent replay](pai-2-compression.md#independent-bundle-replay) reproduced 12 peak fractions from six GLBs and rejected swapped and corrupted inputs. Next quantify false positives from controlled registration offsets using the zero files, then compare against the 2 µm signals under identical shifts. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Biased upper wall and registration sensitivity — 2026-12-21 KST
+
+[Checkpoint eleven](embodiment.md#upper-wall-with-model-bias) records 22 structural failures. Next run the final 5.98 mm torque-only half-bin pair with v11 pinned. Summarize all eight upper-minus-nominal pairs separately from the lower comparison, retain station differences, check the complete roster and update the site.
+
+[Registration sensitivity](pai-2-compression.md#registration-sensitivity) identified 24 depth offsets where the two controls became indistinguishable. Next add a foreground validity check using a reference surface independent of the gap. Measure rejection of invalid depth and retention of valid lateral comparisons. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
