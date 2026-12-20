@@ -16342,3 +16342,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Row 01](embodiment.md#estimator-replication-on-row-01) misses the terminal position limit by 39 µm with the matched estimator. Next replace only the hold mass with the true simulated payload and compare against the same pre-hold trajectory to isolate residual bias.
 
 [Calibration tolerance](pai-2-compression.md#reference-direction-and-clearance) requires a 1044 mm reference for 0.5 µm clearance at 2 µrad under the stated error bounds. The local identity control agrees. Next bound how much the two translations must shrink for a 550 mm bar. No new organizer email. Live access and APP eligibility remain unverified. No uploads or spending.
+
+### Hold mass and bounded translation — 2026-12-20 KST
+
+[Row 01](embodiment.md#hold-mass-intervention-on-row-01) confirms dwell at 2.50 s with known mass. The estimated-mass control still fails. Next compare a causal early-window-only hold estimate with the existing blend on both development rows. Freeze the transfer and report regressions on row 02.
+
+[Short reference](pai-2-compression.md#chord-limits-with-a-550-mm-reference) gives identical source and archived WEB 400 caps at 0.01 µm resolution. Next vary both observed edges within their full endpoint disks and check whether either cap survives. The offline APP identity copy reproduces the source. No organizer mail update. Live reports and APP eligibility remain unverified. No uploads or spending.

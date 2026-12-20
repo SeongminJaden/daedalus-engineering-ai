@@ -331,3 +331,5 @@ For the [tracked section comparison](embodiment.md#tracked-section-displacement)
 Use [hold interval velocity](embodiment.md#hold-interval-velocity) for sensitivity analysis. The rigid instantaneous speed remains the quantity used in the original dwell evaluation.
 
 [Row 01](embodiment.md#estimator-replication-on-row-01) reproduces the reduction in payload bias but fails dwell with either geometry. Keep the 0.25 s criterion fixed for follow-up tests.
+
+The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) restores dwell using simulation truth. The remaining objective is to recover that performance from measurements across both development stations.

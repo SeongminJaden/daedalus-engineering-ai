@@ -19,7 +19,9 @@ def terms(arm,q,v,mass,com):
             ref.inverse_dynamics(arm,q,v,np.zeros(arm.dof),ref.DENSITY)+gravity+bias)
 
 
-def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0]):
+def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None):
+    if hold_mass_override_kg is not None and not (np.isfinite(hold_mass_override_kg) and hold_mass_override_kg>=0):
+        raise ValueError("Invalid hold mass override")
     role=CELL[1]
     spec=ref.load_spec((ref.ROOT/"embodiment-task-family-v1.json").read_bytes())
     model,task,design=ref.inputs(role,task_id)
@@ -70,6 +72,8 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
             second=blend(first,hold_fit(estimator_model,list(window)))
             if second["mass_kg"] is not None:
                 nominal_mass=second["mass_kg"]
+            if hold_mass_override_kg is not None:
+                nominal_mass=hold_mass_override_kg
         goal,gv,ga=((spline(i*dt,nu=o) for o in range(3)) if i<transfer else
                     (spline(duration),np.zeros_like(q),np.zeros_like(q)))
         def nominal(p,vel):

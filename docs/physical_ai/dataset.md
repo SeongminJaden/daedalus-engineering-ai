@@ -966,3 +966,5 @@ The [base-frame residual archive](embodiment-fixture-section-residual-v1.json) p
 The [interval velocity archive](embodiment-fixture-section-rate-v1.json) stores 95 consecutive intervals from 96 common positions. Keep the magnitude of mean vector velocity separate from the instantaneous speeds at the two endpoints. The 4 s structural endpoint is unavailable.
 
 The [row 01 replication](embodiment-fixture-section-replication-v1.json) retains both completed development runs as dwell failures. Pair by task, plant and pre-update trace digest. Use the estimator section as the intervention. The row 02 comparison is a separate task and does not count as held-out evidence.
+
+For the [hold mass diagnostic](embodiment-fixture-section-hold-mass-v1.json), distinguish the stored estimate in `run.hold_fit` from the value supplied to the controller in `applied_hold_mass_kg`. Exclude the known-mass arm from policy success rates. Check the shared pre-hold digest and entry state before comparing endpoints.

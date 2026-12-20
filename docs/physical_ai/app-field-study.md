@@ -363,3 +363,5 @@ Run `python -m scripts.workcell_shared_yaw docs/physical_ai/complex-workcell-001
 Run `python -m scripts.workcell_yaw_baseline docs/physical_ai/complex-workcell-001.glb --candidate` as a source control. Check endpoint uncertainty on the reference separately from uncertainty on the restored tray edge. The reference bar is synthetic.
 
 For a local identity control, run `python -m scripts.workcell_yaw_allowance docs/physical_ai/complex-workcell-001.glb --candidate`. Compare the two tray 2 translations at 2 µrad with a 0.5 µm clearance requirement. Keep these [reference calculations](pai-2-compression.md#reference-direction-and-clearance) separate from future APP measurements.
+
+The offline [chord control](pai-2-compression.md#chord-limits-with-a-550-mm-reference) runs with `python -m scripts.workcell_chord_allowance docs/physical_ai/complex-workcell-001.glb --candidate`. The identity copy must preserve both limiting targets and the 12.04 and 12.25 µm caps. Record the unrounded margins as well as the grid verdict in future comparisons.

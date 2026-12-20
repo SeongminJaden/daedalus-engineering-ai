@@ -1,0 +1,90 @@
+{
+  "schema": "daedalus.workcell_chord_allowance.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "results": [
+    {
+      "scene": "source",
+      "original": "min_z",
+      "tray": "2",
+      "original_chord_um": 12.643309934064746,
+      "original_margin_um": -0.10155572411695779,
+      "clear_um": 12.041674912907183,
+      "loss_um": 12.041674917563796,
+      "command_limit_um": 12.04,
+      "reduction_um": 0.6033099340647468,
+      "minimum_um": 0.5016746967416772,
+      "next_minimum_um": 0.49167601478950473,
+      "target": 5,
+      "face": 94,
+      "witness": {
+        "yaw_rad": 4.101516460456675e-05,
+        "chord_angle_rad": 2.4554401797829213e-05,
+        "margin_um": 0.49999999993917577
+      }
+    },
+    {
+      "scene": "source",
+      "original": "max_z",
+      "tray": "2",
+      "original_chord_um": 12.855445509776473,
+      "original_margin_um": -0.10155951954145515,
+      "clear_um": 12.253806698136032,
+      "loss_um": 12.253806702792645,
+      "command_limit_um": 12.25,
+      "reduction_um": 0.605445509776473,
+      "minimum_um": 0.5038061998024936,
+      "next_minimum_um": 0.4938075177807697,
+      "target": 3,
+      "face": 94,
+      "witness": {
+        "yaw_rad": -4.101518964882918e-05,
+        "chord_angle_rad": 2.4986963640307718e-05,
+        "margin_um": 0.49999999872361833
+      }
+    },
+    {
+      "scene": "visual",
+      "original": "min_z",
+      "tray": "2",
+      "original_chord_um": 12.643636842258275,
+      "original_margin_um": -0.10159268204763627,
+      "clear_um": 12.041964861564338,
+      "loss_um": 12.041964866220951,
+      "command_limit_um": 12.04,
+      "reduction_um": 0.6036368422582754,
+      "minimum_um": 0.5019646039223513,
+      "next_minimum_um": 0.49196592197017885,
+      "target": 5,
+      "face": 94,
+      "witness": {
+        "yaw_rad": 4.101330976112701e-05,
+        "chord_angle_rad": 2.455499303749293e-05,
+        "margin_um": 0.49999999668165707
+      }
+    },
+    {
+      "scene": "visual",
+      "original": "max_z",
+      "tray": "2",
+      "original_chord_um": 12.85571179818362,
+      "original_margin_um": -0.10159648313178415,
+      "clear_um": 12.25403601769358,
+      "loss_um": 12.254036022350192,
+      "command_limit_um": 12.25,
+      "reduction_um": 0.60571179818362,
+      "minimum_um": 0.5040354895279986,
+      "next_minimum_um": 0.49403680750627466,
+      "target": 3,
+      "face": 94,
+      "witness": {
+        "yaw_rad": -4.101333482634499e-05,
+        "chord_angle_rad": 2.4987431250054282e-05,
+        "margin_um": 0.49999999911648274
+      }
+    }
+  ],
+  "scope": "Either chord sign with fixed first-edge errors and exact center. Restored edge and 550 mm reference endpoint radii 5 um, direction uncertainty 2 urad. Strict 0.5 um clearance across five tray targets. Synthetic geometry only."
+}

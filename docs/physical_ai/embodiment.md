@@ -1656,3 +1656,9 @@ Run `python -m projects.manipulator.embodiment_fixture_section_replication` for 
 | Heavy | −1.359 g | 8.282 mm | 0.539 mm | 0.0625 s |
 
 With matched geometry the tool first enters tolerance at 2.104 s. It never maintains the required 0.25 s dwell and ends 39 µm beyond the 0.5 mm position limit. The improvement in payload estimation replicates across both development stations. Dwell recovery occurs only on row 02. A replay with the exact simulated payload during hold can isolate the contribution of the residual mass error.
+
+### Hold mass intervention on row 01
+
+Run `python -m projects.manipulator.embodiment_fixture_section_hold_mass` for the [paired diagnostic](embodiment-fixture-section-hold-mass-v1.json). At 2 s, replace the controller's 548.641 g estimate with the simulated 550 g payload. Both fits, all 384 pre-hold samples and the hold-entry joint positions and velocities agree between runs. The control reproduces the archived matched-estimator result.
+
+The terminal position error falls from 539.05 to 1.70 µm and the rotation error from 4.200 to 0.0166 mrad. The known-mass run enters tolerance at 2.042 s, starts a sustained interval at 2.25 s and confirms dwell at 2.50 s through the 4 s endpoint. Neither run clips torque. Correcting the 1.359 g bias alone suffices for this rigid simulation. The estimator still fails the task when limited to its own measurements.

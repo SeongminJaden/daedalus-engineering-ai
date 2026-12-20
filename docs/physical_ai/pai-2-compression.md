@@ -12463,3 +12463,14 @@ Run `python -m scripts.workcell_yaw_allowance WEB_400.glb` to reproduce the [all
 | 5 µrad | 729 mm | 1519 mm | Infeasible |
 
 At 2 µrad, a 550 mm bar can retain over 0.5 µm if its endpoint error radius falls to 2.63 µm. Even perfect calibration leaves only 1.31 µm under the restored-edge uncertainty. These are geometric bounds on archived cases. No sensor precision was measured.
+
+### Chord limits with a 550 mm reference
+
+Run `python -m scripts.workcell_chord_allowance WEB_400.glb` to reproduce the [signed chord replay](workcell-chord-allowance-v1.json). Keep the original single-edge perturbations fixed. Restore the opposite edge and allow 5 µm endpoint errors on that edge and the 550 mm reference. The reference direction can vary by 2 µrad. For each facet, maximize the projection of the translation arc and the independent yaw arc. Then reconstruct the two signed rotations at the first loss of the 0.5 µm allowance.
+
+| First observed edge | Limiting target | Chord cap | Minimum at cap, WEB 400 | Minimum at next 0.01 µm step |
+|---|---:|---:|---:|---:|
+| min Z | 5 | 12.04 µm | 0.5020 µm | 0.4920 µm |
+| max Z | 3 | 12.25 µm | 0.5040 µm | 0.4940 µm |
+
+The source and archived export give identical caps on this grid. The reduction from each original contact chord is 0.603 to 0.606 µm. These bounds cover five tray 2 targets at a fixed center. They do not establish a compression defect or a physical positioning tolerance.
