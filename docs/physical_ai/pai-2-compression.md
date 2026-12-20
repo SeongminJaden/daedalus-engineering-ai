@@ -13615,3 +13615,17 @@ Run `python -m scripts.workcell_seam_footprint` to reproduce the [coverage compa
 | 4 | 256 | 256 | 256 |
 
 Each column counts detections across 256 combinations of edge, layout, roll and scan position. The respective ray budgets are 32, 512 and 2,048 per image. Point sampling reproduced every prior layout count for these widths. The two integration rules disagreed in 218 views at 1.5 µm. Their agreement at 2 µm does not establish convergence between sampled widths. This binary foreground model omits optics and sensor noise.
+
+### Analytical strip coverage
+
+Run `python -m scripts.workcell_seam_area` to reproduce the [area comparison](workcell-seam-area-v1.json). Approximate the local opening as an infinite strip with the decoded width. A uniformly sampled point in a square pixel projects onto the edge normal as the sum of two independent uniform coordinates. Their widths are the absolute projections of the two 8 µm pixel sides. Subtracting the cumulative probabilities at the strip boundaries gives the covered fraction. The view threshold remains 0.25 in any pixel.
+
+| Subrays per pixel | Detected at 1.5 µm | Detected at 2 µm | Largest absolute fraction error |
+|---|---:|---:|---:|
+| 4 × 4 | 218 / 256 | 256 / 256 | 0.0789 |
+| 8 × 8 | 0 / 256 | 256 / 256 | 0.0227 |
+| 16 × 16 | 0 / 256 | 256 / 256 | 0.0088 |
+| 32 × 32 | 0 / 256 | 256 / 256 | 0.0027 |
+| Analytical strip | 0 / 256 | 256 / 256 | 0 |
+
+The mesh and strip sampling calculations agreed pixel by pixel through 16 × 16. The 32 × 32 row uses strip samples only. The 218 coarse-grid detections at 1.5 µm were false positives relative to the analytical strip. Matching the binary decision at 8 × 8 did not eliminate area error. The comparison covers two local edges and assumes uniform pixel sensitivity.

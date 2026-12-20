@@ -2827,3 +2827,17 @@ Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v7` to repro
 | 02 | 8.158833 | 1.180181 | 1.144 | −746,215 |
 
 Both runs passed tracking and dwell without clipping. The decrease in peak displacement was less than 1.2 nm at either station. Both runs failed the displacement and stiffness criteria. Fourteen conditions have failed and ten remain untested.
+
+### Eight paired wall comparisons
+
+Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v8` to reproduce [checkpoint eight](embodiment-transfer-closed-loop-v8.json). The final nominal-wall pair used torque-only correction and half-bin encoder phase. Peak displacement reached 1.265193 µm and 1.180282 µm at stations 01 and 02. Both simulations passed tracking and dwell without clipping and failed both structural checks.
+
+Holding station, model assignment and encoder phase fixed gives eight paired comparisons between 5.94 and 5.96 mm. Changes below are nominal minus lower.
+
+| Metric | Minimum change | Maximum change |
+|---|---:|---:|
+| Estimated peak displacement (nm) | −1.203 | −1.137 |
+| Effective stiffness margin (N·m/rad) | +7,091 | +9,837 |
+| Tracking RMS (µm) | +0.014 | +1.371 |
+
+Increasing thickness reduced displacement and increased tracking error in every pair. No verdict changed. All 16 executed conditions failed the structural criteria. Eight upper-wall conditions remain untested. Both stations share one fixture lineage.

@@ -1,0 +1,175 @@
+{
+  "minimum_change": 0.25,
+  "prior_sha256": "83a45de6da45136c983b5abbf93873386fb6aa15fd1a47a9a3b50921c2c1bc07",
+  "results": [
+    {
+      "candidate_sha256": "1d062d1923df6aef0a9a30e7e6883132be4d35a9793e1f689806f93a6bd4c3ad",
+      "checks": [
+        {
+          "detections": 110,
+          "false_negative": 0,
+          "false_positive": 110,
+          "max_area_error": 0.07887941087314576,
+          "mesh_checked": true,
+          "side": 4
+        },
+        {
+          "detections": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.022252252232797615,
+          "mesh_checked": true,
+          "side": 8
+        },
+        {
+          "detections": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.00876339449470459,
+          "mesh_checked": true,
+          "side": 16
+        },
+        {
+          "detections": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.002707535873145761,
+          "mesh_checked": false,
+          "side": 32
+        }
+      ],
+      "decoded_um": 1.4911293636586194,
+      "face": 0,
+      "strip_detections": 0,
+      "views": 128,
+      "width_um": 1.5
+    },
+    {
+      "candidate_sha256": "4fc6636a92cd71908f933401b4f25e47378c3cc255fae29205bd852120d55195",
+      "checks": [
+        {
+          "detections": 128,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.07140305128153612,
+          "mesh_checked": true,
+          "side": 4
+        },
+        {
+          "detections": 128,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.018439850952717718,
+          "mesh_checked": true,
+          "side": 8
+        },
+        {
+          "detections": 128,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.006143224377375911,
+          "mesh_checked": true,
+          "side": 16
+        },
+        {
+          "detections": 128,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.0018134662047784578,
+          "mesh_checked": false,
+          "side": 32
+        }
+      ],
+      "decoded_um": 2.0274100182628683,
+      "face": 0,
+      "strip_detections": 128,
+      "views": 128,
+      "width_um": 2
+    },
+    {
+      "candidate_sha256": "f608e15258c4222f9b38340d59d6d9a69060d73d5d33c7e8b5f1595c1cad16ea",
+      "checks": [
+        {
+          "detections": 108,
+          "false_negative": 0,
+          "false_positive": 108,
+          "max_area_error": 0.07677408653597884,
+          "mesh_checked": true,
+          "side": 4
+        },
+        {
+          "detections": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.022741018782295563,
+          "mesh_checked": true,
+          "side": 8
+        },
+        {
+          "detections": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.007151661209988558,
+          "mesh_checked": true,
+          "side": 16
+        },
+        {
+          "detections": 0,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.002582272404612479,
+          "mesh_checked": false,
+          "side": 32
+        }
+      ],
+      "decoded_um": 1.475729577070015,
+      "face": 384,
+      "strip_detections": 0,
+      "views": 128,
+      "width_um": 1.5
+    },
+    {
+      "candidate_sha256": "27780ec421932381a34967c430215597b5b91a9ce714f9cb7098bea2275d30ba",
+      "checks": [
+        {
+          "detections": 128,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.07531238077232089,
+          "mesh_checked": true,
+          "side": 4
+        },
+        {
+          "detections": 128,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.021272854815765657,
+          "mesh_checked": true,
+          "side": 8
+        },
+        {
+          "detections": 128,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.005822196038976157,
+          "mesh_checked": true,
+          "side": 16
+        },
+        {
+          "detections": 128,
+          "false_negative": 0,
+          "false_positive": 0,
+          "max_area_error": 0.002410074047939026,
+          "mesh_checked": false,
+          "side": 32
+        }
+      ],
+      "decoded_um": 1.9813397909437507,
+      "face": 384,
+      "strip_detections": 128,
+      "views": 128,
+      "width_um": 2
+    }
+  ],
+  "schema": "daedalus.seam_area.v1"
+}

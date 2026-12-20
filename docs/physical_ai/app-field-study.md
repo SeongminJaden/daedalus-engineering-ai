@@ -623,3 +623,5 @@ The [constant-spacing control](pai-2-compression.md#constant-projected-scan-spac
 The [width controls](pai-2-compression.md#opening-width-and-missed-views) include zero opening as a negative control. Numerical visibility in these synthetic views is independent of APP qualification.
 
 The [pixel coverage comparison](pai-2-compression.md#finite-pixel-coverage) records the subray budget and foreground threshold explicitly. All images are numerical controls independent of APP execution.
+
+The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks local sampling convergence before interpreting rendered differences. The 32 × 32 grid uses a mathematical model without APP execution.

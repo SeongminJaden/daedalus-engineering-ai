@@ -138,3 +138,5 @@ At the [lower endpoint](embodiment.md#inspection-riser-lower-wall), every model 
 [Nominal half-bin results](embodiment.md#nominal-wall-at-half-bin) complete the matched-model comparison between lower and nominal walls. The displacement reduction remains small relative to the excess at both encoder phases.
 
 [Equal-bias comparisons](embodiment.md#constant-bias-at-zero-phase) show small displacement reductions at the nominal wall while both structural failures persist. Retain the same bias for the nominal half-bin pair.
+
+[Eight paired comparisons](embodiment.md#eight-paired-wall-comparisons) show consistent but small displacement reductions. Keep the upper-wall sweep independent of these findings and preserve the preselected schedule.

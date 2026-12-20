@@ -16936,3 +16936,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Checkpoint seven](embodiment.md#constant-bias-at-zero-phase) retains 14 structural failures. Next complete the nominal wall with the torque-only half-bin pair and compare all eight nominal trials with the corresponding lower-wall outcomes. Refresh the site digest.
 
 [Pixel coverage](pai-2-compression.md#finite-pixel-coverage) differed in 218 views at 1.5 µm between 4 × 4 and 8 × 8 subray grids. Next test convergence at 1.5 and 2 µm against an analytical projected strip area or a bounded higher-density reference, preserving the original threshold. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Complete nominal wall and analytical pixel coverage — 2026-12-21 KST
+
+[Checkpoint eight](embodiment.md#eight-paired-wall-comparisons) records 16 structural failures. Next run the registered 5.98 mm matched zero-phase pair. Preserve the lower-to-nominal summary, compare upper against nominal under identical conditions and refresh the site digest.
+
+[Analytical coverage](pai-2-compression.md#analytical-strip-coverage) identified 218 coarse integration false positives at 1.5 µm. Next use the strip reference to choose a compact diagnostic set that includes threshold-adjacent hits, misses and zero controls, retaining source hashes and view coordinates. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
