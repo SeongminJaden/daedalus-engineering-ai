@@ -1892,3 +1892,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_station_matched` 
 | 02 | Half bin | +1.531 | −91.472 |
 
 The largest increase is 82.755 µm at station 01 with zero offset. At station 02 with zero offset, both perturbations reduce terminal error. A comparison of the two endpoints alone misses this interior maximum. All 12 development trajectories meet the support and dwell criteria. The observed reductions do not justify biasing a sensor. Compare controller schedules at fixed readings to isolate the effect of adaptation.
+
+### Payload estimate adoption and structural feasibility
+
+Run `python -m projects.manipulator.embodiment_fixture_section_adoption` for the [schedule comparison](embodiment-fixture-section-adoption-v1.json). At station 01, hold the wall at 5.90 mm, the velocity offset at zero and effective support stiffness at 1,805,602.5 N·m/rad. Apply the estimated payload in one controller update or spread the change over four updates. Within each pair the estimated masses match exactly. The four-update summaries omit the pre-update state and torque hashes, so equality of those histories remains unverified.
+
+| Wall reading | Updates | Transfer RMS error (mm) | Peak displacement (µm) | Peak bending stress (kPa) | Dwell confirmed (s) |
+|---|---:|---:|---:|---:|---:|
+| 5.90 mm | 1 | 8.27881 | 1.011080 | 61.526 | 2.27083 |
+| 5.90 mm | 4 | 8.47585 | 0.995407 | 60.508 | 2.27083 |
+| 5.92 mm | 1 | 8.26491 | 1.008084 | 61.414 | 2.81250 |
+| 5.92 mm | 4 | 8.46094 | 0.992453 | 60.401 | 2.81250 |
+
+Immediate adoption reduces transfer RMS error by about 0.197 mm and 0.196 mm, respectively. Both immediate runs exceed the modeled 1 µm allowance, while both ramps remain within it. Dwell confirmation time stays constant within each pair. The comparison uses a rigid trajectory and a separate sampled structural model. It cannot establish a hardware failure or the best ramp duration.

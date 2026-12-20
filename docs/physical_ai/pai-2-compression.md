@@ -12718,3 +12718,16 @@ Run `python -m scripts.workcell_jacket_landmarks` for the [two-landmark comparis
 | 2.26 | Intersection | 773,120 | 0 | 46,080 | 0 |
 
 The midpoint can exclude the true translation even when both landmarks meet their error bounds. Retaining the interval admits the true association throughout this grid. The matcher abstains when several maps remain. This control assumes known landmark identities and a rigid translation. Counts describe synthetic patterns, not measured camera reliability.
+
+### A biased registration landmark
+
+Run `python -m scripts.workcell_jacket_consensus` for the [three-reference control](workcell-jacket-consensus-v1.json). Add a midpoint to the 80 mm reference span and bias the first landmark in scan B. Each sign gives the same counts over 64 endpoint patterns. A rejection means no common translation exists. A miss means the accepted interval excludes the injected 0.10 mm translation.
+
+| Absolute bias (mm) | Two references, rejects / misses | Three references, rejects / misses |
+|---|---:|---:|
+| 0 | 0 / 0 | 0 / 0 |
+| 0.10 | 20 / 28 | 29 / 19 |
+| 0.20 | 60 / 4 | 63 / 1 |
+| 0.25 | 64 / 0 | 64 / 0 |
+
+At 0.10 mm bias, a third reference detects nine additional conflicts but still leaves 19 misleading intervals. Under the assumption of at most one biased landmark, keep the union of all pairwise intersections. The two unbiased landmarks retain the true translation in every sampled case. Disconnected intervals must stay separate because the intervening translations can lack support. This experiment scores registration before strand association.

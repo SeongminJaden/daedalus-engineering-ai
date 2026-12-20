@@ -1,0 +1,77 @@
+{
+  "schema": "daedalus.jacket_consensus.v1",
+  "source_sha256": "728514655973983c427d0bd8bacf68651a693f6dc4a59c8596e6d8bf08c45193",
+  "shift_mm": 0.1,
+  "landmark_error_mm": 0.03,
+  "landmarks_mm": [
+    0,
+    40,
+    80
+  ],
+  "cases": [
+    {
+      "offset_mm": 0.0,
+      "patterns": 64,
+      "pair_rejected": 0,
+      "pair_missed_truth": 0,
+      "three_rejected": 0,
+      "three_missed_truth": 0,
+      "consensus_missed_truth": 0
+    },
+    {
+      "offset_mm": -0.1,
+      "patterns": 64,
+      "pair_rejected": 20,
+      "pair_missed_truth": 28,
+      "three_rejected": 29,
+      "three_missed_truth": 19,
+      "consensus_missed_truth": 0
+    },
+    {
+      "offset_mm": 0.1,
+      "patterns": 64,
+      "pair_rejected": 20,
+      "pair_missed_truth": 28,
+      "three_rejected": 29,
+      "three_missed_truth": 19,
+      "consensus_missed_truth": 0
+    },
+    {
+      "offset_mm": -0.2,
+      "patterns": 64,
+      "pair_rejected": 60,
+      "pair_missed_truth": 4,
+      "three_rejected": 63,
+      "three_missed_truth": 1,
+      "consensus_missed_truth": 0
+    },
+    {
+      "offset_mm": 0.2,
+      "patterns": 64,
+      "pair_rejected": 60,
+      "pair_missed_truth": 4,
+      "three_rejected": 63,
+      "three_missed_truth": 1,
+      "consensus_missed_truth": 0
+    },
+    {
+      "offset_mm": -0.25,
+      "patterns": 64,
+      "pair_rejected": 64,
+      "pair_missed_truth": 0,
+      "three_rejected": 64,
+      "three_missed_truth": 0,
+      "consensus_missed_truth": 0
+    },
+    {
+      "offset_mm": 0.25,
+      "patterns": 64,
+      "pair_rejected": 64,
+      "pair_missed_truth": 0,
+      "three_rejected": 64,
+      "three_missed_truth": 0,
+      "consensus_missed_truth": 0
+    }
+  ],
+  "scope": "Endpoint errors in six observations. Only the first reference in scan B is biased. Misses count nonempty estimates excluding the true shift, before cable association."
+}

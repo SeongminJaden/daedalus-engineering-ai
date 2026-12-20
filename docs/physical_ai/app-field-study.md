@@ -405,3 +405,5 @@ The [ordered alignment control](pai-2-compression.md#ordered-maps-and-nominal-ca
 For the [translation control](pai-2-compression.md#relative-scan-translation), estimate the registration bound using independent fixture landmarks. Keep an empty candidate set distinct from several valid maps. Check the calibration and the center error bound before attributing either outcome to compression.
 
 For [landmark registration](pai-2-compression.md#registration-from-independent-landmarks), record both landmark positions in each view. If the translation intervals do not intersect, flag the calibration model before matching cables. The synthetic 0.03 mm error bound requires independent verification for each imaging setup.
+
+For the [biased landmark control](pai-2-compression.md#a-biased-registration-landmark), keep individual landmark shifts and all supported translation intervals. When allowing a single faulty reference, report whether the surviving intervals imply different strand assignments. A nonempty fit alone does not establish correct alignment.

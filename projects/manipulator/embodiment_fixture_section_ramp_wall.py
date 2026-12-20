@@ -7,7 +7,7 @@ STRESS_SHA="b2fc2ec8a161c37c3ae0933d3a42f9c28a6b47152f2059aa22f1906c90d08175"
 NOMINAL=(80,100,6)
 
 
-def measure(wall, *, matched_controller=False, controller_wall_mm=None, velocity_phase=.5, support=SUPPORT, task_id=None):
+def measure(wall, *, matched_controller=False, controller_wall_mm=None, velocity_phase=.5, support=SUPPORT, task_id=None, adoption_updates=4):
     dims=(*NOMINAL[:2],wall)
     peaks={}
     def capture(state,link,moment,static,coef):
@@ -23,7 +23,7 @@ def measure(wall, *, matched_controller=False, controller_wall_mm=None, velocity
     if controller_wall_mm is not None:
         controller_dims = (*NOMINAL[:2],controller_wall_mm)
     task_args={} if task_id is None else {"task_id":task_id}
-    outcome=run_case(4,dims=dims,controller_dims=controller_dims,observe=capture,velocity_phase=velocity_phase,**task_args)
+    outcome=run_case(adoption_updates,dims=dims,controller_dims=controller_dims,observe=capture,velocity_phase=velocity_phase,**task_args)
     return dict(plant_section_mm=dims,peaks=peaks,outcome=outcome)
 
 

@@ -1006,3 +1006,5 @@ The [station transfer](embodiment-fixture-section-station-transfer-v1.json) adds
 The [crossed station study](embodiment-fixture-section-station-cross-v1.json) adds two station 02 development trajectories and reuses six. Pair by station and velocity offset before differencing readings. Keep unconfirmed dwell times missing and exclude incomplete pairs from numerical contrasts while retaining their failure records.
 
 The [matched-reading archive](embodiment-fixture-section-station-matched-v1.json) adds two exact-reading trajectories for station 02 and reuses ten controls. The eight signed differences share four references. Keep each reference and both perturbations together when resampling.
+
+The [adoption comparison](embodiment-fixture-section-adoption-v1.json) adds two immediate-update trajectories and reuses two four-update controls. Preserve both structural failures despite successful dwell. Distinguish matching mass estimates from verified equality of the pre-update state histories.

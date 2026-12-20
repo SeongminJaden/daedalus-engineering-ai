@@ -371,3 +371,5 @@ The [station 01 matrix](embodiment.md#wall-and-encoder-matrix) closes the two-or
 The [reading contrast](embodiment.md#reading-effects-across-stations) reverses the direction of terminal error change between stations at both velocity offsets. Include the worst station error alongside displacement and dwell time when screening controller choices.
 
 [Matched readings](embodiment.md#matched-wall-readings-as-controls) expose a larger terminal error at the center reading than at either endpoint for station 02 at zero velocity offset. Include the center reading in controller comparisons.
+
+[Payload adoption](embodiment.md#payload-estimate-adoption-and-structural-feasibility) changes the structural verdict at fixed wall geometry. At both sampled readings a one-update change improves transfer tracking but exceeds the displacement allowance. Apply the structural constraint before ranking feasible schedules by tracking error.

@@ -16462,3 +16462,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Exact wall controls](embodiment.md#matched-wall-readings-as-controls) show a worst observed increase of 82.755 µm from measurement error. Next compare one-update and four-update mass adoption at station 01 with zero velocity offset and 5.90/5.92 mm controller readings on the same 5.90 mm plant. Reuse the four-update archive. Station 01 summaries omit prefix hashes, so verify the shared mass estimate and report any unverified prefix equality. Keep held-out targets sealed.
 
 [Landmark intervals](pai-2-compression.md#registration-from-independent-landmarks) removed wrong associations at 2.26 mm but left 46,080 ambiguous synthetic patterns. Next inject a single landmark offset and test whether a third reference detects disagreement before association. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Payload adoption and biased references — 2026-12-20 KST
+
+[Immediate adoption](embodiment.md#payload-estimate-adoption-and-structural-feasibility) exceeded 1 µm in both station 01 simulations despite lower transfer RMS error and unchanged dwell confirmation. Next test two updates at the same readings, compare pre-update hashes against the one-update runs and preserve the four-update history limitation.
+
+[Three references](pai-2-compression.md#a-biased-registration-landmark) still admitted 19 misleading intervals in 64 patterns per sign at 0.10 mm bias. Next propagate the union of pairwise intersections through strand matching and count abstentions. Synthetic controls only. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
