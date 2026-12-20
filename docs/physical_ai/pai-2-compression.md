@@ -13040,3 +13040,7 @@ An opaque obstruction can only reduce visible area. The fully obstructed budget 
 [Download the offline package](separator-evidence-v1.zip) and read the [replay guide](separator-evidence.md). The archive includes the original synthetic workcell, the four-cable control, analysis code, file digests and measured decisions. From the extracted directory run `python -m scripts.separator_evidence` with the listed dependencies. Supply `--candidate returned.glb` to compare a local export. The original returned mesh is excluded.
 
 The extracted package reproduced the source controls and, when supplied the archived WEB 400 output, matched its blade, camera, obstruction and gap-transfer decisions. The summary distinguishes candidate measurements from archived reference values.
+
+### Candidate registration checks
+
+The [portable replay](separator-evidence.md#registration-check) checks GLB node identity, metre scale and world-space landmarks before scoring. The archived WEB 400 export's maximum component difference was 0.120 mm against a 0.20 mm screening limit. A 0.30 mm Z translation, a thousandfold scaling, an axis rotation and missing or duplicate cable names all stopped the replay. The screen can reject a genuine geometry change. Preserve that case for inspection and do not infer submillimetre alignment from a pass alone.

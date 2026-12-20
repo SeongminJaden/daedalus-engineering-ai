@@ -465,3 +465,5 @@ Run `python -m scripts.jacket_separator_occlusion --candidate docs/physical_ai/j
 For the [gap transfer control](pai-2-compression.md#transferring-an-obstruction-allowance-across-gaps), run `python -m scripts.jacket_separator_transfer --candidate docs/physical_ai/jacket-separator-001.glb`. Neither view should flag the uncompressed subset, even at the 4 px² obstruction budget. Keep the source-only threshold unchanged for a future registered desktop export.
 
 The [offline separator package](separator-evidence-v1.zip) combines the source fixtures and registered export checks. Run the [source control](separator-evidence.md) before evaluating any desktop output. Keep the optimizer build and settings with the candidate digest. No APP result is included.
+
+The [updated replay package](separator-evidence-v1.zip) reports world-coordinate registration errors per cable. Keep failed frame checks with the original GLB digest. Inspect scale, node identity and section geometry before attempting a comparison.

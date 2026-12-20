@@ -1068,3 +1068,5 @@ The [completed two-station comparison](embodiment-fixture-section-wall-four-high
 ### Design benchmark v1
 
 The [benchmark JSON](embodiment-design-benchmark-v1.json) contains 48 records grouped into twelve matched conditions, four design inputs and eight cap scenarios. Pair on station, signed reading error and encoder origin. Keep the four design records together. Each record carries a stable identifier and source digest. The scenarios retain ties, rejection reasons and infeasible baselines. Compare excess worst RMS only where both alternatives qualify. No held-out evaluation, physical measurements or WEB observations enter this release.
+
+The [query examples](embodiment-design-query-v1.json) reference the v1 benchmark digest. These are decision records over the same 48 development cases. Headroom is expressed in kilograms, N·m/rad or metres according to the corresponding limit.

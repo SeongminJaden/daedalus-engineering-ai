@@ -2203,3 +2203,15 @@ At 0.79 kg, increasing the ceiling from 2.05 to 2.07 MN·m/rad permits a schedul
 Run `python -m projects.manipulator.embodiment_design_benchmark` to rebuild the [versioned benchmark](embodiment-design-benchmark-v1.json). Each design faces the same twelve station, reading-error and encoder-origin combinations. Compare joint selection with four alternatives that fix either a wall thickness or an update count. Each alternative optimizes its remaining choice under the same caps. Each wall and schedule retains its previously sized support.
 
 Joint selection finds a feasible design in six of eight scenarios. At 0.81 kg and 2.05 MN·m/rad, fixing either the 5.90 mm wall or four updates increases worst transfer RMS by 59.984 µm. At 0.79 kg under the same stiffness ceiling, that combination is the only feasible design. Two lower stiffness ceilings leave the lighter mass budget infeasible. The benchmark scores the same development conditions used for selection.
+
+### Querying design limits
+
+Run a constrained search over the four benchmark designs.
+
+```sh
+python -m projects.manipulator.embodiment_design_query --mass-cap-kg .81 --stiffness-cap-nm-rad 2050000 --tracking-cap-m .00842
+```
+
+Each supplied limit is inclusive. Omitted limits are unrestricted. The query ranks qualifying designs by worst transfer position RMS across twelve development conditions. For each candidate it reports signed headroom, binding limits, violations and the conditions responsible for the worst RMS.
+
+Only the 6.10 mm three-update design qualifies in this example. Its worst RMS is 8.415869 mm, leaving 4.131 µm below the requested 8.420 mm limit. Tightening the limit to 8.410 mm excludes all four candidates. This result applies to the frozen design set. Use `--reference-scenarios` alone to reproduce the [eight original decisions and two tracking examples](embodiment-design-query-v1.json).

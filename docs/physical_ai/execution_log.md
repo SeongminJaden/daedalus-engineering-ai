@@ -16642,3 +16642,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Benchmark v1](dataset.md#design-benchmark-v1) packages 48 development records and eight scenarios. Next implement a reusable design query over the frozen benchmark for arbitrary mass, stiffness and tracking limits. Return qualifying designs, active constraints and explicit infeasibility. Preserve the eight reference decisions.
 
 [Portable separator evidence](pai-2-compression.md#portable-separator-evidence) passed extracted source and archived-export replays. Next verify candidate frame and units before scoring and add controlled misregistration and missing-name regressions. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Constrained design query and registration checks — 2026-12-20 KST
+
+[Design query](embodiment.md#querying-design-limits) reproduces all eight benchmark decisions and rejects all four designs at 0.81 kg, 2.05 MN·m/rad and 8.410 mm RMS. Next expose the query on the research site with explicit units, candidate margins and an infeasible state. Check the interface against the Python reference cases.
+
+[Candidate registration](pai-2-compression.md#candidate-registration-checks) blocks misregistered or mislabeled controls. The extracted package reproduced the archived export decisions. Next add an offline diagnostic that separates a common coordinate offset from local jacket displacement without correcting either automatically. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

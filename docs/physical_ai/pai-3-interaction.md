@@ -431,3 +431,5 @@ The [four-update thin-wall replay](embodiment.md#four-update-thin-wall-replay) c
 [Two-station selection](embodiment.md#design-selection-across-two-stations) now covers both walls and both control schedules. At 0.79 kg and 2.05 MN·m/rad the four-update thin wall qualifies after the high-reading replay.
 
 The [paired design benchmark](embodiment.md#paired-design-benchmark) tests whether joint selection improves tracking or restores feasibility under caps. It compares four fixed-input baselines using the same development conditions.
+
+The [design query](embodiment.md#querying-design-limits) adds a tracking ceiling to the mass and stiffness limits. The output preserves rejected candidates so a user can identify which constraint prevents selection.

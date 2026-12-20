@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/"docs/physical_ai"
-MODULES = """separator_evidence isolate_jacket_separator bound_workcell_cable_distance
+MODULES = """separator_evidence separator_frame isolate_jacket_separator bound_workcell_cable_distance
 workcell_stereo workcell_stereo_patch workcell_stereo_grid workcell_jacket_angle
 workcell_jacket_redesign workcell_jacket_witness workcell_jacket_blades workcell_jacket_span
 workcell_jacket_pitch jacket_separator_camera jacket_separator_polygon jacket_separator_fusion
@@ -59,6 +59,7 @@ def summarize(blades,pose,obstruction,transfer):
 
 
 def replay(candidate=None):
+    from scripts.separator_frame import check_frame
     from scripts import workcell_jacket_redesign, jacket_separator_fusion, jacket_separator_occlusion, jacket_separator_transfer
     def load(name):
         return json.loads((DATA/f"{name}-v1.json").read_bytes())
@@ -66,7 +67,9 @@ def replay(candidate=None):
                                          "jacket-separator-occlusion","jacket-separator-transfer")]
     expected = summarize(*reference)
     path = DATA/"jacket-separator-001.glb" if candidate is None else candidate
-    digest = sha256(path.read_bytes()).hexdigest()
+    blob = path.read_bytes()
+    digest = sha256(blob).hexdigest()
+    frame = check_frame(blob)
     modules = (workcell_jacket_redesign,jacket_separator_fusion,jacket_separator_occlusion,jacket_separator_transfer)
     reports = [m.study(path) for m in modules]
     actual = summarize(*reports)
@@ -80,7 +83,7 @@ def replay(candidate=None):
         raise ValueError("Archived decision mismatch")
     return dict(schema="daedalus.separator_evidence.v1",candidate_sha256=digest,
                 input_kind="source_control" if candidate is None else "archived_export" if archived else "local",
-                measured=actual,archived_web_400=expected)
+                frame=frame,measured=actual,archived_web_400=expected)
 
 
 if __name__=="__main__":

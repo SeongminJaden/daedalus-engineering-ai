@@ -32,3 +32,9 @@ The output distinguishes the source control, a digest-matched archived export an
 Camera counts follow nominal Z positions 51.5 and 91.5 mm. Each view combines 13 camera translations with 240 pixel phases. The two gaps use different area thresholds. An alert means the projected opening fell below its limit. The source itself can trigger alerts when obstructed. Counts are deterministic projections, not independent trials.
 
 The blade check uses ±0.1° rotation, a −50 to 0 µm shift range, ±1 mm axial motion, ±10 µm lateral error, ±2 µm local center error and ±4 µm full-width error. An unresolved result means the enclosure and contact witnesses did not settle feasibility. Projected clearance does not predict assembly force or hardware success.
+
+## Registration check
+
+The combined replay requires a self-contained binary GLB and one node for each required cable. Before scoring, it checks the 1.15 m axial span within 1 mm. It compares both axial endpoints and the Y and Z midpoints of section bounds at X = 100, 350, 508.01, 720 and 1,050 mm against the reduced source. Each coordinate must agree within 0.20 mm. The archived export's largest difference is 0.120 mm.
+
+These limits are screening choices for this fixture. A rejected input can reflect a real geometry change as well as a scale or frame error. Preserve the rejection and inspect the input before comparing decisions. Passing this coarse screen does not establish micrometre registration accuracy.

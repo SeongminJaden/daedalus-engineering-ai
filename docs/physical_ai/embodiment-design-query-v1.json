@@ -1,0 +1,985 @@
+{
+  "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+  "reference_scenarios": [
+    {
+      "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+      "candidates": [
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2066431.6129744481,
+            "worst_transfer_rms_m": 0.008410848086725419
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.010493143692307583,
+            "nominal_stiffness_nm_rad": -56431.61297444813
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2046779.896817553,
+            "worst_transfer_rms_m": 0.008475853028615725
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.010493143692307583,
+            "nominal_stiffness_nm_rad": -36779.89681755309
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2025388.403348541,
+            "worst_transfer_rms_m": 0.008415869020470467
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": -0.014014216307692395,
+            "nominal_stiffness_nm_rad": -15388.403348540887
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "forearm_mass_kg",
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2006662.0081889902,
+            "worst_transfer_rms_m": 0.008481249415352941
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": -0.014014216307692395,
+            "nominal_stiffness_nm_rad": 3337.9918110098224
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "forearm_mass_kg"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        }
+      ],
+      "limits": {
+        "forearm_mass_kg": 0.79,
+        "nominal_stiffness_nm_rad": 2010000.0,
+        "worst_transfer_rms_m": null
+      },
+      "qualifying_designs": [],
+      "schema": "daedalus.embodiment_design_query.v1",
+      "scope": "Every supplied cap is inclusive. Signed headroom uses the units of its constraint. Binding constraints equal their caps; violated constraints exceed them. Tracking is the worst transfer position RMS over twelve synthetic development conditions.",
+      "selected": [],
+      "split": "development",
+      "status": "infeasible_among_four_designs"
+    },
+    {
+      "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+      "candidates": [
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2066431.6129744481,
+            "worst_transfer_rms_m": 0.008410848086725419
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.010493143692307583,
+            "nominal_stiffness_nm_rad": -36431.61297444813
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2046779.896817553,
+            "worst_transfer_rms_m": 0.008475853028615725
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.010493143692307583,
+            "nominal_stiffness_nm_rad": -16779.89681755309
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2025388.403348541,
+            "worst_transfer_rms_m": 0.008415869020470467
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": -0.014014216307692395,
+            "nominal_stiffness_nm_rad": 4611.596651459113
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "forearm_mass_kg"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2006662.0081889902,
+            "worst_transfer_rms_m": 0.008481249415352941
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": -0.014014216307692395,
+            "nominal_stiffness_nm_rad": 23337.991811009822
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "forearm_mass_kg"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        }
+      ],
+      "limits": {
+        "forearm_mass_kg": 0.79,
+        "nominal_stiffness_nm_rad": 2030000.0,
+        "worst_transfer_rms_m": null
+      },
+      "qualifying_designs": [],
+      "schema": "daedalus.embodiment_design_query.v1",
+      "scope": "Every supplied cap is inclusive. Signed headroom uses the units of its constraint. Binding constraints equal their caps; violated constraints exceed them. Tracking is the worst transfer position RMS over twelve synthetic development conditions.",
+      "selected": [],
+      "split": "development",
+      "status": "infeasible_among_four_designs"
+    },
+    {
+      "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+      "candidates": [
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2066431.6129744481,
+            "worst_transfer_rms_m": 0.008410848086725419
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.010493143692307583,
+            "nominal_stiffness_nm_rad": -16431.61297444813
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2046779.896817553,
+            "worst_transfer_rms_m": 0.008475853028615725
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.010493143692307583,
+            "nominal_stiffness_nm_rad": 3220.10318244691
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2025388.403348541,
+            "worst_transfer_rms_m": 0.008415869020470467
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": -0.014014216307692395,
+            "nominal_stiffness_nm_rad": 24611.596651459113
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "forearm_mass_kg"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2006662.0081889902,
+            "worst_transfer_rms_m": 0.008481249415352941
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": -0.014014216307692395,
+            "nominal_stiffness_nm_rad": 43337.99181100982
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "forearm_mass_kg"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        }
+      ],
+      "limits": {
+        "forearm_mass_kg": 0.79,
+        "nominal_stiffness_nm_rad": 2050000.0,
+        "worst_transfer_rms_m": null
+      },
+      "qualifying_designs": [
+        "wall-5.90mm-updates-4"
+      ],
+      "schema": "daedalus.embodiment_design_query.v1",
+      "scope": "Every supplied cap is inclusive. Signed headroom uses the units of its constraint. Binding constraints equal their caps; violated constraints exceed them. Tracking is the worst transfer position RMS over twelve synthetic development conditions.",
+      "selected": [
+        "wall-5.90mm-updates-4"
+      ],
+      "split": "development",
+      "status": "feasible"
+    },
+    {
+      "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+      "candidates": [
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2066431.6129744481,
+            "worst_transfer_rms_m": 0.008410848086725419
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.010493143692307583,
+            "nominal_stiffness_nm_rad": 3568.3870255518705
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2046779.896817553,
+            "worst_transfer_rms_m": 0.008475853028615725
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.010493143692307583,
+            "nominal_stiffness_nm_rad": 23220.10318244691
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2025388.403348541,
+            "worst_transfer_rms_m": 0.008415869020470467
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": -0.014014216307692395,
+            "nominal_stiffness_nm_rad": 44611.59665145911
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "forearm_mass_kg"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2006662.0081889902,
+            "worst_transfer_rms_m": 0.008481249415352941
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": -0.014014216307692395,
+            "nominal_stiffness_nm_rad": 63337.99181100982
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "forearm_mass_kg"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        }
+      ],
+      "limits": {
+        "forearm_mass_kg": 0.79,
+        "nominal_stiffness_nm_rad": 2070000.0,
+        "worst_transfer_rms_m": null
+      },
+      "qualifying_designs": [
+        "wall-5.90mm-updates-3",
+        "wall-5.90mm-updates-4"
+      ],
+      "schema": "daedalus.embodiment_design_query.v1",
+      "scope": "Every supplied cap is inclusive. Signed headroom uses the units of its constraint. Binding constraints equal their caps; violated constraints exceed them. Tracking is the worst transfer position RMS over twelve synthetic development conditions.",
+      "selected": [
+        "wall-5.90mm-updates-3"
+      ],
+      "split": "development",
+      "status": "feasible"
+    },
+    {
+      "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+      "candidates": [
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2066431.6129744481,
+            "worst_transfer_rms_m": 0.008410848086725419
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": -56431.61297444813
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2046779.896817553,
+            "worst_transfer_rms_m": 0.008475853028615725
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": -36779.89681755309
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2025388.403348541,
+            "worst_transfer_rms_m": 0.008415869020470467
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": -15388.403348540887
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2006662.0081889902,
+            "worst_transfer_rms_m": 0.008481249415352941
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": 3337.9918110098224
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        }
+      ],
+      "limits": {
+        "forearm_mass_kg": 0.81,
+        "nominal_stiffness_nm_rad": 2010000.0,
+        "worst_transfer_rms_m": null
+      },
+      "qualifying_designs": [
+        "wall-6.10mm-updates-4"
+      ],
+      "schema": "daedalus.embodiment_design_query.v1",
+      "scope": "Every supplied cap is inclusive. Signed headroom uses the units of its constraint. Binding constraints equal their caps; violated constraints exceed them. Tracking is the worst transfer position RMS over twelve synthetic development conditions.",
+      "selected": [
+        "wall-6.10mm-updates-4"
+      ],
+      "split": "development",
+      "status": "feasible"
+    },
+    {
+      "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+      "candidates": [
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2066431.6129744481,
+            "worst_transfer_rms_m": 0.008410848086725419
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": -36431.61297444813
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2046779.896817553,
+            "worst_transfer_rms_m": 0.008475853028615725
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": -16779.89681755309
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2025388.403348541,
+            "worst_transfer_rms_m": 0.008415869020470467
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": 4611.596651459113
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2006662.0081889902,
+            "worst_transfer_rms_m": 0.008481249415352941
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": 23337.991811009822
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        }
+      ],
+      "limits": {
+        "forearm_mass_kg": 0.81,
+        "nominal_stiffness_nm_rad": 2030000.0,
+        "worst_transfer_rms_m": null
+      },
+      "qualifying_designs": [
+        "wall-6.10mm-updates-3",
+        "wall-6.10mm-updates-4"
+      ],
+      "schema": "daedalus.embodiment_design_query.v1",
+      "scope": "Every supplied cap is inclusive. Signed headroom uses the units of its constraint. Binding constraints equal their caps; violated constraints exceed them. Tracking is the worst transfer position RMS over twelve synthetic development conditions.",
+      "selected": [
+        "wall-6.10mm-updates-3"
+      ],
+      "split": "development",
+      "status": "feasible"
+    },
+    {
+      "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+      "candidates": [
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2066431.6129744481,
+            "worst_transfer_rms_m": 0.008410848086725419
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": -16431.61297444813
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2046779.896817553,
+            "worst_transfer_rms_m": 0.008475853028615725
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": 3220.10318244691
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2025388.403348541,
+            "worst_transfer_rms_m": 0.008415869020470467
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": 24611.596651459113
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2006662.0081889902,
+            "worst_transfer_rms_m": 0.008481249415352941
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": 43337.99181100982
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        }
+      ],
+      "limits": {
+        "forearm_mass_kg": 0.81,
+        "nominal_stiffness_nm_rad": 2050000.0,
+        "worst_transfer_rms_m": null
+      },
+      "qualifying_designs": [
+        "wall-6.10mm-updates-3",
+        "wall-5.90mm-updates-4",
+        "wall-6.10mm-updates-4"
+      ],
+      "schema": "daedalus.embodiment_design_query.v1",
+      "scope": "Every supplied cap is inclusive. Signed headroom uses the units of its constraint. Binding constraints equal their caps; violated constraints exceed them. Tracking is the worst transfer position RMS over twelve synthetic development conditions.",
+      "selected": [
+        "wall-6.10mm-updates-3"
+      ],
+      "split": "development",
+      "status": "feasible"
+    },
+    {
+      "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+      "candidates": [
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2066431.6129744481,
+            "worst_transfer_rms_m": 0.008410848086725419
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": 3568.3870255518705
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2046779.896817553,
+            "worst_transfer_rms_m": 0.008475853028615725
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": 23220.10318244691
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2025388.403348541,
+            "worst_transfer_rms_m": 0.008415869020470467
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": 44611.59665145911
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2006662.0081889902,
+            "worst_transfer_rms_m": 0.008481249415352941
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": 63337.99181100982
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        }
+      ],
+      "limits": {
+        "forearm_mass_kg": 0.81,
+        "nominal_stiffness_nm_rad": 2070000.0,
+        "worst_transfer_rms_m": null
+      },
+      "qualifying_designs": [
+        "wall-5.90mm-updates-3",
+        "wall-6.10mm-updates-3",
+        "wall-5.90mm-updates-4",
+        "wall-6.10mm-updates-4"
+      ],
+      "schema": "daedalus.embodiment_design_query.v1",
+      "scope": "Every supplied cap is inclusive. Signed headroom uses the units of its constraint. Binding constraints equal their caps; violated constraints exceed them. Tracking is the worst transfer position RMS over twelve synthetic development conditions.",
+      "selected": [
+        "wall-5.90mm-updates-3"
+      ],
+      "split": "development",
+      "status": "feasible"
+    }
+  ],
+  "schema": "daedalus.embodiment_design_query_examples.v1",
+  "tracking_examples": [
+    {
+      "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+      "candidates": [
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2066431.6129744481,
+            "worst_transfer_rms_m": 0.008410848086725419
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": -16431.61297444813,
+            "worst_transfer_rms_m": 9.151913274581605e-06
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2046779.896817553,
+            "worst_transfer_rms_m": 0.008475853028615725
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": 3220.10318244691,
+            "worst_transfer_rms_m": -5.585302861572418e-05
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "worst_transfer_rms_m"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2025388.403348541,
+            "worst_transfer_rms_m": 0.008415869020470467
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": 24611.596651459113,
+            "worst_transfer_rms_m": 4.130979529533632e-06
+          },
+          "qualifies": true,
+          "violated_constraints": [],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2006662.0081889902,
+            "worst_transfer_rms_m": 0.008481249415352941
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": 43337.99181100982,
+            "worst_transfer_rms_m": -6.124941535294061e-05
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "worst_transfer_rms_m"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        }
+      ],
+      "limits": {
+        "forearm_mass_kg": 0.81,
+        "nominal_stiffness_nm_rad": 2050000,
+        "worst_transfer_rms_m": 0.00842
+      },
+      "qualifying_designs": [
+        "wall-6.10mm-updates-3"
+      ],
+      "schema": "daedalus.embodiment_design_query.v1",
+      "scope": "Every supplied cap is inclusive. Signed headroom uses the units of its constraint. Binding constraints equal their caps; violated constraints exceed them. Tracking is the worst transfer position RMS over twelve synthetic development conditions.",
+      "selected": [
+        "wall-6.10mm-updates-3"
+      ],
+      "split": "development",
+      "status": "feasible"
+    },
+    {
+      "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+      "candidates": [
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2066431.6129744481,
+            "worst_transfer_rms_m": 0.008410848086725419
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": -16431.61297444813,
+            "worst_transfer_rms_m": -8.480867254179875e-07
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "nominal_stiffness_nm_rad",
+            "worst_transfer_rms_m"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.7795068563076925,
+            "nominal_stiffness_nm_rad": 2046779.896817553,
+            "worst_transfer_rms_m": 0.008475853028615725
+          },
+          "binding_constraints": [],
+          "design_id": "wall-5.90mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.0304931436923076,
+            "nominal_stiffness_nm_rad": 3220.10318244691,
+            "worst_transfer_rms_m": -6.585302861572377e-05
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "worst_transfer_rms_m"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error-+0um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2025388.403348541,
+            "worst_transfer_rms_m": 0.008415869020470467
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-3",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": 24611.596651459113,
+            "worst_transfer_rms_m": -5.8690204704659604e-06
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "worst_transfer_rms_m"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        },
+        {
+          "actual": {
+            "forearm_mass_kg": 0.8040142163076924,
+            "nominal_stiffness_nm_rad": 2006662.0081889902,
+            "worst_transfer_rms_m": 0.008481249415352941
+          },
+          "binding_constraints": [],
+          "design_id": "wall-6.10mm-updates-4",
+          "headroom": {
+            "forearm_mass_kg": 0.005985783692307622,
+            "nominal_stiffness_nm_rad": 43337.99181100982,
+            "worst_transfer_rms_m": -7.12494153529402e-05
+          },
+          "qualifies": false,
+          "violated_constraints": [
+            "worst_transfer_rms_m"
+          ],
+          "worst_tracking_conditions": [
+            "panel_rows-01/wall-error--20um/phase-0"
+          ]
+        }
+      ],
+      "limits": {
+        "forearm_mass_kg": 0.81,
+        "nominal_stiffness_nm_rad": 2050000,
+        "worst_transfer_rms_m": 0.00841
+      },
+      "qualifying_designs": [],
+      "schema": "daedalus.embodiment_design_query.v1",
+      "scope": "Every supplied cap is inclusive. Signed headroom uses the units of its constraint. Binding constraints equal their caps; violated constraints exceed them. Tracking is the worst transfer position RMS over twelve synthetic development conditions.",
+      "selected": [],
+      "split": "development",
+      "status": "infeasible_among_four_designs"
+    }
+  ]
+}
