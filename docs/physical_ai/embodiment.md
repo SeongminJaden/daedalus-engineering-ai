@@ -2538,3 +2538,22 @@ Run `python -m projects.manipulator.embodiment_wall_profile_schedule_midpoint` f
 | Torque only, half bin | 8.283128 | −0.436 | 43,410 | 0.987708 |
 
 Both simulations passed. Tracking, stiffness margin, displacement and mass fell within their respective endpoint ranges. The modeled forearm weighed 0.786872 kg. Linear interpolation overstated the matched tracking headroom by 0.531 µm, leaving 2.531 µm in the simulation. The three sampled thicknesses do not certify the entire interval.
+
+### Retimed schedule coverage
+
+The [evidence table](embodiment-wall-profile-evidence-v1.json) records 24 combinations of two development stations, three wall thicknesses, two geometry assignments and two velocity quantizer phases. All 12 simulated cases passed. The other 12 have no measurements. The [site view](https://SeongminJaden.github.io/daedalus-engineering-ai/#schedule-coverage) links each measured row to its trajectory archive.
+
+| Physical wall | Station 01 tested | Station 02 tested |
+|---|---:|---:|
+| 5.94 mm | 4 of 4 | 4 of 4 |
+| 5.96 mm | 2 of 4 | 0 of 4 |
+| 5.98 mm | 2 of 4 | 0 of 4 |
+
+At 5.94 mm on station 01, two selection replays evaluated the proposed schedule before two follow-up runs. The remaining eight measured conditions transferred the schedule to a second station or a different wall. The table contains no held-out or hardware trials.
+
+```sh
+python -m projects.manipulator.embodiment_wall_profile_evidence \
+  --station panel_rows-02 --wall-mm 5.96 --assignment torque_only --velocity-phase 0.5
+```
+
+This query returns `unknown`. Omitting all four arguments rebuilds the complete record. Out-of-grid queries are rejected.

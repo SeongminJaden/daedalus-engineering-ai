@@ -13368,3 +13368,11 @@ Run `python -m scripts.workcell_ring_proxy RETURNED_400.glb` for the [paired col
 Each column uses 900 seat-offset pairs per diameter, a 10 µm upper diameter allowance and a 25 µm radial reserve. The 60,796-byte proxy changed 426 decisions relative to the visual export and matched the source on all 3,600 comparisons. At 19.20 mm, eleven offsets on `bushing-1-7` still missed the reserve.
 
 The maximum vertex discrepancy was 0.0611 µm or less. With identical face indices, corresponding points on a triangle have the same barycentric weights, so their separation cannot exceed the largest vertex discrepancy. Orthogonal projection preserves this bound. The measured radial margins differed by at most 0.0338 µm. No sampled stock decision fell inside the corresponding uncertainty band. This argument assumes the same pin axis on both surfaces and does not cover changes to visual guidance or simulator collision preprocessing.
+
+### Lateral collision proxy tolerance
+
+Run `python -m scripts.workcell_proxy_translation RETURNED_400.glb` for the [translation witness](workcell-proxy-translation-v1.json). Hold the visual guidance and pin axis fixed. For the 19.10 mm stock at 19.11 mm maximum diameter, the minimum surplus beyond the 25 µm reserve is 35.7153 µm over 900 sampled directions and seats.
+
+Translating a proxy horizontally by distance d moves its projection by at most d. The distance from the pin axis to the nearest projected triangle therefore decreases by at most d. Every translation of Euclidean length at most 35.71 µm preserves the reserve in this calculation. This is a bound on total shift, not an allowance on each axis.
+
+At `bushing-1-7` with probe offset (+100, +200) µm, translate the proxy toward the axis along the recorded XZ direction. A 35.72 µm shift misses the reserve by 0.0031 µm. Replaying the explicit mesh translation and moving the pivot oppositely agree within 0.000001 µm. The failure concerns the specified reserve. The pin still has positive clearance. The calculation excludes rotation, deformation and errors in the direction estimate beyond the sampled grid.

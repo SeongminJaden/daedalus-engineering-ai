@@ -10,3 +10,9 @@
 #design-query article dl {display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;font-size:.88rem}
 #design-query article dd {margin:0;text-align:right;font-variant-numeric:tabular-nums}
 #query-status {font-weight:600;color:var(--lime)}
+#schedule-coverage{margin-top:3rem}
+.schedule-table{overflow-x:auto;margin-bottom:1rem}
+.schedule-table table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.schedule-table th,.schedule-table td{padding:.7rem 1rem .7rem 0;text-align:left;border-top:1px solid var(--line);font-size:.94rem}
+.schedule-table thead,.schedule-table td[colspan]{color:var(--muted)}
+.schedule-table td:nth-child(n+3),.schedule-table th:nth-child(n+3){text-align:right}

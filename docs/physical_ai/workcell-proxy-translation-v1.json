@@ -1,0 +1,26 @@
+{
+  "schema": "daedalus.proxy_translation.v1",
+  "reference_sha256": "646f091594267795b546d7923c73573baa8231fdb99e153fd893545b0594199f",
+  "layer_sha256": "5703db71e9ae0ffaf0cf7c6415aca9562bb585d14cca00223b80ba761e8a1b97",
+  "nominal_mm": 19.1,
+  "maximum_diameter_mm": 19.110000000000003,
+  "reserve_um": 25.0,
+  "minimum_surplus_um": 35.71526520971027,
+  "safe_norm_um": 35.71,
+  "failing_norm_um": 35.72,
+  "placement": "bushing-1-7",
+  "probe_offset_xz_um": [
+    100,
+    200
+  ],
+  "slope_xz": [
+    0.005894936676171858,
+    0.007476732084666484
+  ],
+  "translation_unit_xz": [
+    -0.615214839829214,
+    -0.7883594997549751
+  ],
+  "surplus_at_safe_um": 0.006883647243682844,
+  "surplus_at_failure_um": -0.0031158995060565076
+}

@@ -17,6 +17,41 @@ def entry_limits(entry, visual_sha256, keys):
     return [[rows[axis, key] for key in keys] for axis in ("source", "visual")]
 
 
+def schedule_view():
+    raw = (ROOT / 'docs/physical_ai/embodiment-wall-profile-evidence-v1.json').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != '6109bb47678c5bf0b98e9ffb6933b40dc7a7a435095074347dac16fca68108f8':
+        raise ValueError("Unexpected schedule evidence")
+    records = json.loads(raw)['records']
+    groups = []
+    roles = {'selection_replay': 'Selection', 'station01_followup': 'Follow-up',
+             'station_transfer': 'Station transfer', 'wall_transfer': 'Wall transfer'}
+    for station in ('01', '02'):
+        for wall in (5.94, 5.96, 5.98):
+            cases = [r for r in records if r['station'] == 'panel_rows-'+station and r['wall_mm'] == wall]
+            tested = sum(r['status'] != 'unknown' for r in cases)
+            rows = []
+            for case in cases:
+                model = 'Matched' if case['assignment'] == 'matched' else 'Torque only'
+                phase = 'half bin' if case['velocity_phase'] else 'zero'
+                label = f'<th scope="row">{model} · {phase}</th>'
+                if case['status'] == 'unknown':
+                    cells = '<td colspan="4">Not simulated</td>'
+                else:
+                    m = case['metrics']
+                    link = 'https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/'+case['source_file']
+                    cells = (f'<td><a class="text-link" href="{link}">{case["status"].title()} · {roles[case["evidence_role"]]}</a></td>'
+                             f'<td>{m["transfer_rms_m"]*1000:.6f}</td><td>{m["effective_margin_nm_rad"]:,.0f}</td>'
+                             f'<td>{m["peak_displacement_m"]*1e6:.6f}</td>')
+                rows.append(f'<tr>{label}{cells}</tr>')
+            title = f'Station {station} · {wall:.2f} mm'
+            groups.append(f'<details><summary>{title} · {tested} of 4 tested</summary>'
+                          f'<div class="schedule-table" tabindex="0"><table aria-label="{title}">'
+                          '<thead><tr><th>Model · phase</th><th>Evidence</th><th>RMS (mm)</th>'
+                          '<th>Margin (N·m/rad)</th><th>Peak (µm)</th></tr></thead>'
+                          f'<tbody>{"".join(rows)}</tbody></table></div></details>')
+    return '\n'.join(groups)
+
+
 def render():
     data = json.loads((ROOT / 'docs/physical_ai/roadmap.json').read_text(encoding='utf-8'))
     rows = []
@@ -40,6 +75,7 @@ def render():
     candidates = [{key: row[key] for key in ('design_id', 'actual', 'worst_tracking_conditions')}
                   for row in json.loads(raw)['reference_scenarios'][0]['candidates']]
     page = (ROOT / 'site/template.html').read_text(encoding='utf-8')
+    page = page.replace('{{SCHEDULE_VIEW}}', schedule_view())
     page = page.replace('{{DESIGN_QUERY}}', json.dumps(candidates, allow_nan=False).replace('<', r'\u003c'))
     ring = (ROOT / 'docs/physical_ai/workcell-ring-grid-v1.json').read_bytes()
     if hashlib.sha256(ring).hexdigest() != 'ca2af33af248cdbff682416961fd3efbea15bc22bcf409b95558f5e9b8eee6bc':

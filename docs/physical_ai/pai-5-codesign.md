@@ -96,3 +96,5 @@ The [two-station comparison](embodiment.md#two-station-schedule-comparison) clos
 The [5.98 mm endpoint](embodiment.md#retimed-schedule-at-the-upper-wall) passed the two previously limiting cases with 0.675 g of forearm mass headroom. The narrow mass allowance and thicker wall constrain further section changes.
 
 The [5.96 mm midpoint](embodiment.md#midpoint-of-the-wall-range) passed both selected conditions. The 0.531 µm tracking residual at matched zero phase matters against only 2.531 µm of simulated headroom.
+
+[Schedule coverage](embodiment.md#retimed-schedule-coverage) is complete at 5.94 mm on both stations. The two thicker walls have partial station 01 coverage and no station 02 runs for the retimed schedule.

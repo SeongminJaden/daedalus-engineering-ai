@@ -16810,3 +16810,9 @@ The [interactive registration study](pai-2-compression.md#registration-across-al
 Both [midpoint runs](embodiment.md#midpoint-of-the-wall-range) passed. Next consolidate the retimed design as a queryable evidence record with exact coverage by station, wall, model assignment and phase. Explicitly return unknown for unsampled combinations and separate the four original selection and validation cells.
 
 The [local proxy](pai-2-compression.md#shared-collision-geometry-under-visual-guidance) matched all 3,600 source stock decisions with export-derived directions. Next test how much independent lateral error in proxy placement can be tolerated before the 19.10 mm decision changes. Check existing budgets first. No new organizer email, uploads or spending. Live reports and APP eligibility remain unverified.
+
+### Queryable schedule evidence and proxy tolerance — 2026-12-20 KST
+
+The [schedule index](embodiment.md#retimed-schedule-coverage) distinguishes 12 passing simulations and 12 unknowns. Next add a separate digest-linked extension for station 02 at 5.98 mm, matched zero and torque-only half phase. Preserve the frozen index as a coverage checkpoint.
+
+The [proxy translation study](pai-2-compression.md#lateral-collision-proxy-tolerance) found a 35.71 µm lower bound on permitted lateral movement and a 35.72 µm failure of the reserve. Next verify whether the common pin decision survives plausible transform rounding in a local scene round trip, checking existing precision studies first. No new organizer email. Live replies and APP eligibility remain unverified. No uploads or spending.
