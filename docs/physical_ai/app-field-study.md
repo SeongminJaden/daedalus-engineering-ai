@@ -635,3 +635,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Foreground validity](pai-2-compression.md#foreground-validity) distinguishes 24 invalid local depth comparisons from negative seam detections.
 
 [World-space transfer](pai-2-compression.md#world-space-reference-transfer) validates local face reordering, subdivision and reference occlusion before service testing.
+
+[Rigid frame transfer](pai-2-compression.md#rigid-frame-transfer) isolates local binary32 coordinate error before attributing camera differences to a service.

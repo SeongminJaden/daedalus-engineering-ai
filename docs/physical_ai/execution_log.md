@@ -16972,3 +16972,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Development compliance](embodiment.md#development-support-compliance) reproduced both midpoint baselines and separated link and support motion. Next extend the pinned development evidence to both matched half-bin midpoint trials. Preserve the initial records and compare governing ticks and minimum stiffness across phase. Keep v12 frozen.
 
 [World-space reference transfer](pai-2-compression.md#world-space-reference-transfer) retained 24 valid comparisons and rejected all 12 occluded controls. Next test known rigid frame changes on the bundle with inverse registration and a missing-transform control, quantifying binary32 error separately. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Matched phase sensitivity and frame precision — 2026-12-21 KST
+
+[Matched midpoint replay](embodiment.md#support-sensitivity-to-encoder-phase) found that station 01 at half-bin phase governs all four development records. Next add the torque-only zero-phase midpoint panels under the registered model bias, compare against matched zero phase and preserve the v2 records. Keep transfer v12 frozen.
+
+[Frame precision](pai-2-compression.md#rigid-frame-transfer) invalidated all 12 local GLB comparisons at the largest offset. Next compare baking transforms into vertices against storing a GLB node transform with local geometry. Verify actual serialized node transforms and decoded world positions. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

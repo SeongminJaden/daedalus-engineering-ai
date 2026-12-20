@@ -13672,3 +13672,17 @@ The [reference transfer archive](workcell-seam-world-reference-v1.json) records 
 A 100 µm square plate placed 50 µm in front of the reference blocked the patch without changing the seam image. All 12 occluded views returned a missing decision, including four with an apparent positive seam signal. This experiment holds world transforms fixed and does not assess registration across coordinate systems.
 
 Run `python -m scripts.seam_world_reference /path/to/new-dir` after exporting the diagnostic bundle. The transformed files are serialized in memory and reloaded before measurement.
+
+### Rigid frame transfer
+
+The [frame archive](workcell-seam-frame-transfer-v1.json) applies a 30° rotation about Y and translates vertices by (d, d, −d) metres. We invert the transform before sampling the original cameras. The binary64 control retained all 36 original peak fractions. Omitting the inverse invalidated all 36 reference checks.
+
+| d (m) | Maximum GLB vertex error (µm) | Reference depth error (µm) | Valid GLB decisions |
+|---:|---:|---:|---:|
+| 0.25 | 0.089 | 0.000 | 12/12 |
+| 8 | 0.734 | 0.298 | 12/12 |
+| 64 | 6.206 | 2.205 | 0/12 |
+
+Every valid classification agreed with the original. Baking the 64 m offsets into binary32 positions moved the reference beyond its ±1 µm depth gate even after inversion. These 12 invalid comparisons provide no evidence about seam closure. The result concerns local serialization at the tested coordinates. It does not establish a universal distance cutoff.
+
+Run `python -m scripts.seam_frame_transfer /path/to/new-dir` on the exported controls.

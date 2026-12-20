@@ -150,3 +150,5 @@ The [upper-wall pair](embodiment.md#upper-wall-at-zero-phase) reduced estimated 
 The [complete riser sweep](embodiment.md#complete-riser-sweep) leaves at least 178.6 nm of excess displacement across the registered conditions. Estimate the rigid-support limit on development loads before allocating further trials to wall thickness or controller adaptation. Treat redesign informed by the completed sweep as exploratory.
 
 [Support decomposition](embodiment.md#development-support-compliance) places the governing development displacement threshold at 1,774,432.94 N·m/rad for the two matched midpoint trials. Evaluate the remaining development conditions before selecting a support rating. Reserve a new fixture lineage for evaluation.
+
+[Half-bin replay](embodiment.md#support-sensitivity-to-encoder-phase) increased the common minimum effective stiffness by 6,038 N·m/rad. Include the second phase when screening support candidates under model bias.

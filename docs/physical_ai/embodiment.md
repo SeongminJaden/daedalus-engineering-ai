@@ -2900,3 +2900,14 @@ The [development replay](embodiment-development-compliance-v1.json) separates li
 All peaks occurred at 0.53125 s. The baseline effective stiffness of 1,827,000 N·m/rad exceeds the governing displacement threshold by 52,567 N·m/rad. Each minimum passes an exact rational check of the sampled inequality and the preceding representable value fails. These bounds address the 1 µm displacement criterion alone. They do not establish the required reserve or predict a new fixture's response.
 
 Run `python -m projects.manipulator.embodiment_development_compliance`. This one-way calculation holds the rigid trajectories fixed. It excludes elastic feedback, hardware observations and riser trials.
+
+### Support sensitivity to encoder phase
+
+The [paired replay](embodiment-development-compliance-v2.json) retains both matched zero-phase histories and adds the two half-bin histories at 5.96 mm. Tick 102 (0.53125 s) governs the displacement bound in all four simulations.
+
+| Panel station | Half-bin peak (µm) | Increase from zero phase (nm) | Half-bin minimum stiffness (N·m/rad) | Increase (N·m/rad) |
+|---|---:|---:|---:|---:|
+| 01 | 0.986813 | 1.737 | 1,780,470.85 | 6,037.91 |
+| 02 | 0.902189 | 1.569 | 1,503,913.00 | 4,700.75 |
+
+The common minimum is set by station 01 at half-bin phase. The effective baseline exceeds it by 46,529.15 N·m/rad. This difference measures headroom against sampled displacement alone. Run `python -m projects.manipulator.embodiment_development_compliance_v2` to rebuild the phase comparison.

@@ -1,0 +1,1157 @@
+{
+  "cases": [
+    {
+      "files": {
+        "face-0-gap-0nm.glb": {
+          "max_error_m": {
+            "inverse64": 3.1401849173675503e-16,
+            "inverse_glb": 8.916715704077068e-08
+          },
+          "sha256": "fd95eb8d3a0dac07466b2e1e46bf8f70a7c15196ba8fadd6a5e380dab97e4610"
+        },
+        "face-0-gap-1500nm.glb": {
+          "max_error_m": {
+            "inverse64": 3.1401849173675503e-16,
+            "inverse_glb": 8.916715704077068e-08
+          },
+          "sha256": "2a90fca80edabf8c1ab5e545f3db449c99af57d57edeb2892655ae56228877ec"
+        },
+        "face-0-gap-2000nm.glb": {
+          "max_error_m": {
+            "inverse64": 3.1401849173675503e-16,
+            "inverse_glb": 8.916715704077068e-08
+          },
+          "sha256": "e3750e5fb10a6615526ea7e73bc95951ddce208fe4a8c3f0c4a1cb0e0de7c122"
+        },
+        "face-384-gap-0nm.glb": {
+          "max_error_m": {
+            "inverse64": 3.1401849173675503e-16,
+            "inverse_glb": 8.916715704077068e-08
+          },
+          "sha256": "484e20fe4ff3e08ee3077fcf658d1214bd4b239a75961458a1d00f9e80911e1e"
+        },
+        "face-384-gap-1500nm.glb": {
+          "max_error_m": {
+            "inverse64": 3.1401849173675503e-16,
+            "inverse_glb": 8.916715704077068e-08
+          },
+          "sha256": "664323db4688f8958af71f2de3aab3fbfa10282d73c47daa3f975a32c9035078"
+        },
+        "face-384-gap-2000nm.glb": {
+          "max_error_m": {
+            "inverse64": 3.1401849173675503e-16,
+            "inverse_glb": 8.916715704077068e-08
+          },
+          "sha256": "58a8859e419a18c0ab558214115fa24b10ece9ff26934f08fe5b8033d6ae025a"
+        }
+      },
+      "max_plane_error_m": 0.0,
+      "results": [
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.20703125,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.20703125,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.27734375,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.27734375,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.203125,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.20703125,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.27734375,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.2734375,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.203125,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.203125,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.2734375,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.26953125,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.19921875,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.19921875,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.26953125,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.265625,
+          "valid": true,
+          "view": "edge-384-view-3"
+        }
+      ],
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ]
+    },
+    {
+      "files": {
+        "face-0-gap-0nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.4043333874306805e-15,
+            "inverse_glb": 7.33999087683123e-07
+          },
+          "sha256": "9eb506a4090f38ae5bc9940ee374e4989d312f340037c9b55c94a564ba6fa50c"
+        },
+        "face-0-gap-1500nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.4043333874306805e-15,
+            "inverse_glb": 7.33999087683123e-07
+          },
+          "sha256": "0894387b08b8c950f43586c00e6a6bafa958a47bf1a80e33b52089a97b8342a0"
+        },
+        "face-0-gap-2000nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.4043333874306805e-15,
+            "inverse_glb": 7.33999087683123e-07
+          },
+          "sha256": "8d70be713283487c77e3a2e647347d2b02c15712574cbb4b32391beda9d07a87"
+        },
+        "face-384-gap-0nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.4043333874306805e-15,
+            "inverse_glb": 7.33999087683123e-07
+          },
+          "sha256": "8fc14d9f9217cb14f4788374c9d734e70f0468634fe6ea36f664915f1d468c39"
+        },
+        "face-384-gap-1500nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.4043333874306805e-15,
+            "inverse_glb": 7.33999087683123e-07
+          },
+          "sha256": "b6d69eab0a5d20efbc2af768edffad3e394e0a64ab2178e048ad497a3133dace"
+        },
+        "face-384-gap-2000nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.4043333874306805e-15,
+            "inverse_glb": 7.33999087683123e-07
+          },
+          "sha256": "43472f9825ea75414b92800f6822ed7402a0bc3bcf0c0ae453c358011cfb64e9"
+        }
+      },
+      "max_plane_error_m": 2.980232238769531e-07,
+      "results": [
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.20703125,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.1484375,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.27734375,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.29296875,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.203125,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.14453125,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.27734375,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.28515625,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.203125,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.16015625,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.2734375,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.28515625,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.19921875,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.16015625,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.26953125,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.28125,
+          "valid": true,
+          "view": "edge-384-view-3"
+        }
+      ],
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ]
+    },
+    {
+      "files": {
+        "face-0-gap-0nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.009814824368606e-14,
+            "inverse_glb": 6.205703332398227e-06
+          },
+          "sha256": "8500b5680d79d388d7d3866c57c3e6e25a87913f42234eda64a747d73b1a84ac"
+        },
+        "face-0-gap-1500nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.009814824368606e-14,
+            "inverse_glb": 6.205703332398227e-06
+          },
+          "sha256": "d53105ea33c460d36e5071d9ccc93bc168c940a44e6490414b585ef2b57ae372"
+        },
+        "face-0-gap-2000nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.009814824368606e-14,
+            "inverse_glb": 6.205703332398227e-06
+          },
+          "sha256": "d53105ea33c460d36e5071d9ccc93bc168c940a44e6490414b585ef2b57ae372"
+        },
+        "face-384-gap-0nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.009814824368606e-14,
+            "inverse_glb": 6.205703332398227e-06
+          },
+          "sha256": "d3655b07d96d1f01bc8a732047a1913b900cb83aca14b20b69d35908c7e38537"
+        },
+        "face-384-gap-1500nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.009814824368606e-14,
+            "inverse_glb": 6.205703332398227e-06
+          },
+          "sha256": "d3655b07d96d1f01bc8a732047a1913b900cb83aca14b20b69d35908c7e38537"
+        },
+        "face-384-gap-2000nm.glb": {
+          "max_error_m": {
+            "inverse64": 1.009814824368606e-14,
+            "inverse_glb": 6.205703332398227e-06
+          },
+          "sha256": "d3655b07d96d1f01bc8a732047a1913b900cb83aca14b20b69d35908c7e38537"
+        }
+      },
+      "max_plane_error_m": 2.205371856689453e-06,
+      "results": [
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.20703125,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.27734375,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.203125,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.27734375,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.203125,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.2734375,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse64",
+          "peak": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse64",
+          "peak": 0.19921875,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "missing_inverse",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse64",
+          "peak": 0.26953125,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "inverse_glb",
+          "peak": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        }
+      ],
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ]
+    }
+  ],
+  "rotation": [
+    [
+      0.8660254037844387,
+      0.0,
+      0.49999999999999994
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      -0.49999999999999994,
+      0.0,
+      0.8660254037844387
+    ]
+  ],
+  "schema": "daedalus.seam_frame_transfer.v1",
+  "world_sha256": "310adcded7cdf05ed45432c6cae496df61bbb22db448913a972da1ea97f1c298"
+}

@@ -56,9 +56,9 @@ def response(samples, stiffness, limit):
                 lower_binding_tick=lower_tick, upper_binding_tick=upper_tick, boundary_replay=replay)
 
 
-def case(filename):
-    source = ref.frozen(filename, SOURCES[filename])
-    expected, = (r["trial"] for r in source["cases"] if r["assignment"]=="matched" and r["velocity_phase"]==0)
+def case(filename, *, source_sha=None, phase=0.):
+    source = ref.frozen(filename, source_sha or SOURCES[filename])
+    expected, = (r["trial"] for r in source["cases"] if r["assignment"]=="matched" and r["velocity_phase"]==phase)
     if source["split"] != "development" or source["task_id"] not in ("panel_rows-01", "panel_rows-02"):
         raise ValueError("Expected frozen development task")
     limits = source.get("limits",source)
@@ -70,7 +70,7 @@ def case(filename):
             raise ValueError("Noncontiguous trace")
         samples.append((state["tick"],beam.copy(),coef.copy()))
     run = run_case(len(source["fractions"]), task_id=source["task_id"], dims=dims, controller_dims=dims,
-                   velocity_phase=0., adoption_fractions=source["fractions"], observe=capture)
+                   velocity_phase=phase, adoption_fractions=source["fractions"], observe=capture)
     if (run["run"]!=expected["run"] or run["task_sha256"]!=source["task_sha256"] or
         run["prefix_sha256"]!=expected["prefix_sha256"] or run["sample_count"]!=len(samples) or len(samples)!=768):
         raise ValueError("Frozen trajectory replay differs")

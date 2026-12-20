@@ -1178,3 +1178,5 @@ The [fourth transfer checkpoint](embodiment-transfer-closed-loop-v4.json) comple
 The [complete register](embodiment.md#complete-riser-sweep) has 24 unique executed conditions, all structural failures. Count each terminal record once. Earlier checkpoints contain overlapping prefixes. Keep the two stations in one lineage and reserve fresh targets for independent evaluation of any redesign.
 
 [Development support compliance](embodiment.md#development-support-compliance) is a derived analysis of two existing panel histories. Reuse their task hashes and count zero additional independent episodes. Preserve signed component vectors, binding ticks and infeasible intervals.
+
+[Phase sensitivity](embodiment.md#support-sensitivity-to-encoder-phase) pairs two encoder origins by station and task digest. Its four development histories include the original two zero-phase records. Count each source trajectory once.
