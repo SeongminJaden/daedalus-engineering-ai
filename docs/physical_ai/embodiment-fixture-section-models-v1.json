@@ -1,0 +1,312 @@
+{
+  "cases": [
+    {
+      "predictor_section_mm": [
+        50,
+        70,
+        4
+      ],
+      "result": {
+        "at_2s": null,
+        "at_4s": null,
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": false,
+          "first_confirmed_s": null,
+          "first_entry_s": null,
+          "first_qualifying_interval_start_s": null,
+          "last_sample_finishes_dwell": false,
+          "longest_observed_residence_s": 0.0,
+          "observed_exits_after_confirmation_s": []
+        },
+        "first_violation": {
+          "joints": [
+            {
+              "limit_rad": 3.14,
+              "name": "j6_tool_roll",
+              "side": "upper",
+              "signed_excess_rad": 0.018289700395625275,
+              "value_rad": 3.1582897003956254
+            }
+          ],
+          "plant_tick": 97,
+          "previous_q_rad": [
+            0.34536811955227603,
+            -1.3387642044460288,
+            1.8793083424514516,
+            -1.9833034664800888,
+            -0.3560911276773046,
+            3.1334314831920222
+          ],
+          "previous_time_s": 0.5,
+          "q_rad": [
+            0.34332493033767847,
+            -1.337626253730346,
+            1.8775788121509802,
+            -2.0021882305334913,
+            -0.360660111324993,
+            3.1582897003956254
+          ],
+          "time_s": 0.5052083333333333
+        },
+        "fit": null,
+        "hold_fit": null,
+        "joint_names": [
+          "j1_base_yaw",
+          "j2_shoulder",
+          "j3_elbow",
+          "j4_wrist_roll",
+          "j5_wrist_pitch",
+          "j6_tool_roll"
+        ],
+        "last_scored_time_s": 0.5,
+        "observations": 25,
+        "peak_requested_nm": [
+          0.4482261346242612,
+          4.908675717118234,
+          4.1213525787272305,
+          0.5539393345805873,
+          1.1453821567003866,
+          0.11327738423336664
+        ],
+        "rigid_command_tracking_rms_m": 0.01997939158741517,
+        "status": "sampled_joint_travel_violation",
+        "transfer_orientation_rms_rad": 0.6951485246120507,
+        "transfer_position_rms_m": 0.019977853001728697,
+        "updates": 49,
+        "width_height_wall_mm": [
+          80,
+          100,
+          6
+        ]
+      },
+      "torque_section_mm": [
+        50,
+        70,
+        4
+      ]
+    },
+    {
+      "predictor_section_mm": [
+        80,
+        100,
+        6
+      ],
+      "result": {
+        "at_2s": null,
+        "at_4s": null,
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": false,
+          "first_confirmed_s": null,
+          "first_entry_s": null,
+          "first_qualifying_interval_start_s": null,
+          "last_sample_finishes_dwell": false,
+          "longest_observed_residence_s": 0.0,
+          "observed_exits_after_confirmation_s": []
+        },
+        "first_violation": null,
+        "fit": null,
+        "hold_fit": null,
+        "joint_names": [
+          "j1_base_yaw",
+          "j2_shoulder",
+          "j3_elbow",
+          "j4_wrist_roll",
+          "j5_wrist_pitch",
+          "j6_tool_roll"
+        ],
+        "last_scored_time_s": 0.5,
+        "observations": 25,
+        "peak_requested_nm": [
+          0.36164948805140285,
+          4.655714633508698,
+          3.7433763645539,
+          0.5489880644848916,
+          1.1492932736169437,
+          0.09260749211386142
+        ],
+        "rigid_command_tracking_rms_m": 0.02076898670451144,
+        "status": "completed",
+        "transfer_orientation_rms_rad": 0.5057530057964066,
+        "transfer_position_rms_m": 0.020767425461662253,
+        "updates": 49,
+        "width_height_wall_mm": [
+          80,
+          100,
+          6
+        ]
+      },
+      "torque_section_mm": [
+        50,
+        70,
+        4
+      ]
+    },
+    {
+      "predictor_section_mm": [
+        50,
+        70,
+        4
+      ],
+      "result": {
+        "at_2s": null,
+        "at_4s": null,
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": false,
+          "first_confirmed_s": null,
+          "first_entry_s": null,
+          "first_qualifying_interval_start_s": null,
+          "last_sample_finishes_dwell": false,
+          "longest_observed_residence_s": 0.0,
+          "observed_exits_after_confirmation_s": []
+        },
+        "first_violation": null,
+        "fit": null,
+        "hold_fit": null,
+        "joint_names": [
+          "j1_base_yaw",
+          "j2_shoulder",
+          "j3_elbow",
+          "j4_wrist_roll",
+          "j5_wrist_pitch",
+          "j6_tool_roll"
+        ],
+        "last_scored_time_s": 0.5,
+        "observations": 25,
+        "peak_requested_nm": [
+          0.02480032334336295,
+          4.39341672605181,
+          2.533850489159234,
+          0.3778045098276681,
+          1.2369753860094241,
+          0.02555429556907226
+        ],
+        "rigid_command_tracking_rms_m": 0.011599780471136053,
+        "status": "completed",
+        "transfer_orientation_rms_rad": 0.08420152329600258,
+        "transfer_position_rms_m": 0.011598047251001917,
+        "updates": 49,
+        "width_height_wall_mm": [
+          80,
+          100,
+          6
+        ]
+      },
+      "torque_section_mm": [
+        80,
+        100,
+        6
+      ]
+    },
+    {
+      "predictor_section_mm": [
+        80,
+        100,
+        6
+      ],
+      "result": {
+        "at_2s": null,
+        "at_4s": null,
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "criterion": {
+          "ever_qualified": false,
+          "first_confirmed_s": null,
+          "first_entry_s": null,
+          "first_qualifying_interval_start_s": null,
+          "last_sample_finishes_dwell": false,
+          "longest_observed_residence_s": 0.0,
+          "observed_exits_after_confirmation_s": []
+        },
+        "first_violation": null,
+        "fit": null,
+        "hold_fit": null,
+        "joint_names": [
+          "j1_base_yaw",
+          "j2_shoulder",
+          "j3_elbow",
+          "j4_wrist_roll",
+          "j5_wrist_pitch",
+          "j6_tool_roll"
+        ],
+        "last_scored_time_s": 0.5,
+        "observations": 25,
+        "peak_requested_nm": [
+          0.02450315543780829,
+          4.437192934500187,
+          2.414414132196529,
+          0.358510158055229,
+          1.2599259275359338,
+          0.013626977912301157
+        ],
+        "rigid_command_tracking_rms_m": 0.010781598837341224,
+        "status": "completed",
+        "transfer_orientation_rms_rad": 0.07587509414049617,
+        "transfer_position_rms_m": 0.01077988104131373,
+        "updates": 49,
+        "width_height_wall_mm": [
+          80,
+          100,
+          6
+        ]
+      },
+      "torque_section_mm": [
+        80,
+        100,
+        6
+      ]
+    }
+  ],
+  "command_and_estimator_section_mm": [
+    50,
+    70,
+    4
+  ],
+  "controller_payload_kg": 0.5,
+  "plant_payload_kg": 0.55,
+  "plant_section_mm": [
+    80,
+    100,
+    6
+  ],
+  "position_rms_contrasts_m": {
+    "both_minus_reference": -0.009197971960414967,
+    "interaction": -0.0016077386696217427,
+    "predictor_only_minus_reference": 0.0007895724599335553,
+    "torque_only_minus_reference": -0.00837980575072678
+  },
+  "reference_control_verified": true,
+  "schema": "daedalus.fixture_section_models.v1",
+  "scope": "Same heavy rigid plant, reference spline, delayed observation schedule and gains. Geometry changes independently in predictor and inverse-dynamics feedback. 25 common scores to 0.5 s; travel assessed through update 49 or first detected violation. No full-transfer conclusion.",
+  "source_sha256": "294de2c2148037aa1ae6c44df5128b8b037d1142a535cb733a4bddf83de09e38",
+  "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+}

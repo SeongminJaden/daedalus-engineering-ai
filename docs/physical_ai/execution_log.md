@@ -16300,3 +16300,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [The matched interval](embodiment.md#matched-tracking-interval) locates the heavy plant failure at tool roll, +0.018290 rad at tick 97. Next vary the predictor and requested-torque dynamics models independently on that plant while keeping the same reference commands and observation delay.
 
 [Visual edge estimates](pai-2-compression.md#edge-and-corner-yaw) restore clearance on the 14 selected job 400 replays. Next evaluate the same weights across all four trays and both continuous translation paths without filtering by failure. No new organizer email. Live access and APP eligibility remain unverified. No uploads or spending.
+
+### Controller model separation and unfiltered tray sweep — 2026-12-20 KST
+
+[Updating both models](embodiment.md#predictor-and-torque-models) reduces heavy-plant position RMS to 10.780 mm and avoids the initial travel violation. Next run the full transfer and hold with both geometry changes, keeping the original estimator and recording its payload bias.
+
+[All four trays](pai-2-compression.md#full-tray-sweep) clear under edge-only registration through 10 µm translation at 5 µm endpoint error. Next test loss of one edge and compare the two single-edge bounds with the paired estimate. No new organizer email. Live reports and APP eligibility remain unverified. No spending or uploads.

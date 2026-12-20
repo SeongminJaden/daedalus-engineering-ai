@@ -24,18 +24,11 @@ def edge_reference(edges, radius):
     return np.array([[c,s],[-s,c]]),half
 
 
-def study(visual, *, candidate=False):
-    raw = (ROOT/"complex-workcell-001.glb").read_bytes()
-    report = witnesses(visual,candidate=candidate)
-    records = report["records"]
-    trials = replay(raw,visual,[r for w in records for r in controls(w)],candidate)
-    active = [i for i in range(len(records)) if classify(trials[4*i:4*i+4])["combined_only"]]
-    selected = [records[i] for i in active]
+def sweep(raw,visual,selected,candidate):
     sides = [select(raw,visual,selector=observe,opposite=side) for side in (False,True)]
     edges = {g:[s[g] for s in sides] for g in sides[0]}
-    cases = []
-    separation = {}
     for weight in (0.,.25,.5,.75,1.):
+        separation = {}
         def rotation(group,corner):
             ref,_ = edge_reference(edges[group],0.)
             relative = corner.T@ref
@@ -55,6 +48,18 @@ def study(visual, *, candidate=False):
             return 2*radius/np.sin(half)
 
         rows = evaluate(raw,visual,selected,candidate,rotation_override=rotation,span_override=equivalent_span)
+        yield weight,rows,separation
+
+
+def study(visual, *, candidate=False):
+    raw = (ROOT/"complex-workcell-001.glb").read_bytes()
+    report = witnesses(visual,candidate=candidate)
+    records = report["records"]
+    trials = replay(raw,visual,[r for w in records for r in controls(w)],candidate)
+    active = [i for i in range(len(records)) if classify(trials[4*i:4*i+4])["combined_only"]]
+    selected = [records[i] for i in active]
+    cases = []
+    for weight,rows,separation in sweep(raw,visual,selected,candidate):
         cases.append(dict(edge_weight=weight,records=[
             dict(witness_index=i,tray=records[i]["tray"],minimum_um=[min(x["margins_um"]) for x in row])
             for i,row in zip(active,rows,strict=True)]))

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from scripts.workcell_command_bound import projection, registration, select
+from scripts.workcell_command_bound import ORIGIN, envelope, projection, registration, select
 from scripts.workcell_tray_ablation import ROOT, TARGETS, classify, controls, replay, witnesses
 
 
@@ -45,7 +45,14 @@ def evaluate(raw, visual, records, candidate, *, rotation_override=None, span_ov
     results = []
     for w in records:
         lever,span,slack = trays[w["tray"]]
-        shift = frame.normals@w["translation_um"]
+        if "chord_limit_um" in w:
+            if "translation_um" in w:
+                raise ValueError("Specify one translation model")
+            axes = (frame.axes-ORIGIN)*1e6
+            radial = axes[np.linalg.norm(axes,axis=1).argmax()]
+            shift = envelope(radial,frame.normals,w["chord_limit_um"])
+        else:
+            shift = frame.normals@w["translation_um"]
         rows = []
         for radius in (0.,1.,2.,5.):
             effective = span if span_override is None else span_override(w["tray"],span,radius)

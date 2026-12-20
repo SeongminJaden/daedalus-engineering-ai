@@ -1593,3 +1593,16 @@ The reference completes 384 updates and finishes with 0.144 mm position error. T
 Run `python -m projects.manipulator.embodiment_fixture_section_prefix` for the [paired joint states and tracking errors](embodiment-fixture-section-prefix-v1.json). Across the same 25 position samples from 0 to 0.5 s, RMS error was 10.772 mm for the reference section and 19.978 mm for the heavier section. Neither run reached torque saturation.
 
 At 0.500000 s, the heavy plant's tool-roll joint was at 3.133431 rad. The next plant sample at 0.505208 s recorded 3.158290 rad against a 3.140000 rad upper bound. The signed excess was +0.018290 rad. The 192 Hz samples bracket the crossing. They do not determine its exact time.
+
+### Predictor and torque models
+
+Run `python -m projects.manipulator.embodiment_fixture_section_models` for the [paired model changes](embodiment-fixture-section-models-v1.json). Keep the 80 × 100 × 6 mm plant, spline, gains, payload assumptions and measurement delay fixed. Change the forearm geometry used by the state predictor and torque calculation independently.
+
+| Predictor | Torque model | Position RMS through 0.5 s | Travel through update 49 |
+| --- | --- | ---: | --- |
+| Reference | Reference | 19.978 mm | Tool-roll limit exceeded |
+| Heavy | Reference | 20.767 mm | Within limits |
+| Reference | Heavy | 11.598 mm | Within limits |
+| Heavy | Heavy | 10.780 mm | Within limits |
+
+Updating the predictor alone increased RMS error by 0.790 mm. With the heavy torque model, updating the predictor reduced it by 0.818 mm. All runs used the same 25 scoring times and ended before payload estimation. No torque clipped. A full transfer and hold remain necessary to evaluate terminal performance.

@@ -19,11 +19,13 @@ def terms(arm,q,v,mass,com):
             ref.inverse_dynamics(arm,q,v,np.zeros(arm.dof),ref.DENSITY)+gravity+bias)
 
 
-def trial(dims, *, prefix_updates=None):
+def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False):
     task_id,role,_=CELL
     spec=ref.load_spec((ref.ROOT/"embodiment-task-family-v1.json").read_bytes())
     model,task,design=ref.inputs(role,task_id)
     plant=section_arm(model,dims)
+    predictor_model=plant if predictor_uses_plant else model
+    torque_model=plant if torque_uses_plant else model
     ctrl=spec["controller"]
     com=ctrl["known_payload_center_tool_m"]
     nominal_mass=ctrl["nominal_payload_kg"]
@@ -70,10 +72,10 @@ def trial(dims, *, prefix_updates=None):
         goal,gv,ga=((spline(i*dt,nu=o) for o in range(3)) if i<transfer else
                     (spline(duration),np.zeros_like(q),np.zeros_like(q)))
         def nominal(p,vel):
-            return terms(model,p,vel,nominal_mass,com)
+            return terms(predictor_model,p,vel,nominal_mass,com)
         sq,sv=sensed if last is None else ref.predict(*sensed,last,dt,nominal)
         sensed=q.copy(),v.copy()
-        m,b=nominal(sq,sv)
+        m,b=terms(torque_model,sq,sv,nominal_mass,com)
         request=m@(ga+ctrl["gain_kp"]*(goal-sq)+ctrl["gain_kd"]*(gv-sv))+b
         last=np.clip(request,-limits,limits)
         peak=np.maximum(peak,np.abs(request))

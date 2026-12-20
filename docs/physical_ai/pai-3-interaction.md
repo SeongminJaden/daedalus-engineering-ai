@@ -317,3 +317,5 @@ The [prescribed torque comparison](embodiment.md#section-torque-comparison) prov
 In the [controller transfer test](embodiment.md#controller-transfer-across-sections) the heavier plant exits on joint travel before payload fitting. Keep that failure distinct from output clipping and structural feasibility.
 
 The [matched tracking interval](embodiment.md#matched-tracking-interval) isolates the tool-roll limit before the payload estimate. Use the same 25 scoring times when testing controller model changes.
+
+Compare [predictor and torque models](embodiment.md#predictor-and-torque-models) using both Cartesian tracking and joint travel. The predictor-only change avoids the sampled violation while increasing position error.

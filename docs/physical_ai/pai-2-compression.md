@@ -12409,3 +12409,9 @@ At 5 µm per corner, removing one quarter of the offset leaves the worst tray 1 
 Run `python -m scripts.workcell_edge_blend WEB_400.glb` for the [edge weight sweep](workcell-edge-blend-v1.json). Blend the visual four-corner rotation with the circular mean of two opposite visual edges. Apply the same weights to their angular uncertainty bounds. The fit retains nominal CAD associations and an independent tray datum. No source marker observations enter the yaw estimate.
 
 At 5 µm endpoint error, equal weights retain clearance on every target in the 14 selected replays. The smallest margin is 2.546 µm. Using the edges alone raises that minimum to 8.955 µm. These translations were selected from known failures, so the comparison does not establish performance on independent scenes.
+
+### Full tray sweep
+
+Run `python -m scripts.workcell_blend_paths WEB_400.glb` for [all twenty targets](workcell-blend-paths-v1.json). Each row bounds both continuous reference chord directions without filtering for earlier failures. With 5 µm endpoint disks and 5 µm translation, corner-only registration clears 12 targets. Equal weighting clears all 20 with a 2.546 µm minimum. Edge-only registration leaves 8.948 µm.
+
+At 10 µm translation, equal weighting clears 14 targets. Edge weights of 0.75 and 1 clear all 20, with minima of 0.806 and 3.949 µm respectively. At 15 µm, edge-only coverage falls to 12 for both source and export. The sweep reuses the same scene and cannot establish generalization to new assets.

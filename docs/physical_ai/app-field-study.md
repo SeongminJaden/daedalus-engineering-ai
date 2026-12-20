@@ -349,3 +349,5 @@ Run `python -m scripts.workcell_corner_bound docs/physical_ai/complex-workcell-0
 Run `python -m scripts.workcell_corner_yaw docs/physical_ai/complex-workcell-001.glb --candidate` to check that the identity control has zero angular bias. Report any source-informed correction separately from an independently measured calibration.
 
 Run `python -m scripts.workcell_edge_blend docs/physical_ai/complex-workcell-001.glb --candidate` for a local identity check. An empty list of eligible failures is expected. Retain the same edge weights for independent exports.
+
+Run `python -m scripts.workcell_blend_paths docs/physical_ai/complex-workcell-001.glb --candidate` for the local full-tray control. The 100 rows per geometry should agree exactly for identical inputs. Compare margin distributions as well as target counts.
