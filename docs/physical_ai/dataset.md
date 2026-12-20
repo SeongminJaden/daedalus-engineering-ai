@@ -1148,3 +1148,5 @@ The [5.92 mm failure](embodiment-wall-profile-supplement-v1.json) is a single de
 The [transfer protocol](embodiment-wall-profile-transfer-protocol-v1.json) separates declared split from observed use. Its 12 evaluation conditions per target are planned records. Count zero additional episodes until a new target has been registered and evaluated. Preserve both the target digest and protocol digest with future outcomes.
 
 The [inspection riser manifest](embodiment-transfer-fixture-v1.json) records two reserved targets in one synthetic lineage. Group them together in any split. Keep the original assignment count even if a target fails inverse kinematics. Registration creates zero simulation episodes.
+
+The [riser qualification archive](embodiment-transfer-qualification-v1.json) records two paths, 26 solved knots and zero excluded cases. Each path is shared across 12 planned conditions. Count zero dynamic episodes at this step.

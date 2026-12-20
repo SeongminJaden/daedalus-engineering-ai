@@ -120,3 +120,5 @@ The [lower endpoint failure](embodiment.md#lower-endpoint-failure) excludes 5.94
 The [frozen transfer protocol](embodiment.md#frozen-transfer-protocol) retains the tolerance-selected design and controller before new task registration. All four currently registered targets have prior use. Generalization remains unmeasured.
 
 [Inspection riser registration](embodiment.md#inspection-riser-registration) fixes two full-pose targets before qualification. Both stations share a template. Evaluate the frozen design without moving failed targets or changing the acceptance limits.
+
+[Inspection riser kinematics](embodiment.md#inspection-riser-kinematics) qualifies both paths without target changes. Keep subsequent torque and closed-loop results separate from geometric qualification.

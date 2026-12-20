@@ -71,6 +71,11 @@ def test_transfer_section_matches_protocol():
     assert protocol["transfer_execution"]["executed_cases"] == 0
     fixture = ROOT / "docs/physical_ai/embodiment-transfer-fixture-v1.json"
     registration = json.loads(fixture.read_bytes())
-    assert fixture.name in section and "24 cases await evaluation" in section
+    assert fixture.name in section and "24 cases await controller evaluation" in section
     assert registration["assignment"]["total_assigned"] == 24
     assert registration["assignment"]["executed_cases"] == 0
+    qualification = ROOT / "docs/physical_ai/embodiment-transfer-qualification-v1.json"
+    result = json.loads(qualification.read_bytes())
+    assert qualification.name in section and result["kinematically_eligible_cases"] == 24
+    assert result["controller_cases_executed"] == 0
+    assert [task["solved_knots"] for task in result["tasks"]] == [13, 13]

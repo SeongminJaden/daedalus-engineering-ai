@@ -16882,3 +16882,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Two reserved targets](embodiment.md#inspection-riser-registration) define 24 planned conditions in one new lineage. No IK or transfer runs were performed. Next verify the committed manifest and protocol hashes, then qualify both fixed poses and paths under the original kinematic rules. Record exclusions without replacing targets. Keep qualification separate from controller runs.
 
 [Translated pairs](pai-2-compression.md#separate-world-placement-and-local-coordinates) preserved the local perturbations but binary32 world composition reproduced the loss. Next test camera-relative subtraction before composition against a fixed binary64 depth reference. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Riser kinematics and depth comparison — 2026-12-21 KST
+
+[Both paths](embodiment.md#inspection-riser-kinematics) passed kinematic qualification. Next check the frozen command generation and loaded torque screening assumptions against both qualified paths. Preserve all 24 conditions and exclusions before closed-loop execution. Do not alter targets or controller settings.
+
+[Camera-relative arithmetic](pai-2-compression.md#camera-relative-depth-comparison) recovered all 320 reference changes at both origins. Next vary pixel pitch and subpixel phase to test how sensitive detection is to the chosen crop. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

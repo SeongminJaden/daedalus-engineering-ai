@@ -1,0 +1,76 @@
+{
+  "center_xz_m": [
+    0.9509933590888977,
+    -0.6902698576450348
+  ],
+  "pitch_um": 0.25,
+  "reference_changes": 320,
+  "resolution": [
+    128,
+    40
+  ],
+  "results": [
+    {
+      "changed_pixels": 603,
+      "depth_disagreements": [
+        2400,
+        2876
+      ],
+      "missed": 318,
+      "mode": "world32",
+      "origin_m": 64,
+      "pair_sha256": [
+        "d62b5340a6f9ba2c89c0256a0cfed39fdf241b34a6c1a243787db306ea3d34ae",
+        "ad6bef9fcb7e7d5e370b46da2a488c6cff7e72c9ba2485ef63fdd61613be20c2"
+      ],
+      "spurious": 601
+    },
+    {
+      "changed_pixels": 320,
+      "depth_disagreements": [
+        0,
+        0
+      ],
+      "missed": 0,
+      "mode": "relative32",
+      "origin_m": 64,
+      "pair_sha256": [
+        "d62b5340a6f9ba2c89c0256a0cfed39fdf241b34a6c1a243787db306ea3d34ae",
+        "ad6bef9fcb7e7d5e370b46da2a488c6cff7e72c9ba2485ef63fdd61613be20c2"
+      ],
+      "spurious": 0
+    },
+    {
+      "changed_pixels": 0,
+      "depth_disagreements": [
+        0,
+        320
+      ],
+      "missed": 320,
+      "mode": "world32",
+      "origin_m": 4096,
+      "pair_sha256": [
+        "ca44d858923311d511f385bafbb0c0c0095170b858d912e4ea3ac17eddad5224",
+        "ebb53d1059b2705308608db7d8cd897509c7cb028344c3b978011e2b3b7e8428"
+      ],
+      "spurious": 0
+    },
+    {
+      "changed_pixels": 320,
+      "depth_disagreements": [
+        0,
+        0
+      ],
+      "missed": 0,
+      "mode": "relative32",
+      "origin_m": 4096,
+      "pair_sha256": [
+        "ca44d858923311d511f385bafbb0c0c0095170b858d912e4ea3ac17eddad5224",
+        "ebb53d1059b2705308608db7d8cd897509c7cb028344c3b978011e2b3b7e8428"
+      ],
+      "spurious": 0
+    }
+  ],
+  "schema": "daedalus.seam_camera.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

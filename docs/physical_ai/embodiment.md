@@ -2725,3 +2725,14 @@ The [synthetic inspection riser](embodiment-transfer-fixture-v1.json) assigns tw
 | 02 | 360, 145, 5 | 385, 160, 45 | 12 |
 
 Run `python -m projects.manipulator.embodiment_transfer_fixture` to regenerate the manifest. The audit compares task identities, lineages, physical endpoint poses and translated or reversed motion templates against the four earlier full-pose tasks. Both stations belong to one new lineage. Their shared operation limits conclusions about motion diversity. All 24 assignments remain unexecuted at registration. Retain any qualification failure in subsequent reports.
+
+### Inspection riser kinematics
+
+Run `python -m projects.manipulator.embodiment_transfer_qualification` to reproduce the [kinematic screen](embodiment-transfer-qualification-v1.json). Each station retained the registered start and finish poses. The local solver met the position and orientation tolerances at all 13 knots per station. Continuous joint travel, speed and acceleration extrema were checked on each cubic Hermite segment.
+
+| Station | Solved knots | Peak joint speed (rad/s) | Peak joint acceleration (rad/s²) |
+|---|---:|---:|---:|
+| 01 | 13/13 | 0.754120 | 1.573183 |
+| 02 | 13/13 | 0.620120 | 1.313788 |
+
+Both paths passed. All 24 assigned conditions remain eligible for controller evaluation. The two paths establish kinematic feasibility under the model. Torque limits, loaded tracking and structural response remain unassessed for this lineage.

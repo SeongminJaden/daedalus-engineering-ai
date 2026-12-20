@@ -13495,3 +13495,16 @@ Run `python -m scripts.workcell_seam_translation` to reproduce the [translated p
 | 4096 | 2.027, 1.967, 2.027 | 2.027, 1.967, 2.027 | 0, 0, 0 |
 
 The maximum absolute X placement error across either file was 0.030 µm using binary64. Separate placement preserved the input signal at both origins. Adding the translation in binary32 reproduced the earlier distortion and collapse despite distinct input files. Keep the local and composed coordinates separate when locating the stage responsible for a discrepancy.
+
+### Camera-relative depth comparison
+
+Run `python -m scripts.workcell_seam_camera` to reproduce the [synthetic depth comparison](workcell-seam-camera-v1.json). An orthographic camera looks along +Y at the underside of the displaced triangle. A 128 × 40 crop centered on the original edge uses a 0.25 µm ray pitch. The two local binary64 depth maps differ at 320 of 5,120 rays. Count a change when visibility differs or finite first-hit depths differ by more than 1 µm.
+
+| X origin (m) | X coordinate calculation | Missed changes | Spurious changes |
+|---:|---|---:|---:|
+| 64 | Add world translation first | 318 | 601 |
+| 64 | Subtract camera position first | 0 | 0 |
+| 4096 | Add world translation first | 320 | 0 |
+| 4096 | Subtract camera position first | 0 | 0 |
+
+The first method adds the X translation and subtracts the camera location in binary32. The second subtracts the camera location from the origin in binary64 before adding the relative translation to local vertices in binary32. Projection and intersection arithmetic remain identical. The 64 m result shows why a count of changed pixels alone is misleading. Only two of the 603 detected changes overlapped the reference. This deliberately magnified edge test measures numerical sensitivity without modeling optical resolution, sensor noise or an actual renderer.
