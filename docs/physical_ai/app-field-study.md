@@ -433,3 +433,5 @@ For [placement uncertainty](pai-2-compression.md#axial-error-and-lateral-adjustm
 For the [discrete command test](pai-2-compression.md#discrete-lateral-commands-for-a-short-separator), record the number of axial bins separately from the number of lateral commands. Check each command against the entire bin footprint and report the smallest side margin before considering physical use.
 
 For [lateral execution error](pai-2-compression.md#lateral-execution-error-at-fixed-command-count), first count bins that admit no shift after applying the error bound. Additional commands cannot recover those bins. Only compare command counts among settings with complete coverage.
+
+For [blade sizing](pai-2-compression.md#blade-sizing-with-a-lateral-error-allowance), retain 2.54 and 2.55 mm widths as fixed-command controls at ±10 µm lateral error. Report whether a width change or a larger command set restores clearance. Keep manufacturing tolerance separate from common lateral motion.

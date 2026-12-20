@@ -16546,3 +16546,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Four-candidate selector](embodiment.md#forearm-and-controller-selection) ranks the lighter wall first at each feasible schedule. Next add a minimum effective stiffness margin constraint at 10% loss and identify the cap combinations where the thicker wall becomes preferable. Preserve the original zero-margin result and missing transfer evidence.
 
 [WEB 400 lateral margins](pai-2-compression.md#lateral-execution-error-at-fixed-command-count) allow ±0.10 µm with 128 bins and ten commands. Next test a practical geometric change by reducing blade width under an explicit ±10 µm execution error and comparing source and export. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Residual stiffness and blade width — 2026-12-20 KST
+
+[Residual stiffness](embodiment.md#selecting-for-residual-stiffness) reverses the baseline ranking when nominal support ratings remain fixed. Next allow support resizing under the same mass, stiffness and margin constraints. Recheck full interval feasibility before claiming any wall advantage. Preserve the fixed-rating comparison.
+
+[WEB 400 blade sizing](pai-2-compression.md#blade-sizing-with-a-lateral-error-allowance) admits a fixed 2.54 mm width under ±10 µm common lateral error. Next test independent blade placement and width errors in addition to shared motion. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

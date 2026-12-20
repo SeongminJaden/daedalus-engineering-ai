@@ -12873,3 +12873,16 @@ Run `python -m scripts.workcell_jacket_margin` for the [optimized commands](work
 | 12 | 0.0074 | 0.1693 |
 
 At 64 bins, a lateral execution error of ±0.01 µm leaves one bin without a valid shift regardless of command count. At 128 bins, ten commands cover ±0.10 µm, while ±0.25 µm leaves two bins empty. The source clears ±1 µm with one command. The search assumes exact bin identification, a rigid 3.5 mm head and 2.60 mm blade width. The small margins describe the numerical geometry and do not demonstrate physical positioning accuracy.
+
+### Blade sizing with a lateral error allowance
+
+Run `python -m scripts.workcell_jacket_width` for the [width comparison](workcell-jacket-width-v1.json). Keep the 3.5 mm head and axial error range of ±1 mm. Reconstruct each permissible center interval from the original blade width. Reserve 10 µm on both sides for a common lateral execution error before maximizing blade width. The limits below allow tangency.
+
+| Axial bins | Available Z commands | Source limiting width (mm) | WEB 400 limiting width (mm) |
+|---:|---:|---:|---:|
+| 1 | 1 | 2.979997 | 2.549626 |
+| 8 | 2 | 2.979997 | 2.565860 |
+| 32 | 4 | 2.979997 | 2.576724 |
+| 128 | 8 | 2.979997 | 2.580014 |
+
+A fixed 2.54 mm blade retains 4.813 µm on the limiting side of the export after the execution allowance. At 2.55 mm, the fixed command fails by 0.187 µm per side. Eight commands and 128 bins admit 2.58 mm blades with only about 7 nm remaining. The calculation assumes exact bin identification and does not include blade manufacturing errors.

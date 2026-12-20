@@ -399,3 +399,5 @@ The [controller and support selector](embodiment.md#selecting-a-controller-and-s
 [Six thicker forearm conditions](embodiment.md#six-thicker-forearm-conditions) preserve both rating checks. The low reading governs worst tracking and support at different encoder offsets, so both offsets matter when ranking designs.
 
 [Forearm and controller selection](embodiment.md#forearm-and-controller-selection) ranks wall thickness and payload adoption jointly under link mass and nominal stiffness limits. The objective ranks only the matched station 01 cases.
+
+[Residual stiffness screening](embodiment.md#selecting-for-residual-stiffness) shifts the preferred wall from 5.90 to 6.10 mm under the illustrated 1 N·m/rad requirement at fixed schedule ratings and a 0.81 kg link mass cap.

@@ -2054,3 +2054,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_selector --m
 | 6.10 | 0.804014 | 4 | 2,006,225 | 8.481249 |
 
 No candidate meets a 0.77 kg cap. At 0.81 kg, the 5.90 mm wall ranks first with four updates under 2.01 MN·m/rad and three under 2.03 MN·m/rad. Increasing the wall adds 24.51 g and slightly increases worst transfer RMS at each schedule. This ranking treats structural feasibility as a pass condition and assigns no additional value to stiffness margin. Station 02 results exist only for the thinner plant and are excluded from the ranking.
+
+### Selecting for residual stiffness
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_margin --mass-cap-kg 0.81 --cap-nm-rad 2010000 2030000 --min-effective-margin-nm-rad 0 1 36500 37000`. The [margin screen](embodiment-fixture-section-wall-margin-v1.json) subtracts the required stiffness in each station 01 case from 90% of the assigned nominal rating. A design must meet the requested minimum across all six cases before ranking by worst transfer RMS.
+
+| Required margin (N·m/rad) | Cap 2.01 MN·m/rad | Cap 2.03 MN·m/rad |
+|---:|---|---|
+| 0 | 5.90 mm, four updates | 5.90 mm, three updates |
+| 1 | 6.10 mm, four updates | 6.10 mm, three updates |
+| 36,500 | No candidate | 6.10 mm, three updates |
+| 37,000 | No candidate | No candidate |
+
+The 5.90 mm designs retain less than 1 N·m/rad because their ratings were rounded up from the sampled minimum. With those ratings fixed, the 6.10 mm designs retain 36,107 and 36,940 N·m/rad for four and three updates respectively. These margin requirements are illustrative. Allowing a different support rating could change the selection. The thicker forearm still lacks station 02 transfer evidence.

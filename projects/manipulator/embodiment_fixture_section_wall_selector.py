@@ -51,7 +51,9 @@ def evidence():
     return designs
 
 
-def choose(designs,mass_cap,stiffness_cap):
+def choose(designs,mass_cap,stiffness_cap,*,minimum_margin_nm_rad=None):
+    if minimum_margin_nm_rad is not None and (not math.isfinite(minimum_margin_nm_rad) or minimum_margin_nm_rad<0):
+        raise ValueError("Minimum effective stiffness margin must be finite and nonnegative")
     if not all(math.isfinite(v) and v>0 for v in (mass_cap,stiffness_cap)):
         raise ValueError("Mass and stiffness caps must be finite and positive")
     rows=[]
@@ -65,7 +67,15 @@ def choose(designs,mass_cap,stiffness_cap):
             reasons.append("nominal_stiffness_exceeds_cap")
         if len(d["station01"])!=6 or d["failed_cases"] or d["worst_transfer_rms_m"] is None:
             reasons.append("failed_or_incomplete_station01")
-        rows.append(dict(actual_wall_mm=d["actual_wall_mm"],updates=d["updates"],mass_headroom_kg=mass,
+        margin_fields={}
+        if minimum_margin_nm_rad is not None:
+            available=d.get("minimum_effective_margin_nm_rad")
+            if available is not None and not math.isfinite(available):
+                available=None
+            if available is None or available<minimum_margin_nm_rad:
+                reasons.append("effective_stiffness_margin_unassessed" if available is None else "insufficient_effective_stiffness_margin")
+            margin_fields["effective_margin_surplus_nm_rad"]=available-minimum_margin_nm_rad if available is not None else None
+        rows.append(dict(**margin_fields,actual_wall_mm=d["actual_wall_mm"],updates=d["updates"],mass_headroom_kg=mass,
                          stiffness_headroom_nm_rad=stiffness,reasons=reasons,eligible=not reasons,
                          worst_transfer_rms_m=d["worst_transfer_rms_m"]))
     eligible=sorted((r for r in rows if r["eligible"]),key=lambda r:r["worst_transfer_rms_m"])

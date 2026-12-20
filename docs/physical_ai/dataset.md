@@ -1034,3 +1034,5 @@ The [thick-wall half-bin comparison](embodiment-fixture-section-design-thick-hal
 The [thicker forearm matrix](embodiment-fixture-section-design-thick-matrix-v1.json) adds two zero-offset perturbations and reuses ten trajectories. These data cover station 01 only. Compare wall thicknesses on shared conditions and keep station 02 coverage separate.
 
 The [wall selector](embodiment-fixture-section-wall-selector-v1.json) joins four sets of six station 01 records using signed error relative to the physical wall and encoder offset. Keep station 02 checks separate. An unassessed design carries no station 02 verdict. No new trajectories enter this screen.
+
+The [margin study](embodiment-fixture-section-wall-margin-v1.json) reuses the matched station 01 evidence. The requested residual stiffness is a decision input. Keep it separate from the measured or simulated load and the assumed 10% loss.
