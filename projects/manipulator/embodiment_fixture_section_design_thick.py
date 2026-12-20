@@ -12,6 +12,28 @@ def simulate(phase):
     return measure(6.10,matched_controller=True,velocity_phase=phase,support=RATINGS[3]*9/10,adoption_updates=3)
 
 
+def compare(phase,result,control,control_support):
+    out=result["outcome"]
+    run=out["run"]
+    struct=out["structure"]
+    if list(result["plant_section_mm"])!=control["dimensions_mm"] or (struct and
+        (struct["mass_kg"]!=control["mass_kg"] or struct["principal_inertias_at_com_kg_m2"]!=control["inertia_kg_m2"])):
+        raise ValueError("Plant geometry or mass properties differ")
+    fit=run["fit"]
+    if fit and fit["mass_kg"]!=control["metrics"]["estimated_mass_kg"]:
+        raise ValueError("Payload estimate differs")
+    complete=run["status"]=="completed" and out["sample_count"]==768
+    rating=None
+    if complete and struct["finite_solution"]:
+        rating=check({"three":(struct["minimum_nm_rad"],struct["maximum_nm_rad"])},RATINGS[3],.10)["three"]
+    return dict(velocity_phase=phase,three_updates=dict(run=run,rating=rating,peaks=result["peaks"],
+                      required_stiffness_nm_rad=struct["minimum_nm_rad"] if complete else None,
+                      prefix_sha256=out["prefix_sha256"],sample_count=out["sample_count"]),
+                      four_updates=control["metrics"],four_update_rating=check({"four":control["stiffness_interval_nm_rad"]},
+                      RATINGS[4],.10)["four"],archived_four_peak_support_nm_rad=control_support,
+                      estimated_mass_verified=bool(fit),prefix_equality_verified=False)
+
+
 def study():
     selector=ref.frozen("embodiment-fixture-section-design-selector-v1.json",SELECTOR_SHA)
     matrix=ref.frozen("embodiment-fixture-section-origin-matrix-v1.json",SOURCE)
@@ -23,25 +45,7 @@ def study():
         for phase,result in zip((0.,.5),pool.map(simulate,(0.,.5)),strict=True):
             key="half" if phase else "zero"
             control=old[key]
-            out=result["outcome"]
-            run=out["run"]
-            struct=out["structure"]
-            if list(result["plant_section_mm"])!=control["dimensions_mm"] or (struct and
-                (struct["mass_kg"]!=control["mass_kg"] or struct["principal_inertias_at_com_kg_m2"]!=control["inertia_kg_m2"])):
-                raise ValueError("Plant geometry or mass properties differ")
-            fit=run["fit"]
-            if fit and fit["mass_kg"]!=control["metrics"]["estimated_mass_kg"]:
-                raise ValueError("Payload estimate differs")
-            complete=run["status"]=="completed" and out["sample_count"]==768
-            rating=None
-            if complete and struct["finite_solution"]:
-                rating=check({"three":(struct["minimum_nm_rad"],struct["maximum_nm_rad"])},RATINGS[3],.10)["three"]
-            cases.append(dict(velocity_phase=phase,three_updates=dict(run=run,rating=rating,peaks=result["peaks"],
-                              required_stiffness_nm_rad=struct["minimum_nm_rad"] if complete else None,
-                              prefix_sha256=out["prefix_sha256"],sample_count=out["sample_count"]),
-                              four_updates=control["metrics"],four_update_rating=check({"four":control["stiffness_interval_nm_rad"]},
-                              RATINGS[4],.10)["four"],archived_four_peak_support_nm_rad=matrix[f"{key}_metrics_displacement_support_nm_rad"],
-                              estimated_mass_verified=bool(fit),prefix_equality_verified=False))
+            cases.append(compare(phase,result,control,matrix[f"{key}_metrics_displacement_support_nm_rad"]))
     return dict(schema="daedalus.fixture_section_design_thick.v1",split="development",task_id="panel_rows-01",
                 source_sha256=[SELECTOR_SHA,SOURCE],plant_section_mm=[80,100,6.10],indicated_mm=6.10,
                 nominal_stiffness_nm_rad={str(k):v for k,v in RATINGS.items()},three_peak_support_nm_rad=RATINGS[3]*9/10,

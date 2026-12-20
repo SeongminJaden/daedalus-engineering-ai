@@ -1028,3 +1028,5 @@ The [station 02 comparison](embodiment-fixture-section-adoption-high-v1.json) ad
 The [design selector](embodiment-fixture-section-design-selector-v1.json) joins 24 existing development trajectories. Changing the stiffness cap generates a decision record without adding episodes. Keep the source digests, failed cases and worst-error witnesses with each design.
 
 The [thicker forearm transfer](embodiment-fixture-section-design-thick-v1.json) adds two three-update trajectories and reuses two four-update controls. Keep physical wall thickness and controller reading as separate fields even when equal. The selector's original 24 rows remain unchanged.
+
+The [thick-wall half-bin comparison](embodiment-fixture-section-design-thick-half-v1.json) adds two three-update trajectories and reuses the matched pair and both four-update perturbations. Keep the six development records grouped by the physical wall and offset for signed error comparisons.

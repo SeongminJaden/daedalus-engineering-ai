@@ -2018,3 +2018,15 @@ Run `python -m projects.manipulator.embodiment_fixture_section_design_thick` for
 | Half bin | 0.986790 | 46,044 / 45,142 | 8.307107 / 8.372677 |
 
 Both schedules satisfy the support and dwell checks at both offsets. Three updates reduce transfer RMS error by about 0.065 mm at each offset. The four-update comparison uses archived stiffness intervals because the stored peak samples use different supports. Estimated masses agree within each pair. The four-update archive lacks pre-update trajectory hashes. This transfer covers only exact readings on the thicker plant.
+
+### Thicker forearm with signed reading errors
+
+Run `python -m projects.manipulator.embodiment_fixture_section_design_thick_half` for the [three readings](embodiment-fixture-section-design-thick-half-v1.json). Hold the physical wall at 6.10 mm with a half-bin velocity offset on station 01. Keep each support rating fixed at the value selected for the thinner plant.
+
+| Reading (mm) | Three-update peak (µm) | Transfer RMS, three / four (mm) | Three-update terminal error (µm) |
+|---|---:|---:|---:|
+| 6.08 | 0.989426 | 8.337542 / 8.403329 | 223.232 |
+| 6.10 | 0.986790 | 8.307107 / 8.372677 | 210.142 |
+| 6.12 | 0.982818 | 8.349902 / 8.414869 | 242.153 |
+
+Both schedules meet the support criterion and confirm dwell at 2.25 s across the three readings. The low reading raises required stiffness by 9,104 and 9,035 N·m/rad relative to the exact reading for three and four updates respectively. The high reading reduces the modeled peak but produces the largest transfer RMS error for both schedules. The four-update intervals retain their original support metadata. Their pre-update histories remain unverified.

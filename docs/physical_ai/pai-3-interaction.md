@@ -393,3 +393,5 @@ The [low-reading transfer](embodiment.md#support-transfer-to-a-low-wall-reading)
 The [controller and support selector](embodiment.md#selecting-a-controller-and-support-under-a-stiffness-cap) filters infeasible designs before comparing worst transfer RMS. The reported cap applies to nominal stiffness before loss.
 
 [Matched 6.10 mm transfer](embodiment.md#transfer-to-a-thicker-forearm) retains the three-update tracking advantage at both encoder offsets. Both support ratings were selected on the 5.90 mm plant.
+
+[Thick-wall measurement errors](embodiment.md#thicker-forearm-with-signed-reading-errors) separate the reading that governs support from the reading with the largest transfer RMS error at half-bin offset. Retain both extremes for design screening.

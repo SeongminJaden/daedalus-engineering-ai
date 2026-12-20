@@ -12836,3 +12836,15 @@ Run `python -m scripts.workcell_jacket_crop` for the [length brackets](workcell-
 | 2.61 | 3.4813 | 3.4815 |
 
 At 2.60 mm width, direct edge interpolation gives limiting widths of 2.600003 and 2.599998 mm at the two stated lengths. Increasing width by 0.01 mm near this point reduces the transition length by about 0.375 mm. The source clears all eight tested widths through 5 mm. These numerical brackets describe the archived triangles at one center. They do not specify manufacturing tolerances or predict the result of optimizing a smaller input.
+
+### Axial error and lateral adjustment
+
+Run `python -m scripts.workcell_jacket_alignment_error` for the [placement comparison](workcell-jacket-alignment-error-v1.json). Center the two 2.60 mm blades at X = 508.01 mm. Compare a shared Z shift chosen after measuring each axial error with a single shift that must work for every error in a symmetric interval. The latter requires clearance over the union of the possible blade footprints.
+
+| Blade length (mm) | Export clearance at nominal X (µm) | Fixed shift over ±0.10 mm (µm) | Fixed shift over ±0.25 mm (µm) |
+|---|---:|---:|---:|
+| 3.5 | +4.752 | +2.086 | −1.914 |
+| 4.0 | −1.914 | −4.581 | −8.581 |
+| 5.0 | −15.187 | −15.187 | −15.187 |
+
+At 4 mm length, the export still interferes for either sign of a 0.25 mm placement error. A −0.50 mm shift allows a fit while +0.50 mm still interferes. The 3.5 mm tool clears every tested position within ±1 mm when lateral adjustment is available, yet a single fixed shift fails over ±0.25 mm. This calculation assumes rigid, full-height blades and exact knowledge of X for the adjustable case.

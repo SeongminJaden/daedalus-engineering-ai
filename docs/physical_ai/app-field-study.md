@@ -427,3 +427,5 @@ For the [two-blade reproduction](pai-2-compression.md#two-blade-reproduction-of-
 For the [axial placement control](pai-2-compression.md#axial-placement-of-the-two-blade-control), distinguish reproducing any interference from reproducing the full deficit. Use 505.51 mm as the reference start and retain the two 0.10 mm perturbations. Measure the desktop export independently.
 
 For the [centered span experiment](pai-2-compression.md#centered-separator-length-and-blade-width), keep the tool center fixed when changing length. Record the limiting width at each span and report tangency separately from positive clearance. The WEB bracket is specific to the archived mesh.
+
+For [placement uncertainty](pai-2-compression.md#axial-error-and-lateral-adjustment), distinguish a lateral command selected before insertion from one adjusted after measuring axial error. Check both signs of the same offset on each mesh and retain signed clearance.

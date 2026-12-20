@@ -10,15 +10,15 @@ LENGTH = 5.
 WIDTH = 2.60
 
 
-def partition(limit,start,end,tolerance=.001):
+def partition(limit,start,end,tolerance=.001,*,length=LENGTH):
     """Bound sliding-window capacity by the union and intersection of all windows."""
-    if not start<end or tolerance<=0:
+    if not start<end or tolerance<=0 or length<=0:
         raise ValueError("Expected increasing interval and positive tolerance")
     result = []
     def visit(a,b):
-        if limit(a,b+LENGTH)>WIDTH+1e-9:
+        if limit(a,b+length)>WIDTH+1e-9:
             label = "clear"
-        elif b<a+LENGTH and limit(b,a+LENGTH)<WIDTH-1e-9:
+        elif b<a+length and limit(b,a+length)<WIDTH-1e-9:
             label = "interference"
         elif b-a<=tolerance:
             label = "unresolved"

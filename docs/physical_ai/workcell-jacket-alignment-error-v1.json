@@ -1,0 +1,300 @@
+{
+  "schema": "daedalus.jacket_alignment_error.v1",
+  "source_sha256": "8efa1002bd35e948625c1809a91757bb2e9dff32fe39e75741de94cd6fbb6c21",
+  "job": 400,
+  "center_mm": 508.01,
+  "width_mm": 2.6,
+  "scope": "Blades 1 and 4. Bands allow separate shared Z shifts for each axial error. Fixed margins use one common shift over the entire symmetric error interval.",
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "cases": [
+      {
+        "length_mm": 3.5,
+        "bands": [
+          {
+            "min_error_mm": -1.0,
+            "max_error_mm": 1.0,
+            "status": "clear"
+          }
+        ],
+        "checks": [
+          {
+            "error_mm": 0.0,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 0.1,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 0.25,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 0.5,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 1.0,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          }
+        ]
+      },
+      {
+        "length_mm": 4.0,
+        "bands": [
+          {
+            "min_error_mm": -1.0,
+            "max_error_mm": 1.0,
+            "status": "clear"
+          }
+        ],
+        "checks": [
+          {
+            "error_mm": 0.0,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 0.1,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 0.25,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 0.5,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 1.0,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          }
+        ]
+      },
+      {
+        "length_mm": 5.0,
+        "bands": [
+          {
+            "min_error_mm": -1.0,
+            "max_error_mm": 1.0,
+            "status": "clear"
+          }
+        ],
+        "checks": [
+          {
+            "error_mm": 0.0,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 0.1,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 0.25,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 0.5,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          },
+          {
+            "error_mm": 1.0,
+            "negative_capacity_mm": 2.999997466802597,
+            "positive_capacity_mm": 2.999997466802597,
+            "fixed_margin_mm": 0.19999873340129848
+          }
+        ]
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "cases": [
+      {
+        "length_mm": 3.5,
+        "bands": [
+          {
+            "min_error_mm": -1.0,
+            "max_error_mm": 1.0,
+            "status": "clear"
+          }
+        ],
+        "checks": [
+          {
+            "error_mm": 0.0,
+            "negative_capacity_mm": 2.6095042516164284,
+            "positive_capacity_mm": 2.6095042516164284,
+            "fixed_margin_mm": 0.004752125808214158
+          },
+          {
+            "error_mm": 0.1,
+            "negative_capacity_mm": 2.61069236500488,
+            "positive_capacity_mm": 2.60831613822797,
+            "fixed_margin_mm": 0.0020855401840484955
+          },
+          {
+            "error_mm": 0.25,
+            "negative_capacity_mm": 2.6124745350875926,
+            "positive_capacity_mm": 2.606533968145264,
+            "fixed_margin_mm": -0.0019143382521840113
+          },
+          {
+            "error_mm": 0.5,
+            "negative_capacity_mm": 2.6154448185587427,
+            "positive_capacity_mm": 2.6035636846741,
+            "fixed_margin_mm": -0.008580802312589286
+          },
+          {
+            "error_mm": 1.0,
+            "negative_capacity_mm": 2.626618022966703,
+            "positive_capacity_mm": 2.6058437956251197,
+            "fixed_margin_mm": -0.015187072753906294
+          }
+        ]
+      },
+      {
+        "length_mm": 4.0,
+        "bands": [
+          {
+            "min_error_mm": -1.0,
+            "max_error_mm": -0.32421875,
+            "status": "clear"
+          },
+          {
+            "min_error_mm": -0.32421875,
+            "max_error_mm": -0.3203125,
+            "status": "unresolved"
+          },
+          {
+            "min_error_mm": -0.3203125,
+            "max_error_mm": 0.9677734375,
+            "status": "interference"
+          },
+          {
+            "min_error_mm": 0.9677734375,
+            "max_error_mm": 0.96875,
+            "status": "unresolved"
+          },
+          {
+            "min_error_mm": 0.96875,
+            "max_error_mm": 1.0,
+            "status": "clear"
+          }
+        ],
+        "checks": [
+          {
+            "error_mm": 0.0,
+            "negative_capacity_mm": 2.596171323495632,
+            "positive_capacity_mm": 2.596171323495632,
+            "fixed_margin_mm": -0.0019143382521840113
+          },
+          {
+            "error_mm": 0.1,
+            "negative_capacity_mm": 2.5973594368840907,
+            "positive_capacity_mm": 2.594983210107152,
+            "fixed_margin_mm": -0.004580923876346121
+          },
+          {
+            "error_mm": 0.25,
+            "negative_capacity_mm": 2.599141606966782,
+            "positive_capacity_mm": 2.593201040024468,
+            "fixed_margin_mm": -0.008580802312589286
+          },
+          {
+            "error_mm": 0.5,
+            "negative_capacity_mm": 2.602163205578755,
+            "positive_capacity_mm": 2.5902998286506573,
+            "fixed_margin_mm": -0.015187072753906294
+          },
+          {
+            "error_mm": 1.0,
+            "negative_capacity_mm": 2.6184664171707226,
+            "positive_capacity_mm": 2.6006624733003036,
+            "fixed_margin_mm": -0.015187072753906294
+          }
+        ]
+      },
+      {
+        "length_mm": 5.0,
+        "bands": [
+          {
+            "min_error_mm": -1.0,
+            "max_error_mm": -0.9345703125,
+            "status": "clear"
+          },
+          {
+            "min_error_mm": -0.9345703125,
+            "max_error_mm": -0.93359375,
+            "status": "unresolved"
+          },
+          {
+            "min_error_mm": -0.93359375,
+            "max_error_mm": 1.0,
+            "status": "interference"
+          }
+        ],
+        "checks": [
+          {
+            "error_mm": 0.0,
+            "negative_capacity_mm": 2.5696258544921875,
+            "positive_capacity_mm": 2.5696258544921875,
+            "fixed_margin_mm": -0.015187072753906294
+          },
+          {
+            "error_mm": 0.1,
+            "negative_capacity_mm": 2.5728174247132216,
+            "positive_capacity_mm": 2.571647068281308,
+            "fixed_margin_mm": -0.015187072753906294
+          },
+          {
+            "error_mm": 0.25,
+            "negative_capacity_mm": 2.577708388190814,
+            "positive_capacity_mm": 2.574755861676195,
+            "fixed_margin_mm": -0.015187072753906294
+          },
+          {
+            "error_mm": 0.5,
+            "negative_capacity_mm": 2.5858599939867943,
+            "positive_capacity_mm": 2.5799371840010252,
+            "fixed_margin_mm": -0.015187072753906294
+          },
+          {
+            "error_mm": 1.0,
+            "negative_capacity_mm": 2.602163205578755,
+            "positive_capacity_mm": 2.5902998286506573,
+            "fixed_margin_mm": -0.015187072753906294
+          }
+        ]
+      }
+    ]
+  }
+}
