@@ -194,3 +194,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Bracket inertia](embodiment.md#bracket-mass-properties) adds a 1.6632 g nominal blank. Evaluate joint torques using the arm configuration and gravity direction before attributing an actuator margin to the added mass.
 
 [Static bracket torque](embodiment.md#static-bracket-torque) peaks at the shoulder with a 6.303 mN·m increment. Compare signed loads at matched poses before drawing conclusions about actuator margins.
+
+[Paired static margins](embodiment.md#paired-static-margins) leave at least 4.93907 N·m across the sampled poses under the simulation limits. Evaluate the bracket contribution under motion before drawing conclusions about actuator sizing.

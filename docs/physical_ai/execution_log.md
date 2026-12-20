@@ -17104,3 +17104,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Bracket gravity](embodiment.md#static-bracket-torque) uses the assembly negative Y gravity vector after a zero-yaw check rejected the initial negative Z assumption. Next compare baseline and augmented static loads at identical tracked poses, retaining original payload and limb weights. Compute paired actuator margins where ratings are registered. Keep dynamic claims separate.
 
 [Jaw comparison](pai-2-compression.md#jaw-surface-comparison) detects both deliberate closures with unchanged triangle counts. Next compare surface subdivision with a localized bridge between stations. Assess whether continuous axial coverage detects defects missed by sparse sections. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Matched holding margins and local bridges — 2026-12-21 KST
+
+[Paired static margins](embodiment.md#paired-static-margins) identify the shoulder as limiting at sample 376. Next evaluate incremental bracket inverse dynamics on a matched commanded trajectory using the registered inertia and center. Include the zero-speed, zero-acceleration gravity limit and separate prescribed-motion calculations from closed-loop response.
+
+[Local bridges](pai-2-compression.md#local-bridges-between-inspection-planes) exposed 0.4 mm closures between sampled stations. Next measure the remaining opening for partial obstructions and compare minimum contiguous passage with total open width under a centered obstruction. Preserve full-closure and subdivision controls. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

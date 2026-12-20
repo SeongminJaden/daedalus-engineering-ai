@@ -3158,3 +3158,20 @@ The [joint study](embodiment-riser-bracket-gravity-v1.json) projects the nominal
 An initial calculation used negative Z. Both the Jacobian and potential-energy methods agreed under that incorrect assumption. The nonzero yaw increment exposed the error because the base axis is parallel to gravity. The corrected replay checks the assembly gravity vector and zero yaw independently. The largest difference between the two methods was below 2.51 × 10⁻¹³ N·m.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_gravity`. These samples isolate the added static load. They exclude changes to tracking, acceleration torque and between-sample extrema.
+
+### Paired static margins
+
+The [matched comparison](embodiment-riser-bracket-margins-v1.json) holds the 2.45105 kg link model and 0.55 kg payload fixed over 769 poses. At each pose, the baseline combines signed gravity torques from the links and payload. The augmented model adds the 1.6632 g bracket. The margin is the simulated 10 N·m output limit less the absolute total torque.
+
+| Joint | Minimum baseline margin (N·m) | With bracket (N·m) |
+| --- | ---: | ---: |
+| Base yaw | 10.00000 | 10.00000 |
+| Shoulder | 4.94537 | 4.93907 |
+| Elbow | 7.52345 | 7.51902 |
+| Wrist roll | 9.73068 | 9.73010 |
+| Wrist pitch | 8.71323 | 8.71043 |
+| Tool roll | 9.97297 | 9.97290 |
+
+The shoulder had the smallest augmented margin at sample 376. Its largest same-pose loss of 6.303 mN·m occurred at sample 757. The distinction matters when selecting a pose for a load test. The sampled static calculation excludes acceleration, thermal limits and closed-loop response to the added mass.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_margins`.

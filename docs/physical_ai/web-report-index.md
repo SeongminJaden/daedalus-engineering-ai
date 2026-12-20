@@ -144,3 +144,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Registered jaw bundle](pai-2-compression.md#registered-jaw-bundle) provides three local synthetic controls with verified source hashes and world coordinates. No service output is included.
 
 [Jaw surface comparison](pai-2-compression.md#jaw-surface-comparison) distinguishes three index permutations from two deliberate closures with unchanged component counts. All five variants are local synthetic controls.
+
+[Local bridge study](pai-2-compression.md#local-bridges-between-inspection-planes) found two 0.4 mm closures missed by the three sampled sections. The patches are synthetic controls.

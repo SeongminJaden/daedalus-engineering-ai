@@ -1222,3 +1222,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Bracket mass properties](embodiment.md#bracket-mass-properties) store the assumed density, tool-frame centroid, both tensor reference points and gravity moment bound separately from the payload.
 
 [Static bracket torque](embodiment.md#static-bracket-torque) records the world gravity vector, pose hashes, signed extrema and potential-energy checks. The peak poses belong to the original tracked episode. They do not represent a rollout with modified inertia.
+
+[Paired static margins](embodiment.md#paired-static-margins) link each joint to baseline and augmented peak samples and the largest same-pose change. Preserve signed load components before computing absolute utilization.

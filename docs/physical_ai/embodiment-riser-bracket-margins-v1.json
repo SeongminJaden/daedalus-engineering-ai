@@ -1,0 +1,265 @@
+{
+  "bracket_center_tool_m": [
+    0.011,
+    0.018,
+    0.0
+  ],
+  "bracket_mass_kg": 0.0016632,
+  "by_joint": {
+    "j1_base_yaw": {
+      "augmented_peak": {
+        "augmented_margin_nm": 10.0,
+        "augmented_nm": 0.0,
+        "baseline_margin_nm": 10.0,
+        "baseline_nm": 0.0,
+        "bracket_nm": 0.0,
+        "links_nm": -0.0,
+        "payload_nm": 0.0,
+        "tick": 0,
+        "time_s": 0.0
+      },
+      "baseline_peak": {
+        "augmented_margin_nm": 10.0,
+        "augmented_nm": 0.0,
+        "baseline_margin_nm": 10.0,
+        "baseline_nm": 0.0,
+        "bracket_nm": 0.0,
+        "links_nm": -0.0,
+        "payload_nm": 0.0,
+        "tick": 0,
+        "time_s": 0.0
+      },
+      "maximum_paired_loss_witness": {
+        "augmented_margin_nm": 10.0,
+        "augmented_nm": 0.0,
+        "baseline_margin_nm": 10.0,
+        "baseline_nm": 0.0,
+        "bracket_nm": 0.0,
+        "links_nm": -0.0,
+        "payload_nm": 0.0,
+        "tick": 0,
+        "time_s": 0.0
+      },
+      "maximum_paired_margin_loss_nm": 0.0,
+      "output_limit_nm": 10.0,
+      "status": "pass"
+    },
+    "j2_shoulder": {
+      "augmented_peak": {
+        "augmented_margin_nm": 4.939070877956309,
+        "augmented_nm": 5.060929122043691,
+        "baseline_margin_nm": 4.945372905755695,
+        "baseline_nm": 5.054627094244305,
+        "bracket_nm": 0.00630202779938699,
+        "links_nm": 2.839190367680279,
+        "payload_nm": 2.2154367265640253,
+        "tick": 376,
+        "time_s": 1.9583333333333333
+      },
+      "baseline_peak": {
+        "augmented_margin_nm": 4.939070877956309,
+        "augmented_nm": 5.060929122043691,
+        "baseline_margin_nm": 4.945372905755695,
+        "baseline_nm": 5.054627094244305,
+        "bracket_nm": 0.00630202779938699,
+        "links_nm": 2.839190367680279,
+        "payload_nm": 2.2154367265640253,
+        "tick": 376,
+        "time_s": 1.9583333333333333
+      },
+      "maximum_paired_loss_witness": {
+        "augmented_margin_nm": 4.939741762774371,
+        "augmented_nm": 5.060258237225629,
+        "baseline_margin_nm": 4.9460447577616105,
+        "baseline_nm": 5.0539552422383895,
+        "bracket_nm": 0.006302994987239077,
+        "links_nm": 2.838096282567688,
+        "payload_nm": 2.215858959670701,
+        "tick": 757,
+        "time_s": 3.9427083333333335
+      },
+      "maximum_paired_margin_loss_nm": 0.0063029949872390745,
+      "output_limit_nm": 10.0,
+      "status": "pass"
+    },
+    "j3_elbow": {
+      "augmented_peak": {
+        "augmented_margin_nm": 7.519018370688718,
+        "augmented_nm": 2.480981629311282,
+        "baseline_margin_nm": 7.523450949584758,
+        "baseline_nm": 2.4765490504152416,
+        "bracket_nm": 0.0044325788960406015,
+        "links_nm": 0.8570944856719103,
+        "payload_nm": 1.6194545647433314,
+        "tick": 50,
+        "time_s": 0.2604166666666667
+      },
+      "baseline_peak": {
+        "augmented_margin_nm": 7.519018370688718,
+        "augmented_nm": 2.480981629311282,
+        "baseline_margin_nm": 7.523450949584758,
+        "baseline_nm": 2.4765490504152416,
+        "bracket_nm": 0.0044325788960406015,
+        "links_nm": 0.8570944856719103,
+        "payload_nm": 1.6194545647433314,
+        "tick": 50,
+        "time_s": 0.2604166666666667
+      },
+      "maximum_paired_loss_witness": {
+        "augmented_margin_nm": 7.519018370688718,
+        "augmented_nm": 2.480981629311282,
+        "baseline_margin_nm": 7.523450949584758,
+        "baseline_nm": 2.4765490504152416,
+        "bracket_nm": 0.0044325788960406015,
+        "links_nm": 0.8570944856719103,
+        "payload_nm": 1.6194545647433314,
+        "tick": 50,
+        "time_s": 0.2604166666666667
+      },
+      "maximum_paired_margin_loss_nm": 0.004432578896040429,
+      "output_limit_nm": 10.0,
+      "status": "pass"
+    },
+    "j4_wrist_roll": {
+      "augmented_peak": {
+        "augmented_margin_nm": 9.730102825658093,
+        "augmented_nm": 0.26989717434190696,
+        "baseline_margin_nm": 9.730684661800904,
+        "baseline_nm": 0.2693153381990965,
+        "bracket_nm": 0.0005818361428104791,
+        "links_nm": 0.04404466926219239,
+        "payload_nm": 0.22527066893690406,
+        "tick": 369,
+        "time_s": 1.921875
+      },
+      "baseline_peak": {
+        "augmented_margin_nm": 9.730102825658093,
+        "augmented_nm": 0.26989717434190696,
+        "baseline_margin_nm": 9.730684661800904,
+        "baseline_nm": 0.2693153381990965,
+        "bracket_nm": 0.0005818361428104791,
+        "links_nm": 0.04404466926219239,
+        "payload_nm": 0.22527066893690406,
+        "tick": 369,
+        "time_s": 1.921875
+      },
+      "maximum_paired_loss_witness": {
+        "augmented_margin_nm": 9.730104524345599,
+        "augmented_nm": 0.2698954756544019,
+        "baseline_margin_nm": 9.730686368091867,
+        "baseline_nm": 0.26931363190813407,
+        "bracket_nm": 0.0005818437462678536,
+        "links_nm": 0.04404110002134018,
+        "payload_nm": 0.22527253188679391,
+        "tick": 371,
+        "time_s": 1.9322916666666667
+      },
+      "maximum_paired_margin_loss_nm": 0.0005818437462678516,
+      "output_limit_nm": 10.0,
+      "status": "pass"
+    },
+    "j5_wrist_pitch": {
+      "augmented_peak": {
+        "augmented_margin_nm": 8.710426539324713,
+        "augmented_nm": 1.289573460675287,
+        "baseline_margin_nm": 8.713231499519775,
+        "baseline_nm": 1.2867685004802252,
+        "bracket_nm": 0.0028049601950618326,
+        "links_nm": 0.20315906328222288,
+        "payload_nm": 1.0836094371980023,
+        "tick": 53,
+        "time_s": 0.2760416666666667
+      },
+      "baseline_peak": {
+        "augmented_margin_nm": 8.710426539324713,
+        "augmented_nm": 1.289573460675287,
+        "baseline_margin_nm": 8.713231499519775,
+        "baseline_nm": 1.2867685004802252,
+        "bracket_nm": 0.0028049601950618326,
+        "links_nm": 0.20315906328222288,
+        "payload_nm": 1.0836094371980023,
+        "tick": 53,
+        "time_s": 0.2760416666666667
+      },
+      "maximum_paired_loss_witness": {
+        "augmented_margin_nm": 8.710543949677493,
+        "augmented_nm": 1.2894560503225057,
+        "baseline_margin_nm": 8.713349183018929,
+        "baseline_nm": 1.2866508169810718,
+        "bracket_nm": 0.0028052333414338103,
+        "links_nm": 0.2029861183637581,
+        "payload_nm": 1.0836646986173137,
+        "tick": 62,
+        "time_s": 0.3229166666666667
+      },
+      "maximum_paired_margin_loss_nm": 0.0028052333414338992,
+      "output_limit_nm": 10.0,
+      "status": "pass"
+    },
+    "j6_tool_roll": {
+      "augmented_peak": {
+        "augmented_margin_nm": 9.972895497975294,
+        "augmented_nm": 0.027104502024704987,
+        "baseline_margin_nm": 9.972969065366993,
+        "baseline_nm": 0.02703093463300779,
+        "bracket_nm": 7.356739169719402e-05,
+        "links_nm": 2.6622146705873603e-18,
+        "payload_nm": 0.027030934633007788,
+        "tick": 87,
+        "time_s": 0.453125
+      },
+      "baseline_peak": {
+        "augmented_margin_nm": 9.972895497975294,
+        "augmented_nm": 0.027104502024704987,
+        "baseline_margin_nm": 9.972969065366993,
+        "baseline_nm": 0.02703093463300779,
+        "bracket_nm": 7.356739169719402e-05,
+        "links_nm": 2.6622146705873603e-18,
+        "payload_nm": 0.027030934633007788,
+        "tick": 87,
+        "time_s": 0.453125
+      },
+      "maximum_paired_loss_witness": {
+        "augmented_margin_nm": 9.972895497975294,
+        "augmented_nm": 0.027104502024704987,
+        "baseline_margin_nm": 9.972969065366993,
+        "baseline_nm": 0.02703093463300779,
+        "bracket_nm": 7.356739169719402e-05,
+        "links_nm": 2.6622146705873603e-18,
+        "payload_nm": 0.027030934633007788,
+        "tick": 87,
+        "time_s": 0.453125
+      },
+      "maximum_paired_margin_loss_nm": 7.356739169719559e-05,
+      "output_limit_nm": 10.0,
+      "status": "pass"
+    }
+  },
+  "extended_pose_history_sha256": "bd7284dfbc40cc8553899e9e150038757318d07c1507b42d2794f2e1290accd7",
+  "gravity_world_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "link_density_kg_m3": 2700.0,
+  "link_masses_kg": {
+    "base_column": 0.6884999999999996,
+    "forearm": 0.7844183826092309,
+    "tool_flange": 0.12519360000000004,
+    "upper_arm": 0.5503912615384611,
+    "wrist_pitch_body": 0.14258160000000003,
+    "wrist_roll_body": 0.15996960000000007
+  },
+  "original_pose_history_sha256": "4bda4f71d94bfb5688d429d436f025bc6ec505f3381eeb2a271b231feeed4742",
+  "parent_sha256": "64a923527726cd0181c97dc6f8f5f987e712c11b77fcd1127ef962a05d2524d4",
+  "payload_center_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "payload_mass_kg": 0.55,
+  "pose_count": 769,
+  "registered_loads_sha256": "f12d198e132e8764e027dea7e1df30b046d70bd73063c675cd0c6939ac04a29f",
+  "schema": "daedalus.riser_bracket_margins.v1",
+  "scope": "Sampled static holding headroom against registered simulation output torque limits. No actuator thermal rating, moving-load headroom, added-mass feedback or hardware qualification."
+}

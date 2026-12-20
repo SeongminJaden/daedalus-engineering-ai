@@ -13896,3 +13896,13 @@ The [local comparison](workcell-deep-jaw-compare-v1.json) checks the registered 
 At Z = −3, 0 and +3 mm, the comparator intersects front-plane triangles with each section and merges covered intervals. Closing the right jaw removed the 1 and 2 µm openings at all three stations. Both resulting surface digests matched the closed reference. All variants retained 36 triangles and three indexed components, so those counts alone missed both closures.
 
 Run `python -m scripts.deep_jaw_compare artifacts/beta/deep-jaw-v1` with the [registered bundle](#registered-jaw-bundle). The section method assumes a fixed left edge and registered front plane. The digest depends on triangulation. Measurements at three stations cannot rule out a local defect between them.
+
+### Local bridges between inspection planes
+
+The [bridge study](workcell-deep-jaw-bridge-v1.json) subdivides each open jaw mesh from 36 to 144 triangles. Two synthetic patches share the same axial extent and bring the count to 156. One spans half the aperture and the other spans its entire width. The sections at −3, 0 and +3 mm returned the original widths for all six variants.
+
+The continuous check projects registered front triangles into XZ. Triangle vertices and intersections of linear section endpoints partition the axial range into intervals with fixed endpoint ordering. Within each interval a midpoint test determines whether the union covers the full source opening. The calculation uses rational arithmetic on decoded coordinates and ignores isolated contacts of zero axial length.
+
+Both full bridges closed the opening from Z = 1.3 to 1.7 mm, about 6.67% of the 6 mm inspection span. Neither subdivision nor a half-width patch produced a full closure. A partial obstruction can still reduce clearance. This check covers the front plane only and does not certify passage at depth.
+
+Run `python -m scripts.deep_jaw_bridge artifacts/beta/deep-jaw-v1` after preparing the [registered bundle](#registered-jaw-bundle).
