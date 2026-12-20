@@ -1,0 +1,26 @@
+# WEB issue evidence index
+
+The [execution log](execution_log.md) records 16 manual submissions through 18 December 2026. All 16 were last observed as New without replies. Current status is unverified. This table groups observations by reported mechanism. Automatic attachments, local controls and additional measurements do not count as submissions.
+
+| Job | Reported observation | Follow-up criterion |
+|---|---|---|
+| [339](execution_log.md#job-339-manual-beta-feedback--2026-12-09) | Hub keyway loses positive-Z clearance | Replay the original aligned insertion |
+| [346](helical-sleeve-web-346.json) | Sleeve clearance reverses on the shared stations | Check axial coverage before comparing shared radial gaps |
+| [348](inspection-stage-web-348.json) | Inspection checker loses 31 transitions | Recover contrast at the same probes |
+| [350](louver-web-350.json) | Eight-blade export grows despite unchanged section | Check output size and warning behavior |
+| [356](gripper-web-356.json) | Tool frame and shared jaw mesh identity disappear | Resolve the named frame and mesh references |
+| [388](surface-web-388.json) | Volume change reported for an open surface | Revisit report semantics with the closed control |
+| [390](alpha-web-390.json) | Masked regions become opaque | Recheck the four visibility decisions |
+| [396](execution_log.md#web-job-396--loss-of-metallic-and-roughness-factors--2026-12-11-kst) | Four finishes share reset metallic and roughness values | Compare authored and returned material factors |
+| [400](marker-web-402.json) | Mixed-scene marker identity lost | Use isolated job 402 as the reference |
+| [400](roller-web-405.json) | Axle pins lose central spans | Use isolated job 405 and both ends |
+| [400](workcell-web-400-tray-nodes.json) | Named floor selection includes unrelated geometry | Compare selected projected areas |
+| [413](pai-2-compression.md#web-job-413--offset-hinge) | Hinge pivot lost during export | Compare the tip after a quarter turn |
+| [400](workcell-web-400-probe-tilt.json) | Flat bushing faces produce apparent approach tilt | Preserve the four-ray depth test |
+| [615](encoder-web-615.json) | Encoder slots lose optical width | Compare aperture width and clock offsets |
+| [400 and 619](cable-web-619.json) | Cable inspection path changes with scene context | Hold preset and path fixed |
+| [400](workcell-web-400-jaw-center.json) | Cylindrical parts lose a common grasp center | Compare the center across jaw orientations |
+
+## Triage
+
+Prioritize a response or relevant build change before rerunning a reported mechanism. The [guide measurements](separator-report.md) extend the cable evidence. The [normal comparison](pai-2-compression.md#geometric-and-interpolated-normals) extends the existing bushing report. Both use archived data. Neither constitutes a new submission.

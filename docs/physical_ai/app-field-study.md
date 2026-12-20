@@ -495,3 +495,5 @@ The [mixed position control](separator-evidence.md#distinguishing-common-and-ind
 The [quantized placement control](separator-evidence.md#quantized-probe-locations) tests position rounding separately from drift. If future inspection coordinates are discretized, retain the actual grid origin and spacing together with the worst end and interior gaps.
 
 The [guide evidence summary](separator-report.md) is a reference for comparing a future desktop replay. Its archived WEB verification command deliberately rejects other exports. Use the individual measurements for new candidates and preserve their own digests.
+
+For future desktop mesh inspection, distinguish geometric normals, authored vertex normals and depth-derived slopes. The [WEB comparison](pai-2-compression.md#geometric-and-interpolated-normals) requires the archived WEB export. Do not substitute automatically generated vertex normals when an export omits the attribute.

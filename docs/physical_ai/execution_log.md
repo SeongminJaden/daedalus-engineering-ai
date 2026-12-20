@@ -16732,3 +16732,9 @@ The [independent position error control](pai-2-compression.md#position-uncertain
 [Both estimator-only corrections](embodiment.md#isolating-the-payload-estimator) missed tracking and support reserve. Next isolate the torque model at 5.94 mm with predictor and estimator fixed at 5.92 mm. Preserve the original physical wall and compare pre-adoption histories without assuming they match when torque commands change.
 
 The [guide report](separator-report.md) combines five archived WEB measurements and five local controls. Both verification modes reproduced the report from the extracted package. Next review the distinct failure mechanisms and prior issue receipts before selecting another workcell study. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Torque intervention and bushing orientation signals — 2026-12-20 KST
+
+[Profile B passed after torque-only correction](embodiment.md#isolating-the-torque-model). Profile A remained below reserve. Next supply 5.94 mm only to the predictor while torque and estimator retain 5.92 mm. Compare all three isolated interventions with matched and biased controls.
+
+The [receipt index](web-report-index.md) accounts for 16 earlier manual reports. [WEB 400 normal signals](pai-2-compression.md#geometric-and-interpolated-normals) disagreed at 182 of 576 inspection sites. Next cross-tabulate both against the existing four-ray depth test at identical sites. Keep the evidence under the prior bushing report. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

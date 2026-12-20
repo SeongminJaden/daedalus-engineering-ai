@@ -28,9 +28,10 @@ def screen(lo,hi,upper_is_witness=False):
                 effective_margin_nm_rad=margin,status_at_common_rating=status)
 
 
-def simulate(n, *, wall_mm=6., adoption_fractions=None, task_id=TASK, task_sha256=TASK_SHA, indicated_mm=None, estimator_matches_physical=False):
+def simulate(n, *, wall_mm=6., adoption_fractions=None, task_id=TASK, task_sha256=TASK_SHA, indicated_mm=None, estimator_matches_physical=False, torque_matches_physical=False):
     case=measure(wall_mm,matched_controller=indicated_mm is None,
-                 **({"estimator_matches_physical":True} if estimator_matches_physical else {}),
+                 **({"torque_matches_physical":True} if torque_matches_physical else {}),
+                **({"estimator_matches_physical":True} if estimator_matches_physical else {}),
                  **({"controller_wall_mm":indicated_mm} if indicated_mm is not None else {}),velocity_phase=0.,support=NOMINAL*.9,task_id=task_id,adoption_updates=n,
                  **({"adoption_fractions":adoption_fractions} if adoption_fractions is not None else {}))
     out=case["outcome"]

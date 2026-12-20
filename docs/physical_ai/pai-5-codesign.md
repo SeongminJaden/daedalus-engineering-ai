@@ -70,3 +70,5 @@ The [negative wall reading](embodiment.md#negative-wall-reading-error) reverses 
 The [three-reading comparison](embodiment.md#signed-reading-comparison) gives different stiffness verdicts for opposite errors of equal magnitude. Isolate the model supplied to the estimator while preserving the predictor, torque model, physical wall and update vectors.
 
 [Correcting the estimator alone](embodiment.md#isolating-the-payload-estimator) improved stiffness margin while creating a tracking failure. Test the torque model separately before attributing the original bias sensitivity to one component.
+
+[Correcting the torque model](embodiment.md#isolating-the-torque-model) recovered profile B alone. Isolate the predictor next to distinguish this intervention from correcting the geometry in all three components.

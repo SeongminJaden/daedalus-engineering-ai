@@ -1098,3 +1098,5 @@ The [negative reading pair](embodiment-wall-profile-bias-negative-v1.json) retai
 The [signed reading matrix](embodiment-wall-profile-bias-matrix-v1.json) adds two positive-bias simulations and reuses four prior runs. The profile vectors share a fitted payload within each reading. Keep the reading-specific estimates and both support failures. Four passing outcomes out of six are a deterministic comparison, not a population success estimate.
 
 The [estimator comparison](embodiment-wall-profile-estimator-v1.json) adds two development failures. The 5.92 mm indication applies to the predictor and torque model. The estimator uses 5.94 mm. Preserve these separate inputs and the shared pre-adoption history when comparing fitted payloads with the negative reading controls.
+
+The [torque-only pair](embodiment-wall-profile-torque-v1.json) adds two development simulations and preserves the changed prefix digest relative to the fully biased control. Pair the interventions by task and schedule. Their estimator histories differ, so they cannot serve as a fixed-history estimator comparison.

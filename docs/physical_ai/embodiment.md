@@ -2381,3 +2381,14 @@ Run `python -m projects.manipulator.embodiment_wall_profile_estimator` for the [
 | B | 8.450735 | 0.991056 | 60.394 | 4,775.843 |
 
 The change improved stiffness margins for both profiles but neither reached the required 36,500 N·m/rad. Tracking RMS rose by about 37 µm, exceeding the cap by 30.814 and 30.735 µm respectively. Both runs met dwell without torque clipping. Correcting the estimator alone did not restore feasibility in this simulated condition. The predictor and torque model remain coupled in this comparison.
+
+### Isolating the torque model
+
+Run `python -m projects.manipulator.embodiment_wall_profile_torque` for the [torque model comparison](embodiment-wall-profile-torque-v1.json). The physical wall and torque calculation use 5.94 mm. The predictor and payload estimator retain the 5.92 mm indication. The station, encoder phase, support rating and controller update fractions are unchanged.
+
+| Profile | Tracking RMS (mm) | Peak displacement (µm) | Effective stiffness margin (N·m/rad) | Decision |
+|---|---:|---:|---:|---|
+| A | 8.382323 | 0.990084 | 35,146.627 | Below reserve |
+| B | 8.382241 | 0.989316 | 37,839.567 | Pass |
+
+Profile B cleared the required reserve by 1,339.567 N·m/rad. Profile A fell short by 1,353.373 N·m/rad. Both simulations met dwell without clipping. The first 98 samples matched across profiles but differed from the fully biased control. The same estimator fitted 0.549451 kg on the changed history, compared with 0.549546 kg previously. The result includes changes to the trajectory and estimator inputs. It assumes access to the correct geometry for torque calculation.

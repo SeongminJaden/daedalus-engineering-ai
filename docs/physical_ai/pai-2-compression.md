@@ -13194,3 +13194,16 @@ On the 10 mm grid the rounded plan leaves a nominal gap from 50 to 100 mm. The l
 ### Guide evidence summary
 
 The [inspection report](separator-report.md) separates five archived WEB 400 measurements from five synthetic placement studies. Its [portable package](separator-evidence-v1.zip) includes all ten records and the source fixtures. Use `python -m scripts.separator_report --verify-local` to reproduce the synthetic controls. Use `python -m scripts.separator_report --verify-web returned.glb` with the original archived export. The latter requires the exact export digest. Use the individual [diagnostics](separator-evidence.md) for a different mesh.
+
+### Geometric and interpolated normals
+
+Run `python -m scripts.workcell_normal_audit RETURNED.glb` with the original WEB 400 export. The [576 paired sites](workcell-normal-audit-v1.json) reuse the bushing inspection ring. At each isolated part's topmost ray hit, compare the triangle normal with the barycentric interpolation of the three decoded vertex normals. Both angles are relative to world +Y.
+
+| Tilt above 5° | Interpolated above | Interpolated within |
+|---|---:|---:|
+| Triangle above | 42 | 155 |
+| Triangle within | 27 | 352 |
+
+All 576 source triangle normals were vertical. In the export, 197 geometric and 69 interpolated normals exceeded the illustrative threshold. At site 1 on bushing-3-0 the geometric tilt was 53.961° and the interpolated tilt 3.373°. The stored normals matched direct Draco decoding on all 36 meshes. An independent linear solve reproduced all paired angles.
+
+This measures the difference between two orientation signals on one export. The earlier [four-ray depth measurement](#depth-derived-approach-tilt-on-the-bushing-inspection-faces) averages over a finite footprint. The normal comparison supplements that report. It does not establish a rendering defect or a robot contact outcome.
