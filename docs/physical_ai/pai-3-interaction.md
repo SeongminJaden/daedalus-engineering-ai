@@ -427,3 +427,5 @@ The [thin-wall support replay](embodiment.md#thin-wall-support-replay) confirms 
 The [four-update thin-wall replay](embodiment.md#four-update-thin-wall-replay) clears the low-reading pair at the lower nominal rating. The matched and high readings remain open.
 
 [Matched four-update verification](embodiment.md#matched-four-update-replay) leaves only the high-reading pair unresolved for the 0.79 kg and 2.05 MN·m/rad decision.
+
+[Two-station selection](embodiment.md#design-selection-across-two-stations) now covers both walls and both control schedules. At 0.79 kg and 2.05 MN·m/rad the four-update thin wall qualifies after the high-reading replay.

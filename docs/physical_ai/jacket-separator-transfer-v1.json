@@ -1,0 +1,232 @@
+{
+  "schema": "daedalus.separator_transfer.v1",
+  "calibration_sha256": "b2441efed44a16f48b1ca9df84063ec13a6e66afe437cd21055453b09ce0dce2",
+  "position_sha256": "84a9cd277df95233b6e4510023efbd4134a433b7cc3ee147436926674235a0ae",
+  "comparison": "WEB 400",
+  "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "obstruction_px2": 4.0,
+  "allowance_px2": 1.0,
+  "offsets_xz_mm": [
+    [
+      0,
+      0
+    ],
+    [
+      -8,
+      0
+    ],
+    [
+      -4,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      0,
+      -8
+    ],
+    [
+      0,
+      -4
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      8
+    ]
+  ],
+  "views": [
+    {
+      "camera_z_m": 0.0515,
+      "limit_px2": 1824.8920005048253,
+      "trials": 3120,
+      "source": {
+        "min_px2": 1829.894272798841,
+        "max_px2": 1830.1190375948709,
+        "clear_alerts": 0,
+        "obstructed_alerts": 0,
+        "min_alerts_per_pose": 0,
+        "max_alerts_per_pose": 0,
+        "clear_alerts_by_pose": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "obstructed_alerts_by_pose": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "min_px2": 1780.6859338998725,
+        "max_px2": 1801.6867004923183,
+        "clear_alerts": 3120,
+        "obstructed_alerts": 3120,
+        "min_alerts_per_pose": 240,
+        "max_alerts_per_pose": 240,
+        "clear_alerts_by_pose": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ],
+        "obstructed_alerts_by_pose": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      },
+      "worst_source_headroom_px2": 1.002272294015711,
+      "worst_candidate_detection_margin_px2": 23.205300012506996
+    },
+    {
+      "camera_z_m": 0.0915,
+      "limit_px2": 1824.892000504823,
+      "trials": 3120,
+      "source": {
+        "min_px2": 1829.8942727988338,
+        "max_px2": 1830.1190375948659,
+        "clear_alerts": 0,
+        "obstructed_alerts": 0,
+        "min_alerts_per_pose": 0,
+        "max_alerts_per_pose": 0,
+        "clear_alerts_by_pose": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "obstructed_alerts_by_pose": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "min_px2": 1788.056074924987,
+        "max_px2": 1807.6433528463633,
+        "clear_alerts": 3120,
+        "obstructed_alerts": 3120,
+        "min_alerts_per_pose": 240,
+        "max_alerts_per_pose": 240,
+        "clear_alerts_by_pose": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ],
+        "obstructed_alerts_by_pose": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      },
+      "worst_source_headroom_px2": 1.0022722940107087,
+      "worst_candidate_detection_margin_px2": 17.24864765845973
+    }
+  ],
+  "scope": "Freeze each source gap 1\u20132 minimum less 4 square pixels of occlusion and one of allowance. Evaluate gap 4\u20135 on the same workcell. An alert requires area below the limit."
+}

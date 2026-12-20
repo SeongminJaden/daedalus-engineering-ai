@@ -56,14 +56,14 @@ def integrate(uv):
     return total
 
 
-def projected_crops(path,digest,offsets,camera_z):
+def projected_crops(path,digest,offsets,camera_z,*,gap_z=.0895):
     if sha256(path.read_bytes()).hexdigest()!=digest:
         raise ValueError("Changed geometry")
     tri = clip(trimesh.load_scene(path,process=False).to_mesh().triangles)
     nominal = np.array([.575,1.240,camera_z])
     if tri[:,:,1].max()>=nominal[1]:
         raise ValueError("Camera behind geometry")
-    start = np.rint(project(np.array([.50801,.765,.0895]),nominal)*10000)-[NX//2,NZ//2]
+    start = np.rint(project(np.array([.50801,.765,gap_z]),nominal)*10000)-[NX//2,NZ//2]
     test = np.ones((16,16),dtype=bool)
     test[::4,::4] = False
     for dx,dz in offsets:

@@ -13023,3 +13023,14 @@ Run `python -m scripts.jacket_separator_occlusion` for the [occlusion screen](ja
 | 4 | 3,120 | 3,120 | 3,120 | 3,120 |
 
 Obstruction can only decrease visible area. With the fixed lower threshold it can introduce false alerts but cannot suppress an existing alert. At 51.5 mm the source has only 0.908 px² of headroom. If the obstruction varies independently between observations, a new threshold can separate the sampled meshes when the minimum source area minus the obstruction budget strictly exceeds the maximum unobstructed export area. This holds for 32 px² and fails for 33 px². The 91.5 mm view fails even without obstruction. This retrospective bound uses both meshes.
+
+### Transferring an obstruction allowance across gaps
+
+Run `python -m scripts.jacket_separator_transfer` for the [gap 4–5 transfer](jacket-separator-transfer-v1.json). For each camera, subtract a declared 4 px² obstruction budget and a 1 px² numerical allowance from the minimum projected area at source gap 1–2. This gives a threshold of 1,824.892 px² in both views. The threshold calculation uses no export measurements.
+
+| Camera Z (mm) | Minimum obstructed source area (px²) | Maximum clear export area (px²) | Source alerts | Export alerts |
+| ---: | ---: | ---: | ---: | ---: |
+| 51.5 | 1,825.894 | 1,801.687 | 0/3,120 | 3,120/3,120 |
+| 91.5 | 1,825.894 | 1,807.643 | 0/3,120 | 3,120/3,120 |
+
+An opaque obstruction can only reduce visible area. The fully obstructed budget on the source and the clear export therefore bound the two error directions. Both cameras separate the sampled cases across all intermediate losses. Each view covers 13 translations and 240 pixel phases on the same archived workcell. The two gaps share geometry and prior studies examined both, so this is a within-scene transfer check.

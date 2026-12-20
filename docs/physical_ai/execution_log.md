@@ -16630,3 +16630,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 02 four-update recovery](embodiment.md#matched-four-update-replay) now covers four cases. Next recover both 5.92 mm intervals and reconcile all four designs across two stations. Preserve the prior provisional choices and compare the two lighter alternatives under the 0.79 kg cap.
 
 [Partial obstruction](pai-2-compression.md#partial-obstruction-of-the-inspection-window) introduces 524 source alerts in the 51.5 mm view with a 1 px² opaque square. Next test a source-only calibration with a declared obstruction allowance on the second gap and check transfer without tuning on the export. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Completed design selection and gap transfer — 2026-12-20 KST
+
+[Two-station selection](embodiment.md#design-selection-across-two-stations) verifies 48 design-condition pairs. Next package the reconciled matrix as a versioned design-input benchmark with stable paired IDs and provenance. Compare joint choice against fixed-wall and fixed-schedule baselines under identical caps, retaining infeasible cases. Keep these development data separate from held-out tasks.
+
+[Gap transfer](pai-2-compression.md#transferring-an-obstruction-allowance-across-gaps) separates the two meshes at gap 4–5 in both cameras with a source-derived threshold. Next consolidate gap, pose, obstruction and blade decisions into a compact reproducible offline evidence package for the workcell. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

@@ -2184,3 +2184,16 @@ The archived motion summary, prefix digest, original support verdict and peak wi
 Run `python -m projects.manipulator.embodiment_fixture_section_wall_four_matched` for the [matched 5.90 mm four-update replay](embodiment-fixture-section-wall-four-matched-v1.json). Both station 02 intervals were unbounded above. After 10% loss the nominal rating of 2,046,779.897 N·m/rad retained margins of 331,566 and 326,767 N·m/rad at zero and half-step origins. The corresponding peak displacements were 0.901018 and 0.902597 µm.
 
 These two simulations reproduce the archived motion summaries and original support checks. Together with the low reading they establish four passing cases. Both origins at 5.92 mm indicated thickness remain unassessed.
+
+### Design selection across two stations
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_four_high` for the [completed selection matrix](embodiment-fixture-section-wall-four-high-v1.json). Both 5.92 mm readings on the four-update thin wall passed at the resized rating. Effective margins at zero and half-step origins reached 338,522 and 336,488 N·m/rad. Each of the four designs now passes twelve development checks across two stations, three wall readings and two encoder origins.
+
+| Nominal stiffness cap (MN·m/rad) | 0.79 kg forearm cap | 0.81 kg forearm cap |
+| ---: | --- | --- |
+| 2.01 | No feasible design | 6.10 mm, four updates |
+| 2.03 | No feasible design | 6.10 mm, three updates |
+| 2.05 | 5.90 mm, four updates | 6.10 mm, three updates |
+| 2.07 | 5.90 mm, three updates | 5.90 mm, three updates |
+
+At 0.79 kg, increasing the ceiling from 2.05 to 2.07 MN·m/rad permits a schedule change that reduces worst tracking RMS from 8.475853 to 8.410848 mm. It requires 19,652 N·m/rad more nominal stiffness. Selection minimizes worst tracking RMS among qualifying designs. The mass budget excludes the support, and structural deformation does not feed back into simulated motion. These are sampled development results.

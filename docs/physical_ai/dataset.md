@@ -1062,3 +1062,5 @@ The [revised ranking](embodiment-fixture-section-wall-recovery-high-v1.json) rec
 The [four-update low-reading replay](embodiment-fixture-section-wall-four-v1.json) restores two support intervals for existing development episodes. Preserve the update count and rating in the pairing key so these records remain distinct from the three-update replays.
 
 The [matched four-update replay](embodiment-fixture-section-wall-four-matched-v1.json) reconciles four station 02 verdicts. Its two matched cases retain the original summary and peak checks. The earlier full state digest was unavailable.
+
+The [completed two-station comparison](embodiment-fixture-section-wall-four-high-v1.json) reconciles 48 design-condition pairs. Preserve the original, intermediate and final decisions as revisions of the same comparison. Recovered structural evidence does not create additional episodes or an independent evaluation split.
