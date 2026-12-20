@@ -16804,3 +16804,9 @@ The [interactive registration study](pai-2-compression.md#registration-across-al
 [Station 01 at 5.98 mm](embodiment.md#retimed-schedule-at-the-upper-wall) passed both selected cases. Next test the 5.96 mm midpoint with the same frozen fractions, same relative underreading and the two limiting assignments. Compare midpoint response against the endpoint envelope before using interpolation.
 
 [Registration-sensitive stock](pai-2-compression.md#pin-stock-under-registration-shifts) passed all seats at ten of 25 offsets for 18.95 mm on WEB 400. The site selector covers all four archived candidates. Next compare the same export guidance against local source collision proxies using the existing shared-geometry archive. Keep visual and collision geometry separate. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Wall midpoint and collision proxy — 2026-12-20 KST
+
+Both [midpoint runs](embodiment.md#midpoint-of-the-wall-range) passed. Next consolidate the retimed design as a queryable evidence record with exact coverage by station, wall, model assignment and phase. Explicitly return unknown for unsampled combinations and separate the four original selection and validation cells.
+
+The [local proxy](pai-2-compression.md#shared-collision-geometry-under-visual-guidance) matched all 3,600 source stock decisions with export-derived directions. Next test how much independent lateral error in proxy placement can be tolerated before the 19.10 mm decision changes. Check existing budgets first. No new organizer email, uploads or spending. Live reports and APP eligibility remain unverified.

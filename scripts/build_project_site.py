@@ -45,7 +45,13 @@ def render():
     if hashlib.sha256(ring).hexdigest() != 'ca2af33af248cdbff682416961fd3efbea15bc22bcf409b95558f5e9b8eee6bc':
         raise ValueError('Unexpected ring grid')
     placements = json.loads(ring)['placements']
-    page = page.replace('{{RING}}', json.dumps([placements[k]['margins_um'] for k in keys], allow_nan=False))
+    proxy = (ROOT / 'docs/physical_ai/workcell-ring-proxy-v1.json').read_bytes()
+    if hashlib.sha256(proxy).hexdigest() != '646f091594267795b546d7923c73573baa8231fdb99e153fd893545b0594199f':
+        raise ValueError('Unexpected collision proxy grid')
+    collision = json.loads(proxy)['placements']
+    samples = [[[*pair, gap] for pair, gap in zip(placements[k]['margins_um'], collision[k]['margins_um'], strict=True)]
+               for k in keys]
+    page = page.replace('{{RING}}', json.dumps(samples, allow_nan=False))
     page = page.replace('{{ENTRY}}', json.dumps(limits, allow_nan=False))
     return page.replace('{{ROADMAP}}', '\n'.join(rows)).replace('{{GAPS}}', json.dumps(gaps, allow_nan=False))
 

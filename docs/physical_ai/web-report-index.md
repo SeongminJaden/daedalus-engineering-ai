@@ -44,3 +44,5 @@ The [full-scene comparison](pai-2-compression.md#ring-layouts-in-the-full-workce
 The [36-seat registration study](pai-2-compression.md#registration-across-all-36-seats) identifies two persistent blocked placements and eight sensitive to alignment. Use the two persistent cases to check any reported repair of the workcell geometry.
 
 The [pin stock comparison](pai-2-compression.md#pin-stock-under-registration-shifts) adds a decision to the registration evidence. At 18.95 mm nominal, the centered export passes, but only ten of 25 sampled shifts preserve the radial reserve at all seats.
+
+The [shared collision control](pai-2-compression.md#shared-collision-geometry-under-visual-guidance) matched 3,600 source decisions while preserving the WEB 400 visual guidance. Eleven stock checks still missed the reserve. This is a local mitigation for the archived export.

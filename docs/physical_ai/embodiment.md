@@ -2527,3 +2527,14 @@ Run `python -m projects.manipulator.embodiment_wall_profile_schedule_upper` for 
 | Torque only, half bin | 8.283050 | 46,992 | 0.986662 |
 
 Both runs reached dwell without clipping. Relative to the same schedule at 5.94 mm, the effective margins increased by 7,028 and 7,148 N·m/rad respectively. Only the matched case has a paired B control at this endpoint. The two conditions were selected for their tight margins at the thinner wall. Other phase and assignment combinations and intermediate thicknesses remain unverified for this schedule.
+
+### Midpoint of the wall range
+
+Run `python -m projects.manipulator.embodiment_wall_profile_schedule_midpoint` for the [5.96 mm comparison](embodiment-wall-profile-schedule-midpoint-v1.json). The reference prediction averages the 5.94 and 5.98 mm endpoint results for the same assignment and phase. Keep the retimed schedule fixed at station 01. In the torque-only case the predictor and estimator use 5.94 mm.
+
+| Geometry and phase | Tracking RMS (mm) | RMS minus prediction (µm) | Effective stiffness margin (N·m/rad) | Peak displacement (µm) |
+|---|---:|---:|---:|---:|
+| Matched, zero | 8.417469 | +0.531 | 52,567 | 0.985076 |
+| Torque only, half bin | 8.283128 | −0.436 | 43,410 | 0.987708 |
+
+Both simulations passed. Tracking, stiffness margin, displacement and mass fell within their respective endpoint ranges. The modeled forearm weighed 0.786872 kg. Linear interpolation overstated the matched tracking headroom by 0.531 µm, leaving 2.531 µm in the simulation. The three sampled thicknesses do not certify the entire interval.

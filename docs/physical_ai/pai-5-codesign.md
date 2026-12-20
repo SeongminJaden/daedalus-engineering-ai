@@ -94,3 +94,5 @@ At [station 02](embodiment.md#frozen-schedule-at-station-02) both zero-phase ass
 The [two-station comparison](embodiment.md#two-station-schedule-comparison) closes the phase matrix at one wall thickness. Retiming recovered both station 01 failures and preserved all station 02 passes.
 
 The [5.98 mm endpoint](embodiment.md#retimed-schedule-at-the-upper-wall) passed the two previously limiting cases with 0.675 g of forearm mass headroom. The narrow mass allowance and thicker wall constrain further section changes.
+
+The [5.96 mm midpoint](embodiment.md#midpoint-of-the-wall-range) passed both selected conditions. The 0.531 µm tracking residual at matched zero phase matters against only 2.531 µm of simulated headroom.

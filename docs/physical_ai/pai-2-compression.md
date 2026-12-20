@@ -13353,3 +13353,18 @@ Run `python -m scripts.workcell_ring_stock` for the [nested stock screens](workc
 | 200 µm | 25 | 18.84962 | 19.17146 | 10 |
 
 The smallest stock candidate, 18.95 mm, passes the centered export but misses the reserve in 21 of 900 seat-offset pairs. At (+200, +200) µm, `bushing-2-6` falls 50.19 µm short. On the original bores using the same measured directions, 19.10 mm passes all 900 pairs. Direct maximum-diameter replay reproduced the 24 limiting margins across both meshes, three grids and four candidates. The limits are rounded for display. No continuous registration tolerance or retention criterion was evaluated.
+
+### Shared collision geometry under visual guidance
+
+Run `python -m scripts.workcell_ring_proxy RETURNED_400.glb` for the [paired collision results](workcell-ring-proxy-v1.json). Keep the direction measured on each WEB 400 visual bushing and place the [shared collision mesh](workcell-bushing-collision-v1.glb) at its original transform. Compare projected radial clearance against the original and exported contact surfaces. The [interactive study](https://SeongminJaden.github.io/daedalus-engineering-ai/#ring-title) displays the three surfaces side by side.
+
+| Nominal pin (mm) | Export failures | Proxy failures | Original failures |
+|---|---:|---:|---:|
+| 18.95 | 21 | 0 | 0 |
+| 19.00 | 56 | 0 | 0 |
+| 19.10 | 107 | 0 | 0 |
+| 19.20 | 253 | 11 | 11 |
+
+Each column uses 900 seat-offset pairs per diameter, a 10 µm upper diameter allowance and a 25 µm radial reserve. The 60,796-byte proxy changed 426 decisions relative to the visual export and matched the source on all 3,600 comparisons. At 19.20 mm, eleven offsets on `bushing-1-7` still missed the reserve.
+
+The maximum vertex discrepancy was 0.0611 µm or less. With identical face indices, corresponding points on a triangle have the same barycentric weights, so their separation cannot exceed the largest vertex discrepancy. Orthogonal projection preserves this bound. The measured radial margins differed by at most 0.0338 µm. No sampled stock decision fell inside the corresponding uncertainty band. This argument assumes the same pin axis on both surfaces and does not cover changes to visual guidance or simulator collision preprocessing.

@@ -1122,3 +1122,5 @@ The [station 02 schedule transfer](embodiment-wall-profile-schedule-transfer-v1.
 The [two-station comparison](embodiment-wall-profile-schedule-stations-v1.json) contributes four half-bin simulations at station 02. The eight paired conditions comprise 16 development trajectories including earlier controls.
 
 The [upper-wall replay](embodiment-wall-profile-schedule-upper-v1.json) adds two trajectories. The matched zero-phase record links to an archived B control. Preserve the missing torque-only half-bin B comparison as null. The lower endpoint is a geometry contrast, not a same-wall schedule pair.
+
+The [wall midpoint comparison](embodiment-wall-profile-schedule-midpoint-v1.json) contributes two simulated development trajectories. The endpoint averages are predictions derived from earlier runs. Keep their signed residuals separate from simulated measurements.

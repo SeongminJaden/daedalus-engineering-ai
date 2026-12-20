@@ -106,7 +106,7 @@ function ringStudy() {
   const data = JSON.parse(document.getElementById('ring-data').textContent);
   const stock = document.getElementById('ring-stock');
   const controls = ['ring-x', 'ring-z'].map(id => document.getElementById(id));
-  const rows = studyRows(panel, ['WEB export', 'Source replay'], [data, data]);
+  const rows = studyRows(panel, ['WEB export', 'Source replay', 'Collision proxy'], [data, data, data]);
   function update() {
     const [x, z] = controls.map(control => {
       const value = Number(control.value);
