@@ -8,7 +8,7 @@ STRUCTURE_SHA = "8f6856eea8cf01cd218e1f9851d43caf4acc6cb69d0f4af7672d1ad845a74e8
 TASK = "panel_rows-01"
 
 
-def run_case(updates, *, phases=(), task_id=TASK, velocity_phase=.5):
+def run_case(updates, *, phases=(), task_id=TASK, velocity_phase=.5, observe=None):
     control = ref.frozen("embodiment-fixture-section-early-structure-v1.json", STRUCTURE_SHA)
     spec = ref.load_spec((ref.ROOT / "embodiment-task-family-v1.json").read_bytes())
     states = []
@@ -33,7 +33,7 @@ def run_case(updates, *, phases=(), task_id=TASK, velocity_phase=.5):
         return assess(arm,list(dims),dict(states=samples, physical_payload_kg=spec["evaluator_only"]["physical_payload_kg"]),
                       spec["controller"]["known_payload_center_tool_m"],
                       mesh["shear_area_factor"]*mesh["assumed_isotropic_shear_modulus_pa"],
-                      control["specified_support_nm_rad"], control["budget_m"]) if samples else None
+                      control["specified_support_nm_rad"], control["budget_m"], observe=observe) if samples else None
 
     result = dict(updates_to_adopt=updates, prefix_sha256=prefix.hexdigest(), prefix_count=min(len(states),98),
                   task_sha256=task["task_sha256"], run=run, structure=screen(states), sample_count=len(states))

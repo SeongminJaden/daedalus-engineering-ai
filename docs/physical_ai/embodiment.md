@@ -1760,3 +1760,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_ramp_matrix` for 
 | 02 | 0.5 | 1,546,623 | 1,502,194 | 8.159 → 8.357 mm |
 
 Required stiffnesses are in N·m/rad rounded up. At 1.8 MN·m/rad, corresponding to a 10% shortfall from 2 MN·m/rad, the ramp meets the 1 µm displacement allowance in four cases and immediate adoption in two. The smallest ramp margin is 22,590 N·m/rad. Transfer RMS increases in every pair. Dwell confirmation times are unchanged. Neither schedule incurs sampled joint travel violations or torque clipping. This comparison uses one-way structural estimates on development trajectories.
+
+### Bending stress during payload adoption
+
+Run `python -m projects.manipulator.embodiment_fixture_section_ramp_stress` for the [paired stress and displacement peaks](embodiment-fixture-section-ramp-stress-v1.json). At station 01 with half-bin velocity offset, evaluate the four outer corners of the 80 × 100 × 6 mm forearm root under simultaneous bending about both transverse axes. Each replay reproduces the archived rigid and structural summaries across 768 samples.
+
+| Schedule | Absolute bending stress | Tool displacement at 1.8 MN·m/rad | Time of both peaks |
+|---|---:|---:|---:|
+| Immediate | 60.916 kPa | 1.00948 µm | 0.51042 s |
+| Four updates | 59.885 kPa | 0.99348 µm | 0.54167 s |
+
+The ramp reduces peak nominal bending stress by 1.69%. It leaves only 6.52 nm of modeled margin under the 1 µm displacement limit. The stress calculation excludes axial and shear stresses and local stress concentrations. The sampled equivalent-static result does not establish strength or fatigue life.

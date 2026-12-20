@@ -12574,3 +12574,17 @@ Run `python -m scripts.workcell_jacket_deletion` for the [deletion experiment](w
 | 8 | 7 | 10/16 | 16/16 |
 
 Dropping either of two adjacent A strands can leave the same color sequence with different labels. A gap above or equal to 13.5 mm identifies the skipped interior position. An omitted endpoint leaves no double gap. The classifier receives neither the absolute location nor a flag for endpoint loss. The denominators count overlapping synthetic views. The experiment assumes accurate remaining colors and known scale.
+
+### Localization error after a missing detection
+
+Run `python -m scripts.workcell_jacket_localization` for the [bounded center errors](workcell-jacket-localization-v1.json). Each transverse center can move independently within a specified radius. Two neighboring gaps share one center, so flipping both gap decisions may be impossible. Propagate the feasible interval of the current center error through each gap and retain every attainable sequence. A gap of exactly 13.5 mm is long.
+
+For four nominal strands with one missing detection, the frozen lookup uses the original pitch bins. The bounded lookup accepts only when every compatible class vector agrees.
+
+| Center error radius | Frozen views always correct | Frozen views allowing a wrong decision | Bounded views always correct | Bounded views allowing abstention |
+|---|---:|---:|---:|---:|
+| 2.24 mm | 40 | 0 | 40 | 0 |
+| 2.25 mm | 20 | 14 | 10 | 30 |
+| 2.26 mm | 0 | 36 | 4 | 36 |
+
+The nominal half-gap difference is 4.5 mm. Two opposing center errors of 2.25 mm can reach that difference. At the boundary, the calculation uses the actual GLB coordinates. With 2.26 mm errors the bounded rule avoids all wrong labels, but only four views remain unambiguous for every permitted perturbation. Counts describe possible outcomes per view, not error probabilities. These are synthetic perturbations of the local fixture.

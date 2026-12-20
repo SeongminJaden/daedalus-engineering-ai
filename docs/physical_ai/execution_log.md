@@ -16396,3 +16396,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Four paired cases](embodiment.md#uniform-payload-ramp-across-stations) support a common ramp under 10% stiffness loss, with higher transfer RMS. Next quantify peak forearm root bending stress on the limiting station 01 half-bin trajectory for both schedules, retaining matched displacement and peak timing.
 
 [Missing strand](pai-2-compression.md#one-missing-strand-without-a-known-slot) resolves 40/40 nominal width-four views with metric pitch and 4/40 with order alone. Next test bounded transverse localization errors against the 13.5 mm cutoff and distinguish false acceptance from abstention. Local control only. No organizer email update. Live issue reports and APP eligibility remain unverified. No uploads or spending.
+
+### Root bending and localization bounds — 2026-12-20 KST
+
+[Biaxial bending](embodiment.md#bending-stress-during-payload-adoption) peaks with displacement for both schedules. Next perturb the 6 mm wall by ±0.1 mm in the limiting ramp case with fixed external dimensions. Keep nominal controller geometry and update plant inertia and beam properties together. Verify tracking, stress and displacement against the nominal replay.
+
+[Bounded localization](pai-2-compression.md#localization-error-after-a-missing-detection) permits wrong decisions in 36 of 40 width-four views at a 2.26 mm radius. Next compare continuous relative coordinates with the binary gap lookup, allowing an unknown common translation. Offline fixture only. No new organizer email. Live issue reports and APP eligibility remain unverified. No uploads or spending.

@@ -22,7 +22,7 @@ def section_arm(arm, dims):
     return copy
 
 
-def assess(arm,dims,trace,com,shear_factor_g,k,budget):
+def assess(arm,dims,trace,com,shear_factor_g,k,budget,*,observe=None):
     arm=section_arm(arm,dims)
     link=arm.link("forearm")
     prop=link.genome.section_properties()
@@ -42,6 +42,8 @@ def assess(arm,dims,trace,com,shear_factor_g,k,budget):
         frame=fk.link_transforms["forearm"]
         lever=frame[:3,:3].T@(fk.tool[:3,3]-frame[:3,3])-np.array([length,0.,0.])
         static,coef,_,_=propagate(end,root,slope,m,lever)
+        if observe is not None:
+            observe(state,link,m,static,coef)
         interval=bounds(static,coef,budget)
         if interval is None:
             impossible+=1

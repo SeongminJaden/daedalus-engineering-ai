@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "full_rigid_and_structural_summary_verified": true,
+      "peaks": {
+        "bending_pa": {
+          "bending_pa": -60916.14362994656,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 1.0094774238798775e-06,
+          "moment_local_nm": [
+            0.3564344177957737,
+            -0.530066101093528,
+            -2.810773545270034
+          ],
+          "tick": 98,
+          "time_s": 0.5104166666666666,
+          "tool_vector_local_m": [
+            -4.572705710447967e-07,
+            -8.734671481264212e-07,
+            2.1680275672466932e-07
+          ]
+        },
+        "displacement_m": {
+          "bending_pa": -60916.14362994656,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 1.0094774238798775e-06,
+          "moment_local_nm": [
+            0.3564344177957737,
+            -0.530066101093528,
+            -2.810773545270034
+          ],
+          "tick": 98,
+          "time_s": 0.5104166666666666,
+          "tool_vector_local_m": [
+            -4.572705710447967e-07,
+            -8.734671481264212e-07,
+            2.1680275672466932e-07
+          ]
+        }
+      },
+      "prefix_sha256": "652a5654be08836281a6eb0accba39eb3d711c7fff363e7932dfc73fa822e9ad",
+      "sample_count": 768,
+      "schedule": "immediate"
+    },
+    {
+      "full_rigid_and_structural_summary_verified": true,
+      "peaks": {
+        "bending_pa": {
+          "bending_pa": -59885.45849476031,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 9.934780832702252e-07,
+          "moment_local_nm": [
+            0.3440811730282542,
+            -0.5111713267725053,
+            -2.7745756220672924
+          ],
+          "tick": 104,
+          "time_s": 0.5416666666666666,
+          "tool_vector_local_m": [
+            -4.52789541102105e-07,
+            -8.593761697321103e-07,
+            2.0845366944094054e-07
+          ]
+        },
+        "displacement_m": {
+          "bending_pa": -59885.45849476031,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 9.934780832702252e-07,
+          "moment_local_nm": [
+            0.3440811730282542,
+            -0.5111713267725053,
+            -2.7745756220672924
+          ],
+          "tick": 104,
+          "time_s": 0.5416666666666666,
+          "tool_vector_local_m": [
+            -4.52789541102105e-07,
+            -8.593761697321103e-07,
+            2.0845366944094054e-07
+          ]
+        }
+      },
+      "prefix_sha256": "652a5654be08836281a6eb0accba39eb3d711c7fff363e7932dfc73fa822e9ad",
+      "sample_count": 768,
+      "schedule": "ramp"
+    }
+  ],
+  "schema": "daedalus.fixture_section_ramp_stress.v1",
+  "scope": "Simultaneous biaxial normal bending stress at outer corners of the nominal tube. Axial and shear stresses excluded. The rigid prescribed-response loads do not vary with support compliance. 192 Hz equivalent-static samples, no strength or fatigue verdict.",
+  "source_sha256": "dee07a6fe9af88c1ba32c67fc6a53913f17294ef28eea85d22d65db778acaa02",
+  "support_nm_rad": 1800000.0,
+  "task_id": "panel_rows-01",
+  "velocity_phase": 0.5
+}

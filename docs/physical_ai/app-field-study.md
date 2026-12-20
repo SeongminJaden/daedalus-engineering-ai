@@ -383,3 +383,5 @@ The [two-landmark control](jacket-pair.glb) changes only the vertex colors of th
 For the [landmark confusion control](pai-2-compression.md#confusing-one-landmark-with-the-other), retain the original lookup before adding C-to-D and D-to-C readings. Distinguish unseen observations from ambiguous matches and wrong labels. A full-width crop can still be ambiguous with symmetric landmark placement.
 
 Run `python -m scripts.workcell_jacket_deletion` for the [missing detection control](pai-2-compression.md#one-missing-strand-without-a-known-slot). The script checks the fixture hash and pitch, scans the intact GLB and removes one detection per crop in memory. Record the remaining class vector in image order. The 13.5 mm cutoff assumes metric spacing.
+
+For the [localization control](pai-2-compression.md#localization-error-after-a-missing-detection), keep the exact GLB coordinates and the equality convention at 13.5 mm. Report coverage under bounded errors separately from measured camera accuracy.

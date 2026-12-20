@@ -1,0 +1,382 @@
+{
+  "schema": "daedalus.jacket_localization.v1",
+  "source_sha256": "0ca477a7f28a45282b37528187f8cf31b6bc2c30ec2f0a4fbb0759133b823895",
+  "cases": [
+    {
+      "width": 4,
+      "radius_mm": 0,
+      "views": 40,
+      "frozen": {
+        "always_correct": 40,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      },
+      "bounded": {
+        "always_correct": 40,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      }
+    },
+    {
+      "width": 4,
+      "radius_mm": 2.24,
+      "views": 40,
+      "frozen": {
+        "always_correct": 40,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      },
+      "bounded": {
+        "always_correct": 40,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      }
+    },
+    {
+      "width": 4,
+      "radius_mm": 2.25,
+      "views": 40,
+      "frozen": {
+        "always_correct": 20,
+        "can_mislabel": 14,
+        "can_abstain": 10
+      },
+      "bounded": {
+        "always_correct": 10,
+        "can_mislabel": 0,
+        "can_abstain": 30
+      }
+    },
+    {
+      "width": 4,
+      "radius_mm": 2.26,
+      "views": 40,
+      "frozen": {
+        "always_correct": 0,
+        "can_mislabel": 36,
+        "can_abstain": 26
+      },
+      "bounded": {
+        "always_correct": 4,
+        "can_mislabel": 0,
+        "can_abstain": 36
+      }
+    },
+    {
+      "width": 4,
+      "radius_mm": 3.0,
+      "views": 40,
+      "frozen": {
+        "always_correct": 0,
+        "can_mislabel": 36,
+        "can_abstain": 26
+      },
+      "bounded": {
+        "always_correct": 4,
+        "can_mislabel": 0,
+        "can_abstain": 36
+      }
+    },
+    {
+      "width": 5,
+      "radius_mm": 0,
+      "views": 40,
+      "frozen": {
+        "always_correct": 40,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      },
+      "bounded": {
+        "always_correct": 40,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      }
+    },
+    {
+      "width": 5,
+      "radius_mm": 2.24,
+      "views": 40,
+      "frozen": {
+        "always_correct": 40,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      },
+      "bounded": {
+        "always_correct": 40,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      }
+    },
+    {
+      "width": 5,
+      "radius_mm": 2.25,
+      "views": 40,
+      "frozen": {
+        "always_correct": 16,
+        "can_mislabel": 8,
+        "can_abstain": 20
+      },
+      "bounded": {
+        "always_correct": 18,
+        "can_mislabel": 0,
+        "can_abstain": 22
+      }
+    },
+    {
+      "width": 5,
+      "radius_mm": 2.26,
+      "views": 40,
+      "frozen": {
+        "always_correct": 0,
+        "can_mislabel": 26,
+        "can_abstain": 40
+      },
+      "bounded": {
+        "always_correct": 14,
+        "can_mislabel": 0,
+        "can_abstain": 26
+      }
+    },
+    {
+      "width": 5,
+      "radius_mm": 3.0,
+      "views": 40,
+      "frozen": {
+        "always_correct": 0,
+        "can_mislabel": 26,
+        "can_abstain": 40
+      },
+      "bounded": {
+        "always_correct": 14,
+        "can_mislabel": 0,
+        "can_abstain": 26
+      }
+    },
+    {
+      "width": 6,
+      "radius_mm": 0,
+      "views": 36,
+      "frozen": {
+        "always_correct": 36,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      },
+      "bounded": {
+        "always_correct": 36,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      }
+    },
+    {
+      "width": 6,
+      "radius_mm": 2.24,
+      "views": 36,
+      "frozen": {
+        "always_correct": 36,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      },
+      "bounded": {
+        "always_correct": 36,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      }
+    },
+    {
+      "width": 6,
+      "radius_mm": 2.25,
+      "views": 36,
+      "frozen": {
+        "always_correct": 12,
+        "can_mislabel": 6,
+        "can_abstain": 24
+      },
+      "bounded": {
+        "always_correct": 22,
+        "can_mislabel": 0,
+        "can_abstain": 14
+      }
+    },
+    {
+      "width": 6,
+      "radius_mm": 2.26,
+      "views": 36,
+      "frozen": {
+        "always_correct": 0,
+        "can_mislabel": 18,
+        "can_abstain": 36
+      },
+      "bounded": {
+        "always_correct": 18,
+        "can_mislabel": 0,
+        "can_abstain": 18
+      }
+    },
+    {
+      "width": 6,
+      "radius_mm": 3.0,
+      "views": 36,
+      "frozen": {
+        "always_correct": 0,
+        "can_mislabel": 18,
+        "can_abstain": 36
+      },
+      "bounded": {
+        "always_correct": 18,
+        "can_mislabel": 0,
+        "can_abstain": 18
+      }
+    },
+    {
+      "width": 7,
+      "radius_mm": 0,
+      "views": 28,
+      "frozen": {
+        "always_correct": 28,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      },
+      "bounded": {
+        "always_correct": 28,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      }
+    },
+    {
+      "width": 7,
+      "radius_mm": 2.24,
+      "views": 28,
+      "frozen": {
+        "always_correct": 28,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      },
+      "bounded": {
+        "always_correct": 28,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      }
+    },
+    {
+      "width": 7,
+      "radius_mm": 2.25,
+      "views": 28,
+      "frozen": {
+        "always_correct": 8,
+        "can_mislabel": 4,
+        "can_abstain": 20
+      },
+      "bounded": {
+        "always_correct": 20,
+        "can_mislabel": 0,
+        "can_abstain": 8
+      }
+    },
+    {
+      "width": 7,
+      "radius_mm": 2.26,
+      "views": 28,
+      "frozen": {
+        "always_correct": 0,
+        "can_mislabel": 12,
+        "can_abstain": 28
+      },
+      "bounded": {
+        "always_correct": 16,
+        "can_mislabel": 0,
+        "can_abstain": 12
+      }
+    },
+    {
+      "width": 7,
+      "radius_mm": 3.0,
+      "views": 28,
+      "frozen": {
+        "always_correct": 0,
+        "can_mislabel": 12,
+        "can_abstain": 28
+      },
+      "bounded": {
+        "always_correct": 16,
+        "can_mislabel": 0,
+        "can_abstain": 12
+      }
+    },
+    {
+      "width": 8,
+      "radius_mm": 0,
+      "views": 16,
+      "frozen": {
+        "always_correct": 16,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      },
+      "bounded": {
+        "always_correct": 16,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      }
+    },
+    {
+      "width": 8,
+      "radius_mm": 2.24,
+      "views": 16,
+      "frozen": {
+        "always_correct": 16,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      },
+      "bounded": {
+        "always_correct": 16,
+        "can_mislabel": 0,
+        "can_abstain": 0
+      }
+    },
+    {
+      "width": 8,
+      "radius_mm": 2.25,
+      "views": 16,
+      "frozen": {
+        "always_correct": 4,
+        "can_mislabel": 2,
+        "can_abstain": 12
+      },
+      "bounded": {
+        "always_correct": 12,
+        "can_mislabel": 0,
+        "can_abstain": 4
+      }
+    },
+    {
+      "width": 8,
+      "radius_mm": 2.26,
+      "views": 16,
+      "frozen": {
+        "always_correct": 0,
+        "can_mislabel": 6,
+        "can_abstain": 16
+      },
+      "bounded": {
+        "always_correct": 10,
+        "can_mislabel": 0,
+        "can_abstain": 6
+      }
+    },
+    {
+      "width": 8,
+      "radius_mm": 3.0,
+      "views": 16,
+      "frozen": {
+        "always_correct": 0,
+        "can_mislabel": 6,
+        "can_abstain": 16
+      },
+      "bounded": {
+        "always_correct": 10,
+        "can_mislabel": 0,
+        "can_abstain": 6
+      }
+    }
+  ],
+  "scope": "One missing detection, exact colors and independent bounded center errors. Measured GLB centers. Gaps below 13.5 mm are short. Mislabel and abstention counts may overlap across different feasible readings of the same view."
+}
