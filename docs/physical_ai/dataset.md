@@ -1004,3 +1004,5 @@ The [wall and encoder matrix](embodiment-fixture-section-origin-matrix-v1.json) 
 The [station transfer](embodiment-fixture-section-station-transfer-v1.json) adds two station 02 development trajectories. The station 01 references already appear in the wall matrix. Preserve the selection rule and task hashes when comparing stations. Neither target belongs to the held-out split.
 
 The [crossed station study](embodiment-fixture-section-station-cross-v1.json) adds two station 02 development trajectories and reuses six. Pair by station and velocity offset before differencing readings. Keep unconfirmed dwell times missing and exclude incomplete pairs from numerical contrasts while retaining their failure records.
+
+The [matched-reading archive](embodiment-fixture-section-station-matched-v1.json) adds two exact-reading trajectories for station 02 and reuses ten controls. The eight signed differences share four references. Keep each reference and both perturbations together when resampling.

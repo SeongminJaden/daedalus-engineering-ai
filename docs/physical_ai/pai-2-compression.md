@@ -12705,3 +12705,16 @@ Each sign gave the same counts across 51,200 synthetic endpoint patterns. The ta
 | 2.26 | 0.10 | 48,320 | 0 | 2,880 | 0 |
 
 At 2.26 mm, assuming exact registration admits 888 incorrect maps even when the matcher rejects every inconsistent pair. Allowing the injected shift removes incorrect acceptance on this grid. The result depends on a single rigid translation and the known center error bound. These stress counts do not estimate camera failure rates.
+
+### Registration from independent landmarks
+
+Run `python -m scripts.workcell_jacket_landmarks` for the [two-landmark comparison](workcell-jacket-landmarks-v1.json). Place two synthetic reference points 80 mm apart outside the cable association problem. Shift scan B by 0.10 mm. Each landmark observation can err by 0.03 mm, so each measured shift defines a translation interval with half-width 0.06 mm. Compare its intersection with the other landmark's interval against using the midpoint alone. Cross all 16 landmark error endpoint patterns with 51,200 cable patterns per center error bound.
+
+| Cable error (mm) | Translation estimate | Correct | Wrong | Ambiguous | Inconsistent |
+|---|---|---:|---:|---:|---:|
+| 2.24 | Midpoint | 369,200 | 144 | 0 | 449,856 |
+| 2.24 | Intersection | 817,904 | 0 | 1,296 | 0 |
+| 2.26 | Midpoint | 345,776 | 17,712 | 24,384 | 431,328 |
+| 2.26 | Intersection | 773,120 | 0 | 46,080 | 0 |
+
+The midpoint can exclude the true translation even when both landmarks meet their error bounds. Retaining the interval admits the true association throughout this grid. The matcher abstains when several maps remain. This control assumes known landmark identities and a rigid translation. Counts describe synthetic patterns, not measured camera reliability.

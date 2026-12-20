@@ -16456,3 +16456,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Reading contrasts](embodiment.md#reading-effects-across-stations) change sign between development stations for terminal error. Next add the matched 5.90 mm controller reading at both station 02 offsets. Compare with the archived station 01 matched controls and quantify the worst positioning penalty from either sign of measurement error. Keep held-out tasks sealed.
 
 [Relative translation](pai-2-compression.md#relative-scan-translation) of 0.10 mm yielded 888 incorrect maps per sign at 2.26 mm when registration was assumed exact. Allowing that translation eliminated errors on the synthetic grid. Next test a bound derived from independent landmarks with known localization uncertainty. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Matched readings and independent landmarks — 2026-12-20 KST
+
+[Exact wall controls](embodiment.md#matched-wall-readings-as-controls) show a worst observed increase of 82.755 µm from measurement error. Next compare one-update and four-update mass adoption at station 01 with zero velocity offset and 5.90/5.92 mm controller readings on the same 5.90 mm plant. Reuse the four-update archive. Station 01 summaries omit prefix hashes, so verify the shared mass estimate and report any unverified prefix equality. Keep held-out targets sealed.
+
+[Landmark intervals](pai-2-compression.md#registration-from-independent-landmarks) removed wrong associations at 2.26 mm but left 46,080 ambiguous synthetic patterns. Next inject a single landmark offset and test whether a third reference detects disagreement before association. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

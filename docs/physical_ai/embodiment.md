@@ -1879,3 +1879,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_station_cross` fo
 | 02 | Half bin | −93.003 | 0 | −5.816 |
 
 The sign of the terminal error change reverses between stations at both offsets. The structural estimate decreases in every pair. Selecting a controller solely by predicted displacement would miss the positioning penalty at station 01. All eight development simulations pass the support and dwell criteria. Each displacement difference uses a fixed support within its pair, 1.8 MN·m/rad for station 01 at half bin and 1.8056025 MN·m/rad otherwise. These perturbations represent measurement error. They do not establish an optimal calibration.
+
+### Matched wall readings as controls
+
+Run `python -m projects.manipulator.embodiment_fixture_section_station_matched` for the [paired errors](embodiment-fixture-section-station-matched-v1.json). Hold the wall at 5.90 mm. Subtract the terminal position error at the exact reading from the error at each perturbed reading, keeping station and encoder origin fixed. Negative values indicate smaller terminal error at 4 s.
+
+| Station | Velocity offset | Change at 5.88 mm (µm) | Change at 5.92 mm (µm) |
+|---|---|---:|---:|
+| 01 | Zero | −150.130 | +82.755 |
+| 01 | Half bin | +59.250 | +75.734 |
+| 02 | Zero | −111.860 | −122.985 |
+| 02 | Half bin | +1.531 | −91.472 |
+
+The largest increase is 82.755 µm at station 01 with zero offset. At station 02 with zero offset, both perturbations reduce terminal error. A comparison of the two endpoints alone misses this interior maximum. All 12 development trajectories meet the support and dwell criteria. The observed reductions do not justify biasing a sensor. Compare controller schedules at fixed readings to isolate the effect of adaptation.

@@ -403,3 +403,5 @@ For [inferred correspondences](pai-2-compression.md#inferring-matches-from-cable
 The [ordered alignment control](pai-2-compression.md#ordered-maps-and-nominal-cable-spacing) assumes 9 mm pitch and a common translation. Retain the source pitch and measure registration separately before interpreting an empty set of candidate maps as a change to the cable geometry.
 
 For the [translation control](pai-2-compression.md#relative-scan-translation), estimate the registration bound using independent fixture landmarks. Keep an empty candidate set distinct from several valid maps. Check the calibration and the center error bound before attributing either outcome to compression.
+
+For [landmark registration](pai-2-compression.md#registration-from-independent-landmarks), record both landmark positions in each view. If the translation intervals do not intersect, flag the calibration model before matching cables. The synthetic 0.03 mm error bound requires independent verification for each imaging setup.

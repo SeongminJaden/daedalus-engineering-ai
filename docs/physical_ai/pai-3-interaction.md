@@ -369,3 +369,5 @@ The [station 01 matrix](embodiment.md#wall-and-encoder-matrix) closes the two-or
 [Station transfer](embodiment.md#transfer-to-the-second-development-station) preserved the frozen support rating in the two selected conditions. The later dwell confirmation on station 01 did not recur at station 02. Cross the two wall readings with both offsets before attributing the timing difference to a controller input.
 
 The [reading contrast](embodiment.md#reading-effects-across-stations) reverses the direction of terminal error change between stations at both velocity offsets. Include the worst station error alongside displacement and dwell time when screening controller choices.
+
+[Matched readings](embodiment.md#matched-wall-readings-as-controls) expose a larger terminal error at the center reading than at either endpoint for station 02 at zero velocity offset. Include the center reading in controller comparisons.

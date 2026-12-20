@@ -1,0 +1,77 @@
+{
+  "schema": "daedalus.jacket_landmarks.v1",
+  "source_sha256": [
+    "016b0f785e14fac40e3df67e4dad4c3737531694439fb08132e15a03a6cb4a0f",
+    "0ca477a7f28a45282b37528187f8cf31b6bc2c30ec2f0a4fbb0759133b823895"
+  ],
+  "cases": [
+    {
+      "repeat": false,
+      "radius_mm": 2.24,
+      "midpoint": {
+        "correct": 295360,
+        "wrong": 112,
+        "ambiguous": 0,
+        "inconsistent": 359888
+      },
+      "intersection": {
+        "correct": 654352,
+        "wrong": 0,
+        "ambiguous": 1008,
+        "inconsistent": 0
+      }
+    },
+    {
+      "repeat": false,
+      "radius_mm": 2.26,
+      "midpoint": {
+        "correct": 276480,
+        "wrong": 13840,
+        "ambiguous": 18880,
+        "inconsistent": 346160
+      },
+      "intersection": {
+        "correct": 619520,
+        "wrong": 0,
+        "ambiguous": 35840,
+        "inconsistent": 0
+      }
+    },
+    {
+      "repeat": true,
+      "radius_mm": 2.24,
+      "midpoint": {
+        "correct": 73840,
+        "wrong": 32,
+        "ambiguous": 0,
+        "inconsistent": 89968
+      },
+      "intersection": {
+        "correct": 163552,
+        "wrong": 0,
+        "ambiguous": 288,
+        "inconsistent": 0
+      }
+    },
+    {
+      "repeat": true,
+      "radius_mm": 2.26,
+      "midpoint": {
+        "correct": 69296,
+        "wrong": 3872,
+        "ambiguous": 5504,
+        "inconsistent": 85168
+      },
+      "intersection": {
+        "correct": 153600,
+        "wrong": 0,
+        "ambiguous": 10240,
+        "inconsistent": 0
+      }
+    }
+  ],
+  "shift_mm": 0.1,
+  "landmark_error_mm": 0.03,
+  "landmark_spacing_mm": 80,
+  "scope": "Synthetic translation only. Cross every cable endpoint pattern with 16 landmark error patterns. Score the entire association map, including nonmatches."
+}
