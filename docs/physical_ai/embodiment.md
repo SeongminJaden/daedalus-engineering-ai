@@ -2468,3 +2468,16 @@ The torque-only half-bin case governs. Add the required 36,500 N·m/rad reserve 
 | Torque only | 42,834 | 36,500 |
 
 Use `--rating-cap-nm-rad 2035549` to test the relaxed ceiling. The archived intervals bound sampled displacement at 1 µm for the calculated rating. All four rigid trajectories pass tracking, dwell and clipping checks. The maximum modeled forearm mass is 0.789325 kg against 0.790 kg. The model excludes support hardware mass and assumes one-way coupling. No physical support was selected or tested.
+
+### Retiming payload adoption at the original rating
+
+Run `python -m projects.manipulator.embodiment_wall_profile_schedule` for the [five candidate estimates and two simulated trajectories](embodiment-wall-profile-schedule-v1.json). Keep the 5.94 mm wall, station 01, 2,030,000 N·m/rad rating and 10% loss assumption. Each step beyond B adds one percentage point to the first cumulative update and subtracts one from the third.
+
+Extrapolate the matched tracking change and torque-only stiffness change from A to B at zero phase. Apply the latter slope to B's half-bin result. Select the first step with predicted tracking headroom of at least 1 µm and stiffness surplus of at least 1,000 N·m/rad. Step three gives cumulative fractions of approximately 0.393333, 0.666667, 0.92 and 1. The screen predicted 2.053 µm tracking headroom and 3,085 N·m/rad surplus in the respective limiting cases.
+
+| Geometry and phase | Tracking RMS (mm) | Peak displacement (µm) | Effective stiffness margin (N·m/rad) |
+|---|---:|---:|---:|
+| Torque only, half bin | 8.284078 | 0.988744 | 39,843 |
+| Matched, zero | 8.417945 | 0.986121 | 49,003 |
+
+Both simulations met dwell without clipping. Each retained its corresponding B fit and first 98 samples. In the torque-only half-bin case the schedule reversed a 4,994 N·m/rad shortfall into a 3,343 N·m/rad surplus. The matched zero-phase run retained 2.055 µm tracking headroom. Two other phase and geometry combinations remain untested with this schedule.

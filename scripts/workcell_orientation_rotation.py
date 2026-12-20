@@ -13,8 +13,8 @@ REFERENCE = "b2e8ad54d15dfb230631bc238f1ced8031627482199d64f8569c16ee5fa11819"
 ROTATIONS = tuple(range(0, 90, 5))
 
 
-def sweep(mesh, center):
-    """Return tilt in degrees indexed by site, opposing-ray spacing and rotation."""
+def depth_differences(mesh, center):
+    """Central differences in the rotating probe basis."""
     az = 2*np.pi*(np.arange(16)+.5)/16
     theta = np.deg2rad(np.array(ROTATIONS)[:, None] + [0, 180, 90, 270])
     span = np.array(SPANS)[:, None, None] / 1000
@@ -24,7 +24,13 @@ def sweep(mesh, center):
     if not np.isfinite(heights).all():
         raise ValueError("Missing depth sample")
     a, b, c, d = np.moveaxis(heights, -1, 0)
-    return np.degrees(np.arctan(np.hypot(a-b, c-d) / span[:, :, 0]))
+    return a-b, c-d, span[:, :, 0]
+
+
+def sweep(mesh, center):
+    """Return tilt in degrees indexed by site, opposing-ray spacing and rotation."""
+    dx, dz, span = depth_differences(mesh, center)
+    return np.degrees(np.arctan(np.hypot(dx, dz) / span))
 
 
 def study(path):

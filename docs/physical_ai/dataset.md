@@ -1112,3 +1112,5 @@ The [assignment transfer](embodiment-wall-profile-assignment-transfer-v1.json) c
 The [velocity phase comparison](embodiment-wall-profile-assignment-phase-v1.json) contributes two profile B failures paired with archived zero-phase passes. Keep quantizer phase distinct from controller timing and schedule. The common prefix applies within each geometry assignment.
 
 The [common support calculation](embodiment-wall-profile-support-v1.json) derives a rating from four archived development trajectories. It adds no episodes. Peak displacement values apply only to the original rating. Use the interval check for the resized support.
+
+The [retimed schedule](embodiment-wall-profile-schedule-v1.json) adds two development trajectories. The five screening rows are estimates. Use the exact selected fractions from the archive and retain the links to the B controls when completing the phase matrix.

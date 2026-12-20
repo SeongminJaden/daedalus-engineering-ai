@@ -34,3 +34,5 @@ The [directional sweep](pai-2-compression.md#directional-sensitivity-of-the-dept
 [Job 415](pai-2-compression.md#transfer-to-the-isolated-bushing) yielded no flags at local site 15. Use it as the negative control for the existing WEB 400 report. Its source was a different placement from the persistent case.
 
 The [registration grids](workcell-probe-transfer.svg) summarize the existing WEB 400 tilt report. Only the middle and right panels share the exact input placement. The figure is available for follow-up if requested.
+
+Job 415 is a negative control for the 5° flag only. [Directed insertion](pai-2-compression.md#insertion-below-the-tilt-threshold) found interference in 68 of 1,800 settings despite zero flags. Keep this consequence with the existing report. The threshold belongs to the study.

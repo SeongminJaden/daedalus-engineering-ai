@@ -84,3 +84,5 @@ In the [station 01 factorial](embodiment.md#geometry-assignment-factorial), torq
 [Profile B at half-bin phase](embodiment.md#velocity-quantizer-phase-on-profile-b) failed the stiffness reserve under both matched and torque-only geometry despite improved tracking. Retain phase as a design constraint when comparing sections and support ratings.
 
 The [station 01 support calculation](embodiment.md#support-sizing-across-quantizer-phases) rules out profile B under a nominal ceiling of 2,030,000 N·m/rad across the four tested conditions. The relaxed ceiling is a design sensitivity study. Component availability remains unknown.
+
+[Retiming two cumulative updates](embodiment.md#retiming-payload-adoption-at-the-original-rating) recovered the original support rating for the two limiting development cases. Complete the remaining paired simulations before treating this as a substitute for a larger support.

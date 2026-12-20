@@ -13282,3 +13282,22 @@ python -m scripts.workcell_probe_transfer artifacts/beta/complex-workcell-001/wo
 ![Counts above five degrees per probe offset for two workcell placements and one isolated bushing](workcell-probe-transfer.svg)
 
 Run `python -m scripts.plot_probe_transfer` to regenerate the figure from the archived counts. Read the left and middle panels to compare placements. Read the middle and right panels to compare the same placement across scenes. Each cell holds X and Z fixed while varying spacing and orientation.
+
+### Insertion below the tilt threshold
+
+Does a tilt of at most 5° guarantee clearance? Direct a 19.2 mm rigid pin along each measured normal at site 15. Keep the pivot at the source bore center on the upper face (Y = 0.787 m). Probe offsets move the depth samples only. Project the bore triangles onto the plane perpendicular to the pin and require positive full-stroke radial clearance. Repeat each direction on the source bore to isolate the effect of the direction estimate.
+
+| Export | Above 5° | At most 5° | Blocked on export at ≤ 5° | Blocked on source at ≤ 5° |
+|---|---:|---:|---:|---:|
+| 400, bushing-2-5 | 1,800 | 0 | — | — |
+| 400, bushing-3-0 | 857 | 943 | 931 | 914 |
+| 415, bushing-3-0 | 0 | 1,800 | 68 | 36 |
+
+All three vertical controls cleared. On job 415, a 4 mm span rotated by 40° at (−200, +200) µm produced just 0.6334° tilt. Radial clearance changed from +355.91 µm vertically to −58.35 µm along that direction. Replaying the direction on the original bore gave −45.81 µm. An independent point-to-axis distance check found vertices inside the swept pin on both meshes. The 5° threshold is an illustrative inspection rule. These correlated geometric tests do not measure physical contact forces or camera error rates.
+
+[Paired results and worst unflagged settings](workcell-probe-insertion-v1.json) · [Probe grids](workcell-probe-transfer.svg)
+
+```sh
+python -m scripts.workcell_probe_insertion artifacts/beta/complex-workcell-001/workcell_glb.low.glb \
+  artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb
+```

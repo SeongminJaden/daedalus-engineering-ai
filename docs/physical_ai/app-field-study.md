@@ -548,3 +548,16 @@ assert sha256(glb).hexdigest() == "7f620d8d3559c96001425af7165add2881bd7f07e52b5
 If the serializer changes, recheck placement and connectivity before updating the digest. Only compare a future isolated export against a full-scene export from the same desktop build and preset.
 
 For a future desktop comparison, preserve the [registration grid](workcell-probe-transfer.svg) convention. The 25 counts in `above_by_offset` advance Z first, starting at (−200, −200) µm. Plot that value at lower left. Keep the color scale fixed from 0 to 72 and check that the sum equals the total across spans. Record desktop measurements separately from the frozen WEB figure.
+
+### Paired inspection and insertion control
+
+For the two source placements and each future candidate, call `scripts.workcell_probe_insertion.evaluate(original, candidate, 15)`. Archive the returned counts and the candidate digest together. Use the [WEB 415 witness](pai-2-compression.md#insertion-below-the-tilt-threshold) as a prespecified comparison. Preserve the source pivot and apply registration offsets to probe positions only. The following local control should produce 1,800 clear insertions per placement.
+
+```python
+from scripts.workcell_probe_insertion import ROOT, bushings, evaluate
+
+parts = bushings(ROOT / "complex-workcell-001.glb")
+for name in ("bushing-2-5", "bushing-3-0"):
+    row = evaluate(parts[name], parts[name], 15)
+    assert row["source"]["counts"]["within_clear"] == 1800
+```

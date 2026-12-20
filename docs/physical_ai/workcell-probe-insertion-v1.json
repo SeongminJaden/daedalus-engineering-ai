@@ -1,0 +1,200 @@
+{
+  "schema": "daedalus.probe_insertion.v1",
+  "transfer_sha256": "ae4e5053674e61e4d0cb68d9b8e066699734966f2f9ef9608919b1d6e9f977db",
+  "guided_sha256": "ea906c45ca5115191bd30defb1f7d1a855359155c60e5b0ac26ae49f63fae634",
+  "site": 15,
+  "pin_diameter_mm": 19.2,
+  "pivot_y_m": 0.787,
+  "threshold_deg_exclusive": 5,
+  "results": {
+    "reference400": {
+      "above_by_offset": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "export": {
+        "counts": {
+          "above_blocked": 1800,
+          "above_clear": 0,
+          "within_blocked": 0,
+          "within_clear": 0
+        },
+        "worst_unflagged": null,
+        "vertical_um": 83.23755511167796,
+        "baseline_um": -4677.704329601915
+      },
+      "source": {
+        "counts": {
+          "above_blocked": 1800,
+          "above_clear": 0,
+          "within_blocked": 0,
+          "within_clear": 0
+        },
+        "worst_unflagged": null,
+        "vertical_um": 396.9609672367529,
+        "baseline_um": -4680.006641895851
+      }
+    },
+    "placement400": {
+      "above_by_offset": [
+        50,
+        49,
+        49,
+        47,
+        19,
+        49,
+        48,
+        47,
+        31,
+        14,
+        48,
+        47,
+        45,
+        16,
+        10,
+        47,
+        45,
+        32,
+        11,
+        18,
+        46,
+        43,
+        17,
+        11,
+        18
+      ],
+      "export": {
+        "counts": {
+          "above_blocked": 857,
+          "above_clear": 0,
+          "within_blocked": 931,
+          "within_clear": 12
+        },
+        "worst_unflagged": {
+          "offset_xz_um": [
+            200,
+            0
+          ],
+          "span_mm": 2,
+          "rotation_deg": 20,
+          "tilt_deg": 4.993579380992738,
+          "margin_um": -3282.7640028268565
+        },
+        "vertical_um": 134.76157099936614,
+        "baseline_um": -5242.532196975645
+      },
+      "source": {
+        "counts": {
+          "above_blocked": 857,
+          "above_clear": 0,
+          "within_blocked": 914,
+          "within_clear": 29
+        },
+        "worst_unflagged": {
+          "offset_xz_um": [
+            100,
+            200
+          ],
+          "span_mm": 2,
+          "rotation_deg": 80,
+          "tilt_deg": 4.998625044322946,
+          "margin_um": -3126.322451075766
+        },
+        "vertical_um": 396.96615824993665,
+        "baseline_um": -5188.489025014974
+      }
+    },
+    "isolated415": {
+      "above_by_offset": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "export": {
+        "counts": {
+          "above_blocked": 0,
+          "above_clear": 0,
+          "within_blocked": 68,
+          "within_clear": 1732
+        },
+        "worst_unflagged": {
+          "offset_xz_um": [
+            -200,
+            200
+          ],
+          "span_mm": 4,
+          "rotation_deg": 40,
+          "tilt_deg": 0.633407008271557,
+          "margin_um": -58.350845272832075
+        },
+        "vertical_um": 355.91489167606306,
+        "baseline_um": 355.91489167606306
+      },
+      "source": {
+        "counts": {
+          "above_blocked": 0,
+          "above_clear": 0,
+          "within_blocked": 36,
+          "within_clear": 1764
+        },
+        "worst_unflagged": {
+          "offset_xz_um": [
+            -200,
+            200
+          ],
+          "span_mm": 4,
+          "rotation_deg": 40,
+          "tilt_deg": 0.633407008271557,
+          "margin_um": -45.805042553555
+        },
+        "vertical_um": 396.96615824993665,
+        "baseline_um": 396.96615824993665
+      }
+    }
+  }
+}
