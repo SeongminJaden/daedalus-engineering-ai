@@ -100,3 +100,5 @@ The [5.96 mm midpoint](embodiment.md#midpoint-of-the-wall-range) passed both sel
 [Schedule coverage](embodiment.md#retimed-schedule-coverage) is complete at 5.94 mm on both stations. The two thicker walls have partial station 01 coverage and no station 02 runs for the retimed schedule.
 
 [Station 02 at the upper endpoint](embodiment.md#upper-wall-at-station-02) passed matched zero and torque-only half phase. The other two station 02 upper-wall combinations remain untested.
+
+The [station 02 midpoint](embodiment.md#midpoint-at-station-02) completes the matched zero-phase and torque-only half-bin comparisons at all three sampled walls. The opposite phase assignments still need verification at the two thicker walls.

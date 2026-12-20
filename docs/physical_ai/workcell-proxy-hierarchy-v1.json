@@ -1,0 +1,61 @@
+{
+  "schema": "daedalus.proxy_hierarchy.v1",
+  "flat_sha256": "f6bd5b1565c900f6120ead86b043ecfa092a9aedeb7d9645b0ca4a8cb982f95d",
+  "hierarchy": {
+    "glb_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2",
+    "glb_bytes": 60972,
+    "children": 36
+  },
+  "flat_world": {
+    "origin_xz_m": 4096,
+    "max_translation_error_um": 222.9041557535976,
+    "failing_pairs": 22,
+    "minimum_surplus_um": -19.72686835277102,
+    "limiting_seat": "bushing-1-7",
+    "probe_offset_um": [
+      100,
+      200
+    ],
+    "limiting_shift_xz_um": [
+      -156.25024535054212,
+      107.42002632468939
+    ],
+    "failures_by_seat": {
+      "bushing-1-7": 22
+    }
+  },
+  "local_children": {
+    "origin_xz_m": 4096,
+    "max_translation_error_um": 0.02232447299041516,
+    "failing_pairs": 0,
+    "minimum_surplus_um": 35.71538711912261,
+    "limiting_seat": "bushing-1-7",
+    "probe_offset_um": [
+      100,
+      200
+    ],
+    "limiting_shift_xz_um": [
+      0.003330928144418266,
+      -0.002444721758365631
+    ],
+    "failures_by_seat": {}
+  },
+  "composed_world_float32": {
+    "origin_xz_m": 4096,
+    "max_translation_error_um": 222.9041557535976,
+    "failing_pairs": 22,
+    "minimum_surplus_um": -19.72686835277102,
+    "limiting_seat": "bushing-1-7",
+    "probe_offset_um": [
+      100,
+      200
+    ],
+    "limiting_shift_xz_um": [
+      -156.25024535054212,
+      107.42002632468939
+    ],
+    "failures_by_seat": {
+      "bushing-1-7": 22
+    }
+  }
+}

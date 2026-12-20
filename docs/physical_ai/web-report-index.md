@@ -50,3 +50,5 @@ The [shared collision control](pai-2-compression.md#shared-collision-geometry-un
 The [lateral tolerance](pai-2-compression.md#lateral-collision-proxy-tolerance) brackets the registration requirement for the local mitigation. The visual export remains fixed while the collision surface moves.
 
 The [transform precision experiment](pai-2-compression.md#precision-of-collision-transforms) is a downstream control for the local proxy. The 22 reserve misses at a 4,096 m offset arose after deliberately rounding collision transforms. They are excluded from service defect counts.
+
+The [parent-origin replay](pai-2-compression.md#parent-origin-and-local-child-transforms) reproduces the far-origin issue locally with one fixed GLB by changing only transform composition. Treat it as a downstream integration check.

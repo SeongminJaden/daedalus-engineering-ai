@@ -80,8 +80,8 @@ def query(evidence,station,wall_mm,assignment,velocity_phase):
     return row
 
 
-if __name__=="__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
+def cli(build=study, description=__doc__):
+    parser=argparse.ArgumentParser(description=description)
     parser.add_argument("--station",choices=STATIONS)
     parser.add_argument("--wall-mm",type=float,choices=WALLS)
     parser.add_argument("--assignment",choices=ASSIGNMENTS)
@@ -90,5 +90,9 @@ if __name__=="__main__":
     fields=[getattr(args,k) for k in KEYS]
     if any(v is None for v in fields) and any(v is not None for v in fields):
         parser.error("Specify all four coordinates or omit all four")
-    report=study()
+    report=build()
     print(json.dumps(report if fields[0] is None else query(report,*fields),indent=2,sort_keys=True,allow_nan=False))
+
+
+if __name__=="__main__":
+    cli()

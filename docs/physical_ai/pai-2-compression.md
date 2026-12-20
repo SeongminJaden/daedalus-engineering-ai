@@ -13391,3 +13391,15 @@ Run `python -m scripts.workcell_proxy_precision RETURNED_400.glb` for the [local
 | 4,096 | 222.904 | −19.727 | 22 |
 
 For the 19.10 mm stock, all 22 misses occurred at `bushing-1-7`. The worst case retained 5.27 µm of positive clearance. The direction of rounding matters, so the sampled origins do not define a monotonic cutoff. Keeping relative transforms near the local origin preserved the reserve for these placements. The trial did not measure GPU arithmetic or the optimizer's internal coordinate precision.
+
+### Parent origin and local child transforms
+
+Run `python -m scripts.workcell_proxy_hierarchy RETURNED_400.glb` to reproduce the [hierarchy comparison](workcell-proxy-hierarchy-v1.json). The synthetic collision GLB stores one parent translated 4,096 m along X and Z. Its 36 children share one mesh. The test inspects the serialized node links, reloads the GLB and verifies the child transforms, vertices and triangle indices. Keep the pin pivot and the WEB-derived directions in the original local frame.
+
+| Translation arithmetic | Largest placement error (µm) | Worst surplus (µm) | Reserve misses |
+|---|---:|---:|---:|
+| Flat binary32 world translation | 222.904 | −19.727 | 22 / 900 |
+| Read local child translations directly | 0.022 | +35.715 | 0 / 900 |
+| Add parent and child in binary32 before rebasing | 222.904 | −19.727 | 22 / 900 |
+
+The two hierarchical rows use the same 60,972-byte GLB. Reading the child translations in the parent frame preserved the reserve. Forming the large world coordinate in single precision first lost the advantage. This local calculation does not establish how AeroPyle or a particular simulator processes transforms.

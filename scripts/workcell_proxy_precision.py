@@ -42,7 +42,7 @@ def round_trip(scene, origin_m):
     return shifts
 
 
-def study(path):
+def replay(path, placements):
     layer = load("workcell-bushing-collision-v1.json", PROXY)
     baseline = load("workcell-ring-proxy-v1.json", REFERENCE)
     source = ROOT / "complex-workcell-001.glb"
@@ -62,8 +62,7 @@ def study(path):
     adjustment = 1000*(baseline["pin_diameter_mm"]/2-radius)-reserve
     surplus = np.array([baseline["placements"][k]["margins_um"] for k in names])+adjustment
     cases = []
-    for origin in (0, 256, 512, 1024, 2048, 4096):
-        shifts = round_trip(scene, origin)
+    for origin, shifts in placements(scene):
         distances = np.array([np.linalg.norm(shifts[k])*1e6 for k in names])
         values = np.array([[guided_margin_um(contact[k], pivots[k]-shifts[k], slope, radius)-reserve
                             for slope in slopes[k]] for k in names])
@@ -75,6 +74,11 @@ def study(path):
                           limiting_seat=names[i], probe_offset_um=OFFSETS[j],
                           limiting_shift_xz_um=(shifts[names[i]][[0,2]]*1e6).tolist(),
                           failures_by_seat={k:int((row<0).sum()) for k,row in zip(names,values) if row.min()<0}))
+    return cases, reserve
+
+
+def study(path):
+    cases, reserve = replay(path, lambda scene: ((d, round_trip(scene, d)) for d in (0, 256, 512, 1024, 2048, 4096)))
     return dict(schema="daedalus.proxy_precision.v1", reference_sha256=REFERENCE, layer_sha256=PROXY,
                 nominal_mm=19.1, maximum_diameter_mm=19.11, reserve_um=reserve, cases=cases)
 

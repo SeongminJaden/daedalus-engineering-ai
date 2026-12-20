@@ -2572,3 +2572,18 @@ Both passed. The second checkpoint has 14 passing simulations and ten untested c
 ```sh
 python -m projects.manipulator.embodiment_wall_profile_evidence_v2 --station panel_rows-02 --wall-mm 5.98 --assignment torque_only --velocity-phase 0.5
 ```
+
+### Midpoint at station 02
+
+The [third checkpoint](embodiment-wall-profile-evidence-v3.json) adds two [5.96 mm simulations](embodiment-wall-profile-station-midpoint-v1.json). The frozen schedule now has 16 passing development cases and eight unknowns. At both stations, 5.96 and 5.98 mm still lack matched half-bin and torque-only zero-phase replays.
+
+| Station 02 assignment | Tracking RMS (mm) | Effective margin (N·m/rad) | Peak displacement (µm) |
+|---|---:|---:|---:|
+| Matched, zero | 8.394929 | 327,788 | 0.900620 |
+| Torque only, half bin | 8.271206 | 320,818 | 0.902941 |
+
+The forearm mass was 0.786872 kg in both cases. The torque-only predictor and estimator used 5.94 mm. The following query returns the midpoint result that was unknown in the first checkpoint.
+
+```sh
+python -m projects.manipulator.embodiment_wall_profile_evidence_v3 --station panel_rows-02 --wall-mm 5.96 --assignment torque_only --velocity-phase 0.5
+```

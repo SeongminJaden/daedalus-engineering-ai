@@ -6,10 +6,10 @@ from scripts.build_project_site import ROOT, render, schedule_view
 def test_rendered_schedule_coverage_and_sources():
     fragment = schedule_view()
     assert fragment in render()
-    assert "14 passed, 0 failed and 10 remain untested" in fragment
+    assert "16 passed, 0 failed and 8 remain untested" in fragment
     groups = ET.fromstring(f"<div>{fragment}</div>").findall("details")
     assert len(groups) == 6
-    for group, count in zip(groups, [4, 2, 2, 4, 0, 2], strict=True):
+    for group, count in zip(groups, [4, 2, 2, 4, 2, 2], strict=True):
         rows = group.findall(".//tbody/tr")
         assert len(rows) == 4
         assert sum(r.find("td").text == "Not simulated" for r in rows) == 4-count

@@ -1128,3 +1128,5 @@ The [wall midpoint comparison](embodiment-wall-profile-schedule-midpoint-v1.json
 The [retimed schedule index](embodiment-wall-profile-evidence-v1.json) adds no trajectories. Join by station, physical wall, assignment and velocity phase. Preserve the evidence role and source digest for observed rows. Missing metrics on an unsampled row mean unknown. An interrupted replay retains its failure status.
 
 The [second schedule checkpoint](embodiment-wall-profile-evidence-v2.json) adds two station 02 trajectories. Verify the parent digest and retain the latest record for each coordinate when counting simulations across checkpoints.
+
+The [third checkpoint](embodiment-wall-profile-evidence-v3.json) fills two previously unknown station 02 rows. The shared batch loader checks the parent digest, development split, exact coordinates, schedule and limits before accepting a primary replay. Existing observed rows cannot be replaced.

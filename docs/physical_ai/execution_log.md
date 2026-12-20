@@ -16822,3 +16822,9 @@ The [proxy translation study](pai-2-compression.md#lateral-collision-proxy-toler
 [Checkpoint two](embodiment.md#upper-wall-at-station-02) covers 14/24 conditions. Next complete the two station 02 midpoint transfers for the same assignments. Generalize the evidence extension to accept future digest-linked batches without duplicating the query implementation.
 
 [Local collision transform rounding](pai-2-compression.md#precision-of-collision-transforms) at a 4,096 m origin produced 22 reserve misses with visual guidance held fixed. Next compare a parent origin plus local child transforms against flattened world translations and verify the serialized hierarchy. No organizer email, uploads or spending. Live reports and APP eligibility remain unverified.
+
+### Midpoint transfer and parent coordinates — 2026-12-20 KST
+
+[Checkpoint three](embodiment.md#midpoint-at-station-02) covers 16/24 conditions. Next complete station 01 at 5.96 mm with matched half-bin and torque-only zero, keeping all control limits fixed and using the shared batch extension.
+
+[Local parent coordinates](pai-2-compression.md#parent-origin-and-local-child-transforms) retained the reserve in 900/900 cases. Binary32 composition before rebasing reproduced the 22 misses. Next turn the verified parent layout into a portable source-only control with a validator that distinguishes flattened transforms from lost placements. Keep separate from service evidence. No organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
