@@ -13056,3 +13056,15 @@ In a synthetic control, all four jackets moved by (+3, −0.5, +0.3) mm. Cable 4
 A [local positive control](separator-sampling-control-v1.json) moved cable 4 downward around X = 610 mm. The five original sections measured zero change. Adding sections at 10 mm intervals revealed a 0.600003 mm peak and five stations above the 0.2 mm registration threshold.
 
 For the [archived WEB 400 export](separator-sampling-web-400-v1.json), the largest absolute transverse component increased from 0.119668 to 0.176722 mm at the higher sampling density. Cable 2 had the largest change along Y at X = 570 mm. All 115 sampled sections per cable remained within the limit. These measurements use bounding-box centers in the original frame and cannot bound surface error between samples.
+
+### Centered cable slot clearance
+
+The [synthetic control](separator-slot-control-v1.json) increases cable 4 height by 5% around its original midpoint. Its center passes the dense screen unchanged, yet all 115 sections exceed a 6.25 mm opening. The [procedure](separator-evidence.md#measuring-centered-slot-clearance) isolates the Z span by centering each section independently.
+
+For the [archived WEB 400 mesh](separator-slot-web-400-v1.json), all 460 source sections clear every hypothetical opening. The number changing from clear to blocked depends on the chosen aperture.
+
+| Opening (mm) | 6.05 | 6.10 | 6.15 | 6.20 | 6.25 |
+|---|---:|---:|---:|---:|---:|
+| Blocked sections | 22 | 12 | 4 | 1 | 0 |
+
+At 6.20 mm only cable 5 at X = 510 mm changes classification. Direct interpolation across 26 intersected edges confirmed a span of 6.219637 mm, an excess of 19.637 µm. This retrospective sweep uses correlated samples and ideal rigid sections. It cannot predict physical insertion success or establish a service defect.

@@ -13,7 +13,7 @@ STATIONS_M = (.100,.350,.50801,.720,1.050)
 LIMIT_MM = .2
 
 
-def landmarks(blob, stations=STATIONS_M):
+def landmarks(blob, stations=STATIONS_M, *, widths=False):
     if blob[:4]!=b"glTF" or blob[16:20]!=b"JSON":
         raise ValueError("Expected a binary glTF file")
     header = json.loads(blob[20:20+int.from_bytes(blob[12:16],"little")])
@@ -40,7 +40,8 @@ def landmarks(blob, stations=STATIONS_M):
             points = trimesh.intersections.mesh_plane(mesh,[1,0,0],[x,0,0]).reshape(-1,3)
             if not len(points):
                 raise ValueError(f"Missing section at {x} m on {name}")
-            centers.extend((points.min(axis=0)[1:]+points.max(axis=0)[1:])/2)
+            lo,hi = points.min(axis=0)[1:],points.max(axis=0)[1:]
+            centers.extend(hi-lo if widths else (lo+hi)/2)
         result[name] = np.r_[endpoints,centers]*1000
     return result
 

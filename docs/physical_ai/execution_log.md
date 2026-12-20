@@ -16660,3 +16660,9 @@ The [offset diagnostic](pai-2-compression.md#separating-shared-and-local-displac
 [Three minimal proposals](embodiment.md#minimal-changes-to-infeasible-limits) survived threshold enumeration and forward replay. Next distinguish immutable requirements from negotiable limits and report the blocking constraints when no permitted change works.
 
 [WEB 400 section sampling](pai-2-compression.md#sampling-between-cable-landmarks) found a 0.176722 mm peak on cable 2. Both grids passed on the archive. Only the denser grid caught the synthetic deformation. The extracted package reproduced both records. Next measure changes in cross-section width that leave the center unchanged. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Immutable limits and centered cable slots — 2026-12-20 KST
+
+[Hard constraints](embodiment.md#immutable-requirements) explain why the example cannot be resolved by changing tracking. Next evaluate a new intermediate wall thickness under matched station and controller conditions, keeping the original four-design benchmark frozen.
+
+[WEB 400 centered slots](pai-2-compression.md#centered-cable-slot-clearance) produced one blocked section at 6.20 mm. Independent edge interpolation confirmed the 19.637 µm excess. Both extracted replays matched. Next compare a guide fixed to the source centerline with per-section recentering to separate path error from width changes. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

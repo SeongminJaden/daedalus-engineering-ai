@@ -471,3 +471,5 @@ The [updated replay package](separator-evidence-v1.zip) reports world-coordinate
 For a suspected frame offset, run `python -m scripts.separator_evidence --diagnose returned.glb`. Retain the [estimated translation and residuals](separator-evidence.md#diagnosing-an-offset) alongside the raw registration decision. Leave the candidate in its original coordinates.
 
 Before interpreting a future desktop replay, [compare both section grids](separator-evidence.md#checking-between-landmarks). Run the synthetic positive control first. A sparse pass with a dense failure calls for local inspection at the reported X coordinate. No desktop export has been measured in this control.
+
+Run the [centered slot control](separator-evidence.md#measuring-centered-slot-clearance) before comparing future desktop output. Preserve the same five openings, station grid and source digest. Compare per-cable counts and peak location with the archived WEB export separately. The synthetic enlargement tests sensitivity to width without changing the path.

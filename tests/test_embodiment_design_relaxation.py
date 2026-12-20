@@ -38,3 +38,29 @@ def test_equal_repair_ties_and_feasible_input():
     assert feasible["status"]=="already_feasible" and not feasible["suggestions"]
     with pytest.raises(ValueError):
         s.relax(stiffness_cap_nm_rad=math.nan)
+
+
+def test_immutable_pair_and_permitted_repairs():
+    args=dict(mass_cap_kg=.79,stiffness_cap_nm_rad=2030000.,tracking_cap_m=.00842)
+    blocked=s.relax(**args,immutable=("mass","stiffness"))
+    assert blocked==json.loads((ref.ROOT/"embodiment-hard-limits-v1.json").read_bytes())
+    assert blocked["status"]=="blocked_by_immutable_limits" and blocked["suggestions"]==[]
+    conflict,=blocked["minimal_conflicts"]
+    assert conflict["constraints"]==["forearm_mass_kg","nominal_stiffness_nm_rad"]
+    for key,ids in conflict["qualifying_if_one_removed"].items():
+        remaining={s.CAPS[k]:blocked["original_limits"][k] for k in conflict["constraints"] if k!=key}
+        assert set(s.query(**remaining)["qualifying_designs"])==set(ids)
+    soft=s.relax(**args,immutable="mass")
+    assert len(soft["suggestions"])==2 and not soft["minimal_conflicts"]
+    for repair in soft["suggestions"]:
+        assert repair["increases"]["forearm_mass_kg"]==0 and repair["revised_limits"]["forearm_mass_kg"]==.79
+
+
+def test_all_minimal_conflicts_and_feasible_hard_cap():
+    result=s.relax(mass_cap_kg=0.,stiffness_cap_nm_rad=2050000.,tracking_cap_m=.008412,immutable=("mass","stiffness","tracking"))
+    assert [c["constraints"] for c in result["minimal_conflicts"]]==[
+        ["forearm_mass_kg"],["nominal_stiffness_nm_rad","worst_transfer_rms_m"]]
+    assert s.relax(mass_cap_kg=.81,immutable="mass")["status"]=="already_feasible"
+    for names in (("mass","mass"),("unknown",),("stiffness",)):
+        with pytest.raises(ValueError):
+            s.relax(mass_cap_kg=.81,immutable=names)

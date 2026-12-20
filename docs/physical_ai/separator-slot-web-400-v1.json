@@ -1,0 +1,281 @@
+{
+  "schema": "daedalus.separator_slot.v1",
+  "source_sha256": "2fac15e4f75b58a98aa506b117f87cff8b928eea349f20c99c40cebda1bc2fa7",
+  "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "stations_m": [
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.13,
+    0.14,
+    0.15,
+    0.16,
+    0.17,
+    0.18,
+    0.19,
+    0.2,
+    0.21,
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26,
+    0.27,
+    0.28,
+    0.29,
+    0.3,
+    0.31,
+    0.32,
+    0.33,
+    0.34,
+    0.35,
+    0.36,
+    0.37,
+    0.38,
+    0.39,
+    0.4,
+    0.41,
+    0.42,
+    0.43,
+    0.44,
+    0.45,
+    0.46,
+    0.47,
+    0.48,
+    0.49,
+    0.5,
+    0.50801,
+    0.51,
+    0.52,
+    0.53,
+    0.54,
+    0.55,
+    0.56,
+    0.57,
+    0.58,
+    0.59,
+    0.6,
+    0.61,
+    0.62,
+    0.63,
+    0.64,
+    0.65,
+    0.66,
+    0.67,
+    0.68,
+    0.69,
+    0.7,
+    0.71,
+    0.72,
+    0.73,
+    0.74,
+    0.75,
+    0.76,
+    0.77,
+    0.78,
+    0.79,
+    0.8,
+    0.81,
+    0.82,
+    0.83,
+    0.84,
+    0.85,
+    0.86,
+    0.87,
+    0.88,
+    0.89,
+    0.9,
+    0.91,
+    0.92,
+    0.93,
+    0.94,
+    0.95,
+    0.96,
+    0.97,
+    0.98,
+    0.99,
+    1.0,
+    1.01,
+    1.02,
+    1.03,
+    1.04,
+    1.05,
+    1.06,
+    1.07,
+    1.08,
+    1.09,
+    1.1,
+    1.11,
+    1.12,
+    1.13,
+    1.14
+  ],
+  "cables": {
+    "cable-1": {
+      "source_max_mm": 6.000004708766937,
+      "candidate_min_mm": 5.578297036333405,
+      "candidate_max_mm": 6.153527894179195,
+      "peak_x_m": 0.50801,
+      "peak_change_mm": 0.15352318541225785,
+      "openings": [
+        {
+          "opening_mm": 6.05,
+          "clear_to_blocked": 7,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.10352789417919528
+        },
+        {
+          "opening_mm": 6.1,
+          "clear_to_blocked": 5,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.05352789417919546
+        },
+        {
+          "opening_mm": 6.15,
+          "clear_to_blocked": 1,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.003527894179194746
+        },
+        {
+          "opening_mm": 6.2,
+          "clear_to_blocked": 0,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": 0.046472105820805076
+        },
+        {
+          "opening_mm": 6.25,
+          "clear_to_blocked": 0,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": 0.0964721058208049
+        }
+      ]
+    },
+    "cable-2": {
+      "source_max_mm": 5.99999725818634,
+      "candidate_min_mm": 5.686840155101056,
+      "candidate_max_mm": 6.166447809470441,
+      "peak_x_m": 1.05,
+      "peak_change_mm": 0.16645055128410036,
+      "openings": [
+        {
+          "opening_mm": 6.05,
+          "clear_to_blocked": 3,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.11644780947044087
+        },
+        {
+          "opening_mm": 6.1,
+          "clear_to_blocked": 1,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.06644780947044104
+        },
+        {
+          "opening_mm": 6.15,
+          "clear_to_blocked": 1,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.016447809470440333
+        },
+        {
+          "opening_mm": 6.2,
+          "clear_to_blocked": 0,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": 0.03355219052955949
+        },
+        {
+          "opening_mm": 6.25,
+          "clear_to_blocked": 0,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": 0.08355219052955931
+        }
+      ]
+    },
+    "cable-4": {
+      "source_max_mm": 5.99999725818634,
+      "candidate_min_mm": 5.671738479935823,
+      "candidate_max_mm": 6.1163650180777465,
+      "peak_x_m": 0.45,
+      "peak_change_mm": 0.11636775989140613,
+      "openings": [
+        {
+          "opening_mm": 6.05,
+          "clear_to_blocked": 5,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.06636501807774664
+        },
+        {
+          "opening_mm": 6.1,
+          "clear_to_blocked": 3,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.016365018077746818
+        },
+        {
+          "opening_mm": 6.15,
+          "clear_to_blocked": 0,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": 0.03363498192225389
+        },
+        {
+          "opening_mm": 6.2,
+          "clear_to_blocked": 0,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": 0.08363498192225371
+        },
+        {
+          "opening_mm": 6.25,
+          "clear_to_blocked": 0,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": 0.13363498192225354
+        }
+      ]
+    },
+    "cable-5": {
+      "source_max_mm": 6.000000983476639,
+      "candidate_min_mm": 5.695152843992593,
+      "candidate_max_mm": 6.219637144535863,
+      "peak_x_m": 0.51,
+      "peak_change_mm": 0.21963616105922412,
+      "openings": [
+        {
+          "opening_mm": 6.05,
+          "clear_to_blocked": 7,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.1696371445358631
+        },
+        {
+          "opening_mm": 6.1,
+          "clear_to_blocked": 3,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.11963714453586327
+        },
+        {
+          "opening_mm": 6.15,
+          "clear_to_blocked": 2,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.06963714453586256
+        },
+        {
+          "opening_mm": 6.2,
+          "clear_to_blocked": 1,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": -0.01963714453586274
+        },
+        {
+          "opening_mm": 6.25,
+          "clear_to_blocked": 0,
+          "blocked_to_clear": 0,
+          "minimum_margin_mm": 0.030362855464137084
+        }
+      ]
+    }
+  },
+  "scope": "Each section is centered independently in Z. Equality passes. Sampled geometric screen only. No allowance for deformation or fixture pose."
+}

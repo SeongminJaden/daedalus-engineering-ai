@@ -437,3 +437,5 @@ The [design query](embodiment.md#querying-design-limits) adds a tracking ceiling
 The [interactive design query](embodiment.md#interactive-design-query) reports signed margins before ranking feasible candidates. Browser logic reproduced the eight Python reference decisions. Local Chromium checks at 390 and 1280 px confirmed that tightening the tracking cap clears the preferred design and reports infeasibility.
 
 The [infeasible example](embodiment.md#minimal-changes-to-infeasible-limits) has three minimal proposals. Independent enumeration over all combinations of candidate thresholds reproduced the set. Lowering any changed cap by one floating-point step leaves no qualifying design with the other caps fixed.
+
+[Immutable requirements](embodiment.md#immutable-requirements) can preclude every controller adjustment. At the example mass and stiffness caps the two admissible design sets are disjoint. A new physical design would need independent evaluation before extending this conclusion.

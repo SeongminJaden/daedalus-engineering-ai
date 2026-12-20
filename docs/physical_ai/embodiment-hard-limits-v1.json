@@ -1,0 +1,42 @@
+{
+  "benchmark_sha256": "b42d0d1dcf6e1347006708ed38fe5dadb844650683060d7ac80665a83aa8393b",
+  "conflict_witness_scope": "Each witness satisfies the other caps in that conflict subset alone.",
+  "evaluated_design_ids": [
+    "wall-5.90mm-updates-3",
+    "wall-5.90mm-updates-4",
+    "wall-6.10mm-updates-3",
+    "wall-6.10mm-updates-4"
+  ],
+  "immutable_limits": [
+    "forearm_mass_kg",
+    "nominal_stiffness_nm_rad"
+  ],
+  "minimal_conflicts": [
+    {
+      "constraints": [
+        "forearm_mass_kg",
+        "nominal_stiffness_nm_rad"
+      ],
+      "qualifying_if_one_removed": {
+        "forearm_mass_kg": [
+          "wall-6.10mm-updates-3",
+          "wall-6.10mm-updates-4"
+        ],
+        "nominal_stiffness_nm_rad": [
+          "wall-5.90mm-updates-3",
+          "wall-5.90mm-updates-4"
+        ]
+      }
+    }
+  ],
+  "original_limits": {
+    "forearm_mass_kg": 0.79,
+    "nominal_stiffness_nm_rad": 2030000.0,
+    "worst_transfer_rms_m": 0.00842
+  },
+  "original_selected": [],
+  "schema": "daedalus.embodiment_design_relaxation.v1",
+  "split": "development",
+  "status": "blocked_by_immutable_limits",
+  "suggestions": []
+}

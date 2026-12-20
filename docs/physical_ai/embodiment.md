@@ -2237,3 +2237,13 @@ None of the four simulated designs fits these limits. For each candidate, raise 
 | 6.10 mm, 3 | 14.0142 g | 0 | 0 |
 
 The 6.10 mm four-update option is dominated. Use the [full-precision revised limits](embodiment-design-relaxation-v1.json) for replay. The rounded increases above can miss an inclusive boundary. The calculation leaves the original requirements unchanged. A hard limit still rules out every proposal that exceeds it.
+
+### Immutable requirements
+
+```sh
+python -m projects.manipulator.embodiment_design_relaxation --mass-cap-kg .79 --stiffness-cap-nm-rad 2030000 --tracking-cap-m .00842 --immutable mass stiffness
+```
+
+The 0.79 kg mass cap admits only the two 5.90 mm designs. The 2,030,000 N·m/rad support cap admits only the two 6.10 mm designs. No adjustment to tracking can reconcile those requirements within this four-design set. Fixing only mass leaves two possible changes to the remaining limits.
+
+The [conflict report](embodiment-hard-limits-v1.json) lists each smallest-by-inclusion set of incompatible fixed requirements. Removing any one member allows at least one candidate under the remaining members of that set. Other requirements may still exclude that candidate.

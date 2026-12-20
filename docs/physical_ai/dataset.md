@@ -1074,3 +1074,5 @@ The [query examples](embodiment-design-query-v1.json) reference the v1 benchmark
 The [interactive query](embodiment.md#interactive-design-query) reads the four candidate summaries from the digest-checked [reference file](embodiment-design-query-v1.json). Changing limits reuses the same twelve development conditions per candidate and adds no episodes.
 
 The [relaxation example](embodiment-design-relaxation-v1.json) records the original limits, four evaluated identifiers, nondominated increases and verified forward selections. It derives from the same development split. A relaxed cap changes eligibility without adding evidence of performance.
+
+The [hard-limit example](embodiment-hard-limits-v1.json) keeps the benchmark digest, fixed constraints and candidate IDs that satisfy each reduced conflict. These IDs describe partial feasibility. Only a full forward query can establish that all supplied limits hold.

@@ -50,3 +50,9 @@ This calculation assumes corresponding sections exist and most landmarks share a
 Run `python -m scripts.separator_evidence --sample returned.glb` to retain the five original stations and add interior sections at 10 mm intervals. The two screens share the same axial endpoints and 0.2 mm component limit. A failure on the denser grid warrants inspection before interpreting a replay. Both screens can miss changes between samples or changes in radius that preserve the section center.
 
 Run `python -m scripts.separator_sampling` for a synthetic positive control. Cable 4 moves by −0.6 mm along Z near X = 610 mm. The original stations miss the change. Five of the 115 dense stations exceed the limit.
+
+## Measuring centered slot clearance
+
+Run `python -m scripts.separator_evidence --slot returned.glb`. At each X station the hypothetical opening follows the section midpoint in Z. The full opening minus the Z span gives the signed margin. Zero passes. This isolates width changes from shifts in the cable path. The result describes a thin gauge with unrestricted Y clearance.
+
+Run `python -m scripts.separator_slot` for the synthetic control. A 5% increase in cable 4 height preserves its center and blocks all 115 sections even at 6.25 mm. The remaining cables should stay clear.

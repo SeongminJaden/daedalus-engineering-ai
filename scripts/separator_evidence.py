@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/"docs/physical_ai"
-MODULES = """separator_evidence separator_frame separator_sampling isolate_jacket_separator bound_workcell_cable_distance
+MODULES = """separator_evidence separator_frame separator_sampling separator_slot isolate_jacket_separator bound_workcell_cable_distance
 workcell_stereo workcell_stereo_patch workcell_stereo_grid workcell_jacket_angle
 workcell_jacket_redesign workcell_jacket_witness workcell_jacket_blades workcell_jacket_span
 workcell_jacket_pitch jacket_separator_camera jacket_separator_polygon jacket_separator_fusion
@@ -93,6 +93,7 @@ if __name__=="__main__":
     group.add_argument("--candidate",type=Path)
     group.add_argument("--diagnose",type=Path,help="Report offsets without scoring or correcting the GLB")
     group.add_argument("--sample",type=Path,help="Compare sparse and dense world-frame sections")
+    group.add_argument("--slot",type=Path,help="Compare sampled Z widths against centered openings")
     args = parser.parse_args()
     if args.build:
         blob = package()
@@ -102,7 +103,10 @@ if __name__=="__main__":
     else:
         if (ROOT/"SHA256SUMS").exists():
             check_files()
-        if args.sample:
+        if args.slot:
+            from scripts.separator_slot import study
+            result = study(args.slot.read_bytes())
+        elif args.sample:
             from scripts.separator_sampling import sample
             result = sample(args.sample.read_bytes())
         elif args.diagnose:
