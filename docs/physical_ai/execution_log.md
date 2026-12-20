@@ -16486,3 +16486,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Support sizing](embodiment.md#support-sizing-by-payload-schedule) requires 2,007,269 N·m/rad rounded up for three updates versus 1,988,310 for four. Next test the three-update rating at the 5.88 mm reading at both encoder offsets on station 01 and compare with the four-update matrix. Keep the rating fixed across the new runs.
 
 [WEB 400 calibration](pai-2-compression.md#pitch-calibration-between-sampled-sections) on 10 mm sections missed three of 760 new midpoint windows. Next isolate the export peak near X = 345 mm using mesh vertex stations and compare projected centers against the regular grid. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Low-reading transfer and local pitch peak — 2026-12-20 KST
+
+[Low-reading transfer](embodiment.md#support-transfer-to-a-low-wall-reading) failed both three-update support checks at the frozen rating. Next complete the three-update half-bin controls at 5.90 and 5.92 mm and derive the common three- versus four-update rating across all six thin-wall conditions. Keep sizing and transfer verdicts separate.
+
+[Local WEB 400 measurements](pai-2-compression.md#local-pitch-peak-between-regular-sections) raised the largest sampled pitch residual to 0.138112 mm at X = 346.142769 mm. Next compare the limiting pair's projected midpoints with section area centroids to distinguish profile asymmetry from center shift. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

@@ -413,3 +413,5 @@ For [strand association under reference bias](pai-2-compression.md#strand-associ
 Use the [WEB 400 pitch audit](pai-2-compression.md#pitch-model-audit-on-web-400) as a source-side control for a future desktop export. Measure projected centers before choosing the pitch allowance and reserve separate sections for validation. The WEB residuals do not establish desktop behavior.
 
 For [pitch calibration](pai-2-compression.md#pitch-calibration-between-sampled-sections), retain section coordinates and the calibration grid origin. Use the same planes on source and output, then check intermediate planes without revising the original allowance. Report the location and magnitude of misses.
+
+For the [local peak comparison](pai-2-compression.md#local-pitch-peak-between-regular-sections), include axial vertex positions from each output mesh. At the largest residual, retain the opposing pair of center offsets so that the pitch error can be checked independently of a global translation.

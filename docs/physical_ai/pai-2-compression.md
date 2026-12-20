@@ -12766,3 +12766,9 @@ Run `python -m scripts.workcell_jacket_pitch_split` for the [section split](work
 | All archived planes | 0.137441 | 102.5, 107.5, …, 1047.5 | 0 / 760 |
 
 The first grid misses export peaks at 345 and 645 mm. The largest excess is 0.019529 mm. Among new planes the largest residual is 0.130925 mm at 347.5 mm. The source has no exceedances in any split. The alternating split is retrospective and the new planes share the same mesh. Neither comparison bounds the unsampled surface.
+
+### Local pitch peak between regular sections
+
+Run `python -m scripts.workcell_jacket_pitch_peak` with the archived WEB 400 export for the [local section comparison](workcell-jacket-pitch-peak-v1.json). Between X = 340 and 350 mm, augment the five regular sections with the axial coordinates of cable vertices and crossings of projected edges within each jacket. The resulting samples cover 111 distinct source planes and 272 export planes.
+
+The regular grid gives a maximum export residual of 0.137441 mm at X = 345 mm. A vertex plane at X = 346.142769 mm raises this to 0.138112 mm. Adding the crossing planes leaves the sampled maximum unchanged. Within the window spanning cables 3 through 7, the projected centers of cables 4 and 7 lie −0.125571 and +0.150653 mm from their nominal positions. Half their difference gives the residual after the best common translation. Direct edge interpolation at this plane agrees with the section midpoints to within 0.000001 mm. The source stays within 0.000001 mm throughout these samples. The search is local and does not establish a continuous maximum.

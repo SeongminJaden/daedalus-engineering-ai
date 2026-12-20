@@ -379,3 +379,5 @@ The [two-update ramp](embodiment.md#two-update-payload-ramp) reduces peak displa
 [Three updates](embodiment.md#four-payload-adoption-schedules) pass only the higher reading. Across the four tested schedules, four updates are required to satisfy both readings at the frozen support rating.
 
 [Schedule-dependent sizing](embodiment.md#support-sizing-by-payload-schedule) exposes a tradeoff between nominal support stiffness and transfer RMS error. Use the two-reading requirements only for the sampled station and offset. The sensitivity band is hypothetical.
+
+The [low-reading transfer](embodiment.md#support-transfer-to-a-low-wall-reading) rejects the three-update rating at both tested offsets. Include both signs of measurement error when deriving a common rating.

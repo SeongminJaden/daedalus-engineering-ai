@@ -1940,3 +1940,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_adoption_design` 
 | 4 | 1,988,310 | 8.475853 | +4.593 |
 
 At the original nominal rating of 2,006,225 N·m/rad and 10% loss, adding or subtracting 1 nm from each predicted peak changes only the three-update verdict at the exact reading. This illustrative sensitivity band does not enter the sizing calculation. Increasing the nominal rating by 1,044 N·m/rad would admit three updates in the sampled model. Tracking errors come from rigid trajectories. Resizing the support has no feedback into those simulations.
+
+### Support transfer to a low wall reading
+
+Run `python -m projects.manipulator.embodiment_fixture_section_adoption_low` for the [low-reading comparison](embodiment-fixture-section-adoption-low-v1.json). Keep the 2,007,269 N·m/rad rating selected from the exact and high readings. At station 01, enter 5.88 mm for the 5.90 mm wall. A 10% loss leaves 1,806,542.1 N·m/rad. Margins below subtract the required stiffness from that value.
+
+| Velocity offset | Three-update peak (µm) | Three-update margin (N·m/rad) | Four-update margin (N·m/rad) |
+|---|---:|---:|---:|
+| Zero | 1.003272 | −11,580.39 | +5,707.40 |
+| Half bin | 1.004724 | −16,746.35 | +940.19 |
+
+Both three-update simulations confirm dwell at 2.25 s without clipping but exceed the displacement allowance. The four-update intervals pass at the same rating. Their original peaks used different supports and are excluded from the table. The two-reading sizing result therefore does not cover the negative measurement error in these development simulations.

@@ -1014,3 +1014,5 @@ The [two-update study](embodiment-fixture-section-adoption-two-v1.json) adds two
 The [four-schedule comparison](embodiment-fixture-section-adoption-three-v1.json) adds two three-update simulations and reuses six. Preserve full precision for the displacement check. Rounding the 5.90 mm three-update peak to three decimal places in µm hides the exceedance.
 
 The [support screen](embodiment-fixture-section-adoption-design-v1.json) replays six trajectories to recover both stiffness endpoints and checks their summaries against the schedule archive. Two four-update intervals come from the original matrix. These replays add no independent episodes.
+
+The [low-reading transfer](embodiment-fixture-section-adoption-low-v1.json) adds two three-update trajectories and reuses two four-update controls. Keep the low reading outside the original sizing set when evaluating transfer. Preserve both negative margins and the support associated with each archived peak.
