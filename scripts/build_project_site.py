@@ -62,6 +62,44 @@ def schedule_view():
     return summary + '\n'.join(groups)
 
 
+TRANSFER_FILE = "embodiment-transfer-closed-loop-v3.json"
+TRANSFER_SHA = "3cddad6a89295612446e22c64203261b7452459b016612d59223170ad0c82636"
+
+
+def transfer_view():
+    raw = (ROOT / "docs/physical_ai" / TRANSFER_FILE).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != TRANSFER_SHA:
+        raise ValueError("Unexpected transfer checkpoint")
+    data = json.loads(raw)
+    counts = [sum(r["status"] == status for r in data["roster"])
+              for status in ("pass", "fail", "excluded", "unexecuted")]
+    passed, failed, excluded, pending = counts
+    if sum(counts) != 24 or passed + failed != data["executed_cases"]:
+        raise ValueError("Unexpected transfer coverage")
+    rows = []
+    for case in data["cases"]:
+        cell = case["condition"]
+        trial = case.get("trial", {})
+        rms = trial.get("rigid", {}).get("transfer_rms_m")
+        peak = ((trial.get("common_support_peaks") or {}).get("displacement_m") or {}).get("displacement_m")
+        model = {"matched": "Matched", "torque_only": "Torque only"}[cell["assignment"]]
+        phase = "half bin" if cell["velocity_phase"] else "zero"
+        station = html.escape(case["task_id"].split("-")[-1])
+        values = [f'{cell["physical_wall_mm"]:.2f}', f"{model} · {phase}",
+                  "—" if rms is None else f"{1000*rms:.4f}",
+                  "—" if peak is None else f"{1e6*peak:.4f}", html.escape(case["status"].title())]
+        rows.append(f'<tr><th scope="row">{station}</th>' + "".join(f"<td>{v}</td>" for v in values) + "</tr>")
+    return (f"<p>Of 24 registered conditions, {passed} passed, {failed} failed, {excluded} were excluded "
+            f"and {pending} remain untested. Peak displacement is estimated from simulated loads "
+            "with a 1.000 µm limit.</p>"
+            '<details><summary>Inspection riser feedback results</summary><div class="schedule-table" tabindex="0">'
+            '<table aria-label="Reserved transfer simulations"><thead><tr><th>Station</th><th>Wall (mm)</th>'
+            '<th>Model · phase</th><th>RMS (mm)</th><th>Peak (µm)</th><th>Result</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div></details>'
+            '<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/'
+            f'docs/physical_ai/{TRANSFER_FILE}">Feedback trials and pending conditions</a></p>')
+
+
 def render():
     data = json.loads((ROOT / 'docs/physical_ai/roadmap.json').read_text(encoding='utf-8'))
     rows = []
@@ -86,6 +124,7 @@ def render():
                   for row in json.loads(raw)['reference_scenarios'][0]['candidates']]
     page = (ROOT / 'site/template.html').read_text(encoding='utf-8')
     page = page.replace('{{SCHEDULE_VIEW}}', schedule_view())
+    page = page.replace('{{TRANSFER_VIEW}}', transfer_view())
     page = page.replace('{{DESIGN_QUERY}}', json.dumps(candidates, allow_nan=False).replace('<', r'\u003c'))
     ring = (ROOT / 'docs/physical_ai/workcell-ring-grid-v1.json').read_bytes()
     if hashlib.sha256(ring).hexdigest() != 'ca2af33af248cdbff682416961fd3efbea15bc22bcf409b95558f5e9b8eee6bc':

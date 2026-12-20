@@ -13549,3 +13549,14 @@ Run `python -m scripts.workcell_seam_roll` to reproduce the [roll comparison](wo
 | 135° | 5/8 | 8/8 | 8/8 | 8/8 |
 
 A quarter turn reversed the advantage of horizontal over vertical sampling. The stratified layout detected the displacement at all 32 sampled angle and position combinations. It was added after inspecting the directional comparison. This result is exploratory and does not establish orientation independence. The calculation uses binary64 local coordinates without optical blur or noise.
+
+### Intermediate rolls and a second edge
+
+Run `python -m scripts.workcell_seam_edge` to reproduce the [additional views](workcell-seam-edge-v1.json). The four exposure layouts and eight scan offsets are checked against the original roll archive. Camera rolls are 22.5°, 67.5°, 112.5° and 157.5°. The second patch uses face 384 on the same bushing, approximately 45° around the ring from face 0. Both triangles move 2 µm along base X.
+
+| Patch | Square | Horizontal | Vertical | Stratified |
+|---|---:|---:|---:|---:|
+| Face 0 | 32/32 | 32/32 | 32/32 | 29/32 |
+| Face 384 | 30/32 | 32/32 | 30/32 | 28/32 |
+
+The stratified pattern missed seven positions across these two sets, including three on the original edge. Its earlier perfect count depended on the tested views. Horizontal sampling retained full detection here, but missed six of eight positions at 90° in the original sweep. Holding base-X translation fixed changes the normal component of displacement on the second edge. The two patches share a mesh and cannot establish performance on independent parts.

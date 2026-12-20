@@ -1,0 +1,526 @@
+{
+  "positions_per_layout": 32,
+  "prior_sha256": "a78e0b853ee01dc811220e0586064d54265aab5f0b29c2abf5877caad18b5995",
+  "results": [
+    {
+      "center_xz_m": [
+        0.9509933590888977,
+        -0.6902698576450348
+      ],
+      "counts": {
+        "horizontal": 32,
+        "square": 32,
+        "stratified": 29,
+        "vertical": 32
+      },
+      "pair_sha256": [
+        "06cd863ae6cd7f7bbd907b912ba5838623248e8b80a4e860e714321cdf1ac957",
+        "eb696f15360eca1bb4ed5816a32a1a21751bf8410d4aa5c9335abc5cd7ab82a7"
+      ],
+      "rows": [
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "layout": "square",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "layout": "horizontal",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            3,
+            3,
+            1,
+            1,
+            3,
+            3
+          ],
+          "layout": "vertical",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 6,
+          "hits": [
+            2,
+            4,
+            2,
+            0,
+            4,
+            4,
+            0,
+            2
+          ],
+          "layout": "stratified",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            4,
+            5,
+            4,
+            4,
+            4,
+            4,
+            5
+          ],
+          "layout": "square",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            4,
+            4,
+            6,
+            6,
+            4,
+            4
+          ],
+          "layout": "horizontal",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            3,
+            5,
+            5,
+            4,
+            4,
+            5,
+            5
+          ],
+          "layout": "vertical",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            5,
+            2,
+            4,
+            5,
+            4,
+            4,
+            5,
+            4
+          ],
+          "layout": "stratified",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            4,
+            3,
+            4,
+            5,
+            5,
+            4,
+            3
+          ],
+          "layout": "square",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            5,
+            6,
+            4,
+            4,
+            6,
+            5
+          ],
+          "layout": "horizontal",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "layout": "vertical",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            6,
+            3,
+            2,
+            6,
+            6,
+            2,
+            3
+          ],
+          "layout": "stratified",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            2,
+            1,
+            3,
+            3,
+            1,
+            2
+          ],
+          "layout": "square",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            3,
+            2
+          ],
+          "layout": "horizontal",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            3,
+            2,
+            1,
+            1,
+            2,
+            3
+          ],
+          "layout": "vertical",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 7,
+          "hits": [
+            3,
+            0,
+            3,
+            4,
+            1,
+            1,
+            4,
+            3
+          ],
+          "layout": "stratified",
+          "roll_deg": 157.5
+        }
+      ],
+      "source_face": 0
+    },
+    {
+      "center_xz_m": [
+        0.9475826621055603,
+        -0.6979643106460571
+      ],
+      "counts": {
+        "horizontal": 32,
+        "square": 30,
+        "stratified": 28,
+        "vertical": 30
+      },
+      "pair_sha256": [
+        "273a2f29d6574423190d13b3683d686070164adac749e664631875cfe059a2f7",
+        "ce115bfd44b5a0746321473bf34fb9f4286b095dbd9493380f778a2c461f10ca"
+      ],
+      "rows": [
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            3,
+            3,
+            2,
+            3,
+            3,
+            2,
+            3
+          ],
+          "layout": "square",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            3,
+            4,
+            4,
+            4,
+            4,
+            3
+          ],
+          "layout": "horizontal",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            4,
+            4,
+            2,
+            2,
+            3,
+            4
+          ],
+          "layout": "vertical",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            4,
+            2,
+            3,
+            3,
+            3,
+            3,
+            2
+          ],
+          "layout": "stratified",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            2,
+            3,
+            4,
+            4,
+            3,
+            2
+          ],
+          "layout": "square",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            2,
+            2,
+            4,
+            4,
+            4,
+            4,
+            2
+          ],
+          "layout": "horizontal",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "layout": "vertical",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            4,
+            1,
+            1,
+            2,
+            5,
+            5,
+            2,
+            1
+          ],
+          "layout": "stratified",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            2,
+            1,
+            1
+          ],
+          "layout": "square",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            1,
+            1,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2
+          ],
+          "layout": "horizontal",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 6,
+          "hits": [
+            2,
+            2,
+            2,
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "layout": "vertical",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            1,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "layout": "stratified",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 6,
+          "hits": [
+            2,
+            2,
+            0,
+            2,
+            2,
+            2,
+            2,
+            0
+          ],
+          "layout": "square",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            1,
+            2,
+            1,
+            1,
+            2,
+            1
+          ],
+          "layout": "horizontal",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            1,
+            1,
+            2,
+            1,
+            1,
+            2,
+            1
+          ],
+          "layout": "vertical",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 4,
+          "hits": [
+            2,
+            1,
+            0,
+            0,
+            4,
+            4,
+            0,
+            0
+          ],
+          "layout": "stratified",
+          "roll_deg": 157.5
+        }
+      ],
+      "source_face": 384
+    }
+  ],
+  "schema": "daedalus.seam_edge.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

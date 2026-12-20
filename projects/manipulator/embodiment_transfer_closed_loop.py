@@ -23,16 +23,21 @@ def adapter(model,task,design,command):
 
 
 def run(command_input, protocol, cell_index=0):
-    if type(cell_index) is not int or cell_index not in (0,1):
+    cells=protocol["evaluation_cells_per_target"]
+    if type(cell_index) is not int or not 0<=cell_index<len(cells):
         raise ValueError("Unsupported registered cell")
-    cell=protocol["evaluation_cells_per_target"][cell_index]
-    if cell != dict(assignment="matched", physical_wall_mm=5.94, predictor_and_estimator_wall_mm=5.94,
-                    torque_wall_mm=5.94,velocity_phase=(0.,.5)[cell_index]):
-        raise ValueError("Frozen matched cell mismatch")
+    cell=cells[cell_index]
+    wall=cell["physical_wall_mm"]
+    indicated=cell["predictor_and_estimator_wall_mm"]
+    assignment=cell["assignment"]
+    if (cell["torque_wall_mm"]!=wall or assignment not in ("matched","torque_only")
+            or indicated!=(wall if assignment=="matched" else round(wall-.02,2))):
+        raise ValueError("Frozen model dimensions mismatch")
+    geometry=dict(indicated_mm=indicated,torque_matches_physical=True) if assignment=="torque_only" else {}
     f=protocol["controller"]["cumulative_adoption_fractions"]
     task=command_input["task"]
     return pilot.simulate(len(f),wall_mm=cell["physical_wall_mm"],adoption_fractions=f,task_id=task["task_id"],
-                          task_sha256=task["task_sha256"],velocity_phase=cell["velocity_phase"],command_input=command_input)
+                          task_sha256=task["task_sha256"],velocity_phase=cell["velocity_phase"],command_input=command_input,**geometry)
 
 
 def parity(protocol):
@@ -79,7 +84,8 @@ def riser(task_id, *, cell_index=0):
         raise ValueError("Frozen arm mismatch")
     trial=run(adapter(arm,task,design,record["command"]),protocol,cell_index)
     control=fixture.load(evidence.CONTROL,protocol["source_sha256"][evidence.CONTROL])
-    score=evidence.cell(0,trial,control)
+    error_um=round(1000*(cell["predictor_and_estimator_wall_mm"]-cell["physical_wall_mm"]))
+    score=evidence.cell(error_um,trial,control)
     failures=list(score["failure_reasons"])
     if not trial["run"]["fit"] or trial["run"]["fit"]["mass_kg"] is None:
         failures.append("unassessed_payload_estimate")

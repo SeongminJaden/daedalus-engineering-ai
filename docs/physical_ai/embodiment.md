@@ -2772,3 +2772,14 @@ Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v2` to repro
 | 02 | 8.177232 / 8.168418 | 1.180886 / 1.180954 |
 
 Tracking RMS decreased at both stations. The half-bin runs still exceeded the 1 µm sampled displacement limit and missed the stiffness margin requirement. Both passed dwell with zero torque clips. The four failures cover one wall and one assignment. Twenty conditions remain unexecuted.
+
+### Inspection riser torque correction
+
+Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v3` to reproduce the [third checkpoint](embodiment-transfer-closed-loop-v3.json). At zero encoder phase, the physical and torque models use a 5.94 mm wall. The predictor and estimator use 5.92 mm. The two additional simulations each completed 768 samples and passed dwell without clipping.
+
+| Station | Tracking RMS (mm) | Peak displacement (µm) | Effective margin (N·m/rad) |
+|---|---:|---:|---:|
+| 01 | 8.167019 | 1.266121 | −1,203,797 |
+| 02 | 8.157995 | 1.181325 | −753,348 |
+
+Relative to matched models at zero phase, RMS decreased by 0.0217 mm and 0.0192 mm. Both structural criteria still failed at both stations. Six conditions have now failed and 18 remain unexecuted.

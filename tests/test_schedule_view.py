@@ -1,6 +1,6 @@
 from xml.etree import ElementTree as ET
 
-from scripts.build_project_site import ROOT, render, schedule_view
+from scripts.build_project_site import ROOT, TRANSFER_FILE, render, schedule_view, transfer_view
 
 
 def test_rendered_schedule_coverage_and_sources():
@@ -71,7 +71,7 @@ def test_transfer_section_matches_protocol():
     assert protocol["transfer_execution"]["executed_cases"] == 0
     fixture = ROOT / "docs/physical_ai/embodiment-transfer-fixture-v1.json"
     registration = json.loads(fixture.read_bytes())
-    assert fixture.name in section and "Four of 24 controller simulations have run" in section
+    assert fixture.name in section
     assert registration["assignment"]["total_assigned"] == 24
     assert registration["assignment"]["executed_cases"] == 0
     qualification = ROOT / "docs/physical_ai/embodiment-transfer-qualification-v1.json"
@@ -87,8 +87,14 @@ def test_transfer_section_matches_protocol():
                for wall in station["physical_load_screens"] for load in wall["loads"]
                for j in load["joint_peaks"] if j["joint"] == "j2_shoulder")
     assert f"{peak:.4f} N·m" in section
-    archive = ROOT / "docs/physical_ai/embodiment-transfer-closed-loop-v2.json"
+    archive = ROOT / "docs/physical_ai" / TRANSFER_FILE
     result = json.loads(archive.read_bytes())
-    assert archive.name in section and result["executed_cases"] == 4
-    assert all("sampled_displacement" in c["failure_reasons"] for c in result["cases"])
-    assert sum(r["status"] == "unexecuted" for r in result["roster"]) == 20
+    fragment = transfer_view()
+    assert archive.name in section and fragment in section
+    rows = ET.fromstring(f"<div>{fragment}</div>").findall(".//tbody/tr")
+    assert len(rows) == len(result["cases"])
+    for row, case in zip(rows, result["cases"], strict=True):
+        assert row.find("th").text == case["task_id"].split("-")[-1]
+        assert row.findall("td")[-1].text == case["status"].title()
+    pending = sum(r["status"] == "unexecuted" for r in result["roster"])
+    assert f"{pending} remain untested" in fragment

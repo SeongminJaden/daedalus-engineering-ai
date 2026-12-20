@@ -128,3 +128,5 @@ The [riser load screen](embodiment.md#inspection-riser-command-loads) retains al
 [Initial transfer results](embodiment.md#inspection-riser-feedback-replay) show two structural failures despite acceptable tracking. Keep the reserved protocol fixed. Future design changes informed by these outcomes require a new evaluation lineage.
 
 [Encoder phase comparison](embodiment.md#inspection-riser-encoder-phases) confirms that shifting the encoder origin did not reverse either structural failure in the matched lower-wall trials.
+
+The [torque-only comparison](embodiment.md#inspection-riser-torque-correction) preserves the observed separation between tracking accuracy and structural feasibility at zero phase. Compare the corresponding half-bin trials under the same limits.

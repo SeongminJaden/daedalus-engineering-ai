@@ -78,3 +78,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Directional sampling](pai-2-compression.md#equal-ray-budgets-across-sampling-directions) compares three layouts locally. Count detected positions separately from changed rays when assessing a later WEB export.
 
 [Camera roll](pai-2-compression.md#camera-roll-and-directional-sampling) reversed the directional ranking on an unchanged synthetic seam. These local ray counts do not measure WEB output.
+
+[Intermediate camera rolls](pai-2-compression.md#intermediate-rolls-and-a-second-edge) expose missed detections in the local stratified layout. No WEB execution or service issue is associated with this result.

@@ -613,3 +613,5 @@ The [phase sweep](pai-2-compression.md#sampling-phase-and-depth-sensitivity) is 
 The [equal-ray comparison](pai-2-compression.md#equal-ray-budgets-across-sampling-directions) uses four synthetic exposures per image. It provides a reference for directional sampling. No APP timing or device result was collected.
 
 The [roll comparison](pai-2-compression.md#camera-roll-and-directional-sampling) provides a local four-exposure baseline for rotated inspection views. It has no APP performance measurements.
+
+Keep [intermediate views](pai-2-compression.md#intermediate-rolls-and-a-second-edge) in the local comparison set. The original four rolls overstated stratified coverage. No APP outputs were used.

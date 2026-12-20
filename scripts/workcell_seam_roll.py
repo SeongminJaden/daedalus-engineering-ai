@@ -21,9 +21,8 @@ def rays(offsets, degrees):
     return PITCH * points @ np.array([[c, s], [-s, c]])
 
 
-def study():
-    base, pair, faces, center = camera_fixture()
-    groups = [(angle, layout, shift) for angle in ANGLES for layout in LAYOUTS for shift in SHIFTS]
+def evaluate(pair, faces, center, angles):
+    groups = [(angle, layout, shift) for angle in angles for layout in LAYOUTS for shift in SHIFTS]
     coordinates = np.stack([rays(LAYOUTS[name], angle) + [shift*1e-6, 0] for angle, name, shift in groups])
     # The camera rolls in XZ. Keep the same physical edge and scan along base X.
     images = []
@@ -37,13 +36,19 @@ def study():
         images.append(first_hits([("fixture", crop)], 1, -1, coordinates[:, :, 0], coordinates[:, :, 1])[0])
     counts = changed(*images).sum(axis=1)
     rows = []
-    for angle in ANGLES:
+    for angle in angles:
         for name in LAYOUTS:
             hits = [int(n) for (a, layout, _), n in zip(groups, counts) if a == angle and layout == name]
             rows.append(dict(roll_deg=angle, layout=name, hits=hits, detections=sum(n > 0 for n in hits)))
+    return rows
+
+
+def study():
+    base, pair, faces, center = camera_fixture()
+    rows = evaluate(pair, faces, center, ANGLES)
     return dict(schema="daedalus.seam_roll.v1", source_sha256=base["source_sha256"],
                 offsets_pixels={k: [list(p) for p in v] for k, v in LAYOUTS.items()},
-                rays_per_image=coordinates.shape[1], center_shifts_um=list(SHIFTS), results=rows)
+                rays_per_image=len(rays(LAYOUTS["square"], 0)), center_shifts_um=list(SHIFTS), results=rows)
 
 
 if __name__ == "__main__":

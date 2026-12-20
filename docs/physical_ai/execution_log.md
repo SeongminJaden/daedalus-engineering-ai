@@ -16906,3 +16906,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Checkpoint two](embodiment.md#inspection-riser-encoder-phases) records direct development digest parity and four structural failures. Next advance the registered 5.94 mm torque-only zero-phase pair with the frozen 5.92 mm predictor and estimator, retaining the verified parity receipt and prior trials. Use a shared extension runner for subsequent pairs.
 
 [Camera roll](pai-2-compression.md#camera-roll-and-directional-sampling) reversed the directional ranking. Test the exploratory stratified pattern without modification on intermediate angles and a separate edge before generalizing. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Torque correction and intermediate camera angles — 2026-12-21 KST
+
+[Checkpoint three](embodiment.md#inspection-riser-torque-correction) contains six failures and 18 unexecuted conditions. Next complete the lower wall with the torque-only half-bin pair using the shared extension runner. The project site now derives transfer coverage from the pinned checkpoint in scripts/build_project_site.py.
+
+[Intermediate views](pai-2-compression.md#intermediate-rolls-and-a-second-edge) exposed seven missed positions for the stratified layout. Next isolate normal displacement from edge orientation by moving each triangle along its local inward edge normal. Keep ray budgets fixed. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
