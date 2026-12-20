@@ -104,6 +104,7 @@ entryStudy();
 function ringStudy() {
   const panel = document.getElementById('ring-study');
   const data = JSON.parse(document.getElementById('ring-data').textContent);
+  const stock = document.getElementById('ring-stock');
   const controls = ['ring-x', 'ring-z'].map(id => document.getElementById(id));
   const rows = studyRows(panel, ['WEB export', 'Source replay'], [data, data]);
   function update() {
@@ -114,16 +115,20 @@ function ringStudy() {
       control.setAttribute('aria-valuetext', label);
       return (value + 200) / 100;
     });
+    const nominal = Number(stock.value);
+    const adjustment = nominal ? (19200 - nominal - 10) / 2 - 25 : 0;
+    const passes = v => nominal ? v >= 0 : v > 0;
     rows.forEach(({cells, summary}, i) => {
-      const margins = data.map(seat => seat[5 * x + z][i]);
+      const margins = data.map(seat => seat[5 * x + z][i] + adjustment);
       cells.forEach((cell, j) => {
-        cell.classList.toggle('clear', margins[j] > 0);
+        cell.classList.toggle('clear', passes(margins[j]));
         cell.title = 'Tray ' + Math.floor(j / 9) + ' · seat ' + j % 9 + ' · ' + margins[j].toFixed(2) + ' µm';
       });
-      summary.textContent = margins.filter(v => v > 0).length + ' / 36 clear · minimum ' +
+      summary.textContent = margins.filter(passes).length + (nominal ? ' / 36 pass · min surplus ' : ' / 36 clear · minimum ') +
         Math.min(...margins).toFixed(2) + ' µm';
     });
   }
+  stock.addEventListener('change', update);
   controls.forEach(control => control.addEventListener('input', update));
   document.getElementById('ring-reset').addEventListener('click', () => {
     controls.forEach(control => { control.value = '0'; });

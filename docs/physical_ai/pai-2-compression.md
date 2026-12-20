@@ -13341,3 +13341,15 @@ Run `python -m scripts.workcell_ring_grid RETURNED_400.glb` for the [per-seat ma
 Six seats blocked at zero shift. The count ranged from four to eight across the grid. Of 900 seat and offset combinations, 139 blocked on the export. All 900 directions cleared the original bores, with a minimum margin of 15.73 µm. Two seats, `bushing-2-6` and `bushing-3-4`, blocked at all offsets. The smallest export margin was −145.19 µm on `bushing-2-6` at (+200, +200) µm.
 
 The calculation reproduced all 36 archived centered pairs and all 25 pairs at `bushing-3-0` within 0.000001 µm. These discrete offsets do not bound continuous registration error. Each candidate bushing is measured in isolation from neighboring occluders after export.
+
+### Pin stock under registration shifts
+
+Run `python -m scripts.workcell_ring_stock` for the [nested stock screens](workcell-ring-stock-v1.json). Keep the original 10 µm upper diameter allowance and 25 µm radial reserve. Each candidate must meet the reserve at every seat and sampled offset in the specified square. The [interactive comparison](https://SeongminJaden.github.io/daedalus-engineering-ai/#ring-title) shows one offset at a time.
+
+| Largest absolute offset per axis | Sampled offsets | Export nominal limit (mm) | Source replay limit (mm) | Offsets passing all export seats at 18.95 mm |
+|---|---:|---:|---:|---:|
+| 0 µm | 1 | 18.95719 | 19.19955 | 1 |
+| 100 µm | 9 | 18.89940 | 19.17527 | 5 |
+| 200 µm | 25 | 18.84962 | 19.17146 | 10 |
+
+The smallest stock candidate, 18.95 mm, passes the centered export but misses the reserve in 21 of 900 seat-offset pairs. At (+200, +200) µm, `bushing-2-6` falls 50.19 µm short. On the original bores using the same measured directions, 19.10 mm passes all 900 pairs. Direct maximum-diameter replay reproduced the 24 limiting margins across both meshes, three grids and four candidates. The limits are rounded for display. No continuous registration tolerance or retention criterion was evaluated.

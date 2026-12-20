@@ -16798,3 +16798,9 @@ The [registration figure](workcell-probe-transfer.svg) distinguishes placement a
 [Frozen schedule](embodiment.md#two-station-schedule-comparison) passed 8/8 versus 6/8 for B. Next test the 5.98 mm wall endpoint at station 01 in the two earlier limiting conditions. Preserve the frozen fractions and relative reading bias. Check archived coverage first.
 
 The [interactive registration study](pai-2-compression.md#registration-across-all-36-seats) found 139 blocked seat-offset pairs on WEB 400 and none on source replay. Next compare pin tolerance and allowable registration using the grid against the centered stock screen. Local source slopes were zero throughout. No new organizer email, uploads or spending. Live reports and APP eligibility remain unverified.
+
+### Upper wall and pin stock — 2026-12-20 KST
+
+[Station 01 at 5.98 mm](embodiment.md#retimed-schedule-at-the-upper-wall) passed both selected cases. Next test the 5.96 mm midpoint with the same frozen fractions, same relative underreading and the two limiting assignments. Compare midpoint response against the endpoint envelope before using interpolation.
+
+[Registration-sensitive stock](pai-2-compression.md#pin-stock-under-registration-shifts) passed all seats at ten of 25 offsets for 18.95 mm on WEB 400. The site selector covers all four archived candidates. Next compare the same export guidance against local source collision proxies using the existing shared-geometry archive. Keep visual and collision geometry separate. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

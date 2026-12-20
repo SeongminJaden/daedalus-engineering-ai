@@ -1120,3 +1120,5 @@ The [frozen schedule matrix](embodiment-wall-profile-schedule-matrix-v1.json) ad
 The [station 02 schedule transfer](embodiment-wall-profile-schedule-transfer-v1.json) adds two zero-phase trajectories. Pair each with the corresponding archived B run. The combined count includes four station 01 cases used during development.
 
 The [two-station comparison](embodiment-wall-profile-schedule-stations-v1.json) contributes four half-bin simulations at station 02. The eight paired conditions comprise 16 development trajectories including earlier controls.
+
+The [upper-wall replay](embodiment-wall-profile-schedule-upper-v1.json) adds two trajectories. The matched zero-phase record links to an archived B control. Preserve the missing torque-only half-bin B comparison as null. The lower endpoint is a geometry contrast, not a same-wall schedule pair.

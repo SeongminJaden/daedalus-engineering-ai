@@ -1,0 +1,331 @@
+{
+  "schema": "daedalus.ring_stock.v1",
+  "grid_sha256": "ca2af33af248cdbff682416961fd3efbea15bc22bcf409b95558f5e9b8eee6bc",
+  "stock_sha256": "3489929a0e6608ba1789743ed2e24476732a1ed83b34acb39d738f258373288a",
+  "radial_reserve_um": 25.0,
+  "od_plus_um": 10.0,
+  "settings": [
+    {
+      "per_axis_um": 0,
+      "offsets": 1,
+      "export_guided": {
+        "max_nominal_diameter_mm": 18.957189582180696,
+        "limiting_site": "bushing-2-6",
+        "limiting_offset_xz_um": [
+          0,
+          0
+        ],
+        "candidates": [
+          {
+            "nominal_mm": 18.95,
+            "worst_surplus_um": 3.5947910903487355,
+            "failing_sites": [],
+            "failing_pairs": 0,
+            "passing_offsets": 1
+          },
+          {
+            "nominal_mm": 19.0,
+            "worst_surplus_um": -21.405208909651265,
+            "failing_sites": [
+              "bushing-1-7",
+              "bushing-2-6"
+            ],
+            "failing_pairs": 2,
+            "passing_offsets": 0
+          },
+          {
+            "nominal_mm": 19.1,
+            "worst_surplus_um": -71.40520890965126,
+            "failing_sites": [
+              "bushing-1-4",
+              "bushing-1-7",
+              "bushing-2-6",
+              "bushing-3-4"
+            ],
+            "failing_pairs": 4,
+            "passing_offsets": 0
+          },
+          {
+            "nominal_mm": 19.2,
+            "worst_surplus_um": -121.40520890965126,
+            "failing_sites": [
+              "bushing-1-4",
+              "bushing-1-7",
+              "bushing-2-0",
+              "bushing-2-1",
+              "bushing-2-4",
+              "bushing-2-6",
+              "bushing-3-4",
+              "bushing-3-5",
+              "bushing-3-8"
+            ],
+            "failing_pairs": 9,
+            "passing_offsets": 0
+          }
+        ]
+      },
+      "source_export_guided": {
+        "max_nominal_diameter_mm": 19.19954641739233,
+        "limiting_site": "bushing-1-7",
+        "limiting_offset_xz_um": [
+          0,
+          0
+        ],
+        "candidates": [
+          {
+            "nominal_mm": 18.95,
+            "worst_surplus_um": 124.77320869616597,
+            "failing_sites": [],
+            "failing_pairs": 0,
+            "passing_offsets": 1
+          },
+          {
+            "nominal_mm": 19.0,
+            "worst_surplus_um": 99.77320869616597,
+            "failing_sites": [],
+            "failing_pairs": 0,
+            "passing_offsets": 1
+          },
+          {
+            "nominal_mm": 19.1,
+            "worst_surplus_um": 49.773208696165966,
+            "failing_sites": [],
+            "failing_pairs": 0,
+            "passing_offsets": 1
+          },
+          {
+            "nominal_mm": 19.2,
+            "worst_surplus_um": -0.2267913038340339,
+            "failing_sites": [
+              "bushing-1-7"
+            ],
+            "failing_pairs": 1,
+            "passing_offsets": 0
+          }
+        ]
+      }
+    },
+    {
+      "per_axis_um": 100,
+      "offsets": 9,
+      "export_guided": {
+        "max_nominal_diameter_mm": 18.899397625964113,
+        "limiting_site": "bushing-2-6",
+        "limiting_offset_xz_um": [
+          100,
+          100
+        ],
+        "candidates": [
+          {
+            "nominal_mm": 18.95,
+            "worst_surplus_um": -25.301187017943448,
+            "failing_sites": [
+              "bushing-1-7",
+              "bushing-2-6"
+            ],
+            "failing_pairs": 6,
+            "passing_offsets": 5
+          },
+          {
+            "nominal_mm": 19.0,
+            "worst_surplus_um": -50.30118701794345,
+            "failing_sites": [
+              "bushing-1-4",
+              "bushing-1-7",
+              "bushing-2-6",
+              "bushing-3-4"
+            ],
+            "failing_pairs": 21,
+            "passing_offsets": 0
+          },
+          {
+            "nominal_mm": 19.1,
+            "worst_surplus_um": -100.30118701794345,
+            "failing_sites": [
+              "bushing-1-4",
+              "bushing-1-7",
+              "bushing-2-1",
+              "bushing-2-6",
+              "bushing-3-4"
+            ],
+            "failing_pairs": 39,
+            "passing_offsets": 0
+          },
+          {
+            "nominal_mm": 19.2,
+            "worst_surplus_um": -150.30118701794345,
+            "failing_sites": [
+              "bushing-1-4",
+              "bushing-1-7",
+              "bushing-2-0",
+              "bushing-2-1",
+              "bushing-2-2",
+              "bushing-2-4",
+              "bushing-2-6",
+              "bushing-3-4",
+              "bushing-3-5",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "failing_pairs": 89,
+            "passing_offsets": 0
+          }
+        ]
+      },
+      "source_export_guided": {
+        "max_nominal_diameter_mm": 19.175274070396902,
+        "limiting_site": "bushing-1-7",
+        "limiting_offset_xz_um": [
+          100,
+          100
+        ],
+        "candidates": [
+          {
+            "nominal_mm": 18.95,
+            "worst_surplus_um": 112.63703519845149,
+            "failing_sites": [],
+            "failing_pairs": 0,
+            "passing_offsets": 9
+          },
+          {
+            "nominal_mm": 19.0,
+            "worst_surplus_um": 87.63703519845149,
+            "failing_sites": [],
+            "failing_pairs": 0,
+            "passing_offsets": 9
+          },
+          {
+            "nominal_mm": 19.1,
+            "worst_surplus_um": 37.637035198451485,
+            "failing_sites": [],
+            "failing_pairs": 0,
+            "passing_offsets": 9
+          },
+          {
+            "nominal_mm": 19.2,
+            "worst_surplus_um": -12.362964801548515,
+            "failing_sites": [
+              "bushing-1-7"
+            ],
+            "failing_pairs": 5,
+            "passing_offsets": 4
+          }
+        ]
+      }
+    },
+    {
+      "per_axis_um": 200,
+      "offsets": 25,
+      "export_guided": {
+        "max_nominal_diameter_mm": 18.849623623238802,
+        "limiting_site": "bushing-2-6",
+        "limiting_offset_xz_um": [
+          200,
+          200
+        ],
+        "candidates": [
+          {
+            "nominal_mm": 18.95,
+            "worst_surplus_um": -50.18818838059815,
+            "failing_sites": [
+              "bushing-1-7",
+              "bushing-2-6",
+              "bushing-3-4"
+            ],
+            "failing_pairs": 21,
+            "passing_offsets": 10
+          },
+          {
+            "nominal_mm": 19.0,
+            "worst_surplus_um": -75.18818838059815,
+            "failing_sites": [
+              "bushing-1-4",
+              "bushing-1-7",
+              "bushing-2-6",
+              "bushing-3-4"
+            ],
+            "failing_pairs": 56,
+            "passing_offsets": 0
+          },
+          {
+            "nominal_mm": 19.1,
+            "worst_surplus_um": -125.18818838059815,
+            "failing_sites": [
+              "bushing-1-4",
+              "bushing-1-7",
+              "bushing-2-0",
+              "bushing-2-1",
+              "bushing-2-4",
+              "bushing-2-6",
+              "bushing-3-4"
+            ],
+            "failing_pairs": 107,
+            "passing_offsets": 0
+          },
+          {
+            "nominal_mm": 19.2,
+            "worst_surplus_um": -175.18818838059815,
+            "failing_sites": [
+              "bushing-1-4",
+              "bushing-1-7",
+              "bushing-2-0",
+              "bushing-2-1",
+              "bushing-2-2",
+              "bushing-2-4",
+              "bushing-2-6",
+              "bushing-3-1",
+              "bushing-3-2",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-5",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "failing_pairs": 253,
+            "passing_offsets": 0
+          }
+        ]
+      },
+      "source_export_guided": {
+        "max_nominal_diameter_mm": 19.171455326221352,
+        "limiting_site": "bushing-1-7",
+        "limiting_offset_xz_um": [
+          100,
+          200
+        ],
+        "candidates": [
+          {
+            "nominal_mm": 18.95,
+            "worst_surplus_um": 110.72766311067608,
+            "failing_sites": [],
+            "failing_pairs": 0,
+            "passing_offsets": 25
+          },
+          {
+            "nominal_mm": 19.0,
+            "worst_surplus_um": 85.72766311067608,
+            "failing_sites": [],
+            "failing_pairs": 0,
+            "passing_offsets": 25
+          },
+          {
+            "nominal_mm": 19.1,
+            "worst_surplus_um": 35.727663110676076,
+            "failing_sites": [],
+            "failing_pairs": 0,
+            "passing_offsets": 25
+          },
+          {
+            "nominal_mm": 19.2,
+            "worst_surplus_um": -14.272336889323924,
+            "failing_sites": [
+              "bushing-1-7"
+            ],
+            "failing_pairs": 11,
+            "passing_offsets": 14
+          }
+        ]
+      }
+    }
+  ]
+}

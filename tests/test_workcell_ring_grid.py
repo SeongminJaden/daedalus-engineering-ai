@@ -58,7 +58,23 @@ for(let i=0;i<25;i++){
 }
 nodes['ring-reset'].click();
 if(+x.value||+z.value||!rows[0].summary.textContent.startsWith('30 /'))throw Error('reset');
+for(const [nominal, expected] of Object.entries(input.stock)){
+  const spec=nodes['ring-stock'];
+  spec.value=nominal;
+  spec.change();
+  for(let i=0;i<25;i++){
+    x.value=100*Math.floor(i/5)-200; z.value=100*(i%5)-200;
+    x.input();
+    rows.forEach((r,k)=>{
+      if(!r.summary.textContent.startsWith(expected[i][k]+' /'))throw Error('stock clearance');
+    });
+  }
+  nodes['ring-reset'].click();
+  if(spec.value!==nominal)throw Error('unexpected stock change');
+}
 """
     counts = json.loads((ROOT / "workcell-ring-grid-v1.json").read_text())["blocked_by_offset"]
-    script = "const input="+json.dumps(dict(data=json.loads(data), counts=counts))+";\n"
+    raw = np.array(json.loads(data))
+    stock = {d: (raw >= 25+(d+10-19200)/2).sum(axis=0).tolist() for d in (18950, 19000, 19100, 19200)}
+    script = "const input="+json.dumps(dict(data=raw.tolist(), counts=counts, stock=stock))+";\n"
     subprocess.run(["node"], input=script+harness+js+checks, text=True, check=True, timeout=10)

@@ -2516,3 +2516,14 @@ Run `python -m projects.manipulator.embodiment_wall_profile_schedule_stations` f
 | Torque only | 311,490 | 318,179 | 8.271238 | 0.903940 |
 
 All four new simulations passed dwell without clipping. Each pair shared its first 98 samples and fitted payload. Both stations share a fixture lineage. This comparison does not establish performance on held-out designs or hardware.
+
+### Retimed schedule at the upper wall
+
+Run `python -m projects.manipulator.embodiment_wall_profile_schedule_upper` for the [5.98 mm endpoint](embodiment-wall-profile-schedule-upper-v1.json). Keep the station 01 schedule and 2,030,000 N·m/rad rating fixed. In the torque-only condition the predictor and estimator use 5.96 mm, preserving the 20 µm underreading. The modeled forearm weighs 0.789325 kg, leaving 0.675 g below the 0.790 kg cap.
+
+| Geometry and phase | Tracking RMS (mm) | Effective stiffness margin (N·m/rad) | Peak displacement (µm) |
+|---|---:|---:|---:|
+| Matched, zero | 8.415932 | 56,032 | 0.984056 |
+| Torque only, half bin | 8.283050 | 46,992 | 0.986662 |
+
+Both runs reached dwell without clipping. Relative to the same schedule at 5.94 mm, the effective margins increased by 7,028 and 7,148 N·m/rad respectively. Only the matched case has a paired B control at this endpoint. The two conditions were selected for their tight margins at the thinner wall. Other phase and assignment combinations and intermediate thicknesses remain unverified for this schedule.

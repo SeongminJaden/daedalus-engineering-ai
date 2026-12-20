@@ -42,3 +42,5 @@ Job 415 is a negative control for the 5° flag only. [Directed insertion](pai-2-
 The [full-scene comparison](pai-2-compression.md#ring-layouts-in-the-full-workcell) limits the four-ray finding to the isolated export. At the same placement, only three of 100 four-site ring settings cleared in job 400. The 16-site ring cleared all 25 sampled offsets there.
 
 The [36-seat registration study](pai-2-compression.md#registration-across-all-36-seats) identifies two persistent blocked placements and eight sensitive to alignment. Use the two persistent cases to check any reported repair of the workcell geometry.
+
+The [pin stock comparison](pai-2-compression.md#pin-stock-under-registration-shifts) adds a decision to the registration evidence. At 18.95 mm nominal, the centered export passes, but only ten of 25 sampled shifts preserve the radial reserve at all seats.

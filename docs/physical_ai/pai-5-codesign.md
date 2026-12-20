@@ -92,3 +92,5 @@ The [frozen update schedule](embodiment.md#frozen-schedule-at-station-01) passed
 At [station 02](embodiment.md#frozen-schedule-at-station-02) both zero-phase assignments retained their passes with the frozen schedule. Effective margins increased by 6,395 and 6,479 N·m/rad respectively. The missing half-bin cells limit the comparison across stations.
 
 The [two-station comparison](embodiment.md#two-station-schedule-comparison) closes the phase matrix at one wall thickness. Retiming recovered both station 01 failures and preserved all station 02 passes.
+
+The [5.98 mm endpoint](embodiment.md#retimed-schedule-at-the-upper-wall) passed the two previously limiting cases with 0.675 g of forearm mass headroom. The narrow mass allowance and thicker wall constrain further section changes.
