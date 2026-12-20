@@ -1218,3 +1218,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Bracket tolerances](embodiment.md#bracket-tolerance-stack) record independent bounded inputs and witnesses for gap, interference and minimum support. The bounds describe one synthetic design without an assumed frequency distribution.
 
 [Discrete adjustment](embodiment.md#discrete-mount-adjustment) retains separate worst-case witnesses for residual gap and interference under a bounded measurement model. These variants share one parent tolerance range.
+
+[Bracket mass properties](embodiment.md#bracket-mass-properties) store the assumed density, tool-frame centroid, both tensor reference points and gravity moment bound separately from the payload.

@@ -1,0 +1,298 @@
+{
+  "cases": {
+    "long_setting_blank": {
+      "center_tool_m": [
+        0.011125,
+        0.018,
+        0.0
+      ],
+      "inertia_at_center_tool_axes_kg_m2": [
+        [
+          2.8035000000000003e-08,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.68696859375e-08,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6.99560859375e-08
+        ]
+      ],
+      "inertia_at_tool_origin_kg_m2": [
+        [
+          5.730353999999999e-07,
+          -3.36840525e-07,
+          0.0
+        ],
+        [
+          -3.36840525e-07,
+          3.0505584374999994e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          8.231426437499998e-07
+        ]
+      ],
+      "mass_kg": 0.0016821,
+      "maximum_gravity_moment_at_tool_origin_nm": 0.0003491774532143583,
+      "size_tool_xyz_m": [
+        0.02225,
+        0.002,
+        0.014
+      ]
+    },
+    "manufactured_long": {
+      "center_tool_m": [
+        0.01105,
+        0.018,
+        0.0
+      ],
+      "inertia_at_center_tool_axes_kg_m2": [
+        [
+          2.7846000000000007e-08,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.529040430000004e-08,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6.855824430000003e-08
+        ]
+      ],
+      "inertia_at_tool_origin_kg_m2": [
+        [
+          5.6917224e-07,
+          -3.3231416400000006e-07,
+          0.0
+        ],
+        [
+          -3.3231416400000006e-07,
+          2.992943772000001e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          8.138884572000002e-07
+        ]
+      ],
+      "mass_kg": 0.0016707600000000003,
+      "maximum_gravity_moment_at_tool_origin_nm": 0.0003461787497481424,
+      "size_tool_xyz_m": [
+        0.0221,
+        0.002,
+        0.014
+      ]
+    },
+    "manufactured_short": {
+      "center_tool_m": [
+        0.01095,
+        0.018,
+        0.0
+      ],
+      "inertia_at_center_tool_axes_kg_m2": [
+        [
+          2.7594000000000002e-08,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.32139117e-08,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6.67236717e-08
+        ]
+      ],
+      "inertia_at_tool_origin_kg_m2": [
+        [
+          5.6402136e-07,
+          -3.26326644e-07,
+          0.0
+        ],
+        [
+          -3.26326644e-07,
+          2.9172928680000005e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          8.016664068000001e-07
+        ]
+      ],
+      "mass_kg": 0.00165564,
+      "maximum_gravity_moment_at_tool_origin_nm": 0.0003421989819587686,
+      "size_tool_xyz_m": [
+        0.0219,
+        0.002,
+        0.014
+      ]
+    },
+    "nominal": {
+      "center_tool_m": [
+        0.011,
+        0.018,
+        0.0
+      ],
+      "inertia_at_center_tool_axes_kg_m2": [
+        [
+          2.7720000000000003e-08,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.4248e-08,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6.76368e-08
+        ]
+      ],
+      "inertia_at_tool_origin_kg_m2": [
+        [
+          5.665967999999999e-07,
+          -3.2931359999999996e-07,
+          0.0
+        ],
+        [
+          -3.2931359999999996e-07,
+          2.954952e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          8.077608e-07
+        ]
+      ],
+      "mass_kg": 0.0016632,
+      "maximum_gravity_moment_at_tool_origin_nm": 0.0003441862282981533,
+      "size_tool_xyz_m": [
+        0.022,
+        0.002,
+        0.014
+      ]
+    },
+    "short_setting_blank": {
+      "center_tool_m": [
+        0.010875,
+        0.018,
+        0.0
+      ],
+      "inertia_at_center_tool_axes_kg_m2": [
+        [
+          2.7405000000000003e-08,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          9.16782890625e-08,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          6.53694890625e-08
+        ]
+      ],
+      "inertia_at_tool_origin_kg_m2": [
+        [
+          5.601581999999999e-07,
+          -3.218717249999999e-07,
+          0.0
+        ],
+        [
+          -3.218717249999999e-07,
+          2.8614245625e-07,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          7.9258685625e-07
+        ]
+      ],
+      "mass_kg": 0.0016443,
+      "maximum_gravity_moment_at_tool_origin_nm": 0.00033922797258703055,
+      "size_tool_xyz_m": [
+        0.02175,
+        0.002,
+        0.014
+      ]
+    }
+  },
+  "density_kg_m3": 2700.0,
+  "gravity_m_s2": 9.81,
+  "largest_tested_blank_at_worst_lateral_offset": {
+    "center_tool_m": [
+      0.011125,
+      0.0195,
+      0.0005
+    ],
+    "inertia_at_center_tool_axes_kg_m2": [
+      [
+        2.8035000000000003e-08,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        9.68696859375e-08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        6.99560859375e-08
+      ]
+    ],
+    "inertia_at_tool_origin_kg_m2": [
+      [
+        6.680740500000001e-07,
+        -3.6491056875e-07,
+        -9.356681249999999e-09
+      ],
+      [
+        -3.6491056875e-07,
+        3.0547636875000004e-07,
+        -1.6400475e-08
+      ],
+      [
+        -9.356681249999999e-09,
+        -1.6400475e-08,
+        9.1776076875e-07
+      ]
+    ],
+    "mass_kg": 0.0016821,
+    "maximum_gravity_moment_at_tool_origin_nm": 0.0003705531420844569,
+    "size_tool_xyz_m": [
+      0.02225,
+      0.002,
+      0.014
+    ]
+  },
+  "parent_sha256": "8fac3e4ef3a943a754eee00c0e824b144371f27eb68ac6b2139245d443ecaba9",
+  "schema": "daedalus.riser_bracket_inertia.v1",
+  "scope": "Each length represents a separate uniform solid blank from tool x=0. Setting endpoints illustrate equivalent blanks; extending an actual adjustable mechanism does not create mass. Gravity bound is about tool origin over arbitrary orientations. Original payload is separate. Adjustment hardware, joint strength and dynamic replay are unassessed.",
+  "synthetic_material": "Homogeneous aluminum-like solid, assumed density only"
+}

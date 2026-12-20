@@ -13,7 +13,7 @@ from scripts.replay_seam_bundle import PIN, foreground, samples
 PRIOR = "be48e9909b651b58912fa3c2ad8ab65648850798d8be4478b5d3e6836f7f7818"
 
 
-def fixture(widths_um, backing_um, *, backing_z_m=0., slope=0.):
+def fixture_blob(widths_um, backing_um, *, backing_z_m=0., slope=0.):
     parts = []
     edges = []
     for side in (-1,1):
@@ -37,6 +37,11 @@ def fixture(widths_um, backing_um, *, backing_z_m=0., slope=0.):
     parts.append(plate)
     mesh = trimesh.util.concatenate(parts)
     blob = mesh.export(file_type="glb",include_normals=False)
+    return mesh, edges, blob
+
+
+def fixture(widths_um, backing_um, *, backing_z_m=0., slope=0.):
+    mesh, edges, blob = fixture_blob(widths_um, backing_um, backing_z_m=backing_z_m, slope=slope)
     saved = trimesh.load_mesh(BytesIO(blob),file_type="glb",process=False)
     if not np.array_equal(saved.vertices, mesh.vertices.astype(np.float32)) or not np.array_equal(saved.faces,mesh.faces):
         raise ValueError("Changed vertex correspondence")

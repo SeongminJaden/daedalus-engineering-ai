@@ -13875,3 +13875,16 @@ The [paired jaw study](workcell-seam-deep-jaw-v1.json) moves the backing to 2 µ
 The parallel 2 µm opening retained at least 30.627% continuous peak coverage, 5.627 percentage points above threshold. The 1 µm opening reached at most 15.756%. Continuous polygon integration and 16 × 16 ray sampling against decoded triangles agreed on all 300 classifications. The largest peak difference was 1.089 percentage points. These controls cover the tested camera grid only.
 
 Run `python -m scripts.seam_deep_jaw` to regenerate the local comparison.
+
+### Registered jaw bundle
+
+The [source manifest](workcell-deep-jaw-bundle-v1.json) pins three synthetic GLBs to the earlier visibility measurements. The closed, 1 µm and 2 µm controls each contain 36 triangles in 1,500 bytes. Each has three separately indexed watertight components. The backing intentionally overlaps the jaws, so component count describes mesh indexing only.
+
+The audit decodes world coordinates, orders components by minimum X and checks every corner against the specified geometry at float32 precision. The nearest backing depth is approximately 1.4 µm. All three front planes share Y = 0 with the camera looking along positive Y. Verification rejects changed bytes or manifest entries. No upload is part of either command.
+
+```sh
+python -m scripts.deep_jaw_bundle artifacts/beta/deep-jaw-v1
+python -m scripts.deep_jaw_bundle artifacts/beta/deep-jaw-v1 --verify
+```
+
+Export requires a new directory. Use the second command alone for an existing bundle.

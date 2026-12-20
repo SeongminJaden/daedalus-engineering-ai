@@ -1,0 +1,31 @@
+{
+  "files": {
+    "jaw-0um.glb": {
+      "bytes": 1500,
+      "gap_um": 0.0,
+      "indexed_components": 3,
+      "minimum_backing_depth_um": 1.3999999737279722,
+      "sha256": "aab5ecb00f5afb710ca2feba097d78fb4662219e6bdc1c44d407e7851f512b9e",
+      "triangles": 36
+    },
+    "jaw-1um.glb": {
+      "bytes": 1500,
+      "gap_um": 0.9999999974752427,
+      "indexed_components": 3,
+      "minimum_backing_depth_um": 1.3999999737279722,
+      "sha256": "db45524d76ac75ca28ab633fd5422fcc5940a01a60a1a0038d49e99529b7a4a0",
+      "triangles": 36
+    },
+    "jaw-2um.glb": {
+      "bytes": 1500,
+      "gap_um": 1.9999999949504854,
+      "indexed_components": 3,
+      "minimum_backing_depth_um": 1.3999999737279722,
+      "sha256": "a74e2770fad4c98c54bbd65d61f7723f906471611762888c86de034e0b21b7db",
+      "triangles": 36
+    }
+  },
+  "frame": "metres, camera along +Y, front plane Y=0",
+  "parent_sha256": "a1bf0c0bf06d1f11b981e6972fc76a50026935b22c6102f41a070fa4e36f8691",
+  "schema": "daedalus.deep_jaw_bundle.v1"
+}

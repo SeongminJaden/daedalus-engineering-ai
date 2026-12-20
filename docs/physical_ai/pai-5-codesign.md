@@ -190,3 +190,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Assembly variation](embodiment.md#bracket-tolerance-stack) requires at least 0.50 mm of axial adjustment under the assumed tolerances. Include measurement error and adjustment resolution before selecting a joint.
 
 [Discrete adjustment](embodiment.md#discrete-mount-adjustment) reduces the illustrative axial mismatch bound to 35 µm in either direction with full travel. A residual gap still interrupts a rigid load path.
+
+[Bracket inertia](embodiment.md#bracket-mass-properties) adds a 1.6632 g nominal blank. Evaluate joint torques using the arm configuration and gravity direction before attributing an actuator margin to the added mass.

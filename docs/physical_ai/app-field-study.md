@@ -675,3 +675,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Camera alignment](pai-2-compression.md#camera-alignment-on-tilted-jaws) changed seven local classifications with geometry held fixed. Match camera registration before attributing a visibility change to compression.
 
 [Deep backing controls](pai-2-compression.md#deep-backing-controls) separate parallel 1 and 2 µm openings across 75 local camera placements per opening. All comparisons include a closed reference.
+
+[Registered jaw bundle](pai-2-compression.md#registered-jaw-bundle) provides three local synthetic controls with verified source hashes and world coordinates. No service output is included.

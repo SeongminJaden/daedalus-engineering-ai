@@ -17092,3 +17092,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Discrete adjustment](embodiment.md#discrete-mount-adjustment) retained 35 µm of possible gap or interference. Next model the nominal bracket mass and inertia in tool coordinates using an explicit synthetic material assumption. Keep the original payload separate, compare nominal and endpoint lengths and bound the added static gravity moment before dynamic replay. Do not assume the joint is qualified.
 
 [Deep backing](pai-2-compression.md#deep-backing-controls) identified robust local positive and negative controls. Next package the 1 µm, 2 µm and closed GLBs with a deterministic manifest and independently verify decoded dimensions, hashes, connectivity and registration before any service use. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Bracket inertia and registered source assets — 2026-12-21 KST
+
+[Bracket mass properties](embodiment.md#bracket-mass-properties) bound the nominal static gravity moment at 0.34419 mN·m about the tool origin. Next project the added weight onto each joint of the tracked arm using the registered center. Cross-check the Jacobian result against a potential-energy gradient. Preserve original pose hashes and separate this static increment from dynamic replay.
+
+[Registered jaw bundle](pai-2-compression.md#registered-jaw-bundle) verified the original three GLB digests, corners and indexed connectivity. Next verify a geometry-based output comparison under vertex and face reordering and controlled seam closure. Keep source byte verification strict. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

@@ -3133,3 +3133,11 @@ The [adjustment study](embodiment-riser-bracket-adjustment-v1.json) selects the 
 With full travel, half a step and the measurement error can add in the same direction. Restricted travel makes the two endpoints govern. The calculation assumes an exact locking position and leaves seating, preload and strength unverified.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_adjustment --step-mm 0.05 --error-mm 0.01`.
+
+### Bracket mass properties
+
+The [inertia calculation](embodiment-riser-bracket-inertia-v1.json) assumes uniform density of 2,700 kg/m³ and gravitational acceleration of 9.81 m/s². The 22 × 2 × 14 mm blank weighs 1.6632 g with its centroid at (11, 18, 0) mm in tool coordinates. The archive gives the centroidal inertia tensor and its parallel-axis translation to the tool origin. The maximum gravity moment about that origin is 0.34419 mN·m over all gravity directions.
+
+Manufacturing length limits of 21.9 and 22.1 mm give masses of 1.65564 and 1.67076 g. Separate solid blanks at the adjustment endpoints of 21.75 and 22.25 mm give 1.6443 and 1.6821 g. At the largest lateral offset the longer blank reaches 0.37055 mN·m. These are alternative solid geometries. A telescoping mechanism would retain its mass as it moves.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_inertia`. The original payload remains separate. The calculation excludes fastening hardware and dynamic loads.
