@@ -1,0 +1,2275 @@
+{
+  "decisions": [
+    {
+      "both_stations": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness",
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [],
+        "unresolved_competitors": []
+      },
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2010000.0,
+      "station01": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness",
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [],
+        "unresolved_competitors": []
+      }
+    },
+    {
+      "both_stations": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [],
+        "unresolved_competitors": []
+      },
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2030000.0,
+      "station01": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [],
+        "unresolved_competitors": []
+      }
+    },
+    {
+      "both_stations": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "unassessed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [],
+        "unresolved_competitors": [
+          [
+            5.9,
+            4
+          ]
+        ]
+      },
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2050000.0,
+      "station01": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [
+          [
+            5.9,
+            4
+          ]
+        ],
+        "unresolved_competitors": []
+      }
+    },
+    {
+      "both_stations": {
+        "checks": [
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "unassessed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "unassessed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [],
+        "unresolved_competitors": [
+          [
+            5.9,
+            3
+          ],
+          [
+            5.9,
+            4
+          ]
+        ]
+      },
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2070000.0,
+      "station01": {
+        "checks": [
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [
+          [
+            5.9,
+            3
+          ]
+        ],
+        "unresolved_competitors": []
+      }
+    },
+    {
+      "both_stations": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [
+          [
+            6.1,
+            4
+          ]
+        ],
+        "unresolved_competitors": []
+      },
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2010000.0,
+      "station01": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [
+          [
+            6.1,
+            4
+          ]
+        ],
+        "unresolved_competitors": []
+      }
+    },
+    {
+      "both_stations": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [
+          [
+            6.1,
+            3
+          ]
+        ],
+        "unresolved_competitors": []
+      },
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2030000.0,
+      "station01": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [
+          [
+            6.1,
+            3
+          ]
+        ],
+        "unresolved_competitors": []
+      }
+    },
+    {
+      "both_stations": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "unassessed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [
+          [
+            6.1,
+            3
+          ]
+        ],
+        "unresolved_competitors": []
+      },
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2050000.0,
+      "station01": {
+        "checks": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [
+          [
+            6.1,
+            3
+          ]
+        ],
+        "unresolved_competitors": []
+      }
+    },
+    {
+      "both_stations": {
+        "checks": [
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "unassessed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "unassessed",
+            "unassessed_cases": 6,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [
+          [
+            6.1,
+            3
+          ]
+        ],
+        "unresolved_competitors": [
+          [
+            5.9,
+            3
+          ]
+        ]
+      },
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2070000.0,
+      "station01": {
+        "checks": [
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1806541.56928291,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008410848086725419,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008410848086725419
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              5.9,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 5.9,
+                "lower_nm_rad": 1789478.909614063,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008475853028615725,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008475853028615725
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              3
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1781347.7823773457,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008415869020470467,
+                "upper_is_witness": true,
+                "upper_or_verified_witness_nm_rad": 2025877,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008415869020470467
+          },
+          {
+            "cap_failures": [],
+            "design": [
+              6.1,
+              4
+            ],
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0,
+            "worst_cases": [
+              {
+                "indicated_mm": 6.08,
+                "lower_nm_rad": 1764877.6123530914,
+                "station": 1,
+                "status": "verified",
+                "transfer_rms_m": 0.008481249415352941,
+                "upper_is_witness": false,
+                "upper_or_verified_witness_nm_rad": null,
+                "velocity_phase": 0.0
+              }
+            ],
+            "worst_rms_m": 0.008481249415352941
+          }
+        ],
+        "selected_verified": [
+          [
+            5.9,
+            3
+          ]
+        ],
+        "unresolved_competitors": []
+      }
+    }
+  ],
+  "designs": [
+    {
+      "actual_wall_mm": 5.9,
+      "cases": [
+        {
+          "indicated_mm": 5.88,
+          "lower_nm_rad": 1818122.48974451,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008410408978409204,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.88,
+          "lower_nm_rad": 1823288.4516770032,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008334087413785635,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 5.9,
+          "lower_nm_rad": 1806541.56928291,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008410848086725419,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.9,
+          "lower_nm_rad": 1813086.7713246555,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008310251007603768,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 5.92,
+          "lower_nm_rad": 1796101.2766931397,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008396270275266312,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.92,
+          "lower_nm_rad": 1798657.2430054564,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008353325302827595,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 5.88,
+          "lower_nm_rad": 1533323.4412799412,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.008401427819318947,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.88,
+          "lower_nm_rad": 1537241.5169861172,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.008328661113659517,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 5.9,
+          "lower_nm_rad": 1524027.0481444725,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.008391628893441349,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.9,
+          "lower_nm_rad": 1529219.934275875,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.0082933426298438,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 5.92,
+          "lower_nm_rad": 1517102.5305823542,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.008336274525120743,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.92,
+          "lower_nm_rad": 1519303.254889215,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.008294137487904389,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.5
+        }
+      ],
+      "forearm_mass_kg": 0.7795068563076925,
+      "nominal_stiffness_nm_rad": 2066431.6129744481,
+      "updates": 3
+    },
+    {
+      "actual_wall_mm": 5.9,
+      "cases": [
+        {
+          "indicated_mm": 5.88,
+          "lower_nm_rad": 1800834.702207449,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008475820613786059,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.88,
+          "lower_nm_rad": 1805601.9071357977,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008399889890963057,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 5.9,
+          "lower_nm_rad": 1789478.909614063,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008475853028615725,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.9,
+          "lower_nm_rad": 1795519.8009849265,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008375798786939214,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 5.92,
+          "lower_nm_rad": 1779181.4610128067,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008460942595233738,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.92,
+          "lower_nm_rad": 1781541.1840575894,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008418254301383142,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 5.88,
+          "lower_nm_rad": 1519688.9207084384,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.008466697974024705,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2006225,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.88,
+          "lower_nm_rad": 1523309.475299023,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.008394309390178484,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2006225,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 5.9,
+          "lower_nm_rad": 1510535.6799806762,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.008456516442321734,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2006225,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.9,
+          "lower_nm_rad": 1515334.689968121,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.008358752445466237,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2006225,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 5.92,
+          "lower_nm_rad": 1503579.7422166609,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.008401037466958623,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2006225,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 5.92,
+          "lower_nm_rad": 1505613.6978878137,
+          "station": 2,
+          "status": "unassessed_upper",
+          "transfer_rms_m": 0.008359127038933236,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2006225,
+          "velocity_phase": 0.5
+        }
+      ],
+      "forearm_mass_kg": 0.7795068563076925,
+      "nominal_stiffness_nm_rad": 2046779.896817553,
+      "updates": 4
+    },
+    {
+      "actual_wall_mm": 6.1,
+      "cases": [
+        {
+          "indicated_mm": 6.08,
+          "lower_nm_rad": 1781347.7823773457,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008415869020470467,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.08,
+          "lower_nm_rad": 1786349.5630136868,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008337541521467106,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 6.1,
+          "lower_nm_rad": 1770653.2791233219,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008413092032766507,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.1,
+          "lower_nm_rad": 1777245.4246954208,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008307106568699539,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 6.12,
+          "lower_nm_rad": 1761110.5428752662,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008393635492699343,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.12,
+          "lower_nm_rad": 1763611.91985829,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.00834990239588553,
+          "upper_is_witness": true,
+          "upper_or_verified_witness_nm_rad": 2025877,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 6.08,
+          "lower_nm_rad": 1506868.2746358013,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.008399726684836429,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.08,
+          "lower_nm_rad": 1510718.5193890748,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.008325534488004105,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 6.1,
+          "lower_nm_rad": 1497916.195279261,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.008393540860068242,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.1,
+          "lower_nm_rad": 1503091.0848049524,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.008291564544497605,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 6.12,
+          "lower_nm_rad": 1490293.5610297436,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.008361857729385644,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.12,
+          "lower_nm_rad": 1493975.2115282472,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.008287243527211685,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        }
+      ],
+      "forearm_mass_kg": 0.8040142163076924,
+      "nominal_stiffness_nm_rad": 2025388.403348541,
+      "updates": 3
+    },
+    {
+      "actual_wall_mm": 6.1,
+      "cases": [
+        {
+          "indicated_mm": 6.08,
+          "lower_nm_rad": 1764877.6123530914,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008481249415352941,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.08,
+          "lower_nm_rad": 1769495.807370091,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008403329022727448,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 6.1,
+          "lower_nm_rad": 1754373.2034340007,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.00847809260278724,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.1,
+          "lower_nm_rad": 1760460.4736268292,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008372677136764674,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 6.12,
+          "lower_nm_rad": 1744937.5408058162,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008458343097996146,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.12,
+          "lower_nm_rad": 1747247.9682468078,
+          "station": 1,
+          "status": "verified",
+          "transfer_rms_m": 0.008414869346198017,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 6.08,
+          "lower_nm_rad": 1493779.3626733085,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.008465006380262725,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.08,
+          "lower_nm_rad": 1497338.723694877,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.008391197040621247,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 6.1,
+          "lower_nm_rad": 1484970.2043933612,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.008458426781117127,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.1,
+          "lower_nm_rad": 1489754.6034545708,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.00835699141004902,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        },
+        {
+          "indicated_mm": 6.12,
+          "lower_nm_rad": 1477394.843842962,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.008426491454832702,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.0
+        },
+        {
+          "indicated_mm": 6.12,
+          "lower_nm_rad": 1480799.0674417315,
+          "station": 2,
+          "status": "verified",
+          "transfer_rms_m": 0.008352286449412159,
+          "upper_is_witness": false,
+          "upper_or_verified_witness_nm_rad": null,
+          "velocity_phase": 0.5
+        }
+      ],
+      "forearm_mass_kg": 0.8040142163076924,
+      "nominal_stiffness_nm_rad": 2006662.0081889902,
+      "updates": 4
+    }
+  ],
+  "required_effective_margin_nm_rad": 36500.0,
+  "schema": "daedalus.fixture_section_wall_tradeoff.v1",
+  "scope": "Frozen station 01 minimum nominal supports at 36,500 N m/rad residual after 10% loss. Mass cap applies only to the forearm. Rank qualified designs by worst rigid tracking RMS. Thin-wall station 02 passes at a lower archived nominal rating establish only lower witnesses for the unknown upper stiffness endpoints. No new simulation or held-out performance.",
+  "source_sha256": [
+    "e072b8d7c9818ed860a09104cad924770297a3bd26563a2c66f7d2ce7526b14f",
+    "9e705c002ea167219ae539fa43d11b8e0ab4af032509fa197a98605853044c67",
+    "ce6be049a45b05197ef0007a097673b9173d1f1d559f28f3f307ebbf0b46148d",
+    "2ca6e38c0256382ebc0731bf6587dbeebaab56ec465f6d100f8923d6f8a5e608"
+  ],
+  "split": "development"
+}

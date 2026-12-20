@@ -16594,3 +16594,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 02 ranking](embodiment.md#station-02-schedule-ranking) covers twelve passing simulations. Three updates reduce worst RMS at higher stiffness. Next combine station 01 and 02 evidence for a joint mass, stiffness and tracking trade-off across both walls and schedules. Distinguish missing support intervals from failed constraints and retain the station 01 choices as controls.
 
 [WEB 400 camera calibration](pai-2-compression.md#source-calibration-under-unknown-pixel-phase) separated gap 4–5 at both cameras for all 240 new offsets per view. Gap 1–2 missed every export in the second camera. Next compare integrated opening area against minimum width using the same source calibration and phase split. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Two-station design trade-offs and opening area — 2026-12-20 KST
+
+[Joint screening](embodiment.md#two-station-design-trade-offs) leaves the 5.90 mm three-update candidate unresolved despite a 5.021 µm tracking advantage. Next recover the missing station 02 upper bounds for the resized three-update support, starting at 5.88 mm indicated with both encoder origins. Verify the original trajectories and retain full intervals.
+
+[Integrated opening area](pai-2-compression.md#integrated-opening-area) recovered the camera blind spot with a 1 px² allowance. The unadjusted threshold produced 720 source alerts at denser sampling. Next test the frozen allowance under controlled camera registration errors. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

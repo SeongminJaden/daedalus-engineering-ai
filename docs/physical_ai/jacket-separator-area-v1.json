@@ -1,0 +1,241 @@
+{
+  "schema": "daedalus.separator_area.v1",
+  "threshold_sha256": "6a8aa8df85072f185841488176cd01d911b8af213dcc4b7dfdebe5165e50c84a",
+  "comparison": "WEB 400",
+  "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "scope": "Freeze the minimum visible area over 16 source phases at 16 samples per axis. Flag strictly smaller openings at 240 other phases. Guard subtracts one pixel equivalent.",
+  "rows": [
+    {
+      "camera_z_m": 0.0515,
+      "first_cable": 1,
+      "samples_per_axis": 16,
+      "floor_px2": 1829.984375,
+      "source": {
+        "area_range_px2": [
+          1829.984375,
+          1830.0625
+        ],
+        "width_alerts": 0,
+        "area_alerts": 0,
+        "area_only": 0,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 0
+      },
+      "candidate": {
+        "area_range_px2": [
+          1788.390625,
+          1789.2109375
+        ],
+        "width_alerts": 224,
+        "area_alerts": 240,
+        "area_only": 16,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 240
+      },
+      "separation_px2": 40.7734375
+    },
+    {
+      "camera_z_m": 0.0515,
+      "first_cable": 4,
+      "samples_per_axis": 16,
+      "floor_px2": 1830.15625,
+      "source": {
+        "area_range_px2": [
+          1830.15625,
+          1830.15625
+        ],
+        "width_alerts": 0,
+        "area_alerts": 0,
+        "area_only": 0,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 0
+      },
+      "candidate": {
+        "area_range_px2": [
+          1789.515625,
+          1791.6640625
+        ],
+        "width_alerts": 240,
+        "area_alerts": 240,
+        "area_only": 0,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 240
+      },
+      "separation_px2": 38.4921875
+    },
+    {
+      "camera_z_m": 0.0915,
+      "first_cable": 1,
+      "samples_per_axis": 16,
+      "floor_px2": 1830.625,
+      "source": {
+        "area_range_px2": [
+          1830.625,
+          1830.625
+        ],
+        "width_alerts": 0,
+        "area_alerts": 0,
+        "area_only": 0,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 0
+      },
+      "candidate": {
+        "area_range_px2": [
+          1828.30078125,
+          1828.921875
+        ],
+        "width_alerts": 0,
+        "area_alerts": 240,
+        "area_only": 240,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 240
+      },
+      "separation_px2": 1.703125
+    },
+    {
+      "camera_z_m": 0.0915,
+      "first_cable": 4,
+      "samples_per_axis": 16,
+      "floor_px2": 1830.05078125,
+      "source": {
+        "area_range_px2": [
+          1830.05078125,
+          1830.109375
+        ],
+        "width_alerts": 0,
+        "area_alerts": 0,
+        "area_only": 0,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 0
+      },
+      "candidate": {
+        "area_range_px2": [
+          1796.23046875,
+          1798.22265625
+        ],
+        "width_alerts": 240,
+        "area_alerts": 240,
+        "area_only": 0,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 240
+      },
+      "separation_px2": 31.828125
+    },
+    {
+      "camera_z_m": 0.0515,
+      "first_cable": 1,
+      "samples_per_axis": 32,
+      "floor_px2": 1829.984375,
+      "source": {
+        "area_range_px2": [
+          1829.99609375,
+          1829.99609375
+        ],
+        "width_alerts": 0,
+        "area_alerts": 0,
+        "area_only": 0,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 0
+      },
+      "candidate": {
+        "area_range_px2": [
+          1788.5224609375,
+          1789.2705078125
+        ],
+        "width_alerts": 235,
+        "area_alerts": 240,
+        "area_only": 5,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 240
+      },
+      "separation_px2": 40.7255859375
+    },
+    {
+      "camera_z_m": 0.0515,
+      "first_cable": 4,
+      "samples_per_axis": 32,
+      "floor_px2": 1830.15625,
+      "source": {
+        "area_range_px2": [
+          1830.0263671875,
+          1830.080078125
+        ],
+        "width_alerts": 0,
+        "area_alerts": 240,
+        "area_only": 240,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 0
+      },
+      "candidate": {
+        "area_range_px2": [
+          1789.5712890625,
+          1791.6708984375
+        ],
+        "width_alerts": 240,
+        "area_alerts": 240,
+        "area_only": 0,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 240
+      },
+      "separation_px2": 38.35546875
+    },
+    {
+      "camera_z_m": 0.0915,
+      "first_cable": 1,
+      "samples_per_axis": 32,
+      "floor_px2": 1830.625,
+      "source": {
+        "area_range_px2": [
+          1830.568359375,
+          1830.59765625
+        ],
+        "width_alerts": 0,
+        "area_alerts": 240,
+        "area_only": 240,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 0
+      },
+      "candidate": {
+        "area_range_px2": [
+          1828.3525390625,
+          1828.9375
+        ],
+        "width_alerts": 0,
+        "area_alerts": 240,
+        "area_only": 240,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 240
+      },
+      "separation_px2": 1.630859375
+    },
+    {
+      "camera_z_m": 0.0915,
+      "first_cable": 4,
+      "samples_per_axis": 32,
+      "floor_px2": 1830.05078125,
+      "source": {
+        "area_range_px2": [
+          1829.978515625,
+          1830.0078125
+        ],
+        "width_alerts": 0,
+        "area_alerts": 240,
+        "area_only": 240,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 0
+      },
+      "candidate": {
+        "area_range_px2": [
+          1796.2099609375,
+          1798.19140625
+        ],
+        "width_alerts": 240,
+        "area_alerts": 240,
+        "area_only": 0,
+        "width_only": 0,
+        "area_alerts_with_one_px2_guard": 240
+      },
+      "separation_px2": 31.787109375
+    }
+  ]
+}

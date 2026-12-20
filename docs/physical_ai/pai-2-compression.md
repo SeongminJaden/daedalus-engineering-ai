@@ -12948,3 +12948,14 @@ Run `python -m scripts.jacket_separator_threshold` for the [WEB 400 threshold sc
 | 91.5 | 4–5 | 0/240 | 240/240 | 240/240 |
 
 The default uses 16 subrays per axis. Repeat with `--samples 32` to check sampling sensitivity. At gap 4–5 both cameras separated the meshes by one pixel across the tested offsets. At gap 1–2 the second camera missed every export despite the differences in the underlying masks. These offsets reuse the same scene and are correlated. Neither continuous phase coverage nor tolerance to optical noise follows from this test.
+
+### Integrated opening area
+
+Run `python -m scripts.jacket_separator_area` for the [area and width comparison](jacket-separator-area-v1.json). We summed fractional visibility over each 58 × 46 pixel crop before thresholding. For each camera and gap we fixed the lower area limit at the smallest value across the 16 source calibration phases with 16 subrays per axis. The evaluation used the same 240 other offsets as the width study.
+
+| Subrays per axis | Width alerts on export | Area alerts on export | Area alerts on source | Source alerts with 1 px² allowance | Export alerts with 1 px² allowance |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 704/960 | 960/960 | 0/960 | 0/960 | 960/960 |
+| 32 | 715/960 | 960/960 | 720/960 | 0/960 | 960/960 |
+
+The 91.5 mm camera missed every export at gap 1–2 by minimum width. Area detected the change, but the unadjusted source limit was sensitive to sampling density. The largest source shortfall was 0.130 px² and the smallest export shortfall was 1.688 px² across the two samplings. Reducing the alert threshold by 1 px² separated these observations. This allowance is an exploratory numerical control. Optical blur, camera registration and independent scenes remain untested.

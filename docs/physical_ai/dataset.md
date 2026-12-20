@@ -1050,3 +1050,5 @@ The [opposite reading comparison](embodiment-fixture-section-wall-symmetry-v1.js
 The [reading and phase interaction](embodiment-fixture-section-wall-interaction-v1.json) adds two low-reading half-step runs to six archived controls. Pair by schedule, task, plant and frozen rating. Keep the two readings and two phases together when splitting data.
 
 The [station 02 matrix](embodiment-fixture-section-wall-matrix-v1.json) adds two 6.12 mm half-step simulations to ten archived runs. Its twelve summary rows reference those same episodes. Store the worst tracking and minimum stiffness conditions separately and preserve the station 01 sizing digest.
+
+The [two-station comparison](embodiment-fixture-section-wall-tradeoff-v1.json) reuses 48 development cases and adds no trajectories. Preserve the original station 01 selections. An unassessed upper bound, a failed structural check and a design exceeding a decision cap have distinct meanings.

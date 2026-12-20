@@ -2134,3 +2134,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_matrix` for 
 | 4 | 2,006,662 | 6/6 | 8.465006 | 308,657 |
 
 Three updates reduced worst RMS by 65.280 µm at an additional nominal stiffness of 18,726 N·m/rad. Both designs had their worst tracking error at 6.08 mm and zero phase. Their lowest stiffness margins occurred at the same reading and half phase. A single worst tracking case would therefore miss the structural limit. This ranking covers discrete development simulations with one-way structural estimates.
+
+### Two-station design trade-offs
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_tradeoff` for the [48 archived checks](embodiment-fixture-section-wall-tradeoff-v1.json). Each of four designs uses its station 01 rating for a 36,500 N·m/rad reserve after 10% loss. Each station contributes three indicated wall readings and two encoder origins. The mass cap applies to the forearm alone.
+
+| Wall (mm) | Updates | Mass (kg) | Nominal stiffness (N·m/rad) | Worst tracking RMS (mm) | Resized support evidence |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 5.90 | 3 | 0.779507 | 2,066,432 | 8.410848 | Station 02 upper bound unknown |
+| 5.90 | 4 | 0.779507 | 2,046,780 | 8.475853 | Station 02 upper bound unknown |
+| 6.10 | 3 | 0.804014 | 2,025,388 | 8.415869 | Verified across both stations |
+| 6.10 | 4 | 0.804014 | 2,006,662 | 8.481249 | Verified across both stations |
+
+With a 0.81 kg cap, increasing the stiffness ceiling from 2.01 to 2.03 MN·m/rad changes the verified choice from four to three updates on the 6.10 mm wall. At 2.07 MN·m/rad the 5.90 mm three-update design has a 5.021 µm tracking advantage. Its six station 02 cases satisfy the lower stiffness requirement, but the archive only confirms a smaller nominal rating. The lighter design remains unresolved. Under 0.79 kg neither design with verified support fits the mass cap.
