@@ -1010,3 +1010,5 @@ The [matched-reading archive](embodiment-fixture-section-station-matched-v1.json
 The [adoption comparison](embodiment-fixture-section-adoption-v1.json) adds two immediate-update trajectories and reuses two four-update controls. Preserve both structural failures despite successful dwell. Distinguish matching mass estimates from verified equality of the pre-update state histories.
 
 The [two-update study](embodiment-fixture-section-adoption-two-v1.json) adds two trajectories and reuses four. Within each reading the one- and two-update runs share a verified 98-sample prefix. Keep the four-update prefix flag false because its archive omits the hash.
+
+The [four-schedule comparison](embodiment-fixture-section-adoption-three-v1.json) adds two three-update simulations and reuses six. Preserve full precision for the displacement check. Rounding the 5.90 mm three-update peak to three decimal places in µm hides the exceedance.

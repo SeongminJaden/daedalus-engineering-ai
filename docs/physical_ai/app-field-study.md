@@ -409,3 +409,5 @@ For [landmark registration](pai-2-compression.md#registration-from-independent-l
 For the [biased landmark control](pai-2-compression.md#a-biased-registration-landmark), keep individual landmark shifts and all supported translation intervals. When allowing a single faulty reference, report whether the surviving intervals imply different strand assignments. A nonempty fit alone does not establish correct alignment.
 
 For [strand association under reference bias](pai-2-compression.md#strand-association-with-one-biased-reference), retain every map compatible with at least one supported translation interval. Report registration rejection, missing maps and ambiguous maps separately. Check the one-fault assumption against independently identified fixture features.
+
+Use the [WEB 400 pitch audit](pai-2-compression.md#pitch-model-audit-on-web-400) as a source-side control for a future desktop export. Measure projected centers before choosing the pitch allowance and reserve separate sections for validation. The WEB residuals do not establish desktop behavior.

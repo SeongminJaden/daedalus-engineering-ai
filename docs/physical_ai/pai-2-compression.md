@@ -12742,3 +12742,14 @@ Run `python -m scripts.workcell_jacket_association` for the [association compari
 | At least two | 3,092,480 | 0 | 184,320 | 0 | 0 |
 
 Requiring agreement among all three references can exclude the true translation while leaving an incorrect map. Accepting translations supported by any pair retained the true map throughout this synthetic grid. The matcher abstained on 184,320 patterns. The result assumes two correctly identified references within their error bounds. It does not cover common calibration drift or two faulty landmarks.
+
+### Pitch model audit on WEB 400
+
+Run `python -m scripts.workcell_jacket_pitch` with the archived job 400 export at `artifacts/beta/complex-workcell-001/workcell_glb.low.glb`. The [section archive](workcell-jacket-pitch-v1.json) records the source and export digests and all projected centers. At 191 axial sections from 100 to 1050 mm in 5 mm steps, define each center as the midpoint of its jacket's Z extent. For each consecutive five-cable window, subtract the nominal 9 mm grid. Half the range of the resulting offsets is the smallest possible maximum residual after a common translation.
+
+| Geometry | Windows within 0.001 mm | Largest residual (mm) |
+|---|---:|---:|
+| Source | 764 / 764 | 0.000000775 |
+| WEB 400 export | 0 / 764 | 0.137441 |
+
+The smallest export residual was 0.012480 mm and the median was 0.049355 mm. The maximum occurred at X = 345 mm on cables 3 through 7. The synthetic 0.001 mm pitch allowance excludes every sampled export window even before camera noise. The registration results above therefore cannot be transferred directly to this mesh. This audit measures projected extent midpoints, which can shift when a jacket changes shape. It does not establish movement of a physical cable axis or an association failure.

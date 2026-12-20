@@ -1916,3 +1916,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_adoption_two` for
 | 5.92 mm | 1.008084 | 1.002495 | 0.992453 | 8.330900 |
 
 Two updates reduce the modeled peak relative to immediate adoption, but exceed the 1 µm limit by 5.477 and 2.495 nm. Only four updates pass both readings among these three schedules. The small margins warrant checking sensitivity to the structural model and sample rate before drawing hardware conclusions.
+
+### Four payload adoption schedules
+
+Run `python -m projects.manipulator.embodiment_fixture_section_adoption_three` for the [four-way comparison](embodiment-fixture-section-adoption-three-v1.json). Peak displacement at station 01 is shown in µm with a 5.90 mm wall, zero velocity offset and 1,805,602.5 N·m/rad effective support.
+
+| Reading | One update | Two updates | Three updates | Four updates |
+|---|---:|---:|---:|---:|
+| 5.90 mm | 1.011080 | 1.005477 | 1.000266 | 0.995407 |
+| 5.92 mm | 1.008084 | 1.002495 | 0.997299 | 0.992453 |
+
+Three updates exceed the modeled limit by 0.266 nm at the exact reading and clear it by 2.701 nm at the higher reading. The corresponding transfer RMS errors are 8.411 and 8.396 mm. Four updates alone meet the displacement limit at both readings among the schedules tested. All eight simulations reach dwell without torque clipping. The first three schedules share the same 98-sample pre-update history and estimator fit within each reading. The fourth lacks a prefix hash. A sub-nanometre numerical difference warrants a sensitivity check before interpreting the pass boundary physically.

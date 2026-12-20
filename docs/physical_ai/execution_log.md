@@ -16474,3 +16474,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Two updates](embodiment.md#two-update-payload-ramp) exceeded the displacement allowance by 5.477 and 2.495 nm. Next test three updates at both readings, verify the shared prefixes and compare all four schedules under the same support and tracking criteria.
 
 [Strand association](pai-2-compression.md#strand-association-with-one-biased-reference) retained 3,092,480 correct maps per bias sign with 184,320 abstentions. Next return to archived WEB 400 cable geometry, measure the departures from the nominal spacing model at multiple cross sections and check whether the synthetic registration assumptions apply. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Four adoption schedules and archived pitch audit — 2026-12-20 KST
+
+[Three updates](embodiment.md#four-payload-adoption-schedules) missed the exact-reading allowance by 0.266 nm. Next derive the nominal stiffness needed by each schedule under 10% loss across both readings, compare worst tracking error and perform a sensitivity check on the displacement margin. Keep simulated estimates separate from physical tolerances.
+
+[WEB 400 pitch audit](pai-2-compression.md#pitch-model-audit-on-web-400) found zero of 764 export windows within the synthetic 0.001 mm allowance. Next estimate a geometry allowance on alternating sections and test it on the intervening sections. Keep the known full-grid maximum separate from calibration. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
