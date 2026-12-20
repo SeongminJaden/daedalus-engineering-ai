@@ -162,3 +162,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Decoded gate geometry](pai-2-compression.md#gate-geometry-after-glb-export) retains six feasible and two infeasible cases after local GLB export. The eight files remain unsubmitted.
 
 [Single gate edge transition](pai-2-compression.md#single-gate-edge-transition) separates fixed-path failure from infeasibility after replanning on two local GLBs.
+
+[Workcell position grid](pai-2-compression.md#workcell-position-grid) uses the job 400 source locally. A half-pitch origin change at 40 µm reverses 36 projected clearance decisions with no loss of closure. This control does not identify a WEB failure mechanism.

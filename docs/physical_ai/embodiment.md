@@ -3272,3 +3272,16 @@ Run `python -m projects.manipulator.embodiment_riser_bracket_wall`. The comparis
 | 5.96 mm | 786.872 g | 551.518 g | 8.2708 mm | 438.51 µm | 0.96121 µm |
 
 Both cases confirmed dwell at 2.25 s without clipping and passed the 790 g mass cap and sampled structural checks. The thicker wall reduced transfer RMS by 0.051 mm while increasing final position error by a factor of 7.59. The true simulated payload remained 550 g. The change in fitted mass motivates an estimator control at fixed plant geometry.
+
+### Fixed payload estimate
+
+The [intervention](embodiment-riser-bracket-wall-mass-v1.json) retains the 5.96 mm plant and checks the first 48 observation intervals against the archived control. At update 49, the adaptation ramp receives the 550.045 g estimate from the 5.94 mm run. The live fit remains 551.518 g. The simulated payload is 550 g throughout. Both the predictor and torque controller consume the adapted mass, so the experiment measures their joint response.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_wall_mass`. The replacement uses a value from a different simulated design and serves as a diagnostic control.
+
+| Applied target | Transfer RMS | Final position error | Final angle error | Peak modeled displacement |
+| --- | ---: | ---: | ---: | ---: |
+| Live fit | 8.2708 mm | 438.51 µm | 6.148 mrad | 0.96121 µm |
+| Reference fit | 8.3561 mm | 154.71 µm | 2.693 mrad | 0.95962 µm |
+
+Both runs met the sampled criteria and confirmed dwell at 2.25 s. At 4 s, signed Y error changed from +433.93 to −147.11 µm. The smaller endpoint norm therefore includes a reversal of the dominant error component. Transfer RMS moved closer to the 8.42 mm limit. The original 5.94 mm reference still had the smallest final position error at 57.81 µm.

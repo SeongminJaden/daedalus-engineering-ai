@@ -17158,3 +17158,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Wall contrast](embodiment.md#bracket-wall-contrast) passed both thicknesses. At 5.96 mm the payload estimate rose by 1.473 g and final position error increased by 380.71 µm despite lower transfer RMS. Next replay the same 5.96 mm plant using the 5.94 mm reference fitted payload at the same update. Hold torque and prediction models fixed to isolate the effect of that estimate.
 
 [Single-edge transition](pai-2-compression.md#single-gate-edge-transition) separated failure of a stored route from loss of all feasible routes at the imposed slope limit. Next apply a bounded position quantization control to the archived complex workcell and compare predicted clearance changes with decoded geometry. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Fixed estimate and full workcell grid — 2026-12-21 KST
+
+[Fixed payload estimate](embodiment.md#fixed-payload-estimate) reduced the 5.96 mm plant endpoint error to 154.71 µm with 63.88 µm transfer RMS margin. Next test an estimator that accounts for the actual 5.96 mm section using the original observation window. Keep torque and predictor geometry unchanged, compare against both archived 5.96 mm cases and retain the signed Y residual.
+
+[Workcell position grid](pai-2-compression.md#workcell-position-grid) reversed all 36 projected pin decisions at 40 µm by shifting the grid origin. Next compare world-space rounding with local rounding of the shared bushing prototype at the same pitches. Preserve instance transforms and check decoded axes against the same source. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

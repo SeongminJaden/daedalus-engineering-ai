@@ -1240,3 +1240,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Velocity grid sensitivity](embodiment.md#bracket-estimator-velocity-grid) pins the common raw observation digest and the two quantized histories. The half-step result is reused from the estimator comparison and must be counted only once.
 
 [Wall contrast](embodiment.md#bracket-wall-contrast) pairs a stored half-step reference with one new plant simulation. The command hash identifies the shared input. Preserve the parent hash and split assignment across the pair. The two section records carry simulated forearm mass and bending properties. Score the forearm mass cap separately from tracking and structural limits.
+
+[Fixed payload estimate](embodiment.md#fixed-payload-estimate) records the live simulated fit and the mass supplied to the adaptation ramp in separate fields. The intervention shares its initial observations with the 5.96 mm control. Group both with the original wall pair in all data splits and count the archived trajectories once.

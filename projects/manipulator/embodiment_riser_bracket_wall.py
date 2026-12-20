@@ -7,7 +7,7 @@ PARENT = "embodiment-riser-bracket-phase-v1.json"
 PARENT_SHA = "b52151f8d73578ef04c9f4ade9f8e4b777e013391caea650388a651e5b9b7907"
 
 
-def study():
+def study(*, select_update_mass=None):
     comp = estimator.previous
     structure = comp.structure
     dyn = structure.tracking.adapter.prior
@@ -23,7 +23,7 @@ def study():
         def known(model,q,v,a):
             return dyn.increment(model,q,v,a,bracket).sum(axis=0)
         fit.update(estimator.fit_first(arm,history,intervals=48,velocity_phase=phase,known_torque=known))
-        return fit
+        return fit if select_update_mass is None else dict(fit, mass_kg=select_update_mass(fit))
     def torque(arm,q,v):
         if arm.link("forearm").genome.section.wall_thickness_m != 5.94/1000:
             raise ValueError("Torque compensation geometry changed")

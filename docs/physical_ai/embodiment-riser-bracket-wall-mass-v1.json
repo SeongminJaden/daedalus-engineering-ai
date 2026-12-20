@@ -1,0 +1,247 @@
+{
+  "applied_mass_source_wall_mm": 5.94,
+  "command_sha256": "b20c7e2e4d276dd38ae0cecbfa65fe64f7e1d13c8c84de36bfe095be1ebbf5d7",
+  "condition": {
+    "assignment": "torque_only",
+    "physical_wall_mm": 5.96,
+    "predictor_and_estimator_wall_mm": 5.92,
+    "torque_wall_mm": 5.94,
+    "velocity_phase": 0.5
+  },
+  "control_596": {
+    "failure_reasons": [],
+    "max_joint_wrench_residual_nm": 3.469446951953614e-18,
+    "minimum_support_nm_rad": 1693502.411188422,
+    "peak_bending_pa": -53286.756407384586,
+    "peak_displacement_m": 9.612078453680527e-07,
+    "peak_displacement_tick": 102,
+    "pose_sha256": "d78dd6ce513743d7d3d0f11f6866d0a2054559e3618fc351417b74834e121c6b",
+    "rigid": {
+      "clip_count": 0,
+      "completed": true,
+      "criterion": {
+        "ever_qualified": true,
+        "first_confirmed_s": 2.25,
+        "first_entry_s": 2.0,
+        "first_qualifying_interval_start_s": 2.0,
+        "last_sample_finishes_dwell": true,
+        "longest_observed_residence_s": 2.0,
+        "observed_exits_after_confirmation_s": []
+      },
+      "dwell_pass": true,
+      "endpoint": {
+        "angle_rad": 0.006147936979804688,
+        "position_base_m": [
+          -6.269202997183365e-05,
+          0.00043393494185334225,
+          8.091276399460612e-06
+        ],
+        "position_norm_m": 0.0004385148721959442,
+        "rotation_vector_base_rad": [
+          0.0012871621977690898,
+          0.0001553141946111088,
+          0.006009677203081421
+        ],
+        "speed_m_s": 1.9908651675832273e-06,
+        "tick": 192,
+        "time_s": 4.0
+      },
+      "fitted_mass_kg": 0.5515180860008212,
+      "minimum_requested_torque_margin_nm": 4.931192771284668,
+      "peak_requested_nm": [
+        0.030200124659293063,
+        5.068807228715332,
+        2.6500158698858187,
+        0.26873318608765767,
+        1.4012199444734241,
+        0.030513949499896685
+      ],
+      "sampled_legacy_displacement_m": 9.594148608225094e-07,
+      "status": "completed",
+      "tracking_margin_m": 0.00014922575830788633,
+      "transfer_rms_m": 0.008270774241692114,
+      "travel": {
+        "joint": "j3_elbow",
+        "rad": 1.0014067070625483,
+        "time_s": 0.11458333333333333
+      },
+      "updates": 384
+    },
+    "rigid_checks": {
+      "actuator": true,
+      "completed": true,
+      "dwell": true,
+      "tracking": true,
+      "travel": true
+    },
+    "status": "pass",
+    "support_headroom_nm_rad": 133497.588811578
+  },
+  "forearm_mass_kg": 0.7868722605784615,
+  "intervention_596": {
+    "failure_reasons": [],
+    "max_joint_wrench_residual_nm": 3.469446951953614e-18,
+    "minimum_support_nm_rad": 1688236.9215652216,
+    "peak_bending_pa": -53198.85451243738,
+    "peak_displacement_m": 9.59616449324448e-07,
+    "peak_displacement_tick": 102,
+    "pose_sha256": "77a828b1063da79559b186a895541a246b359dcb78dd57bd4d9f3c60307e7fd6",
+    "rigid": {
+      "applied_update_mass_kg": 0.5500450063768035,
+      "clip_count": 0,
+      "completed": true,
+      "criterion": {
+        "ever_qualified": true,
+        "first_confirmed_s": 2.25,
+        "first_entry_s": 2.0,
+        "first_qualifying_interval_start_s": 2.0,
+        "last_sample_finishes_dwell": true,
+        "longest_observed_residence_s": 2.0,
+        "observed_exits_after_confirmation_s": []
+      },
+      "dwell_pass": true,
+      "endpoint": {
+        "angle_rad": 0.002692686325354582,
+        "position_base_m": [
+          -4.7823486618914224e-05,
+          -0.00014710925470959313,
+          2.391194530396157e-06
+        ],
+        "position_norm_m": 0.0001547059679032571,
+        "rotation_vector_base_rad": [
+          0.000738966043576504,
+          1.927509076548153e-05,
+          0.002589231025626804
+        ],
+        "speed_m_s": 1.8849797298588393e-06,
+        "tick": 192,
+        "time_s": 4.0
+      },
+      "measured_fit_kg": 0.5515180860008212,
+      "minimum_requested_torque_margin_nm": 4.931307615838303,
+      "peak_requested_nm": [
+        0.030200124659293063,
+        5.068692384161697,
+        2.64579512030422,
+        0.268788941781708,
+        1.3983849625402054,
+        0.030442837241881966
+      ],
+      "sampled_legacy_displacement_m": 9.578267327659568e-07,
+      "status": "completed",
+      "tracking_margin_m": 6.387646258125025e-05,
+      "transfer_rms_m": 0.00835612353741875,
+      "travel": {
+        "joint": "j3_elbow",
+        "rad": 1.0014067070625483,
+        "time_s": 0.11458333333333333
+      },
+      "updates": 384
+    },
+    "rigid_checks": {
+      "actuator": true,
+      "completed": true,
+      "dwell": true,
+      "tracking": true,
+      "travel": true
+    },
+    "status": "pass",
+    "support_headroom_nm_rad": 138763.07843477838
+  },
+  "limits": {
+    "displacement_limit_m": 1e-06,
+    "loss_fraction": 0.1,
+    "mass_cap_kg": 0.79,
+    "nominal_nm_rad": 2030000,
+    "required_margin_nm_rad": 36500,
+    "tracking_cap_m": 0.00842
+  },
+  "parent_sha256": "548946948e8dba084c38e1452d33e5e01c4ef1be8c23c5a6a90907742e1e7dc0",
+  "passes_all_including_mass": true,
+  "reference_594": {
+    "failure_reasons": [],
+    "max_joint_wrench_residual_nm": 3.469446951953614e-18,
+    "minimum_support_nm_rad": 1700378.2574168716,
+    "peak_bending_pa": -53416.07384931516,
+    "peak_displacement_m": 9.633178467830907e-07,
+    "peak_displacement_tick": 102,
+    "pose_sha256": "b54bb8c0bf89ca72b46bf0b627a9fdc98f95edd302a51667a276f0f094f3d205",
+    "rigid": {
+      "clip_count": 0,
+      "completed": true,
+      "criterion": {
+        "ever_qualified": true,
+        "first_confirmed_s": 2.25,
+        "first_entry_s": 2.0,
+        "first_qualifying_interval_start_s": 2.0,
+        "last_sample_finishes_dwell": true,
+        "longest_observed_residence_s": 2.0,
+        "observed_exits_after_confirmation_s": []
+      },
+      "dwell_pass": true,
+      "endpoint": {
+        "angle_rad": 8.426915474574487e-05,
+        "position_base_m": [
+          -5.25740348500392e-06,
+          -5.756707420848106e-05,
+          -6.455889962897476e-08
+        ],
+        "position_norm_m": 5.780668207206169e-05,
+        "rotation_vector_base_rad": [
+          6.409763622953944e-05,
+          -1.094674045924641e-05,
+          5.359992858825303e-05
+        ],
+        "speed_m_s": 2.0742257043321056e-06,
+        "tick": 192,
+        "time_s": 4.0
+      },
+      "fitted_mass_kg": 0.5500450063768035,
+      "minimum_requested_torque_margin_nm": 4.93778699477615,
+      "peak_requested_nm": [
+        0.030152592395174604,
+        5.06221300522385,
+        2.649838441872769,
+        0.2699027410565982,
+        1.3982277659531457,
+        0.030081450077467577
+      ],
+      "sampled_legacy_displacement_m": 9.615212746826329e-07,
+      "status": "completed",
+      "tracking_margin_m": 9.818766734919632e-05,
+      "transfer_rms_m": 0.008321812332650804,
+      "travel": {
+        "joint": "j3_elbow",
+        "rad": 1.0013852464348738,
+        "time_s": 0.11458333333333333
+      },
+      "updates": 384
+    },
+    "rigid_checks": {
+      "actuator": true,
+      "completed": true,
+      "dwell": true,
+      "tracking": true,
+      "travel": true
+    },
+    "status": "pass",
+    "support_headroom_nm_rad": 126621.74258312839
+  },
+  "schema": "daedalus.riser_bracket_wall_mass.v1",
+  "scope": "Same 5.96 mm plant, 5.94 mm torque geometry, 5.92 mm predictor and estimator geometry. At the original update the frozen adoption ramp targets the archived 5.94 mm fit; that value is retained in the hold. Predictor and torque controller consume the same adapted mass. Full pre-update raw evidence digest and unmodified fit match the 5.96 mm control. Subsequent observations may diverge. Single synthetic condition.",
+  "tracked_samples": 768,
+  "update_evidence": {
+    "first_sample_s": 0.0,
+    "intervals": 48,
+    "last_sample_s": 0.5,
+    "mass_kg": 0.5515180860008212,
+    "raw_history_sha256": "89db209fedb6bf40802f2d5c61fb59299a2dcf6aec44905dd95de2734548dbd2",
+    "residual_rms_nm": 0.03328239115753762,
+    "rms_sensitivity_nm_per_kg": 2.1494845035875816,
+    "status": "interior",
+    "unbounded_estimate_kg": 0.5515180860008212,
+    "update_index": 49,
+    "update_s": 0.5104166666666666
+  },
+  "use": "exploratory_fixed_estimate_intervention"
+}

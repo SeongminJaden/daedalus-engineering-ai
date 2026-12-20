@@ -212,3 +212,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Velocity quantization](embodiment.md#bracket-estimator-velocity-grid) preserved both task checks under two grid origins. A smaller mass error coincided with a larger terminal error. Retain both metrics when varying physical wall thickness.
 
 [Wall contrast](embodiment.md#bracket-wall-contrast) shows why endpoint precision needs a separate score. Adding 2.454 g to the simulated forearm reduced transfer RMS and peak elastic displacement while final position error rose from 57.81 to 438.51 µm. Both cases satisfied the registered criteria.
+
+[Fixed payload estimate](embodiment.md#fixed-payload-estimate) reduced terminal position error on the same thicker plant while consuming 85.35 µm of transfer RMS margin. The signed Y residual crossed zero. Compare both metrics before selecting a geometry correction.

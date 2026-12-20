@@ -14001,3 +14001,19 @@ The [boundary study](workcell-deep-jaw-boundary-v1.json) moves only the inner ed
 Halfway to each boundary the original path failed, but a new route still cleared both gates. The last feasible and first blocked coordinates were adjacent float32 values after GLB decoding. The calculation compares the decoded coordinates as exact rational numbers and verifies each feasible path against the full obstacle rectangles. The transition describes numerical sensitivity of this synthetic geometry, without implying that a service or physical instrument resolves these differences.
 
 Run `python -m scripts.deep_jaw_boundary artifacts/beta/deep-jaw-gates-v1` after [exporting the gates](#gate-geometry-after-glb-export). The script verifies source hashes and edits in-memory copies.
+
+### Workcell position grid
+
+The [local grid study](workcell-position-grid-v1.json) snaps every vertex of [complex-workcell-001](complex-workcell-001.glb) to the nearest world XZ grid point, exports GLB and measures each decoded bushing against its original axis. The 19.96 mm pin has a minimum projected radial gap of 16.953 µm in the source. Y coordinates, connectivity and target axes stay fixed. The second origin shifts both grid coordinates by half a pitch.
+
+| Pitch | Minimum gap at zero origin | Minimum gap at half pitch | Clear sites at zero / half pitch |
+| --- | ---: | ---: | ---: |
+| 20 µm | 9.585 µm | 6.247 µm | 36 / 36 |
+| 40 µm | 2.437 µm | −5.722 µm | 36 / 0 |
+| 80 µm | −27.833 µm | −20.004 µm | 0 / 0 |
+
+At 40 µm the origin alone reversed every clearance decision. All 36 bushings remained closed in every trial. A common lattice aligns these repeated placements, so the sites are correlated.
+
+For pitch *p* in metres, each projected vertex moves by at most √2 × (*p*/2 + 2⁻²⁴) m including float32 storage below 2 m. The same bound applies to corresponding points on each triangle by convex combination, and hence to the minimum distance from a fixed axis. At 20 µm the bound is 14.227 µm, below every source gap. At 40 µm it cannot guarantee a positive gap. This bound assumes preserved face correspondence.
+
+Run `python -m scripts.workcell_position_grid`. The experiment models planar rounding locally. It makes no inference about the service encoder or dynamic insertion.
