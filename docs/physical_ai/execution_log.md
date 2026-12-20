@@ -16666,3 +16666,9 @@ The [offset diagnostic](pai-2-compression.md#separating-shared-and-local-displac
 [Hard constraints](embodiment.md#immutable-requirements) explain why the example cannot be resolved by changing tracking. Next evaluate a new intermediate wall thickness under matched station and controller conditions, keeping the original four-design benchmark frozen.
 
 [WEB 400 centered slots](pai-2-compression.md#centered-cable-slot-clearance) produced one blocked section at 6.20 mm. Independent edge interpolation confirmed the 19.637 µm excess. Both extracted replays matched. Next compare a guide fixed to the source centerline with per-section recentering to separate path error from width changes. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Intermediate wall and shared guide calibration — 2026-12-20 KST
+
+The [6.00 mm pilot](embodiment.md#intermediate-wall-pilot) exceeds 0.79 kg by 1.776 g. Three updates meet the tracking cap at the matched station 01 condition. Next invert the forearm mass model for the largest admissible manufactured wall at 0.79 kg. Check a discrete manufacturing grid and the next thicker section before spending simulation time.
+
+[WEB 400 guide alignment](pai-2-compression.md#guide-alignment-and-clearance) changed the 6.25 mm result from zero to ten blocked sections. A shared translation cannot clear them. Direct edge checks verified all 460 sections and the extracted package reproduced both records. Next bound clearance between samples near the two limiting edges. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

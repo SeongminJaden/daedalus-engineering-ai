@@ -2247,3 +2247,14 @@ python -m projects.manipulator.embodiment_design_relaxation --mass-cap-kg .79 --
 The 0.79 kg mass cap admits only the two 5.90 mm designs. The 2,030,000 N·m/rad support cap admits only the two 6.10 mm designs. No adjustment to tracking can reconcile those requirements within this four-design set. Fixing only mass leaves two possible changes to the remaining limits.
 
 The [conflict report](embodiment-hard-limits-v1.json) lists each smallest-by-inclusion set of incompatible fixed requirements. Removing any one member allows at least one candidate under the remaining members of that set. Other requirements may still exclude that candidate.
+
+### Intermediate wall pilot
+
+Run `python -m projects.manipulator.embodiment_intermediate_wall` for the [paired station 01 results](embodiment-intermediate-wall-v1.json). The 80 × 100 mm forearm uses a 6.00 mm wall and a matching controller reading. Both schedules share the first 98 samples and fitted parameters at zero velocity phase. Each run covers 768 samples. The structural calculation evaluates the simulated motion at 90% of the nominal 2,030,000 N·m/rad support rating.
+
+| Updates | Transfer RMS (mm) | Peak absolute bending stress (kPa) | Peak displacement (µm) | Minimum nominal rating (N·m/rad) |
+|---|---:|---:|---:|---:|
+| 3 | 8.413776 | 60.094 | 0.988920 | 2,027,141.202 |
+| 4 | 8.478768 | 59.779 | 0.984123 | 2,008,641.468 |
+
+Both schedules meet the sampled dwell, actuator and support checks. Only three updates meet the separate 8.420 mm tracking cap. The forearm weighs 0.791776 kg, exceeding the hard 0.79 kg requirement by 1.776 g in both cases. This rules out the section under that mass cap before further simulation. The result applies to one development condition. The structural response does not feed back into the rigid motion.

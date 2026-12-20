@@ -56,3 +56,9 @@ Run `python -m scripts.separator_sampling` for a synthetic positive control. Cab
 Run `python -m scripts.separator_evidence --slot returned.glb`. At each X station the hypothetical opening follows the section midpoint in Z. The full opening minus the Z span gives the signed margin. Zero passes. This isolates width changes from shifts in the cable path. The result describes a thin gauge with unrestricted Y clearance.
 
 Run `python -m scripts.separator_slot` for the synthetic control. A 5% increase in cable 4 height preserves its center and blocks all 115 sections even at 6.25 mm. The remaining cables should stay clear.
+
+## Fixed guide and shared calibration
+
+Run `python -m scripts.separator_evidence --guide returned.glb` for a guide following each source midpoint. At each station subtract that midpoint from the candidate Z bounds. Let L be the lowest resulting edge and H the highest across all four guides. A common Z translation must be at least H − g/2 and at most L + g/2 for opening g. An inverted interval rules out that opening. The minimum opening is H − L at offset (H + L)/2.
+
+Run `python -m scripts.separator_guide` for the local displacement control. The fixed guide requires approximately 7.2 mm. One shared adjustment reduces this to 6.6 mm. Independently recentering each section requires only 6.0 mm. All results refer to sampled sections with unrestricted Y clearance.

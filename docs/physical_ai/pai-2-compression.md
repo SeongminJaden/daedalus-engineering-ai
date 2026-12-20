@@ -13068,3 +13068,16 @@ For the [archived WEB 400 mesh](separator-slot-web-400-v1.json), all 460 source 
 | Blocked sections | 22 | 12 | 4 | 1 | 0 |
 
 At 6.20 mm only cable 5 at X = 510 mm changes classification. Direct interpolation across 26 intersected edges confirmed a span of 6.219637 mm, an excess of 19.637 µm. This retrospective sweep uses correlated samples and ideal rigid sections. It cannot predict physical insertion success or establish a service defect.
+
+### Guide alignment and clearance
+
+A guide attached to the source path cannot follow each compressed section independently. The [archived WEB 400 comparison](separator-guide-web-400-v1.json) uses the same 460 sampled sections and openings as the centered screen.
+
+| Opening (mm) | 6.05 | 6.10 | 6.15 | 6.20 | 6.25 |
+|---|---:|---:|---:|---:|---:|
+| Blocked after independent centering | 22 | 12 | 4 | 1 | 0 |
+| Blocked with guide fixed to source | 84 | 50 | 28 | 16 | 10 |
+
+The smallest sampled opening rises from 6.219637 mm with independent centering to 6.380784 mm with fixed guides. A shared Z adjustment of −9.366 µm reduces the requirement to 6.362052 mm. Cable 1 at X = 508.01 mm and cable 5 at X = 510 mm set opposing bounds. Direct edge interpolation reproduced the fixed counts and shared opening. A shared adjustment cannot clear the 6.25 mm guide.
+
+The [synthetic local displacement](separator-guide-control-v1.json) requires 7.2 mm fixed and 6.6 mm after shared adjustment. A uniform translation control recovers the original 6 mm span after adjustment. See the [guide calculation](separator-evidence.md#fixed-guide-and-shared-calibration). These retrospective geometric limits exclude cable compliance, guide depth and unsampled regions.

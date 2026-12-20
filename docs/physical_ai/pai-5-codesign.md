@@ -43,7 +43,7 @@ Building a new physics engine or a universal foundation model for all robots is 
 
 ## Verification log
 
-No implementation or execution results exist for this phase yet. On completion, record the commit, environment, commands, input hashes, results/failures and artifact locations. Check items only when supported by execution evidence.
+The [intermediate wall pilot](embodiment.md#intermediate-wall-pilot) compares two controller schedules at one station against frozen endpoint designs. These preliminary simulations leave the equal-budget comparison and held-out evaluation open.
 
 ## Initial discrete search
 
