@@ -16672,3 +16672,9 @@ The [offset diagnostic](pai-2-compression.md#separating-shared-and-local-displac
 The [6.00 mm pilot](embodiment.md#intermediate-wall-pilot) exceeds 0.79 kg by 1.776 g. Three updates meet the tracking cap at the matched station 01 condition. Next invert the forearm mass model for the largest admissible manufactured wall at 0.79 kg. Check a discrete manufacturing grid and the next thicker section before spending simulation time.
 
 [WEB 400 guide alignment](pai-2-compression.md#guide-alignment-and-clearance) changed the 6.25 mm result from zero to ten blocked sections. A shared translation cannot clear them. Direct edge checks verified all 460 sections and the extracted package reproduced both records. Next bound clearance between samples near the two limiting edges. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Mass boundary and continuous guide envelope — 2026-12-20 KST
+
+The [5.96 mm nominal wall](embodiment.md#forearm-mass-boundary) retains 0.675 g at the upper manufactured limit. The next grid choice exceeds the mass cap. Next simulate the 5.94 mm lower endpoint with a matched reading, both adoption schedules and the station 01 pilot settings. Keep manufacturing variation separate from reading error.
+
+The [WEB 400 envelope](pai-2-compression.md#continuous-guide-bounds) flips the sampled 6.40 mm guide decision even after excluding the ends. Independent polygon clipping and extracted replays passed. Next localize the blocked intervals along X at that opening and separate end effects from interior obstructions. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

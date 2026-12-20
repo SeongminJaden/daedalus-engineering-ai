@@ -50,3 +50,5 @@ The [intermediate wall pilot](embodiment.md#intermediate-wall-pilot) compares tw
 The [frozen forearm comparison](embodiment.md#frozen-forearm-comparison) selects among nine designs and two synthetic velocity strategies using two development transfers. Both eligible combinations use braking. The search provides a baseline for future policy adaptation. Generalization, learned policy performance and hardware feasibility remain open.
 
 The [vertical evaluation](embodiment.md#held-out-vertical-approaches) retained feasibility in all four runs under fixed braking. The next experiment should measure how actuator saturation changes the kinematic prediction under a declared load, with a separate evaluation family for any further selection.
+
+The [mass boundary](embodiment.md#forearm-mass-boundary) reduces the next candidate to 5.96 mm nominal on the specified grid. Evaluate controller adoption at the lower and upper manufactured thicknesses before considering a wider comparison.

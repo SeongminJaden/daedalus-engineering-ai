@@ -475,3 +475,5 @@ Before interpreting a future desktop replay, [compare both section grids](separa
 Run the [centered slot control](separator-evidence.md#measuring-centered-slot-clearance) before comparing future desktop output. Preserve the same five openings, station grid and source digest. Compare per-cable counts and peak location with the archived WEB export separately. The synthetic enlargement tests sensitivity to width without changing the path.
 
 For a future desktop export, run the [fixed guide comparison](separator-evidence.md#fixed-guide-and-shared-calibration) on the original files. Retain both limiting sections and the shared offset interval. Compare the unadjusted count first. Keep fitted adjustments separate from the recorded export.
+
+Run the [triangle envelope](separator-evidence.md#continuous-guide-envelope) on any future desktop export. Keep interior and full-length openings separate. Check limiting points against the returned mesh and preserve evidence of missing sections before interpreting a lower required opening.

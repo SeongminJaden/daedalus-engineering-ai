@@ -13081,3 +13081,15 @@ A guide attached to the source path cannot follow each compressed section indepe
 The smallest sampled opening rises from 6.219637 mm with independent centering to 6.380784 mm with fixed guides. A shared Z adjustment of −9.366 µm reduces the requirement to 6.362052 mm. Cable 1 at X = 508.01 mm and cable 5 at X = 510 mm set opposing bounds. Direct edge interpolation reproduced the fixed counts and shared opening. A shared adjustment cannot clear the 6.25 mm guide.
 
 The [synthetic local displacement](separator-guide-control-v1.json) requires 7.2 mm fixed and 6.6 mm after shared adjustment. A uniform translation control recovers the original 6 mm span after adjustment. See the [guide calculation](separator-evidence.md#fixed-guide-and-shared-calibration). These retrospective geometric limits exclude cable compliance, guide depth and unsampled regions.
+
+### Continuous guide bounds
+
+The [WEB 400 triangle envelope](separator-envelope-web-400-v1.json) gives the opening required to contain the returned surfaces between parallel Z planes. Each source jacket has upper and lower edges of constant height spanning the entire length. Every clipped triangle reaches its extreme Z at an original vertex or a cut edge. Independent polygon clipping reproduced both bounds.
+
+| Coverage | Fixed opening | Opening after one shared Z adjustment |
+|---|---:|---:|
+| 115 stations per jacket | 6.380784 mm | 6.362052 mm |
+| All surfaces from X = 10 to 1140 mm | 6.484307 mm | 6.430374 mm |
+| All surfaces including ends | 6.842569 mm | 6.663438 mm |
+
+A hypothetical 6.40 mm fixed guide clears every sampled section but intersects cable 1 near X = 505.512 mm. Including the ends moves the limiting point to cable 2 at X = 1150.082 mm. Coverage and sampling density therefore affect the decision independently. The [local control](separator-envelope-control-v1.json) reproduces the sampled 7.2 mm fixed opening. See the [replay procedure](separator-evidence.md#continuous-guide-envelope). This geometric bound excludes dynamic contact, missing material and physical deformation.

@@ -13,7 +13,7 @@ STATIONS_M = (.100,.350,.50801,.720,1.050)
 LIMIT_MM = .2
 
 
-def landmarks(blob, stations=STATIONS_M, *, widths=False):
+def jackets(blob):
     if blob[:4]!=b"glTF" or blob[16:20]!=b"JSON":
         raise ValueError("Expected a binary glTF file")
     header = json.loads(blob[20:20+int.from_bytes(blob[12:16],"little")])
@@ -35,6 +35,14 @@ def landmarks(blob, stations=STATIONS_M, *, widths=False):
         endpoints = mesh.bounds[:,0]
         if abs(endpoints[1]-endpoints[0]-1.150)>.001:
             raise ValueError(f"Check metre scale or orientation on {name}")
+        result[name] = mesh
+    return result
+
+
+def landmarks(blob, stations=STATIONS_M, *, widths=False):
+    result = {}
+    for name,mesh in jackets(blob).items():
+        endpoints = mesh.bounds[:,0]
         centers = []
         for x in stations:
             points = trimesh.intersections.mesh_plane(mesh,[1,0,0],[x,0,0]).reshape(-1,3)

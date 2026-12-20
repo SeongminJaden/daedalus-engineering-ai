@@ -62,3 +62,9 @@ Run `python -m scripts.separator_slot` for the synthetic control. A 5% increase 
 Run `python -m scripts.separator_evidence --guide returned.glb` for a guide following each source midpoint. At each station subtract that midpoint from the candidate Z bounds. Let L be the lowest resulting edge and H the highest across all four guides. A common Z translation must be at least H − g/2 and at most L + g/2 for opening g. An inverted interval rules out that opening. The minimum opening is H − L at offset (H + L)/2.
 
 Run `python -m scripts.separator_guide` for the local displacement control. The fixed guide requires approximately 7.2 mm. One shared adjustment reduces this to 6.6 mm. Independently recentering each section requires only 6.0 mm. All results refer to sampled sections with unrestricted Y clearance.
+
+## Continuous guide envelope
+
+Run `python -m scripts.separator_evidence --envelope returned.glb` for the fixed and shared openings across triangle surfaces. The interior calculation clips triangles to X = 10 through 1140 mm. The full calculation includes the cable ends. Both use the constant Z midpoint of each source cable. The result gives the limiting coordinates in metres and the opening in millimetres.
+
+Run `python -m scripts.separator_envelope` to reproduce the local displacement control. Both spans require approximately 7.2 mm fixed or 6.6 mm with a shared adjustment. A smaller opening can reflect missing geometry. Check coverage before treating it as an improvement.

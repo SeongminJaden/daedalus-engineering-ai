@@ -1,0 +1,59 @@
+{
+  "candidate_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "density_kg_m3": 2700.0,
+  "length_m": 0.14546153846153848,
+  "mass_cap_kg": 0.79,
+  "maximum_actual_wall_mass_kg": 0.7899999999999997,
+  "maximum_actual_wall_mm": 5.985507078879524,
+  "next_actual_wall_mass_kg": 0.7900000000000001,
+  "next_actual_wall_mm": 5.985507078879525,
+  "nominal_grid_step_mm": 0.01,
+  "outer_height_mm": 100.0,
+  "outer_width_mm": 80.0,
+  "pilot_sha256": "c24446673457fbf83f7ff844f72397bdf666556c00a7c80004a08e6bd9279a78",
+  "reference_6mm_mass_kg": 0.7917762461538461,
+  "schema": "daedalus.forearm_wall_mass.v1",
+  "scope": "Uniform hollow rectangular forearm only. Positive decimal grid indices start at zero datum. Mass increases with wall at fixed outer dimensions, length and density. Replay uses the largest thickness for mass and requires a positive wall and open cavity throughout the tolerance band. The adjacent floating-point mass boundary describes the model's numerical resolution.",
+  "toleranced_grid": {
+    "next_thicker_or_first_candidate": {
+      "actual_lower_mm": 5.949999999999999,
+      "actual_upper_mm": 5.99,
+      "index": 597,
+      "mass_headroom_kg": -0.0005507210553848951,
+      "maximum_mass_kg": 0.7905507210553849,
+      "nominal_mm": 5.97,
+      "status": "over_mass_cap"
+    },
+    "selected": {
+      "actual_lower_mm": 5.9399999999999995,
+      "actual_upper_mm": 5.98,
+      "index": 596,
+      "mass_headroom_kg": 0.0006751182400001055,
+      "maximum_mass_kg": 0.7893248817599999,
+      "nominal_mm": 5.96,
+      "status": "passes"
+    },
+    "symmetric_wall_tolerance_mm": 0.02
+  },
+  "zero_tolerance_grid": {
+    "next_thicker_or_first_candidate": {
+      "actual_lower_mm": 5.989999999999999,
+      "actual_upper_mm": 5.99,
+      "index": 599,
+      "mass_headroom_kg": -0.0005507210553848951,
+      "maximum_mass_kg": 0.7905507210553849,
+      "nominal_mm": 5.99,
+      "status": "over_mass_cap"
+    },
+    "selected": {
+      "actual_lower_mm": 5.9799999999999995,
+      "actual_upper_mm": 5.98,
+      "index": 598,
+      "mass_headroom_kg": 0.0006751182400001055,
+      "maximum_mass_kg": 0.7893248817599999,
+      "nominal_mm": 5.98,
+      "status": "passes"
+    },
+    "symmetric_wall_tolerance_mm": 0.0
+  }
+}

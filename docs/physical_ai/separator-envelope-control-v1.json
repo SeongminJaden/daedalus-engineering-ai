@@ -1,0 +1,55 @@
+{
+  "schema": "daedalus.separator_envelope.v1",
+  "source_sha256": "2fac15e4f75b58a98aa506b117f87cff8b928eea349f20c99c40cebda1bc2fa7",
+  "candidate_sha256": "050b63d7304886a21862b668e34931d079dc88fcd2583f1495aad607589302e0",
+  "reference_z_m": {
+    "cable-1": 0.09400000050663948,
+    "cable-2": 0.08500000089406967,
+    "cable-4": 0.06700000166893005,
+    "cable-5": 0.058000000193715096
+  },
+  "interior": {
+    "span_m": [
+      0.01,
+      1.14
+    ],
+    "bottom": {
+      "cable": "cable-4",
+      "x_m": 0.6019531488418579,
+      "y_m": 0.7666124701499939,
+      "z_m": 0.06340000033378601,
+      "relative_z_mm": -3.600001335144043
+    },
+    "top": {
+      "cable": "cable-1",
+      "x_m": 0.01796874962747097,
+      "y_m": 0.7668270468711853,
+      "z_m": 0.09700000286102295,
+      "relative_z_mm": 3.0000023543834686
+    },
+    "fixed_required_mm": 7.200002670288086,
+    "shared_required_mm": 6.600003689527512,
+    "shared_optimal_offset_mm": -0.29999949038028717
+  },
+  "entire_mesh": {
+    "span_m": null,
+    "bottom": {
+      "cable": "cable-4",
+      "x_m": 0.6019531488418579,
+      "y_m": 0.7666124701499939,
+      "z_m": 0.06340000033378601,
+      "relative_z_mm": -3.600001335144043
+    },
+    "top": {
+      "cable": "cable-1",
+      "x_m": 0.0,
+      "y_m": 0.7670000195503235,
+      "z_m": 0.09700000286102295,
+      "relative_z_mm": 3.0000023543834686
+    },
+    "fixed_required_mm": 7.200002670288086,
+    "shared_required_mm": 6.600003689527512,
+    "shared_optimal_offset_mm": -0.29999949038028717
+  },
+  "scope": "Fixed Z planes centered at each source jacket's global mid-height. All triangle surfaces, unrestricted Y, no account of compliance or missing material."
+}

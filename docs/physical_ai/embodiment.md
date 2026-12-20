@@ -2258,3 +2258,18 @@ Run `python -m projects.manipulator.embodiment_intermediate_wall` for the [paire
 | 4 | 8.478768 | 59.779 | 0.984123 | 2,008,641.468 |
 
 Both schedules meet the sampled dwell, actuator and support checks. Only three updates meet the separate 8.420 mm tracking cap. The forearm weighs 0.791776 kg, exceeding the hard 0.79 kg requirement by 1.776 g in both cases. This rules out the section under that mass cap before further simulation. The result applies to one development condition. The structural response does not feed back into the rigid motion.
+
+### Forearm mass boundary
+
+```sh
+python -m projects.manipulator.embodiment_wall_mass --mass-cap-kg .79 --grid-mm .01 --wall-tolerance-mm .02
+```
+
+The [mass inversion](embodiment-wall-mass-v1.json) holds the 80 × 100 mm outer profile, 145.462 mm link length and 2700 kg/m³ density fixed. The 0.79 kg boundary occurs at approximately 5.985507 mm actual wall thickness. With no manufacturing variation, the thickest eligible 0.01 mm grid choice is 5.98 mm.
+
+| Nominal wall | Assumed actual range | Maximum mass | Headroom |
+|---|---|---:|---:|
+| 5.96 mm | 5.94–5.98 mm | 0.789325 kg | +0.675 g |
+| 5.97 mm | 5.95–5.99 mm | 0.790551 kg | −0.551 g |
+
+The ±0.02 mm manufacturing allowance is an illustrative assumption independent of sensor error. The largest actual wall governs mass. The lower wall may instead govern bending. No controller or structural qualification follows from the mass screen.

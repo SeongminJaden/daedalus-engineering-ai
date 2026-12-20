@@ -1078,3 +1078,5 @@ The [relaxation example](embodiment-design-relaxation-v1.json) records the origi
 The [hard-limit example](embodiment-hard-limits-v1.json) keeps the benchmark digest, fixed constraints and candidate IDs that satisfy each reduced conflict. These IDs describe partial feasibility. Only a full forward query can establish that all supplied limits hold.
 
 The [6.00 mm pilot](embodiment-intermediate-wall-v1.json) stores two new development runs and links each schedule to both endpoint controls by record ID. Match on station 01, zero wall reading error and zero velocity phase. Keep this partial panel outside the frozen benchmark. The recorded joint pass covers dwell, clipping and structural checks. Apply mass and tracking requirements separately.
+
+The [wall mass record](embodiment-wall-mass-v1.json) links the candidate digest to the 6.00 mm pilot and includes the rejected adjacent grid choice. Treat the assumed manufacturing band as a design input separate from controller reading error. No additional trajectory enters the dataset.
