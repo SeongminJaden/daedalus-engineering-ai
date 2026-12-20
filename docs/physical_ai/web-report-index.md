@@ -26,3 +26,5 @@ The [execution log](execution_log.md) records 16 manual submissions through 18 D
 Prioritize a response or relevant build change before rerunning a reported mechanism. The [guide measurements](separator-report.md) extend the cable evidence. The [normal comparison](pai-2-compression.md#geometric-and-interpolated-normals) extends the existing bushing report. Both use archived data. Neither constitutes a new submission.
 
 The [matched-site comparison](pai-2-compression.md#orientation-signals-at-matched-sites) adds 21 depth-only exceedances to the evidence for the existing WEB 400 bushing report. No additional report was filed.
+
+[Probe spacing](pai-2-compression.md#sensitivity-of-depth-only-flags-to-probe-spacing) narrows the WEB 400 depth-only observations to one persistent location. Retain this site for a controlled comparison after a relevant fix.

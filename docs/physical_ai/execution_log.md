@@ -16744,3 +16744,9 @@ The [receipt index](web-report-index.md) accounts for 16 earlier manual reports.
 [Predictor correction](embodiment.md#isolating-the-predictor) left A and B short of reserve by 8,413 and 5,702 N·m/rad. Next correct predictor and torque together with the biased estimator retained. Compare with torque alone and matched geometry to test whether B retains its pass.
 
 [WEB 400](pai-2-compression.md#orientation-signals-at-matched-sites) yielded 21 sites above 5° by depth alone. Next vary the depth span at these same sites and compare persistence against the two normal measurements. Keep the evidence under the existing report. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Paired correction and probe spacing — 2026-12-20 KST
+
+[Predictor and torque correction](embodiment.md#correcting-predictor-and-torque-together) preserved B's pass. A missed the reserve by 170.120 N·m/rad. Next complete the remaining two assignments (estimator with predictor, estimator with torque) and compare estimator effects within each fixed history before transferring to a second station.
+
+Only [one of 21 depth-only flags](pai-2-compression.md#sensitivity-of-depth-only-flags-to-probe-spacing) persisted at all four spacings. Next rotate the depth stencil at the persistent site and compare with the three 1 mm-only sites to test directional sensitivity. The local APP source control returned zero tilt throughout. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

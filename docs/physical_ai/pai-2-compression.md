@@ -13220,3 +13220,16 @@ Run `python -m scripts.workcell_orientation_signals RETURNED.glb` with the archi
 | > 5° | > 5° | 5 | 37 |
 
 The three decisions diverged at 208 of 576 sites. At site 11 (zero-based) on `bushing-3-8`, the face and interpolated normals tilted by 3.749° and 2.624°, while depth implied 18.025°. A synthetic patch with a slope beginning 0.25 mm from the center also triggered the depth test alone. This control illustrates how the probe footprint can affect a decision. It does not identify the cause at every site. Each bushing reproduced its archived depth exceedance count and maximum to within 0.000001°. No physical reference was measured.
+
+### Sensitivity of depth-only flags to probe spacing
+
+Run `python -m scripts.workcell_orientation_spans RETURNED.glb` on WEB 400. The [cross-tabulation](workcell-orientation-spans-v1.json) holds the face and interpolated normals fixed and varies the opposing ray spacing across 0.5, 1, 2 and 4 mm. Each bit records a tilt above 5° in that order.
+
+| Normal signals above 5° | Sites | Depth above 5° at 1 mm | Above at every spacing |
+|---|---:|---:|---:|
+| Neither | 352 | 21 | 1 |
+| Interpolated only | 27 | 8 | 0 |
+| Face only | 155 | 135 | 30 |
+| Both | 42 | 37 | 16 |
+
+Of the 21 depth-only flags at 1 mm, three occurred exclusively at that spacing. Only site 13 on `bushing-1-0` persisted at every spacing (6.728°, 7.038°, 7.194°, 5.823°). The original mesh yielded 0° throughout. The face normal alone identified 46 of the 47 persistent depth flags, but also flagged 151 sites without persistent depth exceedance. The four estimates share geometry and probe centers. They cannot establish physical accuracy independently.

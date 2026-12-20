@@ -2405,3 +2405,14 @@ Run `python -m projects.manipulator.embodiment_wall_profile_predictor` for the [
 Only three of ten combinations met all criteria. Both profiles passed with matched models. With a single correction, only torque correction on B passed. The fully biased and predictor-only runs missed the stiffness reserve on both profiles. Estimator correction alone also missed the tracking limit on both.
 
 The predictor intervention changed the first 98 samples relative to the biased control. A and B shared that new history and the fitted mass of 0.549518 kg, compared with 0.549546 kg under full bias. The comparison includes the effect of changed observations on the fit. It covers one development station at zero encoder phase with sampled structural estimates.
+
+### Correcting predictor and torque together
+
+Run `python -m projects.manipulator.embodiment_wall_profile_pair` for the [paired intervention](embodiment-wall-profile-pair-v1.json). At station 01 the plant, predictor and torque model use 5.94 mm. Only the payload estimator retains 5.92 mm. Both profiles reached dwell without clipping at zero encoder phase.
+
+| Profile | Tracking RMS (mm) | Peak displacement (µm) | Effective reserve (N·m/rad) | Change from torque only | Change from matched |
+|---|---:|---:|---:|---:|---:|
+| A | 8.381560 | 0.989747 | 36,329.880 | +1,183.253 | −2,071.387 |
+| B | 8.381478 | 0.988980 | 39,018.145 | +1,178.578 | −2,040.470 |
+
+B retained its pass. A fell 170.120 N·m/rad short of the 36,500 requirement. Both profiles shared the first 98 samples with the fully matched control. On this fixed history, changing the estimator geometry raised the fitted payload by 0.508 g to 0.549410 kg and reversed A's decision. Torque-only correction produced a different history, so the improvement over that control includes changes to estimator inputs. These results apply to the simulated station and sampled structural response.

@@ -499,3 +499,17 @@ The [guide evidence summary](separator-report.md) is a reference for comparing a
 For future desktop mesh inspection, distinguish geometric normals, authored vertex normals and depth-derived slopes. The [WEB comparison](pai-2-compression.md#geometric-and-interpolated-normals) requires the archived WEB export. Do not substitute automatically generated vertex normals when an export omits the attribute.
 
 For a future workcell export, preserve vertex normals and evaluate the [three orientation signals](pai-2-compression.md#orientation-signals-at-matched-sites) at the source coordinates. Record unavailable normals as missing. The current digest checks bind the comparison to WEB 400. APP needs its own provenance record before comparison.
+
+### Local depth control for a future workcell comparison
+
+Use `sample` with the original geometry in both arguments before inspecting a desktop export. This local control returned 576 rows of four zero angles. Keep all source placements, even when naming changes require an explicit mapping. Missing placements block the paired comparison.
+
+```python
+from scripts.workcell_orientation_spans import ROOT, bushings, sample
+
+parts = bushings(ROOT / "complex-workcell-001.glb")
+control = sample(parts, parts)
+assert len(control) == 576 and all((row == 0).all() for row in control.values())
+```
+
+The four columns represent 0.5, 1, 2 and 4 mm. Inspect all sites before comparing the preselected WEB witness at `("bushing-1-0", 13)`. No APP output has been evaluated here.
