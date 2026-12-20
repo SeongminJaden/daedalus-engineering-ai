@@ -2670,3 +2670,21 @@ python -m projects.manipulator.embodiment_wall_profile_selector --max-tracking-r
 The default limits select 5.94 mm (784.42 g). Requiring 42,000 N·m/rad removes that option because its minimum margin is 39,843 N·m/rad. The next choice is 5.96 mm (786.87 g). Independently tightening the displacement cap to 0.987 µm selects 5.98 mm (789.32 g). A tracking cap of 8.415 mm excludes all three. The thickest wall misses that cap by 0.932 µm.
 
 Signed margins are positive inside the feasible region. Each constraint lists its limiting trials, including ties. An unresolved candidate that could match or beat the lightest verified mass prevents a definitive selection. No interpolation, new policy training or physical validation occurs.
+
+### Sampled manufacturing tolerances
+
+The [scenario selector](../../projects/manipulator/embodiment_wall_profile_tolerance.py) ranks nominal forearm mass after checking the nominal wall and both endpoints of a symmetric thickness tolerance. Each distinct thickness requires eight trials under the archived schedule. A failed sample excludes the scenario. An unsupported thickness leaves the scenario unresolved unless another sample already rules it out.
+
+```sh
+python -m projects.manipulator.embodiment_wall_profile_tolerance
+python -m projects.manipulator.embodiment_wall_profile_tolerance --scenario 5.96 0.02
+python -m projects.manipulator.embodiment_wall_profile_tolerance --scenario 5.96 0.02 --min-stiffness-margin-nm-rad 42000
+```
+
+| Nominal wall (mm) | Required thicknesses (mm) | Archived limits |
+|---:|---|---|
+| 5.94 | 5.92, 5.94, 5.96 | Unknown at 5.92 |
+| 5.96 | 5.94, 5.96, 5.98 | All 24 simulations pass |
+| 5.98 | 5.96, 5.98, 6.00 | Unknown at 6.00 |
+
+The 5.96 ± 0.02 mm design has a nominal mass of 786.87 g. Its lower endpoint governs all three constraints. At a 42,000 N·m/rad stiffness margin requirement, the nominal sample clears the requirement by 1,410 N·m/rad while the lower endpoint falls short by 2,157 N·m/rad. The default comparison withholds a minimum because the lighter 5.94 mm option lacks lower endpoint evidence. These discrete checks cannot establish continuous tolerance coverage or production yield.

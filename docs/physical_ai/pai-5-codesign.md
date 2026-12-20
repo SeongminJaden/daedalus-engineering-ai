@@ -112,3 +112,5 @@ The [station 01 wall study](embodiment.md#station-01-wall-study) summarizes mass
 The [complete wall and schedule study](embodiment.md#complete-wall-and-schedule-study) identifies station 01 as the limiting stiffness case at all three sampled thicknesses. A mass objective and a stiffness objective favor opposite endpoints. Preserve both when testing design selection under explicit constraints.
 
 [Minimum-mass selection](embodiment.md#minimum-mass-under-explicit-constraints) returns the lightest sampled wall satisfying the requested constraints at both stations. A physical wall sample is a realized thickness. Selecting nominal dimensions requires a separate rule covering the manufacturing tolerance band.
+
+[Sampled tolerance selection](embodiment.md#sampled-manufacturing-tolerances) identifies a decision reversal at a 42,000 N·m/rad margin requirement. The 5.96 mm nominal sample passes while its 5.94 mm lower endpoint fails.

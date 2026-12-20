@@ -30,7 +30,7 @@ def merge(scene):
     return trimesh.util.concatenate(parts)
 
 
-def study():
+def fixture():
     raw = CONTROL.read_bytes()
     doc = manifest(raw)
     base = inspect_document(doc)
@@ -38,6 +38,11 @@ def study():
     original, = source.geometry.values()
     origin = source.graph["cell-origin"][0][:3, 3]
     reference = {name: original.bounds.mean(axis=0) + (t-origin) for name, (t, _, _) in active(doc).items()}
+    return base, source, reference
+
+
+def study():
+    base, source, reference = fixture()
     results = []
     for offset in (0, 500):
         scene = trimesh.load_scene(BytesIO(variant(source, TARGET, offset, True)), file_type="glb", process=False)

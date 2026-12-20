@@ -1,0 +1,42 @@
+{
+  "pin_radius_mm": 9.6,
+  "results": [
+    {
+      "after_closed": true,
+      "before_closed": false,
+      "blocked": [],
+      "candidate_sha256": "4909474253770d98b50a490453c5d80e1288a81c399b72d3253eaa5e49b5f078",
+      "merged_vertices": 3,
+      "minimum_clearance_um": 396.9499776613592,
+      "registered": 36,
+      "seam_offset_um": 0,
+      "shift_um": 0
+    },
+    {
+      "after_closed": true,
+      "before_closed": false,
+      "blocked": [
+        "bushing-1-7"
+      ],
+      "candidate_sha256": "06cd863ae6cd7f7bbd907b912ba5838623248e8b80a4e860e714321cdf1ac957",
+      "merged_vertices": 3,
+      "minimum_clearance_um": -102.87161251094723,
+      "registered": 36,
+      "seam_offset_um": 0,
+      "shift_um": 500
+    },
+    {
+      "after_closed": false,
+      "before_closed": false,
+      "blocked": null,
+      "candidate_sha256": "eb696f15360eca1bb4ed5816a32a1a21751bf8410d4aa5c9335abc5cd7ab82a7",
+      "merged_vertices": 0,
+      "minimum_clearance_um": null,
+      "rejection": "open_surface",
+      "seam_offset_um": 2,
+      "shift_um": 500
+    }
+  ],
+  "schema": "daedalus.parent_seam.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

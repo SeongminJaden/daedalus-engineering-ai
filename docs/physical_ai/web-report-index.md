@@ -62,3 +62,5 @@ The [parent control](pai-2-compression.md#portable-parent-control) is a local so
 [Anonymous registration](pai-2-compression.md#registration-without-placement-names) recovers placement labels after local name removal and traversal reversal. No new service job or issue is associated with this comparison.
 
 [Merged bushing controls](pai-2-compression.md#registration-after-mesh-concatenation) recover fixed-axis clearance after local mesh concatenation. The change in representation is synthetic and has no WEB receipt.
+
+[Exact seam welding](pai-2-compression.md#exact-welding-at-a-duplicated-seam) is a local collision diagnostic. An open patch yields an unknown placement assessment. No new WEB issue was submitted.

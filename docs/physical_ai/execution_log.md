@@ -16858,3 +16858,9 @@ The [local offset study](pai-2-compression.md#baked-vertex-offsets-and-fixed-pin
 The [selector](embodiment.md#minimum-mass-under-explicit-constraints) chooses 5.94 mm under the archived limits and retains infeasibility witnesses. Next extend selection to nominal wall and manufacturing tolerance scenarios. Require explicit sample coverage at each endpoint and the nominal value, report unknown for unsupported samples, and distinguish sampled robustness from a continuous guarantee.
 
 [Merged controls](pai-2-compression.md#registration-after-mesh-concatenation) recovered all 36 disconnected shells and the single displaced bore. Next test duplicated seam vertices and exact-coordinate welding with a near-gap negative control. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Nominal dimensions and exact seams — 2026-12-21 KST
+
+[Sampled tolerance selection](embodiment.md#sampled-manufacturing-tolerances) verifies 5.96 ± 0.02 mm at the original limits but leaves the minimum unresolved. Next check existing 5.92 mm evidence for exact schedule and model compatibility. If absent, test the limiting station 01 torque-only half-bin condition at 5.92 mm first, preserving the v7 grid and all limits. One failure can exclude the scenario. One pass cannot certify it.
+
+[Exact seam welding](pai-2-compression.md#exact-welding-at-a-duplicated-seam) recovered both closed controls and rejected the 2 µm offset. Next test whether rebasing before binary32 serialization changes detection of the open patch. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

@@ -597,3 +597,5 @@ For named exports, use the [single displaced bore](pai-2-compression.md#one-bloc
 When an export retains individual translated instances but drops names, the [registration control](pai-2-compression.md#registration-without-placement-names) checks one-to-one correspondence before clearance measurement. Both trials are synthetic local exports.
 
 The [merged control](pai-2-compression.md#registration-after-mesh-concatenation) checks connected shells without automatic hole repair. Keep the rejected geometry when a component cannot be assigned. These results precede any APP execution.
+
+The [seam controls](pai-2-compression.md#exact-welding-at-a-duplicated-seam) separate duplicated vertex indices from a translated triangle before component registration. All three files were generated locally. No APP results are implied.

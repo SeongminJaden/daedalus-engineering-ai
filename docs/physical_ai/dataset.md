@@ -1140,3 +1140,5 @@ The [third checkpoint](embodiment-wall-profile-evidence-v3.json) fills two previ
 [Checkpoint seven](embodiment-wall-profile-evidence-v7.json) adds the [last two station 02 trials](embodiment-wall-profile-second-upper-v1.json). Use its 24 records once, preserving evidence roles. Earlier checkpoints overlap. The station_extrema field retains every tied coordinate for each station and metric. All rows remain in development.
 
 The [minimum-mass query](embodiment.md#minimum-mass-under-explicit-constraints) consumes the pinned development index. Save the input digest, limits, candidate failures and trial coordinates with each decision. A query adds no episodes. Selection on this split cannot be counted as held-out evaluation.
+
+The [tolerance query](embodiment.md#sampled-manufacturing-tolerances) assigns each physical wall a role within a nominal design. Link repeated roles to the same archived trial. A zero-width tolerance uses one physical wall and eight simulations. Keep unsupported thicknesses explicit when ranking nominal designs.

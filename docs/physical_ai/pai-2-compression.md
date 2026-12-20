@@ -13454,3 +13454,15 @@ Run `python -m scripts.workcell_parent_merged` to reproduce the [merged controls
 Each export contains 110,592 triangles in 1,991,468 bytes. Both recovered all 36 placements. Minimum clearance was +396.950 µm in the unshifted file and −102.872 µm at `bushing-1-7` after the 500 µm offset. Both minima differed by less than 0.02 µm from the separate-instance controls. Missing components, a removed triangle and an open bridge between two components were rejected.
 
 This test assumes shared indices within each connected shell. A seam with duplicate vertices could split an otherwise continuous surface. The topology checks alone cannot prove that a component has the intended bore profile.
+
+### Exact welding at a duplicated seam
+
+Run `python -m scripts.workcell_parent_seam` to reproduce the [seam controls](workcell-parent-seam-v1.json). One triangle in each merged GLB uses three duplicate vertices. All three exports initially have open indexed surfaces. For collision analysis, map exactly equal decoded coordinate triples to one vertex. Reject any triangle that collapses during this operation.
+
+| Bore displacement (µm) | Triangle X offset (µm) | Vertices merged | Minimum clearance (µm) |
+|---:|---:|---:|---:|
+| 0 | 0 | 3 | +396.950 |
+| 500 | 0 | 3 | −102.872 |
+| 500 | 2 | 0 | Unavailable |
+
+Both exact seams recovered 36 components and the original clearance decisions. The 2 µm translation left an open shell. The pipeline withheld the entire placement assessment, including the deliberately displaced bore. Treat missing clearance as unknown. Equality is evaluated after GLB decoding, so a gap lost during coordinate quantization cannot be recovered. This operation applies to collision geometry only and discards visual seam attributes.
