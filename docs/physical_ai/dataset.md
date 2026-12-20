@@ -1170,3 +1170,5 @@ The [fourth transfer checkpoint](embodiment-transfer-closed-loop-v4.json) comple
 [Checkpoint eight](embodiment-transfer-closed-loop-v8.json) retains all eight lower-to-nominal pairs, with extrema and the coordinates at which they occurred. Count 16 reserved episodes. Differences and summary rows are derived from those episodes.
 
 [Checkpoint nine](embodiment.md#upper-wall-at-zero-phase) preserves the first 16 records and adds two matched 5.98 mm zero-phase trials. Both are simulated structural failures from the same fixture lineage.
+
+[Checkpoint ten](embodiment.md#upper-wall-at-half-bin-phase) adds the two upper-wall matched half-bin trials to the previous 18 simulated failures. The four remaining rows are unexecuted and should be excluded from outcome rates.

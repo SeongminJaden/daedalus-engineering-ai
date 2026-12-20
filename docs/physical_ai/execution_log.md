@@ -16948,3 +16948,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Checkpoint nine](embodiment.md#upper-wall-at-zero-phase) records 18 structural failures. Next run the registered 5.98 mm matched half-bin pair with the v9 digest pinned. Compare against nominal, retain prior summaries and refresh the site digest.
 
 [Compact seam diagnostics](pai-2-compression.md#compact-seam-diagnostics) reproduce all twelve local decisions. Next independently replay the exported files using the manifest hashes and view coordinates, rejecting swapped or mutated files. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Upper half-bin and exported control replay — 2026-12-21 KST
+
+[Checkpoint ten](embodiment.md#upper-wall-at-half-bin-phase) records 20 structural failures. Next run the registered 5.98 mm torque-only zero-phase pair with v10 pinned. Compare against nominal under the same assignment, preserve prior summaries and refresh the site digest.
+
+[Independent replay](pai-2-compression.md#independent-bundle-replay) reproduced 12 peak fractions from six GLBs and rejected swapped and corrupted inputs. Next quantify false positives from controlled registration offsets using the zero files, then compare against the 2 µm signals under identical shifts. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

@@ -62,8 +62,8 @@ def schedule_view():
     return summary + '\n'.join(groups)
 
 
-TRANSFER_FILE = "embodiment-transfer-closed-loop-v9.json"
-TRANSFER_SHA = "d6380877ece728c2219b94e90b3fa0809ddf65ee9c5d7f7fcda4771e90708bc7"
+TRANSFER_FILE = "embodiment-transfer-closed-loop-v10.json"
+TRANSFER_SHA = "33b36f73ae821fa753af46f30f5daa0b26d796eeabac6fcb9220c8783f37198f"
 
 
 def transfer_view():

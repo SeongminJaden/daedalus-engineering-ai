@@ -13635,3 +13635,9 @@ The mesh and strip sampling calculations agreed pixel by pixel through 16 × 16.
 The [diagnostic manifest](workcell-seam-diagnostics-v1.json) pairs three openings at four fixed camera poses. For each bushing face (0 and 384), we selected the view closest to 25% analytical pixel coverage change at each of 1.5 and 2 µm from 128 candidates. All four selected views use a square layout. Analytical peaks span 19.77–20.39% at 1.5 µm and 26.55–27.72% at 2 µm. A 16 × 16 subray grid reproduced all twelve threshold decisions. The zero controls showed no change.
 
 Run `python -m scripts.workcell_seam_diagnostics --export /path/to/new-dir` to write six hashed GLBs into a new directory. Existing directories are refused. These deliberately selected local views test the decision boundary. They provide no estimate of detection frequency in production or performance after service compression.
+
+### Independent bundle replay
+
+After exporting the six controls, run `python -m scripts.replay_seam_bundle /path/to/new-dir`. The reader verifies the pinned manifest and every GLB digest before parsing geometry. It reconstructs the orthographic rays from the saved camera poses, solves triangle intersections in world coordinates and compares each image with the corresponding zero-gap file. The reader has no dependency on the fixture generator.
+
+The [replay archive](workcell-seam-replay-v1.json) reproduces all 12 peak changes and decisions exactly. At 2 µm, 6, 10, 7 and 10 of the 32 pixel samples per view reached the threshold in manifest order. At 0 and 1.5 µm none did. The 32 samples comprise four offset images of eight pixels each. They overlap spatially and cannot be treated as independent observations. These results concern synthetic local files only.

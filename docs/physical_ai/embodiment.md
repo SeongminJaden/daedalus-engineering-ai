@@ -2852,3 +2852,14 @@ Increasing thickness reduced displacement and increased tracking error in every 
 | 02 | 8.1774 | 1.1786 | −737,153 | −1.127 |
 
 A further 0.02 mm of wall thickness recovered less than 1% of the nominal displacement excess at either station. Six conditions remain unexecuted. Reproduce the pair with `python -m projects.manipulator.embodiment_transfer_closed_loop_v9`.
+
+### Upper wall at half-bin phase
+
+[Checkpoint ten](embodiment-transfer-closed-loop-v10.json) shifts the encoder origin by half a bin with the model matched to the 5.98 mm wall. Both synthetic controller trials completed 768 samples, passed tracking and dwell, and recorded no torque clipping. The one-way support calculation failed both structural criteria.
+
+| Station | Tracking RMS (mm) | Peak displacement (µm) | Effective stiffness margin (N·m/rad) | Displacement change from matched 5.96 mm (nm) |
+|---|---:|---:|---:|---:|
+| 01 | 8.1607 | 1.2635 | −1,182,991 | −1.181 |
+| 02 | 8.1685 | 1.1787 | −737,479 | −1.127 |
+
+The estimated reduction from increasing thickness rounds to the same thousandth of a nanometre at both encoder phases for each station. This numerical agreement concerns one fixture lineage. Reproduce with `python -m projects.manipulator.embodiment_transfer_closed_loop_v10`.

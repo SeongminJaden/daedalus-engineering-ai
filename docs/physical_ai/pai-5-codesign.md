@@ -142,3 +142,5 @@ At the [lower endpoint](embodiment.md#inspection-riser-lower-wall), every model 
 [Eight paired comparisons](embodiment.md#eight-paired-wall-comparisons) show consistent but small displacement reductions. Keep the upper-wall sweep independent of these findings and preserve the preselected schedule.
 
 The [upper-wall pair](embodiment.md#upper-wall-at-zero-phase) reduced estimated displacement by only 1.13–1.18 nm relative to nominal. The remaining excess exceeds 178 nm at both stations, motivating a separate support redesign study after the registered sweep.
+
+[Matched half-bin trials](embodiment.md#upper-wall-at-half-bin-phase) reproduced the small displacement reduction under the second encoder origin. Neither station passed the support constraints at either phase.

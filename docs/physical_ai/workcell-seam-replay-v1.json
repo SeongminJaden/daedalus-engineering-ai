@@ -1,0 +1,90 @@
+{
+  "manifest_sha256": "1d2bf1ed248679a633ff96ad1c2893ea82a155c822f6d16a927a53393eb10e27",
+  "results": [
+    {
+      "affected_pixels": 0,
+      "detected": false,
+      "file": "face-0-gap-0nm.glb",
+      "peak": 0.0,
+      "view": "edge-0-view-2"
+    },
+    {
+      "affected_pixels": 0,
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "peak": 0.20703125,
+      "view": "edge-0-view-2"
+    },
+    {
+      "affected_pixels": 6,
+      "detected": true,
+      "file": "face-0-gap-2000nm.glb",
+      "peak": 0.27734375,
+      "view": "edge-0-view-2"
+    },
+    {
+      "affected_pixels": 0,
+      "detected": false,
+      "file": "face-0-gap-0nm.glb",
+      "peak": 0.0,
+      "view": "edge-0-view-38"
+    },
+    {
+      "affected_pixels": 0,
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "peak": 0.203125,
+      "view": "edge-0-view-38"
+    },
+    {
+      "affected_pixels": 10,
+      "detected": true,
+      "file": "face-0-gap-2000nm.glb",
+      "peak": 0.27734375,
+      "view": "edge-0-view-38"
+    },
+    {
+      "affected_pixels": 0,
+      "detected": false,
+      "file": "face-384-gap-0nm.glb",
+      "peak": 0.0,
+      "view": "edge-384-view-33"
+    },
+    {
+      "affected_pixels": 0,
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "peak": 0.203125,
+      "view": "edge-384-view-33"
+    },
+    {
+      "affected_pixels": 7,
+      "detected": true,
+      "file": "face-384-gap-2000nm.glb",
+      "peak": 0.2734375,
+      "view": "edge-384-view-33"
+    },
+    {
+      "affected_pixels": 0,
+      "detected": false,
+      "file": "face-384-gap-0nm.glb",
+      "peak": 0.0,
+      "view": "edge-384-view-3"
+    },
+    {
+      "affected_pixels": 0,
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "peak": 0.19921875,
+      "view": "edge-384-view-3"
+    },
+    {
+      "affected_pixels": 10,
+      "detected": true,
+      "file": "face-384-gap-2000nm.glb",
+      "peak": 0.26953125,
+      "view": "edge-384-view-3"
+    }
+  ],
+  "schema": "daedalus.seam_replay.v1"
+}
