@@ -1110,3 +1110,5 @@ The [geometry factorial](embodiment-wall-profile-factorial-v1.json) adds four de
 The [assignment transfer](embodiment-wall-profile-assignment-transfer-v1.json) contributes two new station 02 torque-only trials. The other six comparison cells reuse archived simulations. Keep task digests separate and group the stations by panel lineage for split assignment.
 
 The [velocity phase comparison](embodiment-wall-profile-assignment-phase-v1.json) contributes two profile B failures paired with archived zero-phase passes. Keep quantizer phase distinct from controller timing and schedule. The common prefix applies within each geometry assignment.
+
+The [common support calculation](embodiment-wall-profile-support-v1.json) derives a rating from four archived development trajectories. It adds no episodes. Peak displacement values apply only to the original rating. Use the interval check for the resized support.

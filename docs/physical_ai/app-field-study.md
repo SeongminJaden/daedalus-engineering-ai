@@ -546,3 +546,5 @@ assert sha256(glb).hexdigest() == "7f620d8d3559c96001425af7165add2881bd7f07e52b5
 ```
 
 If the serializer changes, recheck placement and connectivity before updating the digest. Only compare a future isolated export against a full-scene export from the same desktop build and preset.
+
+For a future desktop comparison, preserve the [registration grid](workcell-probe-transfer.svg) convention. The 25 counts in `above_by_offset` advance Z first, starting at (−200, −200) µm. Plot that value at lower left. Keep the color scale fixed from 0 to 72 and check that the sum equals the total across spans. Record desktop measurements separately from the frozen WEB figure.

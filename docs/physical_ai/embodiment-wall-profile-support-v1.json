@@ -1,0 +1,142 @@
+{
+  "displacement_limit_m": 1e-06,
+  "fractions": [
+    0.3633333333333333,
+    0.6666666666666666,
+    0.95,
+    1.0
+  ],
+  "loss_fraction": 0.1,
+  "mass_cap_kg": 0.79,
+  "original_nominal_nm_rad": 2030000,
+  "physical_wall_mm": 5.94,
+  "profile": "B",
+  "required_margin_nm_rad": 36500,
+  "result": {
+    "cases": [
+      {
+        "case": {
+          "assignment": "matched",
+          "velocity_phase": 0.0
+        },
+        "effective_margin_nm_rad": 46052.6855528495,
+        "lower_nm_rad": 1785941.385853571,
+        "lower_pass": true,
+        "original_effective_margin_nm_rad": 41058.614146429114,
+        "original_nominal_displacement_m": 9.883973202656992e-07,
+        "resized_displacement_certified_by_interval": true,
+        "resized_reserve_surplus_nm_rad": 9552.6855528495,
+        "rigid": {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "transfer_rms_m": 0.008418185292917837
+        },
+        "rigid_pass": true,
+        "upper_source": "full_interval",
+        "upper_status": "verified",
+        "verified_upper_nm_rad": null
+      },
+      {
+        "case": {
+          "assignment": "matched",
+          "velocity_phase": 0.5
+        },
+        "effective_margin_nm_rad": 39726.33102442773,
+        "lower_nm_rad": 1792267.7403819927,
+        "lower_pass": true,
+        "original_effective_margin_nm_rad": 34732.259618007345,
+        "original_nominal_displacement_m": 9.902026792004503e-07,
+        "resized_displacement_certified_by_interval": true,
+        "resized_reserve_surplus_nm_rad": 3226.331024427731,
+        "rigid": {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "transfer_rms_m": 0.008312355220498804
+        },
+        "rigid_pass": true,
+        "upper_source": "full_interval",
+        "upper_status": "verified",
+        "verified_upper_nm_rad": null
+      },
+      {
+        "case": {
+          "assignment": "torque_only",
+          "velocity_phase": 0.0
+        },
+        "effective_margin_nm_rad": 42833.638468899364,
+        "lower_nm_rad": 1789160.432937521,
+        "lower_pass": true,
+        "original_effective_margin_nm_rad": 37839.56706247898,
+        "original_nominal_displacement_m": 9.89316368564605e-07,
+        "resized_displacement_certified_by_interval": true,
+        "resized_reserve_surplus_nm_rad": 6333.638468899364,
+        "rigid": {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "transfer_rms_m": 0.008382241203933957
+        },
+        "rigid_pass": true,
+        "upper_source": "full_interval",
+        "upper_status": "verified",
+        "verified_upper_nm_rad": null
+      },
+      {
+        "case": {
+          "assignment": "torque_only",
+          "velocity_phase": 0.5
+        },
+        "effective_margin_nm_rad": 36500.000000000065,
+        "lower_nm_rad": 1795494.0714064203,
+        "lower_pass": true,
+        "original_effective_margin_nm_rad": 31505.92859357968,
+        "original_nominal_displacement_m": 9.911205693946622e-07,
+        "resized_displacement_certified_by_interval": true,
+        "resized_reserve_surplus_nm_rad": 6.548361852765083e-11,
+        "rigid": {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "transfer_rms_m": 0.008284342177863935
+        },
+        "rigid_pass": true,
+        "upper_source": "full_interval",
+        "upper_status": "verified",
+        "verified_upper_nm_rad": null
+      }
+    ],
+    "effective_at_maximum_loss_nm_rad": 1831994.0714064203,
+    "eligible": false,
+    "governing_case": {
+      "assignment": "torque_only",
+      "velocity_phase": 0.5
+    },
+    "mass_pass": true,
+    "minimum_nominal_nm_rad": 2035548.968229356,
+    "nominal_cap_headroom_nm_rad": -5548.968229355989,
+    "nominal_cap_nm_rad": 2030000.0,
+    "preceding_fails_governing_reserve": true,
+    "preceding_nominal_nm_rad": 2035548.9682293558,
+    "reasons": [
+      "nominal_stiffness_cap"
+    ],
+    "status": "assessed",
+    "worst_manufactured_mass_kg": 0.7893248817599999
+  },
+  "schema": "daedalus.wall_profile_support.v1",
+  "scope": "Four sampled station 01 trajectories. Resized displacement is bounded by the archived allowable stiffness interval. Numerical peaks refer only to the original rating. Rigid motion is independent of support stiffness in the one-way model. Mass cap applies to the forearm. Support hardware and its mass were not modeled.",
+  "source_sha256": {
+    "factorial": "1d03374b3da103c868ae8d540c2fbeca0456cd7128afa5c5772bcb361a91faa3",
+    "limits": "fa2ba6e8dfb20a934af56e0613049a50b4176b14f3760f0518412518a8edf714",
+    "matched": "5b458d5e265410dc76fab8b03fed6f626ae0ea0c254b82c4a48dc55b49544041",
+    "phase": "94c8535c4eb7ebac821f5653efde7e716ba73457f9b563f8276294edf75e8f91",
+    "torque_only": "a3e5333855d232556e45d2c08be1a1e992a5c0c114740c247f6aa63e146e134e",
+    "transfer": "0b9a86688a8b7cdbea65973f5b47551df0eb07739515b1feefb1454f1527c388"
+  },
+  "split": "development",
+  "task_id": "panel_rows-01",
+  "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+  "tracking_cap_m": 0.00842
+}

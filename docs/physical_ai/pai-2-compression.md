@@ -13278,3 +13278,7 @@ Job 415 cannot reproduce the persistent flag. Keep the full scene for regression
 python -m scripts.workcell_probe_transfer artifacts/beta/complex-workcell-001/workcell_glb.low.glb \
   artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb
 ```
+
+![Counts above five degrees per probe offset for two workcell placements and one isolated bushing](workcell-probe-transfer.svg)
+
+Run `python -m scripts.plot_probe_transfer` to regenerate the figure from the archived counts. Read the left and middle panels to compare placements. Read the middle and right panels to compare the same placement across scenes. Each cell holds X and Z fixed while varying spacing and orientation.

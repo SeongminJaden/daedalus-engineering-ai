@@ -16768,3 +16768,9 @@ Only [one of 21 depth-only flags](pai-2-compression.md#sensitivity-of-depth-only
 [Profile B](embodiment.md#velocity-quantizer-phase-on-profile-b) lost both station 01 passes at half-bin phase. Next use the archived stiffness bounds to size a common support for both model assignments and phases under the same loss fraction. Check mass, rating and displacement constraints before claiming a feasible redesign.
 
 [WEB 415](pai-2-compression.md#transfer-to-the-isolated-bushing) did not reproduce the persistent WEB 400 site. A separate local extraction preserved the exact bushing-2-5 geometry. Next consolidate the existing report into a compact visual comparison of the three placements and their probe responses for future organizer follow-up. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Common support sizing and registration figure — 2026-12-20 KST
+
+[Profile B sizing](embodiment.md#support-sizing-across-quantizer-phases) requires at least 2,035,549 N·m/rad in whole units across the four archived station 01 cases. Next test whether a change to the update schedule can recover the original rating. Use archived results to screen candidates against both tracking and stiffness before a bounded replay of the governing half-bin condition.
+
+The [registration figure](workcell-probe-transfer.svg) distinguishes placement and isolation comparisons. No new report or organizer email. Live replies and APP eligibility remain unverified. No uploads or spending. Next check existing camera and bore evidence for the two placements to decide whether inspection and insertion decisions agree at the same seats.

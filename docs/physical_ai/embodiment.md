@@ -2455,3 +2455,16 @@ Run `python -m projects.manipulator.embodiment_wall_profile_assignment_phase` fo
 | Torque only | 8.284342 | 0.991121 | 31,506 | 4,994 |
 
 Both zero-phase passes became failures on stiffness reserve alone. Both reached dwell without clipping. The fitted payload increased by approximately 1.57 g in each case. Tracking RMS improved by 106 µm and 98 µm respectively while effective margin fell by more than 6,300 N·m/rad. Screening on tracking alone would miss both failures. These two simulated origins do not bound all quantizer phases or establish hardware performance.
+
+### Support sizing across quantizer phases
+
+Run `python -m projects.manipulator.embodiment_wall_profile_support` to reproduce the [four-case sizing calculation](embodiment-wall-profile-support-v1.json). Profile B at station 01 requires a common nominal stiffness of at least **2,035,549 N·m/rad** when specified in whole units. Keeping the original rating as a ceiling leaves a shortfall of 5,549 N·m/rad.
+
+The torque-only half-bin case governs. Add the required 36,500 N·m/rad reserve to its effective lower bound of 1,795,494.071 N·m/rad, then divide by 0.90 for the assumed 10% loss. The calculation checks the adjacent floating-point ratings against the unrounded bound. At the calculated minimum the effective margins are as follows.
+
+| Assignment | Zero phase (N·m/rad) | Half-bin phase (N·m/rad) |
+|---|---:|---:|
+| Matched | 46,053 | 39,726 |
+| Torque only | 42,834 | 36,500 |
+
+Use `--rating-cap-nm-rad 2035549` to test the relaxed ceiling. The archived intervals bound sampled displacement at 1 µm for the calculated rating. All four rigid trajectories pass tracking, dwell and clipping checks. The maximum modeled forearm mass is 0.789325 kg against 0.790 kg. The model excludes support hardware mass and assumes one-way coupling. No physical support was selected or tested.

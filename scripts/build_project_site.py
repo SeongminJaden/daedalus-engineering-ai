@@ -52,7 +52,9 @@ def main():
     pages = rendered.replace('href="style.css"', 'href="site-assets/style.css"').replace('src="app.js"', 'src="site-assets/app.js"').replace('href="mark.svg"', 'href="site-assets/mark.svg"').replace('src="mark.svg"', 'src="site-assets/mark.svg"')
     pages = pages.replace('href="architecture.svg"', 'href="site-assets/architecture.svg"').replace('src="architecture.svg"', 'src="site-assets/architecture.svg"')
     pages = pages.replace('src="design-query.js"', 'src="site-assets/design-query.js"').replace('href="design-query.css"', 'href="site-assets/design-query.css"')
+    pages = pages.replace('workcell-probe-transfer.svg', 'physical_ai/workcell-probe-transfer.svg')
     targets = {ROOT / 'site/index.html': rendered, ROOT / 'docs/index.html': pages, ROOT / 'docs/.nojekyll': ''}
+    targets[ROOT / 'site/workcell-probe-transfer.svg'] = (ROOT / 'docs/physical_ai/workcell-probe-transfer.svg').read_text(encoding='utf-8')
     for name in ('style.css', 'app.js', 'mark.svg', 'architecture.svg', 'design-query.js', 'design-query.css'):
         targets[ROOT / 'docs/site-assets' / name] = (ROOT / 'site' / name).read_text(encoding='utf-8')
     if args.check:

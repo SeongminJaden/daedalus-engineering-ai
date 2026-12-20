@@ -32,3 +32,5 @@ The [matched-site comparison](pai-2-compression.md#orientation-signals-at-matche
 The [directional sweep](pai-2-compression.md#directional-sensitivity-of-the-depth-probe) qualifies the preceding result. The depth-only site depends on probe direction at 4 mm. For the same report, site 15 on `bushing-2-5` provides a stronger geometric control across the sampled directions.
 
 [Job 415](pai-2-compression.md#transfer-to-the-isolated-bushing) yielded no flags at local site 15. Use it as the negative control for the existing WEB 400 report. Its source was a different placement from the persistent case.
+
+The [registration grids](workcell-probe-transfer.svg) summarize the existing WEB 400 tilt report. Only the middle and right panels share the exact input placement. The figure is available for follow-up if requested.
