@@ -72,3 +72,5 @@ The [parent control](pai-2-compression.md#portable-parent-control) is a local so
 [Node translation controls](pai-2-compression.md#separate-world-placement-and-local-coordinates) preserved both local perturbations. The binary32 composition loss occurred in a local calculation. This adds no WEB defect.
 
 The [camera-relative depth comparison](pai-2-compression.md#camera-relative-depth-comparison) isolates transform order with identical GLB inputs. These are local ray calculations and add no WEB reports.
+
+[Sampling phase](pai-2-compression.md#sampling-phase-and-depth-sensitivity) changes visibility even in the local binary64 reference. Preserve the reference mask for each grid before comparing exports. No WEB run was performed.

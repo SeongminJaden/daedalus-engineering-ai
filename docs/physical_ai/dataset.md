@@ -1150,3 +1150,5 @@ The [transfer protocol](embodiment-wall-profile-transfer-protocol-v1.json) separ
 The [inspection riser manifest](embodiment-transfer-fixture-v1.json) records two reserved targets in one synthetic lineage. Group them together in any split. Keep the original assignment count even if a target fails inverse kinematics. Registration creates zero simulation episodes.
 
 The [riser qualification archive](embodiment-transfer-qualification-v1.json) records two paths, 26 solved knots and zero excluded cases. Each path is shared across 12 planned conditions. Count zero dynamic episodes at this step.
+
+The [command archive](embodiment-transfer-commands-v1.json) separates the nominal payload used to generate commands from the two loads used for evaluation. The four combinations of encoder phase and model assignment share each path and wall screen. This step adds zero closed-loop episodes.

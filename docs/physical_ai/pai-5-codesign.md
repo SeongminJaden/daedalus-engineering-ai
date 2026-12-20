@@ -122,3 +122,5 @@ The [frozen transfer protocol](embodiment.md#frozen-transfer-protocol) retains t
 [Inspection riser registration](embodiment.md#inspection-riser-registration) fixes two full-pose targets before qualification. Both stations share a template. Evaluate the frozen design without moving failed targets or changing the acceptance limits.
 
 [Inspection riser kinematics](embodiment.md#inspection-riser-kinematics) qualifies both paths without target changes. Keep subsequent torque and closed-loop results separate from geometric qualification.
+
+The [riser load screen](embodiment.md#inspection-riser-command-loads) retains all 24 conditions. Keep the evaluator payload separate from command generation in the first feedback trial.

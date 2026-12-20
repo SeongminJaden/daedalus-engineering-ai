@@ -1,0 +1,960 @@
+{
+  "field_um": [
+    32,
+    16
+  ],
+  "pair_sha256": {
+    "4096": [
+      "ca44d858923311d511f385bafbb0c0c0095170b858d912e4ea3ac17eddad5224",
+      "ebb53d1059b2705308608db7d8cd897509c7cb028344c3b978011e2b3b7e8428"
+    ],
+    "64": [
+      "d62b5340a6f9ba2c89c0256a0cfed39fdf241b34a6c1a243787db306ea3d34ae",
+      "ad6bef9fcb7e7d5e370b46da2a488c6cff7e72c9ba2485ef63fdd61613be20c2"
+    ]
+  },
+  "results": [
+    {
+      "checks": [
+        {
+          "missed": 511,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 975
+        },
+        {
+          "missed": 4,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 5
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 511,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 4,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 5
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": -0.375,
+      "pitch_um": 0.25,
+      "reference_changes": 511,
+      "resolution": [
+        128,
+        64
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 511,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 975
+        },
+        {
+          "missed": 9,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 9
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 511,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 9,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 9
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": -0.125,
+      "pitch_um": 0.25,
+      "reference_changes": 511,
+      "resolution": [
+        128,
+        64
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 501,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 965
+        },
+        {
+          "missed": 10,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 9
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 511,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 10,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 9
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": 0.125,
+      "pitch_um": 0.25,
+      "reference_changes": 511,
+      "resolution": [
+        128,
+        64
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 485,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 948
+        },
+        {
+          "missed": 5,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 4
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 512,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 5,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 4
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": 0.375,
+      "pitch_um": 0.25,
+      "reference_changes": 512,
+      "resolution": [
+        128,
+        64
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 32,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 64
+        },
+        {
+          "missed": 1,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 1
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 32,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 1,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 1
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": -0.375,
+      "pitch_um": 1,
+      "reference_changes": 32,
+      "resolution": [
+        32,
+        16
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 32,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 64
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 32,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": -0.125,
+      "pitch_um": 1,
+      "reference_changes": 32,
+      "resolution": [
+        32,
+        16
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 32,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 64
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 32,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": 0.125,
+      "pitch_um": 1,
+      "reference_changes": 32,
+      "resolution": [
+        32,
+        16
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 29,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 61
+        },
+        {
+          "missed": 1,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 1
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 32,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 1,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 1
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": 0.375,
+      "pitch_um": 1,
+      "reference_changes": 32,
+      "resolution": [
+        32,
+        16
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 8,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 16
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 8,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": -0.375,
+      "pitch_um": 2,
+      "reference_changes": 8,
+      "resolution": [
+        16,
+        8
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 8,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 16
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 8,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": -0.125,
+      "pitch_um": 2,
+      "reference_changes": 8,
+      "resolution": [
+        16,
+        8
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 8,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 16
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 8,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": 0.125,
+      "pitch_um": 2,
+      "reference_changes": 8,
+      "resolution": [
+        16,
+        8
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 8,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 16
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 8,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": 0.375,
+      "pitch_um": 2,
+      "reference_changes": 8,
+      "resolution": [
+        16,
+        8
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 4,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 4
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 4,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": -0.375,
+      "pitch_um": 4,
+      "reference_changes": 4,
+      "resolution": [
+        8,
+        4
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 4,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 4
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 4,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": -0.125,
+      "pitch_um": 4,
+      "reference_changes": 4,
+      "resolution": [
+        8,
+        4
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 0,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 4
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": 0.125,
+      "pitch_um": 4,
+      "reference_changes": 0,
+      "resolution": [
+        8,
+        4
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 0,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 4
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": 0.375,
+      "pitch_um": 4,
+      "reference_changes": 0,
+      "resolution": [
+        8,
+        4
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 0,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 2,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": -0.375,
+      "pitch_um": 8,
+      "reference_changes": 2,
+      "resolution": [
+        4,
+        2
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 0,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 2
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": -0.125,
+      "pitch_um": 8,
+      "reference_changes": 0,
+      "resolution": [
+        4,
+        2
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 0,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": 0.125,
+      "pitch_um": 8,
+      "reference_changes": 0,
+      "resolution": [
+        4,
+        2
+      ]
+    },
+    {
+      "checks": [
+        {
+          "missed": 0,
+          "mode": "world32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 64,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "world32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "relative32",
+          "origin_m": 4096,
+          "spurious": 0
+        },
+        {
+          "missed": 0,
+          "mode": "subtract64",
+          "origin_m": 4096,
+          "spurious": 0
+        }
+      ],
+      "phase_pixels": 0.375,
+      "pitch_um": 8,
+      "reference_changes": 0,
+      "resolution": [
+        4,
+        2
+      ]
+    }
+  ],
+  "schema": "daedalus.seam_sampling.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

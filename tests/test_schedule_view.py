@@ -79,3 +79,11 @@ def test_transfer_section_matches_protocol():
     assert qualification.name in section and result["kinematically_eligible_cases"] == 24
     assert result["controller_cases_executed"] == 0
     assert [task["solved_knots"] for task in result["tasks"]] == [13, 13]
+    commands = ROOT / "docs/physical_ai/embodiment-transfer-commands-v1.json"
+    screen = json.loads(commands.read_bytes())
+    assert commands.name in section and screen["eligible_cases"] == 24
+    assert screen["controller_cases_executed"] == 0
+    peak = max(abs(j["signed_peak_nm"]) for station in screen["stations"]
+               for wall in station["physical_load_screens"] for load in wall["loads"]
+               for j in load["joint_peaks"] if j["joint"] == "j2_shoulder")
+    assert f"{peak:.4f} N·m" in section

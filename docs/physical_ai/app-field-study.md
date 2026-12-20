@@ -607,3 +607,5 @@ Use the [paired input check](pai-2-compression.md#paired-seam-input-check) befor
 The [translated pair](pai-2-compression.md#separate-world-placement-and-local-coordinates) separates input precision from transform composition in a local numerical control. No GPU or APP arithmetic was measured.
 
 The [depth control](pai-2-compression.md#camera-relative-depth-comparison) compares spatial overlap with the reference mask. The synthetic ray pitch is a diagnostic choice. No APP renderer was sampled.
+
+The [phase sweep](pai-2-compression.md#sampling-phase-and-depth-sensitivity) is a local reference for subpixel sensitivity. Record grid origin and pitch alongside numerical precision in a future APP comparison.

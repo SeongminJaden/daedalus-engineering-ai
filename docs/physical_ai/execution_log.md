@@ -16888,3 +16888,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Both paths](embodiment.md#inspection-riser-kinematics) passed kinematic qualification. Next check the frozen command generation and loaded torque screening assumptions against both qualified paths. Preserve all 24 conditions and exclusions before closed-loop execution. Do not alter targets or controller settings.
 
 [Camera-relative arithmetic](pai-2-compression.md#camera-relative-depth-comparison) recovered all 320 reference changes at both origins. Next vary pixel pitch and subpixel phase to test how sensitive detection is to the chosen crop. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Loaded commands and camera sampling — 2026-12-21 KST
+
+[Command and torque screening](embodiment.md#inspection-riser-command-loads) retained 24/24 assignments with zero controller runs. Next connect the frozen riser commands to the existing closed-loop runner, verify parity on archived development evidence, then run the first registered condition at each station with unchanged scoring and record failures.
+
+[Sampling phases](pai-2-compression.md#sampling-phase-and-depth-sensitivity) showed that casting after camera-relative subtraction reproduced all reference masks in 20 grids at each origin. Next compare a small image-space recovery method using multiple prespecified subpixel phases at fixed ray cost, separating sampling limits from arithmetic artifacts. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

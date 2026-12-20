@@ -13,24 +13,26 @@ PITCH = .25e-6
 SIZE = (128, 40)
 
 
-def depth(vertices, faces, center, origin, mode):
+def depth(vertices, faces, center, origin, mode, *, pitch=PITCH, size=SIZE):
     v = vertices.copy()
     if mode == "world32":
         v[:, 0] = (v[:, 0].astype(np.float32) + np.float32(origin)) - np.float32(origin + center[0])
     elif mode == "relative32":
         v[:, 0] = v[:, 0].astype(np.float32) + np.float32(origin - (origin + center[0]))
+    elif mode == "subtract64":
+        v[:, 0] = (v[:, 0] + (origin - (origin + center[0]))).astype(np.float32)
     elif mode == "reference":
         v[:, 0] -= center[0]
     else:
         raise ValueError("Unknown transform order")
     # Cull only triangles whose projected bounds cannot cover any ray in the crop.
     tri = v[faces][:, :, [0, 2]]
-    radius = np.array(SIZE) * PITCH / 2
+    radius = np.array(size) * pitch / 2
     target = np.array([0., center[2]])
     keep = np.all((tri.min(axis=1) <= target+radius) & (tri.max(axis=1) >= target-radius), axis=1)
     crop = trimesh.Trimesh(v, faces[keep], process=False)
     return depth_map([("fixture", crop)], np.array([0., 0., center[2]]),
-                     1, -1, pitch=PITCH, resolution=SIZE)[0]
+                     1, -1, pitch=pitch, resolution=size)[0]
 
 
 def changed(a, b):
@@ -40,13 +42,18 @@ def changed(a, b):
     return mask
 
 
-def study():
+def camera_fixture():
     base, source, _ = fixture()
     scene = trimesh.load_scene(BytesIO(variant(source, TARGET, 500, True)), file_type="glb", process=False)
     mesh = merge(scene)
     pair = [round_trip(mesh, 0, gap) for gap in (0, 2)]
     faces = pair[0][1].faces
     center = pair[0][1].triangles[0, :2].mean(axis=0)
+    return base, pair, faces, center
+
+
+def study():
+    base, pair, faces, center = camera_fixture()
     ref = [depth(m.vertices, faces, center, 0, "reference") for _, m, _ in pair]
     truth = changed(*ref)
     rows = []

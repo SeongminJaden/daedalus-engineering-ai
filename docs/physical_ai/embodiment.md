@@ -2736,3 +2736,14 @@ Run `python -m projects.manipulator.embodiment_transfer_qualification` to reprod
 | 02 | 13/13 | 0.620120 | 1.313788 |
 
 Both paths passed. All 24 assigned conditions remain eligible for controller evaluation. The two paths establish kinematic feasibility under the model. Torque limits, loaded tracking and structural response remain unassessed for this lineage.
+
+### Inspection riser command loads
+
+Run `python -m projects.manipulator.embodiment_transfer_commands` to reproduce the [command and load archive](embodiment-transfer-commands-v1.json). Recomputing the two panel tasks reproduced their archived command knots exactly. Both inspection paths then used the same 0.50 kg compensation model. The evaluator applied each physical wall at two point loads. Each path, wall and load combination contributed 108 samples, including both acceleration values at each of 11 internal knots.
+
+| Station | Peak at 0.50 kg (N·m) | Peak at 0.55 kg (N·m) | Remaining shoulder margin at 0.55 kg (N·m) |
+|---|---:|---:|---:|
+| 01 | 4.1929 | 4.3943 | 5.6057 |
+| 02 | 4.3409 | 4.5423 | 5.4577 |
+
+Both heavier-load peaks occurred at the shoulder on the 5.98 mm plant at 2.0 s. The compensated paths met joint limits. All 24 conditions remain eligible. These prescribed rigid-body samples leave continuous torque, feedback tracking, elastic response and dwell unassessed.

@@ -13508,3 +13508,19 @@ Run `python -m scripts.workcell_seam_camera` to reproduce the [synthetic depth c
 | 4096 | Subtract camera position first | 0 | 0 |
 
 The first method adds the X translation and subtracts the camera location in binary32. The second subtracts the camera location from the origin in binary64 before adding the relative translation to local vertices in binary32. Projection and intersection arithmetic remain identical. The 64 m result shows why a count of changed pixels alone is misleading. Only two of the 603 detected changes overlapped the reference. This deliberately magnified edge test measures numerical sensitivity without modeling optical resolution, sensor noise or an actual renderer.
+
+### Sampling phase and depth sensitivity
+
+Run `python -m scripts.workcell_seam_sampling` to reproduce the [sampling grid](workcell-seam-sampling-v1.json). The 32 × 16 µm field uses four horizontal shifts of −0.375, −0.125, +0.125 and +0.375 pixels at each pitch. Each calculation uses the same 2 µm input perturbation. The reference is computed separately for each grid in binary64.
+
+| Pitch (µm) | Reference grids showing a difference | Changed rays per grid |
+|---:|---:|---:|
+| 0.25 | 4/4 | 511–512 |
+| 1 | 4/4 | 32 |
+| 2 | 4/4 | 8 |
+| 4 | 2/4 | 0–4 |
+| 8 | 1/4 | 0–2 |
+
+Summed over 20 grids, the reference contains 2,215 changed rays. This count weights denser grids more heavily. At 4096 m, binary32 world composition missed all 2,215. At either origin, rounding the relative translation before adding local X missed 30 changes and introduced 29. Adding the local coordinate in binary64 before casting the camera-relative result to binary32 reproduced every reference mask in this sample.
+
+A zero difference at coarse pitch can arise from sampling alone. These four deterministic phases quantify sensitivity for this edge and do not estimate detection probability for a camera.
