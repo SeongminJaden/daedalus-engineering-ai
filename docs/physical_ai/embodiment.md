@@ -2392,3 +2392,16 @@ Run `python -m projects.manipulator.embodiment_wall_profile_torque` for the [tor
 | B | 8.382241 | 0.989316 | 37,839.567 | Pass |
 
 Profile B cleared the required reserve by 1,339.567 N·m/rad. Profile A fell short by 1,353.373 N·m/rad. Both simulations met dwell without clipping. The first 98 samples matched across profiles but differed from the fully biased control. The same estimator fitted 0.549451 kg on the changed history, compared with 0.549546 kg previously. The result includes changes to the trajectory and estimator inputs. It assumes access to the correct geometry for torque calculation.
+
+### Isolating the predictor
+
+Run `python -m projects.manipulator.embodiment_wall_profile_predictor` for the [five geometry assignments](embodiment-wall-profile-predictor-v1.json). In the two new simulations the predictor uses the physical wall thickness of 5.94 mm. Torque and payload estimation retain the 5.92 mm reading. Both runs reached dwell without clipping.
+
+| Profile | Tracking RMS (mm) | Peak displacement (µm) | Effective stiffness margin (N·m/rad) | Shortfall from 36,500 (N·m/rad) |
+|---|---:|---:|---:|---:|
+| A | 8.411932 | 0.992090 | 28,087.252 | 8,412.748 |
+| B | 8.411851 | 0.991320 | 30,798.284 | 5,701.716 |
+
+Only three of ten combinations met all criteria. Both profiles passed with matched models. With a single correction, only torque correction on B passed. The fully biased and predictor-only runs missed the stiffness reserve on both profiles. Estimator correction alone also missed the tracking limit on both.
+
+The predictor intervention changed the first 98 samples relative to the biased control. A and B shared that new history and the fitted mass of 0.549518 kg, compared with 0.549546 kg under full bias. The comparison includes the effect of changed observations on the fit. It covers one development station at zero encoder phase with sampled structural estimates.

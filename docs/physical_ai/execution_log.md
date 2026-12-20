@@ -16738,3 +16738,9 @@ The [guide report](separator-report.md) combines five archived WEB measurements 
 [Profile B passed after torque-only correction](embodiment.md#isolating-the-torque-model). Profile A remained below reserve. Next supply 5.94 mm only to the predictor while torque and estimator retain 5.92 mm. Compare all three isolated interventions with matched and biased controls.
 
 The [receipt index](web-report-index.md) accounts for 16 earlier manual reports. [WEB 400 normal signals](pai-2-compression.md#geometric-and-interpolated-normals) disagreed at 182 of 576 inspection sites. Next cross-tabulate both against the existing four-ray depth test at identical sites. Keep the evidence under the prior bushing report. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Predictor intervention and matched tilt decisions — 2026-12-20 KST
+
+[Predictor correction](embodiment.md#isolating-the-predictor) left A and B short of reserve by 8,413 and 5,702 N·m/rad. Next correct predictor and torque together with the biased estimator retained. Compare with torque alone and matched geometry to test whether B retains its pass.
+
+[WEB 400](pai-2-compression.md#orientation-signals-at-matched-sites) yielded 21 sites above 5° by depth alone. Next vary the depth span at these same sites and compare persistence against the two normal measurements. Keep the evidence under the existing report. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

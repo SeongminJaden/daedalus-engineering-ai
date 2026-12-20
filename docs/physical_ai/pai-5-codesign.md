@@ -72,3 +72,5 @@ The [three-reading comparison](embodiment.md#signed-reading-comparison) gives di
 [Correcting the estimator alone](embodiment.md#isolating-the-payload-estimator) improved stiffness margin while creating a tracking failure. Test the torque model separately before attributing the original bias sensitivity to one component.
 
 [Correcting the torque model](embodiment.md#isolating-the-torque-model) recovered profile B alone. Isolate the predictor next to distinguish this intervention from correcting the geometry in all three components.
+
+[Predictor correction alone](embodiment.md#isolating-the-predictor) left both profiles below the stiffness reserve despite acceptable tracking. Of the six single-component corrections across two profiles, only torque correction for B passed at station 01.

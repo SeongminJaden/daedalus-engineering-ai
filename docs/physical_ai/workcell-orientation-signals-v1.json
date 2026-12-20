@@ -1,0 +1,4634 @@
+{
+  "schema": "daedalus.workcell_orientation_signals.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "export_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "normal_record_sha256": "05f592d75a9c3abbb711b82dc7cbf09aab1a55a90f07aeb9f7c6361704f73aaa",
+  "depth_record_sha256": "2f5eef9fd6ca593b9ec997c8a0df5baae18a82dbe6b0c7d4a79020283832bf9b",
+  "bit_order": [
+    "export_face_deg",
+    "export_interpolated_deg",
+    "depth_deg"
+  ],
+  "threshold_deg": 5,
+  "counts": {
+    "000": 331,
+    "001": 21,
+    "010": 19,
+    "011": 8,
+    "100": 20,
+    "101": 135,
+    "110": 5,
+    "111": 37
+  },
+  "sites": [
+    {
+      "name": "bushing-0-0",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.5254114607034697,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.837647753491128,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.7820845508232406,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.390889055337334,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.9168319235270896,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.8725658555531126,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.025165570762591,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.4387846289263604,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7426747427355597,
+      "export_interpolated_deg": 0.8197132194028914,
+      "depth_deg": 0.7426747427396014
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6887657690906434,
+      "export_interpolated_deg": 2.3834815308550446,
+      "depth_deg": 0.6850704671111629
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.609757002287213,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.300574373410982,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.3556000901824308,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.330420794305816,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.3060310852292414,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-0",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.9491833336517213,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6384803002712708,
+      "export_interpolated_deg": 2.551705647117767,
+      "depth_deg": 0.6384803002747991
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.684027386271301,
+      "export_interpolated_deg": 1.49327304376187,
+      "depth_deg": 0.6946403120588033
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6160362589058969,
+      "export_interpolated_deg": 3.4863536063928637,
+      "depth_deg": 0.6160362589038311
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.320751957737206,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.5392595620283998,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6714218458823696,
+      "export_interpolated_deg": 1.8100830813258517,
+      "depth_deg": 0.6714218458862562
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.8377523355757112,
+      "export_interpolated_deg": 2.573557240072127,
+      "depth_deg": 0.837752335579806
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.8404143943561613,
+      "export_interpolated_deg": 2.5216576000596045,
+      "depth_deg": 0.8404143943548801
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.4741015269304227,
+      "export_interpolated_deg": 2.792671000702166,
+      "depth_deg": 1.474101526931464
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.4042285564769545,
+      "export_interpolated_deg": 1.4672574947491808,
+      "depth_deg": 3.404228556481549
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.961489980278681,
+      "export_interpolated_deg": 2.412653716796695,
+      "depth_deg": 1.308428876598958
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7808562416153814,
+      "export_interpolated_deg": 2.119636655295438,
+      "depth_deg": 0.7808562416183212
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.8666408410810995,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.8800730747939274,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 4.364461268808628,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-1",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 0.7731109509603193,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.345894784150827,
+      "export_interpolated_deg": 0.8764677471589235,
+      "depth_deg": 4.345894784145253
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.269529837172489,
+      "export_interpolated_deg": 3.27515992053172,
+      "depth_deg": 2.2695298371664543
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.2842557349251422,
+      "export_interpolated_deg": 2.19715452201041,
+      "depth_deg": 1.3029179534283841
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.4370226934774615,
+      "export_interpolated_deg": 1.2993906935438335,
+      "depth_deg": 1.4370226934740546
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.4552287699090016,
+      "export_interpolated_deg": 4.608827129823713,
+      "depth_deg": 1.634569440421348
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.430407262044513,
+      "export_interpolated_deg": 2.83362998391776,
+      "depth_deg": 6.430407262039245
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.9610507416928185,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7740038868545978,
+      "export_interpolated_deg": 2.115974736872081,
+      "depth_deg": 0.7740038868570226
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.9494535710323151,
+      "export_interpolated_deg": 2.5209466972077714,
+      "depth_deg": 0.9474388379440097
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7012343378537634,
+      "export_interpolated_deg": 3.1290583600454402,
+      "depth_deg": 0.7012343378512278
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6025170189439805,
+      "export_interpolated_deg": 2.564260358959404,
+      "depth_deg": 0.602517018944992
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.5140269435640559,
+      "export_interpolated_deg": 3.079002183471143,
+      "depth_deg": 0.9517692262270264
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 36.78046534259671,
+      "export_interpolated_deg": 5.477994471895356,
+      "depth_deg": 24.09185674761021
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.21761520992732,
+      "export_interpolated_deg": 2.189013542774422,
+      "depth_deg": 12.21761520992635
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.670779918572514,
+      "export_interpolated_deg": 1.3616677733177007,
+      "depth_deg": 0.6707799185738277
+    },
+    {
+      "name": "bushing-0-2",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.513643132597104,
+      "export_interpolated_deg": 4.463562593582169,
+      "depth_deg": 3.5136431325939945
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.7846907187097183,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.4161262274060014,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.5489024425910407,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.8778090976176016,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.7448988656811704,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.437366361939791,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6513858203647832,
+      "export_interpolated_deg": 2.489900341209781,
+      "depth_deg": 0.6513858203670453
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.179298485095075,
+      "export_interpolated_deg": 3.3674826009978998,
+      "depth_deg": 1.0720215594129088
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7689101735094149,
+      "export_interpolated_deg": 1.734318557636605,
+      "depth_deg": 0.636185796388918
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.370830673982972,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.5532737820870928,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.555449072947319,
+      "export_interpolated_deg": 3.2135805521569734,
+      "depth_deg": 7.555449072945914
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 0.12934593991872306,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.657915480819622,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.3955715656577685,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-3",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.091706469757673,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.8400559303260511,
+      "export_interpolated_deg": 3.1304374708479856,
+      "depth_deg": 0.8037489418150776
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7010247438346348,
+      "export_interpolated_deg": 1.7990850487814924,
+      "depth_deg": 0.7010247438322864
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6255698882433592,
+      "export_interpolated_deg": 2.126100133601549,
+      "depth_deg": 0.6255698882439001
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.897140690757422,
+      "export_interpolated_deg": 2.2854901938009706,
+      "depth_deg": 0.8971406907593814
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.293236579252303,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7601335073619173,
+      "export_interpolated_deg": 3.0306381721027273,
+      "depth_deg": 0.7601335073638287
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.5032205068593605,
+      "export_interpolated_deg": 2.391274665422963,
+      "depth_deg": 0.36445444604254634
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.397427692739994,
+      "export_interpolated_deg": 2.9646273869414896,
+      "depth_deg": 1.2163378205175386
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.4112601880301434,
+      "depth_deg": 0.6248800689559019
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6021999649191344,
+      "export_interpolated_deg": 3.052130722383335,
+      "depth_deg": 0.6021999649166361
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.046447978934211,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6786962104437967,
+      "export_interpolated_deg": 1.7158860686706734,
+      "depth_deg": 0.6786962104486614
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.1650318327976312,
+      "export_interpolated_deg": 3.0963943776953635,
+      "depth_deg": 1.1448040739978846
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7850932326435914,
+      "export_interpolated_deg": 2.1948324946102704,
+      "depth_deg": 0.7850254334718155
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.9323038306116287,
+      "export_interpolated_deg": 1.9173177615653578,
+      "depth_deg": 0.9323038306084085
+    },
+    {
+      "name": "bushing-0-4",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.9750659718563763,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.710955907268242,
+      "export_interpolated_deg": 1.7297909341073618,
+      "depth_deg": 1.7109559072667642
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.998174322696246,
+      "export_interpolated_deg": 3.286869454473348,
+      "depth_deg": 1.2022398286960172
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.8826871711943147,
+      "export_interpolated_deg": 2.6876912522692202,
+      "depth_deg": 1.882687171194205
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.4311471415255508,
+      "export_interpolated_deg": 2.8583227380036216,
+      "depth_deg": 1.4311471415223784
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.7683754034504546,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.449046398730943,
+      "export_interpolated_deg": 3.626259483299686,
+      "depth_deg": 7.821175235429998
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.033238574235019,
+      "export_interpolated_deg": 3.147116416991736,
+      "depth_deg": 2.3891210803053844
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.8793781282686608,
+      "export_interpolated_deg": 3.6137519359463135,
+      "depth_deg": 0.8793781282672436
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.6213849225943562,
+      "export_interpolated_deg": 3.377118391994223,
+      "depth_deg": 1.6213849226001447
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6284843377956046,
+      "export_interpolated_deg": 2.383282255502196,
+      "depth_deg": 0.5390309959425724
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.0888410138164013,
+      "export_interpolated_deg": 3.705386796847442,
+      "depth_deg": 1.0888410138116247
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.8480996153107805,
+      "export_interpolated_deg": 1.4092715194987477,
+      "depth_deg": 3.608350173807117
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6637061232965444,
+      "export_interpolated_deg": 2.8719763468938426,
+      "depth_deg": 8.46996697642749
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.405734117179213,
+      "export_interpolated_deg": 2.5174566583725495,
+      "depth_deg": 1.4057341171845088
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7927400493477369,
+      "export_interpolated_deg": 3.727481973609107,
+      "depth_deg": 0.7927400493481626
+    },
+    {
+      "name": "bushing-0-5",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.8645751821568475,
+      "export_interpolated_deg": 1.032605044363241,
+      "depth_deg": 1.8645751821523264
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.580236229666547,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.4614015382573566,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.246707276421655,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.5781878574880035,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6630321627205278,
+      "export_interpolated_deg": 2.7008101902479194,
+      "depth_deg": 0.6630321627217524
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7346559764297389,
+      "export_interpolated_deg": 2.1897265725565718,
+      "depth_deg": 0.7346559764325575
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6386737012272676,
+      "export_interpolated_deg": 2.978522086664062,
+      "depth_deg": 0.6386737012275778
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.1172766193635366,
+      "export_interpolated_deg": 2.304332327570812,
+      "depth_deg": 0.7948568465006038
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.163612151912725,
+      "export_interpolated_deg": 2.1090597087641365,
+      "depth_deg": 1.1636121519107643
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.2256480777124765,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.240174034677011,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.35194213280964,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.6348760642114484,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.3993016701351424,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.994667133345888,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-6",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.9383595725741847,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.427754284810093,
+      "export_interpolated_deg": 2.540292170070591,
+      "depth_deg": 1.4277542848102234
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.5915551985797948,
+      "export_interpolated_deg": 2.9789915153879907,
+      "depth_deg": 0.5915551985815327
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7614005723261581,
+      "export_interpolated_deg": 3.1402839557399242,
+      "depth_deg": 0.3701957005513182
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.323943517459796,
+      "export_interpolated_deg": 3.3760479060025217,
+      "depth_deg": 0.7065464879669096
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.1412611879342127,
+      "export_interpolated_deg": 3.8335352996519827,
+      "depth_deg": 2.141261187933529
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.3105690609357497,
+      "export_interpolated_deg": 1.8170814511693811,
+      "depth_deg": 1.3105690609357405
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.979358290397666,
+      "export_interpolated_deg": 2.802309365287284,
+      "depth_deg": 1.9793582903950369
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.2558930412430145,
+      "export_interpolated_deg": 1.9426512734225017,
+      "depth_deg": 1.2558930412431033
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.8475199570856519,
+      "export_interpolated_deg": 1.1725540194125912,
+      "depth_deg": 1.0226039733824424
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.1395813911564836,
+      "export_interpolated_deg": 3.9954006630007797,
+      "depth_deg": 1.1524128249875956
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.090346889252848,
+      "export_interpolated_deg": 2.8666119865214488,
+      "depth_deg": 2.09034688925172
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 16.383011925092696,
+      "export_interpolated_deg": 2.063267967776842,
+      "depth_deg": 15.174557846627298
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.198281452535412,
+      "depth_deg": 0.36400023310116725
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6685722342124372,
+      "export_interpolated_deg": 3.8903695599282555,
+      "depth_deg": 0.7784295250297776
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.789146208255042,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-7",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.0136064220491954,
+      "export_interpolated_deg": 2.156392593437494,
+      "depth_deg": 1.0136064220451324
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.730520765465202,
+      "export_interpolated_deg": 2.887545522865671,
+      "depth_deg": 2.7305207654622574
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.415380998506354,
+      "export_interpolated_deg": 4.533918605017659,
+      "depth_deg": 5.415380998504035
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.295656894083968,
+      "export_interpolated_deg": 4.0660988941877125,
+      "depth_deg": 5.052444622514262
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.652709542468148,
+      "depth_deg": 0.41173470310798105
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 15.755490762565172,
+      "export_interpolated_deg": 14.15100792113447,
+      "depth_deg": 17.280995672872375
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.2607631529690275,
+      "depth_deg": 0.4239399861924594
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.6422178345820755,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6668242206758946,
+      "export_interpolated_deg": 1.4654799898353175,
+      "depth_deg": 0.6571324082866563
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.9611429207608968,
+      "export_interpolated_deg": 2.890139343146741,
+      "depth_deg": 1.9611429207633693
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.04613025218311,
+      "export_interpolated_deg": 3.060440614947656,
+      "depth_deg": 2.046130252181209
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.1238262200138764,
+      "export_interpolated_deg": 2.332510440469735,
+      "depth_deg": 1.1238262200120581
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.706789144157139,
+      "export_interpolated_deg": 2.998821706611823,
+      "depth_deg": 0.7067891441609573
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.265118018316532,
+      "export_interpolated_deg": 1.305852755527188,
+      "depth_deg": 11.735880906927772
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.235577921360024,
+      "export_interpolated_deg": 4.682630445321933,
+      "depth_deg": 9.235577921360417
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.670196458479125,
+      "export_interpolated_deg": 1.2062035811030198,
+      "depth_deg": 0.6701964584798731
+    },
+    {
+      "name": "bushing-0-8",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.7323858804468335,
+      "export_interpolated_deg": 3.1416091389276892,
+      "depth_deg": 2.7323858804459653
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 17.72990725505179,
+      "export_interpolated_deg": 3.3046615463257294,
+      "depth_deg": 8.297636672599157
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.042518704263933,
+      "export_interpolated_deg": 2.2118031815564785,
+      "depth_deg": 2.476062208084172
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.5330393502726842,
+      "export_interpolated_deg": 3.718579469631588,
+      "depth_deg": 2.5452928368083994
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.622451225326354,
+      "export_interpolated_deg": 4.0603207025467976,
+      "depth_deg": 2.622451225330205
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.646116959936957,
+      "export_interpolated_deg": 3.6804002751866753,
+      "depth_deg": 1.6699540135712985
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.0986091488130554,
+      "export_interpolated_deg": 4.114445105045922,
+      "depth_deg": 2.0986091488109855
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.7223720904755098,
+      "export_interpolated_deg": 1.5281665481174218,
+      "depth_deg": 1.7223720904725255
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.238270085381865,
+      "export_interpolated_deg": 3.2872140672881827,
+      "depth_deg": 10.505128522962574
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 10.809082135880143,
+      "export_interpolated_deg": 5.140035243489733,
+      "depth_deg": 2.3350929881988005
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7441007753103902,
+      "export_interpolated_deg": 3.6332604922455776,
+      "depth_deg": 0.7441007753107749
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.331874102066267,
+      "export_interpolated_deg": 1.3756077766898274,
+      "depth_deg": 5.331874102065094
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 10.012397780407776,
+      "export_interpolated_deg": 5.366370345335848,
+      "depth_deg": 10.012397780406637
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.2916042204571077,
+      "export_interpolated_deg": 1.42550117967212,
+      "depth_deg": 2.043256518226344
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.967707409137179,
+      "export_interpolated_deg": 2.4027989153182014,
+      "depth_deg": 7.038433814117075
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 13.506744471991457,
+      "export_interpolated_deg": 2.362672852201195,
+      "depth_deg": 7.548591667593089
+    },
+    {
+      "name": "bushing-1-0",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.621218314397516,
+      "export_interpolated_deg": 2.7621870479501784,
+      "depth_deg": 1.2296000661767754
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.525654711830885,
+      "export_interpolated_deg": 4.330015711342281,
+      "depth_deg": 3.4839323334452486
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 15.810171355180627,
+      "export_interpolated_deg": 4.9270057106554095,
+      "depth_deg": 15.810171355175786
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.287976364605577,
+      "export_interpolated_deg": 3.1734060136024618,
+      "depth_deg": 3.6522854192892535
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6864014572789867,
+      "export_interpolated_deg": 3.903636133318373,
+      "depth_deg": 0.6864014572813883
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6667279329641423,
+      "export_interpolated_deg": 3.964268580388597,
+      "depth_deg": 0.6667279329661189
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6931549756098422,
+      "export_interpolated_deg": 1.989763691991424,
+      "depth_deg": 0.6931549756116524
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.5134544569840966,
+      "export_interpolated_deg": 2.9657125684140233,
+      "depth_deg": 1.1910958255668502
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.583158293402371,
+      "export_interpolated_deg": 2.6073733513939206,
+      "depth_deg": 4.5831582934040345
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.4463514344723505,
+      "export_interpolated_deg": 2.4902925385381276,
+      "depth_deg": 1.8491488293990483
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.076231921389529,
+      "export_interpolated_deg": 4.452104985462939,
+      "depth_deg": 4.076231921392647
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.775424558909862,
+      "export_interpolated_deg": 2.707977730959457,
+      "depth_deg": 5.775424558905565
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.0167333360566766,
+      "export_interpolated_deg": 2.3302430383004653,
+      "depth_deg": 2.0253838766548404
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 17.51614440638747,
+      "export_interpolated_deg": 4.28059610377475,
+      "depth_deg": 8.065804556470423
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.483886597342687,
+      "export_interpolated_deg": 2.107986211852201,
+      "depth_deg": 12.30249749160632
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.76587762346274,
+      "export_interpolated_deg": 4.0156141248267545,
+      "depth_deg": 2.349931917450737
+    },
+    {
+      "name": "bushing-1-1",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 23.67342283292691,
+      "export_interpolated_deg": 2.758634400394274,
+      "depth_deg": 9.137868649374113
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.942264574731105,
+      "export_interpolated_deg": 5.048548701437699,
+      "depth_deg": 12.617397247817506
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.260538308619635,
+      "export_interpolated_deg": 2.5430868242089697,
+      "depth_deg": 4.260538308620035
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.4507391484165857,
+      "export_interpolated_deg": 0.6971679479052272,
+      "depth_deg": 2.139813846678686
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 13.97709009010721,
+      "export_interpolated_deg": 3.6369039358821316,
+      "depth_deg": 13.9770900901056
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.9553220476092195,
+      "export_interpolated_deg": 4.800385343931664,
+      "depth_deg": 5.36403881619983
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.7553088480527395,
+      "export_interpolated_deg": 3.5374524186678378,
+      "depth_deg": 5.376800959750234
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.066904503499547,
+      "export_interpolated_deg": 5.418988233416857,
+      "depth_deg": 4.256923966169616
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.7429035525848149,
+      "export_interpolated_deg": 4.711386601996734,
+      "depth_deg": 2.8696204394862694
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 27.10276649543345,
+      "export_interpolated_deg": 3.4422264253023322,
+      "depth_deg": 10.937862483771417
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.3220325446527073,
+      "export_interpolated_deg": 1.650006788571961,
+      "depth_deg": 1.3220325446553314
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.3649691907917734,
+      "export_interpolated_deg": 3.0171194257846885,
+      "depth_deg": 3.412786608300336
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.442183433860061,
+      "export_interpolated_deg": 2.8415676048524134,
+      "depth_deg": 5.442183433854913
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 18.48654235278331,
+      "export_interpolated_deg": 2.474421197454012,
+      "depth_deg": 15.075365075323884
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.6662505070005507,
+      "export_interpolated_deg": 1.5040260181757212,
+      "depth_deg": 3.666250507007389
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.389154245186635,
+      "export_interpolated_deg": 1.6884987857598874,
+      "depth_deg": 1.315682367293968
+    },
+    {
+      "name": "bushing-1-2",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.2536022897859604,
+      "export_interpolated_deg": 5.007900065573151,
+      "depth_deg": 2.2536022897877004
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.161409075176666,
+      "export_interpolated_deg": 4.272826035996838,
+      "depth_deg": 12.107408381614704
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.296035008165087,
+      "export_interpolated_deg": 5.5652521784830915,
+      "depth_deg": 4.971965046319318
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.488384009231844,
+      "export_interpolated_deg": 3.080666731996276,
+      "depth_deg": 6.73734720261975
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.4515771254926695,
+      "export_interpolated_deg": 2.9375337184454295,
+      "depth_deg": 1.8185073521090889
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6868293044871502,
+      "export_interpolated_deg": 3.9241790697347447,
+      "depth_deg": 0.6868293044864112
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.332519313361961,
+      "export_interpolated_deg": 1.9146832037240888,
+      "depth_deg": 1.3325193133730457
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.8124127060597854,
+      "export_interpolated_deg": 5.304645914438839,
+      "depth_deg": 4.127411170957299
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.77039356004663,
+      "export_interpolated_deg": 3.2686240920101346,
+      "depth_deg": 7.682748383922592
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 14.040240668631576,
+      "export_interpolated_deg": 5.642207158165522,
+      "depth_deg": 5.000158803123002
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.617790974349353,
+      "export_interpolated_deg": 1.9791179866440622,
+      "depth_deg": 3.6177909743535306
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.5969668540993531,
+      "export_interpolated_deg": 3.5898786577317416,
+      "depth_deg": 1.5969668540952733
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 10.261249418519512,
+      "export_interpolated_deg": 1.2160356511438928,
+      "depth_deg": 9.988617728164567
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.9922910913344904,
+      "depth_deg": 0.36052721059030735
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.805395188583567,
+      "export_interpolated_deg": 0.493574098690392,
+      "depth_deg": 2.826646765191116
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.1365304066167443,
+      "export_interpolated_deg": 3.2303590929939534,
+      "depth_deg": 2.1365304066118878
+    },
+    {
+      "name": "bushing-1-3",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7226061453219699,
+      "export_interpolated_deg": 2.9596081971998447,
+      "depth_deg": 0.6217855532373581
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.9520305807713307,
+      "export_interpolated_deg": 1.0248135886017076,
+      "depth_deg": 4.865045999379238
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.345153962334367,
+      "export_interpolated_deg": 1.6072085582110172,
+      "depth_deg": 8.27210649271227
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.24857566128262,
+      "export_interpolated_deg": 40.462770960865896,
+      "depth_deg": 10.079868465935101
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.3558831544031937,
+      "export_interpolated_deg": 3.591058919518292,
+      "depth_deg": 3.298818014065691
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.3129358382498126,
+      "export_interpolated_deg": 2.914807918182621,
+      "depth_deg": 0.9589324571234353
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.812305051915306,
+      "export_interpolated_deg": 0.8872840332930733,
+      "depth_deg": 3.120821543635033
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.029127022468639,
+      "export_interpolated_deg": 1.5742100476545455,
+      "depth_deg": 4.3337676777331415
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.370557220550235,
+      "export_interpolated_deg": 4.131660652014276,
+      "depth_deg": 3.7940958221199272
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.270539970185477,
+      "export_interpolated_deg": 1.1222126143341347,
+      "depth_deg": 2.0848504798095795
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 18.258186598446056,
+      "export_interpolated_deg": 1.9267912016823954,
+      "depth_deg": 18.258186598448635
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.3007962022645696,
+      "export_interpolated_deg": 1.9551450518762366,
+      "depth_deg": 1.2592415104074968
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.148545822246109,
+      "export_interpolated_deg": 3.3533601190918505,
+      "depth_deg": 4.1485458222493055
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.4136843606518417,
+      "export_interpolated_deg": 3.8288902228833495,
+      "depth_deg": 2.413684360652903
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.98538814618407,
+      "export_interpolated_deg": 2.9573162697425466,
+      "depth_deg": 4.486510603274666
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 11.069133527348303,
+      "export_interpolated_deg": 4.004435342586827,
+      "depth_deg": 10.118344594848702
+    },
+    {
+      "name": "bushing-1-4",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 15.853653111400744,
+      "export_interpolated_deg": 5.3772100168954235,
+      "depth_deg": 6.455612920714775
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.1707433603864885,
+      "export_interpolated_deg": 2.1160644762945666,
+      "depth_deg": 4.170743360389423
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.6763783081997548,
+      "export_interpolated_deg": 4.317797690196596,
+      "depth_deg": 5.835170313464587
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 11.486192119399345,
+      "export_interpolated_deg": 3.323279126278533,
+      "depth_deg": 11.486192119401442
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 10.697566136827135,
+      "export_interpolated_deg": 1.494630321601557,
+      "depth_deg": 5.203357589648945
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.81234338178233,
+      "export_interpolated_deg": 3.3749616263824542,
+      "depth_deg": 4.81234338177825
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.000434676291327,
+      "export_interpolated_deg": 3.644359176893407,
+      "depth_deg": 4.000434676288665
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.5230864694901758,
+      "export_interpolated_deg": 2.084760180976734,
+      "depth_deg": 1.523086469491133
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.55495345610034,
+      "export_interpolated_deg": 0.33636218760603975,
+      "depth_deg": 3.5549534560972487
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6824773417051648,
+      "export_interpolated_deg": 2.0530597735887417,
+      "depth_deg": 0.6824773417065474
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.090801843641804,
+      "export_interpolated_deg": 2.7764678958828632,
+      "depth_deg": 2.0908018436452
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.886604225996541,
+      "export_interpolated_deg": 2.3100912419156128,
+      "depth_deg": 7.8866042259989415
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.10781547410176,
+      "export_interpolated_deg": 4.333748488662944,
+      "depth_deg": 3.0112050547961413
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.843743428650913,
+      "depth_deg": 0.0249036436791525
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.371214650870113,
+      "export_interpolated_deg": 4.473297660601656,
+      "depth_deg": 3.0472972295511394
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 13.820088164207679,
+      "export_interpolated_deg": 1.6729912261026347,
+      "depth_deg": 13.820088164209091
+    },
+    {
+      "name": "bushing-1-5",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.8163444783924838,
+      "export_interpolated_deg": 2.1860969898948284,
+      "depth_deg": 0.81634447839988
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.0252312939712214,
+      "export_interpolated_deg": 1.67713029093508,
+      "depth_deg": 2.025231293969096
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 13.360684514687854,
+      "export_interpolated_deg": 2.3681825599297768,
+      "depth_deg": 13.36068451468739
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 15.698991561208322,
+      "export_interpolated_deg": 7.72928436314223,
+      "depth_deg": 9.456953001039333
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.6919456437407576,
+      "export_interpolated_deg": 1.1489765769265248,
+      "depth_deg": 1.6919456437421867
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.137096656262771,
+      "export_interpolated_deg": 0.8202884128330303,
+      "depth_deg": 3.571686049329755
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.9207706258576662,
+      "export_interpolated_deg": 4.049431155093321,
+      "depth_deg": 1.8957232905001686
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.481080090135543,
+      "export_interpolated_deg": 2.0040585586816713,
+      "depth_deg": 4.481080090135764
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.0235541746594046,
+      "export_interpolated_deg": 2.1483375655371715,
+      "depth_deg": 2.0235541746638885
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.378635146757837,
+      "export_interpolated_deg": 1.2667457229710308,
+      "depth_deg": 3.6718148739147667
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.534000453686636,
+      "export_interpolated_deg": 3.6776609973248586,
+      "depth_deg": 5.3968825812117585
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.623458514207174,
+      "export_interpolated_deg": 1.426756590939866,
+      "depth_deg": 6.898211963141707
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.111642389082106,
+      "export_interpolated_deg": 1.2123150233027573,
+      "depth_deg": 2.716321147187709
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.427795665143616,
+      "export_interpolated_deg": 2.398321617751162,
+      "depth_deg": 0.9647117305720635
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.634920839175585,
+      "export_interpolated_deg": 1.1473259392058777,
+      "depth_deg": 8.916530019933818
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.0354192609792021,
+      "export_interpolated_deg": 2.160518792732071,
+      "depth_deg": 1.105871758468431
+    },
+    {
+      "name": "bushing-1-6",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.9923300219841655,
+      "export_interpolated_deg": 4.167993106542,
+      "depth_deg": 3.411739065255958
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.332809650787773,
+      "export_interpolated_deg": 3.2755258254684794,
+      "depth_deg": 7.265523151505734
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.812820387049242,
+      "export_interpolated_deg": 3.633845351506712,
+      "depth_deg": 7.812820387046979
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.3057024716270058,
+      "export_interpolated_deg": 1.8261093515604485,
+      "depth_deg": 4.074935817868634
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.779907356173423,
+      "export_interpolated_deg": 3.415789385137752,
+      "depth_deg": 3.7799073561702756
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 18.3822259896346,
+      "export_interpolated_deg": 2.7841121659731316,
+      "depth_deg": 6.180803514240121
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.9108781913745694,
+      "export_interpolated_deg": 3.375407452215162,
+      "depth_deg": 2.9108781913740667
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.2021999130563352,
+      "export_interpolated_deg": 2.7502133196854883,
+      "depth_deg": 1.2021999130576428
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.36887561011785,
+      "export_interpolated_deg": 3.669626141401679,
+      "depth_deg": 4.36887561010926
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.880580616868706,
+      "export_interpolated_deg": 0.3621076976511271,
+      "depth_deg": 6.8805806168682375
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.953227582298169,
+      "export_interpolated_deg": 6.288756423907998,
+      "depth_deg": 12.824376477454422
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.60003807776176,
+      "export_interpolated_deg": 2.9533394361514826,
+      "depth_deg": 11.322747169876836
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.54755776324906,
+      "export_interpolated_deg": 3.089273218249101,
+      "depth_deg": 2.4145354514553423
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.6404866717332114,
+      "export_interpolated_deg": 2.1410551389243366,
+      "depth_deg": 3.640486671731776
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.762987024746745,
+      "export_interpolated_deg": 2.8970166184746646,
+      "depth_deg": 3.865490155716757
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.4615996571627887,
+      "export_interpolated_deg": 4.227055616319443,
+      "depth_deg": 2.4615996571562206
+    },
+    {
+      "name": "bushing-1-7",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.2940275044385343,
+      "export_interpolated_deg": 5.460559538775592,
+      "depth_deg": 3.2940275044387692
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.382405412548712,
+      "export_interpolated_deg": 1.0938690585567594,
+      "depth_deg": 4.479577737200668
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.603603670617733,
+      "export_interpolated_deg": 3.3572449146597667,
+      "depth_deg": 6.603603670614501
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.584057765355201,
+      "export_interpolated_deg": 3.3920872165938447,
+      "depth_deg": 6.5840577653576675
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.839709959061878,
+      "export_interpolated_deg": 2.295492647709321,
+      "depth_deg": 6.128836482430581
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.8894598343510425,
+      "export_interpolated_deg": 4.6411588069053655,
+      "depth_deg": 2.8894598343491937
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.053748170235055,
+      "export_interpolated_deg": 2.301562346355142,
+      "depth_deg": 7.883208331103745
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 10.763482703931025,
+      "export_interpolated_deg": 2.8628068414453183,
+      "depth_deg": 9.311680983973767
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 11.50017115447622,
+      "export_interpolated_deg": 3.150037532952347,
+      "depth_deg": 7.854333432100236
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.286320181122942,
+      "export_interpolated_deg": 3.4968151394570324,
+      "depth_deg": 7.286320181126476
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.044680165582493,
+      "export_interpolated_deg": 2.812120551711095,
+      "depth_deg": 1.5073316791682718
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 16.27759755142035,
+      "export_interpolated_deg": 4.703601104181356,
+      "depth_deg": 16.00717670784267
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 10.317951151539207,
+      "export_interpolated_deg": 3.1099542077307643,
+      "depth_deg": 10.317951151539164
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 20.148585177433553,
+      "export_interpolated_deg": 0.708774568546194,
+      "depth_deg": 14.92703152255297
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.3920554884741168,
+      "export_interpolated_deg": 3.2652173369219852,
+      "depth_deg": 3.3920554884741825
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.359980180765865,
+      "export_interpolated_deg": 1.2920364560415423,
+      "depth_deg": 6.46216808063198
+    },
+    {
+      "name": "bushing-1-8",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.3614164278422916,
+      "export_interpolated_deg": 1.0143775455178894,
+      "depth_deg": 6.0528563742836745
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.7597412640022516,
+      "export_interpolated_deg": 1.593243451665538,
+      "depth_deg": 2.88386509047988
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.1838084856848785,
+      "export_interpolated_deg": 2.974475619180164,
+      "depth_deg": 8.910508030380676
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.910306331009037,
+      "export_interpolated_deg": 3.5676226606673143,
+      "depth_deg": 8.799624667793095
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.522259590017399,
+      "export_interpolated_deg": 2.949923896219623,
+      "depth_deg": 1.1152124989787988
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.262423792530931,
+      "export_interpolated_deg": 3.4360936854402206,
+      "depth_deg": 2.2624237925326844
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 24.686772157308035,
+      "export_interpolated_deg": 6.483666221066137,
+      "depth_deg": 15.965794462887851
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6664871558575712,
+      "export_interpolated_deg": 4.835144767504508,
+      "depth_deg": 1.331332655099471
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.173736935641908,
+      "export_interpolated_deg": 3.6937713192005877,
+      "depth_deg": 6.1737369356388285
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.986548359183064,
+      "export_interpolated_deg": 5.216332503351131,
+      "depth_deg": 3.9865483591747837
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.30948076477143,
+      "export_interpolated_deg": 4.912426031487039,
+      "depth_deg": 2.3094807647802376
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.3609111113550743,
+      "export_interpolated_deg": 2.091319474760567,
+      "depth_deg": 3.7844314639209493
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 11.696031880169844,
+      "export_interpolated_deg": 3.1516134569719525,
+      "depth_deg": 11.696031880168485
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.275898404091346,
+      "export_interpolated_deg": 2.396177975301996,
+      "depth_deg": 7.199262870560599
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.49452110911987,
+      "export_interpolated_deg": 4.198141745046279,
+      "depth_deg": 2.1578256879843374
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.121998570120355,
+      "export_interpolated_deg": 3.4986124979767492,
+      "depth_deg": 4.1219985701185635
+    },
+    {
+      "name": "bushing-2-0",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.3437133749805312,
+      "export_interpolated_deg": 2.164211348541029,
+      "depth_deg": 2.1217661515319923
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.918519003901858,
+      "export_interpolated_deg": 2.7435200457818643,
+      "depth_deg": 6.7270084756185895
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.629006430755332,
+      "export_interpolated_deg": 2.2309141753190285,
+      "depth_deg": 2.5312658608363727
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.2887357338321601,
+      "export_interpolated_deg": 2.3503806441314037,
+      "depth_deg": 1.2887357338325391
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.4340752625781352,
+      "export_interpolated_deg": 5.03032669565664,
+      "depth_deg": 2.434075262573813
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.212347010897907,
+      "export_interpolated_deg": 4.743002836381563,
+      "depth_deg": 3.450913368053838
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 33.39433214077795,
+      "export_interpolated_deg": 7.595320236992335,
+      "depth_deg": 14.353549167302852
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.887599223710334,
+      "export_interpolated_deg": 3.096426329275824,
+      "depth_deg": 2.052663457888205
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.79065268091767,
+      "export_interpolated_deg": 4.632856710083818,
+      "depth_deg": 11.984253237600829
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.340952017727255,
+      "export_interpolated_deg": 5.818847429057134,
+      "depth_deg": 4.360132571223992
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.326140542556162,
+      "export_interpolated_deg": 4.32125776373485,
+      "depth_deg": 3.2312025544273153
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 8.411004978666236,
+      "depth_deg": 12.680844581512021
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.7918756958486823,
+      "export_interpolated_deg": 2.434253317084301,
+      "depth_deg": 3.79187569584643
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.253638727467169,
+      "export_interpolated_deg": 2.7339706877007095,
+      "depth_deg": 3.1236476322570357
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.76821767426204,
+      "export_interpolated_deg": 5.253019175300099,
+      "depth_deg": 8.845681536450028
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.104964298922987,
+      "export_interpolated_deg": 3.7140138141857784,
+      "depth_deg": 3.1049642989227126
+    },
+    {
+      "name": "bushing-2-1",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 5.456569385485713,
+      "depth_deg": 3.1636085269556267
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.130938470249998,
+      "depth_deg": 2.09367789374058
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.907194220850751,
+      "export_interpolated_deg": 0.33744145153506544,
+      "depth_deg": 4.89142621668709
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.68529215024335,
+      "export_interpolated_deg": 2.7984565631143266,
+      "depth_deg": 7.071186943193993
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 18.46796333090011,
+      "export_interpolated_deg": 9.493011383724012,
+      "depth_deg": 11.41329788082216
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 14.21777251436472,
+      "export_interpolated_deg": 3.7795620975524953,
+      "depth_deg": 10.627086992428595
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.2713867839535524,
+      "export_interpolated_deg": 1.6584928728670982,
+      "depth_deg": 3.2713867839545148
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.629215737881964,
+      "export_interpolated_deg": 0.5000109472827413,
+      "depth_deg": 2.5245280627570588
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 14.313910757033325,
+      "export_interpolated_deg": 3.8125834133358047,
+      "depth_deg": 8.61579946074478
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.8569565642070747,
+      "export_interpolated_deg": 1.7038876870212405,
+      "depth_deg": 2.8569565642050145
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6483337230465249,
+      "export_interpolated_deg": 2.258781258540335,
+      "depth_deg": 0.5445097428528164
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.684273295134807,
+      "export_interpolated_deg": 7.8800630869606545,
+      "depth_deg": 9.68427329513697
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.5679108298430946,
+      "export_interpolated_deg": 2.1797530515039787,
+      "depth_deg": 1.3528715371458608
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.6093525241753066,
+      "export_interpolated_deg": 1.9551888764749685,
+      "depth_deg": 1.6093525241824995
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 11.85284996953595,
+      "export_interpolated_deg": 2.5820434011067057,
+      "depth_deg": 9.84603401978916
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 18.687338357967732,
+      "export_interpolated_deg": 4.390123329426978,
+      "depth_deg": 11.775772937051853
+    },
+    {
+      "name": "bushing-2-2",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.4460689277401106,
+      "export_interpolated_deg": 0.9584327954683137,
+      "depth_deg": 1.6130471174243215
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 15.408601334767967,
+      "export_interpolated_deg": 25.889901273234525,
+      "depth_deg": 13.27695030608738
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.4768926607277466,
+      "export_interpolated_deg": 1.8168745394865429,
+      "depth_deg": 3.0096071753745908
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 14.831056306027481,
+      "export_interpolated_deg": 3.141273805312562,
+      "depth_deg": 10.44613590962045
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 30.79254186648906,
+      "export_interpolated_deg": 8.554107999298191,
+      "depth_deg": 12.838330006117477
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.8528819821069615,
+      "export_interpolated_deg": 3.80990396458245,
+      "depth_deg": 4.268943043137726
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 10.311263753137593,
+      "export_interpolated_deg": 2.1164905457818755,
+      "depth_deg": 10.311263753130607
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 16.512186765166796,
+      "export_interpolated_deg": 5.417590925529944,
+      "depth_deg": 2.023733794569773
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.339847138661724,
+      "export_interpolated_deg": 4.08801802636817,
+      "depth_deg": 2.7901987535727795
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.3906660696834818,
+      "export_interpolated_deg": 1.4323288282508178,
+      "depth_deg": 1.3906660696806674
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.917441547790068,
+      "export_interpolated_deg": 1.145292955228991,
+      "depth_deg": 3.9174415477836697
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.8095786769791874,
+      "export_interpolated_deg": 4.016422013805678,
+      "depth_deg": 0.8095786769788278
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.8881992364399298,
+      "export_interpolated_deg": 1.105461001691166,
+      "depth_deg": 3.9084239228888036
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 20.704712086163774,
+      "export_interpolated_deg": 2.3257693816186444,
+      "depth_deg": 1.4680709008754511
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 4.469550082487555,
+      "depth_deg": 0.4967097692998021
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 14.015047020780255,
+      "export_interpolated_deg": 1.908136352484278,
+      "depth_deg": 6.7715446658293255
+    },
+    {
+      "name": "bushing-2-3",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.837364841279565,
+      "export_interpolated_deg": 2.1441957169234223,
+      "depth_deg": 8.893318721915199
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.6638195248900685,
+      "export_interpolated_deg": 2.6025650700871408,
+      "depth_deg": 2.6638195248922285
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.5939912750116734,
+      "export_interpolated_deg": 1.721267722116615,
+      "depth_deg": 2.5939912750118936
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.940613569835872,
+      "export_interpolated_deg": 1.9715481397725874,
+      "depth_deg": 12.94061356983343
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 6.786223244014483,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.322548867438563,
+      "export_interpolated_deg": 4.270402911201497,
+      "depth_deg": 6.359780120253964
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.186276550912316,
+      "export_interpolated_deg": 0.8678844360006219,
+      "depth_deg": 3.926098342491316
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.560010818085851,
+      "export_interpolated_deg": 5.054006479776139,
+      "depth_deg": 11.60692809915956
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.3854175209437933,
+      "export_interpolated_deg": 1.952304577227432,
+      "depth_deg": 3.3854175209411426
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.0341651627566923,
+      "export_interpolated_deg": 2.5905090609178667,
+      "depth_deg": 2.9858210535059326
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.2965746900363682,
+      "export_interpolated_deg": 3.685833956233869,
+      "depth_deg": 1.2965746900319137
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.389435526234895,
+      "export_interpolated_deg": 4.834974009458906,
+      "depth_deg": 1.3894355262338873
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.9264627561701624,
+      "export_interpolated_deg": 2.24932413917264,
+      "depth_deg": 1.4871705268426925
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.2970001837356258,
+      "export_interpolated_deg": 3.287764499642884,
+      "depth_deg": 2.0253000312200036
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 13.023883658439317,
+      "export_interpolated_deg": 11.444600615094757,
+      "depth_deg": 14.86690369835129
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.763760183628497,
+      "export_interpolated_deg": 5.040184612410154,
+      "depth_deg": 6.763760183628801
+    },
+    {
+      "name": "bushing-2-4",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.4727955959456345,
+      "export_interpolated_deg": 2.225817855360466,
+      "depth_deg": 1.6938275730638752
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.452695217566497,
+      "export_interpolated_deg": 2.86170180069738,
+      "depth_deg": 8.90902060015151
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6479015406944308,
+      "export_interpolated_deg": 3.962616453481159,
+      "depth_deg": 0.5805911075889407
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 26.512680933269426,
+      "export_interpolated_deg": 6.640640003091131,
+      "depth_deg": 11.43026027857105
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.4444542742056323,
+      "export_interpolated_deg": 3.4414702389090994,
+      "depth_deg": 4.488285489287426
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.782361880189535,
+      "export_interpolated_deg": 4.184226363016848,
+      "depth_deg": 9.003430164956036
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.9411273182127076,
+      "export_interpolated_deg": 4.372740818734965,
+      "depth_deg": 1.7524532311388605
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.52552861401546,
+      "export_interpolated_deg": 2.574604670144918,
+      "depth_deg": 6.622649429396874
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.4960904051604156,
+      "export_interpolated_deg": 3.0832327200174086,
+      "depth_deg": 3.4960904051569655
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.780302051202572,
+      "export_interpolated_deg": 6.898075154842732,
+      "depth_deg": 9.212241718911013
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.1946505649799883,
+      "export_interpolated_deg": 3.2706735403460097,
+      "depth_deg": 8.179888705701376
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.75736912238919,
+      "export_interpolated_deg": 2.8207239503552057,
+      "depth_deg": 1.1012691889229198
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.330827770666697,
+      "export_interpolated_deg": 1.331664021323266,
+      "depth_deg": 5.330827770666569
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.156407073560336,
+      "export_interpolated_deg": 2.440276496180581,
+      "depth_deg": 5.7537451244504725
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.076635960850442,
+      "export_interpolated_deg": 1.9038141087670297,
+      "depth_deg": 9.07353251207175
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.772471765485788,
+      "export_interpolated_deg": 3.8787893733670886,
+      "depth_deg": 3.1371803082199032
+    },
+    {
+      "name": "bushing-2-5",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.166672609574193,
+      "export_interpolated_deg": 6.187769521788259,
+      "depth_deg": 7.179567649806517
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.1741107871130776,
+      "export_interpolated_deg": 1.6051331132115327,
+      "depth_deg": 1.1420172321215742
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.7540626644097603,
+      "export_interpolated_deg": 3.4620809623475717,
+      "depth_deg": 2.735193186223495
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.690833514255044,
+      "export_interpolated_deg": 1.0863776292243315,
+      "depth_deg": 2.2196344382109774
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.648155929812742,
+      "export_interpolated_deg": 6.986923679170356,
+      "depth_deg": 15.731861863494142
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.1377583210806965,
+      "export_interpolated_deg": 3.1871166134241835,
+      "depth_deg": 4.279231127129498
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.64563505274417,
+      "export_interpolated_deg": 1.9608282385514477,
+      "depth_deg": 4.1803666062142
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 15.146017089818734,
+      "export_interpolated_deg": 7.872661322576463,
+      "depth_deg": 14.587285453876103
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.697782438500731,
+      "export_interpolated_deg": 3.019651145333981,
+      "depth_deg": 6.115357569984772
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.493975701870503,
+      "export_interpolated_deg": 6.098647913368337,
+      "depth_deg": 4.168902709902121
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 11.825746409205633,
+      "export_interpolated_deg": 3.571163988860414,
+      "depth_deg": 11.82574640920664
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.5584122946337366,
+      "export_interpolated_deg": 1.8341366617363755,
+      "depth_deg": 3.558412294626466
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.936416773401617,
+      "export_interpolated_deg": 1.703280987617039,
+      "depth_deg": 2.911854185988683
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.82739954662393,
+      "export_interpolated_deg": 1.7300704134043148,
+      "depth_deg": 8.827399546619969
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 18.009451476759484,
+      "export_interpolated_deg": 1.6204637572124667,
+      "depth_deg": 12.685854230196705
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.267709862498822,
+      "export_interpolated_deg": 2.5423104876725384,
+      "depth_deg": 6.2677098624968295
+    },
+    {
+      "name": "bushing-2-6",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.4126755091318954,
+      "export_interpolated_deg": 3.5348732075121396,
+      "depth_deg": 2.150212907280639
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.22553897074059,
+      "export_interpolated_deg": 2.5147164579496524,
+      "depth_deg": 8.389970264432277
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.844425346060707,
+      "export_interpolated_deg": 2.830719738092485,
+      "depth_deg": 7.84442534605952
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.3946690751316373,
+      "export_interpolated_deg": 3.9491588648561975,
+      "depth_deg": 3.3946690751325406
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.179012006801614,
+      "export_interpolated_deg": 2.107903432638204,
+      "depth_deg": 6.383879538277225
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.022203638369467,
+      "export_interpolated_deg": 2.754682611064833,
+      "depth_deg": 8.983069809478595
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.72129206041211,
+      "export_interpolated_deg": 2.4444146295997347,
+      "depth_deg": 3.721292060412106
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.7398562277711753,
+      "export_interpolated_deg": 4.137527900443887,
+      "depth_deg": 1.739856227779196
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.168571457700037,
+      "export_interpolated_deg": 2.8428599691655068,
+      "depth_deg": 5.168571457704325
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.263231655810666,
+      "export_interpolated_deg": 5.4020669039790175,
+      "depth_deg": 5.235347953629557
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.5638619482592766,
+      "export_interpolated_deg": 2.9675955184452723,
+      "depth_deg": 4.317189706861403
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.0309873649232815,
+      "export_interpolated_deg": 1.1897083046873265,
+      "depth_deg": 3.0309873649150614
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.8503342000895815,
+      "export_interpolated_deg": 1.347062349856278,
+      "depth_deg": 1.3128915758890816
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 17.996049840169203,
+      "export_interpolated_deg": 5.799281120363311,
+      "depth_deg": 16.87233672684419
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.340908115007792,
+      "export_interpolated_deg": 2.605563037276752,
+      "depth_deg": 3.4654364486874916
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.710569637198039,
+      "export_interpolated_deg": 2.8884785245223092,
+      "depth_deg": 4.403223902175033
+    },
+    {
+      "name": "bushing-2-7",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 11.380832383952015,
+      "export_interpolated_deg": 1.6144833375469558,
+      "depth_deg": 9.913656594006
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.52165946699474,
+      "export_interpolated_deg": 3.074652148733213,
+      "depth_deg": 7.61542665160616
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 6.814842370754984,
+      "depth_deg": 20.468905813248142
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.68249800222814,
+      "export_interpolated_deg": 1.581857058491725,
+      "depth_deg": 5.677583382297743
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.40353069697666,
+      "export_interpolated_deg": 1.6407698826091452,
+      "depth_deg": 7.403530696967799
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.285308108709252,
+      "export_interpolated_deg": 3.2904101469288194,
+      "depth_deg": 5.013749208737705
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 24.921379726476957,
+      "export_interpolated_deg": 5.251668526589392,
+      "depth_deg": 11.491297884014138
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.697325957499688,
+      "export_interpolated_deg": 4.76174289806779,
+      "depth_deg": 8.235771112731312
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.4052092222273842,
+      "export_interpolated_deg": 3.418703490285175,
+      "depth_deg": 1.8192685867970582
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.596653364187751,
+      "export_interpolated_deg": 5.161161094498817,
+      "depth_deg": 5.596653364188295
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.037647465007789,
+      "export_interpolated_deg": 3.4787635050304755,
+      "depth_deg": 6.6468289686170845
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.7868364140030484,
+      "export_interpolated_deg": 3.988835258214253,
+      "depth_deg": 0.7868364140088429
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6572158871430108,
+      "export_interpolated_deg": 2.3972747173037496,
+      "depth_deg": 1.2757397045222039
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 24.45786138185169,
+      "export_interpolated_deg": 2.2990815618748757,
+      "depth_deg": 12.82033192345246
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.864119053822463,
+      "export_interpolated_deg": 4.844290485232166,
+      "depth_deg": 8.86411905381879
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 17.66409842436214,
+      "export_interpolated_deg": 6.093821107100651,
+      "depth_deg": 11.047284473395841
+    },
+    {
+      "name": "bushing-2-8",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.821186023579687,
+      "export_interpolated_deg": 2.0168829865048266,
+      "depth_deg": 3.8211860235849864
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.578383692840255,
+      "export_interpolated_deg": 5.585580750123249,
+      "depth_deg": 2.5783836928358714
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 53.96092423138085,
+      "export_interpolated_deg": 3.3727561981184255,
+      "depth_deg": 29.1462693038863
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.4871115156539902,
+      "export_interpolated_deg": 3.744609328156489,
+      "depth_deg": 2.4871115156562116
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.9628012674665025,
+      "export_interpolated_deg": 5.050803020700268,
+      "depth_deg": 2.45386464798317
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.34131434616005,
+      "export_interpolated_deg": 0.7417954018324823,
+      "depth_deg": 4.341314346159192
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.466866184893414,
+      "export_interpolated_deg": 2.7153234625825338,
+      "depth_deg": 4.466866184892815
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.418924795694084,
+      "export_interpolated_deg": 0.14827732226471918,
+      "depth_deg": 4.418924795695471
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.455102766492045,
+      "export_interpolated_deg": 1.5118040108657442,
+      "depth_deg": 4.455102766486015
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.023014993179174,
+      "export_interpolated_deg": 2.7251014977900634,
+      "depth_deg": 4.023014993177796
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.5565889542395586,
+      "export_interpolated_deg": 1.9433334746353113,
+      "depth_deg": 7.075201739656878
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.8243889047196661,
+      "export_interpolated_deg": 1.5552707235333252,
+      "depth_deg": 0.603724449249231
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.43321087986854,
+      "export_interpolated_deg": 3.67837783836271,
+      "depth_deg": 6.625780223471585
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.858415290823473,
+      "export_interpolated_deg": 1.7936509782699963,
+      "depth_deg": 4.875257494870689
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.5682995053574724,
+      "export_interpolated_deg": 1.4513567514848607,
+      "depth_deg": 0.3318585320360207
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.0188311319554333,
+      "export_interpolated_deg": 2.9693671907755124,
+      "depth_deg": 4.007345504422354
+    },
+    {
+      "name": "bushing-3-0",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.2717600357477075,
+      "export_interpolated_deg": 2.0118087970391154,
+      "depth_deg": 7.890878631918686
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.8213981304545072,
+      "export_interpolated_deg": 2.557588219839394,
+      "depth_deg": 0.8213981304510272
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.2915978007106312,
+      "export_interpolated_deg": 4.427814580133968,
+      "depth_deg": 1.4147527437400718
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.807314916826524,
+      "export_interpolated_deg": 4.110681496715399,
+      "depth_deg": 4.524077878985988
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 11.293159029231552,
+      "export_interpolated_deg": 5.064933195727813,
+      "depth_deg": 10.06588029643506
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 10.237889968790565,
+      "export_interpolated_deg": 5.734795488040604,
+      "depth_deg": 7.066025159239026
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.391036621166995,
+      "export_interpolated_deg": 3.280643410645138,
+      "depth_deg": 5.391036621168919
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.95554513910256,
+      "export_interpolated_deg": 2.6613350787300094,
+      "depth_deg": 7.955545139111514
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.056472778519304,
+      "export_interpolated_deg": 3.139303096378239,
+      "depth_deg": 4.411082877311841
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.603367568091181,
+      "export_interpolated_deg": 3.3037716185791477,
+      "depth_deg": 8.453053216515048
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.101829764248957,
+      "export_interpolated_deg": 1.5147651637011337,
+      "depth_deg": 5.268075947084543
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.2579267500499123,
+      "depth_deg": 3.34792042841088
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.5552116324759355,
+      "export_interpolated_deg": 6.0630970062969665,
+      "depth_deg": 6.436235732229535
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 11.917245557031489,
+      "depth_deg": 13.688829656304437
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.0677305036297144,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.8890970248209188,
+      "export_interpolated_deg": 2.974782664934806,
+      "depth_deg": 0.8890970248258327
+    },
+    {
+      "name": "bushing-3-1",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.031263114624339,
+      "export_interpolated_deg": 3.081940866906608,
+      "depth_deg": 7.031263114622768
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.234403627861487,
+      "export_interpolated_deg": 5.690614810671828,
+      "depth_deg": 4.065644929694441
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.421562177984029,
+      "export_interpolated_deg": 1.2559796374577656,
+      "depth_deg": 4.421562177980891
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 13.253679154352826,
+      "export_interpolated_deg": 3.619979883341224,
+      "depth_deg": 7.679653915801591
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.6558726516402436,
+      "export_interpolated_deg": 1.536213907813173,
+      "depth_deg": 5.655872651638462
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.873027791850724,
+      "export_interpolated_deg": 3.072449722642231,
+      "depth_deg": 10.110197399061084
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.241974225463785,
+      "export_interpolated_deg": 2.6167903042474547,
+      "depth_deg": 6.23214808996312
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.170898719176186,
+      "export_interpolated_deg": 5.69807584919277,
+      "depth_deg": 3.064664234778366
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.00540946892132,
+      "export_interpolated_deg": 1.644671560616804,
+      "depth_deg": 1.3296199049752142
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 29.38429408675043,
+      "export_interpolated_deg": 7.721327199560972,
+      "depth_deg": 17.581461352133314
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.417766109349343,
+      "export_interpolated_deg": 3.6352182726310374,
+      "depth_deg": 4.417766109351734
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.5069041074258993,
+      "export_interpolated_deg": 3.847283519070863,
+      "depth_deg": 3.5069041074217293
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.561912556529859,
+      "export_interpolated_deg": 1.9649156574418591,
+      "depth_deg": 4.561912556530808
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.228647549348696,
+      "export_interpolated_deg": 0.5471018602819615,
+      "depth_deg": 3.0441928402158385
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.937750605631087,
+      "export_interpolated_deg": 1.4195224043309256,
+      "depth_deg": 1.949938634019239
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 16.68207530302127,
+      "export_interpolated_deg": 3.7636943745788907,
+      "depth_deg": 11.690288528589901
+    },
+    {
+      "name": "bushing-3-2",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.155819965705855,
+      "export_interpolated_deg": 1.9690497197974643,
+      "depth_deg": 5.155819965703626
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.722795204635716,
+      "export_interpolated_deg": 5.10269739892097,
+      "depth_deg": 2.7454145770102967
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.240235221201507,
+      "export_interpolated_deg": 3.2986116567253485,
+      "depth_deg": 4.588564766170337
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.6927135713095325,
+      "export_interpolated_deg": 2.774347452407444,
+      "depth_deg": 17.801281121853737
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.146451024674784,
+      "export_interpolated_deg": 4.717971635961219,
+      "depth_deg": 9.034960573641275
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.9825333936608869,
+      "export_interpolated_deg": 3.6612104061311084,
+      "depth_deg": 0.9825333936619591
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.52414259279941,
+      "export_interpolated_deg": 3.8799151042078304,
+      "depth_deg": 2.524142592797834
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.019098370393197,
+      "export_interpolated_deg": 3.3112503162822944,
+      "depth_deg": 3.0190983703917995
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 14.763712471435475,
+      "export_interpolated_deg": 0.8244136324404016,
+      "depth_deg": 9.394072687144151
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 11.759471599929928,
+      "export_interpolated_deg": 3.2045233652243184,
+      "depth_deg": 8.858502875772508
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.754484419306399,
+      "export_interpolated_deg": 3.0062801784000257,
+      "depth_deg": 2.4069405539268693
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 13.25129006707321,
+      "export_interpolated_deg": 6.449102673734375,
+      "depth_deg": 13.094504858257991
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 4.523905445614814,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 16.06989282848961,
+      "export_interpolated_deg": 7.496006359832322,
+      "depth_deg": 15.123753240197274
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.3062304013539374,
+      "export_interpolated_deg": 1.2978287891300428,
+      "depth_deg": 3.3062304013512605
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.5349852091986405,
+      "export_interpolated_deg": 5.166022297297164,
+      "depth_deg": 4.076576937001875
+    },
+    {
+      "name": "bushing-3-3",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.167568994723226,
+      "export_interpolated_deg": 2.735194269333395,
+      "depth_deg": 3.374033993811598
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 15.906326944442874,
+      "export_interpolated_deg": 1.5714781252920316,
+      "depth_deg": 11.341368392296442
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.961258110975816,
+      "export_interpolated_deg": 1.7101901778394344,
+      "depth_deg": 0.6176679770665566
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.4130793433161328,
+      "export_interpolated_deg": 2.5810174346071726,
+      "depth_deg": 12.520581457000674
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6922330669040544,
+      "export_interpolated_deg": 3.219270130725458,
+      "depth_deg": 1.0522742422464626
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.058239890717997,
+      "export_interpolated_deg": 1.5485743880441127,
+      "depth_deg": 4.058239890717964
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.3208162051665,
+      "export_interpolated_deg": 5.957270061968092,
+      "depth_deg": 5.494285579051692
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 0.6157066032475649,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.3572297171457555,
+      "export_interpolated_deg": 1.03558896962072,
+      "depth_deg": 6.357229717142937
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.274735429116419,
+      "export_interpolated_deg": 2.2473168619154076,
+      "depth_deg": 6.274735429116691
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 17.25473683985868,
+      "export_interpolated_deg": 4.39170437925457,
+      "depth_deg": 9.553294208629316
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.438115965664661,
+      "export_interpolated_deg": 3.640745353072409,
+      "depth_deg": 9.438115965661105
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.41477916298878,
+      "export_interpolated_deg": 1.5986738989620013,
+      "depth_deg": 6.998889386255904
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.254787481127934,
+      "export_interpolated_deg": 1.0794622125775148,
+      "depth_deg": 5.230620088601632
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.197916407630522,
+      "export_interpolated_deg": 2.896465304617968,
+      "depth_deg": 2.013270157544249
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 16.55512048301778,
+      "export_interpolated_deg": 2.9143233181703603,
+      "depth_deg": 11.04333634883099
+    },
+    {
+      "name": "bushing-3-4",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.2961707346313478,
+      "export_interpolated_deg": 4.277757946661125,
+      "depth_deg": 1.6598617384665093
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 3.3681498530225613,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.4776075652335114,
+      "export_interpolated_deg": 3.381055859665036,
+      "depth_deg": 7.477607565231644
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 25.075976925950474,
+      "export_interpolated_deg": 3.0059328052279337,
+      "depth_deg": 14.602322047895086
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.1437215842004216,
+      "export_interpolated_deg": 0.42687866047711964,
+      "depth_deg": 5.549982251788697
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.747495057962219,
+      "export_interpolated_deg": 7.354814763169666,
+      "depth_deg": 2.7474950579594046
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.741741613830427,
+      "export_interpolated_deg": 0.6082997182464525,
+      "depth_deg": 3.9376072957017754
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.5791984233491899,
+      "export_interpolated_deg": 5.038890221313058,
+      "depth_deg": 0.5791984233489338
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 32.40796220830136,
+      "export_interpolated_deg": 5.531805574789744,
+      "depth_deg": 13.302709805162719
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.796807182708794,
+      "export_interpolated_deg": 4.676414808651997,
+      "depth_deg": 2.7968071827109275
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.125773432306165,
+      "export_interpolated_deg": 2.463702988848025,
+      "depth_deg": 5.833744620725942
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.6791305989481645,
+      "export_interpolated_deg": 4.107989951313159,
+      "depth_deg": 0.6791305989495469
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.506732084083679,
+      "export_interpolated_deg": 4.940691715501649,
+      "depth_deg": 4.506732084080556
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.0993930425342,
+      "export_interpolated_deg": 5.3511407632132,
+      "depth_deg": 8.704822447030104
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 17.81203909309834,
+      "export_interpolated_deg": 6.6266372511986855,
+      "depth_deg": 16.947963534929094
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 8.707614390899106,
+      "export_interpolated_deg": 4.786926892190837,
+      "depth_deg": 5.573988340262406
+    },
+    {
+      "name": "bushing-3-5",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.3723729498691455,
+      "export_interpolated_deg": 2.2239842261539047,
+      "depth_deg": 6.372372949867043
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.808719876238346,
+      "export_interpolated_deg": 1.4409874509390608,
+      "depth_deg": 6.050716284073535
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 4.200181001320387,
+      "depth_deg": 0.2051408473796629
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.116928164964137,
+      "export_interpolated_deg": 3.638419312088309,
+      "depth_deg": 5.462740798941098
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.687955421811645,
+      "export_interpolated_deg": 3.423989329720617,
+      "depth_deg": 5.1212111857452385
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 4.015585552214964,
+      "export_interpolated_deg": 1.1028904124542824,
+      "depth_deg": 2.8894818798291575
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.3412831489104997,
+      "export_interpolated_deg": 2.4805195799283624,
+      "depth_deg": 3.3412831489094335
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.179154348693589,
+      "export_interpolated_deg": 2.7023899926673245,
+      "depth_deg": 6.744857087876777
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 5.280162368490151,
+      "export_interpolated_deg": 0.7953881170711712,
+      "depth_deg": 4.601169013215776
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.946537834443626,
+      "export_interpolated_deg": 1.1395106968397035,
+      "depth_deg": 2.9465378344461297
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.0609593195220373,
+      "depth_deg": 0.5561159848802293
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 1.8945263200036109,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.9848327037974196,
+      "export_interpolated_deg": 1.220774080040342,
+      "depth_deg": 1.9447762755514453
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.0817047412836436,
+      "export_interpolated_deg": 0.7743743589320069,
+      "depth_deg": 2.880408390641259
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.888495765818553,
+      "export_interpolated_deg": 3.8346692695574536,
+      "depth_deg": 6.888495765821341
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.692379152667994,
+      "export_interpolated_deg": 4.0068958718350896,
+      "depth_deg": 5.5745191613945595
+    },
+    {
+      "name": "bushing-3-6",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.218278548004643,
+      "export_interpolated_deg": 3.9615837444812922,
+      "depth_deg": 3.2182785480066145
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.4707929316839348,
+      "export_interpolated_deg": 3.5843394572225002,
+      "depth_deg": 2.725289756086568
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.782988727588624,
+      "export_interpolated_deg": 5.589018011909246,
+      "depth_deg": 7.224535872130542
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 35.0912127522612,
+      "export_interpolated_deg": 2.5610939976574585,
+      "depth_deg": 17.214663715871957
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.950593027025039,
+      "export_interpolated_deg": 1.3763847151556312,
+      "depth_deg": 2.7091773255317038
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.6587749076453076,
+      "export_interpolated_deg": 3.57657273968594,
+      "depth_deg": 6.65877490764714
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.797743835353855,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.932284269432025,
+      "export_interpolated_deg": 4.614123036050994,
+      "depth_deg": 5.4242784581975645
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 10.640913697756876,
+      "export_interpolated_deg": 2.03189989841448,
+      "depth_deg": 10.640913697753371
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 6.451194668667665,
+      "depth_deg": 11.196162919286309
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.697470699847396,
+      "export_interpolated_deg": 2.5381642657384913,
+      "depth_deg": 2.270616940901481
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.1210374319615286,
+      "depth_deg": 0.0
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 5.5843919131666455,
+      "depth_deg": 6.821169851359012
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.793539895992801,
+      "export_interpolated_deg": 4.1372978595157495,
+      "depth_deg": 7.445050534584145
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 0.7134175211398829,
+      "depth_deg": 3.3266471222657223
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.2966063933210856,
+      "export_interpolated_deg": 3.937773702532518,
+      "depth_deg": 2.1167205477605693
+    },
+    {
+      "name": "bushing-3-7",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 19.549840150058564,
+      "export_interpolated_deg": 1.1601609432050826,
+      "depth_deg": 17.19615548736207
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 0,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.7470845018703027,
+      "export_interpolated_deg": 3.228982092629129,
+      "depth_deg": 5.75108339352837
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 1,
+      "source_face_deg": 0.0,
+      "export_face_deg": 9.911879390094473,
+      "export_interpolated_deg": 3.141675512143309,
+      "depth_deg": 5.599416397728761
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 2,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.0210888016045825,
+      "export_interpolated_deg": 6.280003872798722,
+      "depth_deg": 3.0178764621751477
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 3,
+      "source_face_deg": 0.0,
+      "export_face_deg": 7.173913006927143,
+      "export_interpolated_deg": 3.9166318518105214,
+      "depth_deg": 6.01045924560509
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 4,
+      "source_face_deg": 0.0,
+      "export_face_deg": 6.756184176280016,
+      "export_interpolated_deg": 2.4121705604060697,
+      "depth_deg": 6.417108554188658
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 5,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.6607804021845167,
+      "export_interpolated_deg": 3.7846083653794467,
+      "depth_deg": 2.297971501287503
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 6,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 6.695759802784229,
+      "depth_deg": 4.3592644422292945
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 7,
+      "source_face_deg": 0.0,
+      "export_face_deg": 12.107290468194373,
+      "export_interpolated_deg": 4.765469460510678,
+      "depth_deg": 11.38303561125968
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 8,
+      "source_face_deg": 0.0,
+      "export_face_deg": 1.9600702492062847,
+      "export_interpolated_deg": 4.942761965244734,
+      "depth_deg": 5.403275738493408
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 9,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.3755737029525967,
+      "export_interpolated_deg": 6.07185377069331,
+      "depth_deg": 2.8471931273291022
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 10,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.042519131272009,
+      "export_interpolated_deg": 4.111004226772172,
+      "depth_deg": 2.0425191312683917
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 11,
+      "source_face_deg": 0.0,
+      "export_face_deg": 3.749033694323648,
+      "export_interpolated_deg": 2.6244317042513963,
+      "depth_deg": 18.024522499604675
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 12,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.6618859502913623,
+      "depth_deg": 1.0078146217736568
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 13,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.4673670861011745,
+      "export_interpolated_deg": 4.0656705108508016,
+      "depth_deg": 1.9820128815651528
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 14,
+      "source_face_deg": 0.0,
+      "export_face_deg": 2.1688586460246344,
+      "export_interpolated_deg": 1.9511768609099387,
+      "depth_deg": 3.4769419494727036
+    },
+    {
+      "name": "bushing-3-8",
+      "site": 15,
+      "source_face_deg": 0.0,
+      "export_face_deg": 0.0,
+      "export_interpolated_deg": 2.961920101117157,
+      "depth_deg": 0.9097877727959417
+    }
+  ],
+  "scope": "One bit per tilt strictly above the threshold. No signal is treated as physical ground truth."
+}

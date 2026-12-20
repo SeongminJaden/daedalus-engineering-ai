@@ -497,3 +497,5 @@ The [quantized placement control](separator-evidence.md#quantized-probe-location
 The [guide evidence summary](separator-report.md) is a reference for comparing a future desktop replay. Its archived WEB verification command deliberately rejects other exports. Use the individual measurements for new candidates and preserve their own digests.
 
 For future desktop mesh inspection, distinguish geometric normals, authored vertex normals and depth-derived slopes. The [WEB comparison](pai-2-compression.md#geometric-and-interpolated-normals) requires the archived WEB export. Do not substitute automatically generated vertex normals when an export omits the attribute.
+
+For a future workcell export, preserve vertex normals and evaluate the [three orientation signals](pai-2-compression.md#orientation-signals-at-matched-sites) at the source coordinates. Record unavailable normals as missing. The current digest checks bind the comparison to WEB 400. APP needs its own provenance record before comparison.

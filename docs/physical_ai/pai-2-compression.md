@@ -13207,3 +13207,16 @@ Run `python -m scripts.workcell_normal_audit RETURNED.glb` with the original WEB
 All 576 source triangle normals were vertical. In the export, 197 geometric and 69 interpolated normals exceeded the illustrative threshold. At site 1 on bushing-3-0 the geometric tilt was 53.961° and the interpolated tilt 3.373°. The stored normals matched direct Draco decoding on all 36 meshes. An independent linear solve reproduced all paired angles.
 
 This measures the difference between two orientation signals on one export. The earlier [four-ray depth measurement](#depth-derived-approach-tilt-on-the-bushing-inspection-faces) averages over a finite footprint. The normal comparison supplements that report. It does not establish a rendering defect or a robot contact outcome.
+
+### Orientation signals at matched sites
+
+Run `python -m scripts.workcell_orientation_signals RETURNED.glb` with the archived WEB 400 export. The [joint decisions](workcell-orientation-signals-v1.json) align 16 source-defined sites on each of 36 isolated bushings. Each signal exceeds the threshold only above 5°. The depth estimate uses four rays across a 1 mm span.
+
+| Face normal | Interpolated normal | Depth ≤ 5° | Depth > 5° |
+|---|---|---:|---:|
+| ≤ 5° | ≤ 5° | 331 | 21 |
+| ≤ 5° | > 5° | 19 | 8 |
+| > 5° | ≤ 5° | 20 | 135 |
+| > 5° | > 5° | 5 | 37 |
+
+The three decisions diverged at 208 of 576 sites. At site 11 (zero-based) on `bushing-3-8`, the face and interpolated normals tilted by 3.749° and 2.624°, while depth implied 18.025°. A synthetic patch with a slope beginning 0.25 mm from the center also triggered the depth test alone. This control illustrates how the probe footprint can affect a decision. It does not identify the cause at every site. Each bushing reproduced its archived depth exceedance count and maximum to within 0.000001°. No physical reference was measured.
