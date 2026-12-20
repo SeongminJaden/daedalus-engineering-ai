@@ -1,0 +1,65 @@
+{
+  "bracket_kg": 0.0016632,
+  "gravity_world_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "maximum": {
+    "alternate_acceleration_bias_residual_nm": {
+      "segment": 0,
+      "subdivision": 21,
+      "time_s": 0.109375,
+      "value": 1.734723475976807e-18
+    },
+    "asymmetry_kg_m2": {
+      "segment": 0,
+      "subdivision": 0,
+      "time_s": 0.0,
+      "value": 2.710505431213761e-20
+    },
+    "bracket_bias_residual_nm": {
+      "segment": 3,
+      "subdivision": 5,
+      "time_s": 0.5260416666666666,
+      "value": 1.734723475976807e-18
+    },
+    "inverse_torque_error_nm": {
+      "segment": 2,
+      "subdivision": 4,
+      "time_s": 0.35416666666666663,
+      "value": 1.7763568394002505e-15
+    },
+    "recovered_acceleration_error_rad_s2": {
+      "segment": 11,
+      "subdivision": 27,
+      "time_s": 1.9739583333333333,
+      "value": 1.8618440122963875e-13
+    }
+  },
+  "minimum": {
+    "added_eigenvalue_kg_m2": {
+      "segment": 0,
+      "subdivision": 0,
+      "time_s": 0.0,
+      "value": 1.4832626605604698e-08
+    },
+    "augmented_eigenvalue_kg_m2": {
+      "segment": 0,
+      "subdivision": 0,
+      "time_s": 0.0,
+      "value": 6.766567941397362e-05
+    }
+  },
+  "parent_sha256": "ae28acd58d817ff94e2fda69257131fc1e142cec6fe112c01b7f0b438998e6e5",
+  "payload_center_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "payload_kg": 0.55,
+  "prescribed_peak_parity": true,
+  "samples": 396,
+  "schema": "daedalus.riser_bracket_forward.v1",
+  "scope": "Instantaneous forward solves on both acceleration sides of the registered prescribed trajectory. No time integration, feedback replay or physical validation."
+}

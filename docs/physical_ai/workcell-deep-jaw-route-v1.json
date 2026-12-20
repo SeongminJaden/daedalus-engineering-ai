@@ -1,0 +1,186 @@
+{
+  "parent_sha256": "e9a2074d69ac499dad758fcf6b5c1201b11bab8612e669aebca2953e2004229b",
+  "results": [
+    {
+      "local": {
+        "total": {
+          "width_um": 0.49999999873762135,
+          "z_mm": -0.699999975040555
+        },
+        "widest": {
+          "width_um": 0.49999999873762135,
+          "z_mm": -0.699999975040555
+        }
+      },
+      "patch_bounds_xmin_xmax_zmin_zmax_m": [
+        [
+          0.0,
+          4.999999987376214e-07,
+          -0.000699999975040555,
+          -0.0003000000142492354
+        ],
+        [
+          0.0,
+          4.999999987376214e-07,
+          0.0003000000142492354,
+          0.000699999975040555
+        ]
+      ],
+      "probe_width_um": 0.2999999992425728,
+      "results": [
+        {
+          "all_open_slabs": true,
+          "length_mm": 0.4,
+          "movable": true,
+          "straight": true
+        },
+        {
+          "all_open_slabs": true,
+          "length_mm": 0.8,
+          "movable": true,
+          "straight": true
+        }
+      ],
+      "sha256": "4330a8c0a9e80518029d982c214d74eaac7149860d907eb7ce1658394aee3801",
+      "variant": "same_side",
+      "width_um": 1
+    },
+    {
+      "local": {
+        "total": {
+          "width_um": 0.49999999873762135,
+          "z_mm": -0.699999975040555
+        },
+        "widest": {
+          "width_um": 0.49999999873762135,
+          "z_mm": -0.699999975040555
+        }
+      },
+      "patch_bounds_xmin_xmax_zmin_zmax_m": [
+        [
+          0.0,
+          4.999999987376214e-07,
+          -0.000699999975040555,
+          -0.0003000000142492354
+        ],
+        [
+          4.999999987376214e-07,
+          9.999999974752427e-07,
+          0.0003000000142492354,
+          0.000699999975040555
+        ]
+      ],
+      "probe_width_um": 0.2999999992425728,
+      "results": [
+        {
+          "all_open_slabs": true,
+          "length_mm": 0.4,
+          "movable": true,
+          "straight": false
+        },
+        {
+          "all_open_slabs": false,
+          "length_mm": 0.8,
+          "movable": false,
+          "straight": false
+        }
+      ],
+      "sha256": "f4089d7c758eb53c217f986be203d132bdfe3104be84c480a7e639cf5ca5b648",
+      "variant": "opposing",
+      "width_um": 1
+    },
+    {
+      "local": {
+        "total": {
+          "width_um": 0.9999999974752427,
+          "z_mm": -0.699999975040555
+        },
+        "widest": {
+          "width_um": 0.9999999974752427,
+          "z_mm": -0.699999975040555
+        }
+      },
+      "patch_bounds_xmin_xmax_zmin_zmax_m": [
+        [
+          0.0,
+          9.999999974752427e-07,
+          -0.000699999975040555,
+          -0.0003000000142492354
+        ],
+        [
+          0.0,
+          9.999999974752427e-07,
+          0.0003000000142492354,
+          0.000699999975040555
+        ]
+      ],
+      "probe_width_um": 0.5999999984851456,
+      "results": [
+        {
+          "all_open_slabs": true,
+          "length_mm": 0.4,
+          "movable": true,
+          "straight": true
+        },
+        {
+          "all_open_slabs": true,
+          "length_mm": 0.8,
+          "movable": true,
+          "straight": true
+        }
+      ],
+      "sha256": "2ab8b5b9b2e81f9d3f9503fc81678a2d20ea9f1bf085b33cad441396ce26bc7c",
+      "variant": "same_side",
+      "width_um": 2
+    },
+    {
+      "local": {
+        "total": {
+          "width_um": 0.9999999974752427,
+          "z_mm": -0.699999975040555
+        },
+        "widest": {
+          "width_um": 0.9999999974752427,
+          "z_mm": -0.699999975040555
+        }
+      },
+      "patch_bounds_xmin_xmax_zmin_zmax_m": [
+        [
+          0.0,
+          9.999999974752427e-07,
+          -0.000699999975040555,
+          -0.0003000000142492354
+        ],
+        [
+          9.999999974752427e-07,
+          1.9999999949504854e-06,
+          0.0003000000142492354,
+          0.000699999975040555
+        ]
+      ],
+      "probe_width_um": 0.5999999984851456,
+      "results": [
+        {
+          "all_open_slabs": true,
+          "length_mm": 0.4,
+          "movable": true,
+          "straight": false
+        },
+        {
+          "all_open_slabs": false,
+          "length_mm": 0.8,
+          "movable": false,
+          "straight": false
+        }
+      ],
+      "sha256": "b5ee66bca1e83d3876f7920f43f3156d872daba8d9fb13e89eab17a8ad652e94",
+      "variant": "opposing",
+      "width_um": 2
+    }
+  ],
+  "schema": "daedalus.deep_jaw_route.v1",
+  "span_mm": [
+    -3,
+    3
+  ]
+}

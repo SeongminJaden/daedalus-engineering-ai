@@ -148,3 +148,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Local bridge study](pai-2-compression.md#local-bridges-between-inspection-planes) found two 0.4 mm closures missed by the three sampled sections. The patches are synthetic controls.
 
 [Contiguous opening](pai-2-compression.md#contiguous-opening-under-partial-obstruction) distinguishes centered and side obstructions with equal nominal total opening in a study of eight synthetic variants.
+
+[Probe routes](pai-2-compression.md#straight-and-laterally-movable-probes) distinguish fixed and laterally movable probes on synthetic patches with equal local bottlenecks.

@@ -13919,3 +13919,17 @@ The [passage comparison](workcell-deep-jaw-passage-v1.json) moves the half-width
 The calculation minimizes both the sum of open widths and the widest interval over Z = −3 to +3 mm. Between adjacent section events each width varies linearly. Two widths can exchange which is largest inside an interval, so the calculation also checks their crossings. A slanted synthetic strip tests this interior minimum. Subdivision preserves the original openings and both full bridges give zero. Values are rounded from the decoded geometry.
 
 Run `python -m scripts.deep_jaw_passage artifacts/beta/deep-jaw-v1` with the [registered bundle](#registered-jaw-bundle). A wide interval at every station does not establish a connected route through the span.
+
+### Straight and laterally movable probes
+
+The [route study](workcell-deep-jaw-route-v1.json) places two half-width patches 0.6 mm apart along Z on each registered opening. The local bottleneck remains half the source width whether the patches share a side or oppose each other. A rectangular probe spans 30% of the opening along X and stays parallel to the axes.
+
+| Patch positions | Probe length | Fixed X | Movable X |
+| --- | ---: | --- | --- |
+| Same side | 0.4 or 0.8 mm | Pass | Pass |
+| Opposite sides | 0.4 mm | Blocked | Pass |
+| Opposite sides | 0.8 mm | Blocked | Blocked |
+
+The outcomes held at both 1 and 2 µm nominal widths. For the shorter probe, motion between opposing patches requires a lateral shift. The longer probe spans both patches simultaneously and cannot shift across. The calculation expands decoded rectangular obstacles by the probe footprint. It propagates reachable open X intervals in increasing Z, requiring positive clearance at each transition. A separate central-divider regression leaves local openings without a connected route.
+
+Run `python -m scripts.deep_jaw_route artifacts/beta/deep-jaw-v1` after creating the [registered bundle](#registered-jaw-bundle). This planar model permits arbitrary lateral speed. It excludes depth, tilt, deformation and robot dynamics.

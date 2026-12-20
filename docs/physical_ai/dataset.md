@@ -1226,3 +1226,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Paired static margins](embodiment.md#paired-static-margins) link each joint to baseline and augmented peak samples and the largest same-pose change. Preserve signed load components before computing absolute utilization.
 
 [Bracket inverse dynamics](embodiment.md#bracket-inverse-dynamics) retains the prescribed command and inertia hashes alongside peak gravity, translation and rotation components. Segment and subdivision identify which side of an acceleration discontinuity was evaluated.
+
+[Forward dynamics checks](embodiment.md#bracket-forward-dynamics) record extrema with their command segment, subdivision and time. The solves reuse the prescribed samples and do not add independent episodes.

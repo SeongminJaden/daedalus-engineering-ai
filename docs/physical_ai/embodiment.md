@@ -3183,3 +3183,11 @@ The [prescribed-motion study](embodiment-riser-bracket-dynamics-v1.json) uses 39
 The shoulder remained limiting at 1.901 s. Its minimum sampled margin fell from 4.94482 to 4.93852 N·m. All six simulated limits retained positive margins. Base yaw had the largest motion-only bracket increment at 38.84 µN·m even though its gravity increment vanishes. At zero speed and acceleration, the bracket torques agreed with the potential-energy gradient to within 2.42 × 10⁻¹³ N·m.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_dynamics`. The prescribed trajectory differs from the four-second tracked history used for static screening. This calculation leaves tracking response, intersample extrema and hardware limits unverified.
+
+### Bracket forward dynamics
+
+The [forward calculation](embodiment-riser-bracket-forward-v1.json) adds the rigid bracket to the existing limb and 0.55 kg payload model. The translational and rotational Jacobians project its mass and centroidal inertia into joint coordinates. Evaluating the bracket at zero acceleration gives the gravity and velocity bias. Subtracting the inertial torque at an alternate acceleration recovered this bias within 1.74 × 10⁻¹⁸ N·m.
+
+Across 396 prescribed states the smallest eigenvalues of the added and combined mass matrices were 1.48 × 10⁻⁸ and 6.77 × 10⁻⁵ kg·m² respectively. The largest absolute difference between recovered and prescribed acceleration was 1.87 × 10⁻¹³ rad/s² or less. All six previously recorded torque peaks retained their sample locations.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_forward`. This checks numerical consistency at individual states. Tracking error after time integration remains unmeasured.

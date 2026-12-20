@@ -17116,3 +17116,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Bracket inverse dynamics](embodiment.md#bracket-inverse-dynamics) preserved positive sampled margins. Next construct a mass-matrix and bias adapter for the rigid bracket suitable for forward simulation. Verify positive semidefinite added inertia, independence from acceleration of the bias and round trips against prescribed torque. Keep original commands and payload fixed.
 
 [Contiguous opening](pai-2-compression.md#contiguous-opening-under-partial-obstruction) distinguished equal total widths with different local passage widths. Next compare a fixed straight probe with a laterally movable probe under offset obstructions. Distinguish local width, straight clearance and path connectivity. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Bracket forward solve and probe routes — 2026-12-21 KST
+
+[Forward dynamics](embodiment.md#bracket-forward-dynamics) recovered accelerations at all 396 prescribed samples. Next integrate the added bracket terms into the tracked plant only, holding feedback gains, reference, initial conditions and payload fixed. Compare against the frozen baseline, retain failure cases and check tracking, actuator and structural limits separately.
+
+[Probe routes](pai-2-compression.md#straight-and-laterally-movable-probes) found a lateral route for the short probe alone between opposing patches. Next bound lateral travel per unit axial advance, produce a path witness and test just above and below the feasibility threshold. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

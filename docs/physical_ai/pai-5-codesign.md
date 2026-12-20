@@ -198,3 +198,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Paired static margins](embodiment.md#paired-static-margins) leave at least 4.93907 N·m across the sampled poses under the simulation limits. Evaluate the bracket contribution under motion before drawing conclusions about actuator sizing.
 
 [Prescribed bracket loads](embodiment.md#bracket-inverse-dynamics) leave a sampled shoulder margin of 4.93852 N·m on the two-second spline. Evaluate tracking under unchanged commands before tuning feedback.
+
+[Bracket forward dynamics](embodiment.md#bracket-forward-dynamics) reproduced commanded accelerations under the prescribed torques. Keep controller settings fixed in the first integrated comparison to isolate the effect of the added mass.
