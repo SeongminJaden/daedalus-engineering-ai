@@ -17074,3 +17074,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Oriented tool boxes](embodiment.md#oriented-tool-boxes) recovered two non-mounting clearance cases hidden by the sphere. Next model a finite bracket bridging the 90° tool and flange. Verify intended contact footprints and non-mounting clearance, preserving gap and interference controls. Keep inertial changes separate.
 
 [Tilted backing](pai-2-compression.md#tilted-backing-across-a-depth-gate) exposed seven peaks exactly on the 25% threshold. Next measure sensitivity to subpixel sampling density on those views and nearby controls before treating threshold crossings as robust. No organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Bracket contact and subpixel sensitivity — 2026-12-21 KST
+
+[Bracket geometry](embodiment.md#bracket-geometry) retained 80.449 mm of non-mounting separation. Next evaluate a synthetic tolerance stack for strut length, standoff and lateral placement. Report the worst axial gap, interference and remaining rim area. Separate nominal contact from assembly feasibility and state how the proposed joint would accommodate variation.
+
+[Sampling density](pai-2-compression.md#subpixel-sampling-density) preserved seven threshold detections across seven grids. Next perturb camera roll and lateral registration around 37° using continuous pixel coverage. Retain adjacent negative controls. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

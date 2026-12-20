@@ -184,3 +184,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Attachment envelope](embodiment.md#attachment-envelope) varies a sphere radius at a fixed payload center. Check both the mounting interface and the remaining links before interpreting a candidate as feasible.
 
 [Tool orientation](embodiment.md#oriented-tool-boxes) changes wrist interference at constant circumsphere radius. The 90° case requires a bracket across a 22 mm flange gap before a load path can be evaluated.
+
+[Bracket geometry](embodiment.md#bracket-geometry) narrows four mounting variants to one nominal contact case. Specify fabrication tolerances and joining assumptions before evaluating load transfer.

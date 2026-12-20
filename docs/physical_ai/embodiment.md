@@ -3100,3 +3100,13 @@ The [orientation study](embodiment-riser-tool-box-v1.json) replaces the 125 mm r
 The sphere overlapped the wrist by 4.5 mm at every sampled pose. Its conservative shape concealed two orientations with positive separation bounds across 768 joint-linear intervals. For the box, a point strictly inside both envelopes establishes overlap. Negative projection margins alone do not measure penetration. The 90° orientation leaves a gap that requires a separate mount. A continuous rotation between orientations was never commanded.
 
 Run `python -m projects.manipulator.embodiment_riser_tool_box`.
+
+### Bracket geometry
+
+A [rectangular strut](embodiment-riser-bracket-v1.json) bridges the 22 mm gap between the flange and the 90° tool box. Its 2 × 14 mm end face sits on the positive Y wall of the hollow flange at a lateral offset of 18 mm. Subtracting the flange opening from the projected footprint gives 28 mm² of nominal contact. The opposite end also contacts 28 mm² of the tool face.
+
+Only this placement passed both contact and clearance checks. Shortening the strut to 20 mm left a 2 mm gap. Extending it to 24 mm produced 2 mm of interference. Centering the original strut over the hollow section eliminated flange contact despite the correct length.
+
+The wrist pitch body limited separation over 768 joint-linear intervals. Adding the nominal bracket reduced the lower bound for the five non-mounting links from 102.141 to 80.449 mm. This geometric calculation omits fastening, fabrication tolerances, joint strength and added inertia.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket`.

@@ -1212,3 +1212,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Attachment envelope](embodiment.md#attachment-envelope) adds four geometric variants to a single pose history. Preserve flange diagnostics separately when filtering on non-mounting separation. These variants share the same episode and split.
 
 [Oriented tool boxes](embodiment.md#oriented-tool-boxes) pair three fixed tool orientations with their common circumsphere. Group the variants by pose digest when assigning splits.
+
+[Bracket geometry](embodiment.md#bracket-geometry) records axial fit, flange rim overlap and link separation for four variants of one tracked episode. Preserve failed contacts even when non-mounting clearance is positive.

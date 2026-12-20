@@ -134,3 +134,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Finite backing coverage](pai-2-compression.md#finite-backing-coverage) resolves 28 false alarms in the local synthetic jaw study. No service output was used.
 
 [Tilted backing](pai-2-compression.md#tilted-backing-across-a-depth-gate) isolates 19 missed detections in the local minimum-depth approximation. The synthetic study uses no service output.
+
+[Sampling density](pai-2-compression.md#subpixel-sampling-density) checks seven local threshold detections against continuous pixel coverage. All share a 37° camera roll.

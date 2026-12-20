@@ -13832,3 +13832,15 @@ A single minimum depth can conceal a visible opening. The [tilted plate study](w
 Counts include peaks equal to the 25% coverage threshold. The minimum-depth approximation missed all 19 detections. Interpolating the front depth at each ray from the decoded plate corners matched the triangle intersections for all 192 peak measurements. With a negative slope and a 1.6 µm crossing, the maximum peak was exactly 25%. The seven detections in that cell depend on the inclusive threshold.
 
 Run `python -m scripts.seam_tilt`. This local control assumes a known rectangular footprint, a plane with depth varying only along X and an orthographic camera.
+
+### Subpixel sampling density
+
+The [density study](workcell-seam-density-v1.json) revisits all 96 comparisons with negative backing slope, including the seven peaks exactly on the 25% threshold. For each rotated pixel, polygon clipping integrates the continuous opening between the fixed edge, the tapered edge and the decoded depth crossing. Each of seven midpoint grids samples the same pixel footprint. The 16 × 16 grid reproduces every archived triangle measurement.
+
+| Midpoints per side | 8 | 12 | 16 | 24 | 32 | 48 | 64 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Maximum absolute error in percentage points | 1.867 | 1.281 | 0.760 | 0.336 | 0.271 | 0.066 | 0.055 |
+
+All grids and the continuous calculation detected the same seven cases. Each occurred at 37° roll with a nominal crossing of 1.6 µm. The continuous peak of 25.0388% leaves only 0.0388 percentage points above threshold. These views share a geometric limit and do not constitute seven independent trials. Grid agreement at a fixed camera pose leaves sensitivity to camera alignment open.
+
+Run `python -m scripts.seam_density`. The clipping reference assumes a descending plane spanning the opening and the sampled axial extent.

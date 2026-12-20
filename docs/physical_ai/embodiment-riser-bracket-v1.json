@@ -1,0 +1,264 @@
+{
+  "assumed_open_flange_wall_m": 0.004,
+  "cases": [
+    {
+      "both_full_faces_contact": true,
+      "bracket_limiting_link": "wrist_pitch_body",
+      "bracket_non_mounting": {
+        "base_column": {
+          "endpoint_lower_m": [
+            0.20747574811470926,
+            0.20749442587459763
+          ],
+          "interval_start_tick": 35,
+          "lower_m": 0.2072581717356255,
+          "motion_allowance_m": 0.00021757637908372153
+        },
+        "forearm": {
+          "endpoint_lower_m": [
+            0.11461645368517316,
+            0.11461624932689451
+          ],
+          "interval_start_tick": 416,
+          "lower_m": 0.11461269279632713,
+          "motion_allowance_m": 3.5565305673688356e-06
+        },
+        "upper_arm": {
+          "endpoint_lower_m": [
+            0.22689729936643768,
+            0.22689572625448332
+          ],
+          "interval_start_tick": 368,
+          "lower_m": 0.2268843622695688,
+          "motion_allowance_m": 1.1363984914511286e-05
+        },
+        "wrist_pitch_body": {
+          "endpoint_lower_m": [
+            0.0804999999999495,
+            0.08049999999994954
+          ],
+          "interval_start_tick": 144,
+          "lower_m": 0.08044941535986813,
+          "motion_allowance_m": 5.058464008135402e-05
+        },
+        "wrist_roll_body": {
+          "endpoint_lower_m": [
+            0.13642420579531658,
+            0.13642352326986745
+          ],
+          "interval_start_tick": 343,
+          "lower_m": 0.13640818968745574,
+          "motion_allowance_m": 1.5333582411686014e-05
+        }
+      },
+      "center_y_m": 0.018,
+      "compound_non_mounting_lower_m": 0.08044941535986813,
+      "flange_rim_overlap_area_m2": 2.8000000000000027e-05,
+      "flange_status": "full_rim_contact",
+      "footprint_area_m2": 2.8e-05,
+      "length_m": 0.022,
+      "name": "nominal",
+      "passes_geometry": true,
+      "tool_projected_overlap_area_m2": 2.8000000000000027e-05,
+      "tool_signed_axial_gap_m": 3.469446951953614e-18,
+      "tool_status": "contact"
+    },
+    {
+      "both_full_faces_contact": false,
+      "bracket_limiting_link": "wrist_pitch_body",
+      "bracket_non_mounting": {
+        "base_column": {
+          "endpoint_lower_m": [
+            0.20747574811470926,
+            0.20749442587459774
+          ],
+          "interval_start_tick": 35,
+          "lower_m": 0.20726000652371798,
+          "motion_allowance_m": 0.00021574159099125063
+        },
+        "forearm": {
+          "endpoint_lower_m": [
+            0.11461645368517319,
+            0.11461624932689461
+          ],
+          "interval_start_tick": 416,
+          "lower_m": 0.11461271836141951,
+          "motion_allowance_m": 3.5309654750905715e-06
+        },
+        "upper_arm": {
+          "endpoint_lower_m": [
+            0.22689729936643774,
+            0.22689572625448334
+          ],
+          "interval_start_tick": 368,
+          "lower_m": 0.22688441615022623,
+          "motion_allowance_m": 1.1310104257097686e-05
+        },
+        "wrist_pitch_body": {
+          "endpoint_lower_m": [
+            0.0804999999999496,
+            0.0804999999999496
+          ],
+          "interval_start_tick": 144,
+          "lower_m": 0.08044941535986823,
+          "motion_allowance_m": 5.058464008135402e-05
+        },
+        "wrist_roll_body": {
+          "endpoint_lower_m": [
+            0.1364242057953166,
+            0.13642352326986748
+          ],
+          "interval_start_tick": 343,
+          "lower_m": 0.1364083357012636,
+          "motion_allowance_m": 1.5187568603857824e-05
+        }
+      },
+      "center_y_m": 0.018,
+      "compound_non_mounting_lower_m": 0.08044941535986823,
+      "flange_rim_overlap_area_m2": 2.8000000000000027e-05,
+      "flange_status": "full_rim_contact",
+      "footprint_area_m2": 2.8e-05,
+      "length_m": 0.02,
+      "name": "short",
+      "passes_geometry": false,
+      "tool_projected_overlap_area_m2": 2.8000000000000027e-05,
+      "tool_signed_axial_gap_m": 0.0020000000000000018,
+      "tool_status": "gap"
+    },
+    {
+      "both_full_faces_contact": false,
+      "bracket_limiting_link": "wrist_pitch_body",
+      "bracket_non_mounting": {
+        "base_column": {
+          "endpoint_lower_m": [
+            0.20747574811470912,
+            0.20749442587459757
+          ],
+          "interval_start_tick": 35,
+          "lower_m": 0.20725633560193182,
+          "motion_allowance_m": 0.0002194125127772789
+        },
+        "forearm": {
+          "endpoint_lower_m": [
+            0.11461645368517309,
+            0.11461624932689445
+          ],
+          "interval_start_tick": 416,
+          "lower_m": 0.1146126672124858,
+          "motion_allowance_m": 3.5821144086329286e-06
+        },
+        "upper_arm": {
+          "endpoint_lower_m": [
+            0.22689729936643763,
+            0.22689572625448326
+          ],
+          "interval_start_tick": 368,
+          "lower_m": 0.22688430834939619,
+          "motion_allowance_m": 1.1417905087044617e-05
+        },
+        "wrist_pitch_body": {
+          "endpoint_lower_m": [
+            0.08049999999994949,
+            0.08049999999994949
+          ],
+          "interval_start_tick": 144,
+          "lower_m": 0.08044941535986812,
+          "motion_allowance_m": 5.058464008135402e-05
+        },
+        "wrist_roll_body": {
+          "endpoint_lower_m": [
+            0.1364249246056903,
+            0.13642420579531653
+          ],
+          "interval_start_tick": 342,
+          "lower_m": 0.13640803832606854,
+          "motion_allowance_m": 1.616746924797079e-05
+        }
+      },
+      "center_y_m": 0.018,
+      "compound_non_mounting_lower_m": 0.08044941535986812,
+      "flange_rim_overlap_area_m2": 2.8000000000000027e-05,
+      "flange_status": "full_rim_contact",
+      "footprint_area_m2": 2.8e-05,
+      "length_m": 0.024,
+      "name": "long",
+      "passes_geometry": false,
+      "tool_projected_overlap_area_m2": 2.8000000000000027e-05,
+      "tool_signed_axial_gap_m": -0.0019999999999999983,
+      "tool_status": "interference"
+    },
+    {
+      "both_full_faces_contact": false,
+      "bracket_limiting_link": "wrist_pitch_body",
+      "bracket_non_mounting": {
+        "base_column": {
+          "endpoint_lower_m": [
+            0.20746468241528107,
+            0.2074686031046908
+          ],
+          "interval_start_tick": 43,
+          "lower_m": 0.20722583364740121,
+          "motion_allowance_m": 0.00023884876787983605
+        },
+        "forearm": {
+          "endpoint_lower_m": [
+            0.11461645368517319,
+            0.1146162493268946
+          ],
+          "interval_start_tick": 416,
+          "lower_m": 0.11461311182360331,
+          "motion_allowance_m": 3.1375032912735817e-06
+        },
+        "upper_arm": {
+          "endpoint_lower_m": [
+            0.2417259734157076,
+            0.24172457237733097
+          ],
+          "interval_start_tick": 366,
+          "lower_m": 0.24171264851458632,
+          "motion_allowance_m": 1.1923862744629488e-05
+        },
+        "wrist_pitch_body": {
+          "endpoint_lower_m": [
+            0.0804999999999497,
+            0.08049999999994975
+          ],
+          "interval_start_tick": 144,
+          "lower_m": 0.08048233507738298,
+          "motion_allowance_m": 1.7664922566708875e-05
+        },
+        "wrist_roll_body": {
+          "endpoint_lower_m": [
+            0.1364249246056904,
+            0.13642420579531664
+          ],
+          "interval_start_tick": 342,
+          "lower_m": 0.1364093189780543,
+          "motion_allowance_m": 1.4886817262294417e-05
+        }
+      },
+      "center_y_m": 0.0,
+      "compound_non_mounting_lower_m": 0.08048233507738298,
+      "flange_rim_overlap_area_m2": 0.0,
+      "flange_status": "incomplete_rim_contact",
+      "footprint_area_m2": 2.8e-05,
+      "length_m": 0.022,
+      "name": "over_void",
+      "passes_geometry": false,
+      "tool_projected_overlap_area_m2": 2.8e-05,
+      "tool_signed_axial_gap_m": 3.469446951953614e-18,
+      "tool_status": "contact"
+    }
+  ],
+  "interval_count": 768,
+  "parent_sha256": "5b71e54407577b8158e699da6b99d29ee489e5710bf1b5a129efecd9116ab8b3",
+  "pose_sha256": "bd7284dfbc40cc8553899e9e150038757318d07c1507b42d2794f2e1290accd7",
+  "schema": "daedalus.riser_bracket.v1",
+  "scope": "Face overlap uses the modeled sharp rectangular hollow flange rim and the synthetic solid tool face. The five non-mounting links are screened for joint-linear interpolation. No cap plate, fastener, joint strength, tolerances, added inertia, environment geometry or actual intra-step motion is modeled.",
+  "shape": "rectangular solid strut fixed to tool frame, spanning x=0 to x=length",
+  "size_yz_m": [
+    0.002,
+    0.014
+  ],
+  "tool_box_yaw_deg": 90
+}
