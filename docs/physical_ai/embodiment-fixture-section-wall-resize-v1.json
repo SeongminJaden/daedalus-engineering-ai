@@ -1,0 +1,5329 @@
+{
+  "decisions": [
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5165.9619324933265,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.862645149230957e-10,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16746.882394093274,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10201.680352347856,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 27187.17498386367,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24631.20867154696,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.862645149230957e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2025876.0574188926,
+          "stiffness_headroom_nm_rad": -15876.057418892626,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4767.204928348935,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.6298145055770873e-10,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16122.997521734726,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10082.106150871305,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 26420.44612299108,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24060.723078208437,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6298145055770873e-10,
+          "eligible": true,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [],
+          "required_nominal_nm_rad": 2006224.3412619976,
+          "stiffness_headroom_nm_rad": 3775.658738002414,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5001.780636341125,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 4.656612873077392e-11,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 15696.28389036497,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 9104.138318266067,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 25239.020138420674,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 22737.643155396727,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 4.656612873077392e-11,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 1984832.8477929854,
+          "stiffness_headroom_nm_rad": 25167.152207014617,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4618.195016999845,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.1641532182693481e-10,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 15122.603936090483,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 9035.333743261988,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24558.26656427502,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 22247.839123283396,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.1641532182693481e-10,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 1966106.4526334347,
+          "stiffness_headroom_nm_rad": 43893.547366565326,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4
+        }
+      ],
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2010000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        }
+      ],
+      "required_margin_nm_rad": 0.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4
+        }
+      ],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5165.9619324933265,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.862645149230957e-10,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16746.882394093274,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10201.680352347856,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 27187.17498386367,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24631.20867154696,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.862645149230957e-10,
+          "eligible": true,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [],
+          "required_nominal_nm_rad": 2025876.0574188926,
+          "stiffness_headroom_nm_rad": 4123.942581107374,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4767.204928348935,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.6298145055770873e-10,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16122.997521734726,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10082.106150871305,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 26420.44612299108,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24060.723078208437,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6298145055770873e-10,
+          "eligible": true,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [],
+          "required_nominal_nm_rad": 2006224.3412619976,
+          "stiffness_headroom_nm_rad": 23775.658738002414,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5001.780636341125,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 4.656612873077392e-11,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 15696.28389036497,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 9104.138318266067,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 25239.020138420674,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 22737.643155396727,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 4.656612873077392e-11,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 1984832.8477929854,
+          "stiffness_headroom_nm_rad": 45167.15220701462,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4618.195016999845,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.1641532182693481e-10,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 15122.603936090483,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 9035.333743261988,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24558.26656427502,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 22247.839123283396,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.1641532182693481e-10,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 1966106.4526334347,
+          "stiffness_headroom_nm_rad": 63893.547366565326,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 3
+        }
+      ],
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2030000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        }
+      ],
+      "required_margin_nm_rad": 0.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 3
+        }
+      ],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5165.9619324933265,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.862645149230957e-10,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16746.882394093274,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10201.680352347856,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 27187.17498386367,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24631.20867154696,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.862645149230957e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2025876.0574188926,
+          "stiffness_headroom_nm_rad": -15876.057418892626,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4767.204928348935,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.6298145055770873e-10,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16122.997521734726,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10082.106150871305,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 26420.44612299108,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24060.723078208437,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6298145055770873e-10,
+          "eligible": true,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [],
+          "required_nominal_nm_rad": 2006224.3412619976,
+          "stiffness_headroom_nm_rad": 3775.658738002414,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5001.780636341125,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 4.656612873077392e-11,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 15696.28389036497,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 9104.138318266067,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 25239.020138420674,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 22737.643155396727,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 4.656612873077392e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 1984832.8477929854,
+          "stiffness_headroom_nm_rad": 25167.152207014617,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4618.195016999845,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.1641532182693481e-10,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 15122.603936090483,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 9035.333743261988,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24558.26656427502,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 22247.839123283396,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.1641532182693481e-10,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 1966106.4526334347,
+          "stiffness_headroom_nm_rad": 43893.547366565326,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4
+        }
+      ],
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2010000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "required_margin_nm_rad": 0.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 3
+        }
+      ],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5165.9619324933265,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.862645149230957e-10,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16746.882394093274,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10201.680352347856,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 27187.17498386367,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24631.20867154696,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.862645149230957e-10,
+          "eligible": true,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [],
+          "required_nominal_nm_rad": 2025876.0574188926,
+          "stiffness_headroom_nm_rad": 4123.942581107374,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4767.204928348935,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.6298145055770873e-10,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16122.997521734726,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10082.106150871305,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 26420.44612299108,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24060.723078208437,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6298145055770873e-10,
+          "eligible": true,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [],
+          "required_nominal_nm_rad": 2006224.3412619976,
+          "stiffness_headroom_nm_rad": 23775.658738002414,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5001.780636341125,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 4.656612873077392e-11,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 15696.28389036497,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 9104.138318266067,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 25239.020138420674,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 22737.643155396727,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 4.656612873077392e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 1984832.8477929854,
+          "stiffness_headroom_nm_rad": 45167.15220701462,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4618.195016999845,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.1641532182693481e-10,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 15122.603936090483,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 9035.333743261988,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24558.26656427502,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 22247.839123283396,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.1641532182693481e-10,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 1966106.4526334347,
+          "stiffness_headroom_nm_rad": 63893.547366565326,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 3
+        }
+      ],
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2030000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "required_margin_nm_rad": 0.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 3
+        }
+      ],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5166.961932493234,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.0000000000931322,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16747.88239409318,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10202.680352347763,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 27188.174983863577,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24632.208671546865,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 9.313216864370588e-11,
+          "eligible": false,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2025877.1685300036,
+          "stiffness_headroom_nm_rad": -15877.168530003633,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4768.204928348841,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.000000000069849,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16123.997521734633,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10083.106150871212,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 26421.44612299099,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24061.723078208346,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.984901546047695e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [],
+          "required_nominal_nm_rad": 2006225.4523731086,
+          "stiffness_headroom_nm_rad": 3774.5476268914063,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5002.780636341241,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 1.0000000001629814,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 15697.283890365086,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 9105.138318266183,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 25240.02013842079,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 22738.643155396843,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6298140614878776e-10,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 1984833.9589040966,
+          "stiffness_headroom_nm_rad": 25166.041095903376,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4619.195016999752,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.000000000023283,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 15123.603936090389,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 9036.333743261894,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24559.266564274927,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 22248.839123283302,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 2.3282931138624008e-11,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 1966107.5637445457,
+          "stiffness_headroom_nm_rad": 43892.43625545432,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [],
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2010000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        }
+      ],
+      "required_margin_nm_rad": 1.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4
+        }
+      ],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5166.961932493234,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.0000000000931322,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16747.88239409318,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10202.680352347763,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 27188.174983863577,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24632.208671546865,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 9.313216864370588e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [],
+          "required_nominal_nm_rad": 2025877.1685300036,
+          "stiffness_headroom_nm_rad": 4122.831469996367,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4768.204928348841,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.000000000069849,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16123.997521734633,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10083.106150871212,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 26421.44612299099,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24061.723078208346,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.984901546047695e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [],
+          "required_nominal_nm_rad": 2006225.4523731086,
+          "stiffness_headroom_nm_rad": 23774.547626891406,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5002.780636341241,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 1.0000000001629814,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 15697.283890365086,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 9105.138318266183,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 25240.02013842079,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 22738.643155396843,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6298140614878776e-10,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 1984833.9589040966,
+          "stiffness_headroom_nm_rad": 45166.041095903376,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4619.195016999752,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.000000000023283,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 15123.603936090389,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 9036.333743261894,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24559.266564274927,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 22248.839123283302,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 2.3282931138624008e-11,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 1966107.5637445457,
+          "stiffness_headroom_nm_rad": 63892.43625545432,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [],
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2030000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        }
+      ],
+      "required_margin_nm_rad": 1.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 3
+        }
+      ],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5166.961932493234,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.0000000000931322,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16747.88239409318,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10202.680352347763,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 27188.174983863577,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24632.208671546865,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 9.313216864370588e-11,
+          "eligible": false,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2025877.1685300036,
+          "stiffness_headroom_nm_rad": -15877.168530003633,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4768.204928348841,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.000000000069849,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16123.997521734633,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10083.106150871212,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 26421.44612299099,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24061.723078208346,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.984901546047695e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [],
+          "required_nominal_nm_rad": 2006225.4523731086,
+          "stiffness_headroom_nm_rad": 3774.5476268914063,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5002.780636341241,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 1.0000000001629814,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 15697.283890365086,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 9105.138318266183,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 25240.02013842079,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 22738.643155396843,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6298140614878776e-10,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 1984833.9589040966,
+          "stiffness_headroom_nm_rad": 25166.041095903376,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4619.195016999752,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.000000000023283,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 15123.603936090389,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 9036.333743261894,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24559.266564274927,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 22248.839123283302,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 2.3282931138624008e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 1966107.5637445457,
+          "stiffness_headroom_nm_rad": 43892.43625545432,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4
+        }
+      ],
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2010000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "required_margin_nm_rad": 1.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 3
+        }
+      ],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5166.961932493234,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.0000000000931322,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16747.88239409318,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10202.680352347763,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 27188.174983863577,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24632.208671546865,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 9.313216864370588e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [],
+          "required_nominal_nm_rad": 2025877.1685300036,
+          "stiffness_headroom_nm_rad": 4122.831469996367,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4768.204928348841,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.000000000069849,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 16123.997521734633,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 10083.106150871212,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 26421.44612299099,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24061.723078208346,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.984901546047695e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [],
+          "required_nominal_nm_rad": 2006225.4523731086,
+          "stiffness_headroom_nm_rad": 23774.547626891406,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 5002.780636341241,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 1.0000000001629814,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 15697.283890365086,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 9105.138318266183,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 25240.02013842079,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 22738.643155396843,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6298140614878776e-10,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 1984833.9589040966,
+          "stiffness_headroom_nm_rad": 45166.041095903376,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 4619.195016999752,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 1.000000000023283,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 15123.603936090389,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 9036.333743261894,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 24559.266564274927,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 22248.839123283302,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 2.3282931138624008e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 1966107.5637445457,
+          "stiffness_headroom_nm_rad": 63892.43625545432,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 3
+        }
+      ],
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2030000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "required_margin_nm_rad": 1.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 5.9,
+          "updates": 3
+        }
+      ],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41665.96193249328,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.00000000014,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53246.88239409323,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46701.68035234781,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 63687.174983863624,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61131.20867154691,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.382431946694851e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2066431.6129744481,
+          "stiffness_headroom_nm_rad": -56431.61297444813,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41267.20492834889,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.00000000012,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 52622.99752173468,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46582.10615087126,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 62920.44612299104,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 60560.72307820839,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.1641532182693481e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2046779.896817553,
+          "stiffness_headroom_nm_rad": -36779.89681755309,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41501.78063634108,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 36500.0,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 52196.283890364924,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 45604.13831826602,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 61739.02013842063,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 59237.64315539668,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 0.0,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap",
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2025388.403348541,
+          "stiffness_headroom_nm_rad": -15388.403348540887,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41118.195016999794,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.000000000065,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 51622.60393609043,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 45535.33374326194,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61058.26656427497,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 58747.839123283346,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.548361852765083e-11,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2006662.0081889902,
+          "stiffness_headroom_nm_rad": 3337.9918110098224,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [],
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2010000,
+      "ranked_verified": [],
+      "required_margin_nm_rad": 36500.0,
+      "resized_selected": [],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41665.96193249328,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.00000000014,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53246.88239409323,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46701.68035234781,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 63687.174983863624,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61131.20867154691,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.382431946694851e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2066431.6129744481,
+          "stiffness_headroom_nm_rad": -36431.61297444813,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41267.20492834889,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.00000000012,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 52622.99752173468,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46582.10615087126,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 62920.44612299104,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 60560.72307820839,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.1641532182693481e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2046779.896817553,
+          "stiffness_headroom_nm_rad": -16779.89681755309,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41501.78063634108,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 36500.0,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 52196.283890364924,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 45604.13831826602,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 61739.02013842063,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 59237.64315539668,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 0.0,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2025388.403348541,
+          "stiffness_headroom_nm_rad": 4611.596651459113,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41118.195016999794,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.000000000065,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 51622.60393609043,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 45535.33374326194,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61058.26656427497,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 58747.839123283346,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.548361852765083e-11,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2006662.0081889902,
+          "stiffness_headroom_nm_rad": 23337.991811009822,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [],
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2030000,
+      "ranked_verified": [],
+      "required_margin_nm_rad": 36500.0,
+      "resized_selected": [],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41665.96193249328,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.00000000014,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53246.88239409323,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46701.68035234781,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 63687.174983863624,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61131.20867154691,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.382431946694851e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2066431.6129744481,
+          "stiffness_headroom_nm_rad": -56431.61297444813,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41267.20492834889,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.00000000012,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 52622.99752173468,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46582.10615087126,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 62920.44612299104,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 60560.72307820839,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.1641532182693481e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2046779.896817553,
+          "stiffness_headroom_nm_rad": -36779.89681755309,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41501.78063634108,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 36500.0,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 52196.283890364924,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 45604.13831826602,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 61739.02013842063,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 59237.64315539668,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 0.0,
+          "eligible": false,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2025388.403348541,
+          "stiffness_headroom_nm_rad": -15388.403348540887,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41118.195016999794,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.000000000065,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 51622.60393609043,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 45535.33374326194,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61058.26656427497,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 58747.839123283346,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.548361852765083e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 2006662.0081889902,
+          "stiffness_headroom_nm_rad": 3337.9918110098224,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [],
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2010000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "required_margin_nm_rad": 36500.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4
+        }
+      ],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41665.96193249328,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.00000000014,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53246.88239409323,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46701.68035234781,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 63687.174983863624,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61131.20867154691,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.382431946694851e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2066431.6129744481,
+          "stiffness_headroom_nm_rad": -36431.61297444813,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41267.20492834889,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.00000000012,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 52622.99752173468,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46582.10615087126,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 62920.44612299104,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 60560.72307820839,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.1641532182693481e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2046779.896817553,
+          "stiffness_headroom_nm_rad": -16779.89681755309,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41501.78063634108,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 36500.0,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 52196.283890364924,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 45604.13831826602,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 61739.02013842063,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 59237.64315539668,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 0.0,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 2025388.403348541,
+          "stiffness_headroom_nm_rad": 4611.596651459113,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41118.195016999794,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 36500.000000000065,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 51622.60393609043,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 45535.33374326194,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61058.26656427497,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 58747.839123283346,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.548361852765083e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 2006662.0081889902,
+          "stiffness_headroom_nm_rad": 23337.991811009822,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 3
+        }
+      ],
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2030000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "required_margin_nm_rad": 36500.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 3
+        }
+      ],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 42165.96193249323,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000009,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53746.882394093176,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 47201.68035234776,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 64187.17498386357,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61631.20867154686,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 8.731149137020111e-11,
+          "eligible": false,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2066987.1685300036,
+          "stiffness_headroom_nm_rad": -56987.16853000363,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41767.20492834884,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.000000000065,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53122.99752173463,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 47082.10615087121,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 63420.44612299099,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61060.72307820834,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.548361852765083e-11,
+          "eligible": false,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2047335.4523731086,
+          "stiffness_headroom_nm_rad": -37335.452373108594,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 42001.78063634124,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000016,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 52696.283890365085,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 46104.13831826618,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 62239.02013842079,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 59737.64315539684,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6007106751203537e-10,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap",
+            "nominal_stiffness_exceeds_cap",
+            "unassessed_above_upper_witness"
+          ],
+          "required_nominal_nm_rad": 2025943.9589040966,
+          "stiffness_headroom_nm_rad": -15943.958904096624,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41618.19501699975,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000002,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 52122.60393609039,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46035.333743261894,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61558.26656427493,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 59247.8391232833,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 2.1827872842550278e-11,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2007217.5637445457,
+          "stiffness_headroom_nm_rad": 2782.4362554543186,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [],
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2010000,
+      "ranked_verified": [],
+      "required_margin_nm_rad": 37000.0,
+      "resized_selected": [],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 42165.96193249323,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000009,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53746.882394093176,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 47201.68035234776,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 64187.17498386357,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61631.20867154686,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 8.731149137020111e-11,
+          "eligible": false,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2066987.1685300036,
+          "stiffness_headroom_nm_rad": -36987.16853000363,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41767.20492834884,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.000000000065,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53122.99752173463,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 47082.10615087121,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 63420.44612299099,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61060.72307820834,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.548361852765083e-11,
+          "eligible": false,
+          "mass_headroom_kg": 0.010493143692307583,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2047335.4523731086,
+          "stiffness_headroom_nm_rad": -17335.452373108594,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 42001.78063634124,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000016,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 52696.283890365085,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 46104.13831826618,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 62239.02013842079,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 59737.64315539684,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6007106751203537e-10,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap",
+            "unassessed_above_upper_witness"
+          ],
+          "required_nominal_nm_rad": 2025943.9589040966,
+          "stiffness_headroom_nm_rad": 4056.041095903376,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41618.19501699975,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000002,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 52122.60393609039,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46035.333743261894,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61558.26656427493,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 59247.8391232833,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 2.1827872842550278e-11,
+          "eligible": false,
+          "mass_headroom_kg": -0.014014216307692395,
+          "reasons": [
+            "forearm_mass_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2007217.5637445457,
+          "stiffness_headroom_nm_rad": 22782.43625545432,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [],
+      "mass_cap_kg": 0.79,
+      "nominal_cap_nm_rad": 2030000,
+      "ranked_verified": [],
+      "required_margin_nm_rad": 37000.0,
+      "resized_selected": [],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 42165.96193249323,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000009,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53746.882394093176,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 47201.68035234776,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 64187.17498386357,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61631.20867154686,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 8.731149137020111e-11,
+          "eligible": false,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2066987.1685300036,
+          "stiffness_headroom_nm_rad": -56987.16853000363,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41767.20492834884,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.000000000065,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53122.99752173463,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 47082.10615087121,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 63420.44612299099,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61060.72307820834,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.548361852765083e-11,
+          "eligible": false,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2047335.4523731086,
+          "stiffness_headroom_nm_rad": -37335.452373108594,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 42001.78063634124,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000016,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 52696.283890365085,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 46104.13831826618,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 62239.02013842079,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 59737.64315539684,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6007106751203537e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap",
+            "unassessed_above_upper_witness"
+          ],
+          "required_nominal_nm_rad": 2025943.9589040966,
+          "stiffness_headroom_nm_rad": -15943.958904096624,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41618.19501699975,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000002,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 52122.60393609039,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46035.333743261894,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61558.26656427493,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 59247.8391232833,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 2.1827872842550278e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 2007217.5637445457,
+          "stiffness_headroom_nm_rad": 2782.4362554543186,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [],
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2010000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "required_margin_nm_rad": 37000.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4
+        }
+      ],
+      "unresolved_competitors": []
+    },
+    {
+      "candidates": [
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 42165.96193249323,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1818122.48974451,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000009,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1823288.4516770032,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53746.882394093176,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1806541.56928291,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 47201.68035234776,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1813086.7713246555,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 64187.17498386357,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1796101.2766931397,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61631.20867154686,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1798657.2430054564,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 8.731149137020111e-11,
+          "eligible": false,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2066987.1685300036,
+          "stiffness_headroom_nm_rad": -36987.16853000363,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "actual_wall_mm": 5.9,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41767.20492834884,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1800834.702207449,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.000000000065,
+              "indicated_mm": 5.88,
+              "lower_nm_rad": 1805601.9071357977,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 53122.99752173463,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1789478.909614063,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 47082.10615087121,
+              "indicated_mm": 5.9,
+              "lower_nm_rad": 1795519.8009849265,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 63420.44612299099,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1779181.4610128067,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61060.72307820834,
+              "indicated_mm": 5.92,
+              "lower_nm_rad": 1781541.1840575894,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 6.548361852765083e-11,
+          "eligible": false,
+          "mass_headroom_kg": 0.0304931436923076,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "required_nominal_nm_rad": 2047335.4523731086,
+          "stiffness_headroom_nm_rad": -17335.452373108594,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 42001.78063634124,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1781347.7823773457,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000016,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1786349.5630136868,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 52696.283890365085,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1770653.2791233219,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 46104.13831826618,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1777245.4246954208,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 62239.02013842079,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1761110.5428752662,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": 2025877
+            },
+            {
+              "effective_margin_nm_rad": 59737.64315539684,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1763611.91985829,
+              "lower_pass": true,
+              "upper_source": "passing_nominal_witness",
+              "upper_status": "unassessed_above_upper_witness",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": 2025877
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 1.6007106751203537e-10,
+          "eligible": false,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [
+            "unassessed_above_upper_witness"
+          ],
+          "required_nominal_nm_rad": 2025943.9589040966,
+          "stiffness_headroom_nm_rad": 4056.041095903376,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008415869020470467
+        },
+        {
+          "actual_wall_mm": 6.1,
+          "checks": [
+            {
+              "effective_margin_nm_rad": 41618.19501699975,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1764877.6123530914,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 37000.00000000002,
+              "indicated_mm": 6.08,
+              "lower_nm_rad": 1769495.807370091,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 52122.60393609039,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1754373.2034340007,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 46035.333743261894,
+              "indicated_mm": 6.1,
+              "lower_nm_rad": 1760460.4736268292,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 61558.26656427493,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1744937.5408058162,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.0,
+              "verified_upper_nm_rad": null
+            },
+            {
+              "effective_margin_nm_rad": 59247.8391232833,
+              "indicated_mm": 6.12,
+              "lower_nm_rad": 1747247.9682468078,
+              "lower_pass": true,
+              "upper_source": "full_interval",
+              "upper_status": "verified",
+              "velocity_phase": 0.5,
+              "verified_upper_nm_rad": null
+            }
+          ],
+          "effective_margin_surplus_nm_rad": 2.1827872842550278e-11,
+          "eligible": true,
+          "mass_headroom_kg": 0.005985783692307622,
+          "reasons": [],
+          "required_nominal_nm_rad": 2007217.5637445457,
+          "stiffness_headroom_nm_rad": 22782.43625545432,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "fixed_selected": [],
+      "mass_cap_kg": 0.81,
+      "nominal_cap_nm_rad": 2030000,
+      "ranked_verified": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008481249415352941
+        }
+      ],
+      "required_margin_nm_rad": 37000.0,
+      "resized_selected": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 4
+        }
+      ],
+      "unresolved_competitors": [
+        {
+          "actual_wall_mm": 6.1,
+          "updates": 3
+        }
+      ]
+    }
+  ],
+  "schema": "daedalus.fixture_section_wall_resize.v1",
+  "scope": "Continuous support rating sized at 10% loss with nominal upper endpoint checked. Thick three-update upper endpoint is conservatively limited to the archived passing rating. Tracking RMS and forearm mass use frozen rigid trajectories. Resized station 02 performance is unassessed.",
+  "source_sha256": [
+    "196d2bafa96071351431d17b0af59b5ca3d73c1d15daa7c7792158287155635b",
+    "e40a2d5caac4192b0ee6c9aace1889a4c3034709967d55da0456c37d46624b61",
+    "9f7fb5946424fb40994e9bca0993df7a3249ed81234ccedb0ca403a132bc3568",
+    "6d13c7776c8a35d72455d4537bd31a8871588fd0e66b095eff625b481e378b21"
+  ],
+  "split": "development",
+  "station02_at_frozen_ratings": [
+    {
+      "actual_wall_mm": 5.9,
+      "cases": [
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008401427819318947,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008328661113659517,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008391628893441349,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.0082933426298438,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008336274525120743,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008294137487904389,
+          "velocity_phase": 0.5
+        }
+      ],
+      "status": "available",
+      "updates": 3
+    },
+    {
+      "actual_wall_mm": 5.9,
+      "cases": [
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008466697974024705,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008394309390178484,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008456516442321734,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008358752445466237,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008401037466958623,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008359127038933236,
+          "velocity_phase": 0.5
+        }
+      ],
+      "status": "available",
+      "updates": 4
+    },
+    {
+      "actual_wall_mm": 6.1,
+      "cases": [],
+      "status": "unassessed",
+      "updates": 3
+    },
+    {
+      "actual_wall_mm": 6.1,
+      "cases": [],
+      "status": "unassessed",
+      "updates": 4
+    }
+  ]
+}

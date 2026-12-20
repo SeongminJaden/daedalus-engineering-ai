@@ -1036,3 +1036,5 @@ The [thicker forearm matrix](embodiment-fixture-section-design-thick-matrix-v1.j
 The [wall selector](embodiment-fixture-section-wall-selector-v1.json) joins four sets of six station 01 records using signed error relative to the physical wall and encoder offset. Keep station 02 checks separate. An unassessed design carries no station 02 verdict. No new trajectories enter this screen.
 
 The [margin study](embodiment-fixture-section-wall-margin-v1.json) reuses the matched station 01 evidence. The requested residual stiffness is a decision input. Keep it separate from the measured or simulated load and the assumed 10% loss.
+
+The [resized support comparison](embodiment-fixture-section-wall-resize-v1.json) pairs fixed and resized decisions under identical caps. Preserve the distinction between a known upper bound and a passing witness. Station 02 rows describe only the original ratings. Resizing adds no new trajectories.

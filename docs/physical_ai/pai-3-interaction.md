@@ -401,3 +401,5 @@ The [controller and support selector](embodiment.md#selecting-a-controller-and-s
 [Forearm and controller selection](embodiment.md#forearm-and-controller-selection) ranks wall thickness and payload adoption jointly under link mass and nominal stiffness limits. The objective ranks only the matched station 01 cases.
 
 [Residual stiffness screening](embodiment.md#selecting-for-residual-stiffness) shifts the preferred wall from 5.90 to 6.10 mm under the illustrated 1 N·m/rad requirement at fixed schedule ratings and a 0.81 kg link mass cap.
+
+[Support resizing](embodiment.md#resizing-the-support) changes which forearm and update count minimize worst station 01 tracking error under a residual stiffness constraint. Test transfer with the selected ratings frozen.

@@ -12886,3 +12886,9 @@ Run `python -m scripts.workcell_jacket_width` for the [width comparison](workcel
 | 128 | 8 | 2.979997 | 2.580014 |
 
 A fixed 2.54 mm blade retains 4.813 µm on the limiting side of the export after the execution allowance. At 2.55 mm, the fixed command fails by 0.187 µm per side. Eight commands and 128 bins admit 2.58 mm blades with only about 7 nm remaining. The calculation assumes exact bin identification and does not include blade manufacturing errors.
+
+### Independent blade errors
+
+Run `python -m scripts.workcell_jacket_tolerance` to reproduce the [WEB 400 tolerance screen](workcell-jacket-tolerance-v1.json) with the archived GLBs. The 3.5 mm head spans 505.26 to 510.76 mm over the uncertain axial position. At a nominal width of 2.54 mm, all 32 combinations of signed error bounds agree in their minimum with the interval calculation. The model allows ±10 µm common lateral motion and ±2 µm independent center errors. Increasing the full-width tolerance from ±4 to ±6 µm changes the export's worst side clearance from +0.813 to −0.187 µm.
+
+At ±4 µm, applying the source command to the export gives −26.153 µm. Applying the export command to the source leaves +189.033 µm. The asymmetric transfer arises from the shift of the feasible interval. These are projected geometric clearances under assumed tolerances. They do not establish physical assembly performance.

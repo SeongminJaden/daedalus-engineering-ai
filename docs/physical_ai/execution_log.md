@@ -16552,3 +16552,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Residual stiffness](embodiment.md#selecting-for-residual-stiffness) reverses the baseline ranking when nominal support ratings remain fixed. Next allow support resizing under the same mass, stiffness and margin constraints. Recheck full interval feasibility before claiming any wall advantage. Preserve the fixed-rating comparison.
 
 [WEB 400 blade sizing](pai-2-compression.md#blade-sizing-with-a-lateral-error-allowance) admits a fixed 2.54 mm width under ±10 µm common lateral error. Next test independent blade placement and width errors in addition to shared motion. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Support resizing and independent blade errors — 2026-12-20 KST
+
+[Support resizing](embodiment.md#resizing-the-support) changes the preferred wall as the stiffness cap increases. Next evaluate station 02 transfer for the 6.10 mm wall with three and four updates at matched readings and encoder origins. Retain upper endpoints and freeze the station 01 ratings before transfer.
+
+[WEB 400 blade errors](pai-2-compression.md#independent-blade-errors) reverse the sign of export clearance between ±4 and ±6 µm width tolerances. Next test whether command quantization preserves the narrow feasible interval under transfer. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

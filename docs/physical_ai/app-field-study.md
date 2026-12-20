@@ -435,3 +435,5 @@ For the [discrete command test](pai-2-compression.md#discrete-lateral-commands-f
 For [lateral execution error](pai-2-compression.md#lateral-execution-error-at-fixed-command-count), first count bins that admit no shift after applying the error bound. Additional commands cannot recover those bins. Only compare command counts among settings with complete coverage.
 
 For [blade sizing](pai-2-compression.md#blade-sizing-with-a-lateral-error-allowance), retain 2.54 and 2.55 mm widths as fixed-command controls at ±10 µm lateral error. Report whether a width change or a larger command set restores clearance. Keep manufacturing tolerance separate from common lateral motion.
+
+For [independent blade errors](pai-2-compression.md#independent-blade-errors), compare each mesh's optimized command with the same command transferred from the source. Retain both ±4 and ±6 µm full-width controls. The WEB 400 comparison is an offline reference only.

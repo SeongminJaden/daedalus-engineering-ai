@@ -1,0 +1,98 @@
+{
+  "schema": "daedalus.jacket_tolerance.v1",
+  "job": 400,
+  "width_sha256": "bb4cdbb5cd955dc885bea74a909ea5258f258a02ceea193a23e00d4908ec988f",
+  "width_mm": 2.54,
+  "common_error_mm": 0.01,
+  "span_mm": [
+    505.26,
+    510.76
+  ],
+  "scope": "One command per mesh over 508.01 +/- 1 mm, 3.5 mm long blades. 32 signed combinations of motion, independent placement and full-width errors.",
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "bounds_mm": [
+      [
+        -1.5000004768371582,
+        1.499998152256012
+      ],
+      [
+        -1.499999314546585,
+        1.5000030398368835
+      ]
+    ],
+    "rows": [
+      {
+        "center_error_mm": 0,
+        "full_width_error_mm": 0,
+        "shift_mm": -5.811452865600586e-07,
+        "side_margin_mm": 0.2199987334012985,
+        "corner_min_mm": 0.2199987334012985
+      },
+      {
+        "center_error_mm": 0.002,
+        "full_width_error_mm": 0.004,
+        "shift_mm": -5.811452865600586e-07,
+        "side_margin_mm": 0.2159987334012985,
+        "corner_min_mm": 0.2159987334012985
+      },
+      {
+        "center_error_mm": 0.002,
+        "full_width_error_mm": 0.006,
+        "shift_mm": -5.811452865600586e-07,
+        "side_margin_mm": 0.2149987334012986,
+        "corner_min_mm": 0.2149987334012986
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "bounds_mm": [
+      [
+        -1.658372430746212,
+        1.2578468322753906
+      ],
+      [
+        -1.3117790222167969,
+        1.5203150377157897
+      ]
+    ],
+    "rows": [
+      {
+        "center_error_mm": 0,
+        "full_width_error_mm": 0,
+        "shift_mm": -0.026966094970703125,
+        "side_margin_mm": 0.004812927246093732,
+        "corner_min_mm": 0.004812927246093723
+      },
+      {
+        "center_error_mm": 0.002,
+        "full_width_error_mm": 0.004,
+        "shift_mm": -0.026966094970703125,
+        "side_margin_mm": 0.0008129272460937302,
+        "corner_min_mm": 0.0008129272460937198
+      },
+      {
+        "center_error_mm": 0.002,
+        "full_width_error_mm": 0.006,
+        "shift_mm": -0.026966094970703125,
+        "side_margin_mm": -0.00018707275390615966,
+        "corner_min_mm": -0.00018707275390617006
+      }
+    ]
+  },
+  "source_to_export": {
+    "center_error_mm": 0.002,
+    "full_width_error_mm": 0.004,
+    "shift_mm": -5.811452865600586e-07,
+    "side_margin_mm": -0.026152586579322838,
+    "corner_min_mm": -0.026152586579322845
+  },
+  "export_to_source": {
+    "center_error_mm": 0.002,
+    "full_width_error_mm": 0.004,
+    "shift_mm": -0.026966094970703125,
+    "side_margin_mm": 0.18903321957588193,
+    "corner_min_mm": 0.18903321957588193
+  }
+}

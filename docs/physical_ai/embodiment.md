@@ -2067,3 +2067,9 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_margin --mas
 | 37,000 | No candidate | No candidate |
 
 The 5.90 mm designs retain less than 1 N·m/rad because their ratings were rounded up from the sampled minimum. With those ratings fixed, the 6.10 mm designs retain 36,107 and 36,940 N·m/rad for four and three updates respectively. These margin requirements are illustrative. Allowing a different support rating could change the selection. The thicker forearm still lacks station 02 transfer evidence.
+
+### Resizing the support
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_resize` for the [paired comparison](embodiment-fixture-section-wall-resize-v1.json). For each wall and update count, take the largest lower stiffness bound over six station 01 conditions, add the required residual margin and divide by 0.90. Check the nominal rating against every upper bound. For the 6.10 mm wall with three updates, the archive establishes feasibility only up to the passing nominal rating. Higher ratings remain unassessed.
+
+At a 0.81 kg forearm cap and 1 N·m/rad required margin, resizing selects three updates with a 6.10 mm wall under a 2.01 MN·m/rad cap and a 5.90 mm wall under 2.03 MN·m/rad. Fixed ratings select the thicker wall at both caps. The ranking uses frozen rigid trajectory errors and assumes continuously selectable support stiffness. Support mass and station 02 performance after resizing remain unknown.
