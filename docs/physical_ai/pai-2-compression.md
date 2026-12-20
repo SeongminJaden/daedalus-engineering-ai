@@ -12494,3 +12494,19 @@ Run `python -m scripts.workcell_joint_clearance WEB_400.glb` for the [shared per
 | 12.25 µm | 8 | 3 |
 
 The bounds coincide for both the source and WEB 400. At 12.25 µm the positive chord and positive yaw put target 5 below the 0.5 µm allowance on trays 0, 2 and 3 together. The minimum gap remains positive. This example separates the number of exposed commands from the number affected by a single calibration error.
+
+### Cable identity without absolute position
+
+Run `python -m scripts.workcell_jacket_windows` for the [contiguous crop counts](workcell-jacket-windows-v1.json). The input is the frozen [first-hit scan](#cable-classes-from-spatial-first-hits). Each of eight strands supplies one uniform code. We enumerate all contiguous crops of a given width with equal weight. A lookup receives only the observed sequence. Since the source classes alternate, identifying the first class determines the whole crop. For each observed sequence we count the more frequent first class, giving an upper bound on correctly labeled crops for this bundle.
+
+| Visible strands | WEB 400, known direction | WEB 400, either direction | Source, either direction |
+|---|---:|---:|---:|
+| 1 | 4/8 | 8/16 | 16/16 |
+| 2 | 4/7 | 7/14 | 14/14 |
+| 3 | 4/6 | 6/12 | 12/12 |
+| 4 | 5/5 | 5/10 | 10/10 |
+| 8 | 1/1 | 1/2 | 2/2 |
+
+With a known scan direction, four adjacent strands suffice to recover the source classes at all five starts. With equally likely directions, even the full export reads `A B A A A A B A` from either end. Reflection maps strand i to 7 − i, preserving its observed code while reversing its original class. Each crop therefore has an equally likely counterpart with the opposite labels. The grouped local control has the same single-strand ceiling but permits perfect recovery at width five in either direction.
+
+These are overlapping views of one synthetic harness. They measure ambiguity under exact color lookup. A calibrated camera pose or a geometric landmark gives additional information. This analysis extends the existing texture evidence without adding a service report.

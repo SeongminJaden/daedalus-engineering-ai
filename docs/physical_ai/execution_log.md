@@ -16360,3 +16360,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Half-bin runs](embodiment.md#velocity-grid-sensitivity-of-the-hold-rule) confirm dwell at 2.25 s on both rows under both rules. The blend has lower terminal error at this origin. Next test a fixed 75% early and 25% late mass update on both rows and origins. Compare worst-case error and dwell against the existing rules without tuning by station.
 
 [Joint clearance](pai-2-compression.md#simultaneous-clearance-losses) bounds simultaneous allowance losses at three of 20 for both source and archived WEB 400 at 12.25 µm. Offline APP identity control passed. Next revisit archived cable recognition under partial visibility. Test whether local sequences of jacket colors identify source classes when absolute transverse position is unavailable. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.
+
+### Fixed weights and harness direction — 2026-12-20 KST
+
+[75% early weight](embodiment.md#fixed-hold-weights-across-stations) passes all four development conditions but has 57.59 µm more worst-case terminal error than early-only. Next apply the existing tracked structural load calculation to the early-only heavy arm across both stations and velocity origins. Compare the required support stiffness with the prior row 02 estimate and keep rigid dwell separate.
+
+[Contiguous jacket views](pai-2-compression.md#cable-identity-without-absolute-position) show exact reflection ambiguity in archived WEB 400. Four visible strands suffice with known direction. The local grouped and alternating controls resolve all width-five crops in either direction. Next test whether a single distinguishable strand can break the ambiguity under partial visibility. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.

@@ -1684,3 +1684,15 @@ Run `python -m projects.manipulator.embodiment_fixture_section_early_phase` for 
 | 02 | 413.36 µm | 419.54 µm | 48.58 µm | 194.30 µm |
 
 Entries are position errors at 4 s. All four half-bin runs confirm dwell at 2.25 s and retain it through 4 s without torque clipping. At station 01 the lower-error rule changes with the velocity grid. Across the four station and origin combinations, retaining the first estimate meets dwell in all four and blending in three. These paired development cases share trajectories and cannot estimate population success rates.
+
+### Fixed hold weights across stations
+
+Run `python -m projects.manipulator.embodiment_fixture_section_weighted` for the [paired weight comparison](embodiment-fixture-section-weighted-v1.json). The controller uses 75% of the early estimate and 25% of the late estimate at both stations and velocity origins. Each replay matches all 384 pre-hold samples and both fitted windows of its equal-weight control.
+
+| Early weight | Dwell passes | Largest terminal position error | Largest terminal rotation error |
+|---|---:|---:|---:|
+| 50% | 3/4 | 539.05 µm | 4.200 mrad |
+| 75% | 4/4 | 481.44 µm | 3.750 mrad |
+| 100% | 4/4 | 423.85 µm | 3.301 mrad |
+
+All maxima occur at station 01 with zero velocity offset. The 75% rule maintains dwell through 4 s without torque clipping in every replay. It lowers the half-bin terminal errors to 64.09 and 72.92 µm relative to 196.71 and 194.30 µm for the early estimate alone. At zero offset, station 01 has only 18.56 µm left before the position limit. For the next structural analysis we retain the early estimate alone because it gives the smallest maximum error on these four development cases. This choice requires independent evaluation.

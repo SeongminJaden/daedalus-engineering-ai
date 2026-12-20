@@ -369,3 +369,5 @@ The offline [chord control](pai-2-compression.md#chord-limits-with-a-550-mm-refe
 Run `python -m scripts.workcell_paired_caps docs/physical_ai/complex-workcell-001.glb --candidate` as an offline [whole-cell control](pai-2-compression.md#paired-edges-across-the-workcell). At 12.04 µm the identity pair should flag only tray 0 target 5 with the 550 mm reference. Distinguish a missed 0.5 µm allowance from a nonpositive gap.
 
 For the [shared perturbation control](pai-2-compression.md#simultaneous-clearance-losses), run `python -m scripts.workcell_joint_clearance docs/physical_ai/complex-workcell-001.glb --candidate`. Confirm that the witnessed and upper counts agree on the identity pair. If a future export leaves a gap between counts, report both bounds.
+
+The [jacket crop controls](pai-2-compression.md#cable-identity-without-absolute-position) distinguish single-strand color loss from reflection ambiguity. Run `python -m scripts.workcell_jacket_windows` on the frozen scan. At width five with unknown direction, the alternating and grouped local fixtures each permit 8/8 correct crops. Preserve camera direction as a separate field in future APP observations.

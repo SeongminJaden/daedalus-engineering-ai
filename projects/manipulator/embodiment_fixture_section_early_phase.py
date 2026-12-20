@@ -8,7 +8,7 @@ from .embodiment_fixture_section_early_hold import record,verify,SECTIONS,ref,tr
 ZERO_SHA="5635a528e515d3d8acf8353561cf2597fd06ca720c3ae8653a1a5ee24bacb07b"
 
 
-def run_cell(cell):
+def run_cell(cell, *, phase=.5, three_quarter_early=False):
     task,early=cell
     digest=hashlib.sha256()
     ticks=0
@@ -18,7 +18,7 @@ def run_cell(cell):
             record(digest,[i,sub,q.tolist(),v.tolist(),a.tolist(),tau.tolist()])
             ticks+=1
     run=trial(SECTIONS[-1],task_id=task,predictor_uses_plant=True,torque_uses_plant=True,estimator_uses_plant=True,
-              retain_early_mass=early,velocity_phase=.5,plant_sample=observe)
+              retain_early_mass=early,velocity_phase=phase,three_quarter_early=three_quarter_early,plant_sample=observe)
     return run,digest.hexdigest(),ticks
 
 

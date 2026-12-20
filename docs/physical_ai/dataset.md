@@ -972,3 +972,5 @@ For the [hold mass diagnostic](embodiment-fixture-section-hold-mass-v1.json), di
 The [early-estimate comparison](embodiment-fixture-section-early-hold-v1.json) pairs each development task with its frozen blend by pre-hold digest. Both arms use observations. Keep the known-mass diagnostic separate. Record the signed terminal change even when dwell status is unchanged.
 
 For the [half-bin comparison](embodiment-fixture-section-early-phase-v1.json), pair hold rules within each station and velocity origin by the pre-hold digest. Across origins only the initial raw observation history must match. Altered payload estimates can change subsequent motion. Keep both origins on the development split.
+
+The [fixed-weight comparison](embodiment-fixture-section-weighted-v1.json) records 0.75 and 0.25 as shared coefficients. Group by station and velocity origin before comparing policies. Count all assigned trials for dwell and report the number of available endpoints beside the maxima.

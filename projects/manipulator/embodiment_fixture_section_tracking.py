@@ -20,9 +20,11 @@ def terms(arm,q,v,mass,com):
             ref.inverse_dynamics(arm,q,v,np.zeros(arm.dof),ref.DENSITY)+gravity+bias)
 
 
-def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None, retain_early_mass=False, velocity_phase=0.):
+def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None, retain_early_mass=False, velocity_phase=0., three_quarter_early=False):
     if hold_mass_override_kg is not None and not (np.isfinite(hold_mass_override_kg) and hold_mass_override_kg>=0):
         raise ValueError("Invalid hold mass override")
+    if three_quarter_early and (retain_early_mass or hold_mass_override_kg is not None):
+        raise ValueError("Incompatible hold rules")
     if velocity_phase not in (0.,.5):
         raise ValueError('Unsupported velocity origin')
     role=CELL[1]
@@ -74,6 +76,9 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
         if i==transfer:
             second=(dict(status="retained_early",mass_kg=first["mass_kg"]) if retain_early_mass
                     else blend(first,hold_fit(estimator_model,list(window),velocity_phase=velocity_phase)))
+            if three_quarter_early and second["mass_kg"] is not None:
+                second=dict(status="three_quarter_early",mass_kg=.75*first["mass_kg"]+.25*second["late_fit"]["mass_kg"],
+                            late_fit=second["late_fit"])
             if second["mass_kg"] is not None:
                 nominal_mass=second["mass_kg"]
             if hold_mass_override_kg is not None:
