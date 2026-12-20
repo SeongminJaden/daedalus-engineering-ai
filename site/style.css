@@ -10,14 +10,14 @@
 .pin-panel{margin-block:28px;padding:clamp(16px,3vw,40px);background:var(--panel);border:1px solid var(--line)}
 .pin-panel label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 #pin-value,#entry-value,.pin-results span{font-family:var(--mono);font-variant-numeric:tabular-nums}
-#pin-value,#entry-value{color:var(--lime)}
-#pin-diameter,#entry-depth{width:100%;accent-color:var(--lime);margin:12px 0 22px;cursor:pointer;min-height:28px}
+#pin-value,#entry-value,#ring-study output{color:var(--lime)}
+#pin-diameter,#entry-depth,#ring-study input{width:100%;accent-color:var(--lime);margin:12px 0 22px;cursor:pointer;min-height:28px}
 .pin-results>div{display:grid;grid-template-columns:170px 1fr 310px;align-items:center;gap:16px;border-top:1px solid var(--line);padding:16px 0}
 .pin-results span{font-size:14px}
 .pin-grid{display:grid;grid-template-columns:repeat(36,1fr);gap:2px}
 .pin-grid span{height:21px;background:#ed996b}
 .pin-grid .clear{background:var(--lime);border-radius:6px}
-#pin-reset{background:none;color:var(--teal);padding:4px 0;margin-top:10px;border:0;text-decoration:underline;cursor:pointer}
+#pin-reset,#ring-reset{background:none;color:var(--teal);padding:4px 0;margin-top:10px;border:0;text-decoration:underline;cursor:pointer}
 @media(max-width:990px){.pin-results>div{grid-template-columns:1fr;gap:8px}.pin-grid{grid-template-columns:repeat(18,1fr)}}
 
 #entry-study p{margin:16px 0}

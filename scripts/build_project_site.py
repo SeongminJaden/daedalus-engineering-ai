@@ -41,6 +41,11 @@ def render():
                   for row in json.loads(raw)['reference_scenarios'][0]['candidates']]
     page = (ROOT / 'site/template.html').read_text(encoding='utf-8')
     page = page.replace('{{DESIGN_QUERY}}', json.dumps(candidates, allow_nan=False).replace('<', r'\u003c'))
+    ring = (ROOT / 'docs/physical_ai/workcell-ring-grid-v1.json').read_bytes()
+    if hashlib.sha256(ring).hexdigest() != 'ca2af33af248cdbff682416961fd3efbea15bc22bcf409b95558f5e9b8eee6bc':
+        raise ValueError('Unexpected ring grid')
+    placements = json.loads(ring)['placements']
+    page = page.replace('{{RING}}', json.dumps([placements[k]['margins_um'] for k in keys], allow_nan=False))
     page = page.replace('{{ENTRY}}', json.dumps(limits, allow_nan=False))
     return page.replace('{{ROADMAP}}', '\n'.join(rows)).replace('{{GAPS}}', json.dumps(gaps, allow_nan=False))
 

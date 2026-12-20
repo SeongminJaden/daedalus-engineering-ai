@@ -1118,3 +1118,5 @@ The [retimed schedule](embodiment-wall-profile-schedule-v1.json) adds two develo
 The [frozen schedule matrix](embodiment-wall-profile-schedule-matrix-v1.json) adds two simulations. Keep the two earlier selection replays and four B controls linked by digest. The matrix is development evidence even though the update fractions stayed fixed for the two additional runs.
 
 The [station 02 schedule transfer](embodiment-wall-profile-schedule-transfer-v1.json) adds two zero-phase trajectories. Pair each with the corresponding archived B run. The combined count includes four station 01 cases used during development.
+
+The [two-station comparison](embodiment-wall-profile-schedule-stations-v1.json) contributes four half-bin simulations at station 02. The eight paired conditions comprise 16 development trajectories including earlier controls.

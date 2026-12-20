@@ -16792,3 +16792,9 @@ The [registration figure](workcell-probe-transfer.svg) distinguishes placement a
 [Station 02](embodiment.md#frozen-schedule-at-station-02) passed both zero-phase transfers. Next complete the station 02 half-bin cells for matched and torque-only assignments with both B and the frozen schedule. Reuse any exact archived controls.
 
 [WEB 400](pai-2-compression.md#ring-layouts-in-the-full-workcell) blocked 97/100 four-site settings at the same placement where WEB 415 cleared all 100. The 16-site ring cleared all 25 offsets. Next check the 16-site layout over all 36 workcell bushings with the same shifts, reusing the centered baseline and reporting per-placement changes. No organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Two stations and 36-seat grid — 2026-12-20 KST
+
+[Frozen schedule](embodiment.md#two-station-schedule-comparison) passed 8/8 versus 6/8 for B. Next test the 5.98 mm wall endpoint at station 01 in the two earlier limiting conditions. Preserve the frozen fractions and relative reading bias. Check archived coverage first.
+
+The [interactive registration study](pai-2-compression.md#registration-across-all-36-seats) found 139 blocked seat-offset pairs on WEB 400 and none on source replay. Next compare pin tolerance and allowable registration using the grid against the centered stock screen. Local source slopes were zero throughout. No new organizer email, uploads or spending. Live reports and APP eligibility remain unverified.

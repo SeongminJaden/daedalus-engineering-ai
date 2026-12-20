@@ -40,3 +40,5 @@ Job 415 is a negative control for the 5° flag only. [Directed insertion](pai-2-
 [Distributed depth sampling](pai-2-compression.md#local-and-distributed-depth-samples-at-equal-ray-count) provides a comparison for the job 415 witness. Each four-site ring cleared all 25 offsets, while four local samples gave ten blocked insertions. The local setting was selected from the prior failure.
 
 The [full-scene comparison](pai-2-compression.md#ring-layouts-in-the-full-workcell) limits the four-ray finding to the isolated export. At the same placement, only three of 100 four-site ring settings cleared in job 400. The 16-site ring cleared all 25 sampled offsets there.
+
+The [36-seat registration study](pai-2-compression.md#registration-across-all-36-seats) identifies two persistent blocked placements and eight sensitive to alignment. Use the two persistent cases to check any reported repair of the workcell geometry.

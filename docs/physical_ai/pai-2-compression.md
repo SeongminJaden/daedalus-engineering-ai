@@ -13327,3 +13327,17 @@ Run `python -m scripts.workcell_ring_transfer RETURNED_400.glb` to [replay the i
 | Ring, 16 rays | 0 / 25 | 0 / 25 | 0 / 25 |
 
 Eight rays gave a clear direction on the original bore at every sampled offset and phase. The same directions still produced 31 interferences on the workcell export. Sixteen rays gave at least 61.20 µm clearance on the workcell export, rounded to two decimals. A separate first-harmonic slope calculation reproduced all 350 ring margins within 0.000001 µm using the same ray heights and clearance routine. This comparison covers one placement. The isolated and full-scene exports have different triangle counts.
+
+### Registration across all 36 seats
+
+Run `python -m scripts.workcell_ring_grid RETURNED_400.glb` for the [per-seat margins](workcell-ring-grid-v1.json). The [interactive grid](https://SeongminJaden.github.io/daedalus-engineering-ai/#ring-title) varies X and Z in 100 µm steps from −200 to +200 µm. Each shift applies to the 16 inspection sites at every placement. The 19.2 mm pin pivots about each original bore center. The first harmonic of the measured heights gives the plane slope on the complete ring.
+
+| Result on WEB 400 | Seats |
+|---|---:|
+| Clear at every shift | 26 |
+| Varying with registration | 8 |
+| Blocked at every shift | 2 |
+
+Six seats blocked at zero shift. The count ranged from four to eight across the grid. Of 900 seat and offset combinations, 139 blocked on the export. All 900 directions cleared the original bores, with a minimum margin of 15.73 µm. Two seats, `bushing-2-6` and `bushing-3-4`, blocked at all offsets. The smallest export margin was −145.19 µm on `bushing-2-6` at (+200, +200) µm.
+
+The calculation reproduced all 36 archived centered pairs and all 25 pairs at `bushing-3-0` within 0.000001 µm. These discrete offsets do not bound continuous registration error. Each candidate bushing is measured in isolation from neighboring occluders after export.

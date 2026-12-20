@@ -2505,3 +2505,14 @@ Run `python -m projects.manipulator.embodiment_wall_profile_schedule_transfer` f
 | Torque only | 316,170 | 322,650 | 8.360201 | 0.902453 |
 
 Both schedules passed both transfers. The retimed runs met dwell without clipping. Across the four station 01 cases and two station 02 cases, the retimed schedule passed six and B passed four. Both stations belong to the same development family. Station 02 at half-bin phase remains untested.
+
+### Two-station schedule comparison
+
+Run `python -m projects.manipulator.embodiment_wall_profile_schedule_stations` for the [complete comparison](embodiment-wall-profile-schedule-stations-v1.json). At the 5.94 mm wall and original support rating, the frozen schedule passed eight of eight combinations across two development stations, two model assignments and two quantizer phases. B passed six. Its two failures occurred at station 01.
+
+| Station 02, half-bin phase | B stiffness margin (N·m/rad) | Retimed margin (N·m/rad) | Retimed RMS (mm) | Retimed peak (µm) |
+|---|---:|---:|---:|---:|
+| Matched | 313,983 | 320,593 | 8.296469 | 0.903141 |
+| Torque only | 311,490 | 318,179 | 8.271238 | 0.903940 |
+
+All four new simulations passed dwell without clipping. Each pair shared its first 98 samples and fitted payload. Both stations share a fixture lineage. This comparison does not establish performance on held-out designs or hardware.

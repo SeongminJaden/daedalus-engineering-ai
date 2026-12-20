@@ -90,3 +90,5 @@ The [station 01 support calculation](embodiment.md#support-sizing-across-quantiz
 The [frozen update schedule](embodiment.md#frozen-schedule-at-station-01) passed all four station 01 combinations at the original support rating. The next transfer must preserve the four fractions, physical wall, model assignments and acceptance limits.
 
 At [station 02](embodiment.md#frozen-schedule-at-station-02) both zero-phase assignments retained their passes with the frozen schedule. Effective margins increased by 6,395 and 6,479 N·m/rad respectively. The missing half-bin cells limit the comparison across stations.
+
+The [two-station comparison](embodiment.md#two-station-schedule-comparison) closes the phase matrix at one wall thickness. Retiming recovered both station 01 failures and preserved all station 02 passes.
