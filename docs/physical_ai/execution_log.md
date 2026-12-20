@@ -16930,3 +16930,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Checkpoint six](embodiment.md#nominal-wall-at-half-bin) retains 12 structural failures. Next run the registered nominal torque-only zero-phase pair at 5.96 mm physical and 5.94 mm indicated, pairing with 5.94 mm physical and 5.92 mm indicated under the same model bias. Preserve previous comparisons and refresh the site digest.
 
 [Width sampling](pai-2-compression.md#opening-width-and-missed-views) retained outcomes on two edges and four intermediate rolls. Next compare visibility with finite spatial integration using the same fixed field and an explicit subray budget. Keep change thresholds and the no-opening control documented. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Nominal torque-only zero phase and finite pixels — 2026-12-21 KST
+
+[Checkpoint seven](embodiment.md#constant-bias-at-zero-phase) retains 14 structural failures. Next complete the nominal wall with the torque-only half-bin pair and compare all eight nominal trials with the corresponding lower-wall outcomes. Refresh the site digest.
+
+[Pixel coverage](pai-2-compression.md#finite-pixel-coverage) differed in 218 views at 1.5 µm between 4 × 4 and 8 × 8 subray grids. Next test convergence at 1.5 and 2 µm against an analytical projected strip area or a bounded higher-density reference, preserving the original threshold. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

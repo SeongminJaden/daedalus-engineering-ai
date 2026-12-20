@@ -27,6 +27,17 @@ def evaluate(meshes, faces, center, angles, *, scan_xz=(1., 0.)):
         raise ValueError("Expected unit XZ scan direction")
     groups = [(angle, layout, shift) for angle in angles for layout in LAYOUTS for shift in SHIFTS]
     coordinates = np.stack([rays(LAYOUTS[name], angle) + direction*(shift*1e-6) for angle, name, shift in groups])
+    images = project(meshes, faces, center, coordinates)
+    counts = changed(*images).sum(axis=1)
+    rows = []
+    for angle in angles:
+        for name in LAYOUTS:
+            hits = [int(n) for (a, layout, _), n in zip(groups, counts) if a == angle and layout == name]
+            rows.append(dict(roll_deg=angle, layout=name, hits=hits, detections=sum(n > 0 for n in hits)))
+    return rows
+
+
+def project(meshes, faces, center, coordinates):
     # Hold the physical scan direction fixed while rotating the camera grid.
     images = []
     for mesh in meshes:
@@ -37,13 +48,7 @@ def evaluate(meshes, faces, center, angles, *, scan_xz=(1., 0.)):
         keep = np.all((projected.min(axis=1) <= hi) & (projected.max(axis=1) >= lo), axis=1)
         crop = trimesh.Trimesh(vertices, faces[keep], process=False)
         images.append(first_hits([("fixture", crop)], 1, -1, coordinates[:, :, 0], coordinates[:, :, 1])[0])
-    counts = changed(*images).sum(axis=1)
-    rows = []
-    for angle in angles:
-        for name in LAYOUTS:
-            hits = [int(n) for (a, layout, _), n in zip(groups, counts) if a == angle and layout == name]
-            rows.append(dict(roll_deg=angle, layout=name, hits=hits, detections=sum(n > 0 for n in hits)))
-    return rows
+    return images
 
 
 def study():

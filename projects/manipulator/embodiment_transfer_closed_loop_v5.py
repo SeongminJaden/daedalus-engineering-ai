@@ -17,22 +17,30 @@ def measurements(case):
                 effective_margin_nm_rad=support.get("effective_margin_nm_rad") if complete else None)
 
 
-def compare(report, *, phase=0.):
+def compare(report, *, phase=0., assignment="matched"):
+    if assignment not in ("matched", "torque_only"):
+        raise ValueError("Unsupported model assignment")
     if phase not in (0., .5):
         raise ValueError("Unsupported matched encoder phase")
     comparisons = []
     for nominal in report["cases"][-2:]:
         condition = nominal["condition"]
-        if condition["physical_wall_mm"] != 5.96 or condition["assignment"] != "matched" or condition["velocity_phase"] != phase:
-            raise ValueError("Expected nominal-wall matched case at requested phase")
+        if condition["physical_wall_mm"] != 5.96 or condition["assignment"] != assignment or condition["velocity_phase"] != phase:
+            raise ValueError("Expected nominal-wall case at requested assignment and phase")
         lower, = (r for r in report["cases"] if r["task_sha256"] == nominal["task_sha256"]
-                  and r["condition"]["physical_wall_mm"] == 5.94 and r["condition"]["assignment"] == "matched"
+                  and r["condition"]["physical_wall_mm"] == 5.94 and r["condition"]["assignment"] == assignment
                   and r["condition"]["velocity_phase"] == phase)
+        for c in (condition, lower["condition"]):
+            wall = c["physical_wall_mm"]
+            reading = wall if assignment == "matched" else round(wall - .02, 2)
+            if c["torque_wall_mm"] != wall or c["predictor_and_estimator_wall_mm"] != reading:
+                raise ValueError("Paired model dimensions disagree with the assignment")
         lo, hi = measurements(lower), measurements(nominal)
         delta = {key:hi[key]-lo[key] if hi[key] is not None and lo[key] is not None else None for key in lo}
         comparisons.append(dict(task_id=nominal["task_id"], lower_status=lower["status"],
                                 nominal_status=nominal["status"], nominal_minus_lower=delta))
-    field = "matched_zero_wall_comparison" if phase == 0 else "matched_half_wall_comparison"
+    origin = "zero" if phase == 0 else "half"
+    field = f"{assignment}_{origin}_wall_comparison"
     return {**report, field: comparisons}
 
 

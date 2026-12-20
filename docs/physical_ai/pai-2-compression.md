@@ -13599,3 +13599,19 @@ Run `python -m scripts.workcell_seam_width` to reproduce the [width sweep](workc
 | 4 | 32 / 32 | 32 / 32 | 32 / 32 | 32 / 32 |
 
 The smallest sampled opening detected at every view across both faces was 1.5 µm for horizontal, 2 µm for square and vertical, and 3 µm for stratified sampling. These discrete observations apply only to the four intermediate rolls. Earlier axis-aligned views already exposed a directional failure. The sweep establishes neither a continuous resolution threshold nor sensor performance.
+
+### Finite pixel coverage
+
+Run `python -m scripts.workcell_seam_footprint` to reproduce the [coverage comparison](workcell-seam-footprint-v1.json). Each of 32 pixel centers samples a square 8 µm footprint. The point control uses one ray at its center. The two integration rules use 4 × 4 and 8 × 8 equally weighted subrays per pixel. A ray counts as foreground if its first hit lies within 1 µm of the original underside plane. A view detects the opening if any pixel changes foreground fraction by at least 0.25.
+
+| Intended opening (µm) | Point | 4 × 4 | 8 × 8 |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 |
+| 0.5 | 151 | 0 | 0 |
+| 1 | 216 | 0 | 0 |
+| 1.5 | 245 | 218 | 0 |
+| 2 | 250 | 256 | 256 |
+| 3 | 256 | 256 | 256 |
+| 4 | 256 | 256 | 256 |
+
+Each column counts detections across 256 combinations of edge, layout, roll and scan position. The respective ray budgets are 32, 512 and 2,048 per image. Point sampling reproduced every prior layout count for these widths. The two integration rules disagreed in 218 views at 1.5 µm. Their agreement at 2 µm does not establish convergence between sampled widths. This binary foreground model omits optics and sensor noise.

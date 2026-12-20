@@ -86,3 +86,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Normal scans](pai-2-compression.md#constant-projected-scan-spacing) compare the same local geometry at equal projected step sizes. No WEB job or issue was created.
 
 [Opening width sweep](pai-2-compression.md#opening-width-and-missed-views) retains missed and detected local views at each sampled width. No new WEB receipt is associated with the sweep.
+
+[Finite pixel coverage](pai-2-compression.md#finite-pixel-coverage) shows that the integration rule can change a local detection result. No WEB output was involved.

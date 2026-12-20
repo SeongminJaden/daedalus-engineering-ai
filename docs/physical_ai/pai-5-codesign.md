@@ -136,3 +136,5 @@ At the [lower endpoint](embodiment.md#inspection-riser-lower-wall), every model 
 [Matched nominal-wall transfer](embodiment.md#inspection-riser-nominal-wall) reduced estimated displacement by less than 1% of the excess above the limit at both stations. These two comparisons do not isolate support compliance from forearm bending.
 
 [Nominal half-bin results](embodiment.md#nominal-wall-at-half-bin) complete the matched-model comparison between lower and nominal walls. The displacement reduction remains small relative to the excess at both encoder phases.
+
+[Equal-bias comparisons](embodiment.md#constant-bias-at-zero-phase) show small displacement reductions at the nominal wall while both structural failures persist. Retain the same bias for the nominal half-bin pair.

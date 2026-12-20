@@ -1,0 +1,345 @@
+{
+  "minimum_change": 0.25,
+  "near_depth_um": 1,
+  "prior_sha256": "a33316c3649105652f0b8c25931298bec2ae798cf5f28caf76c8c976bf200313",
+  "results": [
+    {
+      "detections": {
+        "1": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        },
+        "4": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        },
+        "8": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        }
+      },
+      "face": 0,
+      "width_um": 0
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 17,
+          "square": 20,
+          "stratified": 16,
+          "vertical": 21
+        },
+        "4": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        },
+        "8": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        }
+      },
+      "face": 0,
+      "width_um": 0.5
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 29,
+          "square": 27,
+          "stratified": 22,
+          "vertical": 30
+        },
+        "4": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        },
+        "8": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        }
+      },
+      "face": 0,
+      "width_um": 1
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 28,
+          "vertical": 31
+        },
+        "4": {
+          "horizontal": 25,
+          "square": 28,
+          "stratified": 30,
+          "vertical": 27
+        },
+        "8": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        }
+      },
+      "face": 0,
+      "width_um": 1.5
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 29,
+          "vertical": 32
+        },
+        "4": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        },
+        "8": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        }
+      },
+      "face": 0,
+      "width_um": 2
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        },
+        "4": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        },
+        "8": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        }
+      },
+      "face": 0,
+      "width_um": 3
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        },
+        "4": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        },
+        "8": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        }
+      },
+      "face": 0,
+      "width_um": 4
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        },
+        "4": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        },
+        "8": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        }
+      },
+      "face": 384,
+      "width_um": 0
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 18,
+          "square": 22,
+          "stratified": 16,
+          "vertical": 21
+        },
+        "4": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        },
+        "8": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        }
+      },
+      "face": 384,
+      "width_um": 0.5
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 29,
+          "square": 27,
+          "stratified": 22,
+          "vertical": 30
+        },
+        "4": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        },
+        "8": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        }
+      },
+      "face": 384,
+      "width_um": 1
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 32,
+          "square": 31,
+          "stratified": 28,
+          "vertical": 31
+        },
+        "4": {
+          "horizontal": 25,
+          "square": 26,
+          "stratified": 30,
+          "vertical": 27
+        },
+        "8": {
+          "horizontal": 0,
+          "square": 0,
+          "stratified": 0,
+          "vertical": 0
+        }
+      },
+      "face": 384,
+      "width_um": 1.5
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 29,
+          "vertical": 32
+        },
+        "4": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        },
+        "8": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        }
+      },
+      "face": 384,
+      "width_um": 2
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        },
+        "4": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        },
+        "8": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        }
+      },
+      "face": 384,
+      "width_um": 3
+    },
+    {
+      "detections": {
+        "1": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        },
+        "4": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        },
+        "8": {
+          "horizontal": 32,
+          "square": 32,
+          "stratified": 32,
+          "vertical": 32
+        }
+      },
+      "face": 384,
+      "width_um": 4
+    }
+  ],
+  "schema": "daedalus.seam_footprint.v1",
+  "views_per_layout": 32
+}

@@ -1164,3 +1164,5 @@ The [fourth transfer checkpoint](embodiment-transfer-closed-loop-v4.json) comple
 [Checkpoint five](embodiment-transfer-closed-loop-v5.json) adds two nominal-wall simulations and pairs each with its lower-wall counterpart. Differences are nominal minus lower in SI units. Incomplete measurements remain null.
 
 [Checkpoint six](embodiment-transfer-closed-loop-v6.json) retains the zero-phase comparisons and adds half-bin nominal-minus-lower differences. Its 12 executed cases include eight lower-wall and four nominal-wall trials. Group by station, model assignment and encoder phase before comparing thicknesses.
+
+[Checkpoint seven](embodiment-transfer-closed-loop-v7.json) adds two torque-only zero-phase trials. The comparison matches the signed predictor bias across thicknesses. Both earlier matched-model comparisons are retained.

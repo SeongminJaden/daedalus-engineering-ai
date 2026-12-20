@@ -2816,3 +2816,14 @@ Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v6` to repro
 | 02 | 8.168458 | 1.179817 | 1.137 | −744,469 |
 
 The nominal wall reduced estimated displacement at both encoder phases on each station. The largest reduction across those four comparisons was 1.203 nm. Each nominal-wall matched trial still exceeded the 1 µm limit by at least 179 nm. All 12 executed conditions failed both structural criteria. Twelve remain untested.
+
+### Constant bias at zero phase
+
+Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v7` to reproduce [checkpoint seven](embodiment-transfer-closed-loop-v7.json). Both new trials use a 5.96 mm physical and torque-model wall. The predictor and estimator use 5.94 mm. Pairing with the earlier 5.94 mm plant and 5.92 mm reading keeps the model bias at −0.02 mm.
+
+| Station | Tracking RMS (mm) | Estimated peak displacement (µm) | Reduction from lower wall (nm) | Effective margin (N·m/rad) |
+|---|---:|---:|---:|---:|
+| 01 | 8.167168 | 1.264928 | 1.193 | −1,194,010 |
+| 02 | 8.158833 | 1.180181 | 1.144 | −746,215 |
+
+Both runs passed tracking and dwell without clipping. The decrease in peak displacement was less than 1.2 nm at either station. Both runs failed the displacement and stiffness criteria. Fourteen conditions have failed and ten remain untested.
