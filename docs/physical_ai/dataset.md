@@ -1038,3 +1038,5 @@ The [wall selector](embodiment-fixture-section-wall-selector-v1.json) joins four
 The [margin study](embodiment-fixture-section-wall-margin-v1.json) reuses the matched station 01 evidence. The requested residual stiffness is a decision input. Keep it separate from the measured or simulated load and the assumed 10% loss.
 
 The [resized support comparison](embodiment-fixture-section-wall-resize-v1.json) pairs fixed and resized decisions under identical caps. Preserve the distinction between a known upper bound and a passing witness. Station 02 rows describe only the original ratings. Resizing adds no new trajectories.
+
+The [station 02 transfer pair](embodiment-fixture-section-wall-transfer-v1.json) contains two development simulations at a single matched reading and encoder phase. Use the station 01 sizing digest and task digest to recover the pairing. Keep the 98 shared prefit samples together when splitting data. A null upper endpoint within a feasible interval means unbounded above.

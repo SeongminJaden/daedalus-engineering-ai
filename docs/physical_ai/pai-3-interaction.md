@@ -403,3 +403,5 @@ The [controller and support selector](embodiment.md#selecting-a-controller-and-s
 [Residual stiffness screening](embodiment.md#selecting-for-residual-stiffness) shifts the preferred wall from 5.90 to 6.10 mm under the illustrated 1 N·m/rad requirement at fixed schedule ratings and a 0.81 kg link mass cap.
 
 [Support resizing](embodiment.md#resizing-the-support) changes which forearm and update count minimize worst station 01 tracking error under a residual stiffness constraint. Test transfer with the selected ratings frozen.
+
+[Station 02 transfer after resizing](embodiment.md#station-02-transfer-after-resizing) retained dwell and structural feasibility for both update counts with matched readings. The controller used rigid motion. Structural displacement and trajectory tracking error are separate outputs.

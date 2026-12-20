@@ -2073,3 +2073,14 @@ The 5.90 mm designs retain less than 1 N·m/rad because their ratings were round
 Run `python -m projects.manipulator.embodiment_fixture_section_wall_resize` for the [paired comparison](embodiment-fixture-section-wall-resize-v1.json). For each wall and update count, take the largest lower stiffness bound over six station 01 conditions, add the required residual margin and divide by 0.90. Check the nominal rating against every upper bound. For the 6.10 mm wall with three updates, the archive establishes feasibility only up to the passing nominal rating. Higher ratings remain unassessed.
 
 At a 0.81 kg forearm cap and 1 N·m/rad required margin, resizing selects three updates with a 6.10 mm wall under a 2.01 MN·m/rad cap and a 5.90 mm wall under 2.03 MN·m/rad. Fixed ratings select the thicker wall at both caps. The ranking uses frozen rigid trajectory errors and assumes continuously selectable support stiffness. Support mass and station 02 performance after resizing remain unknown.
+
+### Station 02 transfer after resizing
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_transfer` to reproduce the [paired simulation](embodiment-fixture-section-wall-transfer-v1.json). We froze the two 6.10 mm designs sized at station 01 for a 36,500 N·m/rad reserve, a 0.81 kg forearm cap and a 2.03 MN·m/rad nominal cap. Station 02 used a matching wall reading and zero encoder phase. Both runs shared the first 98 samples and the fitted parameters, completed 768 samples, reached dwell and recorded zero clips.
+
+| Updates | Nominal stiffness (N·m/rad) | Margin after 10% loss (N·m/rad) | Tracking RMS (mm) | Peak structural displacement (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 2,025,388.403 | 324,933.368 | 8.393541 | 0.900371 |
+| 4 | 2,006,662.008 | 321,025.603 | 8.458427 | 0.900237 |
+
+Both supports met the 1 µm structural displacement limit. The sampled stiffness intervals had no finite upper bound. Three updates reduced tracking RMS by 0.064886 mm at the higher nominal rating. Structural deformation was evaluated from rigid motion without feedback into the controller. This pair covers one development condition.

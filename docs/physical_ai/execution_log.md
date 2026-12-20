@@ -16558,3 +16558,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Support resizing](embodiment.md#resizing-the-support) changes the preferred wall as the stiffness cap increases. Next evaluate station 02 transfer for the 6.10 mm wall with three and four updates at matched readings and encoder origins. Retain upper endpoints and freeze the station 01 ratings before transfer.
 
 [WEB 400 blade errors](pai-2-compression.md#independent-blade-errors) reverse the sign of export clearance between ±4 and ±6 µm width tolerances. Next test whether command quantization preserves the narrow feasible interval under transfer. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Frozen support transfer and command resolution — 2026-12-20 KST
+
+[Station 02 transfer](embodiment.md#station-02-transfer-after-resizing) passed both 6.10 mm schedules at matched reading and zero phase. Next isolate encoder phase with the same frozen ratings and a half-step origin before introducing reading error.
+
+[WEB 400 command resolution](pai-2-compression.md#command-resolution-across-two-meshes) gives a zero-origin pass at 3 µm but a failure at 2 µm. The local candidate path reproduced the archived comparison and passed source self-transfer. Next bound angular misalignment across the projected blade length. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

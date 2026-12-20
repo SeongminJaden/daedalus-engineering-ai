@@ -1,0 +1,252 @@
+{
+  "schema": "daedalus.jacket_grid.v1",
+  "job": 400,
+  "tolerance_sha256": "1b110845f46364a16bf3f9638295374948e9a9d4cce86ff91679597f1a4e730a",
+  "scope": "One command shared by both meshes for 2.54 mm blades with +/-2 um center and +/-10 um common motion errors. Re-round after observing the grid origin.",
+  "cases": [
+    {
+      "full_width_error_um": 4,
+      "center_um": -26.966094970703125,
+      "continuous_margin_um": 0.8129272460937322,
+      "rows": [
+        {
+          "pitch_um": 1,
+          "zero_origin_commands_um": {
+            "joint": -27.0,
+            "source": 0.0,
+            "export": -27.0
+          },
+          "side_margins_um": {
+            "joint": {
+              "source": 188.99931454658514,
+              "export": 0.7790222167969318
+            },
+            "source": {
+              "source": 215.99815225601193,
+              "export": -26.153167724609403
+            },
+            "export": {
+              "source": 188.99931454658514,
+              "export": 0.7790222167969318
+            }
+          },
+          "worst_origin_margin_um": 0.31292724609373224
+        },
+        {
+          "pitch_um": 2,
+          "zero_origin_commands_um": {
+            "joint": -26.0,
+            "source": 0.0,
+            "export": -26.0
+          },
+          "side_margins_um": {
+            "joint": {
+              "source": 189.99931454658503,
+              "export": -0.1531677246093821
+            },
+            "source": {
+              "source": 215.99815225601193,
+              "export": -26.153167724609403
+            },
+            "export": {
+              "source": 189.99931454658503,
+              "export": -0.1531677246093821
+            }
+          },
+          "worst_origin_margin_um": -0.18707275390626776
+        },
+        {
+          "pitch_um": 3,
+          "zero_origin_commands_um": {
+            "joint": -27.0,
+            "source": 0.0,
+            "export": -27.0
+          },
+          "side_margins_um": {
+            "joint": {
+              "source": 188.99931454658514,
+              "export": 0.7790222167969318
+            },
+            "source": {
+              "source": 215.99815225601193,
+              "export": -26.153167724609403
+            },
+            "export": {
+              "source": 188.99931454658514,
+              "export": 0.7790222167969318
+            }
+          },
+          "worst_origin_margin_um": -0.6870727539062678
+        },
+        {
+          "pitch_um": 5,
+          "zero_origin_commands_um": {
+            "joint": -25.0,
+            "source": 0.0,
+            "export": -25.0
+          },
+          "side_margins_um": {
+            "joint": {
+              "source": 190.99931454658514,
+              "export": -1.153167724609494
+            },
+            "source": {
+              "source": 215.99815225601193,
+              "export": -26.153167724609403
+            },
+            "export": {
+              "source": 190.99931454658514,
+              "export": -1.153167724609494
+            }
+          },
+          "worst_origin_margin_um": -1.6870727539062678
+        },
+        {
+          "pitch_um": 10,
+          "zero_origin_commands_um": {
+            "joint": -30.0,
+            "source": 0.0,
+            "export": -30.0
+          },
+          "side_margins_um": {
+            "joint": {
+              "source": 185.99931454658503,
+              "export": -2.220977783203182
+            },
+            "source": {
+              "source": 215.99815225601193,
+              "export": -26.153167724609403
+            },
+            "export": {
+              "source": 185.99931454658503,
+              "export": -2.220977783203182
+            }
+          },
+          "worst_origin_margin_um": -4.187072753906268
+        }
+      ]
+    },
+    {
+      "full_width_error_um": 6,
+      "center_um": -26.966094970703125,
+      "continuous_margin_um": -0.18707275390626776,
+      "rows": [
+        {
+          "pitch_um": 1,
+          "zero_origin_commands_um": {
+            "joint": -27.0,
+            "source": 0.0,
+            "export": -27.0
+          },
+          "side_margins_um": {
+            "joint": {
+              "source": 187.99931454658525,
+              "export": -0.22097778320295802
+            },
+            "source": {
+              "source": 214.99815225601205,
+              "export": -27.153167724609297
+            },
+            "export": {
+              "source": 187.99931454658525,
+              "export": -0.22097778320295802
+            }
+          },
+          "worst_origin_margin_um": -0.6870727539062678
+        },
+        {
+          "pitch_um": 2,
+          "zero_origin_commands_um": {
+            "joint": -26.0,
+            "source": 0.0,
+            "export": -26.0
+          },
+          "side_margins_um": {
+            "joint": {
+              "source": 188.99931454658514,
+              "export": -1.153167724609272
+            },
+            "source": {
+              "source": 214.99815225601205,
+              "export": -27.153167724609297
+            },
+            "export": {
+              "source": 188.99931454658514,
+              "export": -1.153167724609272
+            }
+          },
+          "worst_origin_margin_um": -1.1870727539062678
+        },
+        {
+          "pitch_um": 3,
+          "zero_origin_commands_um": {
+            "joint": -27.0,
+            "source": 0.0,
+            "export": -27.0
+          },
+          "side_margins_um": {
+            "joint": {
+              "source": 187.99931454658525,
+              "export": -0.22097778320295802
+            },
+            "source": {
+              "source": 214.99815225601205,
+              "export": -27.153167724609297
+            },
+            "export": {
+              "source": 187.99931454658525,
+              "export": -0.22097778320295802
+            }
+          },
+          "worst_origin_margin_um": -1.6870727539062678
+        },
+        {
+          "pitch_um": 5,
+          "zero_origin_commands_um": {
+            "joint": -25.0,
+            "source": 0.0,
+            "export": -25.0
+          },
+          "side_margins_um": {
+            "joint": {
+              "source": 189.99931454658525,
+              "export": -2.153167724609384
+            },
+            "source": {
+              "source": 214.99815225601205,
+              "export": -27.153167724609297
+            },
+            "export": {
+              "source": 189.99931454658525,
+              "export": -2.153167724609384
+            }
+          },
+          "worst_origin_margin_um": -2.6870727539062678
+        },
+        {
+          "pitch_um": 10,
+          "zero_origin_commands_um": {
+            "joint": -30.0,
+            "source": 0.0,
+            "export": -30.0
+          },
+          "side_margins_um": {
+            "joint": {
+              "source": 184.99931454658514,
+              "export": -3.2209777832030717
+            },
+            "source": {
+              "source": 214.99815225601205,
+              "export": -27.153167724609297
+            },
+            "export": {
+              "source": 184.99931454658514,
+              "export": -3.2209777832030717
+            }
+          },
+          "worst_origin_margin_um": -5.187072753906268
+        }
+      ]
+    }
+  ]
+}

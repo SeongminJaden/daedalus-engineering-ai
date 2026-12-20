@@ -12892,3 +12892,9 @@ A fixed 2.54 mm blade retains 4.813 µm on the limiting side of the export after
 Run `python -m scripts.workcell_jacket_tolerance` to reproduce the [WEB 400 tolerance screen](workcell-jacket-tolerance-v1.json) with the archived GLBs. The 3.5 mm head spans 505.26 to 510.76 mm over the uncertain axial position. At a nominal width of 2.54 mm, all 32 combinations of signed error bounds agree in their minimum with the interval calculation. The model allows ±10 µm common lateral motion and ±2 µm independent center errors. Increasing the full-width tolerance from ±4 to ±6 µm changes the export's worst side clearance from +0.813 to −0.187 µm.
 
 At ±4 µm, applying the source command to the export gives −26.153 µm. Applying the export command to the source leaves +189.033 µm. The asymmetric transfer arises from the shift of the feasible interval. These are projected geometric clearances under assumed tolerances. They do not establish physical assembly performance.
+
+### Command resolution across two meshes
+
+Run `python -m scripts.workcell_jacket_grid` for the [WEB 400 grid study](workcell-jacket-grid-v1.json). Intersect the source and export command intervals, then select the grid point nearest the midpoint. At ±4 µm full-width error the continuous joint radius is 0.813 µm. With the grid origin at zero, 1 and 3 µm pitches both select −27 µm and leave 0.779 µm clearance. A 2 µm pitch selects −26 µm and interferes by 0.153 µm. The source-only command rounds to zero and fails on the export at every tested pitch.
+
+If the grid origin is known before rounding but can vary across machines, the worst distance to the nearest point is half a pitch. Only the 1 µm pitch among those tested keeps positive clearance for every origin. At ±6 µm full-width error even a continuous command fails. This offline projection assumes exact calibration and excludes tool rotation and contact dynamics.
