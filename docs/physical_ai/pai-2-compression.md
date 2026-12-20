@@ -13446,3 +13446,11 @@ Run `python -m scripts.workcell_parent_registration` to reproduce the [anonymous
 All 36 instances matched in each control. The unshifted file retained +396.966 µm minimum clearance. The shifted file identified only `bushing-1-7` at −102.861 µm. Keeping the source pin axis fixed after registration preserves the interference signal. Recentering the pin on the observed bore would conceal it.
 
 The 1 mm gate is an association rule for this synthetic layout. It carries no mechanical acceptance criterion. The method assumes separate, translation-only instances in a common coordinate frame.
+
+### Registration after mesh concatenation
+
+Run `python -m scripts.workcell_parent_merged` to reproduce the [merged controls](workcell-parent-merged-v1.json). Apply local child transforms before GLB export, leaving the distant parent origin out of the vertex data. Concatenate the 36 bushings into one indexed mesh, then split by face adjacency without hole repair. Require closed, consistently wound components with positive volume and Euler characteristic zero. Match component centers to fixed source axes with the same 1 mm gate as the anonymous control.
+
+Each export contains 110,592 triangles in 1,991,468 bytes. Both recovered all 36 placements. Minimum clearance was +396.950 µm in the unshifted file and −102.872 µm at `bushing-1-7` after the 500 µm offset. Both minima differed by less than 0.02 µm from the separate-instance controls. Missing components, a removed triangle and an open bridge between two components were rejected.
+
+This test assumes shared indices within each connected shell. A seam with duplicate vertices could split an otherwise continuous surface. The topology checks alone cannot prove that a component has the intended bore profile.

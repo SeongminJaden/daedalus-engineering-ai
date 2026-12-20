@@ -1,0 +1,29 @@
+{
+  "pin_radius_mm": 9.6,
+  "results": [
+    {
+      "blocked": [],
+      "bytes": 1991468,
+      "candidate_sha256": "8d3e29deb6ec91c393c4f4d74e36d8f38c8b4c7f0b4326c57d2932ba1ee69ea9",
+      "minimum_clearance_um": 396.9499776613592,
+      "registered": 36,
+      "shift_um": 0,
+      "target_clearance_um": 396.9506129626445,
+      "triangles": 110592
+    },
+    {
+      "blocked": [
+        "bushing-1-7"
+      ],
+      "bytes": 1991468,
+      "candidate_sha256": "91a2964d405e9756232682d9b9b8fea87c235c0e8cc7a2edd1d64724e2db4f76",
+      "minimum_clearance_um": -102.87161251094723,
+      "registered": 36,
+      "shift_um": 500,
+      "target_clearance_um": -102.87161251094723,
+      "triangles": 110592
+    }
+  ],
+  "schema": "daedalus.parent_merged.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

@@ -2655,3 +2655,18 @@ The [complete index](embodiment-wall-profile-evidence-v7.json) retains the coord
 ```sh
 python -m projects.manipulator.embodiment_wall_profile_evidence_v7 --station panel_rows-02 --wall-mm 5.98 --assignment matched --velocity-phase 0.5
 ```
+
+### Minimum mass under explicit constraints
+
+The [selector](../../projects/manipulator/embodiment_wall_profile_selector.py) uses all eight development conditions per wall from [checkpoint seven](embodiment-wall-profile-evidence-v7.json). It minimizes simulated forearm mass over three discrete physical thicknesses. Each candidate must pass the archived checks and satisfy the requested minimum stiffness margin, maximum displacement and maximum tracking RMS. Support remains at 2,030,000 N·m/rad with a 10% loss allowance.
+
+```sh
+python -m projects.manipulator.embodiment_wall_profile_selector
+python -m projects.manipulator.embodiment_wall_profile_selector --min-stiffness-margin-nm-rad 42000
+python -m projects.manipulator.embodiment_wall_profile_selector --max-displacement-um 0.987
+python -m projects.manipulator.embodiment_wall_profile_selector --max-tracking-rms-mm 8.415
+```
+
+The default limits select 5.94 mm (784.42 g). Requiring 42,000 N·m/rad removes that option because its minimum margin is 39,843 N·m/rad. The next choice is 5.96 mm (786.87 g). Independently tightening the displacement cap to 0.987 µm selects 5.98 mm (789.32 g). A tracking cap of 8.415 mm excludes all three. The thickest wall misses that cap by 0.932 µm.
+
+Signed margins are positive inside the feasible region. Each constraint lists its limiting trials, including ties. An unresolved candidate that could match or beat the lightest verified mass prevents a definitive selection. No interpolation, new policy training or physical validation occurs.

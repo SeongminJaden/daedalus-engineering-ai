@@ -60,3 +60,5 @@ The [parent control](pai-2-compression.md#portable-parent-control) is a local so
 [Single displaced bore](pai-2-compression.md#one-blocked-bore-among-36-placements) isolates an interference that the mean clearance conceals. Both shifted files are local fixtures. No WEB issue was filed.
 
 [Anonymous registration](pai-2-compression.md#registration-without-placement-names) recovers placement labels after local name removal and traversal reversal. No new service job or issue is associated with this comparison.
+
+[Merged bushing controls](pai-2-compression.md#registration-after-mesh-concatenation) recover fixed-axis clearance after local mesh concatenation. The change in representation is synthetic and has no WEB receipt.

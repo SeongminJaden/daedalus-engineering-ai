@@ -1138,3 +1138,5 @@ The [third checkpoint](embodiment-wall-profile-evidence-v3.json) fills two previ
 [Checkpoint six](embodiment-wall-profile-evidence-v6.json) adds the [station 01 upper pair](embodiment-wall-profile-first-upper-v1.json). The two remaining unknowns are the station 02 matched half-bin and torque-only zero conditions at 5.98 mm. Do not pool the stations as if the design were balanced yet.
 
 [Checkpoint seven](embodiment-wall-profile-evidence-v7.json) adds the [last two station 02 trials](embodiment-wall-profile-second-upper-v1.json). Use its 24 records once, preserving evidence roles. Earlier checkpoints overlap. The station_extrema field retains every tied coordinate for each station and metric. All rows remain in development.
+
+The [minimum-mass query](embodiment.md#minimum-mass-under-explicit-constraints) consumes the pinned development index. Save the input digest, limits, candidate failures and trial coordinates with each decision. A query adds no episodes. Selection on this split cannot be counted as held-out evaluation.

@@ -16852,3 +16852,9 @@ The [local offset study](pai-2-compression.md#baked-vertex-offsets-and-fixed-pin
 [Checkpoint seven](embodiment.md#complete-wall-and-schedule-study) covers 24/24 development simulations under the frozen limits. Next use the complete grid as design input. Implement a minimum-mass selector under user-specified stiffness, displacement and tracking constraints across both stations, returning the limiting trial and infeasible cases. Preserve the development split and avoid retuning on held-out tasks.
 
 [Anonymous registration](pai-2-compression.md#registration-without-placement-names) matched 36/36 instances per local control and recovered the isolated interference. Next test merged, disconnected components with the same fixed pin axes and reject fused or incomplete placements. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Minimum-mass selection and merged controls — 2026-12-21 KST
+
+The [selector](embodiment.md#minimum-mass-under-explicit-constraints) chooses 5.94 mm under the archived limits and retains infeasibility witnesses. Next extend selection to nominal wall and manufacturing tolerance scenarios. Require explicit sample coverage at each endpoint and the nominal value, report unknown for unsupported samples, and distinguish sampled robustness from a continuous guarantee.
+
+[Merged controls](pai-2-compression.md#registration-after-mesh-concatenation) recovered all 36 disconnected shells and the single displaced bore. Next test duplicated seam vertices and exact-coordinate welding with a near-gap negative control. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

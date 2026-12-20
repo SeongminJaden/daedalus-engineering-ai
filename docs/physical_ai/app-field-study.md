@@ -595,3 +595,5 @@ Use the [compensated offset](pai-2-compression.md#baked-vertex-offsets-and-fixed
 For named exports, use the [single displaced bore](pai-2-compression.md#one-blocked-bore-among-36-placements) to check per-placement reporting after reindexing. The local positive control has exactly one blocked bore. No APP execution is represented.
 
 When an export retains individual translated instances but drops names, the [registration control](pai-2-compression.md#registration-without-placement-names) checks one-to-one correspondence before clearance measurement. Both trials are synthetic local exports.
+
+The [merged control](pai-2-compression.md#registration-after-mesh-concatenation) checks connected shells without automatic hole repair. Keep the rejected geometry when a component cannot be assigned. These results precede any APP execution.
