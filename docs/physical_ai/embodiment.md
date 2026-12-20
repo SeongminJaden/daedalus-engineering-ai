@@ -1606,3 +1606,9 @@ Run `python -m projects.manipulator.embodiment_fixture_section_models` for the [
 | Heavy | Heavy | 10.780 mm | Within limits |
 
 Updating the predictor alone increased RMS error by 0.790 mm. With the heavy torque model, updating the predictor reduced it by 0.818 mm. All runs used the same 25 scoring times and ended before payload estimation. No torque clipped. A full transfer and hold remain necessary to evaluate terminal performance.
+
+### Heavy section terminal hold
+
+Run `python -m projects.manipulator.embodiment_fixture_section_hold` for the [four-second replay](embodiment-fixture-section-hold-v1.json). The predictor and torque model use the heavy section. The payload estimator retains the reference geometry. The simulated arm completes all 384 updates without a travel violation or torque clipping, yet never meets the dwell criterion.
+
+The early and late estimates are 0.6510 and 0.6700 kg for a 0.5500 kg payload. Their mean overestimates the payload by 110.5 g. Position RMS during transfer is 24.57 mm. At 4 s the tool speed is 0.011 mm/s while position and orientation errors remain 37.99 mm and 0.2722 rad. A matched estimator replay is needed to isolate the effect of its geometry.

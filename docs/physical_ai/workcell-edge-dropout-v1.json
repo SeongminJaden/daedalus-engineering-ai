@@ -1,0 +1,160 @@
+{
+  "schema": "daedalus.workcell_edge_dropout.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "cases": [
+    {
+      "scene": "source",
+      "available": "min_z",
+      "clear_limit_um": 12.643309929408133,
+      "contact_limit_um": 12.643309934064746,
+      "limiting_tray": "2",
+      "target": 5,
+      "samples": [
+        {
+          "limit_um": 5,
+          "minimum_um": 7.642301690610017,
+          "clear": 20
+        },
+        {
+          "limit_um": 10,
+          "minimum_um": 2.642961467322225,
+          "clear": 20
+        },
+        {
+          "limit_um": 15,
+          "minimum_um": -2.356379584092041,
+          "clear": 12
+        }
+      ]
+    },
+    {
+      "scene": "source",
+      "available": "max_z",
+      "clear_limit_um": 12.85544550511986,
+      "contact_limit_um": 12.855445509776473,
+      "limiting_tray": "2",
+      "target": 3,
+      "samples": [
+        {
+          "limit_um": 5,
+          "minimum_um": 7.854409310763611,
+          "clear": 20
+        },
+        {
+          "limit_um": 10,
+          "minimum_um": 2.855069087475819,
+          "clear": 20
+        },
+        {
+          "limit_um": 15,
+          "minimum_um": -2.144271963938447,
+          "clear": 12
+        }
+      ]
+    },
+    {
+      "scene": "source",
+      "available": "paired",
+      "clear_limit_um": 13.949334132485092,
+      "contact_limit_um": 13.949334137141705,
+      "limiting_tray": "0",
+      "target": 5,
+      "samples": [
+        {
+          "limit_um": 5,
+          "minimum_um": 8.948153805912451,
+          "clear": 20
+        },
+        {
+          "limit_um": 10,
+          "minimum_um": 3.948813582624659,
+          "clear": 20
+        },
+        {
+          "limit_um": 15,
+          "minimum_um": -1.050527468789607,
+          "clear": 12
+        }
+      ]
+    },
+    {
+      "scene": "visual",
+      "available": "min_z",
+      "clear_limit_um": 12.643636837601662,
+      "contact_limit_um": 12.643636842258275,
+      "limiting_tray": "2",
+      "target": 5,
+      "samples": [
+        {
+          "limit_um": 5,
+          "minimum_um": 7.642628556742897,
+          "clear": 20
+        },
+        {
+          "limit_um": 10,
+          "minimum_um": 2.6432883334551054,
+          "clear": 20
+        },
+        {
+          "limit_um": 15,
+          "minimum_um": -2.3560527179591606,
+          "clear": 12
+        }
+      ]
+    },
+    {
+      "scene": "visual",
+      "available": "max_z",
+      "clear_limit_um": 12.855711793527007,
+      "contact_limit_um": 12.85571179818362,
+      "limiting_tray": "2",
+      "target": 3,
+      "samples": [
+        {
+          "limit_um": 5,
+          "minimum_um": 7.85467556245259,
+          "clear": 20
+        },
+        {
+          "limit_um": 10,
+          "minimum_um": 2.8553353391647978,
+          "clear": 20
+        },
+        {
+          "limit_um": 15,
+          "minimum_um": -2.1440057122494682,
+          "clear": 12
+        }
+      ]
+    },
+    {
+      "scene": "visual",
+      "available": "paired",
+      "clear_limit_um": 13.949616178870201,
+      "contact_limit_um": 13.949616183526814,
+      "limiting_tray": "0",
+      "target": 5,
+      "samples": [
+        {
+          "limit_um": 5,
+          "minimum_um": 8.9484358162426,
+          "clear": 20
+        },
+        {
+          "limit_um": 10,
+          "minimum_um": 3.9490955929548086,
+          "clear": 20
+        },
+        {
+          "limit_um": 15,
+          "minimum_um": -1.0502454584594574,
+          "clear": 12
+        }
+      ]
+    }
+  ],
+  "scope": "Suppress one observed top edge on all trays after association. Hold the tray datum fixed. Bound corrected endpoints by 5 um disks and both continuous chord paths. Translation brackets locate first loss of guaranteed clearance, not camera detections."
+}

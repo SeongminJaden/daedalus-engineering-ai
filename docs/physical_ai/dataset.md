@@ -954,3 +954,5 @@ The [section tracking comparison](embodiment-fixture-section-tracking-v1.json) s
 The [matched tracking interval](embodiment-fixture-section-prefix-v1.json) includes two adjacent joint-state vectors and the signed excess at the first sampled violation. Distinguish plant ticks at 192 Hz from Cartesian scoring at 48 Hz. The reference prefix ends by design.
 
 The [controller model comparison](embodiment-fixture-section-models-v1.json) records plant, predictor and torque-model section dimensions separately. Treat the four combinations as one paired experiment. A successful prefix does not supply a terminal score.
+
+The [heavy section hold](embodiment-fixture-section-hold-v1.json) preserves signed payload estimation errors and terminal pose residuals. Completion of the simulation and qualification of the dwell are separate labels. Retain completed failures.

@@ -351,3 +351,5 @@ Run `python -m scripts.workcell_corner_yaw docs/physical_ai/complex-workcell-001
 Run `python -m scripts.workcell_edge_blend docs/physical_ai/complex-workcell-001.glb --candidate` for a local identity check. An empty list of eligible failures is expected. Retain the same edge weights for independent exports.
 
 Run `python -m scripts.workcell_blend_paths docs/physical_ai/complex-workcell-001.glb --candidate` for the local full-tray control. The 100 rows per geometry should agree exactly for identical inputs. Compare margin distributions as well as target counts.
+
+Run `python -m scripts.workcell_edge_dropout docs/physical_ai/complex-workcell-001.glb --candidate` for the local edge-visibility control. Source and candidate brackets should agree for both single edges and the pair. Record which edge is retained.

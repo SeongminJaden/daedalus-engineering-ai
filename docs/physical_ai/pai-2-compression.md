@@ -12415,3 +12415,15 @@ At 5 µm endpoint error, equal weights retain clearance on every target in the 1
 Run `python -m scripts.workcell_blend_paths WEB_400.glb` for [all twenty targets](workcell-blend-paths-v1.json). Each row bounds both continuous reference chord directions without filtering for earlier failures. With 5 µm endpoint disks and 5 µm translation, corner-only registration clears 12 targets. Equal weighting clears all 20 with a 2.546 µm minimum. Edge-only registration leaves 8.948 µm.
 
 At 10 µm translation, equal weighting clears 14 targets. Edge weights of 0.75 and 1 clear all 20, with minima of 0.806 and 3.949 µm respectively. At 15 µm, edge-only coverage falls to 12 for both source and export. The sweep reuses the same scene and cannot establish generalization to new assets.
+
+### Loss of one tray edge
+
+Run `python -m scripts.workcell_edge_dropout WEB_400.glb` for the [single-edge controls](workcell-edge-dropout-v1.json). After associating the two top edges, suppress the same side on all four trays. Keep the datum fixed and allow 5 µm endpoint disks. The table gives the first loss of guaranteed clearance across 20 targets on either continuous translation path.
+
+| Available edges | Source (µm) | Archived export (µm) | Limiting tray and target |
+| --- | ---: | ---: | --- |
+| Minimum Z | 12.643 | 12.644 | 2, 5 |
+| Maximum Z | 12.855 | 12.856 | 2, 3 |
+| Both | 13.949 | 13.950 | 0, 5 |
+
+Both single-edge cases retain all 20 targets through 10 µm. Using both edges increases the translation allowance by at least 1.09 µm in this scene. The experiment assumes correct association of the visible edge. It does not measure camera detection under occlusion.

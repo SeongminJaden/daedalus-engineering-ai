@@ -16306,3 +16306,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Updating both models](embodiment.md#predictor-and-torque-models) reduces heavy-plant position RMS to 10.780 mm and avoids the initial travel violation. Next run the full transfer and hold with both geometry changes, keeping the original estimator and recording its payload bias.
 
 [All four trays](pai-2-compression.md#full-tray-sweep) clear under edge-only registration through 10 µm translation at 5 µm endpoint error. Next test loss of one edge and compare the two single-edge bounds with the paired estimate. No new organizer email. Live reports and APP eligibility remain unverified. No spending or uploads.
+
+### Heavy section hold and edge visibility — 2026-12-20 KST
+
+[The full heavy replay](embodiment.md#heavy-section-terminal-hold) completes without clipping but misses dwell. The hold estimate exceeds the simulated payload by 110.5 g. Next change only the estimator geometry to the heavy section and compare both fit windows and the terminal pose.
+
+[Single-edge controls](pai-2-compression.md#loss-of-one-tray-edge) retain all 20 clearances through 10 µm translation. Next identify the active facet and explicit endpoint errors at the first single-edge loss, then replay them across the limiting tray. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.
