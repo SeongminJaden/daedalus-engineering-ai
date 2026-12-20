@@ -603,3 +603,5 @@ The [seam controls](pai-2-compression.md#exact-welding-at-a-duplicated-seam) sep
 [Paired seam exports](pai-2-compression.md#seam-visibility-after-coordinate-quantization) provide a preflight check for information lost before an upload. Exclude byte-identical pairs from comparative APP trials. This control ran locally.
 
 Use the [paired input check](pai-2-compression.md#paired-seam-input-check) before comparing the seam fixtures. A preserved input difference says nothing about APP eligibility or output quality.
+
+The [translated pair](pai-2-compression.md#separate-world-placement-and-local-coordinates) separates input precision from transform composition in a local numerical control. No GPU or APP arithmetic was measured.

@@ -16876,3 +16876,9 @@ The [supplement](embodiment.md#lower-endpoint-failure) misses the stiffness marg
 The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per future target. All four existing tasks have prior use. Next author an independent synthetic fixture family with explicit pose construction, units, provenance, identity and duplicate checks against existing lineages. Register the new manifest before execution. Keep targets fixed independently of controller performance.
 
 [Pair preflight](pai-2-compression.md#paired-seam-input-check) retained only the local pair. The 64 m pair distorted the patch and the 4096 m pair lost it entirely. Next test a local mesh plus separate world translation for equivalent world placement and preserved perturbations, checking the decoded geometry before applying transforms. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Inspection riser registration and separate placement — 2026-12-21 KST
+
+[Two reserved targets](embodiment.md#inspection-riser-registration) define 24 planned conditions in one new lineage. No IK or transfer runs were performed. Next verify the committed manifest and protocol hashes, then qualify both fixed poses and paths under the original kinematic rules. Record exclusions without replacing targets. Keep qualification separate from controller runs.
+
+[Translated pairs](pai-2-compression.md#separate-world-placement-and-local-coordinates) preserved the local perturbations but binary32 world composition reproduced the loss. Next test camera-relative subtraction before composition against a fixed binary64 depth reference. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

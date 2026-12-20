@@ -118,3 +118,5 @@ The [complete wall and schedule study](embodiment.md#complete-wall-and-schedule-
 The [lower endpoint failure](embodiment.md#lower-endpoint-failure) excludes 5.94 ± 0.02 mm at the specified support rating. Keep the resulting 5.96 ± 0.02 mm design and controller fixed for subsequent transfer tests.
 
 The [frozen transfer protocol](embodiment.md#frozen-transfer-protocol) retains the tolerance-selected design and controller before new task registration. All four currently registered targets have prior use. Generalization remains unmeasured.
+
+[Inspection riser registration](embodiment.md#inspection-riser-registration) fixes two full-pose targets before qualification. Both stations share a template. Evaluate the frozen design without moving failed targets or changing the acceptance limits.

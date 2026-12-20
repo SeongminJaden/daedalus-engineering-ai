@@ -68,3 +68,5 @@ The [parent control](pai-2-compression.md#portable-parent-control) is a local so
 [Coordinate quantization](pai-2-compression.md#seam-visibility-after-coordinate-quantization) erased the input difference in a synthetic pair at 4096 m. The files were identical before any WEB processing. No service defect is inferred.
 
 [Preflight](pai-2-compression.md#paired-seam-input-check) retained one of three synthetic input pairs for the specified perturbation. No files were uploaded and no issue was opened.
+
+[Node translation controls](pai-2-compression.md#separate-world-placement-and-local-coordinates) preserved both local perturbations. The binary32 composition loss occurred in a local calculation. This adds no WEB defect.

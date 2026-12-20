@@ -1,0 +1,186 @@
+{
+  "assignment": {
+    "cases_per_task": 12,
+    "executed_cases": 0,
+    "failure_rule": "Retain every assigned station and protocol condition, including failed qualification.",
+    "state": "registered_unexecuted",
+    "total_assigned": 24
+  },
+  "construction": {
+    "datum_base_mm": [
+      375,
+      125,
+      25
+    ],
+    "finish_extrinsic_xyz_deg": [
+      5,
+      10,
+      15
+    ],
+    "finish_offset_mm": [
+      10,
+      5,
+      20
+    ],
+    "rule": "Endpoint position = (datum + station offset + endpoint offset)/1000. Fixture axes align with base axes. Angles are absolute tool-to-base orientations.",
+    "start_extrinsic_xyz_deg": [
+      -10,
+      5,
+      0
+    ],
+    "start_offset_mm": [
+      -15,
+      -10,
+      -20
+    ],
+    "station_offsets_mm": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        30,
+        0
+      ]
+    ]
+  },
+  "duplication_audit": {
+    "checks": [
+      "Task ID and lineage against prior manifest",
+      "Endpoint position and physical orientation across both manifests and within the new family",
+      "Historical endpoint orientation and relative displacement in forward and reverse order"
+    ],
+    "position_distance_tolerance_m": 1e-09,
+    "previous_lineages": [
+      "panel_rows-v1",
+      "staggered_slots-v1"
+    ],
+    "previous_task_ids": [
+      "panel_rows-01",
+      "panel_rows-02",
+      "staggered_slots-01",
+      "staggered_slots-02"
+    ],
+    "rotation_matrix_entry_tolerance": 1e-10,
+    "scope": "This local audit covers the frozen protocol's full-pose task inventory. The two new stations share an explicitly declared fixture template.",
+    "status": "passed"
+  },
+  "family": "inspection_riser",
+  "frame": {
+    "controlled_point": "tool frame origin",
+    "reference": "right-handed robot base frame",
+    "rotation": "Active tool-to-base rotation. Extrinsic rotations about fixed base X then Y then Z in degrees."
+  },
+  "lineage": "inspection_riser-v1",
+  "protocol_sha256": "cf5844c9b5ca7e09b99cdf3ae66227ec3608869faf15646d62748064c3f6c3d0",
+  "provenance": {
+    "generator": "projects.manipulator.embodiment_transfer_fixture.generate",
+    "permitted_use": "Synthetic simulation and evaluation",
+    "selection": "Both authored stations retained. The constants are independent of robot FK, IK, controller predictions and outcomes.",
+    "source": "Authored synthetic inspection riser on a 5 mm and 5 degree drawing grid."
+  },
+  "reference": {
+    "hold_s": 2.0,
+    "ik_intervals": 12,
+    "orientation": "Shortest quaternion SLERP using s(u), hold final tool frame.",
+    "position": "Straight line between prescribed endpoints.",
+    "progress": "s(u)=10u^3-15u^4+6u^5, u=t/2",
+    "transfer_s": 2.0
+  },
+  "schema": "daedalus.transfer_fixture.v1",
+  "source_sha256": {
+    "embodiment-task-family-v1.json": "9ab4b01ea70b0a3da0b987efc58a39dad2f021b7be5b9759596a47eb4336aa20",
+    "embodiment-wall-profile-transfer-protocol-v1.json": "09a66fc73ef4b295256f6cfd206ac2e780b1978ea7327f7f9821853cc7aab8e1"
+  },
+  "spec_sha256": "1b9ad189fcb24decdf4b7e2a3d2c935fc5482d818098323853d7ae77ff16c68b",
+  "split": "reserved",
+  "tasks": [
+    {
+      "finish": {
+        "extrinsic_xyz_deg": [
+          5,
+          10,
+          15
+        ],
+        "position_m": [
+          0.385,
+          0.13,
+          0.045
+        ]
+      },
+      "fixture_origin_mm": [
+        375,
+        125,
+        25
+      ],
+      "lineage": "inspection_riser-v1",
+      "split": "reserved",
+      "start": {
+        "extrinsic_xyz_deg": [
+          -10,
+          5,
+          0
+        ],
+        "position_m": [
+          0.36,
+          0.115,
+          0.005
+        ]
+      },
+      "station_offset_mm": [
+        0,
+        0,
+        0
+      ],
+      "task_id": "inspection_riser-01",
+      "task_sha256": "7910f031323262442935f8a248ebb99cff7cf89e27a9ef65ed4fcc0c6411f11e"
+    },
+    {
+      "finish": {
+        "extrinsic_xyz_deg": [
+          5,
+          10,
+          15
+        ],
+        "position_m": [
+          0.385,
+          0.16,
+          0.045
+        ]
+      },
+      "fixture_origin_mm": [
+        375,
+        125,
+        25
+      ],
+      "lineage": "inspection_riser-v1",
+      "split": "reserved",
+      "start": {
+        "extrinsic_xyz_deg": [
+          -10,
+          5,
+          0
+        ],
+        "position_m": [
+          0.36,
+          0.145,
+          0.005
+        ]
+      },
+      "station_offset_mm": [
+        0,
+        30,
+        0
+      ],
+      "task_id": "inspection_riser-02",
+      "task_sha256": "399dbb948fbb19ef091d61481f63f08cb101c7fef62f68cbf20e91953461b250"
+    }
+  ],
+  "units": {
+    "construction_length": "mm",
+    "extrinsic_xyz_angles": "deg",
+    "position": "m"
+  }
+}

@@ -1146,3 +1146,5 @@ The [tolerance query](embodiment.md#sampled-manufacturing-tolerances) assigns ea
 The [5.92 mm failure](embodiment-wall-profile-supplement-v1.json) is a single development simulation outside the original grid. Preserve its failed verdict, seven missing coordinates and reference to the frozen index. Never infer the physical wall from a predictor reading.
 
 The [transfer protocol](embodiment-wall-profile-transfer-protocol-v1.json) separates declared split from observed use. Its 12 evaluation conditions per target are planned records. Count zero additional episodes until a new target has been registered and evaluated. Preserve both the target digest and protocol digest with future outcomes.
+
+The [inspection riser manifest](embodiment-transfer-fixture-v1.json) records two reserved targets in one synthetic lineage. Group them together in any split. Keep the original assignment count even if a target fails inverse kinematics. Registration creates zero simulation episodes.

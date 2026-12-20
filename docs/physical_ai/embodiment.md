@@ -2714,3 +2714,14 @@ The [transfer protocol](embodiment-wall-profile-transfer-protocol-v1.json) fixes
 The [task manifest](embodiment-task-family-v1.json) contains four full-pose targets. Both panel targets entered the development comparison. Both reserved slot targets appear in [earlier controller trials](embodiment-fixture-slots-v1.json), with four assignments each. Their reserved labels alone cannot support an unseen-target claim.
 
 No new transfer trial has run. Register an independent fixture family and record its provenance, target poses and split before execution. Preserve the existing controller settings and report every attempted condition, including failed trajectories.
+
+### Inspection riser registration
+
+The [synthetic inspection riser](embodiment-transfer-fixture-v1.json) assigns two stations to the frozen transfer protocol before any inverse kinematics or controller runs. The tool moves by (+25, +15, +40) mm in base coordinates. Extrinsic XYZ angles change from (−10°, 5°, 0°) to (5°, 10°, 15°). The second station translates the same motion 30 mm along Y.
+
+| Station | Start XYZ (mm) | Finish XYZ (mm) | Assigned conditions |
+|---|---|---|---:|
+| 01 | 360, 115, 5 | 385, 130, 45 | 12 |
+| 02 | 360, 145, 5 | 385, 160, 45 | 12 |
+
+Run `python -m projects.manipulator.embodiment_transfer_fixture` to regenerate the manifest. The audit compares task identities, lineages, physical endpoint poses and translated or reversed motion templates against the four earlier full-pose tasks. Both stations belong to one new lineage. Their shared operation limits conclusions about motion diversity. All 24 assignments remain unexecuted at registration. Retain any qualification failure in subsequent reports.

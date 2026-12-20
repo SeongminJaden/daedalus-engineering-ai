@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "control_sha256": "d62b5340a6f9ba2c89c0256a0cfed39fdf241b34a6c1a243787db306ea3d34ae",
+      "local_offsets_um": [
+        2.0265579223632812,
+        1.9669532775878906,
+        2.0265579223632812
+      ],
+      "max_pair_x_error_um": 0.029802322387695312,
+      "shifted_sha256": "ad6bef9fcb7e7d5e370b46da2a488c6cff7e72c9ba2485ef63fdd61613be20c2",
+      "world_binary32_um": [
+        7.62939453125,
+        0.0,
+        0.0
+      ],
+      "world_binary64_um": [
+        2.0265579223632812,
+        1.9669532775878906,
+        2.0265579223632812
+      ],
+      "x_origin_m": 64
+    },
+    {
+      "control_sha256": "ca44d858923311d511f385bafbb0c0c0095170b858d912e4ea3ac17eddad5224",
+      "local_offsets_um": [
+        2.0265579223632812,
+        1.9669532775878906,
+        2.0265579223632812
+      ],
+      "max_pair_x_error_um": 0.029802322387695312,
+      "shifted_sha256": "ebb53d1059b2705308608db7d8cd897509c7cb028344c3b978011e2b3b7e8428",
+      "world_binary32_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "world_binary64_um": [
+        2.0265579223632812,
+        1.9669532775878906,
+        2.0265579223632812
+      ],
+      "x_origin_m": 4096
+    }
+  ],
+  "schema": "daedalus.seam_translation.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

@@ -13484,3 +13484,14 @@ At 4096 m the two exports were byte-identical. The decoded mesh yielded −284.4
 Reproduce the [preflight results](workcell-seam-preflight-v1.json) with `python -m scripts.workcell_seam_precision --preflight`. To check one exported pair, run `python -m scripts.check_seam_pair CONTROL.glb SHIFTED.glb`. The single-pair command returns zero only when all three duplicated vertices retain a +2 µm X shift within 0.1 µm and the remaining geometry is unchanged. The 0.1 µm bound is a diagnostic choice for this fixture.
 
 The checker requires a pinned control digest and the same binary layout. A generator label change alone cannot establish a geometric difference. The local pair passed. The 64 m pair was distorted and the 4096 m pair collapsed. Exclude both from a test intended to isolate a 2 µm perturbation. Other layouts require their own correspondence checks.
+
+### Separate world placement and local coordinates
+
+Run `python -m scripts.workcell_seam_translation` to reproduce the [translated pairs](workcell-seam-translation-v1.json). The GLB mesh stays in the local frame. A node carries the 64 m or 4096 m X translation. The decoder checks the translation and compares both binary payloads with their respective local originals before applying any transform.
+
+| X origin (m) | Local offsets (µm) | World offsets in binary64 (µm) | World offsets in binary32 (µm) |
+|---:|---|---|---|
+| 64 | 2.027, 1.967, 2.027 | 2.027, 1.967, 2.027 | 7.629, 0, 0 |
+| 4096 | 2.027, 1.967, 2.027 | 2.027, 1.967, 2.027 | 0, 0, 0 |
+
+The maximum absolute X placement error across either file was 0.030 µm using binary64. Separate placement preserved the input signal at both origins. Adding the translation in binary32 reproduced the earlier distortion and collapse despite distinct input files. Keep the local and composed coordinates separate when locating the stage responsible for a discrepancy.

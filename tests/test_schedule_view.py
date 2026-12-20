@@ -69,3 +69,8 @@ def test_transfer_section_matches_protocol():
     assert len(protocol["task_audit"]["tasks"]) == 4
     assert protocol["task_audit"]["eligible_unused_targets"] == []
     assert protocol["transfer_execution"]["executed_cases"] == 0
+    fixture = ROOT / "docs/physical_ai/embodiment-transfer-fixture-v1.json"
+    registration = json.loads(fixture.read_bytes())
+    assert fixture.name in section and "24 cases await evaluation" in section
+    assert registration["assignment"]["total_assigned"] == 24
+    assert registration["assignment"]["executed_cases"] == 0
