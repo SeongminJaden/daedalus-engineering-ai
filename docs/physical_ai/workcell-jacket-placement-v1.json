@@ -1,0 +1,906 @@
+{
+  "schema": "daedalus.jacket_placement.v1",
+  "source_sha256": [
+    "ffd1d813ed86524456adf136b671bce2b4fcbafc0b0dec1ed082d71befa5b4bb",
+    "0ca477a7f28a45282b37528187f8cf31b6bc2c30ec2f0a4fbb0759133b823895"
+  ],
+  "original": [
+    1,
+    2
+  ],
+  "selected": [
+    2,
+    4
+  ],
+  "ties": [
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "fixture_sha256": "dd64d07e119729cd0a99da6da1534eb72d0ca6c7fad3a623aa5031deeb007116",
+  "rays": 936,
+  "radius_mm": 2.26,
+  "widths": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "cases": [
+    {
+      "indices": [
+        0,
+        1
+      ],
+      "layout": "CDAAAABA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 2,
+      "resolved_and_total": [
+        [
+          2,
+          40
+        ],
+        [
+          2,
+          40
+        ],
+        [
+          10,
+          36
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        0,
+        2
+      ],
+      "layout": "CBDAAABA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 4,
+      "resolved_and_total": [
+        [
+          6,
+          40
+        ],
+        [
+          8,
+          40
+        ],
+        [
+          16,
+          36
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          10,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        0,
+        3
+      ],
+      "layout": "CBADAABA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 2,
+      "resolved_and_total": [
+        [
+          12,
+          40
+        ],
+        [
+          22,
+          40
+        ],
+        [
+          22,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        0,
+        4
+      ],
+      "layout": "CBAADABA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 2,
+      "resolved_and_total": [
+        [
+          8,
+          40
+        ],
+        [
+          16,
+          40
+        ],
+        [
+          20,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        0,
+        5
+      ],
+      "layout": "CBAAADBA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 0,
+      "resolved_and_total": [
+        [
+          8,
+          40
+        ],
+        [
+          10,
+          40
+        ],
+        [
+          16,
+          36
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          10,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        0,
+        6
+      ],
+      "layout": "CBAAAADA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 2,
+      "resolved_and_total": [
+        [
+          2,
+          40
+        ],
+        [
+          2,
+          40
+        ],
+        [
+          10,
+          36
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        0,
+        7
+      ],
+      "layout": "CBAAAABD",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 0,
+      "resolved_and_total": [
+        [
+          4,
+          40
+        ],
+        [
+          4,
+          40
+        ],
+        [
+          4,
+          36
+        ],
+        [
+          8,
+          28
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        1,
+        2
+      ],
+      "layout": "ACDAAABA",
+      "width_five_code_pass": true,
+      "width_three_code_minimum": 4,
+      "resolved_and_total": [
+        [
+          4,
+          40
+        ],
+        [
+          14,
+          40
+        ],
+        [
+          18,
+          36
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          10,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        1,
+        3
+      ],
+      "layout": "ACADAABA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 4,
+      "resolved_and_total": [
+        [
+          16,
+          40
+        ],
+        [
+          20,
+          40
+        ],
+        [
+          22,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        1,
+        4
+      ],
+      "layout": "ACAADABA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 0,
+      "resolved_and_total": [
+        [
+          16,
+          40
+        ],
+        [
+          20,
+          40
+        ],
+        [
+          22,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        1,
+        5
+      ],
+      "layout": "ACAAADBA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 4,
+      "resolved_and_total": [
+        [
+          4,
+          40
+        ],
+        [
+          14,
+          40
+        ],
+        [
+          18,
+          36
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          10,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        1,
+        6
+      ],
+      "layout": "ACAAAADA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 0,
+      "resolved_and_total": [
+        [
+          0,
+          40
+        ],
+        [
+          0,
+          40
+        ],
+        [
+          8,
+          36
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        1,
+        7
+      ],
+      "layout": "ACAAAABD",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 2,
+      "resolved_and_total": [
+        [
+          2,
+          40
+        ],
+        [
+          2,
+          40
+        ],
+        [
+          10,
+          36
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        2,
+        3
+      ],
+      "layout": "ABCDAABA",
+      "width_five_code_pass": true,
+      "width_three_code_minimum": 6,
+      "resolved_and_total": [
+        [
+          24,
+          40
+        ],
+        [
+          26,
+          40
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        2,
+        4
+      ],
+      "layout": "ABCADABA",
+      "width_five_code_pass": true,
+      "width_three_code_minimum": 6,
+      "resolved_and_total": [
+        [
+          28,
+          40
+        ],
+        [
+          30,
+          40
+        ],
+        [
+          30,
+          36
+        ],
+        [
+          24,
+          28
+        ],
+        [
+          14,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        2,
+        5
+      ],
+      "layout": "ABCAADBA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 0,
+      "resolved_and_total": [
+        [
+          12,
+          40
+        ],
+        [
+          20,
+          40
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        2,
+        6
+      ],
+      "layout": "ABCAAADA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 4,
+      "resolved_and_total": [
+        [
+          4,
+          40
+        ],
+        [
+          14,
+          40
+        ],
+        [
+          18,
+          36
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          10,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        2,
+        7
+      ],
+      "layout": "ABCAAABD",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 0,
+      "resolved_and_total": [
+        [
+          8,
+          40
+        ],
+        [
+          10,
+          40
+        ],
+        [
+          16,
+          36
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          10,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        3,
+        4
+      ],
+      "layout": "ABACDABA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 0,
+      "resolved_and_total": [
+        [
+          20,
+          40
+        ],
+        [
+          24,
+          40
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        3,
+        5
+      ],
+      "layout": "ABACADBA",
+      "width_five_code_pass": true,
+      "width_three_code_minimum": 6,
+      "resolved_and_total": [
+        [
+          28,
+          40
+        ],
+        [
+          30,
+          40
+        ],
+        [
+          30,
+          36
+        ],
+        [
+          24,
+          28
+        ],
+        [
+          14,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        3,
+        6
+      ],
+      "layout": "ABACAADA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 0,
+      "resolved_and_total": [
+        [
+          16,
+          40
+        ],
+        [
+          20,
+          40
+        ],
+        [
+          22,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        3,
+        7
+      ],
+      "layout": "ABACAABD",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 2,
+      "resolved_and_total": [
+        [
+          8,
+          40
+        ],
+        [
+          16,
+          40
+        ],
+        [
+          20,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        4,
+        5
+      ],
+      "layout": "ABAACDBA",
+      "width_five_code_pass": true,
+      "width_three_code_minimum": 6,
+      "resolved_and_total": [
+        [
+          24,
+          40
+        ],
+        [
+          26,
+          40
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        4,
+        6
+      ],
+      "layout": "ABAACADA",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 4,
+      "resolved_and_total": [
+        [
+          16,
+          40
+        ],
+        [
+          20,
+          40
+        ],
+        [
+          22,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        4,
+        7
+      ],
+      "layout": "ABAACABD",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 2,
+      "resolved_and_total": [
+        [
+          12,
+          40
+        ],
+        [
+          22,
+          40
+        ],
+        [
+          22,
+          36
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          12,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        5,
+        6
+      ],
+      "layout": "ABAAACDA",
+      "width_five_code_pass": true,
+      "width_three_code_minimum": 4,
+      "resolved_and_total": [
+        [
+          4,
+          40
+        ],
+        [
+          14,
+          40
+        ],
+        [
+          18,
+          36
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          10,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        5,
+        7
+      ],
+      "layout": "ABAAACBD",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 4,
+      "resolved_and_total": [
+        [
+          6,
+          40
+        ],
+        [
+          8,
+          40
+        ],
+        [
+          16,
+          36
+        ],
+        [
+          16,
+          28
+        ],
+        [
+          10,
+          16
+        ]
+      ]
+    },
+    {
+      "indices": [
+        6,
+        7
+      ],
+      "layout": "ABAAAACD",
+      "width_five_code_pass": false,
+      "width_three_code_minimum": 2,
+      "resolved_and_total": [
+        [
+          2,
+          40
+        ],
+        [
+          2,
+          40
+        ],
+        [
+          10,
+          36
+        ],
+        [
+          12,
+          28
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    }
+  ],
+  "scope": "Two separate tests. Require every width-five crop to survive one code error as in the expanded lookup. Maximize minimum resolved fraction after one deletion with exact remaining codes, unknown translation and bounded center errors. Break ties by index order. Local synthetic geometry only."
+}

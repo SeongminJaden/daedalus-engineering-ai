@@ -12600,3 +12600,17 @@ Run `python -m scripts.workcell_jacket_relative` to reproduce the [relative-coor
 | 2.26 mm | 4/40 | 4/40 |
 
 The table covers one missing detection among four adjacent strands, with unknown direction and fixed metric scale. At exactly 2.25 mm, replacing the GLB centers with ideal 9 mm pitch reduces both counts to 4/40. The apparent gain depends on small coordinate deviations at the decision boundary. The synthetic control gives no evidence of a robust advantage at this pitch.
+
+### Landmark placement under bounded localization error
+
+Run `python -m scripts.workcell_jacket_placement --fixture spaced.glb` with a new output path to reproduce the [28-placement screen](workcell-jacket-placement-v1.json) and [local GLB](jacket-spaced.glb). First retain layouts that resolve every width-five view under the expanded single-code error model. Then score one missing detection with exact remaining colors, unknown translation and a 2.26 mm center error radius. The two tests are separate.
+
+| Original crop width | Adjacent marks at 1 and 2 | Spaced marks at 2 and 4 |
+|---|---:|---:|
+| 4 | 4/40 | 28/40 |
+| 5 | 14/40 | 30/40 |
+| 6 | 18/36 | 30/36 |
+| 7 | 16/28 | 24/28 |
+| 8 | 10/16 | 14/16 |
+
+Entries count views whose remaining class labels are unique for every allowed position error. Indices 2 and 4 and their reflection at 3 and 5 maximize the lowest resolved fraction across these widths. The minimum rises from 10% to 70%. The selected fixture uses the same geometry and four-color palette as the adjacent pair. It changes the distribution of colors across strands. These are overlapping synthetic views used to select the layout.

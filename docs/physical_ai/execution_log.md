@@ -16408,3 +16408,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Nominal controller](embodiment.md#wall-thickness-with-a-fixed-controller-model) misses dwell at both perturbed walls. Next use the actual section in the controller, predictor and estimator for the same two plants. Compare each with its fixed-model control and separate rigid recovery from structural feasibility. Treat exact wall knowledge as a calibration diagnostic.
 
 [Relative coordinates](pai-2-compression.md#continuous-relative-positions-after-deletion) show no coverage gain over binary pitch away from the 2.25 mm boundary. Next test whether changing landmark placement improves worst-case coverage with one deletion and 2.26 mm center uncertainty while retaining the earlier width-five code guarantee. Local fixture only. No new organizer email. Live issue reports and APP eligibility remain unverified. No uploads or spending.
+
+### Calibration and jacket placement — 2026-12-20 KST
+
+[Exact wall input](embodiment.md#calibration-with-known-wall-thickness) restores dwell and both structural displacement verdicts pass. Next perturb the supplied wall by ±0.02 mm on the same 5.9 mm plant. Retain its actual inertia and beam properties. Compare with exact and nominal control models.
+
+[Spaced landmarks](pai-2-compression.md#landmark-placement-under-bounded-localization-error) increase minimum coverage from 10% to 70% across widths four through eight under one deletion. Next test simultaneous deletion and a misread landmark at width five. Keep placement fixed and compare adjacent and spaced controls. No new organizer email. Live issue reports and APP eligibility remain unverified. No uploads or spending.

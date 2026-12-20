@@ -387,3 +387,5 @@ Run `python -m scripts.workcell_jacket_deletion` for the [missing detection cont
 For the [localization control](pai-2-compression.md#localization-error-after-a-missing-detection), keep the exact GLB coordinates and the equality convention at 13.5 mm. Report coverage under bounded errors separately from measured camera accuracy.
 
 The [continuous position control](pai-2-compression.md#continuous-relative-positions-after-deletion) compares archived GLB centers with ideal 9 mm spacing. Retain both coordinate sets when checking any future change near the 2.25 mm ambiguity boundary.
+
+Compare the [spaced jacket marks](jacket-spaced.glb) with the [adjacent pair](jacket-pair.glb). The [placement screen](pai-2-compression.md#landmark-placement-under-bounded-localization-error) verifies the new codes at 936 local first hits. Record code survival and geometric localization separately before scoring any future exported candidate.

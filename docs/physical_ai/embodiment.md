@@ -1783,3 +1783,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_ramp_wall` for th
 | 6.1 mm | 804.01 g | 552.88 g | 968.11 µm | 59.744 kPa | 1.00370 µm |
 
 The simulated payload remains 550 g. Only the nominal case achieves dwell, confirmed at 2.25 s. All three runs finish without torque clipping. The thicker wall reduces nominal bending stress but exceeds the 1 µm displacement allowance by 3.70 nm. Stress and displacement peak at tick 104 in each case. The three discrete samples do not define a continuous manufacturing tolerance. Structural response is evaluated along the rigid trajectory.
+
+### Calibration with known wall thickness
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_calibration` for the [two paired simulations](embodiment-fixture-section-wall-calibration-v1.json). Supply the simulated wall thickness at startup to the predictor, torque model and payload estimator. Within each pair the plant mass, inertia, task and four-update schedule are unchanged. The baseline controller assumes a 6 mm wall.
+
+| Actual wall | Terminal error, baseline → calibrated | Peak bending stress | Peak tool displacement |
+|---|---:|---:|---:|
+| 5.9 mm | 655.9 → 188.5 µm | 60.025 → 60.612 kPa | 0.98314 → 0.99872 µm |
+| 6.1 mm | 968.1 → 210.1 µm | 59.744 → 59.185 kPa | 1.00370 → 0.98845 µm |
+
+Both calibrated runs confirm dwell at 2.25 s without clipping. At 1.8 MN·m/rad support stiffness, both meet the sampled 1 µm displacement allowance. The thinner wall retains only 1.28 nm of modeled margin. Exact wall knowledge is a diagnostic assumption. These two simulations do not establish a feasible measurement tolerance or validate structural performance on hardware.

@@ -353,3 +353,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 [Matched bending and displacement](embodiment.md#bending-stress-during-payload-adoption) leave 6.52 nm of displacement margin for the station 01 half-bin ramp at 1.8 MN·m/rad. Check sensitivity to wall thickness before treating the nominal geometry as sufficient.
 
 [Wall variation](embodiment.md#wall-thickness-with-a-fixed-controller-model) causes dwell failure at both 5.9 and 6.1 mm with nominal 6 mm control geometry. The thicker wall also exceeds the displacement allowance despite lower root bending stress.
+
+[Known-wall calibration](embodiment.md#calibration-with-known-wall-thickness) restores dwell at both simulated thicknesses. The 5.9 mm case retains 1.28 nm of displacement margin, making it the first candidate for measurement-error tests.
