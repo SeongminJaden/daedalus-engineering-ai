@@ -1,0 +1,194 @@
+{
+  "schema": "daedalus.jacket_registration.v1",
+  "source_sha256": [
+    "0005051663c86d9184630deeda8916744df9971580f1ca9ee5fb68a8599f7037",
+    "0ca477a7f28a45282b37528187f8cf31b6bc2c30ec2f0a4fbb0759133b823895"
+  ],
+  "cases": [
+    {
+      "repeat": false,
+      "radius_mm": 2.24,
+      "tests": [
+        {
+          "shift_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "correct": 40960,
+          "wrong": 0,
+          "ambiguous": 0,
+          "inconsistent": 0
+        },
+        {
+          "shift_mm": -0.1,
+          "tolerance_mm": 0.0,
+          "correct": 4960,
+          "wrong": 56,
+          "ambiguous": 0,
+          "inconsistent": 35944
+        },
+        {
+          "shift_mm": -0.1,
+          "tolerance_mm": 0.1,
+          "correct": 40904,
+          "wrong": 0,
+          "ambiguous": 56,
+          "inconsistent": 0
+        },
+        {
+          "shift_mm": 0.1,
+          "tolerance_mm": 0.0,
+          "correct": 4960,
+          "wrong": 56,
+          "ambiguous": 0,
+          "inconsistent": 35944
+        },
+        {
+          "shift_mm": 0.1,
+          "tolerance_mm": 0.1,
+          "correct": 40904,
+          "wrong": 0,
+          "ambiguous": 56,
+          "inconsistent": 0
+        }
+      ]
+    },
+    {
+      "repeat": false,
+      "radius_mm": 2.26,
+      "tests": [
+        {
+          "shift_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "correct": 38720,
+          "wrong": 0,
+          "ambiguous": 2240,
+          "inconsistent": 0
+        },
+        {
+          "shift_mm": -0.1,
+          "tolerance_mm": 0.0,
+          "correct": 4960,
+          "wrong": 680,
+          "ambiguous": 0,
+          "inconsistent": 35320
+        },
+        {
+          "shift_mm": -0.1,
+          "tolerance_mm": 0.1,
+          "correct": 38720,
+          "wrong": 0,
+          "ambiguous": 2240,
+          "inconsistent": 0
+        },
+        {
+          "shift_mm": 0.1,
+          "tolerance_mm": 0.0,
+          "correct": 4960,
+          "wrong": 680,
+          "ambiguous": 0,
+          "inconsistent": 35320
+        },
+        {
+          "shift_mm": 0.1,
+          "tolerance_mm": 0.1,
+          "correct": 38720,
+          "wrong": 0,
+          "ambiguous": 2240,
+          "inconsistent": 0
+        }
+      ]
+    },
+    {
+      "repeat": true,
+      "radius_mm": 2.24,
+      "tests": [
+        {
+          "shift_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "correct": 10240,
+          "wrong": 0,
+          "ambiguous": 0,
+          "inconsistent": 0
+        },
+        {
+          "shift_mm": -0.1,
+          "tolerance_mm": 0.0,
+          "correct": 1240,
+          "wrong": 16,
+          "ambiguous": 0,
+          "inconsistent": 8984
+        },
+        {
+          "shift_mm": -0.1,
+          "tolerance_mm": 0.1,
+          "correct": 10224,
+          "wrong": 0,
+          "ambiguous": 16,
+          "inconsistent": 0
+        },
+        {
+          "shift_mm": 0.1,
+          "tolerance_mm": 0.0,
+          "correct": 1240,
+          "wrong": 16,
+          "ambiguous": 0,
+          "inconsistent": 8984
+        },
+        {
+          "shift_mm": 0.1,
+          "tolerance_mm": 0.1,
+          "correct": 10224,
+          "wrong": 0,
+          "ambiguous": 16,
+          "inconsistent": 0
+        }
+      ]
+    },
+    {
+      "repeat": true,
+      "radius_mm": 2.26,
+      "tests": [
+        {
+          "shift_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "correct": 9600,
+          "wrong": 0,
+          "ambiguous": 640,
+          "inconsistent": 0
+        },
+        {
+          "shift_mm": -0.1,
+          "tolerance_mm": 0.0,
+          "correct": 1240,
+          "wrong": 208,
+          "ambiguous": 0,
+          "inconsistent": 8792
+        },
+        {
+          "shift_mm": -0.1,
+          "tolerance_mm": 0.1,
+          "correct": 9600,
+          "wrong": 0,
+          "ambiguous": 640,
+          "inconsistent": 0
+        },
+        {
+          "shift_mm": 0.1,
+          "tolerance_mm": 0.0,
+          "correct": 1240,
+          "wrong": 208,
+          "ambiguous": 0,
+          "inconsistent": 8792
+        },
+        {
+          "shift_mm": 0.1,
+          "tolerance_mm": 0.1,
+          "correct": 9600,
+          "wrong": 0,
+          "ambiguous": 640,
+          "inconsistent": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Synthetic endpoint patterns with a common translation of scan B. Accept a unique map across all allowed relative translations."
+}

@@ -367,3 +367,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 The [station 01 matrix](embodiment.md#wall-and-encoder-matrix) closes the two-origin comparison. Both origins pass all six support checks. Retain dwell time and terminal error as separate design criteria because their worst values increase at zero offset.
 
 [Station transfer](embodiment.md#transfer-to-the-second-development-station) preserved the frozen support rating in the two selected conditions. The later dwell confirmation on station 01 did not recur at station 02. Cross the two wall readings with both offsets before attributing the timing difference to a controller input.
+
+The [reading contrast](embodiment.md#reading-effects-across-stations) reverses the direction of terminal error change between stations at both velocity offsets. Include the worst station error alongside displacement and dwell time when screening controller choices.

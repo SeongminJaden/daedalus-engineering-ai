@@ -1002,3 +1002,5 @@ The [additional encoder pairs](embodiment-fixture-section-origin-extension-v1.js
 The [wall and encoder matrix](embodiment-fixture-section-origin-matrix-v1.json) contains 12 development trajectories, ten reused and two new. Use task ID, physical wall, indicated wall and velocity origin as the key within this protocol. Keep both origins of each wall pair together when sampling.
 
 The [station transfer](embodiment-fixture-section-station-transfer-v1.json) adds two station 02 development trajectories. The station 01 references already appear in the wall matrix. Preserve the selection rule and task hashes when comparing stations. Neither target belongs to the held-out split.
+
+The [crossed station study](embodiment-fixture-section-station-cross-v1.json) adds two station 02 development trajectories and reuses six. Pair by station and velocity offset before differencing readings. Keep unconfirmed dwell times missing and exclude incomplete pairs from numerical contrasts while retaining their failure records.

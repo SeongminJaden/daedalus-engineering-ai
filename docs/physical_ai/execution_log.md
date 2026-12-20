@@ -16450,3 +16450,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 02](embodiment.md#transfer-to-the-second-development-station) reached dwell at 2.25 s in both transferred cases. Next complete the crossed controls at station 02 (5.88 mm zero, 5.92 mm half bin) and compare the reading effect by origin and station against the existing matrix. Keep held-out tasks sealed.
 
 [Nominal spacing](pai-2-compression.md#ordered-maps-and-nominal-cable-spacing) resolved 48,320 of 51,200 synthetic endpoint maps at 2.26 mm. Next perturb relative scan translation and measure incorrect acceptance separately from inconsistency and ambiguity. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Crossed station controls and scan registration — 2026-12-20 KST
+
+[Reading contrasts](embodiment.md#reading-effects-across-stations) change sign between development stations for terminal error. Next add the matched 5.90 mm controller reading at both station 02 offsets. Compare with the archived station 01 matched controls and quantify the worst positioning penalty from either sign of measurement error. Keep held-out tasks sealed.
+
+[Relative translation](pai-2-compression.md#relative-scan-translation) of 0.10 mm yielded 888 incorrect maps per sign at 2.26 mm when registration was assumed exact. Allowing that translation eliminated errors on the synthetic grid. Next test a bound derived from independent landmarks with known localization uncertainty. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

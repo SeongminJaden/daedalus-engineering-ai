@@ -1866,3 +1866,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_station_transfer`
 | 5.92 mm, zero | 0.907841 µm | 58.29 kPa | 491.1 → 284.5 µm | 2.8125 → 2.2500 s |
 
 Both runs completed 768 samples without torque clipping or sampled joint travel violations. The delayed confirmation at station 01 did not recur at station 02. Both the reading and velocity offset differ between rows, so this comparison cannot isolate either factor. The structural estimates use rigid trajectory samples. Both targets belong to development.
+
+### Reading effects across stations
+
+Run `python -m projects.manipulator.embodiment_fixture_section_station_cross` for the [crossed comparison](embodiment-fixture-section-station-cross-v1.json). Keep the physical wall at 5.90 mm. Each row subtracts the 5.88 mm controller reading outcome from the 5.92 mm outcome at the same station and velocity offset. Positive terminal error differences indicate worse positioning at the higher reading.
+
+| Station | Velocity offset | Terminal error change (µm) | Dwell confirmation change (s) | Peak displacement change (nm) |
+|---|---|---:|---:|---:|
+| 01 | Zero | +232.884 | +0.5625 | −6.193 |
+| 01 | Half bin | +16.483 | 0 | −6.880 |
+| 02 | Zero | −11.125 | 0 | −5.298 |
+| 02 | Half bin | −93.003 | 0 | −5.816 |
+
+The sign of the terminal error change reverses between stations at both offsets. The structural estimate decreases in every pair. Selecting a controller solely by predicted displacement would miss the positioning penalty at station 01. All eight development simulations pass the support and dwell criteria. Each displacement difference uses a fixed support within its pair, 1.8 MN·m/rad for station 01 at half bin and 1.8056025 MN·m/rad otherwise. These perturbations represent measurement error. They do not establish an optimal calibration.

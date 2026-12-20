@@ -401,3 +401,5 @@ For the [correspondence control](pai-2-compression.md#correspondences-across-inc
 For [inferred correspondences](pai-2-compression.md#inferring-matches-from-cable-centers), retain both raw scan coordinates and the rejected pairs. Before assigning a strand identity, check whether the fourth pair could be another shared strand under the measured localization bound. Record abstentions separately from wrong associations.
 
 The [ordered alignment control](pai-2-compression.md#ordered-maps-and-nominal-cable-spacing) assumes 9 mm pitch and a common translation. Retain the source pitch and measure registration separately before interpreting an empty set of candidate maps as a change to the cable geometry.
+
+For the [translation control](pai-2-compression.md#relative-scan-translation), estimate the registration bound using independent fixture landmarks. Keep an empty candidate set distinct from several valid maps. Check the calibration and the center error bound before attributing either outcome to compression.

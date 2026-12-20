@@ -12690,3 +12690,18 @@ Run `python -m scripts.workcell_jacket_alignment` for the [alignment comparison]
 | Order and nominal spacing | 38,720 | 9,600 | 2,880 |
 
 No method in the table accepted a wrong map on the 51,200 endpoint patterns. At 2.24 mm the nominal spacing fit resolves all patterns. Spacing comes from the synthetic fixture. A change in pitch or relative camera translation can invalidate the fit. The counts concern associations only, before color decoding.
+
+### Relative scan translation
+
+Run `python -m scripts.workcell_jacket_registration` for the [registration experiment](workcell-jacket-registration-v1.json). Translate all four centers in scan B by +0.10 or −0.10 mm. For each omission pair, intersect the relative translation interval from the two nominal pitch fits with the intervals from all shared strands. Retain a map if the resulting interval overlaps the allowed registration range. Multiple maps require abstention. An empty set signals inconsistent assumptions.
+
+Each sign gave the same counts across 51,200 synthetic endpoint patterns. The table reports one sign, including both omission controls.
+
+| Center error (mm) | Allowed shift magnitude (mm) | Correct | Wrong | Ambiguous | Inconsistent |
+|---|---:|---:|---:|---:|---:|
+| 2.24 | 0 | 6,200 | 72 | 0 | 44,928 |
+| 2.24 | 0.10 | 51,128 | 0 | 72 | 0 |
+| 2.26 | 0 | 6,200 | 888 | 0 | 44,112 |
+| 2.26 | 0.10 | 48,320 | 0 | 2,880 | 0 |
+
+At 2.26 mm, assuming exact registration admits 888 incorrect maps even when the matcher rejects every inconsistent pair. Allowing the injected shift removes incorrect acceptance on this grid. The result depends on a single rigid translation and the known center error bound. These stress counts do not estimate camera failure rates.
