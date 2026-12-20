@@ -1,0 +1,220 @@
+{
+  "parent_sha256": "eff020823dfc31e84ffbb4b1b641d5106426dcd791e04f1d1010b18e7ef12c3b",
+  "results": [
+    {
+      "gate_edges_fraction": [
+        0.5,
+        0.5
+      ],
+      "original_path_clear": true,
+      "replanned": {
+        "path_zx_m": [
+          [
+            -0.003,
+            5.149004130199389e-07
+          ],
+          [
+            -9.998518871140674e-05,
+            5.149004130199389e-07
+          ],
+          [
+            9.998518871140674e-05,
+            1.8509958521273096e-07
+          ],
+          [
+            0.003,
+            1.8509958521273096e-07
+          ]
+        ],
+        "square_supremum_nm": 14.975290735997568,
+        "verified_half_width_nm": 14.825537828637593
+      },
+      "slope_um_per_mm": 1.6499997607218007,
+      "source_sha256": "f4089d7c758eb53c217f986be203d132bdfe3104be84c480a7e639cf5ca5b648",
+      "width_um": 1
+    },
+    {
+      "gate_edges_fraction": [
+        0.4,
+        0.4
+      ],
+      "original_path_clear": false,
+      "replanned": {
+        "path_zx_m": [
+          [
+            -0.003,
+            4.1490041327241464e-07
+          ],
+          [
+            -9.998518871140674e-05,
+            4.1490041327241464e-07
+          ],
+          [
+            9.998518871140674e-05,
+            8.509958546520678e-08
+          ],
+          [
+            0.003,
+            8.509958546520678e-08
+          ]
+        ],
+        "square_supremum_nm": 14.975290735997516,
+        "verified_half_width_nm": 14.82553782863754
+      },
+      "slope_um_per_mm": 1.6499997607218007,
+      "source_sha256": "f4089d7c758eb53c217f986be203d132bdfe3104be84c480a7e639cf5ca5b648",
+      "width_um": 1
+    },
+    {
+      "gate_edges_fraction": [
+        0.6,
+        0.6
+      ],
+      "original_path_clear": false,
+      "replanned": {
+        "path_zx_m": [
+          [
+            -0.003,
+            6.14900412767463e-07
+          ],
+          [
+            -9.998518871140674e-05,
+            6.14900412767463e-07
+          ],
+          [
+            9.998518871140674e-05,
+            2.850995849602553e-07
+          ],
+          [
+            0.003,
+            2.850995849602553e-07
+          ]
+        ],
+        "square_supremum_nm": 14.97529073599746,
+        "verified_half_width_nm": 14.825537828637485
+      },
+      "slope_um_per_mm": 1.6499997607218007,
+      "source_sha256": "f4089d7c758eb53c217f986be203d132bdfe3104be84c480a7e639cf5ca5b648",
+      "width_um": 1
+    },
+    {
+      "gate_edges_fraction": [
+        0.6,
+        0.5
+      ],
+      "original_path_clear": false,
+      "replanned": null,
+      "slope_um_per_mm": 1.6499997607218007,
+      "source_sha256": "f4089d7c758eb53c217f986be203d132bdfe3104be84c480a7e639cf5ca5b648",
+      "width_um": 1
+    },
+    {
+      "gate_edges_fraction": [
+        0.5,
+        0.5
+      ],
+      "original_path_clear": true,
+      "replanned": {
+        "path_zx_m": [
+          [
+            -0.003,
+            1.0297518164116267e-06
+          ],
+          [
+            -9.997041193692682e-05,
+            1.0297518164116267e-06
+          ],
+          [
+            9.997041193692682e-05,
+            3.7024818005371326e-07
+          ],
+          [
+            0.003,
+            3.7024818005371326e-07
+          ]
+        ],
+        "square_supremum_nm": 29.90132556420488,
+        "verified_half_width_nm": 29.60231230856283
+      },
+      "slope_um_per_mm": 3.2999995214436013,
+      "source_sha256": "b5ee66bca1e83d3876f7920f43f3156d872daba8d9fb13e89eab17a8ad652e94",
+      "width_um": 2
+    },
+    {
+      "gate_edges_fraction": [
+        0.4,
+        0.4
+      ],
+      "original_path_clear": false,
+      "replanned": {
+        "path_zx_m": [
+          [
+            -0.003,
+            8.297518169165781e-07
+          ],
+          [
+            -9.997041193692682e-05,
+            8.297518169165781e-07
+          ],
+          [
+            9.997041193692682e-05,
+            1.7024818055866476e-07
+          ],
+          [
+            0.003,
+            1.7024818055866476e-07
+          ]
+        ],
+        "square_supremum_nm": 29.90132556420488,
+        "verified_half_width_nm": 29.60231230856283
+      },
+      "slope_um_per_mm": 3.2999995214436013,
+      "source_sha256": "b5ee66bca1e83d3876f7920f43f3156d872daba8d9fb13e89eab17a8ad652e94",
+      "width_um": 2
+    },
+    {
+      "gate_edges_fraction": [
+        0.6,
+        0.6
+      ],
+      "original_path_clear": false,
+      "replanned": {
+        "path_zx_m": [
+          [
+            -0.003,
+            1.2297518159066752e-06
+          ],
+          [
+            -9.997041193692682e-05,
+            1.2297518159066752e-06
+          ],
+          [
+            9.997041193692682e-05,
+            5.702481795487618e-07
+          ],
+          [
+            0.003,
+            5.702481795487618e-07
+          ]
+        ],
+        "square_supremum_nm": 29.90132556420488,
+        "verified_half_width_nm": 29.60231230856283
+      },
+      "slope_um_per_mm": 3.2999995214436013,
+      "source_sha256": "b5ee66bca1e83d3876f7920f43f3156d872daba8d9fb13e89eab17a8ad652e94",
+      "width_um": 2
+    },
+    {
+      "gate_edges_fraction": [
+        0.6,
+        0.5
+      ],
+      "original_path_clear": false,
+      "replanned": null,
+      "slope_um_per_mm": 3.2999995214436013,
+      "source_sha256": "b5ee66bca1e83d3876f7920f43f3156d872daba8d9fb13e89eab17a8ad652e94",
+      "width_um": 2
+    }
+  ],
+  "schema": "daedalus.deep_jaw_asymmetric.v1"
+}

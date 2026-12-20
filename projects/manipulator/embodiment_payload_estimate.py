@@ -11,7 +11,7 @@ KNOWN_SHA256 = "68611e9f0a8e99b1397675f1c9b9436dc8cb1d6be91a52f4f54e798debeec6ca
 WINDOW = 24
 
 
-def estimate(arm, history, *, intervals=WINDOW, sum_over_time=False):
+def estimate(arm, history, *, intervals=WINDOW, sum_over_time=False, known_torque=None):
     """Fit affine inverse-dynamics torque at interval midpoints with known point location."""
     if type(intervals) is not int or intervals < 1:
         raise ValueError("Specify a positive integer count of complete intervals")
@@ -27,6 +27,8 @@ def estimate(arm, history, *, intervals=WINDOW, sum_over_time=False):
         v = .5*(np.array(left["qd_rad_s"])+right["qd_rad_s"])
         a = np.subtract(right["qd_rad_s"],left["qd_rad_s"])/dt
         empty = inverse_dynamics(arm,q,v,a,2700.)
+        if known_torque is not None:
+            empty = empty + known_torque(arm,q,v,a)
         m,g,c = point_terms(arm,q,v,1.,COM)
         slopes.append(m@a+g+c)
         observations.append(np.array(right["applied_nm"])-empty)

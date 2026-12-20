@@ -21,7 +21,7 @@ def metrics(case):
                 sampled_legacy_displacement_m=case["score"]["peak_displacement_m"], updates=run["updates"])
 
 
-def study(*, observe_structure=None, torque_addition=None):
+def study(*, observe_structure=None, torque_addition=None, early_payload_fit=None):
     sampled = adapter.prior.gravity.attachment.sampled
     fb = sampled.feedback
     fixture = fb.runner.fixture
@@ -41,7 +41,7 @@ def study(*, observe_structure=None, torque_addition=None):
         if tick != len(poses):
             raise ValueError("Discontinuous tracked pose history")
         poses.append(list(q))
-    live = fb.study(plant_addition=plant_only, torque_addition=torque_addition, observe_pose=capture, observe_structure=observe_structure,
+    live = fb.study(plant_addition=plant_only, torque_addition=torque_addition, early_payload_fit=early_payload_fit, observe_pose=capture, observe_structure=observe_structure,
                     observe_final_pose=lambda tick,q:final.append((tick,q)))
     last, = final
     capture(*last)

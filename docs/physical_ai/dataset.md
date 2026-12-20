@@ -1234,3 +1234,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Bracket loads](embodiment.md#bracket-loads) reuse the failed tracking pose digest. The direct-load calculation adds sampled displacement and stiffness verdicts without changing the original incomplete structural record or the rigid failure.
 
 [Bracket torque compensation](embodiment.md#bracket-torque-compensation) keeps the tracking and dwell failures under one command hash with distinct pose hashes. Treat both as unsuccessful episodes when scoring the complete task.
+
+[Bracket-aware estimation](embodiment.md#bracket-aware-payload-estimation) records two fits on one observation window and three controller outcomes on the same task. Keep the entire comparison in one split and preserve both failed controls.

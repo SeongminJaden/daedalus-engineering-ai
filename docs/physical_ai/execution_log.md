@@ -17140,3 +17140,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Torque compensation](embodiment.md#bracket-torque-compensation) restored tracking but lost dwell. Next isolate the payload estimator by accounting for the known bracket during mass estimation while retaining compensated torque, the original predictor, gains and the augmented plant. Compare fitted mass, hold error and dwell with both archived cases. Keep the original structural and tracking checks.
 
 [Optimized paths](pai-2-compression.md#clearance-under-a-slope-limit) approximately doubled registration clearance at the same slope. Next test asymmetric opposing gates, using an independent feasibility check and preserving cases where the centered symmetric construction fails. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Bracket estimator and asymmetric gates — 2026-12-21 KST
+
+[Estimator correction](embodiment.md#bracket-aware-payload-estimation) passed the sampled rigid and structural checks in one exploratory replay. Next freeze this controller and change only the velocity quantization phase from 0.5 to 0.0 on the same arm. Verify the delayed estimator uses the same causal cutoff and includes the known bracket torque. Report all failures and retain the original condition separately. Treat both as exploratory.
+
+[Asymmetric gates](pai-2-compression.md#asymmetric-gate-placement) separated recoverable misalignment from insufficient lateral travel. Next serialize the asymmetric patches into GLB and independently recover gate positions from decoded world geometry. Compare analytic and decoded margins. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

@@ -206,3 +206,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Direct bracket loads](embodiment.md#bracket-loads) leave 34.15 nm of sampled displacement margin on the failed tracking case. Repeat this check on any compensated trajectory because the critical load depends on motion.
 
 [Torque compensation](embodiment.md#bracket-torque-compensation) improved transfer RMS by 0.300 mm but lost dwell. Keep transfer and hold outcomes separate when comparing model assignments.
+
+[Estimator correction](embodiment.md#bracket-aware-payload-estimation) recovered dwell while keeping transfer error below the cap. The torque-only configuration had lower transfer RMS yet failed the complete task. Evaluate unchanged settings under a second sensor condition before tuning.

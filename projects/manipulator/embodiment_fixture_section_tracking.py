@@ -109,7 +109,8 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
     plant_addition = command_input.get("plant_addition") if command_input is not None else None
     for i in range(steps if prefix_updates is None else prefix_updates):
         if i==INTERVALS+1:
-            first=(estimate_delayed if velocity_phase==0. else fit_shifted)(estimator_model,early)
+            custom_fit = command_input.get("early_payload_fit") if command_input is not None else None
+            first=custom_fit(estimator_model,early,velocity_phase) if custom_fit is not None else (estimate_delayed if velocity_phase==0. else fit_shifted)(estimator_model,early)
         ramp_tick=i-INTERVALS
         if 1 <= ramp_tick <= early_ramp_updates and first["mass_kg"] is not None:
             target_mass=first["mass_kg"]

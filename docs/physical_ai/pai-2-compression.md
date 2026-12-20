@@ -13970,3 +13970,18 @@ The [path comparison](workcell-deep-jaw-optimal-v1.json) maximizes the minimum p
 Let G be the free axial advance, p the probe width and s the slope bound in consistent units. At distance r from the facing corners, the path must cover at least p + 2√(r² − t²) laterally over G − 2t of advance, where t is the axial offset toward the midpoint. Choosing t = rs/√(1 + s²) gives the bound r ≤ (sG − p)/(2√(1 + s²)). The centered lane also limits r to half the lane width remaining after subtracting p. For these fixtures the constructed paths attain the smaller bound within numerical tolerance. A separate segment-to-rectangle calculation checks every path.
 
 At 101% the optimized clearances are approximately twice the original witness margins. At 200% the walls govern. Values are rounded and apply to fixed orientation and synthetic geometry. Run `python -m scripts.deep_jaw_optimal`.
+
+### Asymmetric gate placement
+
+The [asymmetric study](workcell-deep-jaw-asymmetric-v1.json) varies the lateral edges of the two opposing patches analytically while retaining the decoded axial positions. It fixes the slope at 110% of the original threshold. Each path faces independent bounded shifts along X and Z. The square error region differs from the circular region used for the preceding distance calculation.
+
+A linear program chooses a lateral position for each gate and maximizes the common error half-width. A half-width r consumes r of lateral space on each side and shortens the available axial advance by 2r. A separate segment check expands the probe in both directions and verifies a path at 99% of the calculated bound.
+
+| First and second edges as fractions of aperture | Original path | Replanned, 1 µm opening | Replanned, 2 µm opening |
+| --- | --- | ---: | ---: |
+| 0.50 and 0.50 | Clear | 14.98 nm | 29.90 nm |
+| 0.40 and 0.40 | Blocked | 14.98 nm | 29.90 nm |
+| 0.60 and 0.60 | Blocked | 14.98 nm | 29.90 nm |
+| 0.60 and 0.50 | Blocked | Infeasible | Infeasible |
+
+Entries give the limiting half-width. Contact at the limit is excluded. Moving both edges together invalidated the old path but preserved the attainable margin. Moving only the first edge required more lateral travel than the fixed slope allowed, even with zero registration error. Run `python -m scripts.deep_jaw_asymmetric` for these local controls.

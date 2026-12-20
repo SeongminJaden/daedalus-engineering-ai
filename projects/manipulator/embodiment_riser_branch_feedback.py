@@ -18,7 +18,7 @@ def raw_command(spline):
                 rates_rad_s=spline["rates_rad_s"],status="pass")
 
 
-def study(*, observe_pose=None, observe_final_pose=None, plant_addition=None, observe_structure=None, torque_addition=None):
+def study(*, observe_pose=None, observe_final_pose=None, plant_addition=None, observe_structure=None, torque_addition=None, early_payload_fit=None):
     prior=runner.fixture.load(PARENT,PARENT_SHA)
     spline=runner.fixture.load(loads.PARENT,prior["parent_sha256"])
     if not all(prior["checks"].values()) or prior["task_sha256"]!=spline["task_sha256"]:
@@ -35,6 +35,8 @@ def study(*, observe_pose=None, observe_final_pose=None, plant_addition=None, ob
         raise ValueError("Frozen candidate identity mismatch")
     raw=raw_command(spline)
     inp=runner.adapter(arm,task,design,raw)
+    if early_payload_fit is not None:
+        inp["early_payload_fit"] = early_payload_fit
     if torque_addition is not None:
         inp["torque_addition"] = torque_addition
     if plant_addition is not None:

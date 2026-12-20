@@ -6,7 +6,7 @@ PARENT = "embodiment-riser-bracket-structure-v1.json"
 PARENT_SHA = "13a7281a81c02adce39473ea9f2e2fa804542072ad4e31ebd428f83d9026b156"
 
 
-def study():
+def study(*, early_payload_fit=None):
     adapter = structure.tracking.adapter
     fixture = adapter.prior.gravity.attachment.sampled.feedback.runner.fixture
     reference = fixture.load(PARENT,PARENT_SHA)
@@ -17,7 +17,7 @@ def study():
         nonlocal calls
         calls += 1
         return adapter.bracket_terms(model,predicted_q,predicted_v,bracket)
-    live, beam = structure.evaluate(torque_addition=compensate)
+    live, beam = structure.evaluate(torque_addition=compensate, early_payload_fit=early_payload_fit)
     for field in ("condition","raw_spline_sha256","limits","initial_q_rad","initial_velocity_rad_s",
                   "control_hz","plant_hz","bracket_kg","physical_payload_kg"):
         if live[field] != control[field]:

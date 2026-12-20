@@ -37,7 +37,7 @@ def tip_wrench(arm, q, v, a, bracket):
     return ax.T@force, ax.T@moment, ax.T@(tool[:3,3]-tip), tau
 
 
-def evaluate(*, torque_addition=None):
+def evaluate(*, torque_addition=None, early_payload_fit=None):
     fb = tracking.adapter.prior.gravity.attachment.sampled.feedback
     fixture = fb.runner.fixture
     src = fixture.load(PARENT,PARENT_SHA)
@@ -79,7 +79,7 @@ def evaluate(*, torque_addition=None):
                 peaks[name] = dict(**result, bracket_tip_force_local_n=force.tolist(),bracket_tip_moment_local_nm=tip_m.tolist(),
                                    legacy_displacement_same_tick_m=float(np.linalg.norm(static+coef/support)),
                                    direct_tool_displacement_local_m=(d+c/support).tolist())
-    replay = tracking.study(observe_structure=observe, torque_addition=torque_addition)
+    replay = tracking.study(observe_structure=observe, torque_addition=torque_addition, early_payload_fit=early_payload_fit)
     if (torque_addition is None and replay != src) or count != replay["pose_count"]-1 or not residual < 1e-11:
         raise ValueError("Tracked replay, sample roster or bracket inverse-dynamics projection differs")
     feasible = impossible==0 and lo<=hi

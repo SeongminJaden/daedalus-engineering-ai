@@ -3232,3 +3232,17 @@ The [paired replay](embodiment-riser-bracket-compensation-v1.json) changes only 
 Both runs completed without torque clipping and passed the sampled travel, displacement and support checks. Compensation restored transfer accuracy, but the tool failed to stay within the target conditions long enough to qualify. Neither configuration passed the complete task. The estimated payload changed from 0.55140 to 0.55156 kg. This comparison does not isolate the cause of the dwell failure.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_compensation`. This is one exploratory simulation with one-way beam response.
+
+### Bracket-aware payload estimation
+
+The [estimator comparison](embodiment-riser-bracket-estimator-v1.json) subtracts the modeled bracket torque before fitting the unknown payload. Both fits use the same 48 completed intervals through 0.5 s. The estimate becomes available at 49/96 s and remains in use through the hold. The uncorrected fit on these observations reproduced the archived torque-only estimate. The earlier archive retained the scalar estimate without the raw history digest.
+
+| Model including the bracket | Fitted payload | Transfer RMS | Dwell confirmation | Final position error |
+| --- | ---: | ---: | ---: | ---: |
+| Simulated arm only | 551.402 g | 8.538 mm | 2.25 s | 44.80 µm |
+| Arm and torque controller | 551.560 g | 8.237 mm | Never | 540.48 µm |
+| Arm, torque controller and estimator | 550.045 g | 8.322 mm | 2.25 s | 57.81 µm |
+
+Only the third configuration satisfied both the 8.420 mm transfer limit and the dwell requirement. Compared with torque compensation alone, correcting the estimator raised transfer RMS by 0.084 mm while reducing final position error by 89.3%. The simulation retained the 550 g payload, gains, reference and original predictor. No torque command clipped. Peak modeled displacement was 0.96332 µm and support headroom was 126,622 N·m/rad.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_estimator`. This result covers a single reused simulated condition with known bracket properties. Generalization and hardware performance remain open.
