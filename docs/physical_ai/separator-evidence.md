@@ -2,6 +2,10 @@
 
 This offline package pairs the synthetic workcell and four-cable source control with archived measurements. The returned service GLB is excluded. No account or upload is needed. The reference columns describe one full-scene export. A separately compressed subset may behave differently.
 
+## Guide clearance summary
+
+The [inspection report](separator-report.md) in the extracted package separates archived WEB 400 geometry from synthetic placement tests. Run `python -m scripts.separator_report` to regenerate it from pinned records. Add `--verify-local` to replay five local controls or `--verify-web returned.glb` to replay five measurements on the original archived export.
+
 ## Reproduce
 
 Use Python 3.12 with the packages in `requirements.txt` available. From the extracted directory, verify the files and run the source control.

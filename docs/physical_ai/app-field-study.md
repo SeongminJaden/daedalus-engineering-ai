@@ -493,3 +493,5 @@ Use the [position error replay](separator-evidence.md#allowing-for-position-erro
 The [mixed position control](separator-evidence.md#distinguishing-common-and-independent-errors) separates registration drift from independent positioning uncertainty. Preserve both bounds when interpreting an inspection plan. A shared shift changes the end gaps without changing the internal pitch.
 
 The [quantized placement control](separator-evidence.md#quantized-probe-locations) tests position rounding separately from drift. If future inspection coordinates are discretized, retain the actual grid origin and spacing together with the worst end and interior gaps.
+
+The [guide evidence summary](separator-report.md) is a reference for comparing a future desktop replay. Its archived WEB verification command deliberately rejects other exports. Use the individual measurements for new candidates and preserve their own digests.

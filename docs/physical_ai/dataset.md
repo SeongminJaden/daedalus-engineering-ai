@@ -1096,3 +1096,5 @@ The [matched endpoint matrix](embodiment-wall-profile-matrix-v1.json) stores two
 The [negative reading pair](embodiment-wall-profile-bias-negative-v1.json) retains two completed development runs with failing support verdicts. Compare with the matched station 01 lower endpoint using the same update vectors. The manufacturing deviation and reading error are each −20 µm relative to different references. The actual wall is 5.94 mm and the controller uses 5.92 mm.
 
 The [signed reading matrix](embodiment-wall-profile-bias-matrix-v1.json) adds two positive-bias simulations and reuses four prior runs. The profile vectors share a fitted payload within each reading. Keep the reading-specific estimates and both support failures. Four passing outcomes out of six are a deterministic comparison, not a population success estimate.
+
+The [estimator comparison](embodiment-wall-profile-estimator-v1.json) adds two development failures. The 5.92 mm indication applies to the predictor and torque model. The estimator uses 5.94 mm. Preserve these separate inputs and the shared pre-adoption history when comparing fitted payloads with the negative reading controls.

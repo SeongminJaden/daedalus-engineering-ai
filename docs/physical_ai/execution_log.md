@@ -16726,3 +16726,9 @@ The [independent position error control](pai-2-compression.md#position-uncertain
 [Both positive-bias runs](embodiment.md#signed-reading-comparison) passed. Only the underreading failed reserve. Next isolate estimator sensitivity at the negative reading by supplying the correct wall to the estimator alone. Keep the predictor and torque model at 5.92 mm, plant at 5.94 mm and both frozen profiles. Compare with the fully biased cases.
 
 [Grid quantization](pai-2-compression.md#quantized-inspection-grid) raises the 25-plane budget to 28 on a 10 mm grid. The extracted control and direct sections reproduced the rounded miss. Next consolidate the guide studies into a reproducible evidence summary with clear separation of archived WEB decisions and local challenges. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Estimator isolation and guide evidence — 2026-12-20 KST
+
+[Both estimator-only corrections](embodiment.md#isolating-the-payload-estimator) missed tracking and support reserve. Next isolate the torque model at 5.94 mm with predictor and estimator fixed at 5.92 mm. Preserve the original physical wall and compare pre-adoption histories without assuming they match when torque commands change.
+
+The [guide report](separator-report.md) combines five archived WEB measurements and five local controls. Both verification modes reproduced the report from the extracted package. Next review the distinct failure mechanisms and prior issue receipts before selecting another workcell study. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

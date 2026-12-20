@@ -13190,3 +13190,7 @@ The [grid study](separator-probe-grid-v1.json) fixes the shared and independent 
 | 10 mm | 51 mm | 28 | 41 mm |
 
 On the 10 mm grid the rounded plan leaves a nominal gap from 50 to 100 mm. The local displacement centered at 75 mm blocks X = 51.647–98.333 mm. Direct section checks confirm that the rounded plan misses it and the revised plan retains one hit under opposing half-millimetre offsets. Equality on the 5 mm grid loses a guarantee without establishing a miss on this particular mesh. Exhaustive searches on smaller aligned grids reproduced the minimum counts.
+
+### Guide evidence summary
+
+The [inspection report](separator-report.md) separates five archived WEB 400 measurements from five synthetic placement studies. Its [portable package](separator-evidence-v1.zip) includes all ten records and the source fixtures. Use `python -m scripts.separator_report --verify-local` to reproduce the synthetic controls. Use `python -m scripts.separator_report --verify-web returned.glb` with the original archived export. The latter requires the exact export digest. Use the individual [diagnostics](separator-evidence.md) for a different mesh.

@@ -68,3 +68,5 @@ The [matched endpoint matrix](embodiment.md#matched-endpoint-matrix) contains ei
 The [negative wall reading](embodiment.md#negative-wall-reading-error) reverses both matched feasibility verdicts despite lower tracking RMS. Keep the original reserve requirement when testing the opposite error. No physical sensor distribution has been measured.
 
 The [three-reading comparison](embodiment.md#signed-reading-comparison) gives different stiffness verdicts for opposite errors of equal magnitude. Isolate the model supplied to the estimator while preserving the predictor, torque model, physical wall and update vectors.
+
+[Correcting the estimator alone](embodiment.md#isolating-the-payload-estimator) improved stiffness margin while creating a tracking failure. Test the torque model separately before attributing the original bias sensitivity to one component.

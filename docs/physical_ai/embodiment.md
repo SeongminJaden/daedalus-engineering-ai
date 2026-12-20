@@ -2370,3 +2370,14 @@ Run `python -m projects.manipulator.embodiment_wall_profile_bias --reading-error
 All six simulations met dwell and recorded zero torque clips. Four met every limit. Only the underreading violated the 36,500 N·m/rad reserve, for both profiles. With the overreading, peak displacement was 0.986334 µm for A and 0.985580 µm for B. Peak absolute bending stress was 60.249 and 60.202 kPa respectively.
 
 The matched reading had the largest tracking RMS of the three. Tracking alone would favor a biased input in this sample. The predictor, controller and payload estimator all used the same indicated thickness, so the comparison cannot isolate which component drove the change. Three discrete points give no continuous tolerance guarantee.
+
+### Isolating the payload estimator
+
+Run `python -m projects.manipulator.embodiment_wall_profile_estimator` for the [paired estimator experiment](embodiment-wall-profile-estimator-v1.json). At station 01 the forearm and estimator use a 5.94 mm wall. The predictor and torque model retain 5.92 mm. Both schedules replay the same 98 pre-adoption samples as their fully biased controls. Changing the estimator geometry reduces the fitted payload from 0.549546 to 0.549038 kg.
+
+| Profile | Tracking RMS (mm) | Peak displacement (µm) | Peak absolute stress (kPa) | Support reserve shortfall (N·m/rad) |
+|---|---:|---:|---:|---:|
+| A | 8.450814 | 0.991819 | 60.441 | 7,459.588 |
+| B | 8.450735 | 0.991056 | 60.394 | 4,775.843 |
+
+The change improved stiffness margins for both profiles but neither reached the required 36,500 N·m/rad. Tracking RMS rose by about 37 µm, exceeding the cap by 30.814 and 30.735 µm respectively. Both runs met dwell without torque clipping. Correcting the estimator alone did not restore feasibility in this simulated condition. The predictor and torque model remain coupled in this comparison.

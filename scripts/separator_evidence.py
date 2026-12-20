@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/"docs/physical_ai"
-MODULES = """separator_evidence separator_frame separator_sampling separator_slot separator_guide separator_envelope separator_intervals separator_phase separator_probes separator_probe_transfer separator_probe_budget separator_probe_error separator_probe_shift separator_probe_grid isolate_jacket_separator bound_workcell_cable_distance
+MODULES = """separator_evidence separator_frame separator_sampling separator_slot separator_guide separator_envelope separator_intervals separator_phase separator_probes separator_probe_transfer separator_probe_budget separator_probe_error separator_probe_shift separator_probe_grid separator_report isolate_jacket_separator bound_workcell_cable_distance
 workcell_stereo workcell_stereo_patch workcell_stereo_grid workcell_jacket_angle
 workcell_jacket_redesign workcell_jacket_witness workcell_jacket_blades workcell_jacket_span
 workcell_jacket_pitch jacket_separator_camera jacket_separator_polygon jacket_separator_fusion
@@ -22,12 +22,16 @@ separator-intervals-control-v1.json separator-phase-web-400-v1.json""".split()
 
 
 def package():
+    from scripts.separator_report import DIGESTS, filename, records, render
     entries = {f"scripts/{m}.py":(ROOT/f"scripts/{m}.py").read_bytes() for m in MODULES}
     entries.update({f"docs/physical_ai/{name}":(DATA/name).read_bytes() for name in FILES})
+    entries.update({f"docs/physical_ai/{filename(k)}":(DATA/filename(k)).read_bytes() for k in DIGESTS})
+    entries["docs/physical_ai/separator-report.md"] = render(records()).encode()
     entries["scripts/__init__.py"] = b""
     entries["LICENSE"] = (ROOT/"LICENSE").read_bytes()
     guide = DATA/"separator-evidence.md"
     entries["README.md"] = (guide if guide.exists() else ROOT/"README.md").read_bytes()
+    entries["README.md"] = entries["README.md"].replace(b"](separator-report.md)",b"](docs/physical_ai/separator-report.md)")
     entries["requirements.txt"] = b"numpy==2.5.5\ntrimesh==5.2.2\nscipy==1.18.1\nPillow==13.0.0\n"
     entries["SHA256SUMS"] = "".join(f"{sha256(data).hexdigest()}  {name}\n" for name,data in sorted(entries.items())).encode()
     buf = BytesIO()
