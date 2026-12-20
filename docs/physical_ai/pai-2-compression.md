@@ -12959,3 +12959,16 @@ Run `python -m scripts.jacket_separator_area` for the [area and width comparison
 | 32 | 715/960 | 960/960 | 720/960 | 0/960 | 960/960 |
 
 The 91.5 mm camera missed every export at gap 1–2 by minimum width. Area detected the change, but the unadjusted source limit was sensitive to sampling density. The largest source shortfall was 0.130 px² and the smallest export shortfall was 1.688 px² across the two samplings. Reducing the alert threshold by 1 px² separated these observations. This allowance is an exploratory numerical control. Optical blur, camera registration and independent scenes remain untested.
+
+### Sensitivity to crop registration
+
+Run `python -m scripts.jacket_separator_registration` for the [WEB 400 registration sweep](jacket-separator-registration-v1.json). Keep camera poses, the 58 × 46 pixel window and the 1 px² allowance fixed. Translate the crop independently by integer X and Z offsets from −8 to +8 pixels on the inspection plane. Each offset retains the 240 evaluation phases. The four-cable and full-scene masks agreed throughout the expanded field.
+
+At gap 1–2 in the 91.5 mm camera, moving the crop by +0.2 mm along X removed every export alert. The observed area exceeded the 1,829.625 px² alert threshold throughout that shifted sample.
+
+| Subrays per axis | Export alerts at zero shift | At +1 X pixel | At +2 X pixels |
+| ---: | ---: | ---: | ---: |
+| 16 | 240/240 | 224/240 | 0/240 |
+| 32 | 240/240 | 240/240 | 0/240 |
+
+The other three views flagged every export across the tested grid. No source alerts occurred within ±5 pixels on both axes. A +6 pixel Z shift introduced source alerts in the 51.5 mm camera. Registration alone can therefore change the classification even with fixed geometry and optics. These shifts describe crop placement on the projection plane. Camera pose errors require a separate experiment.

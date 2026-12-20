@@ -417,3 +417,5 @@ The [station 02 interaction](embodiment.md#wall-reading-and-encoder-phase) rever
 The [station 02 ranking](embodiment.md#station-02-schedule-ranking) favors three updates by worst tracking RMS. Compare the required nominal stiffness before transferring that choice to another support.
 
 [Two-station design trade-offs](embodiment.md#two-station-design-trade-offs) compare forearm mass, nominal support rating and worst tracking RMS. Keep the lighter three-update candidate pending until its resized support interval is verified.
+
+The [thin-wall support replay](embodiment.md#thin-wall-support-replay) confirms the resized support at the low reading for both encoder origins. Keep the overall ranking provisional while four three-update conditions lack upper bounds.

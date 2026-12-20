@@ -1,0 +1,1269 @@
+{
+  "schema": "daedalus.separator_registration.v1",
+  "area_sha256": "3ac672c0436e61ed09d92e498b31351bf7b4955eaeee35e6c24fe69e4ff91367",
+  "comparison": "WEB 400",
+  "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "scope": "Fixed cameras. X and Z crop shifts on the inspection plane in 0.1 mm pixels. Nested integer boxes include 240 phases per offset. Nearest change uses Manhattan distance.",
+  "rows": [
+    {
+      "samples_per_axis": 16,
+      "camera_z_m": 0.0515,
+      "first_cable": 1,
+      "limit_px2": 1828.984375,
+      "source": {
+        "nearest_count_change": {
+          "offset_px": [
+            0,
+            6
+          ],
+          "alerts": 32
+        },
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 0,
+            "samples": 240,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 1,
+            "alerts": 0,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 2,
+            "alerts": 0,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 4,
+            "alerts": 0,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 5,
+            "alerts": 0,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 6,
+            "alerts": 465,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 48
+          },
+          {
+            "radius_px": 7,
+            "alerts": 4129,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 10850,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "nearest_count_change": null,
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 240,
+            "samples": 240,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 1,
+            "alerts": 2160,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 2,
+            "alerts": 6000,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 4,
+            "alerts": 19440,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 5,
+            "alerts": 29040,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 6,
+            "alerts": 40560,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 7,
+            "alerts": 54000,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 69360,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      }
+    },
+    {
+      "samples_per_axis": 16,
+      "camera_z_m": 0.0515,
+      "first_cable": 4,
+      "limit_px2": 1829.15625,
+      "source": {
+        "nearest_count_change": {
+          "offset_px": [
+            0,
+            6
+          ],
+          "alerts": 16
+        },
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 0,
+            "samples": 240,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 1,
+            "alerts": 0,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 2,
+            "alerts": 0,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 4,
+            "alerts": 0,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 5,
+            "alerts": 0,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 6,
+            "alerts": 208,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 16
+          },
+          {
+            "radius_px": 7,
+            "alerts": 3833,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 10449,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "nearest_count_change": null,
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 240,
+            "samples": 240,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 1,
+            "alerts": 2160,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 2,
+            "alerts": 6000,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 4,
+            "alerts": 19440,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 5,
+            "alerts": 29040,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 6,
+            "alerts": 40560,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 7,
+            "alerts": 54000,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 69360,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      }
+    },
+    {
+      "samples_per_axis": 16,
+      "camera_z_m": 0.0915,
+      "first_cable": 1,
+      "limit_px2": 1829.625,
+      "source": {
+        "nearest_count_change": {
+          "offset_px": [
+            0,
+            7
+          ],
+          "alerts": 180
+        },
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 0,
+            "samples": 240,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 1,
+            "alerts": 0,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 2,
+            "alerts": 0,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 4,
+            "alerts": 0,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 5,
+            "alerts": 0,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 6,
+            "alerts": 0,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 7,
+            "alerts": 2700,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 180
+          },
+          {
+            "radius_px": 8,
+            "alerts": 10200,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "nearest_count_change": {
+          "offset_px": [
+            1,
+            0
+          ],
+          "alerts": 224
+        },
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 240,
+            "samples": 240,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 1,
+            "alerts": 2112,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 224,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 2,
+            "alerts": 4720,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 4,
+            "alerts": 12816,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 5,
+            "alerts": 19105,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 6,
+            "alerts": 26940,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 7,
+            "alerts": 36212,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 46910,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          240,
+          224,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "samples_per_axis": 16,
+      "camera_z_m": 0.0915,
+      "first_cable": 4,
+      "limit_px2": 1829.05078125,
+      "source": {
+        "nearest_count_change": {
+          "offset_px": [
+            0,
+            7
+          ],
+          "alerts": 180
+        },
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 0,
+            "samples": 240,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 1,
+            "alerts": 0,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 2,
+            "alerts": 0,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 4,
+            "alerts": 0,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 5,
+            "alerts": 0,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 6,
+            "alerts": 0,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 7,
+            "alerts": 2773,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 196
+          },
+          {
+            "radius_px": 8,
+            "alerts": 10587,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "nearest_count_change": null,
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 240,
+            "samples": 240,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 1,
+            "alerts": 2160,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 2,
+            "alerts": 6000,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 4,
+            "alerts": 19440,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 5,
+            "alerts": 29040,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 6,
+            "alerts": 40560,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 7,
+            "alerts": 54000,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 69360,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      }
+    },
+    {
+      "samples_per_axis": 32,
+      "camera_z_m": 0.0515,
+      "first_cable": 1,
+      "limit_px2": 1828.984375,
+      "source": {
+        "nearest_count_change": {
+          "offset_px": [
+            0,
+            6
+          ],
+          "alerts": 32
+        },
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 0,
+            "samples": 240,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 1,
+            "alerts": 0,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 2,
+            "alerts": 0,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 4,
+            "alerts": 0,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 5,
+            "alerts": 0,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 6,
+            "alerts": 465,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 48
+          },
+          {
+            "radius_px": 7,
+            "alerts": 4129,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 10853,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "nearest_count_change": null,
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 240,
+            "samples": 240,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 1,
+            "alerts": 2160,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 2,
+            "alerts": 6000,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 4,
+            "alerts": 19440,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 5,
+            "alerts": 29040,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 6,
+            "alerts": 40560,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 7,
+            "alerts": 54000,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 69360,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      }
+    },
+    {
+      "samples_per_axis": 32,
+      "camera_z_m": 0.0515,
+      "first_cable": 4,
+      "limit_px2": 1829.15625,
+      "source": {
+        "nearest_count_change": {
+          "offset_px": [
+            0,
+            6
+          ],
+          "alerts": 16
+        },
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 0,
+            "samples": 240,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 1,
+            "alerts": 0,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 2,
+            "alerts": 0,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 4,
+            "alerts": 0,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 5,
+            "alerts": 0,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 6,
+            "alerts": 208,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 16
+          },
+          {
+            "radius_px": 7,
+            "alerts": 3826,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 10442,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "nearest_count_change": null,
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 240,
+            "samples": 240,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 1,
+            "alerts": 2160,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 2,
+            "alerts": 6000,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 4,
+            "alerts": 19440,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 5,
+            "alerts": 29040,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 6,
+            "alerts": 40560,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 7,
+            "alerts": 54000,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 69360,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      }
+    },
+    {
+      "samples_per_axis": 32,
+      "camera_z_m": 0.0915,
+      "first_cable": 1,
+      "limit_px2": 1829.625,
+      "source": {
+        "nearest_count_change": {
+          "offset_px": [
+            0,
+            7
+          ],
+          "alerts": 180
+        },
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 0,
+            "samples": 240,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 1,
+            "alerts": 0,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 2,
+            "alerts": 0,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 4,
+            "alerts": 0,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 5,
+            "alerts": 0,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 6,
+            "alerts": 0,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 7,
+            "alerts": 2700,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 180
+          },
+          {
+            "radius_px": 8,
+            "alerts": 10200,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "nearest_count_change": {
+          "offset_px": [
+            2,
+            0
+          ],
+          "alerts": 0
+        },
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 240,
+            "samples": 240,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 1,
+            "alerts": 2160,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 2,
+            "alerts": 4800,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 4,
+            "alerts": 12960,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 5,
+            "alerts": 19267,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 6,
+            "alerts": 27117,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 7,
+            "alerts": 36405,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 47119,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          240,
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "samples_per_axis": 32,
+      "camera_z_m": 0.0915,
+      "first_cable": 4,
+      "limit_px2": 1829.05078125,
+      "source": {
+        "nearest_count_change": {
+          "offset_px": [
+            0,
+            7
+          ],
+          "alerts": 180
+        },
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 0,
+            "samples": 240,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 1,
+            "alerts": 0,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 2,
+            "alerts": 0,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 4,
+            "alerts": 0,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 5,
+            "alerts": 0,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 6,
+            "alerts": 0,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 0
+          },
+          {
+            "radius_px": 7,
+            "alerts": 2811,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 196
+          },
+          {
+            "radius_px": 8,
+            "alerts": 10626,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 0,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "nearest_count_change": null,
+        "boxes": [
+          {
+            "radius_px": 0,
+            "alerts": 240,
+            "samples": 240,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 1,
+            "alerts": 2160,
+            "samples": 2160,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 2,
+            "alerts": 6000,
+            "samples": 6000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 4,
+            "alerts": 19440,
+            "samples": 19440,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 5,
+            "alerts": 29040,
+            "samples": 29040,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 6,
+            "alerts": 40560,
+            "samples": 40560,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 7,
+            "alerts": 54000,
+            "samples": 54000,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          },
+          {
+            "radius_px": 8,
+            "alerts": 69360,
+            "samples": 69360,
+            "min_alerts_at_one_offset": 240,
+            "max_alerts_at_one_offset": 240
+          }
+        ],
+        "positive_x_alerts_z_zero": [
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240,
+          240
+        ]
+      }
+    }
+  ]
+}

@@ -16600,3 +16600,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Joint screening](embodiment.md#two-station-design-trade-offs) leaves the 5.90 mm three-update candidate unresolved despite a 5.021 µm tracking advantage. Next recover the missing station 02 upper bounds for the resized three-update support, starting at 5.88 mm indicated with both encoder origins. Verify the original trajectories and retain full intervals.
 
 [Integrated opening area](pai-2-compression.md#integrated-opening-area) recovered the camera blind spot with a 1 px² allowance. The unadjusted threshold produced 720 source alerts at denser sampling. Next test the frozen allowance under controlled camera registration errors. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Thin-wall interval recovery and crop registration — 2026-12-20 KST
+
+[Station 02 low reading](embodiment.md#thin-wall-support-replay) permits the resized 5.90 mm three-update design at both encoder origins. Next recover both intervals for the matched 5.90 mm reading. Retain original witness checks and the remaining-case inventory.
+
+[WEB 400 crop registration](pai-2-compression.md#sensitivity-to-crop-registration) missed every gap 1–2 export at +2 X pixels in the 91.5 mm view. Next isolate camera position error by translating the camera with fixed target-plane crops. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

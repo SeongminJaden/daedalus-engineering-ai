@@ -2147,3 +2147,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_tradeoff` fo
 | 6.10 | 4 | 0.804014 | 2,006,662 | 8.481249 | Verified across both stations |
 
 With a 0.81 kg cap, increasing the stiffness ceiling from 2.01 to 2.03 MN·m/rad changes the verified choice from four to three updates on the 6.10 mm wall. At 2.07 MN·m/rad the 5.90 mm three-update design has a 5.021 µm tracking advantage. Its six station 02 cases satisfy the lower stiffness requirement, but the archive only confirms a smaller nominal rating. The lighter design remains unresolved. Under 0.79 kg neither design with verified support fits the mass cap.
+
+### Thin-wall support replay
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_recovery` for the [station 02 interval replay](embodiment-fixture-section-wall-recovery-v1.json). The controller reads 5.88 mm on a 5.90 mm forearm with three updates. The two replays reproduced the archived run summaries, sample counts, pre-adoption hashes, original peak witnesses and lower stiffness bounds. The archive lacks a full trajectory digest.
+
+| Encoder origin | Lower bound (N·m/rad) | Margin after 10% loss (N·m/rad) | Peak displacement (µm) |
+| --- | ---: | ---: | ---: |
+| Zero | 1,533,323 | 326,465 | 0.904134 |
+| Half-step | 1,537,242 | 322,547 | 0.905400 |
+
+Neither sampled interval had a finite upper bound. Both permit the resized nominal rating of 2,066,431.613 N·m/rad and retain the required 36,500 N·m/rad reserve. Four station 02 cases remain unverified for this design, covering 5.90 and 5.92 mm readings at both origins.

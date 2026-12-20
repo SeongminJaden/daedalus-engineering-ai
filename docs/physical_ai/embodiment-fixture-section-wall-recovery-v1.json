@@ -1,0 +1,190 @@
+{
+  "actual_mm": 5.9,
+  "budget_m": 1e-06,
+  "cases": [
+    {
+      "archived_run_and_original_peaks_verified": true,
+      "clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dwell": {
+        "ever_qualified": true,
+        "first_confirmed_s": 2.25,
+        "first_entry_s": 2.0,
+        "first_qualifying_interval_start_s": 2.0,
+        "last_sample_finishes_dwell": true,
+        "longest_observed_residence_s": 2.0,
+        "observed_exits_after_confirmation_s": []
+      },
+      "effective_margin_nm_rad": 326465.01039706205,
+      "full_trace_hash_verified": false,
+      "indicated_mm": 5.88,
+      "interval_nm_rad": [
+        1533323.4412799412,
+        null
+      ],
+      "passes_resized_support": true,
+      "prefix_sha256": "f3e33499fe66031cd2c2c5666aa649afe418003670be260b8e03ed9613bd005c",
+      "resized_peaks": {
+        "bending_pa": {
+          "bending_pa": -58780.68702228328,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 9.041336880944624e-07,
+          "moment_local_nm": [
+            0.3469509029729272,
+            -0.6123847180105367,
+            -2.5525723747937286
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "tool_vector_local_m": [
+            -4.4185221158105987e-07,
+            -7.523405088803897e-07,
+            2.3708249147884603e-07
+          ]
+        },
+        "displacement_m": {
+          "bending_pa": -58780.68702228328,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 9.041336880944624e-07,
+          "moment_local_nm": [
+            0.3469509029729272,
+            -0.6123847180105367,
+            -2.5525723747937286
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "tool_vector_local_m": [
+            -4.4185221158105987e-07,
+            -7.523405088803897e-07,
+            2.3708249147884603e-07
+          ]
+        }
+      },
+      "sample_count": 768,
+      "status": "completed",
+      "transfer_rms_m": 0.008401427819318947,
+      "velocity_phase": 0.0
+    },
+    {
+      "archived_run_and_original_peaks_verified": true,
+      "clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dwell": {
+        "ever_qualified": true,
+        "first_confirmed_s": 2.25,
+        "first_entry_s": 2.0,
+        "first_qualifying_interval_start_s": 2.0,
+        "last_sample_finishes_dwell": true,
+        "longest_observed_residence_s": 2.0,
+        "observed_exits_after_confirmation_s": []
+      },
+      "effective_margin_nm_rad": 322546.93469088606,
+      "full_trace_hash_verified": false,
+      "indicated_mm": 5.88,
+      "interval_nm_rad": [
+        1537241.5169861172,
+        null
+      ],
+      "passes_resized_support": true,
+      "prefix_sha256": "f3e33499fe66031cd2c2c5666aa649afe418003670be260b8e03ed9613bd005c",
+      "resized_peaks": {
+        "bending_pa": {
+          "bending_pa": -58862.82017219356,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 9.05399688452621e-07,
+          "moment_local_nm": [
+            0.34753943476118354,
+            -0.6134443938650793,
+            -2.555905664687627
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "tool_vector_local_m": [
+            -4.424874098710363e-07,
+            -7.53359562478319e-07,
+            2.3749285795198253e-07
+          ]
+        },
+        "displacement_m": {
+          "bending_pa": -58862.82017219356,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 9.05399688452621e-07,
+          "moment_local_nm": [
+            0.34753943476118354,
+            -0.6134443938650793,
+            -2.555905664687627
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "tool_vector_local_m": [
+            -4.424874098710363e-07,
+            -7.53359562478319e-07,
+            2.3749285795198253e-07
+          ]
+        }
+      },
+      "sample_count": 768,
+      "status": "completed",
+      "transfer_rms_m": 0.008328661113659517,
+      "velocity_phase": 0.5
+    }
+  ],
+  "indicated_mm": 5.88,
+  "loss_fraction": 0.1,
+  "nominal_nm_rad": 2066431.6129744481,
+  "original_effective_nm_rad": 1823289.3,
+  "remaining_unassessed_cases": [
+    [
+      5.9,
+      0.0
+    ],
+    [
+      5.9,
+      0.5
+    ],
+    [
+      5.92,
+      0.0
+    ],
+    [
+      5.92,
+      0.5
+    ]
+  ],
+  "required_effective_margin_nm_rad": 36500.0,
+  "resized_effective_nm_rad": 1859788.4516770034,
+  "schema": "daedalus.fixture_section_wall_recovery.v1",
+  "scope": "Replay matched archived rigid outputs, 98-sample prefix and original structural peak witnesses. The earlier archive lacks a complete state trace digest. A null upper endpoint inside a recovered interval is unbounded. One-way sampled structural model.",
+  "source_sha256": [
+    "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+    "2ca6e38c0256382ebc0731bf6587dbeebaab56ec465f6d100f8923d6f8a5e608"
+  ],
+  "split": "development",
+  "task_id": "panel_rows-02",
+  "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179",
+  "updates": 3
+}

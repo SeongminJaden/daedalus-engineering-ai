@@ -1052,3 +1052,5 @@ The [reading and phase interaction](embodiment-fixture-section-wall-interaction-
 The [station 02 matrix](embodiment-fixture-section-wall-matrix-v1.json) adds two 6.12 mm half-step simulations to ten archived runs. Its twelve summary rows reference those same episodes. Store the worst tracking and minimum stiffness conditions separately and preserve the station 01 sizing digest.
 
 The [two-station comparison](embodiment-fixture-section-wall-tradeoff-v1.json) reuses 48 development cases and adds no trajectories. Preserve the original station 01 selections. An unassessed upper bound, a failed structural check and a design exceeding a decision cap have distinct meanings.
+
+The [thin-wall replay](embodiment-fixture-section-wall-recovery-v1.json) restores structural intervals for two existing development episodes. Retain the prefix digest and original peak witnesses. The complete prior trajectory cannot be verified sample by sample from this archive.

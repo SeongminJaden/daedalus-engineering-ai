@@ -14,7 +14,9 @@ PLAN = "3eb93746cf0fe4648ca990b8d6a9a848b4cb452a96f83ceeefcfce59dfe13f71"
 NX, NZ = 58, 46
 
 
-def views(path, digest, n):
+def views(path, digest, n, *, border=0):
+    if not isinstance(border,int) or not 0 <= border <= 8:
+        raise ValueError("Expected zero to eight border pixels")
     if sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError("Changed camera control")
     model = trimesh.load_scene(path,process=False)
@@ -32,7 +34,7 @@ def views(path, digest, n):
         for gap,z in ((1,.0895),(4,.0625)):
             center = project(np.array([.50801,.765,z]))
             start = np.rint(center*10000).astype(int)-[NX//2,NZ//2]
-            x,t = [(lo+(np.arange((size+1)*n)+.5)/n)*.0001 for lo,size in zip(start,(NX,NZ))]
+            x,t = [(lo-border+(np.arange((size+1+2*border)*n)+.5)/n)*.0001 for lo,size in zip(start,(NX,NZ))]
             masks = []
             for faces in uv:
                 overlap = ((faces.max(axis=1)>=[x[0],t[0]]) & (faces.min(axis=1)<=[x[-1],t[-1]])).all(axis=1)
