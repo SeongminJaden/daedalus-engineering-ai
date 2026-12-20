@@ -1,0 +1,82 @@
+{
+  "schema": "daedalus.jacket_alignment.v1",
+  "source_sha256": [
+    "79493381aee39ff067cf661bab586fe6ce9652ca7f365bc0f0f0ce978e552ce8",
+    "0ca477a7f28a45282b37528187f8cf31b6bc2c30ec2f0a4fbb0759133b823895"
+  ],
+  "cases": [
+    {
+      "repeat": false,
+      "views": 160,
+      "tests": [
+        {
+          "radius_mm": 2.24,
+          "ordered": {
+            "correct": 40960,
+            "wrong": 0,
+            "ambiguous": 0,
+            "inconsistent": 0
+          },
+          "pitch": {
+            "correct": 40960,
+            "wrong": 0,
+            "ambiguous": 0,
+            "inconsistent": 0
+          }
+        },
+        {
+          "radius_mm": 2.26,
+          "ordered": {
+            "correct": 16128,
+            "wrong": 0,
+            "ambiguous": 24832,
+            "inconsistent": 0
+          },
+          "pitch": {
+            "correct": 38720,
+            "wrong": 0,
+            "ambiguous": 2240,
+            "inconsistent": 0
+          }
+        }
+      ]
+    },
+    {
+      "repeat": true,
+      "views": 40,
+      "tests": [
+        {
+          "radius_mm": 2.24,
+          "ordered": {
+            "correct": 0,
+            "wrong": 0,
+            "ambiguous": 10240,
+            "inconsistent": 0
+          },
+          "pitch": {
+            "correct": 10240,
+            "wrong": 0,
+            "ambiguous": 0,
+            "inconsistent": 0
+          }
+        },
+        {
+          "radius_mm": 2.26,
+          "ordered": {
+            "correct": 0,
+            "wrong": 0,
+            "ambiguous": 10240,
+            "inconsistent": 0
+          },
+          "pitch": {
+            "correct": 9600,
+            "wrong": 0,
+            "ambiguous": 640,
+            "inconsistent": 0
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Aligned synthetic endpoint scans. Accept only a unique association map. The pitch fit assumes nominal centers within 0.001 mm and one common translation."
+}

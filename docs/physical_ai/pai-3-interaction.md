@@ -365,3 +365,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 [Additional wall cases](embodiment.md#additional-zero-origin-wall-cases) show that the same structural verdict can accompany a 0.5625 s change in simulated dwell confirmation. Record timing separately from support feasibility.
 
 The [station 01 matrix](embodiment.md#wall-and-encoder-matrix) closes the two-origin comparison. Both origins pass all six support checks. Retain dwell time and terminal error as separate design criteria because their worst values increase at zero offset.
+
+[Station transfer](embodiment.md#transfer-to-the-second-development-station) preserved the frozen support rating in the two selected conditions. The later dwell confirmation on station 01 did not recur at station 02. Cross the two wall readings with both offsets before attributing the timing difference to a controller input.

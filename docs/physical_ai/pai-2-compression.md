@@ -12678,3 +12678,15 @@ Run `python -m scripts.workcell_jacket_tracking` for the [aligned scan stress te
 | 2.26 | 4.47 with fourth-pair check | 4608 / 0 / 36352 | 640 / 0 / 9600 |
 
 At 2.26 mm a shared strand can move 4.52 mm between scans. Two neighboring strands can appear about 4.48 mm apart. The tighter gate excludes neighboring strands but can discard a true fourth match. When three matches survive, abstain if the remaining two detections lie within 4.52 mm of one another. This removes every wrong map in the sampled patterns at the cost of rejecting 45,952 of 51,200 pairs. These counts measure synthetic endpoint coverage. Camera noise and registration errors require separate measurements.
+
+### Ordered maps and nominal cable spacing
+
+Run `python -m scripts.workcell_jacket_alignment` for the [alignment comparison](workcell-jacket-alignment-v1.json). The 25 possible omission pairs give 17 distinct association maps. Retain maps whose matched centers lie within twice the error bound. The order-only screen ignores nonmatches, so a four-match solution always admits three-match subsets. The second screen fits all eight detections to five slots on 9 mm centers with a shared translation. Allow 0.001 mm per center for nominal spacing error. Accept a map only if every surviving explanation gives the same associations.
+
+| Method at 2.26 mm | Correct, different omissions | Correct, repeated omission | Abstentions |
+|---|---:|---:|---:|
+| Guarded nearest neighbors | 4,608 | 640 | 45,952 |
+| Order and matched distances | 16,128 | 0 | 35,072 |
+| Order and nominal spacing | 38,720 | 9,600 | 2,880 |
+
+No method in the table accepted a wrong map on the 51,200 endpoint patterns. At 2.24 mm the nominal spacing fit resolves all patterns. Spacing comes from the synthetic fixture. A change in pitch or relative camera translation can invalidate the fit. The counts concern associations only, before color decoding.

@@ -1855,3 +1855,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_origin_matrix` to
 | Zero | 6/6 | 6/6 | 2.8125 | 491.1 | 4767.798 |
 
 All 12 simulations completed without clipping. The half-bin runs determined the nominal rating. Only the zero-origin runs test transfer to another offset. Neither set establishes performance at intermediate offsets or other stations. The support checks use each trajectory's stiffness interval across the same 0–10% loss range.
+
+### Transfer to the second development station
+
+Run `python -m projects.manipulator.embodiment_fixture_section_station_transfer` for the [two-target comparison](embodiment-fixture-section-station-transfer-v1.json). Select the minimum stiffness margin and latest dwell confirmation from station 01. Transfer each condition to station 02 with the same 5.90 mm wall, four-update ramp and nominal support. The station 02 displacement estimates use 1,805,602.5 N·m/rad after 10% loss.
+
+| Reading and velocity offset | Station 02 peak displacement | Peak bending stress | Terminal error, 01 → 02 | Dwell confirmation, 01 → 02 |
+|---|---:|---:|---:|---:|
+| 5.88 mm, half bin | 0.914336 µm | 58.55 kPa | 247.7 → 184.6 µm | 2.2500 → 2.2500 s |
+| 5.92 mm, zero | 0.907841 µm | 58.29 kPa | 491.1 → 284.5 µm | 2.8125 → 2.2500 s |
+
+Both runs completed 768 samples without torque clipping or sampled joint travel violations. The delayed confirmation at station 01 did not recur at station 02. Both the reading and velocity offset differ between rows, so this comparison cannot isolate either factor. The structural estimates use rigid trajectory samples. Both targets belong to development.

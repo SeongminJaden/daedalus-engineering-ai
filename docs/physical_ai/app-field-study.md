@@ -399,3 +399,5 @@ The [aligned scan comparison](pai-2-compression.md#two-aligned-scans-with-differ
 For the [correspondence control](pai-2-compression.md#correspondences-across-incomplete-scans), distinguish a confirmed unmatched detection from an untested association. The ideal complete-map result assumes all three supplied matches and the remaining nonmatch are correct.
 
 For [inferred correspondences](pai-2-compression.md#inferring-matches-from-cable-centers), retain both raw scan coordinates and the rejected pairs. Before assigning a strand identity, check whether the fourth pair could be another shared strand under the measured localization bound. Record abstentions separately from wrong associations.
+
+The [ordered alignment control](pai-2-compression.md#ordered-maps-and-nominal-cable-spacing) assumes 9 mm pitch and a common translation. Retain the source pitch and measure registration separately before interpreting an empty set of candidate maps as a change to the cable geometry.

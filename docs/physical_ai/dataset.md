@@ -1000,3 +1000,5 @@ The [encoder-origin comparison](embodiment-fixture-section-wall-origin-v1.json) 
 The [additional encoder pairs](embodiment-fixture-section-origin-extension-v1.json) preserve physical dimensions, mass and inertia within each pair. Count only the two zero-origin trajectories as new. Use the support-specific metadata when comparing displacement and retain the first dwell confirmation time even on successful runs.
 
 The [wall and encoder matrix](embodiment-fixture-section-origin-matrix-v1.json) contains 12 development trajectories, ten reused and two new. Use task ID, physical wall, indicated wall and velocity origin as the key within this protocol. Keep both origins of each wall pair together when sampling.
+
+The [station transfer](embodiment-fixture-section-station-transfer-v1.json) adds two station 02 development trajectories. The station 01 references already appear in the wall matrix. Preserve the selection rule and task hashes when comparing stations. Neither target belongs to the held-out split.

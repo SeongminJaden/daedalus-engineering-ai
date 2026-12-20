@@ -16444,3 +16444,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 01](embodiment.md#wall-and-encoder-matrix) passed all 12 discrete support and dwell checks. Next evaluate the fixed design and controller on a different development target, preserving the thin-wall minimum-margin and slowest-dwell cases. Keep held-out targets sealed.
 
 [Mutual nearest neighbors](pai-2-compression.md#inferring-matches-from-cable-centers) produced 2,560 false nonmatches in the repeated-omission control at a 4.47 mm gate. Checking the remaining pair removed all sampled errors but retained only 5,248 of 51,200 maps. Next compare order-preserving feasible maps with abstention when several remain. Synthetic controls only. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Development target transfer and ordered alignment — 2026-12-20 KST
+
+[Station 02](embodiment.md#transfer-to-the-second-development-station) reached dwell at 2.25 s in both transferred cases. Next complete the crossed controls at station 02 (5.88 mm zero, 5.92 mm half bin) and compare the reading effect by origin and station against the existing matrix. Keep held-out tasks sealed.
+
+[Nominal spacing](pai-2-compression.md#ordered-maps-and-nominal-cable-spacing) resolved 48,320 of 51,200 synthetic endpoint maps at 2.26 mm. Next perturb relative scan translation and measure incorrect acceptance separately from inconsistency and ambiguity. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
