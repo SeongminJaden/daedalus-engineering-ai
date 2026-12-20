@@ -13,7 +13,7 @@ STATIONS_M = (.100,.350,.50801,.720,1.050)
 LIMIT_MM = .2
 
 
-def landmarks(blob):
+def landmarks(blob, stations=STATIONS_M):
     if blob[:4]!=b"glTF" or blob[16:20]!=b"JSON":
         raise ValueError("Expected a binary glTF file")
     header = json.loads(blob[20:20+int.from_bytes(blob[12:16],"little")])
@@ -36,7 +36,7 @@ def landmarks(blob):
         if abs(endpoints[1]-endpoints[0]-1.150)>.001:
             raise ValueError(f"Check metre scale or orientation on {name}")
         centers = []
-        for x in STATIONS_M:
+        for x in stations:
             points = trimesh.intersections.mesh_plane(mesh,[1,0,0],[x,0,0]).reshape(-1,3)
             if not len(points):
                 raise ValueError(f"Missing section at {x} m on {name}")
@@ -45,12 +45,33 @@ def landmarks(blob):
     return result
 
 
-def check_frame(blob):
+def diagnose(blob):
     source = (DATA/"jacket-separator-001.glb").read_bytes()
     if sha256(source).hexdigest()!=SOURCE:
         raise ValueError("Changed frame reference")
     baseline,current = landmarks(source),landmarks(blob)
     errors = {name:float(np.max(np.abs(current[name]-baseline[name]))) for name in NAMES}
-    if not all(v<=LIMIT_MM for v in errors.values()):
-        raise ValueError(f"Registration or geometry outside {LIMIT_MM} mm screen: {errors}")
-    return dict(source_sha256=SOURCE,stations_m=STATIONS_M,limit_mm=LIMIT_MM,max_component_error_mm=errors)
+    # Estimate translation only. Resample corresponding axial sections for the
+    # diagnostic so cable curvature does not turn X motion into a false Y shift.
+    dx = float(np.median([current[k][:2]-baseline[k][:2] for k in NAMES]))
+    corresponding = landmarks(blob,np.asarray(STATIONS_M)+dx/1000) if dx else current
+    shifts = np.array([(corresponding[k][2:]-baseline[k][2:]).reshape(-1,2) for k in NAMES])
+    yz = np.median(shifts,axis=(0,1))
+    residuals = {}
+    for k,delta in zip(NAMES,shifts,strict=True):
+        axial = current[k][:2]-baseline[k][:2]-dx
+        residuals[k] = dict(endpoint_x_mm=axial.tolist(),section_yz_mm=(delta-yz).tolist(),
+                            max_abs_mm=float(max(abs(axial).max(),abs(delta-yz).max())))
+    return dict(source_sha256=SOURCE,candidate_sha256=sha256(blob).hexdigest(),
+                stations_m=STATIONS_M,limit_mm=LIMIT_MM,max_component_error_mm=errors,
+                raw_frame_pass=all(v<=LIMIT_MM for v in errors.values()),
+                estimated_common_xyz_mm=[dx,*yz.tolist()],residuals=residuals,
+                scope="Median translation estimate from four jackets. No transform is applied to scoring. "
+                      "A shared geometric change can mimic a frame shift.")
+
+
+def check_frame(blob):
+    report = diagnose(blob)
+    if not report["raw_frame_pass"]:
+        raise ValueError(f"Registration or geometry outside {LIMIT_MM} mm screen: {report['max_component_error_mm']}")
+    return report

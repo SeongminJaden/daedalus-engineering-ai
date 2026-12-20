@@ -2215,3 +2215,9 @@ python -m projects.manipulator.embodiment_design_query --mass-cap-kg .81 --stiff
 Each supplied limit is inclusive. Omitted limits are unrestricted. The query ranks qualifying designs by worst transfer position RMS across twelve development conditions. For each candidate it reports signed headroom, binding limits, violations and the conditions responsible for the worst RMS.
 
 Only the 6.10 mm three-update design qualifies in this example. Its worst RMS is 8.415869 mm, leaving 4.131 µm below the requested 8.420 mm limit. Tightening the limit to 8.410 mm excludes all four candidates. This result applies to the frozen design set. Use `--reference-scenarios` alone to reproduce the [eight original decisions and two tracking examples](embodiment-design-query-v1.json).
+
+### Interactive design query
+
+The [design query](https://seongminjaden.github.io/daedalus-engineering-ai/#design-query) compares four simulated forearm and controller combinations. Enter the tracking limit in millimetres on the site or metres in Python. A positive margin gives the remaining allowance. Blank fields impose no limit. The forearm mass excludes support hardware.
+
+At 0.81 kg and 2,050,000 N·m/rad, reducing the RMS cap from 8.420 to 8.410 mm removes the last qualifying design. The 4.131 µm initial margin describes the sampled development conditions only. Manufacturing uncertainty and hardware repeatability remain unmeasured.

@@ -13044,3 +13044,9 @@ The extracted package reproduced the source controls and, when supplied the arch
 ### Candidate registration checks
 
 The [portable replay](separator-evidence.md#registration-check) checks GLB node identity, metre scale and world-space landmarks before scoring. The archived WEB 400 export's maximum component difference was 0.120 mm against a 0.20 mm screening limit. A 0.30 mm Z translation, a thousandfold scaling, an axis rotation and missing or duplicate cable names all stopped the replay. The screen can reject a genuine geometry change. Preserve that case for inspection and do not infer submillimetre alignment from a pass alone.
+
+### Separating shared and local displacement
+
+The [archived WEB 400 diagnostic](separator-frame-v1.json) estimates a shared displacement of (+0.045341, −0.005976, +0.000104) mm in XYZ. Cable 2 retains the largest absolute residual component (0.120952 mm). The five sampled sections cannot exclude deformation between stations.
+
+In a synthetic control, all four jackets moved by (+3, −0.5, +0.3) mm. Cable 4 moved an additional −0.6 mm along Z. The diagnostic recovered the common shift and isolated the extra displacement to within 0.0001 mm. The original registration check still rejected the fixture. See the [diagnostic procedure](separator-evidence.md#diagnosing-an-offset).

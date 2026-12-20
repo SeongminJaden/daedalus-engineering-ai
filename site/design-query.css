@@ -1,0 +1,12 @@
+#design-query .query-fields, #design-query .query-list {display:grid;gap:1rem}
+#design-query .query-fields {grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin:1.5rem 0}
+#design-query label {display:flex;flex-direction:column;justify-content:space-between;gap:.55rem;color:var(--muted)}
+#design-query input {width:100%;font:inherit;padding:.65rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.25rem}
+#design-query input:focus-visible {outline:2px solid var(--lime)}
+#design-query .query-list {grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));margin:1rem 0}
+#design-query article {padding:1rem;background:var(--panel);border:1px solid var(--line)}
+#design-query article.preferred {border-color:var(--lime)}
+#design-query article h3 {margin:0 0 .4rem}
+#design-query article dl {display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;font-size:.88rem}
+#design-query article dd {margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#query-status {font-weight:600;color:var(--lime)}

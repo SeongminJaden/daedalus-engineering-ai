@@ -91,6 +91,7 @@ if __name__=="__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--build",type=Path)
     group.add_argument("--candidate",type=Path)
+    group.add_argument("--diagnose",type=Path,help="Report offsets without scoring or correcting the GLB")
     args = parser.parse_args()
     if args.build:
         blob = package()
@@ -100,4 +101,9 @@ if __name__=="__main__":
     else:
         if (ROOT/"SHA256SUMS").exists():
             check_files()
-        print(json.dumps(replay(args.candidate),indent=2,allow_nan=False))
+        if args.diagnose:
+            from scripts.separator_frame import diagnose
+            result = diagnose(args.diagnose.read_bytes())
+        else:
+            result = replay(args.candidate)
+        print(json.dumps(result,indent=2,allow_nan=False))

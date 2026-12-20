@@ -38,3 +38,9 @@ The blade check uses ±0.1° rotation, a −50 to 0 µm shift range, ±1 mm axia
 The combined replay requires a self-contained binary GLB and one node for each required cable. Before scoring, it checks the 1.15 m axial span within 1 mm. It compares both axial endpoints and the Y and Z midpoints of section bounds at X = 100, 350, 508.01, 720 and 1,050 mm against the reduced source. Each coordinate must agree within 0.20 mm. The archived export's largest difference is 0.120 mm.
 
 These limits are screening choices for this fixture. A rejected input can reflect a real geometry change as well as a scale or frame error. Preserve the rejection and inspect the input before comparing decisions. Passing this coarse screen does not establish micrometre registration accuracy.
+
+## Diagnosing an offset
+
+Run `python -m scripts.separator_evidence --diagnose returned.glb` to examine the frame without scoring. The median difference across eight axial endpoints estimates the shared X translation. The diagnostic then samples corresponding sections and takes median Y and Z differences across four cables and five stations. It reports signed residuals per cable. The replay uses the original world coordinates and never applies this estimate as a correction.
+
+This calculation assumes corresponding sections exist and most landmarks share a translation. A common deformation can mimic a frame change. A missing section, unexpected scale or ambiguous identifier still blocks the diagnostic.

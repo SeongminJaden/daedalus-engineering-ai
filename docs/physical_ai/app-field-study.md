@@ -467,3 +467,5 @@ For the [gap transfer control](pai-2-compression.md#transferring-an-obstruction-
 The [offline separator package](separator-evidence-v1.zip) combines the source fixtures and registered export checks. Run the [source control](separator-evidence.md) before evaluating any desktop output. Keep the optimizer build and settings with the candidate digest. No APP result is included.
 
 The [updated replay package](separator-evidence-v1.zip) reports world-coordinate registration errors per cable. Keep failed frame checks with the original GLB digest. Inspect scale, node identity and section geometry before attempting a comparison.
+
+For a suspected frame offset, run `python -m scripts.separator_evidence --diagnose returned.glb`. Retain the [estimated translation and residuals](separator-evidence.md#diagnosing-an-offset) alongside the raw registration decision. Leave the candidate in its original coordinates.

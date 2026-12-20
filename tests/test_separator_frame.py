@@ -31,3 +31,21 @@ def test_unregistered_input_stops_replay(tmp_path,change,reason):
     path.write_bytes(blob)
     with pytest.raises(ValueError,match=reason):
         replay(path)
+
+
+def test_common_and_local_motion_do_not_change_acceptance():
+    from scripts.separator_frame import diagnose
+    scene = trimesh.load_scene(DATA/"jacket-separator-001.glb",process=False)
+    scene.apply_translation([.003,-.0005,.0003])
+    blob = scene.export(file_type="glb")
+    report = diagnose(blob)
+    assert report["estimated_common_xyz_mm"] == pytest.approx([3,-.5,.3],abs=.0001)
+    assert max(r["max_abs_mm"] for r in report["residuals"].values()) < .0001
+    assert not report["raw_frame_pass"]
+    with pytest.raises(ValueError,match="Registration"):
+        check_frame(blob)
+    scene.geometry["cable-4"].apply_translation([0,0,-.0006])
+    result = diagnose(scene.export(file_type="glb"))
+    assert result["estimated_common_xyz_mm"] == pytest.approx([3,-.5,.3],abs=.0001)
+    for key,r in result["residuals"].items():
+        assert r["max_abs_mm"] == pytest.approx(.6 if key=="cable-4" else 0,abs=.0001)

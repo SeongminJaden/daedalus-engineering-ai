@@ -433,3 +433,5 @@ The [four-update thin-wall replay](embodiment.md#four-update-thin-wall-replay) c
 The [paired design benchmark](embodiment.md#paired-design-benchmark) tests whether joint selection improves tracking or restores feasibility under caps. It compares four fixed-input baselines using the same development conditions.
 
 The [design query](embodiment.md#querying-design-limits) adds a tracking ceiling to the mass and stiffness limits. The output preserves rejected candidates so a user can identify which constraint prevents selection.
+
+The [interactive design query](embodiment.md#interactive-design-query) reports signed margins before ranking feasible candidates. Browser logic reproduced the eight Python reference decisions. Local Chromium checks at 390 and 1280 px confirmed that tightening the tracking cap clears the preferred design and reports infeasibility.

@@ -16648,3 +16648,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Design query](embodiment.md#querying-design-limits) reproduces all eight benchmark decisions and rejects all four designs at 0.81 kg, 2.05 MN·m/rad and 8.410 mm RMS. Next expose the query on the research site with explicit units, candidate margins and an infeasible state. Check the interface against the Python reference cases.
 
 [Candidate registration](pai-2-compression.md#candidate-registration-checks) blocks misregistered or mislabeled controls. The extracted package reproduced the archived export decisions. Next add an offline diagnostic that separates a common coordinate offset from local jacket displacement without correcting either automatically. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Interactive query and displacement diagnosis — 2026-12-20 KST
+
+The [interactive query](embodiment.md#interactive-design-query) reproduced the eight reference decisions. Next compute the minimal constraint relaxations when no candidate qualifies. Preserve individual units and check dominance across all four designs.
+
+The [offset diagnostic](pai-2-compression.md#separating-shared-and-local-displacement) isolated a synthetic 0.6 mm local displacement under a common translation. Next test a deformation between registration stations and quantify missed displacement with denser sections. Live reports and APP eligibility remain unverified. No uploads or spending.

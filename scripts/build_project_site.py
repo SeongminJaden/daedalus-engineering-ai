@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import html
+import hashlib
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +34,13 @@ def render():
             for role in ('source', 'local', 'candidate')]
     entry = json.loads((ROOT / 'docs/physical_ai/workcell-bore-entry-v1.json').read_bytes())
     limits = entry_limits(entry, report['candidate']['sha256'], keys)
+    raw = (ROOT / 'docs/physical_ai/embodiment-design-query-v1.json').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != '69c1087d77c69c81fbcbd60a4bfd297ee6da01bacf5c039c2459ef8603fe1419':
+        raise ValueError('Unexpected design query reference')
+    candidates = [{key: row[key] for key in ('design_id', 'actual', 'worst_tracking_conditions')}
+                  for row in json.loads(raw)['reference_scenarios'][0]['candidates']]
     page = (ROOT / 'site/template.html').read_text(encoding='utf-8')
+    page = page.replace('{{DESIGN_QUERY}}', json.dumps(candidates, allow_nan=False).replace('<', r'\u003c'))
     page = page.replace('{{ENTRY}}', json.dumps(limits, allow_nan=False))
     return page.replace('{{ROADMAP}}', '\n'.join(rows)).replace('{{GAPS}}', json.dumps(gaps, allow_nan=False))
 
@@ -44,8 +51,9 @@ def main():
     rendered = render()
     pages = rendered.replace('href="style.css"', 'href="site-assets/style.css"').replace('src="app.js"', 'src="site-assets/app.js"').replace('href="mark.svg"', 'href="site-assets/mark.svg"').replace('src="mark.svg"', 'src="site-assets/mark.svg"')
     pages = pages.replace('href="architecture.svg"', 'href="site-assets/architecture.svg"').replace('src="architecture.svg"', 'src="site-assets/architecture.svg"')
+    pages = pages.replace('src="design-query.js"', 'src="site-assets/design-query.js"').replace('href="design-query.css"', 'href="site-assets/design-query.css"')
     targets = {ROOT / 'site/index.html': rendered, ROOT / 'docs/index.html': pages, ROOT / 'docs/.nojekyll': ''}
-    for name in ('style.css', 'app.js', 'mark.svg', 'architecture.svg'):
+    for name in ('style.css', 'app.js', 'mark.svg', 'architecture.svg', 'design-query.js', 'design-query.css'):
         targets[ROOT / 'docs/site-assets' / name] = (ROOT / 'site' / name).read_text(encoding='utf-8')
     if args.check:
         stale = [str(path.relative_to(ROOT)) for path, text in targets.items()
