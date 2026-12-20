@@ -421,3 +421,5 @@ The [station 02 ranking](embodiment.md#station-02-schedule-ranking) favors three
 The [thin-wall support replay](embodiment.md#thin-wall-support-replay) confirms the resized support at the low reading for both encoder origins. Keep the overall ranking provisional while four three-update conditions lack upper bounds.
 
 [Matched thin-wall recovery](embodiment.md#matched-thin-wall-replay) confirms the higher rating for both origins with a correct reading. The high reading still determines whether the lighter design can enter the two-station ranking.
+
+[Revised two-station decisions](embodiment.md#revised-two-station-ranking) now admit the lighter three-update design under the 0.79 kg and 2.07 MN·m/rad caps. The four-update alternative requires its own support evidence.

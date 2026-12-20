@@ -16612,3 +16612,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Thin-wall three-update recovery](embodiment.md#matched-thin-wall-replay) now covers four station 02 conditions. Next recover both 5.92 mm intervals and update the two-station selection with all six checks. Preserve the earlier provisional ranking.
 
 [Camera translation](pai-2-compression.md#camera-translation-at-fixed-inspection-windows) misses every export alert in one view at +4 mm X. A −1 mm Z translation changes the source verdict with sampling density. Next resolve the source discrepancy using direct projected polygon area or a convergence bound. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Revised ranking and projected polygon area — 2026-12-20 KST
+
+[Thin-wall three-update recovery](embodiment.md#revised-two-station-ranking) changes the decision at 2.07 MN·m/rad. Next resolve the remaining 0.79 kg and 2.05 MN·m/rad case by recovering the thin-wall four-update station 02 intervals, starting at 5.88 mm and both origins. Preserve the existing three-update evidence.
+
+[Direct projection](pai-2-compression.md#projected-area-without-subray-sampling) attributes all 240 source alerts at −1 mm camera Z to sampling in the 32-subray replay. Next determine whether the fixed area threshold can separate both meshes at gap 1–2 across the tested camera positions and whether the second view restores separation. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

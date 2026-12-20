@@ -12985,3 +12985,15 @@ Run `python -m scripts.jacket_separator_position` for the [16-sample sweep](jack
 | Z +1 | 0 / 0 | 104 / 132 |
 
 The table covers gap 1–2 at nominal camera Z = 91.5 mm. A +4 mm X translation suppresses every export alert at both sampling densities. The source verdict at −1 mm Z changes with sampling density and remains numerically unresolved. The other three views separate source and export across all 13 sampled positions. The comparison models ideal rays through fixed plane coordinates and excludes lens distortion.
+
+### Projected area without subray sampling
+
+Run `python -m scripts.jacket_separator_polygon` for the [gap 1–2 polygon replay](jacket-separator-polygon-v1.json) at nominal camera Z = 91.5 mm. We projected all intervening triangles and split the horizontal axis at projected vertices, edge intersections and crop boundaries. Within each resulting strip the order of the active edges is fixed. The union length of blocked intervals is linear there, so its midpoint value times strip width gives the blocked area up to floating-point error.
+
+| Mesh and Z translation | Alerts at 16 subrays per axis | At 32 | Polygon integration |
+| --- | ---: | ---: | ---: |
+| Source, −1 mm | 0 | 240 | 0 |
+| Export, +1 mm | 104 | 132 | 120 |
+| Export, +8 mm | 0 | 12 | 0 |
+
+Each row covers 240 offsets with the threshold frozen at 1,829.625 px². At −1 mm the source opening spans 1,829.993 to 1,830.016 px². An independent edge scan at 256 horizontal samples per pixel reproduced both endpoints to six decimal places. The source alerts at 32 subrays per axis came from sampling. Increasing sampling density alone did not guarantee a more accurate verdict. The model still assumes ideal projection.

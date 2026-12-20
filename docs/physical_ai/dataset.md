@@ -1056,3 +1056,5 @@ The [two-station comparison](embodiment-fixture-section-wall-tradeoff-v1.json) r
 The [thin-wall replay](embodiment-fixture-section-wall-recovery-v1.json) restores structural intervals for two existing development episodes. Retain the prefix digest and original peak witnesses. The complete prior trajectory cannot be verified sample by sample from this archive.
 
 The [matched recovery](embodiment-fixture-section-wall-recovery-matched-v1.json) links the low-reading replay by digest. Its four reconciled verdicts include two previously recovered intervals. Count each reading and origin once.
+
+The [revised ranking](embodiment-fixture-section-wall-recovery-high-v1.json) reconciles all six thin-wall three-update intervals and retains the provisional decisions. Replay verification uses the archived run summaries, pre-adoption hashes and original peaks. Full historical state hashes were unavailable.

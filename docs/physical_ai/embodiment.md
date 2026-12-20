@@ -2164,3 +2164,11 @@ Neither sampled interval had a finite upper bound. Both permit the resized nomin
 Run `python -m projects.manipulator.embodiment_fixture_section_wall_recovery_matched` for the [matched 5.90 mm reading](embodiment-fixture-section-wall-recovery-matched-v1.json). At zero and half-step origins the resized three-update design retained 335,761 and 330,569 N·m/rad respectively after 10% loss. Both sampled stiffness intervals were unbounded above. Peak displacement reached 0.901150 and 0.902836 µm. The original motion summaries, prefix hashes and structural peak witnesses matched. The original full trace digest remains unavailable.
 
 Four of six station 02 support checks now pass. Only the 5.92 mm reading at both encoder origins remains unassessed for this design.
+
+### Revised two-station ranking
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_recovery_high` for the [recovered intervals and paired decisions](embodiment-fixture-section-wall-recovery-high-v1.json). At the 5.92 mm reading the 5.90 mm three-update design retained 342,686 and 340,485 N·m/rad at zero and half-step origins. Neither interval had a finite upper bound. All six station 02 cases now pass at the resized rating. The smallest residual was 322,547 N·m/rad at 5.88 mm and half phase.
+
+At a 2.07 MN·m/rad ceiling, the 5.90 mm three-update design replaces the 6.10 mm three-update choice under the 0.81 kg cap and qualifies under 0.79 kg. It saves 24.51 g of forearm mass and reduces worst RMS from 8.415869 to 8.410848 mm while requiring 41,043 N·m/rad more nominal stiffness. The comparison excludes support mass. A 5.021 µm difference in simulated tracking error does not establish a hardware advantage.
+
+Lower stiffness ceilings retain their previous decisions. Under 0.79 kg and 2.05 MN·m/rad the four-update thin-wall candidate still lacks station 02 upper-bound evidence.
