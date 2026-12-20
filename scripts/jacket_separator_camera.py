@@ -14,7 +14,14 @@ PLAN = "3eb93746cf0fe4648ca990b8d6a9a848b4cb452a96f83ceeefcfce59dfe13f71"
 NX, NZ = 58, 46
 
 
-def views(path, digest, n, *, border=0):
+def project(points,cam):
+    return (points-cam)[...,[0,2]]*((cam[1]-PLANE)/(cam[1]-points[...,1]))[...,None]+cam[[0,2]]
+
+
+def views(path, digest, n, *, border=0, offset_mm=(0.,0.)):
+    dx,dz = offset_mm
+    if not np.isfinite([dx,dz]).all():
+        raise ValueError("Invalid lateral camera offset")
     if not isinstance(border,int) or not 0 <= border <= 8:
         raise ValueError("Expected zero to eight border pixels")
     if sha256(path.read_bytes()).hexdigest() != digest:
@@ -27,12 +34,11 @@ def views(path, digest, n, *, border=0):
     if full[:,:,1].max() >= 1.240:
         raise ValueError("Mesh extends behind camera")
     for cz in (.0515,.0915):
-        cam = np.array([.575,1.240,cz])
-        def project(points):
-            return (points-cam)[...,[0,2]]*((cam[1]-PLANE)/(cam[1]-points[...,1]))[...,None]+cam[[0,2]]
-        uv = [project(tri) for tri in (full,cables)]
+        nominal = np.array([.575,1.240,cz])
+        cam = nominal + np.array([dx,0.,dz])/1000
+        uv = [project(tri,cam) for tri in (full,cables)]
         for gap,z in ((1,.0895),(4,.0625)):
-            center = project(np.array([.50801,.765,z]))
+            center = project(np.array([.50801,.765,z]),nominal)
             start = np.rint(center*10000).astype(int)-[NX//2,NZ//2]
             x,t = [(lo-border+(np.arange((size+1+2*border)*n)+.5)/n)*.0001 for lo,size in zip(start,(NX,NZ))]
             masks = []

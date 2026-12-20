@@ -12972,3 +12972,16 @@ At gap 1–2 in the 91.5 mm camera, moving the crop by +0.2 mm along X removed e
 | 32 | 240/240 | 240/240 | 0/240 |
 
 The other three views flagged every export across the tested grid. No source alerts occurred within ±5 pixels on both axes. A +6 pixel Z shift introduced source alerts in the 51.5 mm camera. Registration alone can therefore change the classification even with fixed geometry and optics. These shifts describe crop placement on the projection plane. Camera pose errors require a separate experiment.
+
+### Camera translation at fixed inspection windows
+
+Run `python -m scripts.jacket_separator_position` for the [16-sample sweep](jacket-separator-position-v1.json) and add `--samples 32` for the [denser replay](jacket-separator-position-32-v1.json). Both camera centers move together along one axis at a time. The target-plane windows stay at their nominal coordinates. We retain the area limits and 240 evaluation phases from the registration study.
+
+| Translation (mm) | Source alerts at 16 / 32 | Export alerts at 16 / 32 |
+| --- | ---: | ---: |
+| Nominal | 0 / 0 | 240 / 240 |
+| X +4 | 0 / 0 | 0 / 0 |
+| Z −1 | 0 / 240 | 240 / 240 |
+| Z +1 | 0 / 0 | 104 / 132 |
+
+The table covers gap 1–2 at nominal camera Z = 91.5 mm. A +4 mm X translation suppresses every export alert at both sampling densities. The source verdict at −1 mm Z changes with sampling density and remains numerically unresolved. The other three views separate source and export across all 13 sampled positions. The comparison models ideal rays through fixed plane coordinates and excludes lens distortion.

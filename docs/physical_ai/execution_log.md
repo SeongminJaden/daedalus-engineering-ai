@@ -16606,3 +16606,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 02 low reading](embodiment.md#thin-wall-support-replay) permits the resized 5.90 mm three-update design at both encoder origins. Next recover both intervals for the matched 5.90 mm reading. Retain original witness checks and the remaining-case inventory.
 
 [WEB 400 crop registration](pai-2-compression.md#sensitivity-to-crop-registration) missed every gap 1–2 export at +2 X pixels in the 91.5 mm view. Next isolate camera position error by translating the camera with fixed target-plane crops. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Matched support recovery and camera translation — 2026-12-20 KST
+
+[Thin-wall three-update recovery](embodiment.md#matched-thin-wall-replay) now covers four station 02 conditions. Next recover both 5.92 mm intervals and update the two-station selection with all six checks. Preserve the earlier provisional ranking.
+
+[Camera translation](pai-2-compression.md#camera-translation-at-fixed-inspection-windows) misses every export alert in one view at +4 mm X. A −1 mm Z translation changes the source verdict with sampling density. Next resolve the source discrepancy using direct projected polygon area or a convergence bound. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

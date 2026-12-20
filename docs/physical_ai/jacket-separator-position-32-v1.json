@@ -1,0 +1,268 @@
+{
+  "schema": "daedalus.separator_position.v1",
+  "registration_sha256": "ad53c68b135104f501c17014b5f3fdfb0e7aebe4710b0c0c453092b26ca009a8",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "comparison": "WEB 400",
+  "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "samples_per_axis": 32,
+  "phases_per_view": 240,
+  "views": [
+    {
+      "camera_z_m": 0.0515,
+      "first_cable": 1,
+      "limit_px2": 1828.984375
+    },
+    {
+      "camera_z_m": 0.0515,
+      "first_cable": 4,
+      "limit_px2": 1829.15625
+    },
+    {
+      "camera_z_m": 0.0915,
+      "first_cable": 1,
+      "limit_px2": 1829.625
+    },
+    {
+      "camera_z_m": 0.0915,
+      "first_cable": 4,
+      "limit_px2": 1829.05078125
+    }
+  ],
+  "scope": "Both cameras translate together. The target-plane crops and thresholds remain fixed. Each alert count follows the listed view order. Discrete axis offsets only.",
+  "rows": [
+    {
+      "offset_xz_mm": [
+        0,
+        0
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        -8,
+        0
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        -4,
+        0
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        -1,
+        0
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        1,
+        0
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        4,
+        0
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        0,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        8,
+        0
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        0,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        0,
+        -8
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        0,
+        -4
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        0,
+        -1
+      ],
+      "source_alerts": [
+        0,
+        0,
+        240,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        240,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        0,
+        1
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        132,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        0,
+        4
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        0,
+        240
+      ]
+    },
+    {
+      "offset_xz_mm": [
+        0,
+        8
+      ],
+      "source_alerts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_alerts": [
+        240,
+        240,
+        12,
+        240
+      ]
+    }
+  ]
+}

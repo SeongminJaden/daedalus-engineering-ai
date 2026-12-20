@@ -2158,3 +2158,9 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_recovery` fo
 | Half-step | 1,537,242 | 322,547 | 0.905400 |
 
 Neither sampled interval had a finite upper bound. Both permit the resized nominal rating of 2,066,431.613 N·m/rad and retain the required 36,500 N·m/rad reserve. Four station 02 cases remain unverified for this design, covering 5.90 and 5.92 mm readings at both origins.
+
+### Matched thin-wall replay
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_recovery_matched` for the [matched 5.90 mm reading](embodiment-fixture-section-wall-recovery-matched-v1.json). At zero and half-step origins the resized three-update design retained 335,761 and 330,569 N·m/rad respectively after 10% loss. Both sampled stiffness intervals were unbounded above. Peak displacement reached 0.901150 and 0.902836 µm. The original motion summaries, prefix hashes and structural peak witnesses matched. The original full trace digest remains unavailable.
+
+Four of six station 02 support checks now pass. Only the 5.92 mm reading at both encoder origins remains unassessed for this design.
