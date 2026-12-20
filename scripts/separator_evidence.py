@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/"docs/physical_ai"
-MODULES = """separator_evidence separator_frame separator_sampling separator_slot separator_guide separator_envelope separator_intervals separator_phase isolate_jacket_separator bound_workcell_cable_distance
+MODULES = """separator_evidence separator_frame separator_sampling separator_slot separator_guide separator_envelope separator_intervals separator_phase separator_probes isolate_jacket_separator bound_workcell_cable_distance
 workcell_stereo workcell_stereo_patch workcell_stereo_grid workcell_jacket_angle
 workcell_jacket_redesign workcell_jacket_witness workcell_jacket_blades workcell_jacket_span
 workcell_jacket_pitch jacket_separator_camera jacket_separator_polygon jacket_separator_fusion
@@ -98,6 +98,7 @@ if __name__=="__main__":
     group.add_argument("--envelope",type=Path,help="Measure continuous fixed guide bounds")
     group.add_argument("--intervals",type=Path,help="Locate excess height along the fixed 6.40 mm guide")
     group.add_argument("--phase",type=Path,help="Measure fixed guide misses across sampling offsets")
+    group.add_argument("--probes",type=Path,help="Compare eight uniform and mesh-informed inspection planes")
     args = parser.parse_args()
     if args.build:
         blob = package()
@@ -107,7 +108,10 @@ if __name__=="__main__":
     else:
         if (ROOT/"SHA256SUMS").exists():
             check_files()
-        if args.phase:
+        if args.probes:
+            from scripts.separator_probes import study
+            result = study(args.probes.read_bytes())
+        elif args.phase:
             from scripts.separator_phase import study
             result = study(args.phase.read_bytes())
         elif args.intervals:

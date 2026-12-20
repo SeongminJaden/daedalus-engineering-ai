@@ -80,3 +80,9 @@ Run `python -m scripts.separator_intervals` for the synthetic local displacement
 Run `python -m scripts.separator_evidence --phase returned.glb` to measure the fraction of offsets that miss every obstruction from X = 10 to 1140 mm. A single periodic grid samples all jackets. For pitch p, project each blocked interval modulo p and merge overlaps before measuring the covered fraction. A clear interior has no false-clear denominator and returns null.
 
 Run `python -m scripts.separator_phase` for the displaced control. Every tested pitch detects the broad obstruction across the full offset range up to sets of zero measure. No extra probes or end sections enter the calculation.
+
+## Locating eight inspection planes
+
+Run `python -m scripts.separator_evidence --probes returned.glb`. The uniform rule places eight planes from 10 to 1140 mm including both ends. The second rule starts at each jacket's upper and lower Z extrema in this interval. Both round positions to the nearest grid point and fill duplicate locations by bisecting the widest remaining gap. A zero step keeps the original coordinates.
+
+Run `python -m scripts.separator_probes` for the local displacement control. The eight unsnapped uniform planes miss the displaced patch. The mesh-informed planes recover the 7.2 mm requirement. They use the complete candidate geometry for placement, so this comparison holds plane count fixed without matching information or computation.

@@ -13120,3 +13120,16 @@ For each opening, the [WEB 400 phase calculation](separator-phase-web-400-v1.jso
 | 6.48 mm | 74.42% | 87.21% | 94.88% | 97.44% | 98.72% |
 
 The 6.49 mm opening clears the interior, so the false-clear fraction is undefined. All pitches detect the broad [local control](separator-phase-control-v1.json) across the offset range. An independent enumeration of 10,000 midpoint offsets per grid confirmed the analytic fractions within the discretization bound. These percentages measure sensitivity to a uniform grid origin on one export. They do not estimate field failure rates.
+
+### Selecting inspection planes
+
+The [eight-plane comparison](separator-probes-web-400-v1.json) uses the same X positions for all four jackets within each rule. Uniform spacing includes both ends of the 10–1140 mm interval. The alternative places a plane at each minimum and maximum Z location on the returned mesh. The continuous interior requirement is 6.484307 mm. Six of the seven tested openings are obstructed.
+
+| Position step | Uniform requirement (mm) | Mesh-informed requirement (mm) | False clearances, uniform | False clearances, mesh-informed |
+|---|---:|---:|---:|---:|
+| Unrounded | 6.302838 | 6.484307 | 4 | 0 |
+| 0.1 mm | 6.301477 | 6.483953 | 4 | 0 |
+| 1 mm | 6.282426 | 6.464099 | 5 | 1 |
+| 5 mm | 6.234799 | 6.469769 | 6 | 1 |
+
+The unsnapped result follows directly from selecting extrema on the evaluated mesh. Independent plane intersections verified the reported values. At 1 and 5 mm resolution the targeted planes miss the obstruction at 6.48 mm. The coarser grid happens to land closer to the limiting vertex. The [synthetic control](separator-probes-control-v1.json) also favors targeted placement. The [procedure](separator-evidence.md#locating-eight-inspection-planes) matches plane count only. It requires a full geometry pass and does not establish transfer to another mesh.

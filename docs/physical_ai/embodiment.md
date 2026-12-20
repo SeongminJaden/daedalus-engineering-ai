@@ -2295,3 +2295,14 @@ Run `python -m projects.manipulator.embodiment_wall_adoption_profile` for the [t
 | 10% | 8.428561 | 0.985217 | 60.109 | 52,146.965 |
 
 Both 768-state simulations met the 36,500 N·m/rad reserve and dwell requirement without clipping. The 5% and 10% profiles exceeded the 8.420 mm tracking cap by 2.223 and 8.561 µm respectively. These two failures leave the feasibility of other update profiles unresolved.
+
+### Redistributing the mass update
+
+Run `python -m projects.manipulator.embodiment_wall_profile_screen` for the [14 screening predictions and two simulator replays](embodiment-wall-profile-screen-v1.json). The first update takes an extra share of the fitted mass change. The third leaves a residual for update four. Updates two and four remain at two thirds and full adoption. The screen interpolates prior tracking results using net delay and estimates reserve from third-update deferral. These assumptions only select profiles for simulation.
+
+| Profile | First update | Third update | Tracking RMS (mm) | Peak displacement (µm) | Peak absolute stress (kPa) | Reserve above requirement (N·m/rad) |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 1/3 + 0.02 | 0.96 | 8.418265 | 0.989156 | 60.350 | 1,901.267 |
+| B | 1/3 + 0.03 | 0.95 | 8.418185 | 0.988397 | 60.303 | 4,558.614 |
+
+Both 768-state runs met dwell without clipping and retained the original mass, support, displacement and tracking limits. The 5.94 mm wall and controller reading matched at station 01 with zero encoder phase. Profile B had 1.815 µm of tracking headroom. The 0.080 µm RMS difference between profiles is small relative to unmeasured physical uncertainty. Only two profiles received full simulation. The remaining twelve predictions carry no feasibility verdict.

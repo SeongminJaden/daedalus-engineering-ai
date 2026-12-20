@@ -1084,3 +1084,5 @@ The [wall mass record](embodiment-wall-mass-v1.json) links the candidate digest 
 The [lower endpoint pair](embodiment-wall-lower-endpoint-v1.json) links the mass selection and 6.00 mm control by digest. Both rows use zero reading error and a −0.02 mm manufacturing deviation. Retain the three-update reserve failure and the four-update tracking failure separately. The stored joint pass excludes the additional tracking cap.
 
 The [adoption profile pair](embodiment-wall-adoption-profile-v1.json) adds two development runs. Pair by the lower endpoint control digest, task, encoder origin and fitted mass. Retain the cumulative fractions as controller inputs and each failed tracking verdict. The two archived comparisons reuse existing trajectories.
+
+The [profile screen](embodiment-wall-profile-screen-v1.json) contains fourteen estimated candidate rows and two new simulated development runs. Preserve each cumulative update vector, matched prefix digest, control lineage and per-limit verdict. Exclude the twelve unreplayed candidates from episode counts and success rates.

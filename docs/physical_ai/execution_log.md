@@ -16690,3 +16690,9 @@ The [WEB 400 fixed guide](pai-2-compression.md#axial-extent-of-guide-interferenc
 [Deferring 5% or 10%](embodiment.md#delayed-mass-adoption) restored reserve but missed tracking at the 5.94 mm endpoint. Next use the measured tracking and support margins to screen a two-parameter profile that redistributes the first and third updates. Keep the original caps and verify any predicted improvement in the simulator.
 
 [WEB 400 sampling offsets](pai-2-compression.md#sampling-offset-sensitivity) miss 49.94% of grid origins at a 6.40 mm opening and 10 mm pitch. At 6.48 mm even a 1 mm pitch misses 74.42%. Extracted replays and discrete offset enumeration passed. Next test a mesh-driven inspection rule using limiting vertices against uniform sampling under the same probe budget. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Paired controller replays and inspection placement — 2026-12-20 KST
+
+[Both selected profiles](embodiment.md#redistributing-the-mass-update) meet the original limits at the 5.94 mm endpoint. Next freeze both vectors and evaluate the 5.98 mm upper endpoint at station 01, matched reading and zero phase. Keep both results even if either fails.
+
+[Eight inspection planes](pai-2-compression.md#selecting-inspection-planes) at mesh extrema recovered all six obstructed WEB 400 openings before rounding. A 1 mm step missed one. Independent plane checks and extracted replays passed. Next test whether fixed positions chosen on one mesh transfer to a shifted local deformation without access to its extrema. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
