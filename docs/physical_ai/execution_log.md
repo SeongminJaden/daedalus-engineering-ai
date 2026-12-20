@@ -16516,3 +16516,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [All six transfer pairs](embodiment.md#six-paired-transfers-at-station-02) passed support and dwell. Next build a reproducible design selector across both development stations using station 01 sizing, station 02 transfer checks and explicit stiffness caps. Compare feasible choices by worst transfer RMS and preserve infeasible outcomes. Keep held-out tasks sealed.
 
 [WEB 400 surface witnesses](pai-2-compression.md#two-blade-reproduction-of-the-full-span-conflict) reproduce the full rigid-head limiting width with only positions 1 and 4 over 5 mm. Next test the axial placement tolerance of the 5 mm control and distinguish retaining the full deficit from any interference. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Constrained design selection and axial placement — 2026-12-20 KST
+
+[Design selection](embodiment.md#selecting-a-controller-and-support-under-a-stiffness-cap) returns no feasible design, four updates or three updates as the available rating increases. Next test whether the comparison transfers to a physically different wall by running the matched 6.10 mm plant with three updates at both station 01 offsets and comparing archived four-update controls. Freeze both thin-wall ratings and preserve negative results.
+
+[WEB 400 placement](pai-2-compression.md#axial-placement-of-the-two-blade-control) distinguishes a 4.59 µm witness window from more than 2.4 mm of interfering start positions. Next isolate the smallest axial crop retaining a 2.60 mm failure at the nominal tool center and quantify sensitivity to blade width. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

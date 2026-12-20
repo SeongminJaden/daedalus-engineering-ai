@@ -1,0 +1,371 @@
+{
+  "decisions": [
+    {
+      "design_checks": [
+        {
+          "eligible": false,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "stiffness_headroom_nm_rad": -25877,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "eligible": false,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "stiffness_headroom_nm_rad": -6225,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        }
+      ],
+      "nominal_cap_nm_rad": 2000000,
+      "selected_updates": [],
+      "status": "no_feasible_design"
+    },
+    {
+      "design_checks": [
+        {
+          "eligible": false,
+          "reasons": [
+            "nominal_stiffness_exceeds_cap"
+          ],
+          "stiffness_headroom_nm_rad": -15877,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "eligible": true,
+          "reasons": [],
+          "stiffness_headroom_nm_rad": 3775,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        }
+      ],
+      "nominal_cap_nm_rad": 2010000,
+      "selected_updates": [
+        4
+      ],
+      "status": "selected"
+    },
+    {
+      "design_checks": [
+        {
+          "eligible": true,
+          "reasons": [],
+          "stiffness_headroom_nm_rad": 4123,
+          "updates": 3,
+          "worst_transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "eligible": true,
+          "reasons": [],
+          "stiffness_headroom_nm_rad": 23775,
+          "updates": 4,
+          "worst_transfer_rms_m": 0.008475853028615725
+        }
+      ],
+      "nominal_cap_nm_rad": 2030000,
+      "selected_updates": [
+        3
+      ],
+      "status": "selected"
+    }
+  ],
+  "designs": [
+    {
+      "cases": [
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008410408978409204,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008401427819318947,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008334087413785635,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008328661113659517,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008410848086725419,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008391628893441349,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008310251007603768,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.0082933426298438,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008396270275266312,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008336274525120743,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008353325302827595,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008294137487904389,
+          "velocity_phase": 0.5
+        }
+      ],
+      "checked_cases": 12,
+      "failed_cases": [],
+      "nominal_stiffness_nm_rad": 2025877,
+      "updates": 3,
+      "worst_transfer_rms_m": 0.008410848086725419,
+      "worst_witnesses": [
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008410848086725419,
+          "velocity_phase": 0.0
+        }
+      ]
+    },
+    {
+      "cases": [
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008475820613786059,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008466697974024705,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008399889890963057,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.88,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008394309390178484,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008475853028615725,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008456516442321734,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008375798786939214,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008358752445466237,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008460942595233738,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008401037466958623,
+          "velocity_phase": 0.0
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008418254301383142,
+          "velocity_phase": 0.5
+        },
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.92,
+          "support_pass": true,
+          "task_id": "panel_rows-02",
+          "transfer_rms_m": 0.008359127038933236,
+          "velocity_phase": 0.5
+        }
+      ],
+      "checked_cases": 12,
+      "failed_cases": [],
+      "nominal_stiffness_nm_rad": 2006225,
+      "updates": 4,
+      "worst_transfer_rms_m": 0.008475853028615725,
+      "worst_witnesses": [
+        {
+          "clip_count": 0,
+          "completed": true,
+          "dwell_pass": true,
+          "indicated_mm": 5.9,
+          "support_pass": true,
+          "task_id": "panel_rows-01",
+          "transfer_rms_m": 0.008475853028615725,
+          "velocity_phase": 0.0
+        }
+      ]
+    }
+  ],
+  "schema": "daedalus.fixture_section_design_selector.v1",
+  "scope": "Only two frozen designs. Apply the cap to installed nominal stiffness, screen up to 10% loss for sampled displacement, and minimize worst transfer RMS among qualifying designs. Station 01 supplied sizing data; station 02 tested transfer. Rigid tracking and dwell do not model structural feedback. No held-out scoring.",
+  "source_sha256": {
+    "adoption-high": "2ca6e38c0256382ebc0731bf6587dbeebaab56ec465f6d100f8923d6f8a5e608",
+    "adoption-low": "cba662a699f9d0e750f4bcfad09438dd2e3e18907e32c79a3f977093573826e6",
+    "adoption-matrix": "e40a2d5caac4192b0ee6c9aace1889a4c3034709967d55da0456c37d46624b61",
+    "adoption-three": "5e4d838758d1c0a7106faa432568faf8093908ad1986b537db646f114af2b63c",
+    "origin-matrix": "6d13c7776c8a35d72455d4537bd31a8871588fd0e66b095eff625b481e378b21"
+  },
+  "split": "development"
+}

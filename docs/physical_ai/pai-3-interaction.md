@@ -389,3 +389,5 @@ The [low-reading transfer](embodiment.md#support-transfer-to-a-low-wall-reading)
 [Station 02 at zero offset](embodiment.md#revised-support-at-zero-velocity-offset) retains the three-update transfer RMS advantage at both readings. The encoder offset has a larger observed effect on terminal position than schedule duration in these cases.
 
 [Six station 02 pairs](embodiment.md#six-paired-transfers-at-station-02) retain the transfer tracking advantage of three updates at the higher nominal support rating. Both designs meet the sampled structural allowance in every pair.
+
+The [controller and support selector](embodiment.md#selecting-a-controller-and-support-under-a-stiffness-cap) filters infeasible designs before comparing worst transfer RMS. The reported cap applies to nominal stiffness before loss.

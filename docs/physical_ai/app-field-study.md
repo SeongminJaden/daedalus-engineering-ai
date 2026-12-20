@@ -423,3 +423,5 @@ For [separator placement](pai-2-compression.md#local-separator-clearance-at-the-
 The [blade position and span comparison](pai-2-compression.md#blade-positions-and-axial-coverage) isolates two factors while holding width and pitch fixed. For each desktop export, retain the blade indices with incompatible translation intervals so that a two-blade fixture can reproduce a full-head failure.
 
 For the [two-blade reproduction](pai-2-compression.md#two-blade-reproduction-of-the-full-span-conflict), check blade positions 1 and 4 over X = 505.51 through 510.51 mm on the full desktop export first. A separately optimized crop could produce different extrema. Preserve those results under separate input hashes.
+
+For the [axial placement control](pai-2-compression.md#axial-placement-of-the-two-blade-control), distinguish reproducing any interference from reproducing the full deficit. Use 505.51 mm as the reference start and retain the two 0.10 mm perturbations. Measure the desktop export independently.

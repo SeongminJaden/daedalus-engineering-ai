@@ -1,0 +1,96 @@
+{
+  "schema": "daedalus.jacket_placement_band.v1",
+  "job": 400,
+  "source_sha256": "4074a3b9756481d1f70aa8c0d90f835f12fdedaf551686ec1d5d0d119ed7515e",
+  "length_mm": 5.0,
+  "width_mm": 2.6,
+  "full_witness_start_mm": [
+    505.50788164138794,
+    505.5124759674072
+  ],
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "bands": [
+      {
+        "start_mm": 495.51,
+        "end_mm": 515.51,
+        "status": "clear"
+      }
+    ],
+    "samples": [
+      {
+        "start_mm": 504.51,
+        "width_mm": 2.999997466802597
+      },
+      {
+        "start_mm": 505.41,
+        "width_mm": 2.999997466802597
+      },
+      {
+        "start_mm": 505.51,
+        "width_mm": 2.999997466802597
+      },
+      {
+        "start_mm": 505.61,
+        "width_mm": 2.999997466802597
+      },
+      {
+        "start_mm": 506.51,
+        "width_mm": 2.999997466802597
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "bands": [
+      {
+        "start_mm": 495.51,
+        "end_mm": 504.576162109375,
+        "status": "clear"
+      },
+      {
+        "start_mm": 504.576162109375,
+        "end_mm": 504.5767724609375,
+        "status": "unresolved"
+      },
+      {
+        "start_mm": 504.5767724609375,
+        "end_mm": 506.9778955078125,
+        "status": "interference"
+      },
+      {
+        "start_mm": 506.9778955078125,
+        "end_mm": 506.978505859375,
+        "status": "unresolved"
+      },
+      {
+        "start_mm": 506.978505859375,
+        "end_mm": 515.51,
+        "status": "clear"
+      }
+    ],
+    "samples": [
+      {
+        "start_mm": 504.51,
+        "width_mm": 2.602163205578755
+      },
+      {
+        "start_mm": 505.41,
+        "width_mm": 2.5728174247132145
+      },
+      {
+        "start_mm": 505.51,
+        "width_mm": 2.5696258544921875
+      },
+      {
+        "start_mm": 505.61,
+        "width_mm": 2.571647068281308
+      },
+      {
+        "start_mm": 506.51,
+        "width_mm": 2.5902998286506573
+      }
+    ]
+  },
+  "scope": "Axial start positions for blades 1 and 4. Each placement admits its own common Z shift. Unresolved regions include possible tangency. Local search only."
+}

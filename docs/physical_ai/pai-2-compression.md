@@ -12818,3 +12818,9 @@ Run `python -m scripts.workcell_jacket_witness` for the [surface witnesses](work
 | 1, 5 | 359.195 and 505.512 | 146.317 | 6.410 |
 
 Clipping the original meshes to X = 505.51 through 510.51 mm and retaining blade positions 1 and 4 gives limiting widths of 2.999997 mm on the source and 2.569626 mm on the export. This 5 mm control reproduces the 950 mm seven-blade limit on the export. The shift deficit is twice the interference per side at the best common shift. This is a local replay of WEB 400, with no new optimizer run.
+
+### Axial placement of the two-blade control
+
+Run `python -m scripts.workcell_jacket_placement_band` for the [placement intervals](workcell-jacket-placement-band-v1.json). Slide the 5 mm span along X, allowing a new shared Z shift for blades 1 and 4 at each start. For a range of starts, clearance over the union of spans implies clearance for every placement. Interference over the common intersection implies failure throughout. Bisect other ranges to a start-position resolution of 0.001 mm, leaving possible tangencies unresolved.
+
+The source clears both 2.60 mm blades throughout the search from 495.51 to 515.51 mm. The export interferes for starts from 504.577 through 506.977 mm, rounded inward. Each boundary lies within a bracket narrower than 0.001 mm. Only starts from 505.507882 through 505.512476 mm retain the two full-span witnesses, a window about 4.59 µm wide. Moving the nominal start by 0.10 mm in either direction preserves interference but reduces its magnitude.

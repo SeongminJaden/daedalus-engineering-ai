@@ -1024,3 +1024,5 @@ The [revised support transfer](embodiment-fixture-section-adoption-transfer-v1.j
 The [zero-offset replay](embodiment-fixture-section-adoption-zero-v1.json) adds two development runs. Compare schedules within a reading and offset, then compare offsets within a schedule. The prefix checks pair schedules only.
 
 The [station 02 comparison](embodiment-fixture-section-adoption-high-v1.json) adds two high-reading runs and reuses ten trajectories. Group by controller reading and velocity offset to recover the six schedule pairs. The station 01 sizing data and station 02 transfer data are both development records.
+
+The [design selector](embodiment-fixture-section-design-selector-v1.json) joins 24 existing development trajectories. Changing the stiffness cap generates a decision record without adding episodes. Keep the source digests, failed cases and worst-error witnesses with each design.

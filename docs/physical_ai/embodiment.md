@@ -1995,3 +1995,15 @@ Run `python -m projects.manipulator.embodiment_fixture_section_adoption_high` to
 | 4 | 2,006,225 | 8.466698 | 0.914336 | 6/6 |
 
 Three updates reduce transfer RMS error by 0.064763 to 0.065648 mm across the six pairs and require a higher nominal rating in the station 01 sizing study. Both designs confirm dwell by 2.25 s without clipping. These are paired development simulations with separate structural estimates. They do not measure the effect of support compliance on controller tracking.
+
+### Selecting a controller and support under a stiffness cap
+
+Run `python -m projects.manipulator.embodiment_fixture_section_design_selector --cap-nm-rad 2000000 2010000 2030000` to reproduce the [design decisions](embodiment-fixture-section-design-selector-v1.json). The cap limits the nominal support rating available to the designer. Each candidate must complete 12 development cases across both stations, satisfy the sampled displacement limit through 10% loss, confirm dwell and avoid torque clipping. Among eligible designs, minimize the largest transfer RMS error. Retain all ties and report rejected designs.
+
+| Available nominal stiffness (N·m/rad) | Selected payload updates | Required rating (N·m/rad) | Worst RMS (mm) |
+|---|---:|---:|---:|
+| 2,000,000 | No feasible candidate | — | — |
+| 2,010,000 | 4 | 2,006,225 | 8.475853 |
+| 2,030,000 | 3 | 2,025,877 | 8.410848 |
+
+The three-update choice reduces worst RMS by 0.065005 mm at an additional 19,652 N·m/rad of nominal stiffness. The selector compares two discrete designs on the same 5.90 mm plant. It does not estimate the cost of manufacturing either support. Station 01 informed the sizing and station 02 supplied a development transfer check. Neither station is a held-out evaluation.
