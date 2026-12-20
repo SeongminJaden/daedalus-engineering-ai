@@ -1160,3 +1160,5 @@ The [second feedback checkpoint](embodiment-transfer-closed-loop-v2.json) retain
 The [third feedback checkpoint](embodiment-transfer-closed-loop-v3.json) adds two torque-only zero-phase trials. Its extension runner checks the parent digest, direct development receipt and exact assignment order before adding the next pair. Count the cumulative cases once.
 
 The [fourth transfer checkpoint](embodiment-transfer-closed-loop-v4.json) completes a balanced eight-condition subset at 5.94 mm. Its two new records use torque-only correction with half-bin encoder origin. The other 16 scheduled conditions have no outcomes yet.
+
+[Checkpoint five](embodiment-transfer-closed-loop-v5.json) adds two nominal-wall simulations and pairs each with its lower-wall counterpart. Differences are nominal minus lower in SI units. Incomplete measurements remain null.

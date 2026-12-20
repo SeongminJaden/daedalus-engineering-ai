@@ -2794,3 +2794,14 @@ Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v4` to repro
 | 02 | 8.145627–8.177232 | 1.180886–1.181426 | −753,832 |
 
 All eight lower-wall conditions met the tracking limit and failed both structural criteria. Within each station the spread in peak displacement was below 0.001 µm. Even the smallest estimate exceeded the 1 µm limit by more than 0.18 µm. Neither model assignment nor encoder phase resolved the failure. The nominal and upper walls remain untested on this fixture.
+
+### Inspection riser nominal wall
+
+Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v5` to reproduce [checkpoint five](embodiment-transfer-closed-loop-v5.json). Both 5.96 mm simulations used matched models and zero encoder phase. Compare each with the corresponding 5.94 mm trial on the same path.
+
+| Station | RMS (mm) | Peak displacement (µm) | Displacement reduction (nm) | Effective stiffness margin (N·m/rad) |
+|---|---:|---:|---:|---:|
+| 01 | 8.188768 | 1.264448 | 1.191 | −1,191,235 |
+| 02 | 8.177409 | 1.179748 | 1.138 | −744,141 |
+
+The 0.02 mm increase in wall thickness reduced estimated displacement by about 1.2 nm. The remaining excess above the 1 µm limit was 264 nm and 180 nm respectively. Both simulations passed tracking and dwell without torque clipping and failed both structural criteria. Fourteen conditions remain unexecuted.

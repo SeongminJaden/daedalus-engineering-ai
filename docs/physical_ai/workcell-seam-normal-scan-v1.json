@@ -1,0 +1,516 @@
+{
+  "previous_sha256": "25d6b3cdf56c24641aeebfdf2ed20708a951e3e294cc7d19d891361617308879",
+  "projected_shifts_um": [
+    -3.5,
+    -2.5,
+    -1.5,
+    -0.5,
+    0.5,
+    1.5,
+    2.5,
+    3.5
+  ],
+  "results": [
+    {
+      "candidate_sha256": "4fc6636a92cd71908f933401b4f25e47378c3cc255fae29205bd852120d55195",
+      "face": 0,
+      "rows": [
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "layout": "square",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "layout": "horizontal",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            3,
+            3,
+            1,
+            1,
+            3,
+            3
+          ],
+          "layout": "vertical",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 6,
+          "hits": [
+            2,
+            4,
+            2,
+            0,
+            4,
+            4,
+            0,
+            2
+          ],
+          "layout": "stratified",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            4,
+            5,
+            4,
+            4,
+            4,
+            4,
+            5
+          ],
+          "layout": "square",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            4,
+            4,
+            6,
+            6,
+            5,
+            4
+          ],
+          "layout": "horizontal",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            3,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "layout": "vertical",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            5,
+            2,
+            4,
+            5,
+            4,
+            4,
+            5,
+            4
+          ],
+          "layout": "stratified",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            4,
+            3,
+            4,
+            5,
+            5,
+            4,
+            3
+          ],
+          "layout": "square",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            5,
+            6,
+            4,
+            4,
+            6,
+            5
+          ],
+          "layout": "horizontal",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "layout": "vertical",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            6,
+            3,
+            2,
+            6,
+            6,
+            2,
+            3
+          ],
+          "layout": "stratified",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            2,
+            1,
+            3,
+            3,
+            1,
+            2
+          ],
+          "layout": "square",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            2,
+            3,
+            2,
+            3,
+            3,
+            2
+          ],
+          "layout": "horizontal",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            3,
+            2,
+            1,
+            1,
+            2,
+            3
+          ],
+          "layout": "vertical",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 7,
+          "hits": [
+            3,
+            0,
+            3,
+            4,
+            1,
+            1,
+            4,
+            3
+          ],
+          "layout": "stratified",
+          "roll_deg": 157.5
+        }
+      ],
+      "scan_xz": [
+        0.9996995976574322,
+        -0.0245094766073937
+      ]
+    },
+    {
+      "candidate_sha256": "27780ec421932381a34967c430215597b5b91a9ce714f9cb7098bea2275d30ba",
+      "face": 384,
+      "rows": [
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            4,
+            5,
+            4,
+            4,
+            4,
+            4,
+            5
+          ],
+          "layout": "square",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            4,
+            4,
+            6,
+            5,
+            4,
+            4
+          ],
+          "layout": "horizontal",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            3,
+            5,
+            5,
+            4,
+            4,
+            4,
+            5
+          ],
+          "layout": "vertical",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            5,
+            2,
+            4,
+            5,
+            4,
+            4,
+            5,
+            4
+          ],
+          "layout": "stratified",
+          "roll_deg": 22.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            4,
+            3,
+            4,
+            5,
+            5,
+            4,
+            3
+          ],
+          "layout": "square",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            5,
+            6,
+            4,
+            4,
+            6,
+            5
+          ],
+          "layout": "horizontal",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "layout": "vertical",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            3,
+            6,
+            3,
+            2,
+            6,
+            6,
+            2,
+            3
+          ],
+          "layout": "stratified",
+          "roll_deg": 67.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            2,
+            1,
+            3,
+            3,
+            1,
+            2
+          ],
+          "layout": "square",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            2,
+            3,
+            2,
+            2,
+            2,
+            2
+          ],
+          "layout": "horizontal",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            3,
+            2,
+            1,
+            1,
+            2,
+            3
+          ],
+          "layout": "vertical",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 7,
+          "hits": [
+            3,
+            0,
+            3,
+            4,
+            1,
+            1,
+            4,
+            3
+          ],
+          "layout": "stratified",
+          "roll_deg": 112.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "layout": "square",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "layout": "horizontal",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 8,
+          "hits": [
+            2,
+            2,
+            3,
+            3,
+            1,
+            1,
+            3,
+            3
+          ],
+          "layout": "vertical",
+          "roll_deg": 157.5
+        },
+        {
+          "detections": 6,
+          "hits": [
+            2,
+            4,
+            2,
+            0,
+            4,
+            4,
+            0,
+            2
+          ],
+          "layout": "stratified",
+          "roll_deg": 157.5
+        }
+      ],
+      "scan_xz": [
+        0.6895614378052833,
+        -0.7242271905223596
+      ]
+    }
+  ],
+  "schema": "daedalus.seam_normal_scan.v1"
+}

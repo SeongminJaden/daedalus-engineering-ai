@@ -21,10 +21,13 @@ def rays(offsets, degrees):
     return PITCH * points @ np.array([[c, s], [-s, c]])
 
 
-def evaluate(meshes, faces, center, angles):
+def evaluate(meshes, faces, center, angles, *, scan_xz=(1., 0.)):
+    direction = np.asarray(scan_xz, dtype=float)
+    if direction.shape != (2,) or not np.isclose(np.linalg.norm(direction), 1., rtol=0., atol=1e-12):
+        raise ValueError("Expected unit XZ scan direction")
     groups = [(angle, layout, shift) for angle in angles for layout in LAYOUTS for shift in SHIFTS]
-    coordinates = np.stack([rays(LAYOUTS[name], angle) + [shift*1e-6, 0] for angle, name, shift in groups])
-    # The camera rolls in XZ. Keep the same physical edge and scan along base X.
+    coordinates = np.stack([rays(LAYOUTS[name], angle) + direction*(shift*1e-6) for angle, name, shift in groups])
+    # Hold the physical scan direction fixed while rotating the camera grid.
     images = []
     for mesh in meshes:
         vertices = mesh.vertices - center

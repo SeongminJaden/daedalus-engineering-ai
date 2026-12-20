@@ -13571,3 +13571,14 @@ Run `python -m scripts.workcell_seam_normal` to reproduce the [normal displaceme
 | 384 | 1.379 | 1.981 | 32/32 | 32/32 | 31/32 | 30/32 |
 
 The ideal translations and decoded GLBs produced identical detection counts at every tested roll. On face 384 the square pattern recovered two positions, and the stratified pattern still missed two. The common base-X scan projects differently onto each normal. Equal opening width alone does not equalize sampling phase.
+
+### Constant projected scan spacing
+
+Run `python -m scripts.workcell_seam_normal --normal-scan` for the [normal scan archive](workcell-seam-normal-scan-v1.json). Retain the two decoded 2 µm opening controls, four intermediate camera rolls and 32 rays per image. Move each camera by 1 µm along its edge normal between positions. In the previous base-X scan, the projected step on face 384 was only 0.690 µm.
+
+| Face | Square | Horizontal | Vertical | Stratified |
+|---|---:|---:|---:|---:|
+| 0 | 32/32 | 32/32 | 32/32 | 29/32 |
+| 384 | 32/32 | 32/32 | 32/32 | 29/32 |
+
+Equalizing projected spacing changed the vertical count on face 384 from 31 to 32 and the stratified count from 30 to 29. The two edges now agree in aggregate, but the stratified misses occur at different rolls. Exposure layout comparisons should retain per-angle results and specify scan direction.

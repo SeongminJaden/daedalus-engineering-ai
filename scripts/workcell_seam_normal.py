@@ -1,4 +1,5 @@
 """Hold the opening normal to each edge at 2 µm before binary32 serialization."""
+import argparse
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -21,11 +22,17 @@ def inward(triangle):
     return normal * np.sign(np.dot(normal, c-a)) / length
 
 
-def study():
+def study(*, normal_scan=False):
     raw = (ROOT / "workcell-seam-edge-v1.json").read_bytes()
     if sha256(raw).hexdigest() != PREVIOUS:
         raise ValueError("Unexpected base-X comparison")
     prior = json.loads(raw)
+    if normal_scan:
+        archived = (ROOT / "workcell-seam-normal-v1.json").read_bytes()
+        baseline = sha256(archived).hexdigest()
+        if baseline != "25d6b3cdf56c24641aeebfdf2ed20708a951e3e294cc7d19d891361617308879":
+            raise ValueError("Unexpected normal opening controls")
+        controls = {row["face"]: row for row in json.loads(archived)["results"]}
     base, source, _ = fixture()
     scene = trimesh.load_scene(BytesIO(variant(source, TARGET, 500, True)), file_type="glb", process=False)
     original = merge(scene)
@@ -48,6 +55,13 @@ def study():
         if not np.array_equal(saved.faces, ref.faces) or not np.array_equal(saved.vertices[:-3], ref.vertices[:-3]):
             raise ValueError("Change outside isolated face")
         projected = (saved.vertices[-3:] - ref.vertices[-3:])[:, [0, 2]] @ normal * 1e6
+        if normal_scan:
+            if sha256(blob).hexdigest() != controls[face]["candidate_sha256"]:
+                raise ValueError("Different patch geometry")
+            rows = evaluate([ref, saved], ref.faces, center, ANGLES, scan_xz=normal)
+            results.append(dict(face=face, scan_xz=normal.tolist(), candidate_sha256=sha256(blob).hexdigest(),
+                                rows=rows))
+            continue
         counts = {}
         for label, shifted in (("ideal", ideal), ("decoded", saved)):
             rows = evaluate([ref, shifted], ref.faces, center, ANGLES)
@@ -55,9 +69,16 @@ def study():
         results.append(dict(face=face, inward_xz=normal.tolist(), base_x_normal_um=float(2*normal[0]),
                             decoded_normal_um=projected.tolist(), candidate_sha256=sha256(blob).hexdigest(),
                             detections=counts))
+    if normal_scan:
+        from scripts.workcell_seam_roll import SHIFTS
+        return dict(schema="daedalus.seam_normal_scan.v1", previous_sha256=baseline,
+                    projected_shifts_um=list(SHIFTS), results=results)
     return dict(schema="daedalus.seam_normal.v1", source_sha256=base["source_sha256"],
                 previous_sha256=PREVIOUS, angles_deg=list(ANGLES), results=results)
 
 
 if __name__ == "__main__":
-    print(json.dumps(study(), indent=2, sort_keys=True, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--normal-scan", action="store_true", help="Translate the camera along the edge normal")
+    report = study(normal_scan=parser.parse_args().normal_scan)
+    print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))

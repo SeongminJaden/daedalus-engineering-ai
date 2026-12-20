@@ -82,3 +82,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Intermediate camera rolls](pai-2-compression.md#intermediate-rolls-and-a-second-edge) expose missed detections in the local stratified layout. No WEB execution or service issue is associated with this result.
 
 [Equal normal openings](pai-2-compression.md#equal-normal-openings) control for projected gap width in the local camera comparison. No WEB evidence or issue status changed.
+
+[Normal scans](pai-2-compression.md#constant-projected-scan-spacing) compare the same local geometry at equal projected step sizes. No WEB job or issue was created.

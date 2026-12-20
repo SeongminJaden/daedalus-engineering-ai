@@ -16918,3 +16918,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Checkpoint four](embodiment.md#inspection-riser-lower-wall) contains eight lower-wall structural failures. Next run the registered 5.96 mm matched zero-phase pair with the shared runner and compare against the corresponding lower-wall records. Update the pinned site checkpoint.
 
 [Equal normal openings](pai-2-compression.md#equal-normal-openings) reduced but did not eliminate missed detections on the second edge. Next vary the scan direction to follow each inward normal with a fixed projected phase step. Retain the original layouts and angles. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Nominal wall and fixed projected scan spacing — 2026-12-21 KST
+
+[Checkpoint five](embodiment.md#inspection-riser-nominal-wall) records ten failures. Next evaluate the registered matched half-bin pair at 5.96 mm. Compare each to its 5.94 mm counterpart and preserve the zero-phase comparisons in the linked evidence. Refresh the site digest.
+
+[Normal scans](pai-2-compression.md#constant-projected-scan-spacing) matched aggregate counts across both edges while individual roll responses differed. Next evaluate a bounded range of known opening widths with these fixed views and retain the first missed and detected samples per layout. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
