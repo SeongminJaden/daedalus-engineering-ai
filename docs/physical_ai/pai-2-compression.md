@@ -13145,3 +13145,11 @@ The [local transfer experiment](separator-probe-transfer-v1.json) freezes three 
 | Extrema of original local displacement | 33 | 68 |
 
 The previous same-mesh result depended on knowing the test geometry. Reusing its inspection locations missed most shifted obstructions. These counts describe a correlated synthetic sweep. They cannot estimate field prevalence or rank the service. The [offline replay](separator-evidence.md#transferring-frozen-inspection-positions) requires only the recorded coordinates and source fixture.
+
+### Inspection budget from blocked width
+
+The [placement study](separator-probe-budget-v1.json) takes a 46 mm minimum width from the original synthetic displacement before moving it. Across 1130 mm of travel, 24 equally spaced interior planes leave 25 gaps of 45.2 mm. Any contiguous open obstruction at least 46 mm wide inside the span must contain a plane. With 23 planes, at least one gap is 47.083 mm or wider.
+
+Both grids detected all 101 shifted controls. That sweep alone would suggest the smaller budget suffices. Two additional displacements centered in the smaller grid's central gaps exposed both misses. The 24-plane grid detected both. Direct section intersections confirmed the challenge decisions.
+
+The width assumption matters. At a 6.40 mm opening the archived WEB 400 interior obstruction spans 5.006 mm. Covering an obstruction of that width anywhere in the span requires 225 interior planes under the same rule. At 6.48 mm the width falls to 0.256 mm and the count rises to 4418. The counts use unrounded widths and exact positioning. These retrospective estimates do not establish a minimum feature size for other exports.

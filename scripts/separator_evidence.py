@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/"docs/physical_ai"
-MODULES = """separator_evidence separator_frame separator_sampling separator_slot separator_guide separator_envelope separator_intervals separator_phase separator_probes separator_probe_transfer isolate_jacket_separator bound_workcell_cable_distance
+MODULES = """separator_evidence separator_frame separator_sampling separator_slot separator_guide separator_envelope separator_intervals separator_phase separator_probes separator_probe_transfer separator_probe_budget isolate_jacket_separator bound_workcell_cable_distance
 workcell_stereo workcell_stereo_patch workcell_stereo_grid workcell_jacket_angle
 workcell_jacket_redesign workcell_jacket_witness workcell_jacket_blades workcell_jacket_span
 workcell_jacket_pitch jacket_separator_camera jacket_separator_polygon jacket_separator_fusion
@@ -17,7 +17,8 @@ FILES = """complex-workcell-001.glb jacket-separator-001.glb jacket-separator-00
 workcell-jacket-angle-v1.json workcell-jacket-grid-v1.json workcell-jacket-tolerance-v1.json
 workcell-jacket-redesign-v1.json jacket-separator-position-v1.json jacket-separator-position-32-v1.json
 jacket-separator-polygon-v1.json jacket-separator-fusion-v1.json jacket-separator-occlusion-v1.json
-jacket-separator-transfer-v1.json separator-probes-web-400-v1.json separator-probes-control-v1.json""".split()
+jacket-separator-transfer-v1.json separator-probes-web-400-v1.json separator-probes-control-v1.json
+separator-intervals-control-v1.json separator-phase-web-400-v1.json""".split()
 
 
 def package():

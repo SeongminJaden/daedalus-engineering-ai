@@ -485,3 +485,5 @@ Use the [probe spacing replay](separator-evidence.md#sensitivity-to-probe-spacin
 For a future desktop comparison, use the [eight-plane replay](separator-evidence.md#locating-eight-inspection-planes) as a diagnostic after measuring the complete envelope. Keep the positions selected from each export separate. Record the actual positioning resolution before comparing a snapped plan with physical inspection.
 
 Run the [frozen placement control](separator-evidence.md#transferring-frozen-inspection-positions) separately from any desktop output. A result obtained by choosing inspection locations on the current mesh measures localization. Transfer requires a layout fixed before evaluating the new geometry.
+
+Use the [placement budget control](separator-evidence.md#sizing-a-uniform-grid) to test the minimum-width assumption behind a proposed inspection grid. Keep end gaps in the calculation. A future desktop result needs its own continuous reference before a sampled pass can be interpreted.

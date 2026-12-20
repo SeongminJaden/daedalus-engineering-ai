@@ -16702,3 +16702,9 @@ The [WEB 400 fixed guide](pai-2-compression.md#axial-extent-of-guide-interferenc
 [Both profiles](embodiment.md#upper-endpoint-transfer) passed the 5.98 mm station 01 replay at matched reading and zero phase. Next transfer both frozen vectors to station 02 at the more restrictive 5.94 mm tracking and support endpoint. Keep the original caps.
 
 The [frozen WEB 400 layout](pai-2-compression.md#transfer-of-fixed-inspection-positions) missed 75 of 101 shifted synthetic obstructions. The extracted package reproduced the sweep. Next derive a placement budget from the smallest blocked width and check it against shifted cases without selecting positions on the test geometry. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Station transfer and inspection budget — 2026-12-20 KST
+
+[Both frozen profiles](embodiment.md#station-transfer-at-the-lower-endpoint) passed station 02 at 5.94 mm with matched readings. Next complete the two-station endpoint matrix at 5.98 mm, station 02, zero phase before testing reading errors.
+
+The [24-plane control](pai-2-compression.md#inspection-budget-from-blocked-width) detected both gap-centered challenges that 23 planes missed. The extracted package reproduced the sweep. Next bound the inspection budget under independent position errors and verify a worst-case displacement. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

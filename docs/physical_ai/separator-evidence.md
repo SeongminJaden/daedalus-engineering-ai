@@ -92,3 +92,9 @@ Run `python -m scripts.separator_probes` for the local displacement control. The
 Run `python -m scripts.separator_probe_transfer` to hold the eight positions from each recorded layout fixed while moving the local cable 4 displacement. The 101 centers run from 75 through 1075 mm in 10 mm steps. The original 610 mm center is excluded. The guide opening stays at 6.40 mm.
 
 The package includes the planning records and synthetic source. It reconstructs each shift locally without the returned service mesh. Each row preserves the test digest, continuous obstruction and the decision for each plan.
+
+## Sizing a uniform grid
+
+Run `python -m scripts.separator_probe_budget`. The 610 mm displacement control sets a 46 mm minimum blocked width by rounding down to whole millimetres. The script fixes the positions before evaluating the 101 translated controls and two separate displacements centered in gaps of the smaller grid.
+
+For an interior span of length L, n evenly spaced interior planes leave n + 1 equal gaps including the end gaps. Detecting any open interval of width at least w requires each gap to be strictly smaller than w. The minimum count is floor(L/w). This assumes exact placement and continuous blockage over that width.

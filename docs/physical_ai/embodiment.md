@@ -2317,3 +2317,14 @@ Run `python -m projects.manipulator.embodiment_wall_profile_upper` to reproduce 
 | B | 8.416172 | 0.986327 | 60.015 | 48,157.134 |
 
 Both profiles met the original limits at both sampled endpoints. Each upper replay completed 768 states with no clipping and met dwell. Relative to the lower endpoint, tracking RMS fell by approximately 2.013 µm for both profiles. The lower wall had less tracking and stiffness headroom, while the upper wall had less mass headroom. The interior of the tolerance band, sensor error and transfer across stations remain untested for these profiles.
+
+### Station transfer at the lower endpoint
+
+Run `python -m projects.manipulator.embodiment_wall_profile_station` for the [station 02 comparison](embodiment-wall-profile-station-v1.json). Both profiles retained the original cumulative fractions, 5.94 mm actual and indicated wall, zero encoder phase and nominal support rating of 2,030,000 N·m/rad.
+
+| Profile | Tracking RMS (mm) | Peak displacement (µm) | Peak absolute bending stress (kPa) | Effective margin (N·m/rad) |
+|---|---:|---:|---:|---:|
+| A | 8.395338 | 0.904452 | 58.198 | 316,646.559 |
+| B | 8.395258 | 0.903743 | 58.152 | 318,784.997 |
+
+Each 768-state simulation met the original limits and dwell requirement without torque clipping. Tracking RMS decreased by 22.93 µm relative to station 01 for both profiles. The tighter station 01 tracking margin still governs the two-station comparison. Both stations belong to development. The upper endpoint at station 02 and mismatched readings remain open.
