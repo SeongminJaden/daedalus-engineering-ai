@@ -391,3 +391,5 @@ The [low-reading transfer](embodiment.md#support-transfer-to-a-low-wall-reading)
 [Six station 02 pairs](embodiment.md#six-paired-transfers-at-station-02) retain the transfer tracking advantage of three updates at the higher nominal support rating. Both designs meet the sampled structural allowance in every pair.
 
 The [controller and support selector](embodiment.md#selecting-a-controller-and-support-under-a-stiffness-cap) filters infeasible designs before comparing worst transfer RMS. The reported cap applies to nominal stiffness before loss.
+
+[Matched 6.10 mm transfer](embodiment.md#transfer-to-a-thicker-forearm) retains the three-update tracking advantage at both encoder offsets. Both support ratings were selected on the 5.90 mm plant.

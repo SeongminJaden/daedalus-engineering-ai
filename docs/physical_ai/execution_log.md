@@ -16522,3 +16522,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Design selection](embodiment.md#selecting-a-controller-and-support-under-a-stiffness-cap) returns no feasible design, four updates or three updates as the available rating increases. Next test whether the comparison transfers to a physically different wall by running the matched 6.10 mm plant with three updates at both station 01 offsets and comparing archived four-update controls. Freeze both thin-wall ratings and preserve negative results.
 
 [WEB 400 placement](pai-2-compression.md#axial-placement-of-the-two-blade-control) distinguishes a 4.59 µm witness window from more than 2.4 mm of interfering start positions. Next isolate the smallest axial crop retaining a 2.60 mm failure at the nominal tool center and quantify sensitivity to blade width. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Thicker forearm and centered separator length — 2026-12-20 KST
+
+[Station 01 thicker plant](embodiment.md#transfer-to-a-thicker-forearm) passed the two matched-reading comparisons. Next test the 6.08 and 6.12 mm readings on the 6.10 mm plant at half-bin offset, retaining the two frozen designs. Check whether the lower reading still governs support.
+
+[WEB 400 centered spans](pai-2-compression.md#centered-separator-length-and-blade-width) bracket the transition for 2.60 mm blades between 3.8563 and 3.8565 mm. Next test whether small axial placement errors change the classification at 4 mm length, using a bounded interval around the reference center. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

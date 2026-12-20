@@ -12824,3 +12824,15 @@ Clipping the original meshes to X = 505.51 through 510.51 mm and retaining blade
 Run `python -m scripts.workcell_jacket_placement_band` for the [placement intervals](workcell-jacket-placement-band-v1.json). Slide the 5 mm span along X, allowing a new shared Z shift for blades 1 and 4 at each start. For a range of starts, clearance over the union of spans implies clearance for every placement. Interference over the common intersection implies failure throughout. Bisect other ranges to a start-position resolution of 0.001 mm, leaving possible tangencies unresolved.
 
 The source clears both 2.60 mm blades throughout the search from 495.51 to 515.51 mm. The export interferes for starts from 504.577 through 506.977 mm, rounded inward. Each boundary lies within a bracket narrower than 0.001 mm. Only starts from 505.507882 through 505.512476 mm retain the two full-span witnesses, a window about 4.59 µm wide. Moving the nominal start by 0.10 mm in either direction preserves interference but reduces its magnitude.
+
+### Centered separator length and blade width
+
+Run `python -m scripts.workcell_jacket_crop` for the [length brackets](workcell-jacket-crop-v1.json). Fix the tool center at X = 508.01 mm and allow blades 1 and 4 one shared Z shift. Lengthening a centered span can only remove feasible shifts. Bisect the length from zero to 5 mm, counting tangency as a fit. The table rounds the fitting endpoint down and the interfering endpoint up.
+
+| Blade width (mm) | Export fits at length (mm) | Export interferes at length (mm) |
+|---|---:|---:|
+| 2.59 | 4.2314 | 4.2315 |
+| 2.60 | 3.8563 | 3.8565 |
+| 2.61 | 3.4813 | 3.4815 |
+
+At 2.60 mm width, direct edge interpolation gives limiting widths of 2.600003 and 2.599998 mm at the two stated lengths. Increasing width by 0.01 mm near this point reduces the transition length by about 0.375 mm. The source clears all eight tested widths through 5 mm. These numerical brackets describe the archived triangles at one center. They do not specify manufacturing tolerances or predict the result of optimizing a smaller input.

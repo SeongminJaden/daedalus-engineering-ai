@@ -35,7 +35,7 @@ def partition(limit,start,end,tolerance=.001):
     return result
 
 
-def inspect(path,control):
+def capacity(path,control):
     if sha256(path.read_bytes()).hexdigest()!=control["sha256"]:
         raise ValueError("Changed workcell")
     tracks = {m.metadata["name"]:m for m in trimesh.load_scene(path,process=False).dump()}
@@ -43,9 +43,18 @@ def inspect(path,control):
     def limit(a,b):
         extents = {}
         for i in (1,2,4,5):
-            z = surface_vertices(tracks[f"cable-{i}"],[a/1000,b/1000])[:,2]*1000
+            mesh = tracks[f"cable-{i}"]
+            if a==b:
+                z = trimesh.intersections.mesh_plane(mesh,[1,0,0],[a/1000,0,0])[:,:,2]*1000
+            else:
+                z = surface_vertices(mesh,[a/1000,b/1000])[:,2]*1000
             extents[i] = [float(z.min()),float(z.max())]
         return summarize([dict(gaps=screen(extents,(1,4)))])["translated_max_width_mm"]
+    return limit
+
+
+def inspect(path,control):
+    limit = capacity(path,control)
     if abs(limit(505.51,510.51)-control["translated_max_width_mm"])>1e-9:
         raise ValueError("Reference control changed")
     return dict(sha256=control["sha256"],bands=partition(limit,495.51,515.51),

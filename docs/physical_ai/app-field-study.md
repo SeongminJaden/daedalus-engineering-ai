@@ -425,3 +425,5 @@ The [blade position and span comparison](pai-2-compression.md#blade-positions-an
 For the [two-blade reproduction](pai-2-compression.md#two-blade-reproduction-of-the-full-span-conflict), check blade positions 1 and 4 over X = 505.51 through 510.51 mm on the full desktop export first. A separately optimized crop could produce different extrema. Preserve those results under separate input hashes.
 
 For the [axial placement control](pai-2-compression.md#axial-placement-of-the-two-blade-control), distinguish reproducing any interference from reproducing the full deficit. Use 505.51 mm as the reference start and retain the two 0.10 mm perturbations. Measure the desktop export independently.
+
+For the [centered span experiment](pai-2-compression.md#centered-separator-length-and-blade-width), keep the tool center fixed when changing length. Record the limiting width at each span and report tangency separately from positive clearance. The WEB bracket is specific to the archived mesh.

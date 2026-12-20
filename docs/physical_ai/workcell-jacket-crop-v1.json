@@ -1,0 +1,113 @@
+{
+  "schema": "daedalus.jacket_crop.v1",
+  "source_sha256": "ca67dd5596ff62d9b2be80d7271b5b27b07417a262d9698d3ee332addcbeeff5",
+  "job": 400,
+  "center_mm": 508.01,
+  "scope": "Blades 1 and 4 with shared translation. Tangency counts as a fit. Nested clips of the original meshes at a fixed center, not reoptimized crops.",
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "center_capacity_mm": 2.999997466802597,
+    "full_capacity_mm": 2.999997466802597,
+    "rows": [
+      {
+        "width_mm": 2.56,
+        "status": "fits_through_5_mm"
+      },
+      {
+        "width_mm": 2.57,
+        "status": "fits_through_5_mm"
+      },
+      {
+        "width_mm": 2.58,
+        "status": "fits_through_5_mm"
+      },
+      {
+        "width_mm": 2.59,
+        "status": "fits_through_5_mm"
+      },
+      {
+        "width_mm": 2.6,
+        "status": "fits_through_5_mm"
+      },
+      {
+        "width_mm": 2.61,
+        "status": "fits_through_5_mm"
+      },
+      {
+        "width_mm": 2.62,
+        "status": "fits_through_5_mm"
+      },
+      {
+        "width_mm": 2.65,
+        "status": "fits_through_5_mm"
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "center_capacity_mm": 2.7028347484620525,
+    "full_capacity_mm": 2.5696258544921875,
+    "rows": [
+      {
+        "width_mm": 2.56,
+        "status": "fits_through_5_mm"
+      },
+      {
+        "width_mm": 2.57,
+        "status": "bracketed",
+        "fits_mm": 4.98138427734375,
+        "interferes_mm": 4.9814605712890625,
+        "capacity_at_fit_mm": 2.570001871438201,
+        "capacity_at_interference_mm": 2.5699998369948247
+      },
+      {
+        "width_mm": 2.58,
+        "status": "bracketed",
+        "fits_mm": 4.6063995361328125,
+        "interferes_mm": 4.606475830078125,
+        "capacity_at_fit_mm": 2.5800011606401227,
+        "capacity_at_interference_mm": 2.5799991261967605
+      },
+      {
+        "width_mm": 2.59,
+        "status": "bracketed",
+        "fits_mm": 4.231414794921875,
+        "interferes_mm": 4.2314910888671875,
+        "capacity_at_fit_mm": 2.5900004498420515,
+        "capacity_at_interference_mm": 2.589998415398682
+      },
+      {
+        "width_mm": 2.6,
+        "status": "bracketed",
+        "fits_mm": 3.856353759765625,
+        "interferes_mm": 3.8564300537109375,
+        "capacity_at_fit_mm": 2.6000017734873566,
+        "capacity_at_interference_mm": 2.599999739043973
+      },
+      {
+        "width_mm": 2.61,
+        "status": "bracketed",
+        "fits_mm": 3.4813690185546875,
+        "interferes_mm": 3.4814453125,
+        "capacity_at_fit_mm": 2.6100010626892853,
+        "capacity_at_interference_mm": 2.609999028245902
+      },
+      {
+        "width_mm": 2.62,
+        "status": "bracketed",
+        "fits_mm": 3.10638427734375,
+        "interferes_mm": 3.1064605712890625,
+        "capacity_at_fit_mm": 2.620000351891214,
+        "capacity_at_interference_mm": 2.6199983174478447
+      },
+      {
+        "width_mm": 2.65,
+        "status": "bracketed",
+        "fits_mm": 1.981353759765625,
+        "interferes_mm": 1.9814300537109375,
+        "capacity_at_fit_mm": 2.6500002539403695,
+        "capacity_at_interference_mm": 2.649998219496986
+      }
+    ]
+  }
+}

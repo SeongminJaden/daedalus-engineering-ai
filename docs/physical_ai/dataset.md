@@ -1026,3 +1026,5 @@ The [zero-offset replay](embodiment-fixture-section-adoption-zero-v1.json) adds 
 The [station 02 comparison](embodiment-fixture-section-adoption-high-v1.json) adds two high-reading runs and reuses ten trajectories. Group by controller reading and velocity offset to recover the six schedule pairs. The station 01 sizing data and station 02 transfer data are both development records.
 
 The [design selector](embodiment-fixture-section-design-selector-v1.json) joins 24 existing development trajectories. Changing the stiffness cap generates a decision record without adding episodes. Keep the source digests, failed cases and worst-error witnesses with each design.
+
+The [thicker forearm transfer](embodiment-fixture-section-design-thick-v1.json) adds two three-update trajectories and reuses two four-update controls. Keep physical wall thickness and controller reading as separate fields even when equal. The selector's original 24 rows remain unchanged.

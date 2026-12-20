@@ -2007,3 +2007,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_design_selector -
 | 2,030,000 | 3 | 2,025,877 | 8.410848 |
 
 The three-update choice reduces worst RMS by 0.065005 mm at an additional 19,652 N·m/rad of nominal stiffness. The selector compares two discrete designs on the same 5.90 mm plant. It does not estimate the cost of manufacturing either support. Station 01 informed the sizing and station 02 supplied a development transfer check. Neither station is a held-out evaluation.
+
+### Transfer to a thicker forearm
+
+Run `python -m projects.manipulator.embodiment_fixture_section_design_thick` for the [matched 6.10 mm comparison](embodiment-fixture-section-design-thick-v1.json). Change the simulated forearm wall and the controller reading together from 5.90 to 6.10 mm. Keep the support ratings from the thinner design. Each margin uses its own nominal rating after 10% loss.
+
+| Station 01 velocity offset | Three-update peak (µm) | Stiffness margin, three / four (N·m/rad) | Transfer RMS, three / four (mm) |
+|---|---:|---:|---:|
+| Zero | 0.984871 | 52,636 / 51,229 | 8.413092 / 8.478093 |
+| Half bin | 0.986790 | 46,044 / 45,142 | 8.307107 / 8.372677 |
+
+Both schedules satisfy the support and dwell checks at both offsets. Three updates reduce transfer RMS error by about 0.065 mm at each offset. The four-update comparison uses archived stiffness intervals because the stored peak samples use different supports. Estimated masses agree within each pair. The four-update archive lacks pre-update trajectory hashes. This transfer covers only exact readings on the thicker plant.
