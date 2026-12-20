@@ -178,3 +178,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Feedback replay](embodiment.md#closed-loop-branch-replay) retained 38.41 nm of sampled displacement headroom on one previously scored condition. Evaluate geometric clearance before expanding the posture search. Control for command compensation in subsequent paired comparisons.
 
 [Link-envelope checks](embodiment.md#sampled-link-clearance) found positive separation at each tracked sample. Bound motion between samples and distinguish geometric assumptions for the tool and environment before using clearance as a selection criterion.
+
+[Interval bounds](embodiment.md#interpolated-link-clearance) leave 46.303 mm between nonadjacent link envelopes under linear joint interpolation. Define the tool envelope and intended mounting interface separately before assessing attachment interference.

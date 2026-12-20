@@ -13803,3 +13803,11 @@ The [frame validation](workcell-seam-projection-validation-v1.json) pins the pre
 Of 72 comparisons, 16 failed the depth check. The projected model reproduced the full mesh peak fraction in all 56 valid comparisons. It predicted 44 visible openings and 12 losses of the known 2 µm feature, with no classification disagreements. Subtracting the camera origin before rounding preserved the signal in all 24 corresponding comparisons. The mesh intersections and predictions share a camera grid and geometry lineage. The validation changes frame coordinates and does not address other mesh families.
 
 Run `python -m scripts.seam_projection_validation /path/to/new-dir` with the exported controls.
+
+### Backing depth on a separate fixture
+
+The [jaw fixture study](workcell-seam-jaw-validation-v1.json) replaces the bushing with two synthetic jaws. The generator identifies the two opposing front edges before export and checks vertex and face correspondence after GLB decoding. Four parallel or tapered openings, three axial positions and four camera rolls give 48 comparisons per backing depth. A narrow backing solid extends into the jaws to isolate visibility. This is a rendering control with overlapping solids.
+
+At 20 µm recess, the frozen opening model matched every measured peak, including 28 detections. Moving the backing to 0.5 µm behind the front plane placed it inside the 1 µm foreground gate. All 48 measured changes vanished. The two-edge model still predicted 28 detections, giving 28 false alarms and no misses. The largest coverage error was 41.80 percentage points. Edge separation alone cannot establish visibility when another surface occupies the gap.
+
+Run `python -m scripts.seam_jaw_validation`. The geometry and measurements are local synthetic controls.

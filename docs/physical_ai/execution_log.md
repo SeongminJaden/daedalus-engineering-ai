@@ -17056,3 +17056,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Tracked link envelopes](embodiment.md#sampled-link-clearance) separated at 768 states. Next bound nonadjacent envelope clearance between samples for an explicit interpolation model. Preserve the pose digest, include the final state if available and distinguish interpolated motion from true dynamics. Do not infer solid attachment or environment clearance.
 
 [Frame validation](pai-2-compression.md#validation-on-new-rigid-frames) matched 56 valid peaks and excluded 16 invalid views. Next vary geometry lineage with a separately generated synthetic fixture and test the frozen opening model against independent mesh intersections. Document where known edge correspondence is required. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Interpolated clearance and separate jaw fixture — 2026-12-21 KST
+
+[Interval analysis](embodiment.md#interpolated-link-clearance) preserved the original state digest and covered the final endpoint. Next build a parametric synthetic attachment envelope centered on the registered tool-local payload point. Evaluate clearance against non-mounting links, explicitly document the assumed mount and preserve contact or exclusion cases. Keep assumed geometry separate from hardware and inertial claims.
+
+[Jaw validation](pai-2-compression.md#backing-depth-on-a-separate-fixture) exposed 28 false alarms with shallow backing. Next extend the local predictor with a finite backing footprint and depth check. Test partial coverage and a separate depth sweep while retaining the original failure archive. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

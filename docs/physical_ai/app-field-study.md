@@ -663,3 +663,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Projected opening coverage](pai-2-compression.md#projected-opening-coverage) reproduces 40 lost local signals across 192 depth-valid observations.
 
 [New rigid frames](pai-2-compression.md#validation-on-new-rigid-frames) test the frozen opening model against local mesh intersections with 16 depth exclusions.
+
+[Jaw backing depth](pai-2-compression.md#backing-depth-on-a-separate-fixture) exposes 28 local prediction errors when a third surface occupies the depth gate.

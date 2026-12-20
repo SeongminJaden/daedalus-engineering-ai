@@ -1,0 +1,1287 @@
+{
+  "camera_sha256": "1d2bf1ed248679a633ff96ad1c2893ea82a155c822f6d16a927a53393eb10e27",
+  "cases": [
+    {
+      "backing_depth_um": 20.0,
+      "false_alarms": 0,
+      "files": {
+        "[0.5, 3.5]": "3a241e1fd6f2843d180343c60182858fcd2ab3799c6796fbc61df46902fd72c1",
+        "[1.0, 1.0]": "92e6e01ce88a58324a33640f191f1c04acc4d4b54b20f5d4580f63b80eabbc8e",
+        "[2.0, 2.0]": "b693ff6907889861486d2fe35b0aceee5df0b3e2307d729ad2ae84b317931562",
+        "[3.5, 0.5]": "c956cfccf944f680fb40ad0ae7ac496f2b9d900d739c3786d8a85263ac0ed8c1",
+        "reference": "36576e2ccd3eac119a891146022fb11705723557549ed2d47fecfde980960889"
+      },
+      "largest_error": 0.0,
+      "misses": 0,
+      "results": [
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.12890625,
+          "predicted": 0.12890625,
+          "roll_deg": 9,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.15625,
+          "predicted": 0.15625,
+          "roll_deg": 37,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.13671875,
+          "predicted": 0.13671875,
+          "roll_deg": 68,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.13671875,
+          "predicted": 0.13671875,
+          "roll_deg": 112,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.12890625,
+          "predicted": 0.12890625,
+          "roll_deg": 9,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.15625,
+          "predicted": 0.15625,
+          "roll_deg": 37,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.13671875,
+          "predicted": 0.13671875,
+          "roll_deg": 68,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.13671875,
+          "predicted": 0.13671875,
+          "roll_deg": 112,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.12890625,
+          "predicted": 0.12890625,
+          "roll_deg": 9,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.15625,
+          "predicted": 0.15625,
+          "roll_deg": 37,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.13671875,
+          "predicted": 0.13671875,
+          "roll_deg": 68,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.13671875,
+          "predicted": 0.13671875,
+          "roll_deg": 112,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.25390625,
+          "predicted": 0.25390625,
+          "roll_deg": 9,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.30859375,
+          "predicted": 0.30859375,
+          "roll_deg": 37,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 68,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 112,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.25390625,
+          "predicted": 0.25390625,
+          "roll_deg": 9,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.30859375,
+          "predicted": 0.30859375,
+          "roll_deg": 37,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 68,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 112,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.25390625,
+          "predicted": 0.25390625,
+          "roll_deg": 9,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.30859375,
+          "predicted": 0.30859375,
+          "roll_deg": 37,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 68,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 112,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.16015625,
+          "predicted": 0.16015625,
+          "roll_deg": 9,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.203125,
+          "predicted": 0.203125,
+          "roll_deg": 37,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.17578125,
+          "predicted": 0.17578125,
+          "roll_deg": 68,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.17578125,
+          "predicted": 0.17578125,
+          "roll_deg": 112,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.25390625,
+          "predicted": 0.25390625,
+          "roll_deg": 9,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.30859375,
+          "predicted": 0.30859375,
+          "roll_deg": 37,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 68,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 112,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.3515625,
+          "predicted": 0.3515625,
+          "roll_deg": 9,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.41796875,
+          "predicted": 0.41796875,
+          "roll_deg": 37,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.375,
+          "predicted": 0.375,
+          "roll_deg": 68,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.375,
+          "predicted": 0.375,
+          "roll_deg": 112,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.3515625,
+          "predicted": 0.3515625,
+          "roll_deg": 9,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.41796875,
+          "predicted": 0.41796875,
+          "roll_deg": 37,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.375,
+          "predicted": 0.375,
+          "roll_deg": 68,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.375,
+          "predicted": 0.375,
+          "roll_deg": 112,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.25390625,
+          "predicted": 0.25390625,
+          "roll_deg": 9,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.30859375,
+          "predicted": 0.30859375,
+          "roll_deg": 37,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 68,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.2734375,
+          "predicted": 0.2734375,
+          "roll_deg": 112,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.16015625,
+          "predicted": 0.16015625,
+          "roll_deg": 9,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.203125,
+          "predicted": 0.203125,
+          "roll_deg": 37,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.17578125,
+          "predicted": 0.17578125,
+          "roll_deg": 68,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.17578125,
+          "predicted": 0.17578125,
+          "roll_deg": 112,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "backing_depth_um": 0.5,
+      "false_alarms": 28,
+      "files": {
+        "[0.5, 3.5]": "85ccd29c42c82b08ba6a327244f3354c52093b7e45d3f2396cad88a2fa580797",
+        "[1.0, 1.0]": "8c36f4262219e3e0c6ee7719b389d616274fca80dce95650651212c3e71e3bb2",
+        "[2.0, 2.0]": "3fe2da5e87cd7bcd938e64e773f39a5d09b04aab50e49b01ed3a9f48eafcc382",
+        "[3.5, 0.5]": "fded90a09872bb76ff016f0972f6afc14bd98e4ce969d4509647426264ab0274",
+        "reference": "3ab268d9a5ce37f11bab77676f5fc8356a41ace4ee2f2461a04ba79cee90b920"
+      },
+      "largest_error": 0.41796875,
+      "misses": 0,
+      "results": [
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.12890625,
+          "roll_deg": 9,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.15625,
+          "roll_deg": 37,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.13671875,
+          "roll_deg": 68,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.13671875,
+          "roll_deg": 112,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.12890625,
+          "roll_deg": 9,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.15625,
+          "roll_deg": 37,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.13671875,
+          "roll_deg": 68,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.13671875,
+          "roll_deg": 112,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.12890625,
+          "roll_deg": 9,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.15625,
+          "roll_deg": 37,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.13671875,
+          "roll_deg": 68,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.13671875,
+          "roll_deg": 112,
+          "widths_um": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.25390625,
+          "roll_deg": 9,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.30859375,
+          "roll_deg": 37,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.2734375,
+          "roll_deg": 68,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.2734375,
+          "roll_deg": 112,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.25390625,
+          "roll_deg": 9,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.30859375,
+          "roll_deg": 37,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.2734375,
+          "roll_deg": 68,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.2734375,
+          "roll_deg": 112,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.25390625,
+          "roll_deg": 9,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.30859375,
+          "roll_deg": 37,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.2734375,
+          "roll_deg": 68,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.2734375,
+          "roll_deg": 112,
+          "widths_um": [
+            2.0,
+            2.0
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.16015625,
+          "roll_deg": 9,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.203125,
+          "roll_deg": 37,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.17578125,
+          "roll_deg": 68,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.17578125,
+          "roll_deg": 112,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.25390625,
+          "roll_deg": 9,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.30859375,
+          "roll_deg": 37,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.2734375,
+          "roll_deg": 68,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.2734375,
+          "roll_deg": 112,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.3515625,
+          "roll_deg": 9,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.41796875,
+          "roll_deg": 37,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.375,
+          "roll_deg": 68,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.375,
+          "roll_deg": 112,
+          "widths_um": [
+            0.5,
+            3.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.3515625,
+          "roll_deg": 9,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.41796875,
+          "roll_deg": 37,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.375,
+          "roll_deg": 68,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            -0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.375,
+          "roll_deg": 112,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.25390625,
+          "roll_deg": 9,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.30859375,
+          "roll_deg": 37,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.2734375,
+          "roll_deg": 68,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0
+          ],
+          "observed": 0.0,
+          "predicted": 0.2734375,
+          "roll_deg": 112,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.16015625,
+          "roll_deg": 9,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.203125,
+          "roll_deg": 37,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.17578125,
+          "roll_deg": 68,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        },
+        {
+          "center_xz_m": [
+            3.7e-07,
+            0.003
+          ],
+          "observed": 0.0,
+          "predicted": 0.17578125,
+          "roll_deg": 112,
+          "widths_um": [
+            3.5,
+            0.5
+          ]
+        }
+      ]
+    }
+  ],
+  "model_sha256": "ee61a3d3d8bcf55c5742e931f01d63de3e051cd6f9e93b3cfb249067b9594792",
+  "prior_sha256": "be48e9909b651b58912fa3c2ad8ab65648850798d8be4478b5d3e6836f7f7818",
+  "schema": "daedalus.seam_jaw_validation.v1",
+  "threshold": 0.25
+}

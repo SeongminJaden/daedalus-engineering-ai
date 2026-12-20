@@ -166,6 +166,8 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
         if (i+1)%2==0 and i<transfer:
             tracking.append(float(np.linalg.norm(ref.forward_kinematics(plant,q).tool_position()-
                                                  ref.forward_kinematics(model,spline((i+1)*dt)).tool_position())))
+    if command_input is not None and command_input.get("observe_final_pose") is not None:
+        command_input["observe_final_pose"](sum(r["plant_steps"] for r in trace), q.tolist())
     run=dict(status=status,control_trace=trace)
     score=ref.score_with_hold(plant,task,dict(waypoints=feed["command_ik"]),run,**({"transfer_s":duration} if duration!=2 else {}))
     extra={} if prefix_updates is None else dict(first_violation=violation,observations=score["transfer_samples"],

@@ -121,8 +121,9 @@
 <h3>Does the alternative posture survive feedback tracking?</h3>
 <p>In one exploratory replay, branch 1 → 4 met the tracking, torque, dwell and support criteria with the original support. Peak deformation increased from 0.876 µm under prescribed motion to 0.962 µm under feedback. The original trial also used a different command correction. Hardware performance remains unverified.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#closed-loop-branch-replay">Read the closed-loop comparison</a></p>
-<p>Ten nonadjacent link pairs remained separated across 768 simulated states. The smallest sampled separation bound was 46.38 mm. The rectangular link envelopes exclude attachment geometry, obstacles and motion between samples.</p>
+<p>Ten nonadjacent link pairs remained separated across 768 simulated states. The smallest sampled separation bound was 46.38 mm. Linear joint interpolation through the final pose gave a 46.30 mm lower bound across the intervals. This model excludes actual intra-step dynamics, solid attachments and obstacles.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#sampled-link-clearance">Review the clearance assumptions</a></p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#interpolated-link-clearance">Inspect the interval bounds</a></p>
 <p>In the preliminary command screen, the largest sampled shoulder torque was 4.5423 N·m at station 02 with a 0.55 kg load. The command used a 0.50 kg model. The 10 N·m limit applies to shoulder output.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-commands-v1.json">Compensated commands and sampled load checks</a></p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-qualification-v1.json">Joint trajectories and kinematic limits</a></p>

@@ -1206,3 +1206,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Branch feedback](embodiment.md#closed-loop-branch-replay) is one exploratory episode with 384 controller updates and 768 plant samples. Its command digest and branch distinguish it from the compensated transfer trial. Preserve both outcomes under the same task lineage.
 
 [Sampled clearance](embodiment.md#sampled-link-clearance) reuses the branch feedback episode. The archive pins the joint history digest and records a worst-case pose and separating axis per nonadjacent pair. Solid attachment and environment labels remain unassessed.
+
+[Interpolated clearance](embodiment.md#interpolated-link-clearance) records separate hashes for the 768 substep starts and the 769 poses including the terminal state. The interval bounds belong to the existing tracked replay.

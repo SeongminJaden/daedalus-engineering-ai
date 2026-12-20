@@ -3068,3 +3068,11 @@ The [clearance replay](embodiment-riser-branch-clearance-v1.json) reproduced the
 The point payload center was 40 mm from the flange envelope. A point has no physical extent, so this distance cannot establish attachment clearance. No obstacle solids were registered. The check excludes adjacent articulations, detailed joint hardware, cables, motion between samples and the final post-step pose. Samples cover 0 to 3.99479 s.
 
 Run `python -m projects.manipulator.embodiment_riser_branch_clearance` to replay the controller and reconstruct the separating axes.
+
+### Interpolated link clearance
+
+The [interval analysis](embodiment-riser-interpolated-clearance-v1.json) preserves the original 768-pose digest and adds the final simulated pose at 4 s. We interpolate joint coordinates linearly between successive poses. For each nonadjacent pair, we subtract a bound on relative motion to the nearer endpoint from the smaller guarded separation at the two endpoints.
+
+All 7,680 pair-interval bounds were positive. The base column and wrist pitch body governed between 0.10417 and 0.10938 s. Subtracting a 0.07434 mm motion allowance left a 46.303 mm lower bound. The calculation covers the specified interpolation of rigid link boxes. Actual motion inside an integration step, adjacent joints, solid attachments and obstacles remain unassessed.
+
+Run `python -m projects.manipulator.embodiment_riser_interpolated_clearance` to reproduce the bounds.
