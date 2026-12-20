@@ -341,3 +341,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 [Fixed weights](embodiment.md#fixed-hold-weights-across-stations) give four dwell passes with either 75% or 100% early weight. Use the lower maximum terminal error of the early-only rule to select the next structural replay.
 
 [Cross-station support sizing](embodiment.md#support-stiffness-across-development-trajectories) raises the sampled stiffness requirement by 19.0%. The largest displacement coincides with the first payload update at all four development conditions.
+
+[Four-update adoption](embodiment.md#gradual-adoption-of-the-payload-estimate) reduces the required support stiffness by 3.05% at station 01 with half-bin offset. Transfer RMS increases by 0.199 mm and the reference support still exceeds the displacement budget.

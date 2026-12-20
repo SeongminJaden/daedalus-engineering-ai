@@ -1,0 +1,440 @@
+{
+  "schema": "daedalus.jacket_dropout.v1",
+  "source_sha256": "14f79d115629342f346e8d8cd9372b4eaeedd7dfe2bee000af2d31f300f18caa",
+  "fixture_sha256": "8ae5530ec49954f8f77771ffb85401fe6c47c22d4a920f6c47e6633cec07e5dc",
+  "cases": [
+    {
+      "condition": "clean",
+      "allow_hidden_mark": false,
+      "scores": [
+        {
+          "width": 3,
+          "views": 12,
+          "contains_mark": 6,
+          "correct": 12,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "contains_mark": 6,
+          "correct": 10,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "contains_mark": 6,
+          "correct": 8,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "contains_mark": 4,
+          "correct": 4,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "contains_mark": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    },
+    {
+      "condition": "clean",
+      "allow_hidden_mark": true,
+      "scores": [
+        {
+          "width": 3,
+          "views": 12,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 6
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 4
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 2
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "contains_mark": 4,
+          "correct": 4,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "contains_mark": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    },
+    {
+      "condition": "unknown",
+      "allow_hidden_mark": false,
+      "scores": [
+        {
+          "width": 3,
+          "views": 12,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 6
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 4
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 2
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "contains_mark": 4,
+          "correct": 4,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "contains_mark": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    },
+    {
+      "condition": "unknown",
+      "allow_hidden_mark": true,
+      "scores": [
+        {
+          "width": 3,
+          "views": 12,
+          "contains_mark": 6,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 12
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "contains_mark": 6,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 10
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "contains_mark": 6,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 8
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "contains_mark": 6,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 6
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "contains_mark": 4,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 4
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "contains_mark": 2,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 2
+        }
+      ]
+    },
+    {
+      "condition": "as_A",
+      "allow_hidden_mark": false,
+      "scores": [
+        {
+          "width": 3,
+          "views": 12,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 6,
+          "abstain": 0
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "contains_mark": 6,
+          "correct": 4,
+          "wrong": 4,
+          "abstain": 2
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "contains_mark": 6,
+          "correct": 2,
+          "wrong": 2,
+          "abstain": 4
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "contains_mark": 6,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 6
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "contains_mark": 4,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 4
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "contains_mark": 2,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 2
+        }
+      ]
+    },
+    {
+      "condition": "as_A",
+      "allow_hidden_mark": true,
+      "scores": [
+        {
+          "width": 3,
+          "views": 12,
+          "contains_mark": 6,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 12
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "contains_mark": 6,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 10
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "contains_mark": 6,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 8
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "contains_mark": 6,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 6
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "contains_mark": 4,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 4
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "contains_mark": 2,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 2
+        }
+      ]
+    },
+    {
+      "condition": "as_B",
+      "allow_hidden_mark": false,
+      "scores": [
+        {
+          "width": 3,
+          "views": 12,
+          "contains_mark": 6,
+          "correct": 8,
+          "wrong": 0,
+          "abstain": 4
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 4
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "contains_mark": 6,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 6
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "contains_mark": 6,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 6
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "contains_mark": 4,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 4
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "contains_mark": 2,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 2
+        }
+      ]
+    },
+    {
+      "condition": "as_B",
+      "allow_hidden_mark": true,
+      "scores": [
+        {
+          "width": 3,
+          "views": 12,
+          "contains_mark": 6,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 12
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "contains_mark": 6,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 8
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 2
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "contains_mark": 6,
+          "correct": 6,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "contains_mark": 4,
+          "correct": 4,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "contains_mark": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Synthetic strand 2. Fixed clean lookup. Equal contiguous starts and both directions. Unknown retains its slot. The conservative rule also admits a hidden mark at any expected mark position. All other slots are read exactly."
+}

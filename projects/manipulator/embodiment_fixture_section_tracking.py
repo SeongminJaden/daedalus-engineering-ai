@@ -20,13 +20,22 @@ def terms(arm,q,v,mass,com):
             ref.inverse_dynamics(arm,q,v,np.zeros(arm.dof),ref.DENSITY)+gravity+bias)
 
 
-def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None, retain_early_mass=False, velocity_phase=0., three_quarter_early=False):
+def ramp_mass(prior_mass, target_mass, tick, duration):
+    """Adopt the first estimate over completed fractions of the scheduled controller updates."""
+    if tick == duration:
+        return target_mass
+    return prior_mass + (target_mass-prior_mass)*tick/duration
+
+
+def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None, retain_early_mass=False, velocity_phase=0., three_quarter_early=False, early_ramp_updates=1):
     if hold_mass_override_kg is not None and not (np.isfinite(hold_mass_override_kg) and hold_mass_override_kg>=0):
         raise ValueError("Invalid hold mass override")
     if three_quarter_early and (retain_early_mass or hold_mass_override_kg is not None):
         raise ValueError("Incompatible hold rules")
     if velocity_phase not in (0.,.5):
         raise ValueError('Unsupported velocity origin')
+    if type(early_ramp_updates) is not int or not 1 <= early_ramp_updates <= 96:
+        raise ValueError("Early ramp must span 1 to 96 updates")
     role=CELL[1]
     spec=ref.load_spec((ref.ROOT/"embodiment-task-family-v1.json").read_bytes())
     model,task,design=ref.inputs(role,task_id)
@@ -71,8 +80,11 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
     for i in range(steps if prefix_updates is None else prefix_updates):
         if i==INTERVALS+1:
             first=(estimate_delayed if velocity_phase==0. else fit_shifted)(estimator_model,early)
-            if first["mass_kg"] is not None:
-                nominal_mass=first["mass_kg"]
+        ramp_tick=i-INTERVALS
+        if 1 <= ramp_tick <= early_ramp_updates and first["mass_kg"] is not None:
+            target_mass=first["mass_kg"]
+            prior_mass=ctrl["nominal_payload_kg"]
+            nominal_mass=ramp_mass(prior_mass,target_mass,ramp_tick,early_ramp_updates)
         if i==transfer:
             second=(dict(status="retained_early",mass_kg=first["mass_kg"]) if retain_early_mass
                     else blend(first,hold_fit(estimator_model,list(window),velocity_phase=velocity_phase)))

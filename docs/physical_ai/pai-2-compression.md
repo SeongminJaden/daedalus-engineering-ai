@@ -12526,3 +12526,16 @@ The [landmark sweep](workcell-jacket-landmark-v1.json) replaces one of eight jac
 Marking index 2 changes `A B A A A A B A` to `A B C A A A B A`. All twelve three-strand views resolve, including crops that exclude the mark. Only four of fourteen two-strand views resolve uniquely. A classifier that guesses the more frequent label in each ambiguous group can correctly classify at most ten of those fourteen views.
 
 Rebuild the [local GLB pair](jacket-landmark-controls.zip) with `python -m scripts.workcell_jacket_landmark --package controls.zip` using a new output path. The two fixtures have identical geometry and differ only in the vertex colors on strand 2. Each reproduces the assigned codes at 936 first hits. These synthetic controls test the lookup under exact codes. Whether a new color survives optimization remains untested.
+
+### When a jacket landmark disappears
+
+Run `python -m scripts.workcell_jacket_dropout` for the [frozen lookup replay](workcell-jacket-dropout-v1.json). Extract the clean sequence `A B C A A A B A` from the [synthetic control](jacket-landmark-controls.zip). Enumerate six starts in both directions for three visible jackets. Keep the lookup fixed while changing the reading of C. An unknown retains its spatial slot and can match any color. The conservative rule also allows a hidden C wherever the clean template expects one. Both rules abstain when the matching templates disagree on labels or no template matches.
+
+| Reading of C | Exact lookup, correct / wrong / abstain | Conservative lookup, correct / wrong / abstain |
+|---|---:|---:|
+| C | 12 / 0 / 0 | 6 / 0 / 6 |
+| Unknown | 6 / 0 / 6 | 0 / 0 / 12 |
+| A | 6 / 6 / 0 | 0 / 0 / 12 |
+| B | 8 / 0 / 4 | 0 / 0 / 12 |
+
+For example, misreading the first three strands as `A B A` makes them indistinguishable from strands 5 through 7, which have the opposite alternating classes. The conservative rule avoids every wrong decision in these trials but can leave the entire bundle unresolved. These are controlled code substitutions after first-hit sampling. They do not measure the frequency of errors in an optimizer or camera.

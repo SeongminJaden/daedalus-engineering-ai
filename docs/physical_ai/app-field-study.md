@@ -375,3 +375,5 @@ The [jacket crop controls](pai-2-compression.md#cable-identity-without-absolute-
 ### Jacket landmark control
 
 The [local control pair](jacket-landmark-controls.zip) contains an unmarked bundle and a bundle with a distinct third jacket color at index 2. Verify GLB digests against the [placement sweep](workcell-jacket-landmark-v1.json). For each candidate, check 39 longitudinal positions at 5 mm intervals and three transverse offsets per strand. Reject unresolved or mixed colors before computing the [crop score](pai-2-compression.md#one-distinct-jacket-under-partial-visibility). Report whether all twelve three-strand views retain unique classification. The pair has only been tested locally.
+
+Run `python -m scripts.workcell_jacket_dropout` to reproduce the [offline landmark failure controls](pai-2-compression.md#when-a-jacket-landmark-disappears). Score incorrect labels and abstentions separately. The unknown-code test assumes the strand remains localized. Reject a missing strand position before applying that test.

@@ -16372,3 +16372,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Support sizing](embodiment.md#support-stiffness-across-development-trajectories) requires 1,833,355 N·m/rad rounded upward across the four early-only replays. All peaks occur at tick 98. Next isolate the first estimator update at station 01, half-bin origin. Compare immediate adoption with a short causal ramp using identical pre-update histories, checking peak displacement, torque clipping, joint travel and dwell.
 
 [Single marked strand](pai-2-compression.md#one-distinct-jacket-under-partial-visibility) resolves every width-three crop at index 2 or 5. The offline GLB pair matches geometry and resolves 936 rays per fixture. Next test a missing or misread landmark with the calibrated lookup frozen and separate abstentions from incorrect classifications. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Payload transition and landmark loss — 2026-12-20 KST
+
+[Gradual adoption](embodiment.md#gradual-adoption-of-the-payload-estimate) shifts peak displacement to the last ramp update. Next separate the stiffness requirement before the first fit, during the ramp, during the remaining transfer and during hold. Determine whether changing adoption alone could meet the budget given the fixed pre-update history.
+
+[Frozen jacket lookup](pai-2-compression.md#when-a-jacket-landmark-disappears) mislabels six of twelve width-three views when C becomes A. The conservative rule abstains on all twelve. Next test two independently distinguishable strands under a single lost code and quantify the coverage cost of requiring unambiguous decisions. Offline fixture only. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

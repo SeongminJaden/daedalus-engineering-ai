@@ -1709,3 +1709,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_early_structure` 
 | 02 | 0.5 | 1.292 µm | 1,546,623 N·m/rad |
 
 All four rigid trajectories meet dwell. All four exceed the illustrative displacement budget at the reference stiffness. The common requirement is 19.0% above the previous row 02 estimate. Each peak occurs at tick 98 (0.5104 s), coincident with the first payload update. That coincidence motivates an intervention test. The calculation estimates equivalent-static deformation along rigid trajectories without feeding it back into the controller.
+
+### Gradual adoption of the payload estimate
+
+Run `python -m projects.manipulator.embodiment_fixture_section_ramp` for the [paired intervention](embodiment-fixture-section-ramp-v1.json) at station 01 with the half-bin velocity origin. Both runs share the first 98 plant samples and the 550.492 g estimate. The ramp applies 25%, 50%, 75% and 100% of the change from the prior at controller updates 49 through 52.
+
+| Quantity | Immediate | Four updates |
+|---|---:|---:|
+| Peak displacement at reference support | 1.418 µm | 1.396 µm |
+| Time of peak | 0.5104 s | 0.5417 s |
+| Minimum stiffness for 1 µm, rounded up | 1,833,355 N·m/rad | 1,777,410 N·m/rad |
+| Transfer position RMS | 8.176 mm | 8.375 mm |
+
+The ramp lowers the required support stiffness by 3.05% while increasing transfer error. Both rigid simulations confirm dwell at 2.25 s through 4 s and finish with 196.71 µm position error. Neither encounters sampled joint travel violations or torque clipping. The reference support exceeds the displacement budget under both schedules. These equivalent-static estimates cover one development condition and exclude compliance feedback.
