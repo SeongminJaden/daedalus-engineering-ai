@@ -381,3 +381,5 @@ Run `python -m scripts.workcell_jacket_dropout` to reproduce the [offline landma
 The [two-landmark control](jacket-pair.glb) changes only the vertex colors of the straight bundle. The [placement archive](workcell-jacket-pair-v1.json) records its digest and 936 local first hits. Verify the four distinct uniform codes before testing the [single-error lookup](pai-2-compression.md#two-landmarks-with-one-lost-code). If two landmarks merge, preserve that outcome separately from simulated single errors.
 
 For the [landmark confusion control](pai-2-compression.md#confusing-one-landmark-with-the-other), retain the original lookup before adding C-to-D and D-to-C readings. Distinguish unseen observations from ambiguous matches and wrong labels. A full-width crop can still be ambiguous with symmetric landmark placement.
+
+Run `python -m scripts.workcell_jacket_deletion` for the [missing detection control](pai-2-compression.md#one-missing-strand-without-a-known-slot). The script checks the fixture hash and pitch, scans the intact GLB and removes one detection per crop in memory. Record the remaining class vector in image order. The 13.5 mm cutoff assumes metric spacing.

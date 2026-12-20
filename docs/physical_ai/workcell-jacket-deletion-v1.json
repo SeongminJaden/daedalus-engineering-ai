@@ -1,0 +1,152 @@
+{
+  "schema": "daedalus.jacket_deletion.v1",
+  "source_sha256": "e1599034458705aa16eb60b76ef4151cb7412f3f428f2d0f967f11124e52ada5",
+  "fixture_sha256": "de047b449c93cddd7497a13e0ffc7a03cfc7bdf99227f32c3e019d97a826f98f",
+  "layout": "ACDAAABA",
+  "centers_mm": [
+    103.00000011920929,
+    94.00000050663948,
+    85.00000089406967,
+    76.00000128149986,
+    67.00000166893005,
+    58.000000193715096,
+    49.00000058114529,
+    40.00000096857548
+  ],
+  "scores": [
+    {
+      "nominal_width": 2,
+      "visible": 1,
+      "all_views": {
+        "views": 28,
+        "order_only": 12,
+        "with_pitch": 12
+      },
+      "interior": {
+        "views": 0,
+        "order_only": 0,
+        "with_pitch": 0
+      },
+      "boundary": {
+        "views": 28,
+        "order_only": 12,
+        "with_pitch": 12
+      }
+    },
+    {
+      "nominal_width": 3,
+      "visible": 2,
+      "all_views": {
+        "views": 36,
+        "order_only": 4,
+        "with_pitch": 28
+      },
+      "interior": {
+        "views": 12,
+        "order_only": 0,
+        "with_pitch": 12
+      },
+      "boundary": {
+        "views": 24,
+        "order_only": 4,
+        "with_pitch": 16
+      }
+    },
+    {
+      "nominal_width": 4,
+      "visible": 3,
+      "all_views": {
+        "views": 40,
+        "order_only": 4,
+        "with_pitch": 40
+      },
+      "interior": {
+        "views": 20,
+        "order_only": 2,
+        "with_pitch": 20
+      },
+      "boundary": {
+        "views": 20,
+        "order_only": 2,
+        "with_pitch": 20
+      }
+    },
+    {
+      "nominal_width": 5,
+      "visible": 4,
+      "all_views": {
+        "views": 40,
+        "order_only": 14,
+        "with_pitch": 40
+      },
+      "interior": {
+        "views": 24,
+        "order_only": 6,
+        "with_pitch": 24
+      },
+      "boundary": {
+        "views": 16,
+        "order_only": 8,
+        "with_pitch": 16
+      }
+    },
+    {
+      "nominal_width": 6,
+      "visible": 5,
+      "all_views": {
+        "views": 36,
+        "order_only": 18,
+        "with_pitch": 36
+      },
+      "interior": {
+        "views": 24,
+        "order_only": 8,
+        "with_pitch": 24
+      },
+      "boundary": {
+        "views": 12,
+        "order_only": 10,
+        "with_pitch": 12
+      }
+    },
+    {
+      "nominal_width": 7,
+      "visible": 6,
+      "all_views": {
+        "views": 28,
+        "order_only": 16,
+        "with_pitch": 28
+      },
+      "interior": {
+        "views": 20,
+        "order_only": 8,
+        "with_pitch": 20
+      },
+      "boundary": {
+        "views": 8,
+        "order_only": 8,
+        "with_pitch": 8
+      }
+    },
+    {
+      "nominal_width": 8,
+      "visible": 7,
+      "all_views": {
+        "views": 16,
+        "order_only": 10,
+        "with_pitch": 16
+      },
+      "interior": {
+        "views": 12,
+        "order_only": 6,
+        "with_pitch": 12
+      },
+      "boundary": {
+        "views": 4,
+        "order_only": 4,
+        "with_pitch": 4
+      }
+    }
+  ],
+  "scope": "One omitted detection per crop, no retained slot. All other colors exact. Both directions. Accept only unanimous visible label vectors. The classifier sees order alone or order and gaps split at 13.5 mm, without absolute position."
+}

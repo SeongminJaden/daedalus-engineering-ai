@@ -1747,3 +1747,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_support_tolerance
 | 10% | 1.8 MN·m/rad | 3/5 |
 
 Both immediate station 01 updates miss the limit at 10%. The ramp retains 22,590 N·m/rad of stiffness margin in the half-bin case. The common loss limit is approximately 8.3323%. Dividing the governing 1,833,354.1224 N·m/rad by 0.90 and rounding up gives a nominal requirement of 2,037,061 N·m/rad. The next lower integer fails. These shortfalls are illustrative sensitivities. The calculation uses frozen sampled loads and contains no production measurements or flexible feedback.
+
+### Uniform payload ramp across stations
+
+Run `python -m projects.manipulator.embodiment_fixture_section_ramp_matrix` for the [four paired cases](embodiment-fixture-section-ramp-matrix-v1.json). Apply the same four-update ramp at both stations and velocity origins. Three new trajectories supplement the archived station 01 half-bin run. Both schedules share the first 98 plant samples and the same payload fit within each pair.
+
+| Station | Velocity origin in bins | Immediate stiffness required | Ramp stiffness required | Transfer RMS, immediate → ramp |
+|---|---:|---:|---:|---:|
+| 01 | 0 | 1,825,554 | 1,771,278 | 8.282 → 8.479 mm |
+| 01 | 0.5 | 1,833,355 | 1,777,410 | 8.176 → 8.375 mm |
+| 02 | 0 | 1,540,432 | 1,497,309 | 8.262 → 8.459 mm |
+| 02 | 0.5 | 1,546,623 | 1,502,194 | 8.159 → 8.357 mm |
+
+Required stiffnesses are in N·m/rad rounded up. At 1.8 MN·m/rad, corresponding to a 10% shortfall from 2 MN·m/rad, the ramp meets the 1 µm displacement allowance in four cases and immediate adoption in two. The smallest ramp margin is 22,590 N·m/rad. Transfer RMS increases in every pair. Dwell confirmation times are unchanged. Neither schedule incurs sampled joint travel violations or torque clipping. This comparison uses one-way structural estimates on development trajectories.

@@ -12561,3 +12561,16 @@ Run `python -m scripts.workcell_jacket_confusion` for the [classification replay
 At width four, reading D as C leads to two wrong decisions in ten views. For example, `D A A A` becomes `C A A A`. The original lookup associates this reading with `C D A A` after a D-to-A substitution. The two crops start on opposite classes.
 
 Adding both substitutions to calibration restores all eight width-five decisions on the selected layout. At width four the expanded lookup abstains on four of ten views when D becomes C. Six of 28 placements reach full coverage at width five. The four mirror-symmetric placements remain ambiguous even at full width when the two marks collapse to one code. This is an offline error model with at most one changed strand.
+
+### One missing strand without a known slot
+
+Run `python -m scripts.workcell_jacket_deletion` for the [deletion experiment](workcell-jacket-deletion-v1.json). The [local bundle](jacket-pair.glb) has eight strands at 9 mm pitch. After first-hit sampling, remove one detection from each contiguous crop and discard its slot. Both directions are equally represented. A lookup accepts a view only when all compatible crops assign the same original class to every visible strand.
+
+| Original width | Visible strands | Order alone | Order and relative pitch |
+|---|---:|---:|---:|
+| 3 | 2 | 4/36 | 28/36 |
+| 4 | 3 | 4/40 | 40/40 |
+| 5 | 4 | 14/40 | 40/40 |
+| 8 | 7 | 10/16 | 16/16 |
+
+Dropping either of two adjacent A strands can leave the same color sequence with different labels. A gap above or equal to 13.5 mm identifies the skipped interior position. An omitted endpoint leaves no double gap. The classifier receives neither the absolute location nor a flag for endpoint loss. The denominators count overlapping synthetic views. The experiment assumes accurate remaining colors and known scale.

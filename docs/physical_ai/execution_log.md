@@ -16390,3 +16390,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Stiffness tolerance](embodiment.md#support-stiffness-tolerance) passes five trajectories at 5% loss and three at 10% for a nominal 2 MN·m/rad. Next replicate four-update adoption on the other three station and origin combinations. Check whether a uniform ramp policy can retain dwell and satisfy the 1.8 MN·m/rad support case without selecting by condition.
 
 [Landmark confusion](pai-2-compression.md#confusing-one-landmark-with-the-other) exposes wrong four-strand classifications under the original lookup. Next test the selected layout when a strand disappears without retaining its slot. Compare order alone with known relative pitch. Local control only. No organizer email update. Live issue reports and APP eligibility remain unverified. No uploads or spending.
+
+### Uniform ramp and missing detections — 2026-12-20 KST
+
+[Four paired cases](embodiment.md#uniform-payload-ramp-across-stations) support a common ramp under 10% stiffness loss, with higher transfer RMS. Next quantify peak forearm root bending stress on the limiting station 01 half-bin trajectory for both schedules, retaining matched displacement and peak timing.
+
+[Missing strand](pai-2-compression.md#one-missing-strand-without-a-known-slot) resolves 40/40 nominal width-four views with metric pitch and 4/40 with order alone. Next test bounded transverse localization errors against the 13.5 mm cutoff and distinguish false acceptance from abstention. Local control only. No organizer email update. Live issue reports and APP eligibility remain unverified. No uploads or spending.

@@ -982,3 +982,5 @@ The [adoption schedule pair](embodiment-fixture-section-ramp-v1.json) shares the
 The [phase breakdown](embodiment-fixture-section-ramp-phases-v1.json) partitions each rigid replay into contiguous half-open plant tick ranges. Keep the pre-fit digest with the lower bound. A design that changes the earlier motion requires a new bound.
 
 The [support tolerance record](embodiment-fixture-section-support-tolerance-v1.json) reuses five frozen structural intervals. Count each trajectory once per assumed shortfall. The stiffness sweep adds no independent robot episodes.
+
+The [ramp matrix](embodiment-fixture-section-ramp-matrix-v1.json) marks the previously archived station 01 half-bin ramp with `reused_ramp`. Count three new trajectories. Pair by station and quantization origin and retain separate structural, dwell and transfer metrics.
