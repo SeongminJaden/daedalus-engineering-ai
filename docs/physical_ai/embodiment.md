@@ -3030,3 +3030,18 @@ The [spline archive](embodiment-riser-branch-spline-v1.json) joins 13 joint post
 At 385 samples, peak stationary displacement was 0.873810 µm. The largest position and orientation deviations from the Cartesian reference were 2.1045 µm and 14.8039 µrad at 1.9167 s. These exceed the tolerances used to solve the knots. The protocol defines no separate interpolation tolerance. The static calculation omits motion-dependent loads and does not establish collision clearance or closed-loop tracking.
 
 Run `python -m projects.manipulator.embodiment_riser_branch_spline` to regenerate the trajectory and sampled checks.
+
+### Loaded branch dynamics
+
+The [inverse dynamics evaluation](embodiment-riser-branch-load-v1.json) uses the prescribed two-second spline with a 0.55 kg payload. The 396 samples span 385 distinct times and include both acceleration values at each of 11 internal knots. Sampled output torque, equivalent-static displacement and support reserve all met the registered limits.
+
+| Quantity | Peak | Time (s) |
+|---|---:|---:|
+| Shoulder output torque | 5.05518 N·m | 1.90104 |
+| Structural displacement | 0.875751 µm | 0.16667 |
+| Rigid interpolation error | 2.104499 µm | 1.91667 |
+| Estimated loaded position error | 2.555545 µm | 1.91667 |
+
+The 1 µm limit applies to structural displacement. Loaded position error includes the rigid interpolation residual and deformation, summed as vectors in the base frame at each sample. The modeled effective support exceeds the sampled minimum by 395,480 N·m/rad before the required 36,500 N·m/rad reserve.
+
+Run `python -m projects.manipulator.embodiment_riser_branch_load`. This exploratory calculation assumes prescribed motion. Feedback tracking, collision clearance, continuous load peaks and hardware performance remain unverified.

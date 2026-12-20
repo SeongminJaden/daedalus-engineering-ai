@@ -657,3 +657,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [New camera poses](pai-2-compression.md#new-camera-poses) reveal six local positive misses without a subdivision warning.
 
 [Positive edge retention](pai-2-compression.md#positive-edge-retention) detects exact collapse in the local controls independently of the subdivision check.
+
+[Partial edge narrowing](pai-2-compression.md#partial-edge-narrowing) records 28 local positive misses despite distinct edge pairs.

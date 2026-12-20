@@ -13766,3 +13766,19 @@ The [paired edge check](workcell-seam-positive-screen-v1.json) compares both dec
 Across 72 depth-valid views, the warning identified all twelve missed positives, including the six without a subdivision warning. The remaining 60 retained the positive signal. We excluded 24 invalid depth readings before scoring. Three rolls share each of 32 geometric comparisons. These results describe reused local controls. Partial narrowing, occlusion and loss below the sampling threshold can still occur with distinct endpoints.
 
 Run `python -m scripts.seam_positive_screen /path/to/new-dir` with the synthetic bundle.
+
+### Partial edge narrowing
+
+The [intermediate translation study](workcell-seam-intermediate-offsets-v1.json) retains the four shifted camera centers, three rolls and 2 µm openings. We vary d in the translation (d, d, −d) m while comparing subtraction before binary32 rounding with separate rounding of the camera and vertices.
+
+| d (m) | Misses after camera-relative subtraction | Misses after separate rounding |
+|---|---:|---:|
+| 12 | 0/12 | 0/12 |
+| 16 | 0/12 | 8/12 |
+| 24 | 0/12 | 8/12 |
+| 32 | 0/12 | 6/12 |
+| 48 | 0/12 | 6/12 |
+
+All 120 depth checks passed. No pair collapsed at both endpoints, so the exact coincidence rule missed all 28 losses. Twenty-four losses had zero projected separation at one endpoint. The remaining four shared a projected separation of 1.854 µm at both endpoints with eight detected views. Separation alone cannot explain which camera poses retained the signal.
+
+Run `python -m scripts.seam_intermediate_offsets /path/to/new-dir`. The comparisons reuse local synthetic geometry and simulated arithmetic.

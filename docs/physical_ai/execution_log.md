@@ -17038,3 +17038,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Branch interpolation](embodiment.md#interpolation-of-branch-1-to-4) passes joint extrema and sampled gravity. Next evaluate loaded inverse dynamics and motion-dependent structural displacement on the same 2 s trajectory with both acceleration sides at each knot. Preserve tracking residuals separately from physical deformation. Collision and feedback validation remain open.
 
 [Positive edge retention](pai-2-compression.md#positive-edge-retention) identifies twelve lost positives among 72 depth-valid local comparisons. Next challenge exact coincidence with partial edge narrowing across intermediate translations, retaining measured coverage, signed separation and depth exclusions. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Loaded path and partial edge loss — 2026-12-21 KST
+
+[Loaded branch 1 → 4](embodiment.md#loaded-branch-dynamics) passed all sampled structural and torque checks under prescribed motion. Next replay this spline with frozen feedback, estimator, payload and governing physical/model wall assignments. Verify actual travel, tracking, torque, dwell and support against the same criteria. Distinguish raw from compensated commands and preserve exploratory lineage. Collision remains open.
+
+[Intermediate translations](pai-2-compression.md#partial-edge-narrowing) produced 28 missed signals without full edge collapse. Next test a projected opening model using both edge segments and camera rays. Compare peak coverage and classification with the actual measurements. Retain depth exclusions and separate calibration from validation. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

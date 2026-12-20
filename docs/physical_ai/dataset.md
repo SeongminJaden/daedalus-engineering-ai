@@ -1200,3 +1200,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Branch continuation](embodiment.md#sampled-branch-continuation) records four sequences and 52 knot attempts on one reused task. Keep unresolved knots and their seed indices. The two complete sequences are sampled reference candidates.
 
 [Branch interpolation](embodiment.md#interpolation-of-branch-1-to-4) retains 13 joint vectors and their rates. The 385 Cartesian residuals and gravity measurements are simulated samples along one exploratory reference.
+
+[Loaded branch evaluation](embodiment.md#loaded-branch-dynamics) stores segment and subdivision indices. Retain both sides at the 11 internal knots because acceleration can change at equal times. The 396 records describe one prescribed trajectory.

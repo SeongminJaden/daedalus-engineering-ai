@@ -172,3 +172,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Sampled continuation](embodiment.md#sampled-branch-continuation) identifies two posture sequences with the same peak static displacement. Prioritize the sequence with 1.0017 rad of minimum sampled joint clearance before testing dynamic feasibility.
 
 [Branch 1 to 4](embodiment.md#interpolation-of-branch-1-to-4) passes continuous joint limits and sampled static gravity. The largest sampled Cartesian deviation occurs between knots. Test loaded dynamics before interpreting the static displacement margin as available during motion.
+
+[Loaded dynamics](embodiment.md#loaded-branch-dynamics) place the alternative posture below the structural displacement limit under the prescribed motion. Replay the feedback controller before comparing its outcome with the original closed-loop failures.
