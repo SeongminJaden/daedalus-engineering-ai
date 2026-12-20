@@ -19,7 +19,7 @@ def mean_yaw(fixed, other, length_um, radius_um):
     return fixed+diff/2,width/2
 
 
-def replay(frame, observed, opposite):
+def prepare(frame, observed, opposite):
     event = reconstruct(frame,observed)
     tray = event["tray"]
     first,second = observed[tray],opposite[tray]
@@ -40,10 +40,16 @@ def replay(frame, observed, opposite):
         c,s = np.cos(angle),np.sin(angle)
         lever = nominal@np.array([[c,s],[-s,c]])
         return lever,frame.slack[ix]-(lever-base)@frame.normals.T
+    return event, fixed, other, second["length_um"], slack
+
+
+def replay(frame, observed, opposite):
+    event,fixed,other,length,slack = prepare(frame,observed,opposite)
+    tray = event["tray"]
     _,single = slack(fixed)
     cases = []
     for radius in (0.,5.):
-        angle,half = mean_yaw(fixed,other,second["length_um"],radius)
+        angle,half = mean_yaw(fixed,other,length,radius)
         lever,gaps = slack(angle)
         for i,v in enumerate(lever):
             if np.linalg.norm(v)>0:
@@ -58,7 +64,7 @@ def replay(frame, observed, opposite):
     return dict(tray=tray,target=event["target"],endpoint_offsets_um=event["endpoint_offsets_um"],cases=cases)
 
 
-def study(visual, *, candidate=False):
+def compare(visual,candidate,analyze):
     raw = (ROOT/"complex-workcell-001.glb").read_bytes()
     def capture(n,o,e,m):
         return dict(nominal=n,edge=e,measured=m,**observe(n,o,e,m))
@@ -67,7 +73,12 @@ def study(visual, *, candidate=False):
         frame = registration(data,candidate or scene=="source")
         sides = [select(raw,data,selector=capture,opposite=b) for b in (False,True)]
         for i,name in enumerate(("min_z","max_z")):
-            results.append(dict(scene=scene,original=name,**replay(frame,sides[i],sides[1-i])))
+            results.append(dict(scene=scene,original=name,**analyze(frame,sides[i],sides[1-i])))
+    return frame,results
+
+
+def study(visual, *, candidate=False):
+    frame,results = compare(visual,candidate,replay)
     return dict(schema="daedalus.workcell_edge_recovery.v1",source_sha256=frame.ref["source_sha256"],
                 visual_sha256=frame.digest,collision_sha256=frame.ref["collision_sha256"],
                 matches_web_400=frame.digest==frame.ref["visual_sha256"],target_order=list(TARGETS),results=results,

@@ -960,3 +960,5 @@ The [heavy section hold](embodiment-fixture-section-hold-v1.json) preserves sign
 The [estimator replay](embodiment-fixture-section-estimator-v1.json) pairs two closed-loop outcomes by the initial observation digest and update schedule. The second estimation window follows the first intervention. Its samples can differ across runs.
 
 The [tracked section trace](embodiment-fixture-section-trace-v1.json) stores 768 substep-start states at 192 Hz over [0, 4) s. Position, velocity, acceleration and applied torque share the declared joint order. Each control output spans two plant substeps. The 4 s pose remains in the linked estimator run.
+
+The [base-frame residual archive](embodiment-fixture-section-residual-v1.json) preserves both signed displacement vectors at 192 Hz. Match every fourth sample to the 48 Hz scoring grid. The final rigid score has no matching structural sample.

@@ -16324,3 +16324,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Tracked section displacement](embodiment.md#tracked-section-displacement) requires 0.55% more support stiffness than the prescribed-motion estimate. Next propagate the sampled tool displacement to the base frame and compare the corrected pose residuals during hold with the rigid scores. Preserve the one-way approximation.
 
 [Opposite-edge recovery](pai-2-compression.md#restoring-the-opposite-edge) retains more than 1.300 µm clearance beyond each original contact. Next test whether a systematic orientation bias shared by both edges removes this benefit. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Hold residuals and shared orientation bias — 2026-12-20 KST
+
+[Base-frame correction](embodiment.md#hold-residuals-in-the-base-frame) changes none of 96 sampled position verdicts. Next quantify displacement-rate sensitivity at the scoring clock, distinguishing apparent sampled velocity from rigid instantaneous velocity and excluding unobserved endpoints.
+
+[Common yaw](pai-2-compression.md#common-orientation-bias) as small as 18.73 µrad can remove the recovery margin under the bounded restored-edge error. Next test a separate orientation reference with explicit endpoint uncertainty and solve for the required baseline. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.

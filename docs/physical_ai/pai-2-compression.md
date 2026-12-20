@@ -12439,3 +12439,9 @@ In archived job 400, the minimum-Z edge reaches facet 94 at target 5 on tray 2 a
 Run `python -m scripts.workcell_edge_recovery WEB_400.glb` for the [paired replay](workcell-edge-recovery-v1.json). Keep the first edge's limiting endpoint offsets and translation. Add the opposite measured edge to the circular mean and refit all five commands about the same datum.
 
 At both archived contact translations the minimum tray clearance recovers to 2.768 µm with no added opposite-edge error. Allowing 5 µm disks on the restored endpoints leaves at least 1.310 µm. Even 0.01 µm beyond either original contact the minimum exceeds 1.300 µm. These bounds condition on the original endpoint perturbation and correct edge associations.
+
+### Common orientation bias
+
+Run `python -m scripts.workcell_shared_yaw WEB_400.glb` for the [signed contact replays](workcell-shared-yaw-v1.json). Apply an additional common angular bias to both edge directions while holding the original contact translation and tray center fixed. The common bias passes unchanged through the circular mean.
+
+With an undisturbed restored edge, first contact occurs at approximately +39.56 µrad for the minimum-Z case and −39.56 µrad for the maximum-Z case. Allowing 5 µm endpoint disks on the restored edge lowers the magnitudes to 18.73 µrad. The first targets remain 5 and 3 respectively. These bounds concern a synthetic orientation error applied after endpoint correction.

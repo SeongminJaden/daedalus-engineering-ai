@@ -1,0 +1,189 @@
+{
+  "schema": "daedalus.workcell_shared_yaw.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "target_order": [
+    1,
+    3,
+    4,
+    5,
+    7
+  ],
+  "results": [
+    {
+      "scene": "source",
+      "original": "min_z",
+      "tray": "2",
+      "translation_um": [
+        0.515461593226064,
+        12.632798004986398
+      ],
+      "cases": [
+        {
+          "restored_radius_um": 0.0,
+          "initial_minimum_um": 2.7686393484666727,
+          "clear_bound_urad": 39.563929662108414,
+          "contact_bound_urad": 39.56392989493906,
+          "signed_bias_urad": 39.56392989493906,
+          "restored_edge_turn_urad": 0.0,
+          "contact_target": 5,
+          "margins_um": [
+            3.787451183423636,
+            8.65593522110809,
+            4.332975957786806,
+            -1.326112553101666e-09,
+            3.443481908916569
+          ]
+        },
+        {
+          "restored_radius_um": 5.0,
+          "initial_minimum_um": 1.3107448439941354,
+          "clear_bound_urad": 18.73058336786926,
+          "contact_bound_urad": 18.730583600699905,
+          "signed_bias_urad": 18.730583600699905,
+          "restored_edge_turn_urad": 41.66669284349364,
+          "contact_target": 5,
+          "margins_um": [
+            3.787451181043373,
+            8.655935230009424,
+            4.332975957786806,
+            -1.0248964343873013e-08,
+            3.443481905703953
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "source",
+      "original": "max_z",
+      "tray": "2",
+      "translation_um": [
+        0.5241074791993015,
+        12.844757319820928
+      ],
+      "cases": [
+        {
+          "restored_radius_um": 0.0,
+          "initial_minimum_um": 2.7686427218028484,
+          "clear_bound_urad": 39.56390474922953,
+          "contact_bound_urad": 39.56390498206018,
+          "signed_bias_urad": -39.56390498206018,
+          "restored_edge_turn_urad": -0.0,
+          "contact_target": 3,
+          "margins_um": [
+            3.3307308077497346,
+            -1.0559613627947328e-08,
+            4.120867137985423,
+            8.231693424512239,
+            3.6297191955671924
+          ]
+        },
+        {
+          "restored_radius_um": 5.0,
+          "initial_minimum_um": 1.3107444356664977,
+          "clear_bound_urad": 18.730533309280872,
+          "contact_bound_urad": 18.73053354211152,
+          "signed_bias_urad": -18.73053354211152,
+          "restored_edge_turn_urad": -41.666742932018494,
+          "contact_target": 3,
+          "margins_um": [
+            3.3307308070931256,
+            -1.2383305048047077e-08,
+            4.120867137985423,
+            8.231693426331534,
+            3.629719195080705
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "visual",
+      "original": "min_z",
+      "tray": "2",
+      "translation_um": [
+        0.5154749168432318,
+        12.633124641553877
+      ],
+      "cases": [
+        {
+          "restored_radius_um": 0.0,
+          "initial_minimum_um": 2.7684725909058336,
+          "clear_bound_urad": 39.56154687330126,
+          "contact_bound_urad": 39.561547106131904,
+          "signed_bias_urad": 39.561547106131904,
+          "restored_edge_turn_urad": 0.0,
+          "contact_target": 5,
+          "margins_um": [
+            3.787227100826902,
+            8.655282426703726,
+            4.332649092628891,
+            -1.4240924883779371e-08,
+            3.443290068872349
+          ]
+        },
+        {
+          "restored_radius_um": 5.0,
+          "initial_minimum_um": 1.3107078862073354,
+          "clear_bound_urad": 18.730055307969455,
+          "contact_bound_urad": 18.7300555408001,
+          "signed_bias_urad": 18.7300555408001,
+          "restored_edge_turn_urad": 41.662983156614146,
+          "contact_target": 5,
+          "margins_um": [
+            3.787227100584685,
+            8.655282427609533,
+            4.332649092628891,
+            -1.5148920340379846e-08,
+            3.44329006854543
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "visual",
+      "original": "max_z",
+      "tray": "2",
+      "translation_um": [
+        0.5241183321340941,
+        12.84502338697348
+      ],
+      "cases": [
+        {
+          "restored_radius_um": 0.0,
+          "initial_minimum_um": 2.7684759594118624,
+          "clear_bound_urad": 39.56152172759174,
+          "contact_bound_urad": 39.56152196042239,
+          "signed_bias_urad": -39.56152196042239,
+          "restored_edge_turn_urad": -0.0,
+          "contact_target": 3,
+          "margins_um": [
+            3.3305745146459813,
+            -1.1288795676023256e-08,
+            4.120600884707198,
+            8.231161668745496,
+            3.6295366988985425
+          ]
+        },
+        {
+          "restored_radius_um": 5.0,
+          "initial_minimum_um": 1.310707471962854,
+          "clear_bound_urad": 18.73000501655042,
+          "contact_bound_urad": 18.73000524938107,
+          "signed_bias_urad": -18.73000524938107,
+          "restored_edge_turn_urad": -41.663033287050105,
+          "contact_target": 3,
+          "margins_um": [
+            3.3305745163470863,
+            -6.564079058080097e-09,
+            4.120600884707198,
+            8.231161664032172,
+            3.6295367001589085
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Original single-edge contact translation fixed. Add a common calibration angle to both edge directions after endpoint offsets. Tray center unchanged. Each row gives the first possible loss for either sign, with a signed replay."
+}
