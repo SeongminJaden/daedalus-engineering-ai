@@ -13426,3 +13426,15 @@ Run `python -m scripts.workcell_parent_bake` to reproduce the [three local contr
 | Same vertices, child translations −500 µm along X | 500 | 0.001 | +396.966 | 0/36 |
 
 The unchanged origins concealed interference in every placement. The compensated export moved every origin while preserving clearance to within 0.002 µm. The 36 instances share one geometry and represent a single perturbation. Vertex correspondence requires identical topology and ordering. This diagnostic omits guide tilt, stock allowance and contact dynamics.
+
+### One blocked bore among 36 placements
+
+Run `python -m scripts.workcell_parent_isolation` to reproduce the [local GLB comparison](workcell-parent-isolation-v1.json). A separate mesh for `bushing-1-7` allows a 500 µm X offset without moving the other 35 instances. The pin radius remains 9.6 mm. Reversing vertex order and triangle order while remapping indices preserves the surface.
+
+| Isolated mesh | Target clearance (µm) | Mean clearance (µm) | Blocked |
+|---|---:|---:|---:|
+| Reordered | +396.966 | +396.966 | 0/36 |
+| Shifted | −102.861 | +383.082 | 1/36 |
+| Shifted and reordered | −102.861 | +383.082 | 1/36 |
+
+All node origins stayed fixed. Projecting each mesh onto the plane perpendicular to its original pin axis identified the same blocked bore in both shifted cases. The mean remained positive. Report the worst placement and its name alongside the mean. This experiment tests indexing invariance with known placement names. Merged or renamed instances require separate registration.

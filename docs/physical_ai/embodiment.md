@@ -2621,3 +2621,19 @@ For both stations and both assignments, shifting from zero to half a bin reduced
 ```sh
 python -m projects.manipulator.embodiment_wall_profile_evidence_v5 --station panel_rows-02 --wall-mm 5.96 --assignment matched --velocity-phase 0.5
 ```
+
+### Station 01 wall study
+
+The [last two upper endpoint simulations](embodiment-wall-profile-first-upper-v1.json) complete the 12 station 01 cases. All passed. Each row summarizes four runs under a frozen schedule, crossing two model assignments with two encoder phases. Extrema are computed independently and may come from different runs.
+
+| Wall (mm) | Forearm mass (kg) | Maximum transfer RMS (mm) | Minimum stiffness margin (N·m/rad) | Maximum displacement (µm) |
+|---:|---:|---:|---:|---:|
+| 5.94 | 0.784418 | 8.417945 | 39,843 | 0.988744 |
+| 5.96 | 0.786872 | 8.417469 | 43,410 | 0.987708 |
+| 5.98 | 0.789325 | 8.415932 | 46,992 | 0.986662 |
+
+Across the sampled endpoints, the additional 4.91 g increased the minimum simulated stiffness margin by 17.9%. The maximum tracking RMS changed by only 0.0020 mm. This tradeoff is specific to the development station and the sampled thicknesses. The study provides no tolerance guarantee between samples.
+
+```sh
+python -m projects.manipulator.embodiment_wall_profile_evidence_v6 --station panel_rows-01 --wall-mm 5.98 --assignment torque_only --velocity-phase 0
+```

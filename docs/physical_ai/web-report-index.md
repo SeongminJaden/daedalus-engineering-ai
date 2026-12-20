@@ -56,3 +56,5 @@ The [parent-origin replay](pai-2-compression.md#parent-origin-and-local-child-tr
 The [parent control](pai-2-compression.md#portable-parent-control) is a local source fixture for distinguishing scene flattening from missing node names. It has no WEB job or issue receipt.
 
 [Vertex offset replay](pai-2-compression.md#baked-vertex-offsets-and-fixed-pin-axes) demonstrates why a changed node origin alone cannot establish an insertion defect. This local calibration adds no service reports.
+
+[Single displaced bore](pai-2-compression.md#one-blocked-bore-among-36-placements) isolates an interference that the mean clearance conceals. Both shifted files are local fixtures. No WEB issue was filed.

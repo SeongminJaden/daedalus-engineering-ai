@@ -1,0 +1,46 @@
+{
+  "pin_radius_mm": 9.6,
+  "placements": 36,
+  "results": [
+    {
+      "blocked": [],
+      "candidate_sha256": "57b6fc34bd943c46d5ed0272f8f4564f2de22b74cda3fd457eacbc92b335f24d",
+      "max_origin_error_um": 0.0,
+      "max_other_change_um": 0.0,
+      "mean_clearance_um": 396.96624985486113,
+      "mesh_references": 2,
+      "reordered": true,
+      "shift_um": 0,
+      "target_clearance_um": 396.9662498548612
+    },
+    {
+      "blocked": [
+        "bushing-1-7"
+      ],
+      "candidate_sha256": "8db7718890e0159da6ae8c6a2e7a0af77f81358d3e1b18fff60911c6338de8ca",
+      "max_origin_error_um": 0.0,
+      "max_other_change_um": 0.0,
+      "mean_clearance_um": 383.0821633194639,
+      "mesh_references": 2,
+      "reordered": false,
+      "shift_um": 500,
+      "target_clearance_um": -102.86086541943895
+    },
+    {
+      "blocked": [
+        "bushing-1-7"
+      ],
+      "candidate_sha256": "b7bca6e496a612d2052ba459f3de7c5164db90f211a8cf39563949f2b72035e6",
+      "max_origin_error_um": 0.0,
+      "max_other_change_um": 0.0,
+      "mean_clearance_um": 383.0821633194639,
+      "mesh_references": 2,
+      "reordered": true,
+      "shift_um": 500,
+      "target_clearance_um": -102.86086541943895
+    }
+  ],
+  "schema": "daedalus.parent_isolation.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2",
+  "target": "bushing-1-7"
+}

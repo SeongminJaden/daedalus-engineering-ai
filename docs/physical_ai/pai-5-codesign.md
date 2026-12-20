@@ -106,3 +106,5 @@ The [station 02 midpoint](embodiment.md#midpoint-at-station-02) completes the ma
 The [station 01 midpoint comparison](embodiment.md#complete-midpoint-at-station-01) pairs both encoder phases at each model assignment. Preserve the stiffness margin alongside tracking error when screening the remaining conditions.
 
 The [paired midpoint](embodiment.md#paired-midpoint-at-both-stations) shows the same tracking and stiffness tradeoff in all four phase comparisons. Retain per-station minimum margins in the upper endpoint comparison.
+
+The [station 01 wall study](embodiment.md#station-01-wall-study) summarizes mass and worst-case response across four model and phase combinations at each wall. Compare the same extrema at station 02 before ranking the walls.

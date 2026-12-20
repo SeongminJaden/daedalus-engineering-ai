@@ -16840,3 +16840,9 @@ The [portable parent control](pai-2-compression.md#portable-parent-control) dist
 [Checkpoint five](embodiment.md#paired-midpoint-at-both-stations) covers 20/24 simulated conditions. All eight midpoint cases passed. Next complete station 01 at 5.98 mm with matched half-bin and torque-only zero under the same frozen schedule.
 
 The [local offset study](pai-2-compression.md#baked-vertex-offsets-and-fixed-pin-axes) found interference in all 36 shared placements with unchanged origins after a deliberate 500 µm shift. Compensation restored clearance. Next isolate one displaced placement among 35 unaffected instances and test clearance after vertex reordering. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Station 01 wall study and isolated interference — 2026-12-21 KST
+
+[Checkpoint six](embodiment.md#station-01-wall-study) covers 22/24 simulated conditions. All twelve station 01 cases passed. Next complete station 02 at 5.98 mm with matched half-bin and torque-only zero under the frozen schedule. Compare per-station extrema across all three walls.
+
+[One displaced bore](pai-2-compression.md#one-blocked-bore-among-36-placements) was correctly located before and after vertex reordering despite positive mean clearance. Next test registration when instance names are removed, rejecting ambiguous matches. Local controls only. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
