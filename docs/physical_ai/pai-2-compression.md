@@ -12784,3 +12784,14 @@ Run `python -m scripts.workcell_jacket_centroid` for the [section comparison](wo
 | 347.500 | 26.738150 | 26.996017 |
 
 At the local peak the projected midpoint spacing decreases by 0.276225 mm relative to the source while the centroid spacing increases by 0.008520 mm. An independent integration of section widths reproduced the six export centroids within 0.000001 mm. The opposing signs show why a projected width midpoint alone cannot establish a shift of the cable axis. For tool clearance, measure the facing surfaces directly. Neither center definition measures a physical axis.
+
+### Local separator clearance at the pitch peak
+
+Run `python -m scripts.workcell_jacket_blades` for the [three-blade comparison](workcell-jacket-blades-v1.json). Place full-height blades between cables 3–4, 4–5 and 6–7 at the three centroid study planes. Measure each gap from the facing Z extrema. Allow either a single shift of the rigid head or a separate shift per blade, held constant across the planes. Positive values below indicate clearance on the limiting side.
+
+| Blade width (mm) | Source, nominal placement (mm) | WEB 400, nominal placement (mm) | WEB 400, best common shift (mm) |
+|---|---:|---:|---:|
+| 2.60 | +0.20000 | +0.04706 | +0.09943 |
+| 2.90 | +0.05000 | −0.10294 | −0.05057 |
+
+Every sampled export gap exceeds 2.90 mm and independent placement fits all three blades. The 4–5 and 6–7 gaps impose opposing limits on the rigid head. Its best common shift is −0.05236 mm, with a limiting width of 2.79886 mm. This local check cannot establish clearance over the full run. The [seven-blade analysis](workcell-web-400-cable-comb.json) covers a longer span and limits the rigid width to 2.56963 mm. Both observations concern the same archived export.

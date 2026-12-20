@@ -1,0 +1,310 @@
+{
+  "schema": "daedalus.jacket_blades.v1",
+  "job": 400,
+  "source_sha256": "6f00e479ed2ab522854eeba9a2a83b51307fb59ce67e059cac53c8d4fc23686b",
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "sections": [
+      {
+        "x_mm": 345.0,
+        "gaps": [
+          {
+            "first_cable": 3,
+            "center_mm": 71.5,
+            "lower_mm": 70.00000029802322,
+            "upper_mm": 72.9999989271164,
+            "gap_mm": 2.99999862909317,
+            "shift_limits_mm": [
+              -1.4999997019767761,
+              1.499998927116394
+            ]
+          },
+          {
+            "first_cable": 4,
+            "center_mm": 62.5,
+            "lower_mm": 61.000000685453415,
+            "upper_mm": 64.00000303983688,
+            "gap_mm": 3.0000023543834686,
+            "shift_limits_mm": [
+              -1.499999314546585,
+              1.5000030398368835
+            ]
+          },
+          {
+            "first_cable": 6,
+            "center_mm": 44.5,
+            "lower_mm": 43.0000014603138,
+            "upper_mm": 46.00000008940697,
+            "gap_mm": 2.99999862909317,
+            "shift_limits_mm": [
+              -1.499998539686203,
+              1.5000000894069672
+            ]
+          }
+        ]
+      },
+      {
+        "x_mm": 346.1427688598633,
+        "gaps": [
+          {
+            "first_cable": 3,
+            "center_mm": 71.5,
+            "lower_mm": 70.00000029802322,
+            "upper_mm": 72.9999989271164,
+            "gap_mm": 2.99999862909317,
+            "shift_limits_mm": [
+              -1.4999997019767761,
+              1.499998927116394
+            ]
+          },
+          {
+            "first_cable": 4,
+            "center_mm": 62.5,
+            "lower_mm": 61.000000685453415,
+            "upper_mm": 64.00000303983688,
+            "gap_mm": 3.0000023543834686,
+            "shift_limits_mm": [
+              -1.499999314546585,
+              1.5000030398368835
+            ]
+          },
+          {
+            "first_cable": 6,
+            "center_mm": 44.5,
+            "lower_mm": 43.0000014603138,
+            "upper_mm": 46.00000008940697,
+            "gap_mm": 2.99999862909317,
+            "shift_limits_mm": [
+              -1.499998539686203,
+              1.5000000894069672
+            ]
+          }
+        ]
+      },
+      {
+        "x_mm": 347.5,
+        "gaps": [
+          {
+            "first_cable": 3,
+            "center_mm": 71.5,
+            "lower_mm": 70.00000029802322,
+            "upper_mm": 72.9999989271164,
+            "gap_mm": 2.99999862909317,
+            "shift_limits_mm": [
+              -1.4999997019767761,
+              1.499998927116394
+            ]
+          },
+          {
+            "first_cable": 4,
+            "center_mm": 62.5,
+            "lower_mm": 61.000000685453415,
+            "upper_mm": 64.00000303983688,
+            "gap_mm": 3.0000023543834686,
+            "shift_limits_mm": [
+              -1.499999314546585,
+              1.5000030398368835
+            ]
+          },
+          {
+            "first_cable": 6,
+            "center_mm": 44.5,
+            "lower_mm": 43.0000014603138,
+            "upper_mm": 46.00000008940697,
+            "gap_mm": 2.99999862909317,
+            "shift_limits_mm": [
+              -1.499998539686203,
+              1.5000000894069672
+            ]
+          }
+        ]
+      }
+    ],
+    "independent": [
+      {
+        "first_cable": 3,
+        "shift_mm": -3.8743019104003906e-07,
+        "max_width_mm": 2.99999862909317
+      },
+      {
+        "first_cable": 4,
+        "shift_mm": 1.862645149230957e-06,
+        "max_width_mm": 3.0000023543834686
+      },
+      {
+        "first_cable": 6,
+        "shift_mm": 7.748603820800781e-07,
+        "max_width_mm": 2.99999862909317
+      }
+    ],
+    "fixed_max_width_mm": 2.999997079372406,
+    "translated_max_width_mm": 2.999997466802597,
+    "best_shift_mm": 1.9371509552001953e-07,
+    "minimum_gap_mm": 2.99999862909317,
+    "widths": [
+      {
+        "width_mm": 2.6,
+        "fixed_clearance_mm": 0.19999853968620296,
+        "translated_clearance_mm": 0.19999873340129848
+      },
+      {
+        "width_mm": 2.9,
+        "fixed_clearance_mm": 0.04999853968620305,
+        "translated_clearance_mm": 0.04999873340129857
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "sections": [
+      {
+        "x_mm": 345.0,
+        "gaps": [
+          {
+            "first_cable": 3,
+            "center_mm": 71.5,
+            "lower_mm": 69.88305596753385,
+            "upper_mm": 73.0417834286408,
+            "gap_mm": 3.158727461106949,
+            "shift_limits_mm": [
+              -1.6169440324661508,
+              1.541783428640798
+            ]
+          },
+          {
+            "first_cable": 4,
+            "center_mm": 62.5,
+            "lower_mm": 60.946524143218994,
+            "upper_mm": 63.87395347546509,
+            "gap_mm": 2.927429332246099,
+            "shift_limits_mm": [
+              -1.5534758567810059,
+              1.3739534754650933
+            ]
+          },
+          {
+            "first_cable": 6,
+            "center_mm": 44.5,
+            "lower_mm": 43.04820993492311,
+            "upper_mm": 46.00010962120743,
+            "gap_mm": 2.951899686284321,
+            "shift_limits_mm": [
+              -1.4517900650768922,
+              1.5001096212074287
+            ]
+          }
+        ]
+      },
+      {
+        "x_mm": 346.1427688598633,
+        "gaps": [
+          {
+            "first_cable": 3,
+            "center_mm": 71.5,
+            "lower_mm": 69.90179321546654,
+            "upper_mm": 73.03536698094398,
+            "gap_mm": 3.1335737654774363,
+            "shift_limits_mm": [
+              -1.5982067845334598,
+              1.5353669809439765
+            ]
+          },
+          {
+            "first_cable": 4,
+            "center_mm": 62.5,
+            "lower_mm": 60.946524143218994,
+            "upper_mm": 63.84706497192383,
+            "gap_mm": 2.900540828704834,
+            "shift_limits_mm": [
+              -1.5534758567810059,
+              1.3470649719238281
+            ]
+          },
+          {
+            "first_cable": 6,
+            "center_mm": 44.5,
+            "lower_mm": 43.04274117364583,
+            "upper_mm": 45.996747943965886,
+            "gap_mm": 2.9540067703200563,
+            "shift_limits_mm": [
+              -1.4572588263541704,
+              1.496747943965886
+            ]
+          }
+        ]
+      },
+      {
+        "x_mm": 347.5,
+        "gaps": [
+          {
+            "first_cable": 3,
+            "center_mm": 71.5,
+            "lower_mm": 69.92404686383577,
+            "upper_mm": 73.0372500638234,
+            "gap_mm": 3.1132031999876233,
+            "shift_limits_mm": [
+              -1.5759531361642303,
+              1.537250063823393
+            ]
+          },
+          {
+            "first_cable": 4,
+            "center_mm": 62.5,
+            "lower_mm": 60.946524143218994,
+            "upper_mm": 63.84706497192383,
+            "gap_mm": 2.900540828704834,
+            "shift_limits_mm": [
+              -1.5534758567810059,
+              1.3470649719238281
+            ]
+          },
+          {
+            "first_cable": 6,
+            "center_mm": 44.5,
+            "lower_mm": 43.03624609545094,
+            "upper_mm": 45.99275538414425,
+            "gap_mm": 2.9565092886933115,
+            "shift_limits_mm": [
+              -1.4637539045490584,
+              1.4927553841442531
+            ]
+          }
+        ]
+      }
+    ],
+    "independent": [
+      {
+        "first_cable": 3,
+        "shift_mm": -0.020293077610126886,
+        "max_width_mm": 3.1113201171082068
+      },
+      {
+        "first_cable": 4,
+        "shift_mm": -0.10320544242858887,
+        "max_width_mm": 2.900540828704834
+      },
+      {
+        "first_cable": 6,
+        "shift_mm": 0.020482659533680447,
+        "max_width_mm": 2.9445454492211454
+      }
+    ],
+    "fixed_max_width_mm": 2.6941299438476562,
+    "translated_max_width_mm": 2.7988550370007204,
+    "best_shift_mm": -0.052362546576532054,
+    "minimum_gap_mm": 2.900540828704834,
+    "widths": [
+      {
+        "width_mm": 2.6,
+        "fixed_clearance_mm": 0.04706497192382808,
+        "translated_clearance_mm": 0.09942751850036013
+      },
+      {
+        "width_mm": 2.9,
+        "fixed_clearance_mm": -0.10293502807617183,
+        "translated_clearance_mm": -0.050572481499639776
+      }
+    ]
+  },
+  "scope": "Three full-height blades on the nominal pitch grid. One shared Z translation across three sampled planes. Signed clearances per side, tangency at zero."
+}

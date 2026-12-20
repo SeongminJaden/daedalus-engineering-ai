@@ -16498,3 +16498,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 01 sizing](embodiment.md#six-condition-support-comparison) preserved three failures at the original rating. Next freeze the revised three-update rating and transfer the low and exact half-bin readings to development station 02. Compare with archived four-update controls and keep the held-out split sealed.
 
 [WEB 400 section centroids](pai-2-compression.md#cable-profile-asymmetry-at-the-local-peak) give a spacing change of +0.008520 mm at the local peak versus −0.276225 mm from projected extents. Next measure the adjacent facing gaps around cables 4 and 7 at those planes and evaluate blade clearance without using center spacing as a proxy. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Revised design transfer and local blade fit — 2026-12-20 KST
+
+[Station 02 transfer](embodiment.md#revised-support-at-station-02) passed both half-bin conditions at the frozen revised ratings. Next test the low and exact readings at zero offset with the same ratings and compare archived controls. Keep held-out targets sealed.
+
+[WEB 400 blade fit](pai-2-compression.md#local-separator-clearance-at-the-pitch-peak) separates independent placement from rigid-head clearance. Next vary blade count and axial span independently to explain the local versus full-run 2.60 mm verdict. Reuse the existing job and issue history. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

@@ -417,3 +417,5 @@ For [pitch calibration](pai-2-compression.md#pitch-calibration-between-sampled-s
 For the [local peak comparison](pai-2-compression.md#local-pitch-peak-between-regular-sections), include axial vertex positions from each output mesh. At the largest residual, retain the opposing pair of center offsets so that the pitch error can be checked independently of a global translation.
 
 For [asymmetric cable sections](pai-2-compression.md#cable-profile-asymmetry-at-the-local-peak), record midpoint and area-centroid spacing independently. A silhouette can suggest a spacing change opposite to the area estimate. Use adjacent surface gaps for the separator clearance test.
+
+For [separator placement](pai-2-compression.md#local-separator-clearance-at-the-pitch-peak), test a shared shift and independent blade shifts at identical sections. Preserve the span and blade count. A locally feasible placement can still fail across the full tool length.

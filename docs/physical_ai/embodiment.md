@@ -1962,3 +1962,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_adoption_matrix` 
 | 4 | 6/6 | 2,006,225 |
 
 The 5.88 mm reading at half-bin governs both schedules. Under the original rating, three updates also fail at the exact reading with half-bin offset, where the peak reaches 1.001851 µm after loss. The 5.92 mm reading at that offset gives 0.997762 µm. Both new runs confirm dwell at 2.25 s without torque clipping. The revised ratings use the same observations that identified the failures and require separate validation.
+
+### Revised support at station 02
+
+Run `python -m projects.manipulator.embodiment_fixture_section_adoption_transfer` for the [development transfer](embodiment-fixture-section-adoption-transfer-v1.json). Freeze the station 01 nominal ratings at 2,025,877 N·m/rad for three updates and 2,006,225 N·m/rad for four. Apply 10% loss to each. Use the 5.90 mm wall and half-bin encoder offset at station 02.
+
+| Reading (mm) | Peak displacement, three / four (µm) | Transfer RMS error, three / four (mm) |
+|---|---:|---:|
+| 5.88 | 0.914422 / 0.914336 | 8.328661 / 8.394309 |
+| 5.90 | 0.911831 / 0.911725 | 8.293343 / 8.358752 |
+
+Both designs pass the 1 µm screen and confirm dwell at 2.25 s without clipping. The 98-sample pre-update histories and estimator fits agree within each pair. The three-update controller reduces transfer RMS error by about 0.065 mm at the cost of a higher specified support stiffness. The displacement comparison changes both schedule and rating. The rigid controller simulation receives no structural feedback.
