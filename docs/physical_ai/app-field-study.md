@@ -615,3 +615,5 @@ The [equal-ray comparison](pai-2-compression.md#equal-ray-budgets-across-samplin
 The [roll comparison](pai-2-compression.md#camera-roll-and-directional-sampling) provides a local four-exposure baseline for rotated inspection views. It has no APP performance measurements.
 
 Keep [intermediate views](pai-2-compression.md#intermediate-rolls-and-a-second-edge) in the local comparison set. The original four rolls overstated stratified coverage. No APP outputs were used.
+
+The [normal displacement controls](pai-2-compression.md#equal-normal-openings) record intended and decoded edge openings separately. These are synthetic GLB comparisons without APP execution.

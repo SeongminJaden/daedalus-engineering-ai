@@ -2783,3 +2783,14 @@ Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v3` to repro
 | 02 | 8.157995 | 1.181325 | −753,348 |
 
 Relative to matched models at zero phase, RMS decreased by 0.0217 mm and 0.0192 mm. Both structural criteria still failed at both stations. Six conditions have now failed and 18 remain unexecuted.
+
+### Inspection riser lower wall
+
+Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v4` to reproduce the [fourth checkpoint](embodiment-transfer-closed-loop-v4.json). Both additional torque-only half-bin simulations completed 768 samples without torque clipping and passed dwell. Each station now has four observations at the 5.94 mm lower endpoint.
+
+| Station | Tracking RMS range (mm) | Estimated peak displacement range (µm) | Minimum stiffness margin (N·m/rad) |
+|---|---:|---:|---:|
+| 01 | 8.137934–8.188753 | 1.265639–1.266386 | −1,205,328 |
+| 02 | 8.145627–8.177232 | 1.180886–1.181426 | −753,832 |
+
+All eight lower-wall conditions met the tracking limit and failed both structural criteria. Within each station the spread in peak displacement was below 0.001 µm. Even the smallest estimate exceeded the 1 µm limit by more than 0.18 µm. Neither model assignment nor encoder phase resolved the failure. The nominal and upper walls remain untested on this fixture.

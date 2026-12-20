@@ -16912,3 +16912,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Checkpoint three](embodiment.md#inspection-riser-torque-correction) contains six failures and 18 unexecuted conditions. Next complete the lower wall with the torque-only half-bin pair using the shared extension runner. The project site now derives transfer coverage from the pinned checkpoint in scripts/build_project_site.py.
 
 [Intermediate views](pai-2-compression.md#intermediate-rolls-and-a-second-edge) exposed seven missed positions for the stratified layout. Next isolate normal displacement from edge orientation by moving each triangle along its local inward edge normal. Keep ray budgets fixed. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Complete lower-wall transfer and normal openings — 2026-12-21 KST
+
+[Checkpoint four](embodiment.md#inspection-riser-lower-wall) contains eight lower-wall structural failures. Next run the registered 5.96 mm matched zero-phase pair with the shared runner and compare against the corresponding lower-wall records. Update the pinned site checkpoint.
+
+[Equal normal openings](pai-2-compression.md#equal-normal-openings) reduced but did not eliminate missed detections on the second edge. Next vary the scan direction to follow each inward normal with a fixed projected phase step. Retain the original layouts and angles. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

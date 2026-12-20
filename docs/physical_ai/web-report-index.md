@@ -80,3 +80,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Camera roll](pai-2-compression.md#camera-roll-and-directional-sampling) reversed the directional ranking on an unchanged synthetic seam. These local ray counts do not measure WEB output.
 
 [Intermediate camera rolls](pai-2-compression.md#intermediate-rolls-and-a-second-edge) expose missed detections in the local stratified layout. No WEB execution or service issue is associated with this result.
+
+[Equal normal openings](pai-2-compression.md#equal-normal-openings) control for projected gap width in the local camera comparison. No WEB evidence or issue status changed.

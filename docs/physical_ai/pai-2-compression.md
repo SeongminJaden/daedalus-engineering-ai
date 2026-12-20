@@ -13560,3 +13560,14 @@ Run `python -m scripts.workcell_seam_edge` to reproduce the [additional views](w
 | Face 384 | 30/32 | 32/32 | 30/32 | 28/32 |
 
 The stratified pattern missed seven positions across these two sets, including three on the original edge. Its earlier perfect count depended on the tested views. Horizontal sampling retained full detection here, but missed six of eight positions at 90° in the original sweep. Holding base-X translation fixed changes the normal component of displacement on the second edge. The two patches share a mesh and cannot establish performance on independent parts.
+
+### Equal normal openings
+
+Run `python -m scripts.workcell_seam_normal` to reproduce the [normal displacement controls](workcell-seam-normal-v1.json). Using the same control geometry, translate each detached triangle 2 µm perpendicular to its first projected edge toward its third vertex. Retain the eight base-X scan positions and four intermediate camera rolls.
+
+| Face | Previous normal component (µm) | Decoded opening (µm) | Square | Horizontal | Vertical | Stratified |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 1.999 | 2.027 | 32/32 | 32/32 | 32/32 | 29/32 |
+| 384 | 1.379 | 1.981 | 32/32 | 32/32 | 31/32 | 30/32 |
+
+The ideal translations and decoded GLBs produced identical detection counts at every tested roll. On face 384 the square pattern recovered two positions, and the stratified pattern still missed two. The common base-X scan projects differently onto each normal. Equal opening width alone does not equalize sampling phase.

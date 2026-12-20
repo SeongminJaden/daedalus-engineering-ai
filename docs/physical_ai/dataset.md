@@ -1158,3 +1158,5 @@ The [first feedback archive](embodiment-transfer-closed-loop-v1.json) adds two f
 The [second feedback checkpoint](embodiment-transfer-closed-loop-v2.json) retains both original episodes and adds two half-bin trials. Pair by station, physical wall and model assignment. The new development digest receipt is a reproducibility check and adds no reserved episodes.
 
 The [third feedback checkpoint](embodiment-transfer-closed-loop-v3.json) adds two torque-only zero-phase trials. Its extension runner checks the parent digest, direct development receipt and exact assignment order before adding the next pair. Count the cumulative cases once.
+
+The [fourth transfer checkpoint](embodiment-transfer-closed-loop-v4.json) completes a balanced eight-condition subset at 5.94 mm. Its two new records use torque-only correction with half-bin encoder origin. The other 16 scheduled conditions have no outcomes yet.

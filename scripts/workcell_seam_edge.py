@@ -32,7 +32,7 @@ def study():
         pair = [round_trip(mesh, 0, gap) for gap in (0, 2)]
         control = pair[0][1]
         center = control.triangles[0, :2].mean(axis=0)
-        rows = evaluate(pair, control.faces, center, ANGLES)
+        rows = evaluate([m for _, m, _ in pair], control.faces, center, ANGLES)
         counts = {name: sum(r["detections"] for r in rows if r["layout"] == name) for name in LAYOUTS}
         results.append(dict(source_face=edge, center_xz_m=center[[0, 2]].tolist(),
                             pair_sha256=[sha256(p[0]).hexdigest() for p in pair], counts=counts, rows=rows))

@@ -1,0 +1,149 @@
+{
+  "angles_deg": [
+    22.5,
+    67.5,
+    112.5,
+    157.5
+  ],
+  "previous_sha256": "dd5148f99a359f6db1d650913cef6462b3f6607908719982f7b961bd3a577e22",
+  "results": [
+    {
+      "base_x_normal_um": 1.9993991953148644,
+      "candidate_sha256": "4fc6636a92cd71908f933401b4f25e47378c3cc255fae29205bd852120d55195",
+      "decoded_normal_um": [
+        2.0274100182628683,
+        2.0274100182628683,
+        2.0274100182628683
+      ],
+      "detections": {
+        "decoded": {
+          "horizontal": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "square": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "stratified": [
+            6,
+            8,
+            8,
+            7
+          ],
+          "vertical": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "ideal": {
+          "horizontal": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "square": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "stratified": [
+            6,
+            8,
+            8,
+            7
+          ],
+          "vertical": [
+            8,
+            8,
+            8,
+            8
+          ]
+        }
+      },
+      "face": 0,
+      "inward_xz": [
+        0.9996995976574322,
+        -0.0245094766073937
+      ]
+    },
+    {
+      "base_x_normal_um": 1.3791228756105667,
+      "candidate_sha256": "27780ec421932381a34967c430215597b5b91a9ce714f9cb7098bea2275d30ba",
+      "decoded_normal_um": [
+        1.9813397909437507,
+        1.9813397909437507,
+        1.9813397909437507
+      ],
+      "detections": {
+        "decoded": {
+          "horizontal": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "square": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "stratified": [
+            8,
+            8,
+            8,
+            6
+          ],
+          "vertical": [
+            8,
+            8,
+            7,
+            8
+          ]
+        },
+        "ideal": {
+          "horizontal": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "square": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "stratified": [
+            8,
+            8,
+            8,
+            6
+          ],
+          "vertical": [
+            8,
+            8,
+            7,
+            8
+          ]
+        }
+      },
+      "face": 384,
+      "inward_xz": [
+        0.6895614378052833,
+        -0.7242271905223596
+      ]
+    }
+  ],
+  "schema": "daedalus.seam_normal.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

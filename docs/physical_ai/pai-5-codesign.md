@@ -130,3 +130,5 @@ The [riser load screen](embodiment.md#inspection-riser-command-loads) retains al
 [Encoder phase comparison](embodiment.md#inspection-riser-encoder-phases) confirms that shifting the encoder origin did not reverse either structural failure in the matched lower-wall trials.
 
 The [torque-only comparison](embodiment.md#inspection-riser-torque-correction) preserves the observed separation between tracking accuracy and structural feasibility at zero phase. Compare the corresponding half-bin trials under the same limits.
+
+At the [lower endpoint](embodiment.md#inspection-riser-lower-wall), every model and encoder combination failed the displacement and support criteria on both risers. Keep the controller fixed for the nominal-wall comparison.
