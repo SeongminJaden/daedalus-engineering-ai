@@ -339,3 +339,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 [Velocity grid sensitivity](embodiment.md#velocity-grid-sensitivity-of-the-hold-rule) reverses the terminal error ranking on station 01. Compare dwell coverage and worst-case position error separately across both origins.
 
 [Fixed weights](embodiment.md#fixed-hold-weights-across-stations) give four dwell passes with either 75% or 100% early weight. Use the lower maximum terminal error of the early-only rule to select the next structural replay.
+
+[Cross-station support sizing](embodiment.md#support-stiffness-across-development-trajectories) raises the sampled stiffness requirement by 19.0%. The largest displacement coincides with the first payload update at all four development conditions.

@@ -371,3 +371,7 @@ Run `python -m scripts.workcell_paired_caps docs/physical_ai/complex-workcell-00
 For the [shared perturbation control](pai-2-compression.md#simultaneous-clearance-losses), run `python -m scripts.workcell_joint_clearance docs/physical_ai/complex-workcell-001.glb --candidate`. Confirm that the witnessed and upper counts agree on the identity pair. If a future export leaves a gap between counts, report both bounds.
 
 The [jacket crop controls](pai-2-compression.md#cable-identity-without-absolute-position) distinguish single-strand color loss from reflection ambiguity. Run `python -m scripts.workcell_jacket_windows` on the frozen scan. At width five with unknown direction, the alternating and grouped local fixtures each permit 8/8 correct crops. Preserve camera direction as a separate field in future APP observations.
+
+### Jacket landmark control
+
+The [local control pair](jacket-landmark-controls.zip) contains an unmarked bundle and a bundle with a distinct third jacket color at index 2. Verify GLB digests against the [placement sweep](workcell-jacket-landmark-v1.json). For each candidate, check 39 longitudinal positions at 5 mm intervals and three transverse offsets per strand. Reject unresolved or mixed colors before computing the [crop score](pai-2-compression.md#one-distinct-jacket-under-partial-visibility). Report whether all twelve three-strand views retain unique classification. The pair has only been tested locally.

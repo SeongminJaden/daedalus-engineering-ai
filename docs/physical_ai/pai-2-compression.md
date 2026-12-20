@@ -12510,3 +12510,19 @@ Run `python -m scripts.workcell_jacket_windows` for the [contiguous crop counts]
 With a known scan direction, four adjacent strands suffice to recover the source classes at all five starts. With equally likely directions, even the full export reads `A B A A A A B A` from either end. Reflection maps strand i to 7 − i, preserving its observed code while reversing its original class. Each crop therefore has an equally likely counterpart with the opposite labels. The grouped local control has the same single-strand ceiling but permits perfect recovery at width five in either direction.
 
 These are overlapping views of one synthetic harness. They measure ambiguity under exact color lookup. A calibrated camera pose or a geometric landmark gives additional information. This analysis extends the existing texture evidence without adding a service report.
+
+### One distinct jacket under partial visibility
+
+The [landmark sweep](workcell-jacket-landmark-v1.json) replaces one of eight jacket codes with a third color. The two original codes retain the equality pattern of archived WEB 400. Each crop can start anywhere and face either direction. We assume the layout is known and count a crop as resolved only if every matching observation implies the same alternating class sequence.
+
+| Marked index, starting at zero | Minimum consecutive strands for unambiguous classification |
+|---|---:|
+| None | Unresolved even at full width |
+| 0 or 7 | 7 |
+| 1 or 6 | 5 |
+| 2 or 5 | 3 |
+| 3 or 4 | 4 |
+
+Marking index 2 changes `A B A A A A B A` to `A B C A A A B A`. All twelve three-strand views resolve, including crops that exclude the mark. Only four of fourteen two-strand views resolve uniquely. A classifier that guesses the more frequent label in each ambiguous group can correctly classify at most ten of those fourteen views.
+
+Rebuild the [local GLB pair](jacket-landmark-controls.zip) with `python -m scripts.workcell_jacket_landmark --package controls.zip` using a new output path. The two fixtures have identical geometry and differ only in the vertex colors on strand 2. Each reproduces the assigned codes at 936 first hits. These synthetic controls test the lookup under exact codes. Whether a new color survives optimization remains untested.

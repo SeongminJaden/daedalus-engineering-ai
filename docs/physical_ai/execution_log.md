@@ -16366,3 +16366,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [75% early weight](embodiment.md#fixed-hold-weights-across-stations) passes all four development conditions but has 57.59 µm more worst-case terminal error than early-only. Next apply the existing tracked structural load calculation to the early-only heavy arm across both stations and velocity origins. Compare the required support stiffness with the prior row 02 estimate and keep rigid dwell separate.
 
 [Contiguous jacket views](pai-2-compression.md#cable-identity-without-absolute-position) show exact reflection ambiguity in archived WEB 400. Four visible strands suffice with known direction. The local grouped and alternating controls resolve all width-five crops in either direction. Next test whether a single distinguishable strand can break the ambiguity under partial visibility. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.
+
+### Structural envelope and one marked jacket — 2026-12-20 KST
+
+[Support sizing](embodiment.md#support-stiffness-across-development-trajectories) requires 1,833,355 N·m/rad rounded upward across the four early-only replays. All peaks occur at tick 98. Next isolate the first estimator update at station 01, half-bin origin. Compare immediate adoption with a short causal ramp using identical pre-update histories, checking peak displacement, torque clipping, joint travel and dwell.
+
+[Single marked strand](pai-2-compression.md#one-distinct-jacket-under-partial-visibility) resolves every width-three crop at index 2 or 5. The offline GLB pair matches geometry and resolves 936 rays per fixture. Next test a missing or misread landmark with the calibrated lookup frozen and separate abstentions from incorrect classifications. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

@@ -1696,3 +1696,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_weighted` for the
 | 100% | 4/4 | 423.85 µm | 3.301 mrad |
 
 All maxima occur at station 01 with zero velocity offset. The 75% rule maintains dwell through 4 s without torque clipping in every replay. It lowers the half-bin terminal errors to 64.09 and 72.92 µm relative to 196.71 and 194.30 µm for the early estimate alone. At zero offset, station 01 has only 18.56 µm left before the position limit. For the next structural analysis we retain the early estimate alone because it gives the smallest maximum error on these four development cases. This choice requires independent evaluation.
+
+### Support stiffness across development trajectories
+
+Run `python -m projects.manipulator.embodiment_fixture_section_early_structure` for the [tracked structural screen](embodiment-fixture-section-early-structure-v1.json). Each early-only replay reproduces the archived rigid outcome and the digest of 384 pre-hold samples. The beam calculation uses 768 substep starts per trajectory at 192 Hz. The reference support stiffness is 1,009,276 N·m/rad, rounded to the nearest unit.
+
+| Station | Velocity origin in bins | Peak displacement at reference support | Minimum stiffness for 1 µm, rounded up |
+|---|---:|---:|---:|
+| 01 | 0 | 1.415 µm | 1,825,554 N·m/rad |
+| 01 | 0.5 | 1.418 µm | 1,833,355 N·m/rad |
+| 02 | 0 | 1.289 µm | 1,540,432 N·m/rad |
+| 02 | 0.5 | 1.292 µm | 1,546,623 N·m/rad |
+
+All four rigid trajectories meet dwell. All four exceed the illustrative displacement budget at the reference stiffness. The common requirement is 19.0% above the previous row 02 estimate. Each peak occurs at tick 98 (0.5104 s), coincident with the first payload update. That coincidence motivates an intervention test. The calculation estimates equivalent-static deformation along rigid trajectories without feeding it back into the controller.

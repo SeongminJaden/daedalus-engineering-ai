@@ -1,0 +1,695 @@
+{
+  "schema": "daedalus.jacket_landmark.v1",
+  "scan_sha256": "105d9587ae65ed30c0dba783013369874cabc08cb042b9d52a01a33d6821bc93",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "base": [
+    [
+      45,
+      166,
+      160
+    ],
+    [
+      226,
+      110,
+      32
+    ],
+    [
+      45,
+      166,
+      160
+    ],
+    [
+      45,
+      166,
+      160
+    ],
+    [
+      45,
+      166,
+      160
+    ],
+    [
+      45,
+      166,
+      160
+    ],
+    [
+      226,
+      110,
+      32
+    ],
+    [
+      45,
+      166,
+      160
+    ]
+  ],
+  "landmark": [
+    42,
+    60,
+    224
+  ],
+  "cases": [
+    {
+      "index": null,
+      "minimum_width": null,
+      "scores": [
+        {
+          "width": 1,
+          "views": 16,
+          "distinct": 2,
+          "best_correct": 8,
+          "unambiguous": 0,
+          "majority_only": 8
+        },
+        {
+          "width": 2,
+          "views": 14,
+          "distinct": 3,
+          "best_correct": 7,
+          "unambiguous": 0,
+          "majority_only": 7
+        },
+        {
+          "width": 3,
+          "views": 12,
+          "distinct": 4,
+          "best_correct": 6,
+          "unambiguous": 0,
+          "majority_only": 6
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "distinct": 5,
+          "best_correct": 5,
+          "unambiguous": 0,
+          "majority_only": 5
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "distinct": 4,
+          "best_correct": 4,
+          "unambiguous": 0,
+          "majority_only": 4
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "distinct": 3,
+          "best_correct": 3,
+          "unambiguous": 0,
+          "majority_only": 3
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "distinct": 2,
+          "best_correct": 2,
+          "unambiguous": 0,
+          "majority_only": 2
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "distinct": 1,
+          "best_correct": 1,
+          "unambiguous": 0,
+          "majority_only": 1
+        }
+      ],
+      "fixture": {
+        "name": "unmarked.glb",
+        "sha256": "dfc3911589b3e37a6b0a1418e53d8db7e1a1a16865745da1155eb1b1cdfca44c",
+        "rays": 936
+      }
+    },
+    {
+      "index": 0,
+      "minimum_width": 7,
+      "scores": [
+        {
+          "width": 1,
+          "views": 16,
+          "distinct": 3,
+          "best_correct": 10,
+          "unambiguous": 2,
+          "majority_only": 8
+        },
+        {
+          "width": 2,
+          "views": 14,
+          "distinct": 5,
+          "best_correct": 9,
+          "unambiguous": 2,
+          "majority_only": 7
+        },
+        {
+          "width": 3,
+          "views": 12,
+          "distinct": 6,
+          "best_correct": 8,
+          "unambiguous": 4,
+          "majority_only": 6
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "distinct": 7,
+          "best_correct": 7,
+          "unambiguous": 4,
+          "majority_only": 5
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "distinct": 6,
+          "best_correct": 6,
+          "unambiguous": 4,
+          "majority_only": 4
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "distinct": 5,
+          "best_correct": 5,
+          "unambiguous": 4,
+          "majority_only": 3
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "distinct": 4,
+          "best_correct": 4,
+          "unambiguous": 4,
+          "majority_only": 2
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "distinct": 2,
+          "best_correct": 2,
+          "unambiguous": 2,
+          "majority_only": 1
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "minimum_width": 5,
+      "scores": [
+        {
+          "width": 1,
+          "views": 16,
+          "distinct": 3,
+          "best_correct": 10,
+          "unambiguous": 4,
+          "majority_only": 8
+        },
+        {
+          "width": 2,
+          "views": 14,
+          "distinct": 5,
+          "best_correct": 11,
+          "unambiguous": 8,
+          "majority_only": 7
+        },
+        {
+          "width": 3,
+          "views": 12,
+          "distinct": 7,
+          "best_correct": 10,
+          "unambiguous": 8,
+          "majority_only": 6
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "distinct": 9,
+          "best_correct": 9,
+          "unambiguous": 8,
+          "majority_only": 5
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "distinct": 8,
+          "best_correct": 8,
+          "unambiguous": 8,
+          "majority_only": 4
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "distinct": 6,
+          "best_correct": 6,
+          "unambiguous": 6,
+          "majority_only": 3
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "distinct": 4,
+          "best_correct": 4,
+          "unambiguous": 4,
+          "majority_only": 2
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "distinct": 2,
+          "best_correct": 2,
+          "unambiguous": 2,
+          "majority_only": 1
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "minimum_width": 3,
+      "scores": [
+        {
+          "width": 1,
+          "views": 16,
+          "distinct": 3,
+          "best_correct": 10,
+          "unambiguous": 2,
+          "majority_only": 8
+        },
+        {
+          "width": 2,
+          "views": 14,
+          "distinct": 7,
+          "best_correct": 10,
+          "unambiguous": 4,
+          "majority_only": 7
+        },
+        {
+          "width": 3,
+          "views": 12,
+          "distinct": 10,
+          "best_correct": 12,
+          "unambiguous": 12,
+          "majority_only": 6
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "distinct": 10,
+          "best_correct": 10,
+          "unambiguous": 10,
+          "majority_only": 5
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "distinct": 8,
+          "best_correct": 8,
+          "unambiguous": 8,
+          "majority_only": 4
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "distinct": 6,
+          "best_correct": 6,
+          "unambiguous": 6,
+          "majority_only": 3
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "distinct": 4,
+          "best_correct": 4,
+          "unambiguous": 4,
+          "majority_only": 2
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "distinct": 2,
+          "best_correct": 2,
+          "unambiguous": 2,
+          "majority_only": 1
+        }
+      ],
+      "fixture": {
+        "name": "strand-2.glb",
+        "sha256": "8ae5530ec49954f8f77771ffb85401fe6c47c22d4a920f6c47e6633cec07e5dc",
+        "rays": 936
+      }
+    },
+    {
+      "index": 3,
+      "minimum_width": 4,
+      "scores": [
+        {
+          "width": 1,
+          "views": 16,
+          "distinct": 3,
+          "best_correct": 10,
+          "unambiguous": 2,
+          "majority_only": 8
+        },
+        {
+          "width": 2,
+          "views": 14,
+          "distinct": 5,
+          "best_correct": 9,
+          "unambiguous": 4,
+          "majority_only": 7
+        },
+        {
+          "width": 3,
+          "views": 12,
+          "distinct": 8,
+          "best_correct": 10,
+          "unambiguous": 8,
+          "majority_only": 6
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "distinct": 10,
+          "best_correct": 10,
+          "unambiguous": 10,
+          "majority_only": 5
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "distinct": 8,
+          "best_correct": 8,
+          "unambiguous": 8,
+          "majority_only": 4
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "distinct": 6,
+          "best_correct": 6,
+          "unambiguous": 6,
+          "majority_only": 3
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "distinct": 4,
+          "best_correct": 4,
+          "unambiguous": 4,
+          "majority_only": 2
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "distinct": 2,
+          "best_correct": 2,
+          "unambiguous": 2,
+          "majority_only": 1
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "minimum_width": 4,
+      "scores": [
+        {
+          "width": 1,
+          "views": 16,
+          "distinct": 3,
+          "best_correct": 10,
+          "unambiguous": 2,
+          "majority_only": 8
+        },
+        {
+          "width": 2,
+          "views": 14,
+          "distinct": 5,
+          "best_correct": 9,
+          "unambiguous": 4,
+          "majority_only": 7
+        },
+        {
+          "width": 3,
+          "views": 12,
+          "distinct": 8,
+          "best_correct": 10,
+          "unambiguous": 8,
+          "majority_only": 6
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "distinct": 10,
+          "best_correct": 10,
+          "unambiguous": 10,
+          "majority_only": 5
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "distinct": 8,
+          "best_correct": 8,
+          "unambiguous": 8,
+          "majority_only": 4
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "distinct": 6,
+          "best_correct": 6,
+          "unambiguous": 6,
+          "majority_only": 3
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "distinct": 4,
+          "best_correct": 4,
+          "unambiguous": 4,
+          "majority_only": 2
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "distinct": 2,
+          "best_correct": 2,
+          "unambiguous": 2,
+          "majority_only": 1
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "minimum_width": 3,
+      "scores": [
+        {
+          "width": 1,
+          "views": 16,
+          "distinct": 3,
+          "best_correct": 10,
+          "unambiguous": 2,
+          "majority_only": 8
+        },
+        {
+          "width": 2,
+          "views": 14,
+          "distinct": 7,
+          "best_correct": 10,
+          "unambiguous": 4,
+          "majority_only": 7
+        },
+        {
+          "width": 3,
+          "views": 12,
+          "distinct": 10,
+          "best_correct": 12,
+          "unambiguous": 12,
+          "majority_only": 6
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "distinct": 10,
+          "best_correct": 10,
+          "unambiguous": 10,
+          "majority_only": 5
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "distinct": 8,
+          "best_correct": 8,
+          "unambiguous": 8,
+          "majority_only": 4
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "distinct": 6,
+          "best_correct": 6,
+          "unambiguous": 6,
+          "majority_only": 3
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "distinct": 4,
+          "best_correct": 4,
+          "unambiguous": 4,
+          "majority_only": 2
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "distinct": 2,
+          "best_correct": 2,
+          "unambiguous": 2,
+          "majority_only": 1
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "minimum_width": 5,
+      "scores": [
+        {
+          "width": 1,
+          "views": 16,
+          "distinct": 3,
+          "best_correct": 10,
+          "unambiguous": 4,
+          "majority_only": 8
+        },
+        {
+          "width": 2,
+          "views": 14,
+          "distinct": 5,
+          "best_correct": 11,
+          "unambiguous": 8,
+          "majority_only": 7
+        },
+        {
+          "width": 3,
+          "views": 12,
+          "distinct": 7,
+          "best_correct": 10,
+          "unambiguous": 8,
+          "majority_only": 6
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "distinct": 9,
+          "best_correct": 9,
+          "unambiguous": 8,
+          "majority_only": 5
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "distinct": 8,
+          "best_correct": 8,
+          "unambiguous": 8,
+          "majority_only": 4
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "distinct": 6,
+          "best_correct": 6,
+          "unambiguous": 6,
+          "majority_only": 3
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "distinct": 4,
+          "best_correct": 4,
+          "unambiguous": 4,
+          "majority_only": 2
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "distinct": 2,
+          "best_correct": 2,
+          "unambiguous": 2,
+          "majority_only": 1
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "minimum_width": 7,
+      "scores": [
+        {
+          "width": 1,
+          "views": 16,
+          "distinct": 3,
+          "best_correct": 10,
+          "unambiguous": 2,
+          "majority_only": 8
+        },
+        {
+          "width": 2,
+          "views": 14,
+          "distinct": 5,
+          "best_correct": 9,
+          "unambiguous": 2,
+          "majority_only": 7
+        },
+        {
+          "width": 3,
+          "views": 12,
+          "distinct": 6,
+          "best_correct": 8,
+          "unambiguous": 4,
+          "majority_only": 6
+        },
+        {
+          "width": 4,
+          "views": 10,
+          "distinct": 7,
+          "best_correct": 7,
+          "unambiguous": 4,
+          "majority_only": 5
+        },
+        {
+          "width": 5,
+          "views": 8,
+          "distinct": 6,
+          "best_correct": 6,
+          "unambiguous": 4,
+          "majority_only": 4
+        },
+        {
+          "width": 6,
+          "views": 6,
+          "distinct": 5,
+          "best_correct": 5,
+          "unambiguous": 4,
+          "majority_only": 3
+        },
+        {
+          "width": 7,
+          "views": 4,
+          "distinct": 4,
+          "best_correct": 4,
+          "unambiguous": 4,
+          "majority_only": 2
+        },
+        {
+          "width": 8,
+          "views": 2,
+          "distinct": 2,
+          "best_correct": 2,
+          "unambiguous": 2,
+          "majority_only": 1
+        }
+      ]
+    }
+  ],
+  "scope": "Synthetic vertex colors preserve only the equality pattern of archived WEB 400. Replace one strand with a distinct third code. Equal contiguous starts and both directions. Alternating target labels. Exact colors and known bundle layout."
+}
