@@ -411,3 +411,5 @@ The [station 02 encoder comparison](embodiment.md#station-02-encoder-origin) imp
 [Station 02 wall underestimation](embodiment.md#station-02-wall-underestimation) reduced terminal error and increased trajectory RMS for both schedules. Keep both metrics alongside structural feasibility in transfer decisions.
 
 [Opposite reading errors](embodiment.md#opposite-wall-reading-errors) give asymmetric tracking and terminal responses. Use both signs when testing the interaction between controller geometry and estimator quantization.
+
+The [station 02 interaction](embodiment.md#wall-reading-and-encoder-phase) reverses the sign of the terminal response to a low wall reading. Report the encoder origin alongside any proposed calibration adjustment.

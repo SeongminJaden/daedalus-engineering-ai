@@ -2117,3 +2117,9 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_symmetry` fo
 | 4 | +6.580 | −31.935 | −12.678 | 328,601 |
 
 All six development runs met the sampled structural and dwell criteria without clipping. For both schedules the lower reading reduced terminal error by 127.773 µm while the higher reading increased it by 1.122 µm. The response is asymmetric at these offsets. The three readings do not bound the intervening values.
+
+### Wall reading and encoder phase
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_interaction` for the [paired station 02 study](embodiment-fixture-section-wall-interaction-v1.json). Compare 6.08 and 6.10 mm readings on the 6.10 mm plant at zero and half-step encoder origins. The interaction subtracts the matched-reading phase effect from the low-reading phase effect within each frozen schedule.
+
+For both schedules, underestimating wall thickness reduced terminal error by 127.773 µm at zero phase but increased it by 3.105 µm at half phase. The resulting 130.878 µm interaction shows why a correction estimated at one origin may fail at another. Tracking RMS interactions were +27.784 and +27.626 µm for three and four updates respectively. All eight development simulations passed the sampled structural and dwell criteria. The comparison covers two discrete encoder origins.

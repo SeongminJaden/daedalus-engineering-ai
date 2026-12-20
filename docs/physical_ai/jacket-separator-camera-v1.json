@@ -1,0 +1,430 @@
+{
+  "schema": "daedalus.separator_camera.v1",
+  "plan_sha256": "3eb93746cf0fe4648ca990b8d6a9a848b4cb452a96f83ceeefcfce59dfe13f71",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "comparison": "WEB 400",
+  "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "subsamples_per_axis": 16,
+  "pixel_pitch_mm": 0.1,
+  "crop_px": [
+    58,
+    46
+  ],
+  "phase_fractions": [
+    0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "scope": "X-major quarter-pixel shifts. Half-visible pixels pass. Full scene and four-cable subsets agree at all sampled rays. Ideal binary visibility without optics or noise.",
+  "rows": [
+    {
+      "camera_z_m": 0.0515,
+      "first_cable": 1,
+      "phases": [
+        {
+          "lost": 106,
+          "gained": 72,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 94,
+          "gained": 82,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 112,
+          "gained": 54,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 130,
+          "gained": 58,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 106,
+          "gained": 72,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 93,
+          "gained": 83,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 111,
+          "gained": 54,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 129,
+          "gained": 58,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 106,
+          "gained": 71,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 93,
+          "gained": 83,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 110,
+          "gained": 54,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 128,
+          "gained": 58,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 106,
+          "gained": 71,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 93,
+          "gained": 82,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 110,
+          "gained": 53,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 128,
+          "gained": 58,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        }
+      ]
+    },
+    {
+      "camera_z_m": 0.0515,
+      "first_cable": 4,
+      "phases": [
+        {
+          "lost": 63,
+          "gained": 32,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 48,
+          "gained": 58,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 90,
+          "gained": 31,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 78,
+          "gained": 2,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 64,
+          "gained": 31,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 49,
+          "gained": 58,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 90,
+          "gained": 31,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 78,
+          "gained": 1,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 64,
+          "gained": 31,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 50,
+          "gained": 58,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 90,
+          "gained": 31,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 79,
+          "gained": 1,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 65,
+          "gained": 31,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 50,
+          "gained": 58,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 90,
+          "gained": 30,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 80,
+          "gained": 1,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        }
+      ]
+    },
+    {
+      "camera_z_m": 0.0915,
+      "first_cable": 1,
+      "phases": [
+        {
+          "lost": 133,
+          "gained": 116,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 145,
+          "gained": 116,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 99,
+          "gained": 122,
+          "source_min_px": 31,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 115,
+          "gained": 95,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 133,
+          "gained": 116,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 145,
+          "gained": 116,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 99,
+          "gained": 122,
+          "source_min_px": 31,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 115,
+          "gained": 95,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 132,
+          "gained": 116,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 144,
+          "gained": 116,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 98,
+          "gained": 122,
+          "source_min_px": 31,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 113,
+          "gained": 95,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 132,
+          "gained": 116,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 144,
+          "gained": 116,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 98,
+          "gained": 122,
+          "source_min_px": 31,
+          "candidate_min_px": 31
+        },
+        {
+          "lost": 114,
+          "gained": 94,
+          "source_min_px": 32,
+          "candidate_min_px": 31
+        }
+      ]
+    },
+    {
+      "camera_z_m": 0.0915,
+      "first_cable": 4,
+      "phases": [
+        {
+          "lost": 66,
+          "gained": 0,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 49,
+          "gained": 14,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 33,
+          "gained": 45,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 67,
+          "gained": 20,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 67,
+          "gained": 0,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 50,
+          "gained": 15,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 33,
+          "gained": 45,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 67,
+          "gained": 20,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 67,
+          "gained": 0,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 51,
+          "gained": 15,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 34,
+          "gained": 45,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 67,
+          "gained": 20,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 67,
+          "gained": 0,
+          "source_min_px": 32,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 51,
+          "gained": 15,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 34,
+          "gained": 45,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        },
+        {
+          "lost": 67,
+          "gained": 20,
+          "source_min_px": 31,
+          "candidate_min_px": 30
+        }
+      ]
+    }
+  ]
+}

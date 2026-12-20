@@ -16582,3 +16582,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 02 reading symmetry](embodiment.md#opposite-wall-reading-errors) shows different magnitudes for opposite errors at zero phase. Next test 6.08 mm at half phase and measure the interaction by subtracting the matched phase effect from the low-reading phase effect. Retain the same frozen support ratings.
 
 [WEB 400 four-cable control](pai-2-compression.md#four-cable-separator-control) preserves the angular witnesses and width decisions after extracting four jackets from the archived output. Next assess whether a fixed camera can resolve the projected differences between the two cable pairs under the archived workcell view. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Reading and phase interaction and separator visibility — 2026-12-20 KST
+
+[Station 02 low-reading interaction](embodiment.md#wall-reading-and-encoder-phase) reversed the terminal effect across origins. Next complete the 6.12 mm half-step runs, then rank both schedules across the matched six conditions with frozen ratings.
+
+[WEB 400 camera comparison](pai-2-compression.md#camera-visibility-at-the-separator) found narrower openings in 60 of 64 comparisons at 16 and 32 subrays per axis. The reduced source preserved all projected masks. Next test whether a calibrated threshold on apparent width can distinguish source and export under unknown pixel phase. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

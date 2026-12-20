@@ -12922,3 +12922,16 @@ The [reduced source](jacket-separator-001.glb) retains cables 1, 2, 4 and 5 in t
 The [paired replay](jacket-separator-001.json) also extracts the same four names from the archived WEB 400 output. Those 8,455 triangles reproduce both angular witnesses and all four width decisions. All widths clear on the source. The export excludes 2.540 and 2.536 mm throughout the command domain and clears 2.535 and 2.530 mm at −27 µm.
 
 This check isolates the geometry needed to reproduce the decision after compression. Processing only the four source cables could change the optimizer's allocation of triangles. That experiment remains open.
+
+### Camera visibility at the separator
+
+Run `python -m scripts.jacket_separator_camera` with the archived WEB 400 export for the [paired visibility counts](jacket-separator-camera-v1.json). The two fixed cameras project the nominal gaps between cables 1 and 2 and between 4 and 5 onto the inspection plane. Each crop spans 58 × 46 pixels at 0.1 mm per pixel on that plane. We count a pixel as open when at least half its subrays reach the plane. The minimum opening is the narrowest contiguous run across the 58 columns.
+
+| Camera Z (mm) | Gap | Source minimum (px) | Export minimum (px) | Phases with narrower opening |
+| ---: | --- | ---: | ---: | ---: |
+| 51.5 | 1–2 | 31–32 | 30 | 16/16 |
+| 51.5 | 4–5 | 31–32 | 30 | 16/16 |
+| 91.5 | 1–2 | 31–32 | 31 | 12/16 |
+| 91.5 | 4–5 | 31–32 | 30 | 16/16 |
+
+At 16 × 16 subrays per pixel, each comparison lost at least 33 open pixels. The minimum opening shrank in 60 of 64 comparisons. Using 32 × 32 gave the same count, while 8 × 8 gave 56. Full-scene and four-cable visibility agreed at every sampled ray. These ideal projections detect silhouette changes. They cannot establish the one-micrometre blade-width boundary or predict performance with optical blur.
