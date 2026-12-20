@@ -986,3 +986,5 @@ The [support tolerance record](embodiment-fixture-section-support-tolerance-v1.j
 The [ramp matrix](embodiment-fixture-section-ramp-matrix-v1.json) marks the previously archived station 01 half-bin ramp with `reused_ramp`. Count three new trajectories. Pair by station and quantization origin and retain separate structural, dwell and transfer metrics.
 
 The [root bending record](embodiment-fixture-section-ramp-stress-v1.json) retains the signed corner stress, local moment and tool displacement at each extremum. Compare magnitudes when selecting a stress peak. Preserve separate peak ticks even when they coincide.
+
+The [wall perturbations](embodiment-fixture-section-ramp-wall-v1.json) record actual and controller sections independently. Changing plant inertia changes the pre-fit trajectory. Keep each prefix digest and compare under shared task, payload and update schedule.

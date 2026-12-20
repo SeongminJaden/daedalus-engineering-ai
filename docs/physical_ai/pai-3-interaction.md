@@ -351,3 +351,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 [Uniform four-update adoption](embodiment.md#uniform-payload-ramp-across-stations) meets the sampled 1.8 MN·m/rad support criterion in four of four cases. Transfer RMS increases by 0.197 to 0.199 mm relative to immediate adoption.
 
 [Matched bending and displacement](embodiment.md#bending-stress-during-payload-adoption) leave 6.52 nm of displacement margin for the station 01 half-bin ramp at 1.8 MN·m/rad. Check sensitivity to wall thickness before treating the nominal geometry as sufficient.
+
+[Wall variation](embodiment.md#wall-thickness-with-a-fixed-controller-model) causes dwell failure at both 5.9 and 6.1 mm with nominal 6 mm control geometry. The thicker wall also exceeds the displacement allowance despite lower root bending stress.

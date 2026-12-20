@@ -16402,3 +16402,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Biaxial bending](embodiment.md#bending-stress-during-payload-adoption) peaks with displacement for both schedules. Next perturb the 6 mm wall by ±0.1 mm in the limiting ramp case with fixed external dimensions. Keep nominal controller geometry and update plant inertia and beam properties together. Verify tracking, stress and displacement against the nominal replay.
 
 [Bounded localization](pai-2-compression.md#localization-error-after-a-missing-detection) permits wrong decisions in 36 of 40 width-four views at a 2.26 mm radius. Next compare continuous relative coordinates with the binary gap lookup, allowing an unknown common translation. Offline fixture only. No new organizer email. Live issue reports and APP eligibility remain unverified. No uploads or spending.
+
+### Wall perturbations and relative positions — 2026-12-20 KST
+
+[Nominal controller](embodiment.md#wall-thickness-with-a-fixed-controller-model) misses dwell at both perturbed walls. Next use the actual section in the controller, predictor and estimator for the same two plants. Compare each with its fixed-model control and separate rigid recovery from structural feasibility. Treat exact wall knowledge as a calibration diagnostic.
+
+[Relative coordinates](pai-2-compression.md#continuous-relative-positions-after-deletion) show no coverage gain over binary pitch away from the 2.25 mm boundary. Next test whether changing landmark placement improves worst-case coverage with one deletion and 2.26 mm center uncertainty while retaining the earlier width-five code guarantee. Local fixture only. No new organizer email. Live issue reports and APP eligibility remain unverified. No uploads or spending.

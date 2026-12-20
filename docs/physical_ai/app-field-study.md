@@ -385,3 +385,5 @@ For the [landmark confusion control](pai-2-compression.md#confusing-one-landmark
 Run `python -m scripts.workcell_jacket_deletion` for the [missing detection control](pai-2-compression.md#one-missing-strand-without-a-known-slot). The script checks the fixture hash and pitch, scans the intact GLB and removes one detection per crop in memory. Record the remaining class vector in image order. The 13.5 mm cutoff assumes metric spacing.
 
 For the [localization control](pai-2-compression.md#localization-error-after-a-missing-detection), keep the exact GLB coordinates and the equality convention at 13.5 mm. Report coverage under bounded errors separately from measured camera accuracy.
+
+The [continuous position control](pai-2-compression.md#continuous-relative-positions-after-deletion) compares archived GLB centers with ideal 9 mm spacing. Retain both coordinate sets when checking any future change near the 2.25 mm ambiguity boundary.

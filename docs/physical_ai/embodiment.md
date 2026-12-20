@@ -1771,3 +1771,15 @@ Run `python -m projects.manipulator.embodiment_fixture_section_ramp_stress` for 
 | Four updates | 59.885 kPa | 0.99348 µm | 0.54167 s |
 
 The ramp reduces peak nominal bending stress by 1.69%. It leaves only 6.52 nm of modeled margin under the 1 µm displacement limit. The stress calculation excludes axial and shear stresses and local stress concentrations. The sampled equivalent-static result does not establish strength or fatigue life.
+
+### Wall thickness with a fixed controller model
+
+Run `python -m projects.manipulator.embodiment_fixture_section_ramp_wall` for the [three wall replays](embodiment-fixture-section-ramp-wall-v1.json). Keep the outer section at 80 × 100 mm and the controller, predictor and payload estimator at 6 mm nominal wall thickness. Change the wall in both the rigid plant and beam calculation. All cases use the station 01 half-bin ramp and 1.8 MN·m/rad support.
+
+| Wall | Forearm mass | Estimated payload | Terminal error | Peak bending stress | Peak displacement |
+|---|---:|---:|---:|---:|---:|
+| 5.9 mm | 779.51 g | 547.95 g | 655.86 µm | 60.025 kPa | 0.98314 µm |
+| 6.0 mm | 791.78 g | 550.49 g | 196.71 µm | 59.885 kPa | 0.99348 µm |
+| 6.1 mm | 804.01 g | 552.88 g | 968.11 µm | 59.744 kPa | 1.00370 µm |
+
+The simulated payload remains 550 g. Only the nominal case achieves dwell, confirmed at 2.25 s. All three runs finish without torque clipping. The thicker wall reduces nominal bending stress but exceeds the 1 µm displacement allowance by 3.70 nm. Stress and displacement peak at tick 104 in each case. The three discrete samples do not define a continuous manufacturing tolerance. Structural response is evaluated along the rigid trajectory.

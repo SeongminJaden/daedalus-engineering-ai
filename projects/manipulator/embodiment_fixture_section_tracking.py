@@ -27,7 +27,7 @@ def ramp_mass(prior_mass, target_mass, tick, duration):
     return prior_mass + (target_mass-prior_mass)*tick/duration
 
 
-def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None, retain_early_mass=False, velocity_phase=0., three_quarter_early=False, early_ramp_updates=1):
+def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None, retain_early_mass=False, velocity_phase=0., three_quarter_early=False, early_ramp_updates=1, controller_dims=None):
     if hold_mass_override_kg is not None and not (np.isfinite(hold_mass_override_kg) and hold_mass_override_kg>=0):
         raise ValueError("Invalid hold mass override")
     if three_quarter_early and (retain_early_mass or hold_mass_override_kg is not None):
@@ -40,9 +40,10 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
     spec=ref.load_spec((ref.ROOT/"embodiment-task-family-v1.json").read_bytes())
     model,task,design=ref.inputs(role,task_id)
     plant=section_arm(model,dims)
-    predictor_model=plant if predictor_uses_plant else model
-    torque_model=plant if torque_uses_plant else model
-    estimator_model=plant if estimator_uses_plant else model
+    control_section=plant if controller_dims is None else section_arm(model,controller_dims)
+    predictor_model=control_section if predictor_uses_plant else model
+    torque_model=control_section if torque_uses_plant else model
+    estimator_model=control_section if estimator_uses_plant else model
     ctrl=spec["controller"]
     com=ctrl["known_payload_center_tool_m"]
     nominal_mass=ctrl["nominal_payload_kg"]

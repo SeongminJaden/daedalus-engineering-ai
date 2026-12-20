@@ -12588,3 +12588,15 @@ For four nominal strands with one missing detection, the frozen lookup uses the 
 | 2.26 mm | 0 | 36 | 4 | 36 |
 
 The nominal half-gap difference is 4.5 mm. Two opposing center errors of 2.25 mm can reach that difference. At the boundary, the calculation uses the actual GLB coordinates. With 2.26 mm errors the bounded rule avoids all wrong labels, but only four views remain unambiguous for every permitted perturbation. Counts describe possible outcomes per view, not error probabilities. These are synthetic perturbations of the local fixture.
+
+### Continuous relative positions after deletion
+
+Run `python -m scripts.workcell_jacket_relative` to reproduce the [relative-coordinate comparison](workcell-jacket-relative-v1.json). Compare views with identical visible colors and different label vectors. Let d be the difference between their ordered center coordinates. The best common translation centers the extremes of d. Because each candidate can account for an error radius r, their possible observations overlap when max(d) − min(d) ≤ 4r.
+
+| Center radius | Continuous coordinates, resolved views | Binary gaps, resolved views |
+|---|---:|---:|
+| 2.24 mm | 40/40 | 40/40 |
+| 2.25 mm | 14/40 | 10/40 |
+| 2.26 mm | 4/40 | 4/40 |
+
+The table covers one missing detection among four adjacent strands, with unknown direction and fixed metric scale. At exactly 2.25 mm, replacing the GLB centers with ideal 9 mm pitch reduces both counts to 4/40. The apparent gain depends on small coordinate deviations at the decision boundary. The synthetic control gives no evidence of a robust advantage at this pitch.
