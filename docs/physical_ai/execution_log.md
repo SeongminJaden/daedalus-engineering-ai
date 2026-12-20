@@ -16636,3 +16636,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Two-station selection](embodiment.md#design-selection-across-two-stations) verifies 48 design-condition pairs. Next package the reconciled matrix as a versioned design-input benchmark with stable paired IDs and provenance. Compare joint choice against fixed-wall and fixed-schedule baselines under identical caps, retaining infeasible cases. Keep these development data separate from held-out tasks.
 
 [Gap transfer](pai-2-compression.md#transferring-an-obstruction-allowance-across-gaps) separates the two meshes at gap 4–5 in both cameras with a source-derived threshold. Next consolidate gap, pose, obstruction and blade decisions into a compact reproducible offline evidence package for the workcell. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Paired benchmark and portable workcell evidence — 2026-12-20 KST
+
+[Benchmark v1](dataset.md#design-benchmark-v1) packages 48 development records and eight scenarios. Next implement a reusable design query over the frozen benchmark for arbitrary mass, stiffness and tracking limits. Return qualifying designs, active constraints and explicit infeasibility. Preserve the eight reference decisions.
+
+[Portable separator evidence](pai-2-compression.md#portable-separator-evidence) passed extracted source and archived-export replays. Next verify candidate frame and units before scoring and add controlled misregistration and missing-name regressions. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

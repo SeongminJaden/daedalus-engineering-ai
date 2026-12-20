@@ -463,3 +463,5 @@ For the [paired camera control](pai-2-compression.md#single-and-paired-camera-de
 Run `python -m scripts.jacket_separator_occlusion --candidate docs/physical_ai/jacket-separator-001.glb` for the [obstruction control](pai-2-compression.md#partial-obstruction-of-the-inspection-window). Source and candidate should give identical counts at every area budget, including nonzero alerts. A failed central-square check invalidates the full-area subtraction assumption.
 
 For the [gap transfer control](pai-2-compression.md#transferring-an-obstruction-allowance-across-gaps), run `python -m scripts.jacket_separator_transfer --candidate docs/physical_ai/jacket-separator-001.glb`. Neither view should flag the uncompressed subset, even at the 4 px² obstruction budget. Keep the source-only threshold unchanged for a future registered desktop export.
+
+The [offline separator package](separator-evidence-v1.zip) combines the source fixtures and registered export checks. Run the [source control](separator-evidence.md) before evaluating any desktop output. Keep the optimizer build and settings with the candidate digest. No APP result is included.

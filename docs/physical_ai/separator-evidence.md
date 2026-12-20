@@ -1,0 +1,34 @@
+# Cable separator inspection from WEB 400
+
+This offline package pairs the synthetic workcell and four-cable source control with archived measurements. The returned service GLB is excluded. No account or upload is needed. The reference columns describe one full-scene export. A separately compressed subset may behave differently.
+
+## Reproduce
+
+Use Python 3.12 with the packages in `requirements.txt` available. From the extracted directory, verify the files and run the source control.
+
+```sh
+shasum -a 256 -c SHA256SUMS
+python -m scripts.separator_evidence
+```
+
+To evaluate a locally available export, preserve the original metre units, world frame and cable names 1, 2, 4 and 5. Run the following command with its path.
+
+```sh
+python -m scripts.separator_evidence --candidate returned.glb
+```
+
+The output distinguishes the source control, a digest-matched archived export and other local candidates. Only a matching export replays the original service decisions. The script checks the extracted file digests and compares summary decisions. The individual JSON reports in `docs/physical_ai` contain the underlying measurements and assumptions.
+
+## Read the results
+
+| Test | Four-cable source | Archived WEB 400 |
+| --- | --- | --- |
+| 2,535 µm blade | Clear at −27 µm | Clear at −27 µm |
+| 2,536 µm blade | Clear at −27 µm | Overlap possible at every allowed shift |
+| Gap 1–2 alerts at zero obstruction | 0 / 0 | 3,120 / 2,040 |
+| Gap 1–2 alerts with 1 px² covered | 524 / 3,120 | 3,120 / 2,640 |
+| Gap 4–5 alerts with 4 px² covered | 0 / 0 | 3,120 / 3,120 |
+
+Camera counts follow nominal Z positions 51.5 and 91.5 mm. Each view combines 13 camera translations with 240 pixel phases. The two gaps use different area thresholds. An alert means the projected opening fell below its limit. The source itself can trigger alerts when obstructed. Counts are deterministic projections, not independent trials.
+
+The blade check uses ±0.1° rotation, a −50 to 0 µm shift range, ±1 mm axial motion, ±10 µm lateral error, ±2 µm local center error and ±4 µm full-width error. An unresolved result means the enclosure and contact witnesses did not settle feasibility. Projected clearance does not predict assembly force or hardware success.

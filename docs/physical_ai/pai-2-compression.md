@@ -13034,3 +13034,9 @@ Run `python -m scripts.jacket_separator_transfer` for the [gap 4–5 transfer](j
 | 91.5 | 1,825.894 | 1,807.643 | 0/3,120 | 3,120/3,120 |
 
 An opaque obstruction can only reduce visible area. The fully obstructed budget on the source and the clear export therefore bound the two error directions. Both cameras separate the sampled cases across all intermediate losses. Each view covers 13 translations and 240 pixel phases on the same archived workcell. The two gaps share geometry and prior studies examined both, so this is a within-scene transfer check.
+
+### Portable separator evidence
+
+[Download the offline package](separator-evidence-v1.zip) and read the [replay guide](separator-evidence.md). The archive includes the original synthetic workcell, the four-cable control, analysis code, file digests and measured decisions. From the extracted directory run `python -m scripts.separator_evidence` with the listed dependencies. Supply `--candidate returned.glb` to compare a local export. The original returned mesh is excluded.
+
+The extracted package reproduced the source controls and, when supplied the archived WEB 400 output, matched its blade, camera, obstruction and gap-transfer decisions. The summary distinguishes candidate measurements from archived reference values.

@@ -2197,3 +2197,9 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_four_high` f
 | 2.07 | 5.90 mm, three updates | 5.90 mm, three updates |
 
 At 0.79 kg, increasing the ceiling from 2.05 to 2.07 MN·m/rad permits a schedule change that reduces worst tracking RMS from 8.475853 to 8.410848 mm. It requires 19,652 N·m/rad more nominal stiffness. Selection minimizes worst tracking RMS among qualifying designs. The mass budget excludes the support, and structural deformation does not feed back into simulated motion. These are sampled development results.
+
+### Paired design benchmark
+
+Run `python -m projects.manipulator.embodiment_design_benchmark` to rebuild the [versioned benchmark](embodiment-design-benchmark-v1.json). Each design faces the same twelve station, reading-error and encoder-origin combinations. Compare joint selection with four alternatives that fix either a wall thickness or an update count. Each alternative optimizes its remaining choice under the same caps. Each wall and schedule retains its previously sized support.
+
+Joint selection finds a feasible design in six of eight scenarios. At 0.81 kg and 2.05 MN·m/rad, fixing either the 5.90 mm wall or four updates increases worst transfer RMS by 59.984 µm. At 0.79 kg under the same stiffness ceiling, that combination is the only feasible design. Two lower stiffness ceilings leave the lighter mass budget infeasible. The benchmark scores the same development conditions used for selection.

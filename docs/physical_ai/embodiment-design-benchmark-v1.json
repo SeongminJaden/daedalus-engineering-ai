@@ -1,0 +1,2037 @@
+{
+  "criteria": {
+    "max_displacement_m": 1e-06,
+    "minimum_effective_stiffness_margin_nm_rad": 36500.0,
+    "objective": "Minimize worst transfer position RMS over the twelve conditions after qualification.",
+    "support_loss_fraction": 0.1
+  },
+  "designs": [
+    {
+      "actual_wall_mm": 5.9,
+      "design_id": "wall-5.90mm-updates-3",
+      "forearm_mass_kg": 0.7795068563076925,
+      "nominal_stiffness_nm_rad": 2066431.6129744481,
+      "updates": 3
+    },
+    {
+      "actual_wall_mm": 5.9,
+      "design_id": "wall-5.90mm-updates-4",
+      "forearm_mass_kg": 0.7795068563076925,
+      "nominal_stiffness_nm_rad": 2046779.896817553,
+      "updates": 4
+    },
+    {
+      "actual_wall_mm": 6.1,
+      "design_id": "wall-6.10mm-updates-3",
+      "forearm_mass_kg": 0.8040142163076924,
+      "nominal_stiffness_nm_rad": 2025388.403348541,
+      "updates": 3
+    },
+    {
+      "actual_wall_mm": 6.1,
+      "design_id": "wall-6.10mm-updates-4",
+      "forearm_mass_kg": 0.8040142163076924,
+      "nominal_stiffness_nm_rad": 2006662.0081889902,
+      "updates": 4
+    }
+  ],
+  "pairing": "Same station, indicated-minus-actual wall error and estimator velocity grid origin across designs.",
+  "records": [
+    {
+      "condition_id": "panel_rows-01/wall-error--20um/phase-0",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.88,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1818122.48974451,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-01/wall-error--20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008410408978409204,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error--20um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.88,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1823288.4516770032,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-01/wall-error--20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008334087413785635,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+0um/phase-0",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.9,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1806541.56928291,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-01/wall-error-+0um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008410848086725419,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+0um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.9,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1813086.7713246555,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-01/wall-error-+0um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008310251007603768,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+20um/phase-0",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.92,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1796101.2766931397,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-01/wall-error-+20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008396270275266312,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+20um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.92,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1798657.2430054564,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-01/wall-error-+20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008353325302827595,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error--20um/phase-0",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.88,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1533323.4412799412,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-02/wall-error--20um/phase-0",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008401427819318947,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error--20um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.88,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1537241.5169861172,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-02/wall-error--20um/phase-0.5",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008328661113659517,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+0um/phase-0",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.9,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1524027.0481444725,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-02/wall-error-+0um/phase-0",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008391628893441349,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+0um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.9,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1529219.934275875,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-02/wall-error-+0um/phase-0.5",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.0082933426298438,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+20um/phase-0",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.92,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1517102.5305823542,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-02/wall-error-+20um/phase-0",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008336274525120743,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+20um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-3",
+      "indicated_mm": 5.92,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1519303.254889215,
+      "record_id": "wall-5.90mm-updates-3/panel_rows-02/wall-error-+20um/phase-0.5",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008294137487904389,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error--20um/phase-0",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.88,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1800834.702207449,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-01/wall-error--20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008475820613786059,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error--20um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.88,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1805601.9071357977,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-01/wall-error--20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008399889890963057,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+0um/phase-0",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.9,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1789478.909614063,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-01/wall-error-+0um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008475853028615725,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+0um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.9,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1795519.8009849265,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-01/wall-error-+0um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008375798786939214,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+20um/phase-0",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.92,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1779181.4610128067,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-01/wall-error-+20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008460942595233738,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+20um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.92,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1781541.1840575894,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-01/wall-error-+20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008418254301383142,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error--20um/phase-0",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.88,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1519688.9207084384,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-02/wall-error--20um/phase-0",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008466697974024705,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error--20um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.88,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1523309.475299023,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-02/wall-error--20um/phase-0.5",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008394309390178484,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+0um/phase-0",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.9,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1510535.6799806762,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-02/wall-error-+0um/phase-0",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008456516442321734,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+0um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.9,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1515334.689968121,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-02/wall-error-+0um/phase-0.5",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008358752445466237,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+20um/phase-0",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.92,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1503579.7422166609,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-02/wall-error-+20um/phase-0",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008401037466958623,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+20um/phase-0.5",
+      "design_id": "wall-5.90mm-updates-4",
+      "indicated_mm": 5.92,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1505613.6978878137,
+      "record_id": "wall-5.90mm-updates-4/panel_rows-02/wall-error-+20um/phase-0.5",
+      "source_sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008359127038933236,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error--20um/phase-0",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.08,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1781347.7823773457,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-01/wall-error--20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008415869020470467,
+      "upper_is_witness": true,
+      "upper_or_verified_witness_nm_rad": 2025877,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error--20um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.08,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1786349.5630136868,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-01/wall-error--20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008337541521467106,
+      "upper_is_witness": true,
+      "upper_or_verified_witness_nm_rad": 2025877,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+0um/phase-0",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.1,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1770653.2791233219,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-01/wall-error-+0um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008413092032766507,
+      "upper_is_witness": true,
+      "upper_or_verified_witness_nm_rad": 2025877,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+0um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.1,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1777245.4246954208,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-01/wall-error-+0um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008307106568699539,
+      "upper_is_witness": true,
+      "upper_or_verified_witness_nm_rad": 2025877,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+20um/phase-0",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.12,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1761110.5428752662,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-01/wall-error-+20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008393635492699343,
+      "upper_is_witness": true,
+      "upper_or_verified_witness_nm_rad": 2025877,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+20um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.12,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1763611.91985829,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-01/wall-error-+20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.00834990239588553,
+      "upper_is_witness": true,
+      "upper_or_verified_witness_nm_rad": 2025877,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error--20um/phase-0",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.08,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1506868.2746358013,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-02/wall-error--20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008399726684836429,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error--20um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.08,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1510718.5193890748,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-02/wall-error--20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008325534488004105,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+0um/phase-0",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.1,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1497916.195279261,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-02/wall-error-+0um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008393540860068242,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+0um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.1,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1503091.0848049524,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-02/wall-error-+0um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008291564544497605,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+20um/phase-0",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.12,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1490293.5610297436,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-02/wall-error-+20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008361857729385644,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+20um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-3",
+      "indicated_mm": 6.12,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1493975.2115282472,
+      "record_id": "wall-6.10mm-updates-3/panel_rows-02/wall-error-+20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008287243527211685,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error--20um/phase-0",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.08,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1764877.6123530914,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-01/wall-error--20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008481249415352941,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error--20um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.08,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1769495.807370091,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-01/wall-error--20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008403329022727448,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+0um/phase-0",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.1,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1754373.2034340007,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-01/wall-error-+0um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.00847809260278724,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+0um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.1,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1760460.4736268292,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-01/wall-error-+0um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008372677136764674,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+20um/phase-0",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.12,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1744937.5408058162,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-01/wall-error-+20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008458343097996146,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-01/wall-error-+20um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.12,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1747247.9682468078,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-01/wall-error-+20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 1,
+      "status": "verified",
+      "transfer_rms_m": 0.008414869346198017,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error--20um/phase-0",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.08,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1493779.3626733085,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-02/wall-error--20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008465006380262725,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error--20um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.08,
+      "indicated_wall_error_um": -20,
+      "lower_nm_rad": 1497338.723694877,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-02/wall-error--20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008391197040621247,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+0um/phase-0",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.1,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1484970.2043933612,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-02/wall-error-+0um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008458426781117127,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+0um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.1,
+      "indicated_wall_error_um": 0,
+      "lower_nm_rad": 1489754.6034545708,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-02/wall-error-+0um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.00835699141004902,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+20um/phase-0",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.12,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1477394.843842962,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-02/wall-error-+20um/phase-0",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008426491454832702,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.0
+    },
+    {
+      "condition_id": "panel_rows-02/wall-error-+20um/phase-0.5",
+      "design_id": "wall-6.10mm-updates-4",
+      "indicated_mm": 6.12,
+      "indicated_wall_error_um": 20,
+      "lower_nm_rad": 1480799.0674417315,
+      "record_id": "wall-6.10mm-updates-4/panel_rows-02/wall-error-+20um/phase-0.5",
+      "source_sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3",
+      "station": 2,
+      "status": "verified",
+      "transfer_rms_m": 0.008352286449412159,
+      "upper_is_witness": false,
+      "upper_or_verified_witness_nm_rad": null,
+      "velocity_phase": 0.5
+    }
+  ],
+  "scenarios": [
+    {
+      "fixed_baselines": [
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 5.9,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness",
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 6.1,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "nominal_stiffness",
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "updates",
+          "fixed_value": 3,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "updates",
+          "fixed_value": 4,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        }
+      ],
+      "joint": {
+        "candidates": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design_id": "wall-5.90mm-updates-3",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design_id": "wall-5.90mm-updates-4",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness",
+              "forearm_mass"
+            ],
+            "design_id": "wall-6.10mm-updates-3",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design_id": "wall-6.10mm-updates-4",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          }
+        ],
+        "selected": [],
+        "status": "infeasible",
+        "worst_rms_m": null
+      },
+      "mass_cap_kg": 0.79,
+      "nominal_stiffness_cap_nm_rad": 2010000.0
+    },
+    {
+      "fixed_baselines": [
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 5.9,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 6.1,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "updates",
+          "fixed_value": 3,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "updates",
+          "fixed_value": 4,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        }
+      ],
+      "joint": {
+        "candidates": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design_id": "wall-5.90mm-updates-3",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design_id": "wall-5.90mm-updates-4",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design_id": "wall-6.10mm-updates-3",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design_id": "wall-6.10mm-updates-4",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          }
+        ],
+        "selected": [],
+        "status": "infeasible",
+        "worst_rms_m": null
+      },
+      "mass_cap_kg": 0.79,
+      "nominal_stiffness_cap_nm_rad": 2030000.0
+    },
+    {
+      "fixed_baselines": [
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 5.9,
+          "selected": [
+            "wall-5.90mm-updates-4"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008475853028615725
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 6.1,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "updates",
+          "fixed_value": 3,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "updates",
+          "fixed_value": 4,
+          "selected": [
+            "wall-5.90mm-updates-4"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008475853028615725
+        }
+      ],
+      "joint": {
+        "candidates": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design_id": "wall-5.90mm-updates-3",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [],
+            "design_id": "wall-5.90mm-updates-4",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design_id": "wall-6.10mm-updates-3",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design_id": "wall-6.10mm-updates-4",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          }
+        ],
+        "selected": [
+          "wall-5.90mm-updates-4"
+        ],
+        "status": "verified",
+        "worst_rms_m": 0.008475853028615725
+      },
+      "mass_cap_kg": 0.79,
+      "nominal_stiffness_cap_nm_rad": 2050000.0
+    },
+    {
+      "fixed_baselines": [
+        {
+          "candidates": [
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 5.9,
+          "selected": [
+            "wall-5.90mm-updates-3"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008410848086725419
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 6.1,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "updates",
+          "fixed_value": 3,
+          "selected": [
+            "wall-5.90mm-updates-3"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008410848086725419
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "forearm_mass"
+              ],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 6.500494189030578e-05,
+          "fixed_input": "updates",
+          "fixed_value": 4,
+          "selected": [
+            "wall-5.90mm-updates-4"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008475853028615725
+        }
+      ],
+      "joint": {
+        "candidates": [
+          {
+            "cap_failures": [],
+            "design_id": "wall-5.90mm-updates-3",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [],
+            "design_id": "wall-5.90mm-updates-4",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design_id": "wall-6.10mm-updates-3",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "forearm_mass"
+            ],
+            "design_id": "wall-6.10mm-updates-4",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          }
+        ],
+        "selected": [
+          "wall-5.90mm-updates-3"
+        ],
+        "status": "verified",
+        "worst_rms_m": 0.008410848086725419
+      },
+      "mass_cap_kg": 0.79,
+      "nominal_stiffness_cap_nm_rad": 2070000.0
+    },
+    {
+      "fixed_baselines": [
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 5.9,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 6.1,
+          "selected": [
+            "wall-6.10mm-updates-4"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008481249415352941
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "updates",
+          "fixed_value": 3,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "updates",
+          "fixed_value": 4,
+          "selected": [
+            "wall-6.10mm-updates-4"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008481249415352941
+        }
+      ],
+      "joint": {
+        "candidates": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design_id": "wall-5.90mm-updates-3",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design_id": "wall-5.90mm-updates-4",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design_id": "wall-6.10mm-updates-3",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [],
+            "design_id": "wall-6.10mm-updates-4",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          }
+        ],
+        "selected": [
+          "wall-6.10mm-updates-4"
+        ],
+        "status": "verified",
+        "worst_rms_m": 0.008481249415352941
+      },
+      "mass_cap_kg": 0.81,
+      "nominal_stiffness_cap_nm_rad": 2010000.0
+    },
+    {
+      "fixed_baselines": [
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": null,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 5.9,
+          "selected": [],
+          "status": "infeasible",
+          "worst_rms_m": null
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 6.1,
+          "selected": [
+            "wall-6.10mm-updates-3"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008415869020470467
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "updates",
+          "fixed_value": 3,
+          "selected": [
+            "wall-6.10mm-updates-3"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008415869020470467
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 6.538039488247424e-05,
+          "fixed_input": "updates",
+          "fixed_value": 4,
+          "selected": [
+            "wall-6.10mm-updates-4"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008481249415352941
+        }
+      ],
+      "joint": {
+        "candidates": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design_id": "wall-5.90mm-updates-3",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design_id": "wall-5.90mm-updates-4",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [],
+            "design_id": "wall-6.10mm-updates-3",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [],
+            "design_id": "wall-6.10mm-updates-4",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          }
+        ],
+        "selected": [
+          "wall-6.10mm-updates-3"
+        ],
+        "status": "verified",
+        "worst_rms_m": 0.008415869020470467
+      },
+      "mass_cap_kg": 0.81,
+      "nominal_stiffness_cap_nm_rad": 2030000.0
+    },
+    {
+      "fixed_baselines": [
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 5.998400814525781e-05,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 5.9,
+          "selected": [
+            "wall-5.90mm-updates-4"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008475853028615725
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 6.1,
+          "selected": [
+            "wall-6.10mm-updates-3"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008415869020470467
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [
+                "nominal_stiffness"
+              ],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "failed",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "updates",
+          "fixed_value": 3,
+          "selected": [
+            "wall-6.10mm-updates-3"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008415869020470467
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 5.998400814525781e-05,
+          "fixed_input": "updates",
+          "fixed_value": 4,
+          "selected": [
+            "wall-5.90mm-updates-4"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008475853028615725
+        }
+      ],
+      "joint": {
+        "candidates": [
+          {
+            "cap_failures": [
+              "nominal_stiffness"
+            ],
+            "design_id": "wall-5.90mm-updates-3",
+            "failed_cases": 0,
+            "status": "failed",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [],
+            "design_id": "wall-5.90mm-updates-4",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [],
+            "design_id": "wall-6.10mm-updates-3",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [],
+            "design_id": "wall-6.10mm-updates-4",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          }
+        ],
+        "selected": [
+          "wall-6.10mm-updates-3"
+        ],
+        "status": "verified",
+        "worst_rms_m": 0.008415869020470467
+      },
+      "mass_cap_kg": 0.81,
+      "nominal_stiffness_cap_nm_rad": 2050000.0
+    },
+    {
+      "fixed_baselines": [
+        {
+          "candidates": [
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 5.9,
+          "selected": [
+            "wall-5.90mm-updates-3"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008410848086725419
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 5.020933745047973e-06,
+          "fixed_input": "actual_wall_mm",
+          "fixed_value": 6.1,
+          "selected": [
+            "wall-6.10mm-updates-3"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008415869020470467
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-3",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-3",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 0.0,
+          "fixed_input": "updates",
+          "fixed_value": 3,
+          "selected": [
+            "wall-5.90mm-updates-3"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008410848086725419
+        },
+        {
+          "candidates": [
+            {
+              "cap_failures": [],
+              "design_id": "wall-5.90mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            },
+            {
+              "cap_failures": [],
+              "design_id": "wall-6.10mm-updates-4",
+              "failed_cases": 0,
+              "status": "verified",
+              "unassessed_cases": 0
+            }
+          ],
+          "excess_worst_rms_m": 6.500494189030578e-05,
+          "fixed_input": "updates",
+          "fixed_value": 4,
+          "selected": [
+            "wall-5.90mm-updates-4"
+          ],
+          "status": "verified",
+          "worst_rms_m": 0.008475853028615725
+        }
+      ],
+      "joint": {
+        "candidates": [
+          {
+            "cap_failures": [],
+            "design_id": "wall-5.90mm-updates-3",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [],
+            "design_id": "wall-5.90mm-updates-4",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [],
+            "design_id": "wall-6.10mm-updates-3",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          },
+          {
+            "cap_failures": [],
+            "design_id": "wall-6.10mm-updates-4",
+            "failed_cases": 0,
+            "status": "verified",
+            "unassessed_cases": 0
+          }
+        ],
+        "selected": [
+          "wall-5.90mm-updates-3"
+        ],
+        "status": "verified",
+        "worst_rms_m": 0.008410848086725419
+      },
+      "mass_cap_kg": 0.81,
+      "nominal_stiffness_cap_nm_rad": 2070000.0
+    }
+  ],
+  "schema": "daedalus.embodiment_design_benchmark.v1",
+  "scope": "Synthetic development evidence only. Forearm link mass excludes support hardware. Each schedule uses its previously sized support for that wall. Comparisons score the same development cases used for selection. A finite upper witness can certify a rating without identifying the true upper endpoint.",
+  "sources": [
+    {
+      "file": "embodiment-fixture-section-wall-tradeoff-v1.json",
+      "sha256": "69f429c1d39f066d49440bb27a223171d49a807da316d2de4a8d492ae89e4fe3"
+    },
+    {
+      "file": "embodiment-fixture-section-wall-four-high-v1.json",
+      "sha256": "f85e17fe5cefbf230eb00f03a56af8f77e2fec72801e59e3cf1a3571635270bc"
+    }
+  ],
+  "split": "development"
+}

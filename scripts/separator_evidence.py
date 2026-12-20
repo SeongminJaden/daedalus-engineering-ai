@@ -1,0 +1,100 @@
+"""Build or replay a portable, offline WEB 400 separator comparison."""
+import argparse
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT/"docs/physical_ai"
+MODULES = """separator_evidence isolate_jacket_separator bound_workcell_cable_distance
+workcell_stereo workcell_stereo_patch workcell_stereo_grid workcell_jacket_angle
+workcell_jacket_redesign workcell_jacket_witness workcell_jacket_blades workcell_jacket_span
+workcell_jacket_pitch jacket_separator_camera jacket_separator_polygon jacket_separator_fusion
+jacket_separator_occlusion jacket_separator_transfer""".split()
+FILES = """complex-workcell-001.glb jacket-separator-001.glb jacket-separator-001.json
+workcell-jacket-angle-v1.json workcell-jacket-grid-v1.json workcell-jacket-tolerance-v1.json
+workcell-jacket-redesign-v1.json jacket-separator-position-v1.json jacket-separator-position-32-v1.json
+jacket-separator-polygon-v1.json jacket-separator-fusion-v1.json jacket-separator-occlusion-v1.json
+jacket-separator-transfer-v1.json""".split()
+
+
+def package():
+    entries = {f"scripts/{m}.py":(ROOT/f"scripts/{m}.py").read_bytes() for m in MODULES}
+    entries.update({f"docs/physical_ai/{name}":(DATA/name).read_bytes() for name in FILES})
+    entries["scripts/__init__.py"] = b""
+    entries["LICENSE"] = (ROOT/"LICENSE").read_bytes()
+    guide = DATA/"separator-evidence.md"
+    entries["README.md"] = (guide if guide.exists() else ROOT/"README.md").read_bytes()
+    entries["requirements.txt"] = b"numpy==2.5.5\ntrimesh==5.2.2\nscipy==1.18.1\nPillow==13.0.0\n"
+    entries["SHA256SUMS"] = "".join(f"{sha256(data).hexdigest()}  {name}\n" for name,data in sorted(entries.items())).encode()
+    buf = BytesIO()
+    with ZipFile(buf,"w") as archive:
+        for name,data in sorted(entries.items()):
+            info = ZipInfo(name)
+            info.create_system = 3
+            info.external_attr = 0o100644<<16
+            archive.writestr(info,data,compress_type=ZIP_DEFLATED,compresslevel=9)
+    return buf.getvalue()
+
+
+def check_files():
+    for line in (ROOT/"SHA256SUMS").read_text().splitlines():
+        expected,name = line.split("  ",1)
+        if sha256((ROOT/name).read_bytes()).hexdigest()!=expected:
+            raise ValueError(f"Changed evidence file {name}")
+
+
+def summarize(blades,pose,obstruction,transfer):
+    views = (pose,obstruction,transfer)
+    if any(v["candidate_sha256"]!=blades["comparison_sha256"] for v in views):
+        raise ValueError("Different candidate digests")
+    return dict(blades_um={str(r["width_um"]):r["status"] for r in blades["rows"]},
+                gap12_alerts=[v["summary"]["candidate_alerts"] for v in pose["views"]],
+                gap12_at_one_px2=[next(r["candidate_alerts"] for r in v["results"] if r["budget_px2"]==1)
+                                  for v in obstruction["views"]],
+                gap45_clear=[v["candidate"]["clear_alerts"] for v in transfer["views"]],
+                gap45_at_four_px2=[v["candidate"]["obstructed_alerts"] for v in transfer["views"]])
+
+
+def replay(candidate=None):
+    from scripts import workcell_jacket_redesign, jacket_separator_fusion, jacket_separator_occlusion, jacket_separator_transfer
+    def load(name):
+        return json.loads((DATA/f"{name}-v1.json").read_bytes())
+    reference = [load(name) for name in ("workcell-jacket-redesign","jacket-separator-fusion",
+                                         "jacket-separator-occlusion","jacket-separator-transfer")]
+    expected = summarize(*reference)
+    path = DATA/"jacket-separator-001.glb" if candidate is None else candidate
+    digest = sha256(path.read_bytes()).hexdigest()
+    modules = (workcell_jacket_redesign,jacket_separator_fusion,jacket_separator_occlusion,jacket_separator_transfer)
+    reports = [m.study(path) for m in modules]
+    actual = summarize(*reports)
+    if reports[0]["comparison_sha256"]!=digest:
+        raise ValueError("Candidate changed during replay")
+    if candidate is None:
+        if set(actual["blades_um"].values())!={"clear_at_base"} or actual["gap45_at_four_px2"]!=[0,0]:
+            raise ValueError("Unexpected source control")
+    archived = digest==reference[0]["comparison_sha256"]
+    if archived and actual!=expected:
+        raise ValueError("Archived decision mismatch")
+    return dict(schema="daedalus.separator_evidence.v1",candidate_sha256=digest,
+                input_kind="source_control" if candidate is None else "archived_export" if archived else "local",
+                measured=actual,archived_web_400=expected)
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--build",type=Path)
+    group.add_argument("--candidate",type=Path)
+    args = parser.parse_args()
+    if args.build:
+        blob = package()
+        with args.build.open("xb") as stream:
+            stream.write(blob)
+        print(sha256(blob).hexdigest())
+    else:
+        if (ROOT/"SHA256SUMS").exists():
+            check_files()
+        print(json.dumps(replay(args.candidate),indent=2,allow_nan=False))

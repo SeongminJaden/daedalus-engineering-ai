@@ -1064,3 +1064,7 @@ The [four-update low-reading replay](embodiment-fixture-section-wall-four-v1.jso
 The [matched four-update replay](embodiment-fixture-section-wall-four-matched-v1.json) reconciles four station 02 verdicts. Its two matched cases retain the original summary and peak checks. The earlier full state digest was unavailable.
 
 The [completed two-station comparison](embodiment-fixture-section-wall-four-high-v1.json) reconciles 48 design-condition pairs. Preserve the original, intermediate and final decisions as revisions of the same comparison. Recovered structural evidence does not create additional episodes or an independent evaluation split.
+
+### Design benchmark v1
+
+The [benchmark JSON](embodiment-design-benchmark-v1.json) contains 48 records grouped into twelve matched conditions, four design inputs and eight cap scenarios. Pair on station, signed reading error and encoder origin. Keep the four design records together. Each record carries a stable identifier and source digest. The scenarios retain ties, rejection reasons and infeasible baselines. Compare excess worst RMS only where both alternatives qualify. No held-out evaluation, physical measurements or WEB observations enter this release.
