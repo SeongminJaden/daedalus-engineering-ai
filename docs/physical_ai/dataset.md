@@ -1188,3 +1188,5 @@ The [midpoint support envelope](embodiment.md#midpoint-support-envelope) include
 [Support sizing](embodiment.md#support-rating-across-the-wall-tolerance) joins 24 existing development intervals by station, wall, model assignment and phase. This derived table contributes no new episodes. The nominal rating is a model input.
 
 The [riser sizing analysis](embodiment.md#exploratory-riser-support-redesign) marks reuse of scored targets explicitly. Preserve the original transfer labels. Once these loads inform design, exclude their lineage from independent evaluation of that redesign.
+
+[Time scaling](embodiment.md#riser-transfer-duration) adds one exploratory trajectory to the existing riser lineage. Distinguish it by transfer duration, source command digest and rate scaling. Keep the original trial as a paired reference.

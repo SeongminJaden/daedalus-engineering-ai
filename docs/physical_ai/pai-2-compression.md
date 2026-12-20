@@ -13718,3 +13718,11 @@ The [negative-control archive](workcell-seam-negative-control-v1.json) uses a se
 Two of 40 depth-valid groups exceeded the 25% threshold without an intended opening. Both involved edge 0 with independently rounded world positions and camera origins at the largest translation. Their peak differences were 30.47% and 30.08%. Both also missed the positive signal. Four groups in total missed that signal, eight failed depth checks and 36 retained the candidate measurement. The overlapping failures must be counted once per group.
 
 Run `python -m scripts.seam_negative_control /path/to/new-dir` on the exported controls. These views share the same source geometry and do not estimate a production false-alarm rate.
+
+### Triangle edge selection
+
+The [edge comparison](workcell-seam-split-edges-v1.json) bisects each edge of the same zero-gap triangle in turn. All three subdivisions preserve the original oriented area before encoding. Each uses the same 48 pose, translation and arithmetic combinations. Forty comparisons per edge pass the depth check.
+
+Only the seam-edge split produced false alarms. At the largest translation, rounding the camera and vertices separately displaced the new midpoint by −3.256 µm along the original inward normal relative to the decoded straight edge. The two affected poses showed 30.47% and 30.08% peak coverage changes. Subdividing either other edge left the observed seam straight and yielded zero coverage change in every depth-valid view. Both alternate subdivisions still missed the positive control in four groups.
+
+Run `python -m scripts.seam_split_edges /path/to/new-dir`. The comparison isolates a local representation effect before service processing.

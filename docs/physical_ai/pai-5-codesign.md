@@ -160,3 +160,5 @@ The [midpoint envelope](embodiment.md#midpoint-support-envelope) shifts the gove
 The [panel support rating](embodiment.md#support-rating-across-the-wall-tolerance) leaves 3,343.35 N·m/rad after loss and reserve. Keep the 2,030,000 N·m/rad design as the baseline for a paired redesign. The frozen transfer failures remain part of the record.
 
 [Inverse sizing on the riser](embodiment.md#exploratory-riser-support-redesign) requires about 68% higher nominal stiffness under the same assumed loss and reserve. Use the original support as a constrained baseline. Compare support resizing with changes to the trajectory before selecting a physical design.
+
+[Extending the transfer](embodiment.md#riser-transfer-duration) improved tracking by 18.1% at the cost of one extra second. The simulated displacement still exceeded the limit by 264 nm. Separate gravitational and motion-dependent loads before changing the schedule again.

@@ -17002,3 +17002,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Inverse sizing](embodiment.md#exploratory-riser-support-redesign) gives a 3,409,810 N·m/rad whole-unit threshold using previously scored loads. Next test a bounded trajectory alternative under the unchanged 2,030,000 rating. Compare a time-scaled version of the governing riser motion with its original under fixed endpoints, payload, model bias and encoder phase. Check actual motion timing, actuator and support criteria, preserve failures and label reuse exploratory. Reserve fresh targets for evaluation.
 
 [Subdivided controls](pai-2-compression.md#subdivided-negative-control) identified two false alarms overlapping positive misses. Next isolate midpoint rounding by splitting the same triangle on a different edge and compare projected edge shifts against camera changes. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Transfer duration and edge selection — 2026-12-21 KST
+
+[Three-second transfer](embodiment.md#riser-transfer-duration) improved tracking while both structural failures persisted. Next separate gravity and motion-dependent loads at the governing sample of the slower command. Replay the archived peak as a consistency check and evaluate a stationary counterfactual at identical pose and payload. Keep the reused riser exploratory.
+
+[Edge selection](pai-2-compression.md#triangle-edge-selection) isolated the two false alarms to the seam midpoint. Next test a local precision safeguard using the projected deviation from the original straight edge to flag candidate representations before rendering. Validate against the paired control archives and keep depth failures separate. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

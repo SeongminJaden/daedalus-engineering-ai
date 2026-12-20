@@ -2954,3 +2954,16 @@ The [inverse sizing study](embodiment-riser-support-redesign-v1.json) reuses the
 Station 01 at 5.94 mm with torque-only correction and half-bin phase requires 3,032,328.38 N·m/rad effective stiffness before reserve. Adding 36,500 N·m/rad and allowing 10% loss raises the nominal minimum to 3,409,809.31 N·m/rad, about 68% above the modeled rating. The first passing whole-unit value, 3,409,810 N·m/rad, leaves only 0.62 N·m/rad beyond the specified reserve. This is a numerical boundary. Physical implementation requires a support design and installed stiffness measurements.
 
 Run `python -m projects.manipulator.embodiment_riser_support_redesign`. The comparison holds simulated loads fixed and checks stiffness intervals. The original 24 failures remain unchanged. A revised system needs evaluation on a fresh task lineage.
+
+### Riser transfer duration
+
+The [timing experiment](embodiment-riser-time-scale-v1.json) stretches the governing riser command from two to three seconds. Joint knots remain fixed, knot rates scale by two thirds and the hold remains two seconds. Both simulations use station 01, a 5.94 mm wall, 5.92 mm prediction and estimation, half-bin encoder phase and a nominal support rating of 2,030,000 N·m/rad.
+
+| Transfer duration | Tracking RMS (mm) | Peak requested torque (N·m) | Peak displacement (µm) | Required nominal support (N·m/rad) |
+|---|---:|---:|---:|---:|
+| 2 s | 8.137934 | 4.389224 | 1.266386 | 3,409,809.31 |
+| 3 s | 6.665897 | 4.389284 | 1.263893 | 3,395,903.42 |
+
+The longer command reduced RMS tracking error by 18.1% while peak displacement fell by only 2.49 nm. Dwell was confirmed at 3.25 s with no subsequent exits. Both structural criteria still failed. The experiment changes the transfer deadline and retains the controller clock. It measures one reused task under a synthetic controller.
+
+Run `python -m projects.manipulator.embodiment_riser_time_scale`. The five-second replay contains 960 plant samples and 480 controller updates. The scoring clock runs at 48 Hz.

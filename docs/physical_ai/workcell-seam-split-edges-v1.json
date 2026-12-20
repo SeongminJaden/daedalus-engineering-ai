@@ -1,0 +1,1789 @@
+{
+  "cases": [
+    {
+      "counts": {
+        "accepted": 36,
+        "invalid_depth": 8,
+        "positive_missed": 2,
+        "zero_alarm": 2
+      },
+      "edge": 0,
+      "files": {
+        "0.25/face-0-gap-0nm.glb": "d10900ef6446df311013dc7a3093619d1511d687fbc235625dce702f431ac0e2",
+        "0.25/face-384-gap-0nm.glb": "9196821624011909dcf3795dc1b82bbdf2afd649f86e8968211ae72a0a0a8e3c",
+        "64.0/face-0-gap-0nm.glb": "a8584ad58106b9325a6682e436467b9566fd63d72d45ce2809c7445697a2da95",
+        "64.0/face-384-gap-0nm.glb": "7be823bf337b14d754e6aad811833b65a60a0c1f8557cb42efe30e40464c1c1d",
+        "8.0/face-0-gap-0nm.glb": "eae93bec1a8f1fb635442c44ddd40a98db40c1e69917ca8239c7adffd29e068d",
+        "8.0/face-384-gap-0nm.glb": "65350946df5ec42b1eee79d54d640e9f5c1dc32eec388b099ce0bc155c591cd7"
+      },
+      "results": [
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -0.0007337281043093813,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0198146630795064,
+          "peak": 0.0078125,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": -0.0007304393234072238,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0198146630767853,
+          "peak": 0.00390625,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -0.0007311122864712773,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.01981466296851745,
+          "peak": 0.0078125,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": -0.0007304392124182728,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.01981466296579635,
+          "peak": 0.00390625,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -9.88702501933233e-07,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": -0.057934514495202795,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": -8.040537019775135e-11,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": -0.0579345145717595,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -1.2703081665695756e-06,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": -0.057934514495202795,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 7.655669851450534e-11,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": -0.0579345144186461,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -0.0007337281043093813,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.40698552572439806,
+          "peak": 0.05859375,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": -0.0007304395535484216,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.4069855258381081,
+          "peak": 0.0546875,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -0.0007311122864712773,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.40698552583538705,
+          "peak": 0.05859375,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": -0.0007304394425594705,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.40698552583266595,
+          "peak": 0.0546875,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -9.88702501933233e-07,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": -0.4634761162793953,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": -0.46347611612243317,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -1.2685939632990912e-06,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": -0.4634761162028385,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": -8.040537019775135e-11,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": -0.4634761162028385,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -0.0007337281043093813,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": -3.2558842065721074,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": -0.0007304423298411209,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": -3.2558842064611184,
+          "peak": 0.3046875,
+          "status": "zero_alarm",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -0.0007311122864712773,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": -3.2558842064611184,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": -0.0007304423298411209,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": -3.2558842064611184,
+          "peak": 0.30078125,
+          "status": "zero_alarm",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -9.88702501933233e-07,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": -1.569620687122567e-10,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 6.8721097133404964e-09,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": -1.216727719324228e-06,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 6.8721097133404964e-09,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "accepted": 36,
+        "invalid_depth": 8,
+        "positive_missed": 4
+      },
+      "edge": 1,
+      "files": {
+        "0.25/face-0-gap-0nm.glb": "db49f8cd105582d15cd0cd9c325a81b5ba198c2e7095c017173f1d199c0ae7e2",
+        "0.25/face-384-gap-0nm.glb": "5dfec3047eb80939b3b8daf853d44f13fec6ce90bd4fa0d3cf6186b0a7421f9b",
+        "64.0/face-0-gap-0nm.glb": "47005d2d8951b374022cd8b4d5603d3f00e24f32e47f88432a6e897f680889b3",
+        "64.0/face-384-gap-0nm.glb": "7c8f7c2b4160aa8c8e0ec0b6f9cb96e6b183e67caacaa714f887938b1116057d",
+        "8.0/face-0-gap-0nm.glb": "3ae31e368c0e16d5fd9974142297463d04ffe85fa3c1bd7a2c37da841b0e6848",
+        "8.0/face-384-gap-0nm.glb": "10af45f83fbeef0f256f0b02878dd279ce27494800a754823d230bbfe7390c6c"
+      },
+      "results": [
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "accepted": 36,
+        "invalid_depth": 8,
+        "positive_missed": 4
+      },
+      "edge": 2,
+      "files": {
+        "0.25/face-0-gap-0nm.glb": "5ca66b6ab686ce6b2bbb4ec48d23d8611f8b7a118f0e790470571ee6504614d0",
+        "0.25/face-384-gap-0nm.glb": "3ef8a5742781d017729a9e0499905e530bbda0d087c29a61feae07eedbad0af0",
+        "64.0/face-0-gap-0nm.glb": "f99bedba5b300594b73b2b4ef80c5a2772579bdecbe4aa13abac951d6ff5977a",
+        "64.0/face-384-gap-0nm.glb": "bb1d68e2c9452e0523ba7669be5afa6906fa58e8aba4c45fc416fe835f02a9ac",
+        "8.0/face-0-gap-0nm.glb": "85709e1817460bcbe51ddcf8d772ef9e3bb229da56eccfc03202bb4bd16dcf71",
+        "8.0/face-384-gap-0nm.glb": "bb7ad3a473d5c8ae4365c3adbcbb6c65edcd1a7b1c572bb59dac08831cd415f7"
+      },
+      "results": [
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-2"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-0-view-38"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-33"
+        },
+        {
+          "mode": "relative_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "vertices_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "camera_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        },
+        {
+          "mode": "both_first",
+          "normal_shift_um": 0.0,
+          "peak": 0.0,
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "view": "edge-384-view-3"
+        }
+      ]
+    }
+  ],
+  "parent_sha256": "a200da9b1d74ae3c39c7b3d5d2b3ba775ac23047f87e5fc6209bcebb43316e83",
+  "schema": "daedalus.seam_split_edges.v1"
+}

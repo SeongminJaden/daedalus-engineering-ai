@@ -38,27 +38,34 @@ def inputs(role, task_id=TASK):
     return arms[role][1], task, design
 
 
-def score(arm, task, design, run):
+def score(arm, task, design, run, *, transfer_s=2.):
     ends = [(key,task[key]["position_m"],task[key]["extrinsic_xyz_deg"]) for key in ("start","finish")]
-    reference = waypoints(*ends,2*SCORE_HZ)
+    transfer_ticks = round(transfer_s*SCORE_HZ)
+    if transfer_ticks <= 0 or transfer_ticks != transfer_s*SCORE_HZ:
+        raise ValueError('Transfer must end on a scoring tick')
+    reference = waypoints(*ends,transfer_ticks)
     observations = [(0,design["waypoints"][0]["q_rad"],np.zeros(6))]
     observations.extend(((r["update"]+1)//2,r["q_rad"],r["qd_rad_s"]) for r in run["control_trace"]
                         if (r["update"]+1)%2 == 0 and r["plant_steps"] == 2)
     transfer, hold = [], []
     for tick,q,v in observations:
-        goal = reference[min(tick,2*SCORE_HZ)]
+        goal = reference[min(tick,transfer_ticks)]
         target = np.eye(4)
         target[:3,3], target[:3,:3] = goal["position_base_m"],goal["rotation_base"]
         error = signed_pose_error(forward_kinematics(arm,q).tool,target)
         sample = dict(tick=tick,time_s=tick/SCORE_HZ,**error)
-        if tick <= 2*SCORE_HZ:
+        if tick <= transfer_ticks:
             transfer.append(sample)
-        if tick >= 2*SCORE_HZ:
+        if tick >= transfer_ticks:
             hold.append(dict(**sample,speed_m_s=float(np.linalg.norm(position_jacobian(arm,q)@v))))
     rms = lambda key: float(np.sqrt(np.mean([s[key]**2 for s in transfer])))
+    endpoints = dict(transfer_end=transfer[-1] if transfer[-1]["tick"]==transfer_ticks else None,
+                     hold_end=hold[-1] if hold and hold[-1]["tick"]==transfer_ticks+2*SCORE_HZ else None)
+    if transfer_s==2.:
+        endpoints=dict(at_2s=endpoints["transfer_end"],at_4s=endpoints["hold_end"])
     return dict(transfer_samples=len(transfer), transfer_position_rms_m=rms("position_norm_m"),
-                transfer_orientation_rms_rad=rms("angle_rad"),at_2s=transfer[-1] if transfer[-1]["tick"]==96 else None,
-                hold_samples=hold,criterion=dwell(hold),at_4s=hold[-1] if hold and hold[-1]["tick"]==192 else None)
+                transfer_orientation_rms_rad=rms("angle_rad"),**endpoints,
+                hold_samples=hold,criterion=dwell(hold))
 
 
 def case(role, velocity_phase=0., task_id=TASK):

@@ -73,6 +73,8 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
     if (feed["design_sha256"],feed["task_sha256"])!=(design["design_sha256"],task["task_sha256"]):
         raise ValueError("Frozen command identity mismatch")
     duration=spec["reference"]["transfer_s"]
+    if command_input is not None:
+        duration=command_input.get("transfer_s",duration)
     knots=np.array([r["q_rad"] for r in feed["command_ik"]])
     times=np.linspace(0.,duration,len(knots))
     ends=ref.waypoints(*[(k,task[k]["position_m"],task[k]["extrinsic_xyz_deg"]) for k in ("start","finish")],1)
@@ -165,13 +167,14 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
             tracking.append(float(np.linalg.norm(ref.forward_kinematics(plant,q).tool_position()-
                                                  ref.forward_kinematics(model,spline((i+1)*dt)).tool_position())))
     run=dict(status=status,control_trace=trace)
-    score=ref.score_with_hold(plant,task,dict(waypoints=feed["command_ik"]),run)
+    score=ref.score_with_hold(plant,task,dict(waypoints=feed["command_ik"]),run,**({"transfer_s":duration} if duration!=2 else {}))
     extra={} if prefix_updates is None else dict(first_violation=violation,observations=score["transfer_samples"],
                    last_scored_time_s=(score["transfer_samples"]-1)/48,joint_names=[j.name for j in plant.actuated_joints()])
     return dict(**extra,width_height_wall_mm=list(dims),fit=first,hold_fit=second,status=status,updates=len(trace),
                 clip_counts=clips.tolist(),peak_requested_nm=peak.tolist(),
                 rigid_command_tracking_rms_m=float(np.sqrt(np.mean(np.square([0.,*tracking])))),
-                **{k:score[k] for k in ("at_2s","at_4s","criterion","transfer_position_rms_m","transfer_orientation_rms_rad")})
+                **{k:score[k] for k in ["criterion","transfer_position_rms_m","transfer_orientation_rms_rad",
+                                        *(("at_2s","at_4s") if duration==2 else ("transfer_end","hold_end"))]})
 
 
 def study():

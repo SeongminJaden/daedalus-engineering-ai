@@ -110,3 +110,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Per-view control checks](pai-2-compression.md#per-view-control-checks) exclude twelve local comparisons before interpreting candidate peaks.
 
 [Subdivided negative controls](pai-2-compression.md#subdivided-negative-control) identify two local false alarms that also missed the positive signal.
+
+[Triangle edge selection](pai-2-compression.md#triangle-edge-selection) isolates the two local false alarms to subdivision of the observed edge.

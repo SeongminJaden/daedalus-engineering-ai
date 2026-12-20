@@ -14,8 +14,10 @@ from scripts.seam_control_gate import SOURCE, classify
 GATE = "a0787cd58d695512a75ec8e10d618d603dde386318c992bd68b7032134b18682"
 
 
-def subdivide(mesh):
-    a, b, c = mesh.faces[0]
+def subdivide(mesh, edge=0):
+    if edge not in (0, 1, 2):
+        raise ValueError("Unknown triangle edge")
+    a, b, c = np.roll(mesh.faces[0], -edge)
     middle = (mesh.vertices[a]+mesh.vertices[b]) / 2
     n = len(mesh.vertices)
     vertices = np.vstack((mesh.vertices, middle))
@@ -23,7 +25,7 @@ def subdivide(mesh):
     return trimesh.Trimesh(vertices, faces, process=False)
 
 
-def study(directory):
+def study(directory, *, edge=0, observe=None):
     gate = json.loads(checked(ROOT / "workcell-seam-control-gate-v1.json", GATE))
     prior = json.loads(checked(ROOT / "workcell-seam-camera-relative-v1.json", SOURCE))
     nodes = json.loads(checked(ROOT / "workcell-seam-node-transfer-v1.json", NODE))
@@ -45,7 +47,7 @@ def study(directory):
             origin = rotation @ local + translation
             baseline = {}
             for split in (False, True):
-                mesh = subdivide(meshes[zero]) if split else meshes[zero]
+                mesh = subdivide(meshes[zero], edge) if split else meshes[zero]
                 blob = encode(mesh, matrix)
                 digest = sha256(blob).hexdigest()
                 matches_source = digest == node["files"][zero]["sha256"]
@@ -58,10 +60,14 @@ def study(directory):
                 for mode, delta in offsets(world, origin).items():
                     restored = trimesh.Trimesh(delta @ rotation + local, mesh.faces, process=False)
                     coverage, image = assess(restored, spec, view, centers[key])
+                    a, b = meshes[zero].faces[0][:2]
+                    midpoint = (restored.vertices[a]+restored.vertices[b])/2
                     if not split:
-                        baseline[mode] = coverage, image
+                        baseline[mode] = coverage, image, midpoint
                         continue
-                    ref, original = baseline[mode]
+                    ref, original, unsplit = baseline[mode]
+                    if observe is not None:
+                        observe(meshes[zero], restored.vertices[-1] if edge == 0 else midpoint, unsplit)
                     negative = dict(view=key, mode=mode, valid=min(ref,coverage)==1.,
                                     peak=float(abs(image-original).max()))
                     status, hit = classify(negative, archive[key,mode,positive],
