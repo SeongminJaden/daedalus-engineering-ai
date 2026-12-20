@@ -2922,3 +2922,14 @@ The [zero-phase comparison](embodiment-development-compliance-v3.json) uses a 5.
 | 02 | 0.901436 | 0.817 | 1,501,668.25 | 2,455.99 |
 
 Both displacement bounds remain active at sample 102. The matched half-bin case at station 01 still governs the six development histories. The remaining half-bin trials are needed to compare how model bias interacts with encoder phase. Reproduce with `python -m projects.manipulator.embodiment_development_compliance_v3`.
+
+### Midpoint support envelope
+
+The [eight-condition midpoint archive](embodiment-development-compliance-v4.json) covers two panel stations, two model assignments and two encoder phases at 5.96 mm. The torque-only half-bin case at station 01 sets the minimum effective rotational stiffness at 1,783,590.16 N·m/rad. Sample 102 governs at 0.53125 s. The effective baseline leaves 43,409.84 N·m/rad above the displacement threshold.
+
+| Station | Torque-only half-bin peak (µm) | Increase in required stiffness from model bias at zero phase (N·m/rad) | Increase at half-bin phase (N·m/rad) |
+|---|---:|---:|---:|
+| 01 | 0.987708 | 3,019.82 | 3,119.32 |
+| 02 | 0.902941 | 2,455.99 | 2,268.85 |
+
+The effect of model bias increased with encoder phase at station 01 and decreased at station 02. The common stiffness interval has no finite upper bound in this sampled model. It covers the nominal wall only. Reproduce with `python -m projects.manipulator.embodiment_development_compliance_v4`.

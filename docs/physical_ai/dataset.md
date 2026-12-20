@@ -1182,3 +1182,5 @@ The [complete register](embodiment.md#complete-riser-sweep) has 24 unique execut
 [Phase sensitivity](embodiment.md#support-sensitivity-to-encoder-phase) pairs two encoder origins by station and task digest. Its four development histories include the original two zero-phase records. Count each source trajectory once.
 
 [Model bias replay](embodiment.md#support-under-model-bias) retains the four matched histories and adds two torque-only histories. Pair by task hash and velocity phase. Keep physical, torque, predictor and estimator thicknesses separate.
+
+The [midpoint support envelope](embodiment.md#midpoint-support-envelope) includes eight unique panel histories and identifies the station, assignment, phase and sample that govern the common lower bound. Nested parent records are retained for provenance.

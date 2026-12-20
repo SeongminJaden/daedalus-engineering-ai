@@ -1,0 +1,1509 @@
+{
+  "cases": [
+    {
+      "coincident_vertices": {
+        "0": [
+          false,
+          false,
+          false
+        ],
+        "384": [
+          false,
+          false,
+          false
+        ]
+      },
+      "results": [
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.20703125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.20703125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.20703125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.20703125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.20703125,
+          "peak_error": 0.00390625,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.20703125,
+          "peak_error": 0.00390625,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.2734375,
+          "peak_error": -0.00390625,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.2734375,
+          "peak_error": -0.00390625,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.2734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.26953125,
+          "peak_error": -0.00390625,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.2734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.2734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.19921875,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.19921875,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.19921875,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.19921875,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.26953125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.265625,
+          "peak_error": -0.00390625,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.26953125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.265625,
+          "peak_error": -0.00390625,
+          "valid": true,
+          "view": "edge-384-view-3"
+        }
+      ],
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ]
+    },
+    {
+      "coincident_vertices": {
+        "0": [
+          false,
+          false,
+          false
+        ],
+        "384": [
+          false,
+          false,
+          false
+        ]
+      },
+      "results": [
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.20703125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.1484375,
+          "peak_error": -0.05859375,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.20703125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.1484375,
+          "peak_error": -0.05859375,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.29296875,
+          "peak_error": 0.015625,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.29296875,
+          "peak_error": 0.015625,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.14453125,
+          "peak_error": -0.05859375,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.14453125,
+          "peak_error": -0.05859375,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.28515625,
+          "peak_error": 0.0078125,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.2890625,
+          "peak_error": 0.01171875,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.16015625,
+          "peak_error": -0.04296875,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.16015625,
+          "peak_error": -0.04296875,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.2734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.28515625,
+          "peak_error": 0.01171875,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.2734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.28515625,
+          "peak_error": 0.01171875,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.19921875,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.16015625,
+          "peak_error": -0.0390625,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.19921875,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.15625,
+          "peak_error": -0.04296875,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.26953125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.28125,
+          "peak_error": 0.01171875,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.265625,
+          "peak_error": -0.00390625,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.28125,
+          "peak_error": 0.01171875,
+          "valid": true,
+          "view": "edge-384-view-3"
+        }
+      ],
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ]
+    },
+    {
+      "coincident_vertices": {
+        "0": [
+          true,
+          true,
+          false
+        ],
+        "384": [
+          true,
+          true,
+          true
+        ]
+      },
+      "results": [
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.20703125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": -0.20703125,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": -0.20703125,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": -0.20703125,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": -0.27734375,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": -0.27734375,
+          "valid": false,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": -0.27734375,
+          "valid": true,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": -0.203125,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": -0.203125,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": -0.203125,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.27734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": -0.27734375,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": -0.27734375,
+          "valid": false,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": -0.27734375,
+          "valid": true,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.203125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": -0.203125,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": -0.203125,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": -0.203125,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.2734375,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": -0.2734375,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": -0.2734375,
+          "valid": false,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": -0.2734375,
+          "valid": true,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "relative_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "relative_first",
+          "peak": 0.19921875,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": -0.19921875,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": -0.19921875,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": -0.19921875,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "relative_first",
+          "peak": 0.26953125,
+          "peak_error": 0.0,
+          "valid": true,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "peak_error": -0.26953125,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "camera_first",
+          "peak": 0.0,
+          "peak_error": -0.26953125,
+          "valid": false,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "expected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "both_first",
+          "peak": 0.0,
+          "peak_error": -0.26953125,
+          "valid": true,
+          "view": "edge-384-view-3"
+        }
+      ],
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ]
+    }
+  ],
+  "node_sha256": "5efa9b2647b408a3667e0ac394c1acf7dc669bd3020e259a9b3b9ac95d2ee61b",
+  "schema": "daedalus.seam_camera_relative.v1"
+}

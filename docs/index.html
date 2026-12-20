@@ -90,8 +90,10 @@
 <h3>How much motion comes from the support?</h3>
 <p>At panel station 01 the matched 5.96 mm model reached 0.985 µm of displacement. Holding the same loads and removing root rotation reduced the estimate to 0.483 µm. The corresponding values at station 02 were 0.901 and 0.448 µm.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#development-support-compliance">Examine the two development histories</a></p>
-<p>Shifting the velocity encoder by half a bin increased the minimum effective support stiffness from 1,774,433 to 1,780,471 N·m/rad. Station 01 governed both phases at 0.53125 s.</p>
+<p>With matched models, shifting the velocity encoder by half a bin increased the minimum effective support stiffness from 1,774,433 to 1,780,471 N·m/rad. Station 01 governed both phases at 0.53125 s.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#support-sensitivity-to-encoder-phase">Compare the encoder phases</a></p>
+<p>Across all eight midpoint trials, station 01 with torque-only correction at half-bin phase required the stiffest support. Its minimum was 1,783,590 N·m/rad for the sampled displacement limit.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#midpoint-support-envelope">Inspect the midpoint support envelope</a></p>
 <h3 id="transfer-protocol">Does the selected design transfer to a new fixture?</h3>
 <p>Both panel tasks informed design selection. Earlier controller experiments used both slot tasks. None of the four original targets qualifies as unseen.</p>
 <p>The new inspection riser has two stations 30 mm apart. Both share one motion template. The protocol assigns 12 simulations per station and retains failed qualifications. Both paths passed all 13 inverse kinematics checks and the continuous joint limits.</p>

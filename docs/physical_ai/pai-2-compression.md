@@ -13694,3 +13694,11 @@ The [node transform archive](workcell-seam-node-transfer-v1.json) repeats the th
 Inverting the pose in binary64 recovered all 36 peak fractions. Rounding the decoded world positions to binary32 before inversion reproduced the baked-coordinate control at every pose. At the largest translation, all 12 rounded comparisons lost the foreground reference. The same files yielded four positive and eight negative decisions when world positions retained binary64 precision. The storage layout alone therefore cannot guarantee precision through the rendering pipeline.
 
 Run `python -m scripts.seam_node_transfer /path/to/new-dir` on the diagnostic bundle. These results use the local reader and a simulated rounding step.
+
+### Camera-relative precision
+
+The [camera-relative replay](workcell-seam-camera-relative-v1.json) holds the serialized nodes and world poses fixed. Only the order of rounding changes. Subtracting the camera origin in binary64 before converting the relative positions to binary32 reproduced all 36 peak fractions. Rounding either operand alone invalidated all 12 depth checks at the largest translation.
+
+Rounding both operands independently produced a different failure. At (64, 64, −64) m all 12 reference checks passed, yet all four 2 µm openings went undetected. Five of the six displaced vertices across the two positive controls rounded to the same positions as their zero-gap counterparts. A valid foreground check alone cannot establish that a small feature survived conversion.
+
+Run `python -m scripts.seam_camera_relative /path/to/new-dir`. The experiment simulates rounding of positions and origins. Rotation back into the local frame and ray intersection use binary64. No GPU or service rendering was measured.

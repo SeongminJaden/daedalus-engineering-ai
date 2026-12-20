@@ -16984,3 +16984,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Zero-phase replay](embodiment.md#support-under-model-bias) reproduced the torque-only midpoint panel trajectories. Next complete the midpoint set with both torque-only half-bin histories. Compare model bias across phases within each station and summarize the eight-condition stiffness interval. Keep the transfer archive frozen.
 
 [Node transforms](pai-2-compression.md#glb-node-precision) preserved 36 local classifications until world positions were rounded. Next compare camera-relative subtraction before and after binary32 conversion at each offset. Include both a binary64 camera origin and a separately rounded origin to isolate cancellation. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Midpoint envelope and camera-relative precision — 2026-12-21 KST
+
+[Eight development histories](embodiment.md#midpoint-support-envelope) identify the torque-only half-bin condition at station 01 as governing. Next use the frozen development evidence to compute a common support rating across all 24 panel conditions with loss and reserve. Verify the active case and compare with the midpoint rating. Avoid rerunning archived simulations where existing stiffness intervals suffice. Keep the transfer archive frozen.
+
+[Camera-relative precision](pai-2-compression.md#camera-relative-precision) isolated four false negatives under independent rounding. Next use the positive and zero controls to implement a per-view validity check that rejects hidden signal loss even when depth passes. Preserve invalid outcomes separately from negatives. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
