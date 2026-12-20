@@ -1,0 +1,370 @@
+{
+  "schema": "daedalus.jacket_joint_loss.v1",
+  "source_sha256": "089bed4d35b79d4c9fb93354733f4585c3514d16951ea9748838105a5b8807e4",
+  "geometry_sha256": "0ca477a7f28a45282b37528187f8cf31b6bc2c30ec2f0a4fbb0759133b823895",
+  "cases": [
+    {
+      "indices": [
+        1,
+        2
+      ],
+      "layout": "ACDAAABA",
+      "tests": [
+        {
+          "radius_mm": 0.0,
+          "views": 40,
+          "deletion_only": 40,
+          "guaranteed_across_substitutions": 38,
+          "conditions": {
+            "clean": {
+              "affected": 0,
+              "resolved": 40,
+              "resolved_affected": 0
+            },
+            "CA": {
+              "affected": 16,
+              "resolved": 40,
+              "resolved_affected": 16
+            },
+            "CB": {
+              "affected": 16,
+              "resolved": 40,
+              "resolved_affected": 16
+            },
+            "CD": {
+              "affected": 16,
+              "resolved": 38,
+              "resolved_affected": 14
+            },
+            "DA": {
+              "affected": 24,
+              "resolved": 40,
+              "resolved_affected": 24
+            },
+            "DB": {
+              "affected": 24,
+              "resolved": 40,
+              "resolved_affected": 24
+            },
+            "DC": {
+              "affected": 24,
+              "resolved": 38,
+              "resolved_affected": 22
+            }
+          }
+        },
+        {
+          "radius_mm": 2.24,
+          "views": 40,
+          "deletion_only": 40,
+          "guaranteed_across_substitutions": 16,
+          "conditions": {
+            "clean": {
+              "affected": 0,
+              "resolved": 36,
+              "resolved_affected": 0
+            },
+            "CA": {
+              "affected": 16,
+              "resolved": 32,
+              "resolved_affected": 12
+            },
+            "CB": {
+              "affected": 16,
+              "resolved": 32,
+              "resolved_affected": 12
+            },
+            "CD": {
+              "affected": 16,
+              "resolved": 32,
+              "resolved_affected": 12
+            },
+            "DA": {
+              "affected": 24,
+              "resolved": 24,
+              "resolved_affected": 12
+            },
+            "DB": {
+              "affected": 24,
+              "resolved": 36,
+              "resolved_affected": 24
+            },
+            "DC": {
+              "affected": 24,
+              "resolved": 30,
+              "resolved_affected": 18
+            }
+          }
+        },
+        {
+          "radius_mm": 2.26,
+          "views": 40,
+          "deletion_only": 14,
+          "guaranteed_across_substitutions": 0,
+          "conditions": {
+            "clean": {
+              "affected": 0,
+              "resolved": 0,
+              "resolved_affected": 0
+            },
+            "CA": {
+              "affected": 16,
+              "resolved": 0,
+              "resolved_affected": 0
+            },
+            "CB": {
+              "affected": 16,
+              "resolved": 0,
+              "resolved_affected": 0
+            },
+            "CD": {
+              "affected": 16,
+              "resolved": 0,
+              "resolved_affected": 0
+            },
+            "DA": {
+              "affected": 24,
+              "resolved": 0,
+              "resolved_affected": 0
+            },
+            "DB": {
+              "affected": 24,
+              "resolved": 0,
+              "resolved_affected": 0
+            },
+            "DC": {
+              "affected": 24,
+              "resolved": 0,
+              "resolved_affected": 0
+            }
+          }
+        }
+      ],
+      "ideal_pitch_exact_centers": {
+        "radius_mm": 0.0,
+        "views": 40,
+        "deletion_only": 40,
+        "guaranteed_across_substitutions": 16,
+        "conditions": {
+          "clean": {
+            "affected": 0,
+            "resolved": 36,
+            "resolved_affected": 0
+          },
+          "CA": {
+            "affected": 16,
+            "resolved": 32,
+            "resolved_affected": 12
+          },
+          "CB": {
+            "affected": 16,
+            "resolved": 32,
+            "resolved_affected": 12
+          },
+          "CD": {
+            "affected": 16,
+            "resolved": 32,
+            "resolved_affected": 12
+          },
+          "DA": {
+            "affected": 24,
+            "resolved": 24,
+            "resolved_affected": 12
+          },
+          "DB": {
+            "affected": 24,
+            "resolved": 36,
+            "resolved_affected": 24
+          },
+          "DC": {
+            "affected": 24,
+            "resolved": 30,
+            "resolved_affected": 18
+          }
+        }
+      }
+    },
+    {
+      "indices": [
+        2,
+        4
+      ],
+      "layout": "ABCADABA",
+      "tests": [
+        {
+          "radius_mm": 0.0,
+          "views": 40,
+          "deletion_only": 40,
+          "guaranteed_across_substitutions": 38,
+          "conditions": {
+            "clean": {
+              "affected": 0,
+              "resolved": 40,
+              "resolved_affected": 0
+            },
+            "CA": {
+              "affected": 24,
+              "resolved": 40,
+              "resolved_affected": 24
+            },
+            "CB": {
+              "affected": 24,
+              "resolved": 38,
+              "resolved_affected": 22
+            },
+            "CD": {
+              "affected": 24,
+              "resolved": 40,
+              "resolved_affected": 24
+            },
+            "DA": {
+              "affected": 32,
+              "resolved": 40,
+              "resolved_affected": 32
+            },
+            "DB": {
+              "affected": 32,
+              "resolved": 40,
+              "resolved_affected": 32
+            },
+            "DC": {
+              "affected": 32,
+              "resolved": 40,
+              "resolved_affected": 32
+            }
+          }
+        },
+        {
+          "radius_mm": 2.24,
+          "views": 40,
+          "deletion_only": 40,
+          "guaranteed_across_substitutions": 32,
+          "conditions": {
+            "clean": {
+              "affected": 0,
+              "resolved": 40,
+              "resolved_affected": 0
+            },
+            "CA": {
+              "affected": 24,
+              "resolved": 38,
+              "resolved_affected": 22
+            },
+            "CB": {
+              "affected": 24,
+              "resolved": 38,
+              "resolved_affected": 22
+            },
+            "CD": {
+              "affected": 24,
+              "resolved": 40,
+              "resolved_affected": 24
+            },
+            "DA": {
+              "affected": 32,
+              "resolved": 34,
+              "resolved_affected": 26
+            },
+            "DB": {
+              "affected": 32,
+              "resolved": 40,
+              "resolved_affected": 32
+            },
+            "DC": {
+              "affected": 32,
+              "resolved": 40,
+              "resolved_affected": 32
+            }
+          }
+        },
+        {
+          "radius_mm": 2.26,
+          "views": 40,
+          "deletion_only": 30,
+          "guaranteed_across_substitutions": 0,
+          "conditions": {
+            "clean": {
+              "affected": 0,
+              "resolved": 18,
+              "resolved_affected": 0
+            },
+            "CA": {
+              "affected": 24,
+              "resolved": 2,
+              "resolved_affected": 2
+            },
+            "CB": {
+              "affected": 24,
+              "resolved": 16,
+              "resolved_affected": 16
+            },
+            "CD": {
+              "affected": 24,
+              "resolved": 6,
+              "resolved_affected": 6
+            },
+            "DA": {
+              "affected": 32,
+              "resolved": 4,
+              "resolved_affected": 4
+            },
+            "DB": {
+              "affected": 32,
+              "resolved": 8,
+              "resolved_affected": 8
+            },
+            "DC": {
+              "affected": 32,
+              "resolved": 6,
+              "resolved_affected": 6
+            }
+          }
+        }
+      ],
+      "ideal_pitch_exact_centers": {
+        "radius_mm": 0.0,
+        "views": 40,
+        "deletion_only": 40,
+        "guaranteed_across_substitutions": 32,
+        "conditions": {
+          "clean": {
+            "affected": 0,
+            "resolved": 40,
+            "resolved_affected": 0
+          },
+          "CA": {
+            "affected": 24,
+            "resolved": 38,
+            "resolved_affected": 22
+          },
+          "CB": {
+            "affected": 24,
+            "resolved": 38,
+            "resolved_affected": 22
+          },
+          "CD": {
+            "affected": 24,
+            "resolved": 40,
+            "resolved_affected": 24
+          },
+          "DA": {
+            "affected": 32,
+            "resolved": 34,
+            "resolved_affected": 26
+          },
+          "DB": {
+            "affected": 32,
+            "resolved": 40,
+            "resolved_affected": 32
+          },
+          "DC": {
+            "affected": 32,
+            "resolved": 40,
+            "resolved_affected": 32
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Nominal width five, one deletion, both directions. At most one remaining C or D is read as another palette color. Each condition counts views resolved for every allowed center error and unknown common translation. Reject nonunique label vectors. Synthetic fixtures only."
+}

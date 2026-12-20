@@ -12614,3 +12614,16 @@ Run `python -m scripts.workcell_jacket_placement --fixture spaced.glb` with a ne
 | 8 | 10/16 | 14/16 |
 
 Entries count views whose remaining class labels are unique for every allowed position error. Indices 2 and 4 and their reflection at 3 and 5 maximize the lowest resolved fraction across these widths. The minimum rises from 10% to 70%. The selected fixture uses the same geometry and four-color palette as the adjacent pair. It changes the distribution of colors across strands. These are overlapping synthetic views used to select the layout.
+
+### Missing detections with a landmark substitution
+
+Run `python -m scripts.workcell_jacket_joint_loss` for the [combined error study](workcell-jacket-joint-loss-v1.json). Fix the adjacent and spaced layouts before scoring. For five consecutive strands, remove one detection and permit at most one remaining landmark to be read as any other palette color. The four visible centers have independent bounded errors and an unknown common translation. A view qualifies only if all possible readings identify the same class vector.
+
+| Geometry and center error | Adjacent marks | Spaced marks |
+|---|---:|---:|
+| GLB, exact centers | 38/40 | 38/40 |
+| Ideal 9 mm pitch, exact centers | 16/40 | 32/40 |
+| GLB, 2.24 mm | 16/40 | 32/40 |
+| GLB, 2.26 mm | 0/40 | 0/40 |
+
+Exact GLB coordinates distinguish some crops through small deviations from nominal spacing. At 2.26 mm neither layout resolves any view under every possible substitution. With the spaced marks, 18 views still resolve when the observed colors are correct but the classifier allows a substitution. These are bounds on overlapping synthetic views. They do not estimate camera error rates.

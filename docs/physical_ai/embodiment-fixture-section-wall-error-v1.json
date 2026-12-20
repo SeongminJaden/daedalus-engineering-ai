@@ -1,0 +1,370 @@
+{
+  "budget_m": 1e-06,
+  "cases": [
+    {
+      "controller_wall_mm": 5.88,
+      "metrics": {
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "displacement_passes": false,
+        "dwell": {
+          "ever_qualified": true,
+          "first_confirmed_s": 2.25,
+          "first_entry_s": 2.0,
+          "first_qualifying_interval_start_s": 2.0,
+          "last_sample_finishes_dwell": true,
+          "longest_observed_residence_s": 2.0,
+          "observed_exits_after_confirmation_s": []
+        },
+        "estimated_mass_kg": 0.5507393040757131,
+        "peaks": {
+          "bending_pa": {
+            "bending_pa": -60713.452074851055,
+            "corner_yz_sign": [
+              -1,
+              1
+            ],
+            "displacement_m": 1.0015940866799494e-06,
+            "moment_local_nm": [
+              0.34569324217821845,
+              -0.5112491639052938,
+              -2.7752336704972955
+            ],
+            "tick": 104,
+            "time_s": 0.5416666666666666,
+            "tool_vector_local_m": [
+              -4.551767417847988e-07,
+              -8.669844846636753e-07,
+              2.1057718671042652e-07
+            ]
+          },
+          "displacement_m": {
+            "bending_pa": -60713.452074851055,
+            "corner_yz_sign": [
+              -1,
+              1
+            ],
+            "displacement_m": 1.0015940866799494e-06,
+            "moment_local_nm": [
+              0.34569324217821845,
+              -0.5112491639052938,
+              -2.7752336704972955
+            ],
+            "tick": 104,
+            "time_s": 0.5416666666666666,
+            "tool_vector_local_m": [
+              -4.551767417847988e-07,
+              -8.669844846636753e-07,
+              2.1057718671042652e-07
+            ]
+          }
+        },
+        "required_stiffness_nm_rad": 1805601.9071357977,
+        "sample_count": 768,
+        "status": "completed",
+        "terminal": {
+          "angle_rad": 0.00495782307962738,
+          "position_base_m": [
+            0.00012070298248567646,
+            0.00021611516771907757,
+            -9.846076172416451e-06
+          ],
+          "position_norm_m": 0.00024773356840601066,
+          "rotation_vector_base_rad": [
+            0.00048027070032675664,
+            -3.287826761247009e-05,
+            0.004934396494285028
+          ],
+          "speed_m_s": 5.754728486909312e-07,
+          "tick": 192,
+          "time_s": 4.0
+        },
+        "transfer_rms_m": 0.008399889890963057
+      }
+    },
+    {
+      "controller_wall_mm": 5.92,
+      "metrics": {
+        "clip_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "displacement_passes": true,
+        "dwell": {
+          "ever_qualified": true,
+          "first_confirmed_s": 2.25,
+          "first_entry_s": 2.0,
+          "first_qualifying_interval_start_s": 2.0,
+          "last_sample_finishes_dwell": true,
+          "longest_observed_residence_s": 2.0,
+          "observed_exits_after_confirmation_s": []
+        },
+        "estimated_mass_kg": 0.5492077353706506,
+        "peaks": {
+          "bending_pa": {
+            "bending_pa": -60441.73809259014,
+            "corner_yz_sign": [
+              -1,
+              1
+            ],
+            "displacement_m": 9.947145347166578e-07,
+            "moment_local_nm": [
+              0.34190502710823634,
+              -0.5104842696455508,
+              -2.7610711239399937
+            ],
+            "tick": 104,
+            "time_s": 0.5416666666666666,
+            "tool_vector_local_m": [
+              -4.554261711539708e-07,
+              -8.592016613135725e-07,
+              2.0932394368683253e-07
+            ]
+          },
+          "displacement_m": {
+            "bending_pa": -60441.73809259014,
+            "corner_yz_sign": [
+              -1,
+              1
+            ],
+            "displacement_m": 9.947145347166578e-07,
+            "moment_local_nm": [
+              0.34190502710823634,
+              -0.5104842696455508,
+              -2.7610711239399937
+            ],
+            "tick": 104,
+            "time_s": 0.5416666666666666,
+            "tool_vector_local_m": [
+              -4.554261711539708e-07,
+              -8.592016613135725e-07,
+              2.0932394368683253e-07
+            ]
+          }
+        },
+        "required_stiffness_nm_rad": 1781541.1840575894,
+        "sample_count": 768,
+        "status": "completed",
+        "terminal": {
+          "angle_rad": 0.005069831132231819,
+          "position_base_m": [
+            -0.00012097746728023662,
+            -0.00023472166913346415,
+            8.984069346233692e-06
+          ],
+          "position_norm_m": 0.00026421681069220044,
+          "rotation_vector_base_rad": [
+            -0.00040536854617613353,
+            3.0436819114793434e-05,
+            -0.005053507460285399
+          ],
+          "speed_m_s": 6.319263859689785e-07,
+          "tick": 192,
+          "time_s": 4.0
+        },
+        "transfer_rms_m": 0.008418254301383142
+      }
+    }
+  ],
+  "exact_control": {
+    "controller_wall_mm": 5.9,
+    "metrics": {
+      "clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "displacement_passes": true,
+      "dwell": {
+        "ever_qualified": true,
+        "first_confirmed_s": 2.25,
+        "first_entry_s": 2.0,
+        "first_qualifying_interval_start_s": 2.0,
+        "last_sample_finishes_dwell": true,
+        "longest_observed_residence_s": 2.0,
+        "observed_exits_after_confirmation_s": []
+      },
+      "estimated_mass_kg": 0.5504716012557298,
+      "peaks": {
+        "bending_pa": {
+          "bending_pa": -60612.01371432887,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 9.987218503145047e-07,
+          "moment_local_nm": [
+            0.34404017883209637,
+            -0.5112334296024796,
+            -2.769637732262458
+          ],
+          "tick": 104,
+          "time_s": 0.5416666666666666,
+          "tool_vector_local_m": [
+            -4.5557666602955577e-07,
+            -8.635697955300024e-07,
+            2.10101032632618e-07
+          ]
+        },
+        "displacement_m": {
+          "bending_pa": -60612.01371432887,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 9.987218503145047e-07,
+          "moment_local_nm": [
+            0.34404017883209637,
+            -0.5112334296024796,
+            -2.769637732262458
+          ],
+          "tick": 104,
+          "time_s": 0.5416666666666666,
+          "tool_vector_local_m": [
+            -4.5557666602955577e-07,
+            -8.635697955300024e-07,
+            2.10101032632618e-07
+          ]
+        }
+      },
+      "required_stiffness_nm_rad": 1795519.8009849265,
+      "sample_count": 768,
+      "status": "completed",
+      "terminal": {
+        "angle_rad": 0.0014574687932049808,
+        "position_base_m": [
+          2.0327982102386066e-05,
+          0.00018713370827216913,
+          9.67740475708162e-06
+        ],
+        "position_norm_m": 0.0001884831658023618,
+        "rotation_vector_base_rad": [
+          -0.000711763076734414,
+          -6.773687072094452e-06,
+          0.0012718343928858793
+        ],
+        "speed_m_s": 6.021294349666842e-07,
+        "tick": 192,
+        "time_s": 4.0
+      },
+      "transfer_rms_m": 0.008375798786939214
+    }
+  },
+  "mass_kg": 0.7795068563076925,
+  "nominal_control": {
+    "controller_wall_mm": 6.0,
+    "metrics": {
+      "clip_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "displacement_passes": true,
+      "dwell": {
+        "ever_qualified": false,
+        "first_confirmed_s": null,
+        "first_entry_s": null,
+        "first_qualifying_interval_start_s": null,
+        "last_sample_finishes_dwell": false,
+        "longest_observed_residence_s": 0.0,
+        "observed_exits_after_confirmation_s": []
+      },
+      "estimated_mass_kg": 0.5479455083948297,
+      "peaks": {
+        "bending_pa": {
+          "bending_pa": -60024.590887337516,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 9.831376714342557e-07,
+          "moment_local_nm": [
+            0.3353477444714854,
+            -0.5101906285848696,
+            -2.7383207194120063
+          ],
+          "tick": 104,
+          "time_s": 0.5416666666666666,
+          "tool_vector_local_m": [
+            -4.5666875764852386e-07,
+            -8.455882050661477e-07,
+            2.0734973892902477e-07
+          ]
+        },
+        "displacement_m": {
+          "bending_pa": -60024.590887337516,
+          "corner_yz_sign": [
+            -1,
+            1
+          ],
+          "displacement_m": 9.831376714342557e-07,
+          "moment_local_nm": [
+            0.3353477444714854,
+            -0.5101906285848696,
+            -2.7383207194120063
+          ],
+          "tick": 104,
+          "time_s": 0.5416666666666666,
+          "tool_vector_local_m": [
+            -4.5666875764852386e-07,
+            -8.455882050661477e-07,
+            2.0734973892902477e-07
+          ]
+        }
+      },
+      "required_stiffness_nm_rad": 1741709.6527941606,
+      "sample_count": 768,
+      "status": "completed",
+      "terminal": {
+        "angle_rad": 0.020460959350460137,
+        "position_base_m": [
+          -0.00048821326110570773,
+          -0.00043053241389301444,
+          8.027276307670528e-05
+        ],
+        "position_norm_m": 0.0006558613147792638,
+        "rotation_vector_base_rad": [
+          -0.00463307605167457,
+          0.000145939819242124,
+          -0.01992897803224594
+        ],
+        "speed_m_s": 7.609203844757145e-07,
+        "tick": 192,
+        "time_s": 4.0
+      },
+      "transfer_rms_m": 0.008364328834038247
+    }
+  },
+  "plant_section_mm": [
+    80,
+    100,
+    5.9
+  ],
+  "principal_inertias_at_com_kg_m2": [
+    0.0018468128406765615,
+    0.00213448793996776,
+    0.0024612635169222216
+  ],
+  "schema": "daedalus.fixture_section_wall_error.v1",
+  "scope": "Two discrete indicated wall errors applied to the torque model, predictor and estimator. One fixed plant, development task and grid origin. One-way sampled structural model.",
+  "source_sha256": "9c2e62455aeda50d55bad7282ac1f545a96433049205aa949adb204e4eb88761",
+  "support_nm_rad": 1800000.0,
+  "task_id": "panel_rows-01",
+  "velocity_phase": 0.5
+}

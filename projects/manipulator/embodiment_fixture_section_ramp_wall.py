@@ -7,7 +7,7 @@ STRESS_SHA="b2fc2ec8a161c37c3ae0933d3a42f9c28a6b47152f2059aa22f1906c90d08175"
 NOMINAL=(80,100,6)
 
 
-def measure(wall, *, matched_controller=False):
+def measure(wall, *, matched_controller=False, controller_wall_mm=None):
     dims=(*NOMINAL[:2],wall)
     peaks={}
     def capture(state,link,moment,static,coef):
@@ -17,7 +17,12 @@ def measure(wall, *, matched_controller=False):
         for key in ("bending_pa","displacement_m"):
             if key not in peaks or abs(row[key])>abs(peaks[key][key]):
                 peaks[key]=row
-    outcome=run_case(4,dims=dims,controller_dims=dims if matched_controller else NOMINAL,observe=capture)
+    if controller_wall_mm is not None and matched_controller:
+        raise ValueError("Conflicting controller wall specifications")
+    controller_dims = dims if matched_controller else NOMINAL
+    if controller_wall_mm is not None:
+        controller_dims = (*NOMINAL[:2],controller_wall_mm)
+    outcome=run_case(4,dims=dims,controller_dims=controller_dims,observe=capture)
     return dict(plant_section_mm=dims,peaks=peaks,outcome=outcome)
 
 

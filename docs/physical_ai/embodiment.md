@@ -1794,3 +1794,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_calibration`
 | 6.1 mm | 968.1 → 210.1 µm | 59.744 → 59.185 kPa | 1.00370 → 0.98845 µm |
 
 Both calibrated runs confirm dwell at 2.25 s without clipping. At 1.8 MN·m/rad support stiffness, both meet the sampled 1 µm displacement allowance. The thinner wall retains only 1.28 nm of modeled margin. Exact wall knowledge is a diagnostic assumption. These two simulations do not establish a feasible measurement tolerance or validate structural performance on hardware.
+
+### Wall measurement error on the thinner arm
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_error` for the [paired readings](embodiment-fixture-section-wall-error-v1.json). Keep the actual wall at 5.90 mm and change only the thickness supplied to the control models. Plant mass, inertia and beam geometry remain fixed. Reuse the exact and nominal controls from the previous experiment.
+
+| Supplied wall | Final position error | Peak bending stress | Peak displacement | Rigid dwell |
+|---|---:|---:|---:|---|
+| 5.88 mm | 247.7 µm | 60.713 kPa | 1.001594 µm | Pass |
+| 5.90 mm | 188.5 µm | 60.612 kPa | 0.998722 µm | Pass |
+| 5.92 mm | 264.2 µm | 60.442 kPa | 0.994715 µm | Pass |
+| 6.00 mm | 655.9 µm | 60.025 kPa | 0.983138 µm | Fail |
+
+Both 0.02 mm offsets retain dwell at 2.25 s. At 1.8 MN·m/rad the lower reading exceeds the modeled 1 µm allowance by 1.59 nm. The higher reading leaves 5.29 nm. These are discrete startup errors at station 01 with the half-bin velocity origin. Neither a continuous sensor tolerance nor physical accuracy follows from the sampled model.

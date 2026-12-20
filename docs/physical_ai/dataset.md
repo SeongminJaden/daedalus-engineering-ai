@@ -990,3 +990,5 @@ The [root bending record](embodiment-fixture-section-ramp-stress-v1.json) retain
 The [wall perturbations](embodiment-fixture-section-ramp-wall-v1.json) record actual and controller sections independently. Changing plant inertia changes the pre-fit trajectory. Keep each prefix digest and compare under shared task, payload and update schedule.
 
 In the [known-wall diagnostic](embodiment-fixture-section-wall-calibration-v1.json), pair by actual plant geometry. Treat the section supplied at startup as privileged input and keep these outcomes separate from controllers using nominal dimensions or noisy measurements.
+
+The [wall input study](embodiment-fixture-section-wall-error-v1.json) adds two simulations on the 5.90 mm plant. Retain the sign of the supplied thickness error. Exact and nominal controller results are archived controls.

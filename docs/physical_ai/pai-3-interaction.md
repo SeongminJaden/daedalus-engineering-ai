@@ -355,3 +355,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 [Wall variation](embodiment.md#wall-thickness-with-a-fixed-controller-model) causes dwell failure at both 5.9 and 6.1 mm with nominal 6 mm control geometry. The thicker wall also exceeds the displacement allowance despite lower root bending stress.
 
 [Known-wall calibration](embodiment.md#calibration-with-known-wall-thickness) restores dwell at both simulated thicknesses. The 5.9 mm case retains 1.28 nm of displacement margin, making it the first candidate for measurement-error tests.
+
+[Supplied wall errors](embodiment.md#wall-measurement-error-on-the-thinner-arm) preserve rigid dwell at both ±0.02 mm offsets. The lower reading misses the modeled displacement limit, motivating a separate support check.

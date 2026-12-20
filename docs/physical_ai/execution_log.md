@@ -16414,3 +16414,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Exact wall input](embodiment.md#calibration-with-known-wall-thickness) restores dwell and both structural displacement verdicts pass. Next perturb the supplied wall by ±0.02 mm on the same 5.9 mm plant. Retain its actual inertia and beam properties. Compare with exact and nominal control models.
 
 [Spaced landmarks](pai-2-compression.md#landmark-placement-under-bounded-localization-error) increase minimum coverage from 10% to 70% across widths four through eight under one deletion. Next test simultaneous deletion and a misread landmark at width five. Keep placement fixed and compare adjacent and spaced controls. No new organizer email. Live issue reports and APP eligibility remain unverified. No uploads or spending.
+
+### Wall readings and combined perception errors — 2026-12-20 KST
+
+[Thinner arm](embodiment.md#wall-measurement-error-on-the-thinner-arm) exceeds the displacement limit by 1.59 nm at a 5.88 mm reading despite successful dwell. Next repeat the signed 0.02 mm input errors on the 6.10 mm plant. Determine the common nominal support needed for both plants at 10% stiffness loss, retaining the discrete scope.
+
+[Combined jacket errors](pai-2-compression.md#missing-detections-with-a-landmark-substitution) eliminate guaranteed coverage at a 2.26 mm radius on both layouts. Next condition on known scan direction and quantify what remains ambiguous when the absolute strand index is unknown. Local controls only. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
