@@ -16708,3 +16708,9 @@ The [frozen WEB 400 layout](pai-2-compression.md#transfer-of-fixed-inspection-po
 [Both frozen profiles](embodiment.md#station-transfer-at-the-lower-endpoint) passed station 02 at 5.94 mm with matched readings. Next complete the two-station endpoint matrix at 5.98 mm, station 02, zero phase before testing reading errors.
 
 The [24-plane control](pai-2-compression.md#inspection-budget-from-blocked-width) detected both gap-centered challenges that 23 planes missed. The extracted package reproduced the sweep. Next bound the inspection budget under independent position errors and verify a worst-case displacement. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Matched endpoint matrix and placement uncertainty — 2026-12-20 KST
+
+[Eight development runs](embodiment.md#matched-endpoint-matrix) passed at matched readings and zero phase. Next freeze both schedules and apply a −0.02 mm controller reading error at station 01 with the actual wall fixed at 5.94 mm. Follow with the positive bias and retain all failures.
+
+The [independent position error control](pai-2-compression.md#position-uncertainty-in-the-inspection-grid) requires 25 planes for a 46 mm minimum width and ±1 mm uncertainty. The extracted package reproduced the counterexample. Next separate a common registration shift from independent errors and verify which gap governs. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

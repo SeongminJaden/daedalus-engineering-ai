@@ -1090,3 +1090,5 @@ The [profile screen](embodiment-wall-profile-screen-v1.json) contains fourteen e
 The [upper endpoint archive](embodiment-wall-profile-upper-v1.json) adds two station 01 development simulations. Match the frozen cumulative vector to its lower endpoint record before computing paired differences. Both actual and indicated thickness change together. These pairs cannot isolate sensor error.
 
 The [station 02 archive](embodiment-wall-profile-station-v1.json) adds two matched-reading development runs. Pair by update fractions, manufactured wall and encoder phase across distinct task digests. Compare pre-adoption histories within each station only.
+
+The [matched endpoint matrix](embodiment-wall-profile-matrix-v1.json) stores two new simulations and six references to previously evaluated conditions through the source archives. Count eight unique runs across the four paired conditions. Keep the profile vector, actual and indicated wall thickness, task digest and encoder phase with each result. Treat all eight as development evidence.

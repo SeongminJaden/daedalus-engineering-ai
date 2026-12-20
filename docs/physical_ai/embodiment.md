@@ -2328,3 +2328,20 @@ Run `python -m projects.manipulator.embodiment_wall_profile_station` for the [st
 | B | 8.395258 | 0.903743 | 58.152 | 318,784.997 |
 
 Each 768-state simulation met the original limits and dwell requirement without torque clipping. Tracking RMS decreased by 22.93 µm relative to station 01 for both profiles. The tighter station 01 tracking margin still governs the two-station comparison. Both stations belong to development. The upper endpoint at station 02 and mismatched readings remain open.
+
+### Matched endpoint matrix
+
+Run `python -m projects.manipulator.embodiment_wall_profile_matrix` to combine six archived runs with two new station 02 simulations at 5.98 mm. The [eight development results](embodiment-wall-profile-matrix-v1.json) cross two frozen controller schedules, two stations and two manufactured walls. The controller reading equals the actual thickness and the encoder phase is zero in every run.
+
+| Station | Wall (mm) | Profile A tracking RMS (mm) | Profile B tracking RMS (mm) |
+|---|---:|---:|---:|
+| 01 | 5.94 | 8.418265 | 8.418185 |
+| 01 | 5.98 | 8.416252 | 8.416172 |
+| 02 | 5.94 | 8.395338 | 8.395258 |
+| 02 | 5.98 | 8.393575 | 8.393495 |
+
+All eight simulations met dwell without clipping and passed the mass, tracking, displacement and support checks. At 5.98 mm on station 02, peak absolute bending stress was 57.918 kPa for A and 57.872 kPa for B. Peak displacement reached 0.902487 and 0.901779 µm respectively.
+
+Station 01 at 5.94 mm had the least tracking, displacement and stiffness headroom for both schedules. Profile A retained 1.735 µm below the tracking cap, 10.844 nm below the displacement limit and 1,901 N·m/rad above the required reserve. Profile B retained 1.815 µm, 11.603 nm and 4,559 N·m/rad. Both retain 0.675 g below the mass cap at 5.98 mm.
+
+These small margins describe a sampled rigid simulation with one-way structural estimates. The profile screen used the lower station 01 endpoint for selection. The matrix does not establish held-out performance, continuous tolerance coverage or physical accuracy.

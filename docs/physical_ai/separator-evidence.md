@@ -98,3 +98,9 @@ The package includes the planning records and synthetic source. It reconstructs 
 Run `python -m scripts.separator_probe_budget`. The 610 mm displacement control sets a 46 mm minimum blocked width by rounding down to whole millimetres. The script fixes the positions before evaluating the 101 translated controls and two separate displacements centered in gaps of the smaller grid.
 
 For an interior span of length L, n evenly spaced interior planes leave n + 1 equal gaps including the end gaps. Detecting any open interval of width at least w requires each gap to be strictly smaller than w. The minimum count is floor(L/w). This assumes exact placement and continuous blockage over that width.
+
+## Allowing for position error
+
+Run `python -m scripts.separator_probe_error` for a 575 mm displacement center and independent ±1 mm position errors. Both layouts detect the displacement at nominal positions. Moving each plane away from the center by 1 mm defeats the 24-plane layout. The 25-plane layout retains one hit.
+
+The calculation assumes a contiguous open obstruction at least 46 mm wide. The illustrative error bound is independent for each plane. A shared registration offset requires a separate model.

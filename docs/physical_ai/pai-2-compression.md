@@ -13153,3 +13153,13 @@ The [placement study](separator-probe-budget-v1.json) takes a 46 mm minimum widt
 Both grids detected all 101 shifted controls. That sweep alone would suggest the smaller budget suffices. Two additional displacements centered in the smaller grid's central gaps exposed both misses. The 24-plane grid detected both. Direct section intersections confirmed the challenge decisions.
 
 The width assumption matters. At a 6.40 mm opening the archived WEB 400 interior obstruction spans 5.006 mm. Covering an obstruction of that width anywhere in the span requires 225 interior planes under the same rule. At 6.48 mm the width falls to 0.256 mm and the count rises to 4418. The counts use unrounded widths and exact positioning. These retrospective estimates do not establish a minimum feature size for other exports.
+
+### Position uncertainty in the inspection grid
+
+The [position error control](separator-probe-error-v1.json) allows each plane to move independently by at most 1 mm along X. For a blocked interval of width w and error bound e, a nominal plane must lie more than e from both interval edges to guarantee detection. A plane can therefore cover an open range of interval starts of length w − 2e. When w ≤ 2e no finite layout guarantees a hit against independent errors.
+
+For span L and w > 2e, place n interior planes evenly between virtual endpoints e inside the span. The worst gap is (L − 2e)/(n + 1) + 2e. It must be strictly smaller than w. The minimum count is floor((L − 2e)/(w − 2e)).
+
+With L = 1130 mm and w = 46 mm, the minimum rises from 24 to 25 planes. The respective worst gaps are 47.12 and 45.385 mm. With the synthetic displacement centered at 575 mm, both nominal layouts detect it. Moving each plane 1 mm away from the center removes both hits from the 24-plane layout. The 25-plane layout retains one. Direct mesh sections confirmed the decisions.
+
+For the archived WEB 400 obstruction at a 6.40 mm opening, the same illustrative error increases the count from 225 to 375. At 6.48 mm the 0.256 mm obstruction is too narrow for this guarantee. These estimates concern inspection geometry alone.

@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/"docs/physical_ai"
-MODULES = """separator_evidence separator_frame separator_sampling separator_slot separator_guide separator_envelope separator_intervals separator_phase separator_probes separator_probe_transfer separator_probe_budget isolate_jacket_separator bound_workcell_cable_distance
+MODULES = """separator_evidence separator_frame separator_sampling separator_slot separator_guide separator_envelope separator_intervals separator_phase separator_probes separator_probe_transfer separator_probe_budget separator_probe_error isolate_jacket_separator bound_workcell_cable_distance
 workcell_stereo workcell_stereo_patch workcell_stereo_grid workcell_jacket_angle
 workcell_jacket_redesign workcell_jacket_witness workcell_jacket_blades workcell_jacket_span
 workcell_jacket_pitch jacket_separator_camera jacket_separator_polygon jacket_separator_fusion

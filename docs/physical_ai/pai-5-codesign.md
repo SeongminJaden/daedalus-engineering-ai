@@ -62,3 +62,5 @@ At the [lower manufactured endpoint](embodiment.md#lower-manufactured-endpoint),
 [Upper endpoint transfer](embodiment.md#upper-endpoint-transfer) retained feasibility for both schedules without retuning. Preserve the same vectors for station 02. A result at two manufactured walls does not bound all intermediate sections.
 
 [Both frozen schedules transferred to station 02](embodiment.md#station-transfer-at-the-lower-endpoint) at 5.94 mm. The two stations share the same support cap but differ in loading. Preserve both task digests when comparing sampled stiffness margins.
+
+The [matched endpoint matrix](embodiment.md#matched-endpoint-matrix) contains eight passing development runs. Station 01 at 5.94 mm governs all three motion and support margins. Test sensor bias there without retuning either schedule before extending the design claim.
