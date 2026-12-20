@@ -16330,3 +16330,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Base-frame correction](embodiment.md#hold-residuals-in-the-base-frame) changes none of 96 sampled position verdicts. Next quantify displacement-rate sensitivity at the scoring clock, distinguishing apparent sampled velocity from rigid instantaneous velocity and excluding unobserved endpoints.
 
 [Common yaw](pai-2-compression.md#common-orientation-bias) as small as 18.73 µrad can remove the recovery margin under the bounded restored-edge error. Next test a separate orientation reference with explicit endpoint uncertainty and solve for the required baseline. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.
+
+### Interval velocity and calibration baseline — 2026-12-20 KST
+
+[Hold interval velocity](embodiment.md#hold-interval-velocity) changes no diagnostic classifications across 95 matched intervals. Next replicate the heavy-section estimator comparison on the other development row with the same gains, payload and zero velocity-grid phase. Keep reserved tasks separate.
+
+[Reference sizing](pai-2-compression.md#orientation-reference-length) gives only 0.038 µm remaining at 550 mm in the limiting replay. Next test an explicit minimum clearance allowance and assess how reference direction uncertainty affects feasibility. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.

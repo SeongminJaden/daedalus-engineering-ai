@@ -1,0 +1,262 @@
+{
+  "schema": "daedalus.workcell_yaw_baseline.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "results": [
+    {
+      "scene": "source",
+      "original": "min_z",
+      "tray": "2",
+      "cases": [
+        {
+          "restored_radius_um": 0.0,
+          "clear_urad": 39.563929662108414,
+          "contact_urad": 39.56392989493906,
+          "sufficient_baseline_mm": 252.75547924619195,
+          "tests": [
+            {
+              "baseline_mm": 250,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -0.030515682937833688
+            },
+            {
+              "baseline_mm": 300,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 0.4360099646633646
+            },
+            {
+              "baseline_mm": 500,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 1.3690614890255066
+            },
+            {
+              "baseline_mm": 550,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 1.4962958114754379
+            }
+          ]
+        },
+        {
+          "restored_radius_um": 5.0,
+          "clear_urad": 18.73058336786926,
+          "contact_urad": 18.730583600699905,
+          "sufficient_baseline_mm": 533.8862012028351,
+          "tests": [
+            {
+              "baseline_mm": 250,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -1.4884087533900487
+            },
+            {
+              "baseline_mm": 300,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -1.021883344954082
+            },
+            {
+              "baseline_mm": 500,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -0.08883229872837184
+            },
+            {
+              "baseline_mm": 550,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 0.03840195854152739
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "source",
+      "original": "max_z",
+      "tray": "2",
+      "cases": [
+        {
+          "restored_radius_um": 0.0,
+          "clear_urad": 39.56390474922953,
+          "contact_urad": 39.56390498206018,
+          "sufficient_baseline_mm": 252.75563840304662,
+          "tests": [
+            {
+              "baseline_mm": 250,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -0.030517522002130093
+            },
+            {
+              "baseline_mm": 300,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 0.43600937594094624
+            },
+            {
+              "baseline_mm": 500,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 1.3690629430561128
+            },
+            {
+              "baseline_mm": 550,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 1.4962974967566645
+            }
+          ]
+        },
+        {
+          "restored_radius_um": 5.0,
+          "clear_urad": 18.730533309280872,
+          "contact_urad": 18.73053354211152,
+          "sufficient_baseline_mm": 533.8876280489983,
+          "tests": [
+            {
+              "baseline_mm": 250,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -1.48841723618329
+            },
+            {
+              "baseline_mm": 300,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -1.0218901003948329
+            },
+            {
+              "baseline_mm": 500,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -0.08883605739416112
+            },
+            {
+              "baseline_mm": 550,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 0.03839856121989804
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "visual",
+      "original": "min_z",
+      "tray": "2",
+      "cases": [
+        {
+          "restored_radius_um": 0.0,
+          "clear_urad": 39.56154687330126,
+          "contact_urad": 39.561547106131904,
+          "sufficient_baseline_mm": 252.7707026885035,
+          "tests": [
+            {
+              "baseline_mm": 250,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -0.03068244065636705
+            },
+            {
+              "baseline_mm": 300,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 0.4358432069713096
+            },
+            {
+              "baseline_mm": 500,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 1.3688947313856747
+            },
+            {
+              "baseline_mm": 550,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 1.496129053843113
+            }
+          ]
+        },
+        {
+          "restored_radius_um": 5.0,
+          "clear_urad": 18.730055307969455,
+          "contact_urad": 18.7300555408001,
+          "sufficient_baseline_mm": 533.9012531548581,
+          "tests": [
+            {
+              "baseline_mm": 250,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -1.4884457114618943
+            },
+            {
+              "baseline_mm": 300,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -1.0219203029786534
+            },
+            {
+              "baseline_mm": 500,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -0.08886925665771983
+            },
+            {
+              "baseline_mm": 550,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 0.03836500062506332
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "visual",
+      "original": "max_z",
+      "tray": "2",
+      "cases": [
+        {
+          "restored_radius_um": 0.0,
+          "clear_urad": 39.56152172759174,
+          "contact_urad": 39.56152196042239,
+          "sufficient_baseline_mm": 252.77086335215802,
+          "tests": [
+            {
+              "baseline_mm": 250,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -0.030684284295466213
+            },
+            {
+              "baseline_mm": 300,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 0.4358426136312268
+            },
+            {
+              "baseline_mm": 500,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 1.368896180713973
+            },
+            {
+              "baseline_mm": 550,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 1.4961307344102455
+            }
+          ]
+        },
+        {
+          "restored_radius_um": 5.0,
+          "clear_urad": 18.73000501655042,
+          "contact_urad": 18.73000524938107,
+          "sufficient_baseline_mm": 533.902686718363,
+          "tests": [
+            {
+              "baseline_mm": 250,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -1.4884541996621437
+            },
+            {
+              "baseline_mm": 300,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -1.0219270639114075
+            },
+            {
+              "baseline_mm": 500,
+              "guaranteed_clear": false,
+              "endpoint_replay_um": -0.08887302098549199
+            },
+            {
+              "baseline_mm": 550,
+              "guaranteed_clear": true,
+              "endpoint_replay_um": 0.038361597618241206
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Known bar direction, exact datum, 5 um reference endpoint disks. Both bar and tray share a common yaw. Signed tangent examples use +100 urad. Clearance certificates use the continuous angular bound, independent of the example bias. Synthetic only."
+}

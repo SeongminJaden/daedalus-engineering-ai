@@ -12445,3 +12445,9 @@ At both archived contact translations the minimum tray clearance recovers to 2.7
 Run `python -m scripts.workcell_shared_yaw WEB_400.glb` for the [signed contact replays](workcell-shared-yaw-v1.json). Apply an additional common angular bias to both edge directions while holding the original contact translation and tray center fixed. The common bias passes unchanged through the circular mean.
 
 With an undisturbed restored edge, first contact occurs at approximately +39.56 µrad for the minimum-Z case and −39.56 µrad for the maximum-Z case. Allowing 5 µm endpoint disks on the restored edge lowers the magnitudes to 18.73 µrad. The first targets remain 5 and 3 respectively. These bounds concern a synthetic orientation error applied after endpoint correction.
+
+### Orientation reference length
+
+Run `python -m scripts.workcell_yaw_baseline WEB_400.glb` for the [reference length calculation](workcell-yaw-baseline-v1.json). Assume a calibration bar of known direction experiences the same yaw as both tray edges. With endpoint error radius e and baseline L, subtracting its observed yaw leaves an angular error bounded by asin(2e/L). Choose L above 2e/sin(α), where α is the last verified clear angle.
+
+At 5 µm reference endpoint error, the two archived contact cases require about 253 mm of separation with an undisturbed restored edge and 534 mm when that edge also has 5 µm endpoint uncertainty. In the latter case a 500 mm reference admits contact. A 550 mm reference clears both cases, with only 0.038 µm remaining in the limiting replay. The calculation assumes an exact reference direction and a fixed tray center.

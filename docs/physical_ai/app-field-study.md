@@ -359,3 +359,5 @@ Run `python -m scripts.workcell_edge_contact docs/physical_ai/complex-workcell-0
 Use `python -m scripts.workcell_edge_recovery docs/physical_ai/complex-workcell-001.glb --candidate` for a local identity replay. Keep the first edge perturbation fixed while restoring the second. Compare both nominal and bounded recovery on every target.
 
 Run `python -m scripts.workcell_shared_yaw docs/physical_ai/complex-workcell-001.glb --candidate` to check the common-bias identity control. Preserve the sign of the calibration error separately from endpoint uncertainty.
+
+Run `python -m scripts.workcell_yaw_baseline docs/physical_ai/complex-workcell-001.glb --candidate` as a source control. Check endpoint uncertainty on the reference separately from uncertainty on the restored tray edge. The reference bar is synthetic.

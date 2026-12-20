@@ -327,3 +327,5 @@ The [heavy section hold](embodiment.md#heavy-section-terminal-hold) ends with lo
 For the [tracked section comparison](embodiment.md#tracked-section-displacement), evaluate tracking and structural compliance independently. The predicted elastic displacement uses the rigid plant state before each integration substep.
 
 [Base-frame residuals](embodiment.md#hold-residuals-in-the-base-frame) separate the 500 µm task tolerance from the illustrative 1 µm elastic allowance. Passing one condition does not imply passing the other.
+
+Use [hold interval velocity](embodiment.md#hold-interval-velocity) for sensitivity analysis. The rigid instantaneous speed remains the quantity used in the original dwell evaluation.

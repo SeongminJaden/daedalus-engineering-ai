@@ -1639,3 +1639,9 @@ The tracked trajectory requires 1,540,432 N·m/rad rounded upward to meet the il
 Run `python -m projects.manipulator.embodiment_fixture_section_residual` for [the paired residuals](embodiment-fixture-section-residual-v1.json). Rotate each local displacement into the robot base frame and add it to the signed rigid position error before taking the norm. Over 96 common scores, position RMS increases from 424.870 µm to 425.771 µm at the reference support stiffness and 425.572 µm at the sized stiffness. Neither change alters any classification against the 500 µm position limit.
 
 The 384 structural samples start at 2 s and stop before 4 s. The 4 s terminal score is rigid only. The calculation leaves the controller trajectory fixed and does not establish speed or dwell under flexible dynamics.
+
+### Hold interval velocity
+
+Run `python -m projects.manipulator.embodiment_fixture_section_rate` for the [95 matched intervals](embodiment-fixture-section-rate-v1.json). Compute the norm of the base-frame displacement difference divided by elapsed time. The first 20.83 ms interval gives 0.4853 mm/s for the rigid trajectory. Instantaneous rigid speeds at its endpoints are 0.5078 and 0.4648 mm/s.
+
+Including the modeled deformation changes the interval velocity magnitude by at most 2.875 nm/s at the specified support and 2.291 nm/s at the sized support. No interval changes classification at 1 mm/s. The last interval ends at 3.9792 s. These averages cannot establish instantaneous flexible speed or a revised dwell score.

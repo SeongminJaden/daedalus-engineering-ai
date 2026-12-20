@@ -962,3 +962,5 @@ The [estimator replay](embodiment-fixture-section-estimator-v1.json) pairs two c
 The [tracked section trace](embodiment-fixture-section-trace-v1.json) stores 768 substep-start states at 192 Hz over [0, 4) s. Position, velocity, acceleration and applied torque share the declared joint order. Each control output spans two plant substeps. The 4 s pose remains in the linked estimator run.
 
 The [base-frame residual archive](embodiment-fixture-section-residual-v1.json) preserves both signed displacement vectors at 192 Hz. Match every fourth sample to the 48 Hz scoring grid. The final rigid score has no matching structural sample.
+
+The [interval velocity archive](embodiment-fixture-section-rate-v1.json) stores 95 consecutive intervals from 96 common positions. Keep the magnitude of mean vector velocity separate from the instantaneous speeds at the two endpoints. The 4 s structural endpoint is unavailable.
