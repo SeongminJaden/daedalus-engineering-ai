@@ -13105,3 +13105,18 @@ For the [archived WEB 400 export](separator-intervals-web-400-v1.json), clip eac
 | 2 | Upper | 1145.692988 | 1150.081515 |
 
 At each interval, independent sections 1 µm inside and outside both boundaries and at the midpoint confirmed the classification. The interior interval falls between the 500 and 508.01 mm probes. The [local control](separator-intervals-control-v1.json) gives a single 46.666 mm interval on cable 4. The [replay](separator-evidence.md#finding-blocked-intervals) measures geometric overlap with a hypothetical guide. It does not establish insertion forces or damage.
+
+### Sampling offset sensitivity
+
+For each opening, the [WEB 400 phase calculation](separator-phase-web-400-v1.json) measures the fraction of periodic grid offsets that miss every obstruction inside X = 10–1140 mm. All four jackets share one grid. Project each blocked interval modulo the pitch and take the union. Its complement gives the offsets that report false clearance. The extra 508.01 mm probe from the earlier study is excluded.
+
+| Opening | 1 mm pitch | 2 mm | 5 mm | 10 mm | 20 mm |
+|---|---:|---:|---:|---:|---:|
+| 6.25 mm | 0% | 0% | 0% | 0% | 0% |
+| 6.30 mm | 0% | 0% | 0% | 0% | 8.20% |
+| 6.35 mm | 0% | 0% | 0% | 13.50% | 48.14% |
+| 6.40 mm | 0% | 0% | 0% | 49.94% | 74.97% |
+| 6.45 mm | 0% | 0% | 59.26% | 79.63% | 89.81% |
+| 6.48 mm | 74.42% | 87.21% | 94.88% | 97.44% | 98.72% |
+
+The 6.49 mm opening clears the interior, so the false-clear fraction is undefined. All pitches detect the broad [local control](separator-phase-control-v1.json) across the offset range. An independent enumeration of 10,000 midpoint offsets per grid confirmed the analytic fractions within the discretization bound. These percentages measure sensitivity to a uniform grid origin on one export. They do not estimate field failure rates.

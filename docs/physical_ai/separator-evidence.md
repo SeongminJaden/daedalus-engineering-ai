@@ -74,3 +74,9 @@ Run `python -m scripts.separator_envelope` to reproduce the local displacement c
 Run `python -m scripts.separator_evidence --intervals returned.glb` for a 6.40 mm opening fixed to each source jacket. Project the parts of triangles strictly outside the guide onto X and merge overlapping projections. Endpoints delimit the closures of the blocked intervals. Equality alone does not count as an obstruction.
 
 Run `python -m scripts.separator_intervals` for the synthetic local displacement. Cable 4 should exceed the lower guide over approximately 46.67 mm, entirely inside the 10–1140 mm inspection span.
+
+## Sensitivity to probe spacing
+
+Run `python -m scripts.separator_evidence --phase returned.glb` to measure the fraction of offsets that miss every obstruction from X = 10 to 1140 mm. A single periodic grid samples all jackets. For pitch p, project each blocked interval modulo p and merge overlaps before measuring the covered fraction. A clear interior has no false-clear denominator and returns null.
+
+Run `python -m scripts.separator_phase` for the displaced control. Every tested pitch detects the broad obstruction across the full offset range up to sets of zero measure. No extra probes or end sections enter the calculation.

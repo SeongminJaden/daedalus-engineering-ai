@@ -1,0 +1,446 @@
+{
+  "schema": "daedalus.separator_phase.v1",
+  "source_sha256": "2fac15e4f75b58a98aa506b117f87cff8b928eea349f20c99c40cebda1bc2fa7",
+  "candidate_sha256": "050b63d7304886a21862b668e34931d079dc88fcd2583f1495aad607589302e0",
+  "interior_bounds_mm": [
+    10.0,
+    1140.0
+  ],
+  "cases": [
+    {
+      "opening_mm": 6.25,
+      "interior_obstructed": true,
+      "spans_mm": [
+        [
+          584.1667648096732,
+          635.833188474231
+        ]
+      ],
+      "grids": [
+        {
+          "pitch_mm": 1,
+          "detected_offsets_mm": [
+            [
+              0,
+              1
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 2,
+          "detected_offsets_mm": [
+            [
+              0,
+              2
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 5,
+          "detected_offsets_mm": [
+            [
+              0,
+              5
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 10,
+          "detected_offsets_mm": [
+            [
+              0,
+              10
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 20,
+          "detected_offsets_mm": [
+            [
+              0,
+              20
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "opening_mm": 6.3,
+      "interior_obstructed": true,
+      "spans_mm": [
+        [
+          585.0000963001639,
+          634.9998569837401
+        ]
+      ],
+      "grids": [
+        {
+          "pitch_mm": 1,
+          "detected_offsets_mm": [
+            [
+              0,
+              1
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 2,
+          "detected_offsets_mm": [
+            [
+              0,
+              2
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 5,
+          "detected_offsets_mm": [
+            [
+              0,
+              5
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 10,
+          "detected_offsets_mm": [
+            [
+              0,
+              10
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 20,
+          "detected_offsets_mm": [
+            [
+              0,
+              20
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "opening_mm": 6.35,
+      "interior_obstructed": true,
+      "spans_mm": [
+        [
+          585.8334277906547,
+          634.1665254932493
+        ]
+      ],
+      "grids": [
+        {
+          "pitch_mm": 1,
+          "detected_offsets_mm": [
+            [
+              0,
+              1
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 2,
+          "detected_offsets_mm": [
+            [
+              0,
+              2
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 5,
+          "detected_offsets_mm": [
+            [
+              0,
+              5
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 10,
+          "detected_offsets_mm": [
+            [
+              0,
+              10
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 20,
+          "detected_offsets_mm": [
+            [
+              0,
+              20
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "opening_mm": 6.4,
+      "interior_obstructed": true,
+      "spans_mm": [
+        [
+          586.6667592811457,
+          633.3331940027584
+        ]
+      ],
+      "grids": [
+        {
+          "pitch_mm": 1,
+          "detected_offsets_mm": [
+            [
+              0,
+              1
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 2,
+          "detected_offsets_mm": [
+            [
+              0,
+              2
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 5,
+          "detected_offsets_mm": [
+            [
+              0,
+              5
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 10,
+          "detected_offsets_mm": [
+            [
+              0,
+              10
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 20,
+          "detected_offsets_mm": [
+            [
+              0,
+              20
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "opening_mm": 6.45,
+      "interior_obstructed": true,
+      "spans_mm": [
+        [
+          587.5000907716369,
+          632.4998625122671
+        ]
+      ],
+      "grids": [
+        {
+          "pitch_mm": 1,
+          "detected_offsets_mm": [
+            [
+              0,
+              1
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 2,
+          "detected_offsets_mm": [
+            [
+              0,
+              2
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 5,
+          "detected_offsets_mm": [
+            [
+              0,
+              5
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 10,
+          "detected_offsets_mm": [
+            [
+              0,
+              10
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 20,
+          "detected_offsets_mm": [
+            [
+              0,
+              20
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "opening_mm": 6.48,
+      "interior_obstructed": true,
+      "spans_mm": [
+        [
+          588.0000896659316,
+          631.9998636179726
+        ]
+      ],
+      "grids": [
+        {
+          "pitch_mm": 1,
+          "detected_offsets_mm": [
+            [
+              0,
+              1
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 2,
+          "detected_offsets_mm": [
+            [
+              0,
+              2
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 5,
+          "detected_offsets_mm": [
+            [
+              0,
+              5
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 10,
+          "detected_offsets_mm": [
+            [
+              0,
+              10
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 20,
+          "detected_offsets_mm": [
+            [
+              0,
+              20
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "opening_mm": 6.49,
+      "interior_obstructed": true,
+      "spans_mm": [
+        [
+          588.1667559640294,
+          631.8331973198747
+        ]
+      ],
+      "grids": [
+        {
+          "pitch_mm": 1,
+          "detected_offsets_mm": [
+            [
+              0,
+              1
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 2,
+          "detected_offsets_mm": [
+            [
+              0,
+              2
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 5,
+          "detected_offsets_mm": [
+            [
+              0,
+              5
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 10,
+          "detected_offsets_mm": [
+            [
+              0,
+              10
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        },
+        {
+          "pitch_mm": 20,
+          "detected_offsets_mm": [
+            [
+              0,
+              20
+            ]
+          ],
+          "false_clear_fraction": 0.0
+        }
+      ]
+    }
+  ],
+  "scope": "Uniform offset over one pitch from X=0. All four cables share the grid. No extra probes. Interval endpoints have zero measure. Null marks a clear interior."
+}

@@ -28,8 +28,9 @@ def screen(lo,hi,upper_is_witness=False):
                 effective_margin_nm_rad=margin,status_at_common_rating=status)
 
 
-def simulate(n, *, wall_mm=6.):
-    case=measure(wall_mm,matched_controller=True,velocity_phase=0.,support=NOMINAL*.9,task_id=TASK,adoption_updates=n)
+def simulate(n, *, wall_mm=6., adoption_fractions=None):
+    case=measure(wall_mm,matched_controller=True,velocity_phase=0.,support=NOMINAL*.9,task_id=TASK,adoption_updates=n,
+                 **({"adoption_fractions":adoption_fractions} if adoption_fractions is not None else {}))
     out=case["outcome"]
     if tuple(case["plant_section_mm"])!=(80,100,wall_mm) or out["task_sha256"]!=TASK_SHA or n!=out["updates_to_adopt"]:
         raise ValueError("Mismatched physical section, station or schedule")

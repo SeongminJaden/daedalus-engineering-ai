@@ -16684,3 +16684,9 @@ The [WEB 400 envelope](pai-2-compression.md#continuous-guide-bounds) flips the s
 At [5.94 mm](embodiment.md#lower-manufactured-endpoint), three updates fail support reserve and four fail tracking at the original rating. Next test an intermediate adoption profile that redistributes controller updates under the same caps and matched reading. Preserve both endpoint schedules as controls.
 
 The [WEB 400 fixed guide](pai-2-compression.md#axial-extent-of-guide-interference) has 5.006 mm of interior interference and 4.519 mm near the ends. Fifteen independent section checks and two extracted package replays passed. Next quantify which guide openings produce false clearance across different sampling offsets. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Mass adoption profiles and sampling offsets — 2026-12-20 KST
+
+[Deferring 5% or 10%](embodiment.md#delayed-mass-adoption) restored reserve but missed tracking at the 5.94 mm endpoint. Next use the measured tracking and support margins to screen a two-parameter profile that redistributes the first and third updates. Keep the original caps and verify any predicted improvement in the simulator.
+
+[WEB 400 sampling offsets](pai-2-compression.md#sampling-offset-sensitivity) miss 49.94% of grid origins at a 6.40 mm opening and 10 mm pitch. At 6.48 mm even a 1 mm pitch misses 74.42%. Extracted replays and discrete offset enumeration passed. Next test a mesh-driven inspection rule using limiting vertices against uniform sampling under the same probe budget. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

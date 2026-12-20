@@ -2284,3 +2284,14 @@ Run `python -m projects.manipulator.embodiment_wall_lower_endpoint` to reproduce
 | 4 | 8.480867 | 60.210 | 0.987226 | 45,148.345 |
 
 At 2,030,000 N·m/rad nominal stiffness with 10% loss, both peak displacements stay below 1 µm. Three updates meet the 8.420 mm tracking limit but fall short of the required 36,500 N·m/rad reserve by 8,228.438 N·m/rad. Four updates meet the reserve but exceed the tracking limit by 60.867 µm. Neither schedule meets both requirements in this simulated condition. The comparison leaves other schedules and wall readings open.
+
+### Delayed mass adoption
+
+Run `python -m projects.manipulator.embodiment_wall_adoption_profile` for the [two development profiles](embodiment-wall-adoption-profile-v1.json). At the 5.94 mm lower endpoint the controller applies one third and two thirds of the estimated mass change on the first two updates. The third update applies either 95% or 90% cumulatively. The fourth completes the change. Both profiles retain the 98-state prefix and the same mass estimate as the two archived controls.
+
+| Fraction deferred to update four | Transfer RMS (mm) | Peak displacement (µm) | Peak absolute bending stress (kPa) | Effective margin (N·m/rad) |
+|---|---:|---:|---:|---:|
+| 5% | 8.422223 | 0.988628 | 60.318 | 40,250.026 |
+| 10% | 8.428561 | 0.985217 | 60.109 | 52,146.965 |
+
+Both 768-state simulations met the 36,500 N·m/rad reserve and dwell requirement without clipping. The 5% and 10% profiles exceeded the 8.420 mm tracking cap by 2.223 and 8.561 µm respectively. These two failures leave the feasibility of other update profiles unresolved.

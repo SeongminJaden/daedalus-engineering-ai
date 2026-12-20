@@ -1082,3 +1082,5 @@ The [6.00 mm pilot](embodiment-intermediate-wall-v1.json) stores two new develop
 The [wall mass record](embodiment-wall-mass-v1.json) links the candidate digest to the 6.00 mm pilot and includes the rejected adjacent grid choice. Treat the assumed manufacturing band as a design input separate from controller reading error. No additional trajectory enters the dataset.
 
 The [lower endpoint pair](embodiment-wall-lower-endpoint-v1.json) links the mass selection and 6.00 mm control by digest. Both rows use zero reading error and a −0.02 mm manufacturing deviation. Retain the three-update reserve failure and the four-update tracking failure separately. The stored joint pass excludes the additional tracking cap.
+
+The [adoption profile pair](embodiment-wall-adoption-profile-v1.json) adds two development runs. Pair by the lower endpoint control digest, task, encoder origin and fitted mass. Retain the cumulative fractions as controller inputs and each failed tracking verdict. The two archived comparisons reuse existing trajectories.

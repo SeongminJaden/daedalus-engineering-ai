@@ -1,6 +1,7 @@
 """Localize excess cable height by projecting clipped triangles onto X."""
 from hashlib import sha256
 import json
+import math
 
 from scripts.separator_envelope import DATA, SOURCE, DENSE_M, control, extremes, jackets
 
@@ -34,7 +35,9 @@ def union(spans):
     return merged
 
 
-def study(blob):
+def study(blob, *, opening_mm=OPENING_MM):
+    if not math.isfinite(opening_mm) or opening_mm<=0:
+        raise ValueError("Expected a positive finite opening")
     source = (DATA/"jacket-separator-001.glb").read_bytes()
     if sha256(source).hexdigest()!=SOURCE:
         raise ValueError("Changed frame reference")
@@ -44,7 +47,7 @@ def study(blob):
     for name,mesh in jackets(blob).items():
         rows[name] = {}
         for side,sign in (("below",-1),("above",1)):
-            plane = centers[name]+sign*OPENING_MM/2000
+            plane = centers[name]+sign*opening_mm/2000
             parts = union(project(mesh.triangles,plane,sign))
             rows[name][side] = parts
             spans.extend(parts)
@@ -54,7 +57,7 @@ def study(blob):
     total = sum(b-a for a,b in all_x)
     interior = sum(b-a for a,b in inner)
     return dict(schema="daedalus.separator_intervals.v1",source_sha256=SOURCE,
-                candidate_sha256=sha256(blob).hexdigest(),opening_mm=OPENING_MM,
+                candidate_sha256=sha256(blob).hexdigest(),opening_mm=opening_mm,
                 cable_spans_mm=rows,union_mm=all_x,interior_union_mm=inner,
                 interior_bounds_mm=[left,right],total_length_mm=total,
                 interior_length_mm=interior,end_length_mm=total-interior,
