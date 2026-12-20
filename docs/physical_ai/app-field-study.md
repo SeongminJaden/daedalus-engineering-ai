@@ -393,3 +393,5 @@ Compare the [spaced jacket marks](jacket-spaced.glb) with the [adjacent pair](ja
 The [combined error control](pai-2-compression.md#missing-detections-with-a-landmark-substitution) keeps the two fixture layouts fixed. Report both the number of views containing the changed landmark and the number uniquely resolved. An omitted landmark cannot also be the misread strand.
 
 For the [scan direction control](pai-2-compression.md#scan-direction-after-a-missed-detection), record direction and crop origin separately. The local replay assumes both cues are exact when supplied. Neither cue identifies the omitted strand.
+
+The [aligned scan comparison](pai-2-compression.md#two-aligned-scans-with-different-omissions) treats the underlying color error as common to both views. Keep repeated omissions as a control. Report whether the omission relation is known and whether both scans or only the first must resolve.

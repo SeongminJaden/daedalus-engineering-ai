@@ -994,3 +994,5 @@ In the [known-wall diagnostic](embodiment-fixture-section-wall-calibration-v1.js
 The [wall input study](embodiment-fixture-section-wall-error-v1.json) adds two simulations on the 5.90 mm plant. Retain the sign of the supplied thickness error. Exact and nominal controller results are archived controls.
 
 The [six-case wall screen](embodiment-fixture-section-wall-pair-v1.json) adds two controller readings and reproduces four earlier metric records. Use `verified_prior_metrics` to avoid counting the control replays as new episodes. Each row retains both bounds of the feasible support interval.
+
+The [encoder-origin comparison](embodiment-fixture-section-wall-origin-v1.json) distinguishes the support used to compute each stored displacement from the common rating checked against the stiffness intervals. Use the latter for cross-origin feasibility comparisons.

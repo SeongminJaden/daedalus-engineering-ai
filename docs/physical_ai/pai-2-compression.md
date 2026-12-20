@@ -12640,3 +12640,16 @@ Run `python -m scripts.workcell_jacket_direction` for the [cue comparison](workc
 | Spaced | 2.26 mm | 0/40 | 0/40 | 4/40 | 8/40 |
 
 For spaced marks at 2.26 mm, indices 0, 2, 3, 4 with C read as B can produce the same observed sequence as indices 0, 1, 3, 4 without substitution. Both have the same origin and direction. The second visible strand has opposite class in these two views. The example assumes exact pose cues and a synthetic layout.
+
+### Two aligned scans with different omissions
+
+Run `python -m scripts.workcell_jacket_two_views` for the [paired scan bounds](workcell-jacket-two-views-v1.json). Both scans cover the same five strands in a known direction. They share an unknown translation and at most one landmark substitution. Each scan omits one strand. The classifier receives neither the missing indices nor correspondences. Center errors can vary independently between scans.
+
+| Center radius | Layout | Same omission, both scans resolved | Different omissions, both scans resolved |
+|---|---|---:|---:|
+| 2.24 mm | Adjacent | 24/40 | 160/160 |
+| 2.24 mm | Spaced | 40/40 | 160/160 |
+| 2.26 mm | Adjacent | 0/40 | 4/160 |
+| 2.26 mm | Spaced | 0/40 | 4/160 |
+
+The table assumes the classifier knows whether the omissions differ. Removing this information preserves the two-scan counts for different omissions. At 2.26 mm with spaced marks, the number of pairs resolving the first scan alone falls from 36 to 32. A second view can identify all four labels in one scan while leaving the other ambiguous. These are synthetic ordered scan pairs, with no measured camera motion.

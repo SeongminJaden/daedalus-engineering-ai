@@ -3,7 +3,8 @@ from projects.manipulator import embodiment_fixture_section_ramp_wall as s
 
 
 def test_replay_routes_distinct_actual_and_controller_dimensions(monkeypatch):
-    def replay(updates, *, dims, controller_dims, observe):
+    def replay(updates, *, dims, controller_dims, observe, velocity_phase):
+        assert velocity_phase==.5
         assert updates==4 and dims==(80,100,5.9) and controller_dims==(80,100,6)
         return {"test":True}
     monkeypatch.setattr(s,"run_case",replay)

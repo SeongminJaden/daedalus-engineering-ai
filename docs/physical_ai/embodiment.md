@@ -1822,3 +1822,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_pair` for th
 | 6.10 mm | 6.12 mm | 242.2 µm | 0.984543 µm |
 
 All six rigid simulations confirm dwell at 2.25 s without torque clipping. Only the first row exceeds the 1 µm allowance at 1.8 MN·m/rad. Its minimum effective stiffness is 1,805,601.91 N·m/rad. Allowing 10% loss gives a common nominal requirement of 2,006,225 N·m/rad rounded upward. This value covers six sampled trajectories at one station and encoder origin. It does not establish a continuous thickness tolerance.
+
+### Frozen support at zero velocity offset
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_origin` for the [encoder-origin comparison](embodiment-fixture-section-wall-origin-v1.json). Retain the nominal 2,006,225 N·m/rad support selected at the half-bin origin. At 10% stiffness loss the effective value is 1,805,602.5 N·m/rad. Both new replays use the same 5.90 mm plant at station 01.
+
+| Wall reading | Zero-origin peak displacement | Zero-origin terminal error | Half-bin terminal error |
+|---|---:|---:|---:|
+| 5.88 mm | 0.998646 µm | 258.2 µm | 247.7 µm |
+| 5.90 mm | 0.995407 µm | 408.3 µm | 188.5 µm |
+
+Both zero-origin runs retain dwell without torque clipping. For the half-bin controls, evaluate the frozen support against the archived feasible intervals. The original displacement samples in those controls used 1.8 MN·m/rad. All four interval checks pass. The half-bin 5.88 mm reading has only 0.593 N·m/rad of stiffness margin after loss, a consequence of rounding the minimum nominal value upward. This margin cannot establish manufacturing robustness.

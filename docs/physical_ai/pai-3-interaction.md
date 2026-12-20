@@ -359,3 +359,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 [Supplied wall errors](embodiment.md#wall-measurement-error-on-the-thinner-arm) preserve rigid dwell at both ±0.02 mm offsets. The lower reading misses the modeled displacement limit, motivating a separate support check.
 
 [Common support sizing](embodiment.md#one-support-across-six-wall-readings) requires 2,006,225 N·m/rad nominal stiffness for the six wall cases at up to 10% loss. The thin wall with a negative measurement error governs.
+
+[Zero-origin transfer](embodiment.md#frozen-support-at-zero-velocity-offset) preserves dwell and the frozen support verdict for both thin-wall readings. The ordering of terminal errors reverses across the two velocity origins.

@@ -7,10 +7,10 @@ from .embodiment_fixture_stress import corners
 from .embodiment_fixture_section_ramp_matrix import SUPPORT, RAMP_SHA, ref, run_case
 
 
-def matched_point(state,link,moment,static,coef):
+def matched_point(state,link,moment,static,coef,*,support=SUPPORT):
     bend = corners(link,(0.,0.,0.),moment)
     corner = max(bend,key=lambda point: abs(bend[point]))
-    vector = static+coef/SUPPORT
+    vector = static+coef/support
     return dict(tick=state["tick"], time_s=state["time_s"],moment_local_nm=moment.tolist(),
                 corner_yz_sign=corner,bending_pa=bend[corner], tool_vector_local_m=vector.tolist(),
                 displacement_m=float(np.linalg.norm(vector)))

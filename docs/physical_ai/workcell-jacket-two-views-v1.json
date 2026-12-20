@@ -1,0 +1,107 @@
+{
+  "schema": "daedalus.jacket_two_views.v1",
+  "source_sha256": [
+    "a50693dcbe0c58460fdcc6435a4ac0047d5386785c211ad42d5c55c2d24ff5ce",
+    "089bed4d35b79d4c9fb93354733f4585c3514d16951ea9748838105a5b8807e4",
+    "0ca477a7f28a45282b37528187f8cf31b6bc2c30ec2f0a4fbb0759133b823895"
+  ],
+  "cases": [
+    {
+      "indices": [
+        1,
+        2
+      ],
+      "same_missing": [
+        {
+          "radius_mm": 2.24,
+          "views": 40,
+          "first": 24,
+          "both": 24
+        },
+        {
+          "radius_mm": 2.26,
+          "views": 40,
+          "first": 0,
+          "both": 0
+        }
+      ],
+      "different_missing": [
+        {
+          "radius_mm": 2.24,
+          "views": 160,
+          "first": 160,
+          "both": 160
+        },
+        {
+          "radius_mm": 2.26,
+          "views": 160,
+          "first": 24,
+          "both": 4
+        }
+      ],
+      "different_unconfirmed": [
+        {
+          "radius_mm": 2.24,
+          "views": 160,
+          "first": 160,
+          "both": 160
+        },
+        {
+          "radius_mm": 2.26,
+          "views": 160,
+          "first": 24,
+          "both": 4
+        }
+      ]
+    },
+    {
+      "indices": [
+        2,
+        4
+      ],
+      "same_missing": [
+        {
+          "radius_mm": 2.24,
+          "views": 40,
+          "first": 40,
+          "both": 40
+        },
+        {
+          "radius_mm": 2.26,
+          "views": 40,
+          "first": 0,
+          "both": 0
+        }
+      ],
+      "different_missing": [
+        {
+          "radius_mm": 2.24,
+          "views": 160,
+          "first": 160,
+          "both": 160
+        },
+        {
+          "radius_mm": 2.26,
+          "views": 160,
+          "first": 36,
+          "both": 4
+        }
+      ],
+      "different_unconfirmed": [
+        {
+          "radius_mm": 2.24,
+          "views": 160,
+          "first": 160,
+          "both": 160
+        },
+        {
+          "radius_mm": 2.26,
+          "views": 160,
+          "first": 32,
+          "both": 4
+        }
+      ]
+    }
+  ],
+  "scope": "Known common direction, shared unknown translation, independently bounded center errors. One shared substitution at most before deletion. Each scan omits one strand. Omitted indices are hidden. Unconfirmed allows either omission relation in competing explanations. First scores the first four visible labels. Both scores all eight observations."
+}

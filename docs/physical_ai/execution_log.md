@@ -16426,3 +16426,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Six wall readings](embodiment.md#one-support-across-six-wall-readings) all meet rigid dwell. The 5.90 mm plant read as 5.88 mm governs structural sizing. Next replay this combination and the exact 5.90 mm control at the zero velocity origin. Test the frozen 2,006,225 N·m/rad nominal support under 10% loss.
 
 [Known scan direction](pai-2-compression.md#scan-direction-after-a-missed-detection) resolves every spaced view at 2.24 mm but none under every substitution at 2.26 mm. Next test a second aligned view with a different missing strand and a shared landmark substitution. Offline fixture only. No organizer mail update. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Frozen support and aligned views — 2026-12-20 KST
+
+[Zero velocity offset](embodiment.md#frozen-support-at-zero-velocity-offset) passes the fixed support and dwell checks for 5.88 and 5.90 mm readings. Next check the remaining 5.92 mm reading and the exact 6.10 mm plant at zero offset. Retain the frozen rating and report any failed conditions before extending the study.
+
+[Aligned scans](pai-2-compression.md#two-aligned-scans-with-different-omissions) recover both label vectors in only 4/160 different-omission pairs at 2.26 mm. Next isolate the effect of known correspondences between surviving strands and compare against the unconfirmed omission control. Local synthetic data only. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.
