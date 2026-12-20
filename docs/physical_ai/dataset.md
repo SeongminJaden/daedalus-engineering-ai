@@ -1152,3 +1152,5 @@ The [inspection riser manifest](embodiment-transfer-fixture-v1.json) records two
 The [riser qualification archive](embodiment-transfer-qualification-v1.json) records two paths, 26 solved knots and zero excluded cases. Each path is shared across 12 planned conditions. Count zero dynamic episodes at this step.
 
 The [command archive](embodiment-transfer-commands-v1.json) separates the nominal payload used to generate commands from the two loads used for evaluation. The four combinations of encoder phase and model assignment share each path and wall screen. This step adds zero closed-loop episodes.
+
+The [first feedback archive](embodiment-transfer-closed-loop-v1.json) adds two failed reserved episodes. Retain tracking, dwell and structural labels separately. Keep the 22 unexecuted entries out of outcome denominators. The panel replay is a development control.

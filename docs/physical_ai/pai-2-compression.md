@@ -13524,3 +13524,15 @@ Run `python -m scripts.workcell_seam_sampling` to reproduce the [sampling grid](
 Summed over 20 grids, the reference contains 2,215 changed rays. This count weights denser grids more heavily. At 4096 m, binary32 world composition missed all 2,215. At either origin, rounding the relative translation before adding local X missed 30 changes and introduced 29. Adding the local coordinate in binary64 before casting the camera-relative result to binary32 reproduced every reference mask in this sample.
 
 A zero difference at coarse pitch can arise from sampling alone. These four deterministic phases quantify sensitivity for this edge and do not estimate detection probability for a camera.
+
+### Equal ray budgets across sampling directions
+
+Run `python -m scripts.workcell_seam_interlace` to reproduce the [directional sampling comparison](workcell-seam-interlace-v1.json). Each layout uses four exposures of 4 × 2 rays at 8 µm pitch. The total is 32 rays per image and 64 per comparison. The 32 × 16 µm field shifts horizontally in 1 µm steps from −3.5 to +3.5 µm. A detection requires at least one changed ray. The X direction of the deliberate perturbation is known.
+
+| Four exposure offsets | Effective X × Z pitch (µm) | Detected positions | Changed rays across positions |
+|---|---|---:|---:|
+| Horizontal | 2 × 8 | 8/8 | 16 |
+| Square | 4 × 4 | 4/8 | 16 |
+| Vertical | 8 × 2 | 2/8 | 16 |
+
+Horizontal sampling spread the same number of changed rays across more positions. At 4096 m, subtracting the camera origin in binary64 before casting reproduced all reference masks. Adding world coordinates in binary32 erased every detection. These synthetic exposures share a static scene. Equal ray counts do not imply equal acquisition time or a benefit for edges of unknown orientation.

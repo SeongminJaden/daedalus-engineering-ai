@@ -1,0 +1,456 @@
+{
+  "field_um": [
+    32,
+    16
+  ],
+  "frame_pitch_um": 8.0,
+  "frame_size": [
+    4,
+    2
+  ],
+  "offsets_pixels": {
+    "horizontal": [
+      [
+        -0.375,
+        0.0
+      ],
+      [
+        -0.125,
+        0.0
+      ],
+      [
+        0.125,
+        0.0
+      ],
+      [
+        0.375,
+        0.0
+      ]
+    ],
+    "square": [
+      [
+        -0.25,
+        -0.25
+      ],
+      [
+        -0.25,
+        0.25
+      ],
+      [
+        0.25,
+        -0.25
+      ],
+      [
+        0.25,
+        0.25
+      ]
+    ],
+    "vertical": [
+      [
+        0.0,
+        -0.375
+      ],
+      [
+        0.0,
+        -0.125
+      ],
+      [
+        0.0,
+        0.125
+      ],
+      [
+        0.0,
+        0.375
+      ]
+    ]
+  },
+  "origin_m": 4096,
+  "results": [
+    {
+      "center_shift_um": -3.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 0,
+          "spurious": 0
+        }
+      },
+      "layout": "square",
+      "rays_per_image": 32,
+      "reference_hits": 0
+    },
+    {
+      "center_shift_um": -3.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 2,
+          "spurious": 0
+        }
+      },
+      "layout": "horizontal",
+      "rays_per_image": 32,
+      "reference_hits": 2
+    },
+    {
+      "center_shift_um": -3.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 8,
+          "spurious": 0
+        }
+      },
+      "layout": "vertical",
+      "rays_per_image": 32,
+      "reference_hits": 8
+    },
+    {
+      "center_shift_um": -2.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 0,
+          "spurious": 0
+        }
+      },
+      "layout": "square",
+      "rays_per_image": 32,
+      "reference_hits": 0
+    },
+    {
+      "center_shift_um": -2.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 2,
+          "spurious": 0
+        }
+      },
+      "layout": "horizontal",
+      "rays_per_image": 32,
+      "reference_hits": 2
+    },
+    {
+      "center_shift_um": -2.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 8,
+          "spurious": 0
+        }
+      },
+      "layout": "vertical",
+      "rays_per_image": 32,
+      "reference_hits": 8
+    },
+    {
+      "center_shift_um": -1.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 4,
+          "spurious": 0
+        }
+      },
+      "layout": "square",
+      "rays_per_image": 32,
+      "reference_hits": 4
+    },
+    {
+      "center_shift_um": -1.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 2,
+          "spurious": 0
+        }
+      },
+      "layout": "horizontal",
+      "rays_per_image": 32,
+      "reference_hits": 2
+    },
+    {
+      "center_shift_um": -1.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 0,
+          "spurious": 0
+        }
+      },
+      "layout": "vertical",
+      "rays_per_image": 32,
+      "reference_hits": 0
+    },
+    {
+      "center_shift_um": -0.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 4,
+          "spurious": 0
+        }
+      },
+      "layout": "square",
+      "rays_per_image": 32,
+      "reference_hits": 4
+    },
+    {
+      "center_shift_um": -0.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 2,
+          "spurious": 0
+        }
+      },
+      "layout": "horizontal",
+      "rays_per_image": 32,
+      "reference_hits": 2
+    },
+    {
+      "center_shift_um": -0.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 0,
+          "spurious": 0
+        }
+      },
+      "layout": "vertical",
+      "rays_per_image": 32,
+      "reference_hits": 0
+    },
+    {
+      "center_shift_um": 0.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 0,
+          "spurious": 0
+        }
+      },
+      "layout": "square",
+      "rays_per_image": 32,
+      "reference_hits": 0
+    },
+    {
+      "center_shift_um": 0.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 2,
+          "spurious": 0
+        }
+      },
+      "layout": "horizontal",
+      "rays_per_image": 32,
+      "reference_hits": 2
+    },
+    {
+      "center_shift_um": 0.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 0,
+          "spurious": 0
+        }
+      },
+      "layout": "vertical",
+      "rays_per_image": 32,
+      "reference_hits": 0
+    },
+    {
+      "center_shift_um": 1.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 0,
+          "spurious": 0
+        }
+      },
+      "layout": "square",
+      "rays_per_image": 32,
+      "reference_hits": 0
+    },
+    {
+      "center_shift_um": 1.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 2,
+          "spurious": 0
+        }
+      },
+      "layout": "horizontal",
+      "rays_per_image": 32,
+      "reference_hits": 2
+    },
+    {
+      "center_shift_um": 1.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 0,
+          "spurious": 0
+        }
+      },
+      "layout": "vertical",
+      "rays_per_image": 32,
+      "reference_hits": 0
+    },
+    {
+      "center_shift_um": 2.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 4,
+          "spurious": 0
+        }
+      },
+      "layout": "square",
+      "rays_per_image": 32,
+      "reference_hits": 4
+    },
+    {
+      "center_shift_um": 2.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 2,
+          "spurious": 0
+        }
+      },
+      "layout": "horizontal",
+      "rays_per_image": 32,
+      "reference_hits": 2
+    },
+    {
+      "center_shift_um": 2.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 0,
+          "spurious": 0
+        }
+      },
+      "layout": "vertical",
+      "rays_per_image": 32,
+      "reference_hits": 0
+    },
+    {
+      "center_shift_um": 3.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 4,
+          "spurious": 0
+        }
+      },
+      "layout": "square",
+      "rays_per_image": 32,
+      "reference_hits": 4
+    },
+    {
+      "center_shift_um": 3.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 2,
+          "spurious": 0
+        }
+      },
+      "layout": "horizontal",
+      "rays_per_image": 32,
+      "reference_hits": 2
+    },
+    {
+      "center_shift_um": 3.5,
+      "checks": {
+        "subtract64": {
+          "missed": 0,
+          "spurious": 0
+        },
+        "world32": {
+          "missed": 0,
+          "spurious": 0
+        }
+      },
+      "layout": "vertical",
+      "rays_per_image": 32,
+      "reference_hits": 0
+    }
+  ],
+  "schema": "daedalus.seam_interlace.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

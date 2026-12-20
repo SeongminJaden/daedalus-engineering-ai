@@ -11,6 +11,12 @@ PHASES = (-.375, -.125, .125, .375)
 FIELD_UM = (32, 16)
 
 
+def cropped_faces(vertices, faces, center):
+    # Bound the crop once including the largest binary32 translation error.
+    x = vertices[faces, 0]
+    return faces[(x.min(axis=1) < center[0]+.002) & (x.max(axis=1) > center[0]-.002)]
+
+
 def study():
     base, pair, faces, center = camera_fixture()
     local = [m.vertices for _, m, _ in pair]
@@ -21,9 +27,7 @@ def study():
         if not all(np.array_equal(a, b) for a, b in zip(local, decoded)):
             raise ValueError("Unexpected local vertex change")
         origins[origin] = [sha256(b).hexdigest() for b in blobs]
-    # Bound the crop once including the largest binary32 translation error.
-    x = local[0][faces, 0]
-    subset = faces[(x.min(axis=1) < center[0]+.002) & (x.max(axis=1) > center[0]-.002)]
+    subset = cropped_faces(local[0], faces, center)
     rows = []
     for pitch in PITCHES_UM:
         size = tuple(int(length / pitch) for length in FIELD_UM)

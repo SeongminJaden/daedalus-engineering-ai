@@ -124,3 +124,5 @@ The [frozen transfer protocol](embodiment.md#frozen-transfer-protocol) retains t
 [Inspection riser kinematics](embodiment.md#inspection-riser-kinematics) qualifies both paths without target changes. Keep subsequent torque and closed-loop results separate from geometric qualification.
 
 The [riser load screen](embodiment.md#inspection-riser-command-loads) retains all 24 conditions. Keep the evaluator payload separate from command generation in the first feedback trial.
+
+[Initial transfer results](embodiment.md#inspection-riser-feedback-replay) show two structural failures despite acceptable tracking. Keep the reserved protocol fixed. Future design changes informed by these outcomes require a new evaluation lineage.

@@ -2747,3 +2747,17 @@ Run `python -m projects.manipulator.embodiment_transfer_commands` to reproduce t
 | 02 | 4.3409 | 4.5423 | 5.4577 |
 
 Both heavier-load peaks occurred at the shoulder on the 5.98 mm plant at 2.0 s. The compensated paths met joint limits. All 24 conditions remain eligible. These prescribed rigid-body samples leave continuous torque, feedback tracking, elastic response and dwell unassessed.
+
+### Inspection riser feedback replay
+
+The [first reserved simulations](embodiment-transfer-closed-loop-v1.json) used 5.94 mm physical and model walls and zero encoder phase. Both paths completed 768 samples and passed dwell without torque clipping. Both failed the structural screen under the frozen support rating.
+
+| Quantity | Riser 01 | Riser 02 | Requirement |
+|---|---:|---:|---:|
+| Transfer RMS (mm) | 8.188753 | 8.177232 | ≤ 8.420 |
+| Estimated peak displacement (µm) | 1.265639 | 1.180886 | ≤ 1.000 |
+| Effective stiffness margin (N·m/rad) | −1,200,994 | −751,235 | ≥ 36,500 |
+
+These two failures exclude an all-condition pass for the selected design on the new fixture. The remaining 22 conditions are unexecuted. Structural estimates use simulated loads without feeding deflection back into the controller. No physical measurements were collected.
+
+Run `python -m projects.manipulator.embodiment_transfer_closed_loop` to replay the panel control before the two reserved simulations. The initial diagnostic compared all 11 development fields. Ten matched directly. The structural peak records matched after normalizing coordinate tuples to JSON arrays. The diagnostic retained only the differing field, so the archived receipt reports value agreement and lacks a direct digest of the complete live replay. Subsequent runs compute the complete digest.

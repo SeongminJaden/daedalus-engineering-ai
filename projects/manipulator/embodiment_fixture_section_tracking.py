@@ -29,7 +29,7 @@ def ramp_mass(prior_mass, target_mass, tick, duration, fractions=None):
     return prior_mass + (target_mass-prior_mass)*tick/duration
 
 
-def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None, retain_early_mass=False, velocity_phase=0., three_quarter_early=False, early_ramp_updates=1, controller_dims=None, adoption_fractions=None, estimator_matches_physical=False, torque_matches_physical=False, predictor_matches_physical=False):
+def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None, retain_early_mass=False, velocity_phase=0., three_quarter_early=False, early_ramp_updates=1, controller_dims=None, adoption_fractions=None, estimator_matches_physical=False, torque_matches_physical=False, predictor_matches_physical=False, command_input=None):
     if hold_mass_override_kg is not None and not (np.isfinite(hold_mass_override_kg) and hold_mass_override_kg>=0):
         raise ValueError("Invalid hold mass override")
     if three_quarter_early and (retain_early_mass or hold_mass_override_kg is not None):
@@ -44,7 +44,12 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
             raise ValueError("Expected strictly increasing cumulative adoption fractions ending at one")
     role=CELL[1]
     spec=ref.load_spec((ref.ROOT/"embodiment-task-family-v1.json").read_bytes())
-    model,task,design=ref.inputs(role,task_id)
+    if command_input is None:
+        model,task,design=ref.inputs(role,task_id)
+    else:
+        model,task,design=command_input["model"],command_input["task"],command_input["design"]
+        if task["task_id"] != task_id:
+            raise ValueError("Command task mismatch")
     plant=section_arm(model,dims)
     control_section=plant if controller_dims is None else section_arm(model,controller_dims)
     predictor_model=control_section if predictor_uses_plant else model
@@ -60,8 +65,11 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
     com=ctrl["known_payload_center_tool_m"]
     nominal_mass=ctrl["nominal_payload_kg"]
     physical_mass=spec["evaluator_only"]["physical_payload_kg"]
-    feed=ref.nominal_cell(ref.frozen("embodiment-fixture-feedforward-v1.json",ref.FEEDFORWARD_SHA)["cases"],
-                          nominal_mass,role=role,task_id=task_id)
+    if command_input is None:
+        feed=ref.nominal_cell(ref.frozen("embodiment-fixture-feedforward-v1.json",ref.FEEDFORWARD_SHA)["cases"],
+                              nominal_mass,role=role,task_id=task_id)
+    else:
+        feed=command_input["feed"]
     if (feed["design_sha256"],feed["task_sha256"])!=(design["design_sha256"],task["task_sha256"]):
         raise ValueError("Frozen command identity mismatch")
     duration=spec["reference"]["transfer_s"]
@@ -69,6 +77,11 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
     times=np.linspace(0.,duration,len(knots))
     ends=ref.waypoints(*[(k,task[k]["position_m"],task[k]["extrinsic_xyz_deg"]) for k in ("start","finish")],1)
     rates=[np.linalg.solve(ref.geometric_jacobian(model,p),ref.task_twist(*ends,t/duration,duration)) for p,t in zip(knots,times)]
+    if command_input is not None:
+        locked=command_input["command"]
+        if not np.array_equal(locked["times_s"],times) or not np.allclose(locked["rates_rad_s"],rates,rtol=0.,atol=1e-13):
+            raise ValueError("Frozen command timing or slopes differ from runner")
+        rates=locked["rates_rad_s"]
     spline=ref.CubicHermiteSpline(times,knots,rates)
     q=spline(0.)
     v=np.zeros_like(q)

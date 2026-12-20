@@ -8,7 +8,7 @@ STRUCTURE_SHA = "8f6856eea8cf01cd218e1f9851d43caf4acc6cb69d0f4af7672d1ad845a74e8
 TASK = "panel_rows-01"
 
 
-def run_case(updates, *, phases=(), task_id=TASK, velocity_phase=.5, observe=None, dims=SECTIONS[-1], controller_dims=None, adoption_fractions=None, estimator_matches_physical=False, torque_matches_physical=False, predictor_matches_physical=False):
+def run_case(updates, *, phases=(), task_id=TASK, velocity_phase=.5, observe=None, dims=SECTIONS[-1], controller_dims=None, adoption_fractions=None, estimator_matches_physical=False, torque_matches_physical=False, predictor_matches_physical=False, command_input=None):
     control = ref.frozen("embodiment-fixture-section-early-structure-v1.json", STRUCTURE_SHA)
     spec = ref.load_spec((ref.ROOT / "embodiment-task-family-v1.json").read_bytes())
     states = []
@@ -23,7 +23,7 @@ def run_case(updates, *, phases=(), task_id=TASK, velocity_phase=.5, observe=Non
         states.append(dict(tick=tick, time_s=tick/192, q_rad=q.tolist(), velocity_rad_s=v.tolist(),
                            acceleration_rad_s2=a.tolist(), applied_nm=tau.tolist()))
 
-    run = trial(dims, task_id=task_id, velocity_phase=velocity_phase, retain_early_mass=True,
+    run = trial(dims, **({"command_input":command_input} if command_input is not None else {}), task_id=task_id, velocity_phase=velocity_phase, retain_early_mass=True,
                 predictor_uses_plant=True, torque_uses_plant=True, estimator_uses_plant=True,
                 **({"predictor_matches_physical":True} if predictor_matches_physical else {}),
                 **({"torque_matches_physical":True} if torque_matches_physical else {}),
@@ -31,7 +31,10 @@ def run_case(updates, *, phases=(), task_id=TASK, velocity_phase=.5, observe=Non
                 early_ramp_updates=updates, plant_sample=capture, controller_dims=controller_dims,
                 **({"adoption_fractions":adoption_fractions} if adoption_fractions is not None else {}))
     mesh = ref.frozen("embodiment-fixture-beam-convergence-v1.json", BEAM_SHA)
-    arm, task, _ = ref.inputs("candidate", task_id)
+    if command_input is None:
+        arm, task, _ = ref.inputs("candidate", task_id)
+    else:
+        arm,task=command_input["model"],command_input["task"]
     def screen(samples):
         return assess(arm,list(dims),dict(states=samples, physical_payload_kg=spec["evaluator_only"]["physical_payload_kg"]),
                       spec["controller"]["known_payload_center_tool_m"],

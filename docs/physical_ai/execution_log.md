@@ -16894,3 +16894,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Command and torque screening](embodiment.md#inspection-riser-command-loads) retained 24/24 assignments with zero controller runs. Next connect the frozen riser commands to the existing closed-loop runner, verify parity on archived development evidence, then run the first registered condition at each station with unchanged scoring and record failures.
 
 [Sampling phases](pai-2-compression.md#sampling-phase-and-depth-sensitivity) showed that casting after camera-relative subtraction reproduced all reference masks in 20 grids at each origin. Next compare a small image-space recovery method using multiple prespecified subpixel phases at fixed ray cost, separating sampling limits from arithmetic artifacts. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### First feedback replays and equal ray budgets — 2026-12-21 KST
+
+[Both 5.94 mm matched zero-phase cases](embodiment.md#inspection-riser-feedback-replay) failed displacement and stiffness margin. Preserve both. The development control matched numerically after tuple normalization. Its initial receipt lacks the direct live hash. Next verify full digest parity with the updated runner and advance the next registered condition at both stations, retaining all previous outcomes and fixed limits.
+
+[Equal-ray sampling](pai-2-compression.md#equal-ray-budgets-across-sampling-directions) detected the known horizontal displacement at 8/8 positions versus 4/8 for square sampling. Next test the same layouts with a rotated camera to isolate directional bias. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
