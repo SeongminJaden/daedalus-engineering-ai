@@ -13478,3 +13478,9 @@ Run `python -m scripts.workcell_seam_precision` to reproduce [three paired expor
 | 4096 | 0, 0, 0 | Yes | Yes |
 
 At 4096 m the two exports were byte-identical. The decoded mesh yielded −284.498 µm minimum clearance, compared with −102.872 µm for the local closed control. The distant file cannot reveal which source had the open patch. Preserve local geometry before serialization and store the world placement separately. This synthetic comparison measures the exporter and decoding path used here. It does not establish the arithmetic of either beta product.
+
+### Paired seam input check
+
+Reproduce the [preflight results](workcell-seam-preflight-v1.json) with `python -m scripts.workcell_seam_precision --preflight`. To check one exported pair, run `python -m scripts.check_seam_pair CONTROL.glb SHIFTED.glb`. The single-pair command returns zero only when all three duplicated vertices retain a +2 µm X shift within 0.1 µm and the remaining geometry is unchanged. The 0.1 µm bound is a diagnostic choice for this fixture.
+
+The checker requires a pinned control digest and the same binary layout. A generator label change alone cannot establish a geometric difference. The local pair passed. The 64 m pair was distorted and the 4096 m pair collapsed. Exclude both from a test intended to isolate a 2 µm perturbation. Other layouts require their own correspondence checks.

@@ -1,0 +1,285 @@
+{
+  "controller": {
+    "command_generation": "Nominal payload gravity-compensated knots and task-Jacobian Hermite slopes.",
+    "cumulative_adoption_fractions": [
+      0.39333333333333315,
+      0.6666666666666666,
+      0.9199999999999999,
+      1.0
+    ],
+    "estimation_intervals": 48,
+    "estimator_position_phase": 0.0,
+    "first_update_tick": 49,
+    "gain_kd": 12.0,
+    "gain_kp": 36.0,
+    "hold_mass_rule": "Retain the early estimate throughout the stationary hold.",
+    "hz": 96,
+    "known_payload_center_tool_m": [
+      0.04,
+      0.02,
+      0.0
+    ],
+    "nominal_payload_kg": 0.5,
+    "observation_delay_updates": 1,
+    "physical_payload_kg_for_evaluator": 0.55,
+    "plant_rk4_hz": 192,
+    "position_step_rad": "2*pi/4096",
+    "predictor_rk4_hz": 96,
+    "velocity_step_rad_s": 0.01
+  },
+  "development_evidence": {
+    "checkpoint_cell_count": 24,
+    "primary_source_sha256": {
+      "embodiment-wall-lower-endpoint-v1.json": "fa2ba6e8dfb20a934af56e0613049a50b4176b14f3760f0518412518a8edf714",
+      "embodiment-wall-profile-first-midpoint-v1.json": "09390f21941661492ca87f9a371d71c316ec3ed8b576bd476d72585da5037e7a",
+      "embodiment-wall-profile-first-upper-v1.json": "2d36318e95903b6b7553fac994126b7c594fffed198973f688820fd450bce44e",
+      "embodiment-wall-profile-schedule-matrix-v1.json": "2674a20d744823ca18ad4ddbf736341ae390730082a96acb64803ac6d475a94a",
+      "embodiment-wall-profile-schedule-midpoint-v1.json": "e1a99c50ddef9a3f5c68c69da8b47b2fbc2aa592c55b47ba76b1d4926b36ae7c",
+      "embodiment-wall-profile-schedule-stations-v1.json": "6de9028cf1a6e67cc7b31fd9541df1ef8eda4ef07b10bc2fcd8fdf3e50d76b15",
+      "embodiment-wall-profile-schedule-transfer-v1.json": "dd7c00de437db5764b1cc5deadfc9acfc0e276448c124147437e7aaf239f361a",
+      "embodiment-wall-profile-schedule-upper-v1.json": "16f58f0c6effb85f4b1330eaaf9096d1232ee0e1752148d4415c06006dba75a0",
+      "embodiment-wall-profile-schedule-v1.json": "f4ddfb18e454b57d8dd7aa57ff263a60549807ca804c49e62696290e23fd42db",
+      "embodiment-wall-profile-second-midpoint-v1.json": "89daaebb533fbd271a5d42be162dc30990b25d6b85f1985ac28058b778ef4aa1",
+      "embodiment-wall-profile-second-upper-v1.json": "8d7d052e71603921b71d4223516690294ac11f0e96b0e05bb00a196d90813634",
+      "embodiment-wall-profile-station-midpoint-v1.json": "bb8db5abcd31e64fdb3d1d4e6c0010f83229833d000ea382ecbca15e706b0b2c",
+      "embodiment-wall-profile-station-upper-v1.json": "4961893892ba7e87651d6634112977043c72724eb8df4dd0400f822b1020ce28"
+    },
+    "selection_offers": [
+      {
+        "nominal_wall_mm": 5.94,
+        "status": "infeasible",
+        "tolerance_mm": 0.02
+      },
+      {
+        "nominal_wall_mm": 5.96,
+        "status": "feasible",
+        "tolerance_mm": 0.02
+      },
+      {
+        "nominal_wall_mm": 5.98,
+        "status": "unknown",
+        "tolerance_mm": 0.02
+      }
+    ],
+    "supplemental_trials": 1
+  },
+  "embodiment": {
+    "forearm_outer_width_height_mm": [
+      80,
+      100
+    ],
+    "nominal_forearm_mass_kg": 0.7868722605784615,
+    "nominal_wall_mm": 5.96,
+    "reference_candidate_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+    "tolerance_mm": 0.02
+  },
+  "evaluation_cells_per_target": [
+    {
+      "assignment": "matched",
+      "physical_wall_mm": 5.94,
+      "predictor_and_estimator_wall_mm": 5.94,
+      "torque_wall_mm": 5.94,
+      "velocity_phase": 0.0
+    },
+    {
+      "assignment": "matched",
+      "physical_wall_mm": 5.94,
+      "predictor_and_estimator_wall_mm": 5.94,
+      "torque_wall_mm": 5.94,
+      "velocity_phase": 0.5
+    },
+    {
+      "assignment": "torque_only",
+      "physical_wall_mm": 5.94,
+      "predictor_and_estimator_wall_mm": 5.92,
+      "torque_wall_mm": 5.94,
+      "velocity_phase": 0.0
+    },
+    {
+      "assignment": "torque_only",
+      "physical_wall_mm": 5.94,
+      "predictor_and_estimator_wall_mm": 5.92,
+      "torque_wall_mm": 5.94,
+      "velocity_phase": 0.5
+    },
+    {
+      "assignment": "matched",
+      "physical_wall_mm": 5.96,
+      "predictor_and_estimator_wall_mm": 5.96,
+      "torque_wall_mm": 5.96,
+      "velocity_phase": 0.0
+    },
+    {
+      "assignment": "matched",
+      "physical_wall_mm": 5.96,
+      "predictor_and_estimator_wall_mm": 5.96,
+      "torque_wall_mm": 5.96,
+      "velocity_phase": 0.5
+    },
+    {
+      "assignment": "torque_only",
+      "physical_wall_mm": 5.96,
+      "predictor_and_estimator_wall_mm": 5.94,
+      "torque_wall_mm": 5.96,
+      "velocity_phase": 0.0
+    },
+    {
+      "assignment": "torque_only",
+      "physical_wall_mm": 5.96,
+      "predictor_and_estimator_wall_mm": 5.94,
+      "torque_wall_mm": 5.96,
+      "velocity_phase": 0.5
+    },
+    {
+      "assignment": "matched",
+      "physical_wall_mm": 5.98,
+      "predictor_and_estimator_wall_mm": 5.98,
+      "torque_wall_mm": 5.98,
+      "velocity_phase": 0.0
+    },
+    {
+      "assignment": "matched",
+      "physical_wall_mm": 5.98,
+      "predictor_and_estimator_wall_mm": 5.98,
+      "torque_wall_mm": 5.98,
+      "velocity_phase": 0.5
+    },
+    {
+      "assignment": "torque_only",
+      "physical_wall_mm": 5.98,
+      "predictor_and_estimator_wall_mm": 5.96,
+      "torque_wall_mm": 5.98,
+      "velocity_phase": 0.0
+    },
+    {
+      "assignment": "torque_only",
+      "physical_wall_mm": 5.98,
+      "predictor_and_estimator_wall_mm": 5.96,
+      "torque_wall_mm": 5.98,
+      "velocity_phase": 0.5
+    }
+  ],
+  "limits": {
+    "displacement_limit_m": 1e-06,
+    "loss_fraction": 0.1,
+    "mass_cap_kg": 0.79,
+    "nominal_nm_rad": 2030000,
+    "required_margin_nm_rad": 36500,
+    "tracking_cap_m": 0.00842
+  },
+  "output_torque_limits_nm": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "protocol_sha256": "cf5844c9b5ca7e09b99cdf3ae66227ec3608869faf15646d62748064c3f6c3d0",
+  "qualification": {
+    "acceleration_limit_rad_s2": 8.0,
+    "ik_max_nfev_per_knot": 160,
+    "ik_orientation_limit_rad": 1e-07,
+    "ik_position_limit_m": 1e-07,
+    "ik_seed_q_rad": [
+      0.0,
+      -0.25,
+      0.5,
+      0.0,
+      -0.25,
+      0.0
+    ],
+    "ik_warm_start": "Use the last successful knot and retain each failed knot.",
+    "include_both_knot_accelerations": true,
+    "output_limits_nm": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "sampled_load_subdivisions_per_segment": 8,
+    "speed_limit_rad_s": 2.0,
+    "travel": "Use each frozen design's joint limits"
+  },
+  "reference_frame": {
+    "controlled_point": "tool frame origin",
+    "reference": "right-handed robot base frame",
+    "rotation": "Active tool-to-base rotation. Extrinsic rotations about fixed base X then Y then Z in degrees."
+  },
+  "schema": "daedalus.wall_profile_transfer_protocol.v1",
+  "scope": "Synthetic development design frozen before any new transfer trial. Discrete wall samples and one-way structural estimates.",
+  "scoring": {
+    "failure_accounting": "Never discard a failed or unassessed task. Report per design, split and phase over all assigned tasks.",
+    "hold_dwell_s": 0.25,
+    "hold_position_limit_m": 0.0005,
+    "hold_s": 2.0,
+    "hold_speed_limit_m_s": 0.001,
+    "pairing": "Use identical task ID, task digest and phase to pair designs.",
+    "rate_hz": 48,
+    "required_plant_samples": 768,
+    "rule": "Use actual tool origin versus prescribed final Cartesian position. Both inclusive thresholds must hold for 13 consecutive samples (12 intervals). Score hold from 2 through 4 s including endpoints.",
+    "transfer_metrics": [
+      "position RMS",
+      "orientation RMS",
+      "signed terminal pose error"
+    ],
+    "transfer_s": 2.0,
+    "verdict": "Record IK, kinematic, sampled load, travel, clipping, estimator, completion and dwell status separately. Overall success requires all checks, completion without clipping, and an observed dwell."
+  },
+  "source_sha256": {
+    "embodiment-fixture-feedforward-v1.json": "84738de084342ed9751acbfe10230ec163d4aff4b9e380c3f201c9816d472266",
+    "embodiment-fixture-reserved-v1.json": "85c4f6cb014e534827934b29eeec38c1fa75a24aef5f0fc81ae672bec8c7be3c",
+    "embodiment-fixture-slots-v1.json": "b2425daa586d1e74305876d2079b2d8147cab4865b76b1e9f8c57358e64686c5",
+    "embodiment-task-family-v1.json": "9ab4b01ea70b0a3da0b987efc58a39dad2f021b7be5b9759596a47eb4336aa20",
+    "embodiment-wall-lower-endpoint-v1.json": "fa2ba6e8dfb20a934af56e0613049a50b4176b14f3760f0518412518a8edf714",
+    "embodiment-wall-profile-evidence-v7.json": "9cb228cef17ccbf265c58bdb0439e4fd382f08fe5d666321b575d87601ff84b2",
+    "embodiment-wall-profile-supplement-v1.json": "09cffc86891fbd48cefd8c0e72e7b2e75b265bfa3588d26f767a854df0972141"
+  },
+  "task_audit": {
+    "eligible_unused_targets": [],
+    "next_requirement": "Register an independently authored, unused fixture lineage with full poses, verify provenance and lack of prior use, and lock its targets before execution.",
+    "scope": "The registered full-pose fixture_datum_transfer_v1 manifest and its local archives.",
+    "status": "no_verified_unused_target",
+    "tasks": [
+      {
+        "disposition": "development_design_input",
+        "lineage": "panel_rows-v1",
+        "prior_reserved_assignments": 0,
+        "split": "development",
+        "task_id": "panel_rows-01",
+        "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec"
+      },
+      {
+        "disposition": "development_design_input",
+        "lineage": "panel_rows-v1",
+        "prior_reserved_assignments": 0,
+        "split": "development",
+        "task_id": "panel_rows-02",
+        "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+      },
+      {
+        "disposition": "previous_reserved_execution",
+        "lineage": "staggered_slots-v1",
+        "prior_reserved_assignments": 4,
+        "split": "reserved",
+        "task_id": "staggered_slots-01",
+        "task_sha256": "f2f0e92365558505e95cb6ed15f6e40e4dc58974a0622b269b7a080e19b144d3"
+      },
+      {
+        "disposition": "previous_reserved_execution",
+        "lineage": "staggered_slots-v1",
+        "prior_reserved_assignments": 4,
+        "split": "reserved",
+        "task_id": "staggered_slots-02",
+        "task_sha256": "cd8c36948f49bb2914e33a0d26070f30b2abc6f9d5985bc8a3ad1fda120acd13"
+      }
+    ]
+  },
+  "transfer_execution": {
+    "assigned_targets": [],
+    "executed_cases": 0,
+    "status": "blocked_pending_new_lineage"
+  }
+}

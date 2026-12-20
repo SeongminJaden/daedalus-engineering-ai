@@ -116,3 +116,5 @@ The [complete wall and schedule study](embodiment.md#complete-wall-and-schedule-
 [Sampled tolerance selection](embodiment.md#sampled-manufacturing-tolerances) identifies a decision reversal at a 42,000 N·m/rad margin requirement. The 5.96 mm nominal sample passes while its 5.94 mm lower endpoint fails.
 
 The [lower endpoint failure](embodiment.md#lower-endpoint-failure) excludes 5.94 ± 0.02 mm at the specified support rating. Keep the resulting 5.96 ± 0.02 mm design and controller fixed for subsequent transfer tests.
+
+The [frozen transfer protocol](embodiment.md#frozen-transfer-protocol) retains the tolerance-selected design and controller before new task registration. All four currently registered targets have prior use. Generalization remains unmeasured.

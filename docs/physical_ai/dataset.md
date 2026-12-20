@@ -1144,3 +1144,5 @@ The [minimum-mass query](embodiment.md#minimum-mass-under-explicit-constraints) 
 The [tolerance query](embodiment.md#sampled-manufacturing-tolerances) assigns each physical wall a role within a nominal design. Link repeated roles to the same archived trial. A zero-width tolerance uses one physical wall and eight simulations. Keep unsupported thicknesses explicit when ranking nominal designs.
 
 The [5.92 mm failure](embodiment-wall-profile-supplement-v1.json) is a single development simulation outside the original grid. Preserve its failed verdict, seven missing coordinates and reference to the frozen index. Never infer the physical wall from a predictor reading.
+
+The [transfer protocol](embodiment-wall-profile-transfer-protocol-v1.json) separates declared split from observed use. Its 12 evaluation conditions per target are planned records. Count zero additional episodes until a new target has been registered and evaluated. Preserve both the target digest and protocol digest with future outcomes.

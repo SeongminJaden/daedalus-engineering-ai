@@ -601,3 +601,5 @@ The [merged control](pai-2-compression.md#registration-after-mesh-concatenation)
 The [seam controls](pai-2-compression.md#exact-welding-at-a-duplicated-seam) separate duplicated vertex indices from a translated triangle before component registration. All three files were generated locally. No APP results are implied.
 
 [Paired seam exports](pai-2-compression.md#seam-visibility-after-coordinate-quantization) provide a preflight check for information lost before an upload. Exclude byte-identical pairs from comparative APP trials. This control ran locally.
+
+Use the [paired input check](pai-2-compression.md#paired-seam-input-check) before comparing the seam fixtures. A preserved input difference says nothing about APP eligibility or output quality.

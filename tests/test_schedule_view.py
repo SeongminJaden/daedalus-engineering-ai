@@ -56,3 +56,16 @@ def test_tolerance_example_distinguishes_nominal_and_endpoint():
     assert [s["status"] for s in case["samples"]] == ["infeasible", "feasible", "feasible"]
     margin = case["constraints"]["effective_margin_nm_rad"]["worst_observed"]
     assert f"{margin:,.0f} N·m/rad" in section
+
+
+def test_transfer_section_matches_protocol():
+    import json
+
+    path = ROOT / "docs/physical_ai/embodiment-wall-profile-transfer-protocol-v1.json"
+    protocol = json.loads(path.read_bytes())
+    section = render().split('id="transfer-protocol"', 1)[1].split("<script", 1)[0]
+    assert path.name in section
+    assert len(protocol["evaluation_cells_per_target"]) == 12 and "12 simulations" in section
+    assert len(protocol["task_audit"]["tasks"]) == 4
+    assert protocol["task_audit"]["eligible_unused_targets"] == []
+    assert protocol["transfer_execution"]["executed_cases"] == 0

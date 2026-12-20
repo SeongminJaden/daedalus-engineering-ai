@@ -1,4 +1,5 @@
 """Compare local and distant binary32 serialization of a displaced triangle."""
+import argparse
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -6,6 +7,7 @@ import json
 import numpy as np
 import trimesh
 
+from scripts.check_seam_pair import compare
 from scripts.workcell_parent_merged import TARGET, components, fixture, guided_margin_um, merge, variant
 from scripts.workcell_parent_seam import duplicate_face, weld_exact
 
@@ -22,7 +24,7 @@ def round_trip(mesh, origin_m, gap_um):
     return blob, saved, np.linalg.norm(patch, axis=1)*1e6
 
 
-def study():
+def study(*, preflight=False):
     base, source, reference = fixture()
     scene = trimesh.load_scene(BytesIO(variant(source, TARGET, 500, True)), file_type="glb", process=False)
     mesh = merge(scene)
@@ -30,6 +32,9 @@ def study():
     for origin in (0, 64, 4096):
         control, _, _ = round_trip(mesh, origin, 0)
         shifted, saved, offsets = round_trip(mesh, origin, 2)
+        if preflight:
+            results.append(compare(control, shifted))
+            continue
         welded = weld_exact(saved)
         row = dict(x_origin_m=origin, control_sha256=sha256(control).hexdigest(),
                    shifted_sha256=sha256(shifted).hexdigest(),
@@ -41,9 +46,14 @@ def study():
             row.update(blocked=sorted(k for k, v in margins.items() if v <= 0),
                        minimum_clearance_um=min(margins.values()))
         results.append(row)
+    if preflight:
+        return dict(schema="daedalus.seam_preflight.v1", source_sha256=base["source_sha256"],
+                    expected_offset_um=2, allowed_error_um=.1, results=results)
     return dict(schema="daedalus.seam_precision.v1", source_sha256=base["source_sha256"],
                 patch_offset_um=2, bore_offset_um=500, pin_radius_mm=9.6, results=results)
 
 
 if __name__ == "__main__":
-    print(json.dumps(study(), indent=2, sort_keys=True, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--preflight", action="store_true", help="Compare the input pairs before welding")
+    print(json.dumps(study(preflight=parser.parse_args().preflight), indent=2, sort_keys=True, allow_nan=False))

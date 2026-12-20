@@ -16870,3 +16870,9 @@ The [selector](embodiment.md#minimum-mass-under-explicit-constraints) chooses 5.
 The [supplement](embodiment.md#lower-endpoint-failure) misses the stiffness margin by 415.537 N·m/rad. The lightest qualifying offer is 5.96 ± 0.02 mm among the three sampled nominal choices. Next freeze the chosen embodiment, schedule, limits and source digests into a transfer protocol. Audit task lineage for unused compatible evaluation targets before any held-out execution. Keep the original development trials separate.
 
 [Seam precision](pai-2-compression.md#seam-visibility-after-coordinate-quantization) yielded identical files for distinct source patches at 4096 m. Next implement a local paired input check for collapsed perturbations before comparative testing. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Frozen transfer protocol and paired input checks — 2026-12-21 KST
+
+The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per future target. All four existing tasks have prior use. Next author an independent synthetic fixture family with explicit pose construction, units, provenance, identity and duplicate checks against existing lineages. Register the new manifest before execution. Keep targets fixed independently of controller performance.
+
+[Pair preflight](pai-2-compression.md#paired-seam-input-check) retained only the local pair. The 64 m pair distorted the patch and the 4096 m pair lost it entirely. Next test a local mesh plus separate world translation for equivalent world placement and preserved perturbations, checking the decoded geometry before applying transforms. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

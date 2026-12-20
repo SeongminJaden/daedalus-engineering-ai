@@ -1,0 +1,41 @@
+{
+  "allowed_error_um": 0.1,
+  "expected_offset_um": 2,
+  "results": [
+    {
+      "control_sha256": "06cd863ae6cd7f7bbd907b912ba5838623248e8b80a4e860e714321cdf1ac957",
+      "shifted_sha256": "eb696f15360eca1bb4ed5816a32a1a21751bf8410d4aa5c9335abc5cd7ab82a7",
+      "status": "preserved",
+      "x_offsets_um": [
+        2.0265579223632812,
+        1.9669532775878906,
+        2.0265579223632812
+      ],
+      "x_origin_m": 0
+    },
+    {
+      "control_sha256": "1371b9162af955c21c5c4158082957d7f0ae2b662a7df077df839287d2b195fa",
+      "shifted_sha256": "9405a5ac844b66ffbaf90f013e3aaa0e83b227b80e46393fe742ac98260815eb",
+      "status": "distorted",
+      "x_offsets_um": [
+        7.62939453125,
+        0.0,
+        0.0
+      ],
+      "x_origin_m": 64
+    },
+    {
+      "control_sha256": "37e27aee1233562cc4183f3a69df807a482f4eccbdd7a73f9b3d10fefe3564ce",
+      "shifted_sha256": "37e27aee1233562cc4183f3a69df807a482f4eccbdd7a73f9b3d10fefe3564ce",
+      "status": "collapsed",
+      "x_offsets_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x_origin_m": 4096
+    }
+  ],
+  "schema": "daedalus.seam_preflight.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

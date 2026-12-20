@@ -2706,3 +2706,11 @@ python -m projects.manipulator.embodiment_wall_profile_tolerance --with-suppleme
 ```
 
 With this trial included, the minimum qualifying nominal thickness among the three offers is 5.96 ± 0.02 mm at 786.87 g. The unresolved 5.98 mm offer is heavier. This conclusion applies to the sampled development tasks and the frozen controller. Support model uncertainty could matter at this small shortfall.
+
+### Frozen transfer protocol
+
+The [transfer protocol](embodiment-wall-profile-transfer-protocol-v1.json) fixes the 80 × 100 mm forearm section, 5.96 ± 0.02 mm wall, controller schedule, scoring rules and acceptance limits. Each new target requires 12 simulations crossing three physical thicknesses, two model assignments and two encoder phases. Rebuild the record without running simulations with `python -m projects.manipulator.embodiment_wall_profile_transfer_protocol`.
+
+The [task manifest](embodiment-task-family-v1.json) contains four full-pose targets. Both panel targets entered the development comparison. Both reserved slot targets appear in [earlier controller trials](embodiment-fixture-slots-v1.json), with four assignments each. Their reserved labels alone cannot support an unseen-target claim.
+
+No new transfer trial has run. Register an independent fixture family and record its provenance, target poses and split before execution. Preserve the existing controller settings and report every attempted condition, including failed trajectories.
