@@ -513,3 +513,5 @@ assert len(control) == 576 and all((row == 0).all() for row in control.values())
 ```
 
 The four columns represent 0.5, 1, 2 and 4 mm. Inspect all sites before comparing the preselected WEB witness at `("bushing-1-0", 13)`. No APP output has been evaluated here.
+
+The [rotated probe](pai-2-compression.md#directional-sensitivity-of-the-depth-probe) extends the local source control to 72 configurations per site. Use `scripts.workcell_orientation_rotation.sweep(candidate[name], parts[name].bounds.mean(axis=0)[[0, 2]])` on each matched placement. Preserve all 16 × 4 × 18 values per part. Compare the full population before examining the WEB-selected site 15 on `bushing-2-5`. An incomplete ray set invalidates that comparison.

@@ -28,3 +28,5 @@ Prioritize a response or relevant build change before rerunning a reported mecha
 The [matched-site comparison](pai-2-compression.md#orientation-signals-at-matched-sites) adds 21 depth-only exceedances to the evidence for the existing WEB 400 bushing report. No additional report was filed.
 
 [Probe spacing](pai-2-compression.md#sensitivity-of-depth-only-flags-to-probe-spacing) narrows the WEB 400 depth-only observations to one persistent location. Retain this site for a controlled comparison after a relevant fix.
+
+The [directional sweep](pai-2-compression.md#directional-sensitivity-of-the-depth-probe) qualifies the preceding result. The depth-only site depends on probe direction at 4 mm. For the same report, site 15 on `bushing-2-5` provides a stronger geometric control across the sampled directions.

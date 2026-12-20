@@ -2416,3 +2416,18 @@ Run `python -m projects.manipulator.embodiment_wall_profile_pair` for the [paire
 | B | 8.381478 | 0.988980 | 39,018.145 | +1,178.578 | −2,040.470 |
 
 B retained its pass. A fell 170.120 N·m/rad short of the 36,500 requirement. Both profiles shared the first 98 samples with the fully matched control. On this fixed history, changing the estimator geometry raised the fitted payload by 0.508 g to 0.549410 kg and reversed A's decision. Torque-only correction produced a different history, so the improvement over that control includes changes to estimator inputs. These results apply to the simulated station and sampled structural response.
+
+### Geometry assignment factorial
+
+Run `python -m projects.manipulator.embodiment_wall_profile_factorial` for the [complete station 01 comparison](embodiment-wall-profile-factorial-v1.json). For a physical wall of 5.94 mm, assign each model either 5.92 or 5.94 mm. Keep both update schedules and zero encoder phase fixed across assignments. The final four simulations all reached dwell without clipping.
+
+| Models using 5.94 mm | Profile | Tracking RMS (mm) | Stiffness margin (N·m/rad) | Outcome |
+|---|---|---:|---:|---|
+| Predictor and estimator | A | 8.448997 | 30,171 | Tracking and reserve failed |
+| Predictor and estimator | B | 8.448918 | 32,851 | Tracking and reserve failed |
+| Torque and estimator | A | 8.418920 | 37,220 | Pass |
+| Torque and estimator | B | 8.418840 | 39,882 | Pass |
+
+Across all eight assignments, A passed only when torque and estimator both used 5.94 mm. B passed all four assignments with correct torque geometry and failed the other four. In the torque and estimator pair, only 1.08 µm and 1.16 µm separated A and B respectively from the tracking limit.
+
+All eight estimator contrasts matched on their first 98 samples. Correcting the estimator reduced fitted mass by about 0.508 g and increased stiffness margin by 2,040 to 2,086 N·m/rad, while tracking RMS increased by 36.6 to 37.1 µm. Feedback after adoption can change the trajectories. These discrete outcomes do not establish robustness to encoder phase, another station or physical measurements.

@@ -76,3 +76,5 @@ The [three-reading comparison](embodiment.md#signed-reading-comparison) gives di
 [Predictor correction alone](embodiment.md#isolating-the-predictor) left both profiles below the stiffness reserve despite acceptable tracking. Of the six single-component corrections across two profiles, only torque correction for B passed at station 01.
 
 With [predictor and torque corrected together](embodiment.md#correcting-predictor-and-torque-together), the remaining 20 µm estimator underreading changed the decision for A relative to matched geometry. B passed both assignments. This contrast holds the pre-adoption history fixed.
+
+In the [station 01 factorial](embodiment.md#geometry-assignment-factorial), torque geometry separated passes and failures for B. A also required the correct estimator geometry. The narrowest passing tracking margin was 1.08 µm. Preserve both schedules and thresholds in transfer tests.

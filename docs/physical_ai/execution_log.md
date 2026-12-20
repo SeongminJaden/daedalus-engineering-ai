@@ -16750,3 +16750,9 @@ The [receipt index](web-report-index.md) accounts for 16 earlier manual reports.
 [Predictor and torque correction](embodiment.md#correcting-predictor-and-torque-together) preserved B's pass. A missed the reserve by 170.120 N·m/rad. Next complete the remaining two assignments (estimator with predictor, estimator with torque) and compare estimator effects within each fixed history before transferring to a second station.
 
 Only [one of 21 depth-only flags](pai-2-compression.md#sensitivity-of-depth-only-flags-to-probe-spacing) persisted at all four spacings. Next rotate the depth stencil at the persistent site and compare with the three 1 mm-only sites to test directional sensitivity. The local APP source control returned zero tilt throughout. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Geometry factorial and directional sensitivity — 2026-12-20 KST
+
+[Station 01](embodiment.md#geometry-assignment-factorial) yielded 2/8 passes for A and 4/8 for B. Next transfer matched and torque-only assignments to a distinct development station at the same phase with unchanged schedules and thresholds. Verify the task digest and split first.
+
+[WEB 400](pai-2-compression.md#directional-sensitivity-of-the-depth-probe) retained 20 of 47 flags across all 72 configurations. The local source control was flat. Next test small lateral registration offsets at the strongest site and the earlier depth-only site to select a reproducible regression case. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

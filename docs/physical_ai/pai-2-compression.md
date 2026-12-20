@@ -13233,3 +13233,18 @@ Run `python -m scripts.workcell_orientation_spans RETURNED.glb` on WEB 400. The 
 | Both | 42 | 37 | 16 |
 
 Of the 21 depth-only flags at 1 mm, three occurred exclusively at that spacing. Only site 13 on `bushing-1-0` persisted at every spacing (6.728°, 7.038°, 7.194°, 5.823°). The original mesh yielded 0° throughout. The face normal alone identified 46 of the 47 persistent depth flags, but also flagged 151 sites without persistent depth exceedance. The four estimates share geometry and probe centers. They cannot establish physical accuracy independently.
+
+### Directional sensitivity of the depth probe
+
+Run `python -m scripts.workcell_orientation_rotation RETURNED.glb` on WEB 400. Rotate the four rays about each source-defined center in 5° steps from 0° through 85°. A 90° turn exchanges the two axes and preserves the slope magnitude. All source tilts remained zero. The [rotation archive](workcell-orientation-rotation-v1.json) lists the minimum tilt and corresponding probe configuration at each persistent site.
+
+| Span (mm) | Sites above 5° at 0° | At any sampled rotation | At every sampled rotation |
+|---:|---:|---:|---:|
+| 0.5 | 203 | 210 | 196 |
+| 1 | 201 | 211 | 180 |
+| 2 | 160 | 212 | 119 |
+| 4 | 63 | 150 | 25 |
+
+Of 47 sites flagged at all four spans at 0°, only 20 exceeded 5° across all 72 configurations. Site 15 on `bushing-2-5` had the highest minimum tilt, 7.167°. At the earlier depth-only example (`bushing-1-0`, site 13), the 4 mm span exceeded 5° at only seven of 18 rotations. All three sites previously flagged exclusively at 1 mm also exceeded the threshold at another spacing after rotation.
+
+A plane with slopes 0.1 and −0.2 reproduced its analytic tilt at every configuration. The sweep tests sensitivity to probe orientation on a mesh. It does not bound intermediate angles or measure a physical sensor.

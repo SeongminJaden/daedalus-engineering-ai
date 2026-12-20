@@ -1104,3 +1104,5 @@ The [torque-only pair](embodiment-wall-profile-torque-v1.json) adds two developm
 The [predictor comparison](embodiment-wall-profile-predictor-v1.json) adds two development runs. The remaining eight rows reuse four hashed archives across the same two profiles. Use `model_walls_mm` to distinguish the predictor, torque and estimator inputs. Compare prefix hashes before treating estimates as fits to identical samples.
 
 The [paired intervention](embodiment-wall-profile-pair-v1.json) adds two development simulations to ten archived controls. Pair each new run with the matched row of the same profile for a fixed-history estimator comparison. The two schedules share pre-adoption samples and do not constitute independent payload fits.
+
+The [geometry factorial](embodiment-wall-profile-factorial-v1.json) adds four development simulations to twelve archived controls. Use the three model dimensions and schedule as the assignment key. All eight estimator contrasts match pre-adoption hashes within each pair. The two schedules reuse the same four histories, so the sixteen decisions cannot be treated as independent trials.
