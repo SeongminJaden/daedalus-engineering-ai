@@ -491,3 +491,5 @@ Use the [placement budget control](separator-evidence.md#sizing-a-uniform-grid) 
 Use the [position error replay](separator-evidence.md#allowing-for-position-error) to distinguish independent placement uncertainty from a common coordinate offset. The ±1 mm assumption is a local challenge parameter. No physical positioning accuracy has been measured.
 
 The [mixed position control](separator-evidence.md#distinguishing-common-and-independent-errors) separates registration drift from independent positioning uncertainty. Preserve both bounds when interpreting an inspection plan. A shared shift changes the end gaps without changing the internal pitch.
+
+The [quantized placement control](separator-evidence.md#quantized-probe-locations) tests position rounding separately from drift. If future inspection coordinates are discretized, retain the actual grid origin and spacing together with the worst end and interior gaps.

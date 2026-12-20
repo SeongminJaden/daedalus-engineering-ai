@@ -16720,3 +16720,9 @@ The [independent position error control](pai-2-compression.md#position-uncertain
 [Both frozen profiles](embodiment.md#negative-wall-reading-error) fail support reserve at station 01 with 5.94 mm actual and 5.92 mm indicated. Next run the unchanged positive 20 µm comparison at 5.96 mm indicated. Retain matched and signed results separately.
 
 [Shared inspection shift](pai-2-compression.md#shared-shift-and-independent-position-errors) changes the limiting end gap. Repositioning 24 planes covered the shared 1 mm error, while independent errors required 25. Extracted replay and direct sections passed. Next test a finite placement grid against the mixed-error limit and preserve any rounding failures. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Signed reading comparison and quantized inspection — 2026-12-20 KST
+
+[Both positive-bias runs](embodiment.md#signed-reading-comparison) passed. Only the underreading failed reserve. Next isolate estimator sensitivity at the negative reading by supplying the correct wall to the estimator alone. Keep the predictor and torque model at 5.92 mm, plant at 5.94 mm and both frozen profiles. Compare with the fully biased cases.
+
+[Grid quantization](pai-2-compression.md#quantized-inspection-grid) raises the 25-plane budget to 28 on a 10 mm grid. The extracted control and direct sections reproduced the rounded miss. Next consolidate the guide studies into a reproducible evidence summary with clear separation of archived WEB decisions and local challenges. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

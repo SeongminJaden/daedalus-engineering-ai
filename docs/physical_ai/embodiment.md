@@ -2356,3 +2356,17 @@ Run `python -m projects.manipulator.embodiment_wall_profile_bias --reading-error
 | B | 8.413714 | 0.991640 | 60.430 | 29,669.626 | 6,830.374 |
 
 Tracking RMS improved by approximately 4.47 µm relative to the matched reading. Peak displacement increased by about 3.25 nm but remained below 1 µm. Both simulations met dwell without clipping. Neither retained the required 36,500 N·m/rad support reserve after the modeled 10% loss. This single signed perturbation rules out claiming robustness across ±20 µm at the original limits. It does not identify the largest permissible reading error.
+
+### Signed reading comparison
+
+Run `python -m projects.manipulator.embodiment_wall_profile_bias --reading-error-um 20` for the [positive reading pair](embodiment-wall-profile-bias-positive-v1.json). Run `python -m projects.manipulator.embodiment_wall_profile_bias_matrix` to reproduce the [six outcomes](embodiment-wall-profile-bias-matrix-v1.json). The actual wall remains 5.94 mm at station 01 with zero encoder phase.
+
+| Indicated wall (mm) | Fitted payload (kg) | Tracking RMS A / B (mm) | Effective margin A / B (N·m/rad) |
+|---|---:|---:|---:|
+| 5.92 | 0.549546 | 8.413796 / 8.413714 | 26,955 / 29,670 |
+| 5.94 | 0.548901 | 8.418265 / 8.418185 | 38,401 / 41,059 |
+| 5.96 | 0.548620 | 8.398507 / 8.398428 | 48,277 / 50,899 |
+
+All six simulations met dwell and recorded zero torque clips. Four met every limit. Only the underreading violated the 36,500 N·m/rad reserve, for both profiles. With the overreading, peak displacement was 0.986334 µm for A and 0.985580 µm for B. Peak absolute bending stress was 60.249 and 60.202 kPa respectively.
+
+The matched reading had the largest tracking RMS of the three. Tracking alone would favor a biased input in this sample. The predictor, controller and payload estimator all used the same indicated thickness, so the comparison cannot isolate which component drove the change. Three discrete points give no continuous tolerance guarantee.

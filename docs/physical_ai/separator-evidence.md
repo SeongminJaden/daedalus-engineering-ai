@@ -108,3 +108,9 @@ The calculation assumes a contiguous open obstruction at least 46 mm wide. The i
 ## Distinguishing common and independent errors
 
 Run `python -m scripts.separator_probe_shift`. The edge challenge moves the displacement center to X = 32.8 mm. A common +1 mm shift defeats the exact-position layout but leaves one hit after repositioning its 24 planes. The central challenge at X = 575 mm moves the planes apart by up to 1 mm each. Both 24-plane layouts miss the displacement in that stress test. Each layout is evaluated under both error patterns, including patterns outside its design assumptions.
+
+## Quantized probe locations
+
+Run `python -m scripts.separator_probe_grid` for grids aligned to the 10 mm start of the inspection span. The model allows a shared ±0.5 mm shift and an independent ±0.5 mm error per plane. Each end or interior gap can grow by 1 mm. Equality with the 46 mm minimum width can miss an open obstruction.
+
+On the 10 mm grid, the challenge centers a synthetic displacement in a 50 mm gap of the rounded 25-plane layout. The revised 28-plane layout detects it under the same opposing independent errors.

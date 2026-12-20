@@ -66,3 +66,5 @@ At the [lower manufactured endpoint](embodiment.md#lower-manufactured-endpoint),
 The [matched endpoint matrix](embodiment.md#matched-endpoint-matrix) contains eight passing development runs. Station 01 at 5.94 mm governs all three motion and support margins. Test sensor bias there without retuning either schedule before extending the design claim.
 
 The [negative wall reading](embodiment.md#negative-wall-reading-error) reverses both matched feasibility verdicts despite lower tracking RMS. Keep the original reserve requirement when testing the opposite error. No physical sensor distribution has been measured.
+
+The [three-reading comparison](embodiment.md#signed-reading-comparison) gives different stiffness verdicts for opposite errors of equal magnitude. Isolate the model supplied to the estimator while preserving the predictor, torque model, physical wall and update vectors.

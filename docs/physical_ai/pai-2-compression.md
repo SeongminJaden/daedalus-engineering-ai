@@ -13178,3 +13178,15 @@ For n ordered planes that remain inside a span L, equalize those worst gaps by s
 | 0 | 1 | 25 | 45.385 |
 
 A synthetic displacement near the start blocks X = 10 through 56.156 mm. A shared +1 mm shift moves the first nominal plane from 55.2 to 56.2 mm, missing the obstruction. The revised 24-plane layout starts at 54.28 mm and still detects it after the shift. Independent outward errors defeat both 24-plane layouts at the central obstruction. These are modeled placement limits and synthetic challenges.
+
+### Quantized inspection grid
+
+The [grid study](separator-probe-grid-v1.json) fixes the shared and independent position bounds at 0.5 mm each. Every gap can grow by 1 mm. Each nominal gap must therefore be strictly shorter than 45 mm to detect an open interval 46 mm wide. For a 1130 mm span with aligned ends, divide the span by the largest allowed grid gap, round up and subtract one to obtain the number of interior planes.
+
+| Grid step | Worst gap after rounding 25 positions | Minimum planes | Worst gap after replanning |
+|---|---:|---:|---:|
+| 2 mm | 45 mm | 25 | 45 mm |
+| 5 mm | 46 mm | 28 | 41 mm |
+| 10 mm | 51 mm | 28 | 41 mm |
+
+On the 10 mm grid the rounded plan leaves a nominal gap from 50 to 100 mm. The local displacement centered at 75 mm blocks X = 51.647–98.333 mm. Direct section checks confirm that the rounded plan misses it and the revised plan retains one hit under opposing half-millimetre offsets. Equality on the 5 mm grid loses a guarantee without establishing a miss on this particular mesh. Exhaustive searches on smaller aligned grids reproduced the minimum counts.
