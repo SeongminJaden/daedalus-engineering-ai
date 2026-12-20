@@ -16714,3 +16714,9 @@ The [24-plane control](pai-2-compression.md#inspection-budget-from-blocked-width
 [Eight development runs](embodiment.md#matched-endpoint-matrix) passed at matched readings and zero phase. Next freeze both schedules and apply a −0.02 mm controller reading error at station 01 with the actual wall fixed at 5.94 mm. Follow with the positive bias and retain all failures.
 
 The [independent position error control](pai-2-compression.md#position-uncertainty-in-the-inspection-grid) requires 25 planes for a 46 mm minimum width and ±1 mm uncertainty. The extracted package reproduced the counterexample. Next separate a common registration shift from independent errors and verify which gap governs. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Negative reading bias and shared inspection shift — 2026-12-20 KST
+
+[Both frozen profiles](embodiment.md#negative-wall-reading-error) fail support reserve at station 01 with 5.94 mm actual and 5.92 mm indicated. Next run the unchanged positive 20 µm comparison at 5.96 mm indicated. Retain matched and signed results separately.
+
+[Shared inspection shift](pai-2-compression.md#shared-shift-and-independent-position-errors) changes the limiting end gap. Repositioning 24 planes covered the shared 1 mm error, while independent errors required 25. Extracted replay and direct sections passed. Next test a finite placement grid against the mixed-error limit and preserve any rounding failures. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

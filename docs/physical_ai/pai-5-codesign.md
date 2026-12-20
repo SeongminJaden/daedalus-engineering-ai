@@ -64,3 +64,5 @@ At the [lower manufactured endpoint](embodiment.md#lower-manufactured-endpoint),
 [Both frozen schedules transferred to station 02](embodiment.md#station-transfer-at-the-lower-endpoint) at 5.94 mm. The two stations share the same support cap but differ in loading. Preserve both task digests when comparing sampled stiffness margins.
 
 The [matched endpoint matrix](embodiment.md#matched-endpoint-matrix) contains eight passing development runs. Station 01 at 5.94 mm governs all three motion and support margins. Test sensor bias there without retuning either schedule before extending the design claim.
+
+The [negative wall reading](embodiment.md#negative-wall-reading-error) reverses both matched feasibility verdicts despite lower tracking RMS. Keep the original reserve requirement when testing the opposite error. No physical sensor distribution has been measured.

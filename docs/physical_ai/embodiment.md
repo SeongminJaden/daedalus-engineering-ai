@@ -2345,3 +2345,14 @@ All eight simulations met dwell without clipping and passed the mass, tracking, 
 Station 01 at 5.94 mm had the least tracking, displacement and stiffness headroom for both schedules. Profile A retained 1.735 µm below the tracking cap, 10.844 nm below the displacement limit and 1,901 N·m/rad above the required reserve. Profile B retained 1.815 µm, 11.603 nm and 4,559 N·m/rad. Both retain 0.675 g below the mass cap at 5.98 mm.
 
 These small margins describe a sampled rigid simulation with one-way structural estimates. The profile screen used the lower station 01 endpoint for selection. The matrix does not establish held-out performance, continuous tolerance coverage or physical accuracy.
+
+### Negative wall reading error
+
+Run `python -m projects.manipulator.embodiment_wall_profile_bias --reading-error-um -20` to reproduce the [station 01 underreading](embodiment-wall-profile-bias-negative-v1.json). The modeled forearm retains its 5.94 mm wall. The predictor, torque controller and mass estimator use 5.92 mm. Both frozen profiles retain zero encoder phase and the same support rating.
+
+| Profile | Tracking RMS (mm) | Peak displacement (µm) | Peak absolute stress (kPa) | Effective margin (N·m/rad) | Reserve shortfall (N·m/rad) |
+|---|---:|---:|---:|---:|---:|
+| A | 8.413796 | 0.992411 | 60.477 | 26,954.724 | 9,545.276 |
+| B | 8.413714 | 0.991640 | 60.430 | 29,669.626 | 6,830.374 |
+
+Tracking RMS improved by approximately 4.47 µm relative to the matched reading. Peak displacement increased by about 3.25 nm but remained below 1 µm. Both simulations met dwell without clipping. Neither retained the required 36,500 N·m/rad support reserve after the modeled 10% loss. This single signed perturbation rules out claiming robustness across ±20 µm at the original limits. It does not identify the largest permissible reading error.

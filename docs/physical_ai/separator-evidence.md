@@ -104,3 +104,7 @@ For an interior span of length L, n evenly spaced interior planes leave n + 1 eq
 Run `python -m scripts.separator_probe_error` for a 575 mm displacement center and independent ±1 mm position errors. Both layouts detect the displacement at nominal positions. Moving each plane away from the center by 1 mm defeats the 24-plane layout. The 25-plane layout retains one hit.
 
 The calculation assumes a contiguous open obstruction at least 46 mm wide. The illustrative error bound is independent for each plane. A shared registration offset requires a separate model.
+
+## Distinguishing common and independent errors
+
+Run `python -m scripts.separator_probe_shift`. The edge challenge moves the displacement center to X = 32.8 mm. A common +1 mm shift defeats the exact-position layout but leaves one hit after repositioning its 24 planes. The central challenge at X = 575 mm moves the planes apart by up to 1 mm each. Both 24-plane layouts miss the displacement in that stress test. Each layout is evaluated under both error patterns, including patterns outside its design assumptions.

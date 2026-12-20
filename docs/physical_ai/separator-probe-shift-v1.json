@@ -1,0 +1,119 @@
+{
+  "schema": "daedalus.separator_probe_shift.v1",
+  "pilot_sha256": "9c123257e6d82eeff26b2f57cb6517fb4767ef3a3b779cd4177a556f3269dec1",
+  "interior_bounds_mm": [
+    10.0,
+    1140.0
+  ],
+  "minimum_width_mm": 46,
+  "opening_mm": 6.4,
+  "plans": [
+    {
+      "shared_mm": 0,
+      "independent_mm": 0,
+      "planes": 24,
+      "first_mm": 45.2,
+      "pitch_mm": 45.2,
+      "worst_gap_mm": 45.2,
+      "one_fewer_gap_bound_mm": 47.083333333333336
+    },
+    {
+      "shared_mm": 1,
+      "independent_mm": 0,
+      "planes": 24,
+      "first_mm": 44.28,
+      "pitch_mm": 45.28,
+      "worst_gap_mm": 45.28,
+      "one_fewer_gap_bound_mm": 47.166666666666664
+    },
+    {
+      "shared_mm": 0.5,
+      "independent_mm": 0.5,
+      "planes": 25,
+      "first_mm": 43.46153846153846,
+      "pitch_mm": 43.46153846153846,
+      "worst_gap_mm": 44.46153846153846,
+      "one_fewer_gap_bound_mm": 46.2
+    },
+    {
+      "shared_mm": 0,
+      "independent_mm": 1,
+      "planes": 25,
+      "first_mm": 44.38461538461539,
+      "pitch_mm": 43.38461538461539,
+      "worst_gap_mm": 45.38461538461539,
+      "one_fewer_gap_bound_mm": 47.12
+    }
+  ],
+  "challenges": [
+    {
+      "center_mm": 32.8,
+      "blocked_mm": [
+        10.0,
+        56.155987604714134
+      ],
+      "candidate_sha256": "d5b528575c7f04950f38021fbc3b44fb8eeaa99a605ef2094b43df8f15c049e8",
+      "checks": [
+        {
+          "planes": 24,
+          "nominal_hits": 1,
+          "shared_plus_one_hits": 0,
+          "opposing_one_hits": 0
+        },
+        {
+          "planes": 24,
+          "nominal_hits": 1,
+          "shared_plus_one_hits": 1,
+          "opposing_one_hits": 1
+        },
+        {
+          "planes": 25,
+          "nominal_hits": 1,
+          "shared_plus_one_hits": 1,
+          "opposing_one_hits": 1
+        },
+        {
+          "planes": 25,
+          "nominal_hits": 1,
+          "shared_plus_one_hits": 1,
+          "opposing_one_hits": 1
+        }
+      ]
+    },
+    {
+      "center_mm": 575.0,
+      "blocked_mm": [
+        551.666800520587,
+        598.3332352421999
+      ],
+      "candidate_sha256": "0109a3d02939bcb953ece2349b3f27f231846f8f17cd25243632aa499a7e2e1d",
+      "checks": [
+        {
+          "planes": 24,
+          "nominal_hits": 2,
+          "shared_plus_one_hits": 1,
+          "opposing_one_hits": 0
+        },
+        {
+          "planes": 24,
+          "nominal_hits": 2,
+          "shared_plus_one_hits": 1,
+          "opposing_one_hits": 0
+        },
+        {
+          "planes": 25,
+          "nominal_hits": 1,
+          "shared_plus_one_hits": 1,
+          "opposing_one_hits": 1
+        },
+        {
+          "planes": 25,
+          "nominal_hits": 1,
+          "shared_plus_one_hits": 1,
+          "opposing_one_hits": 1
+        }
+      ]
+    }
+  ],
+  "scope": "Synthetic sensitivity comparison. Both 1 mm stress tests apply to every layout and can exceed its design assumptions. No measured positioning data."
+}

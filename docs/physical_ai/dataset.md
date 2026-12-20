@@ -1092,3 +1092,5 @@ The [upper endpoint archive](embodiment-wall-profile-upper-v1.json) adds two sta
 The [station 02 archive](embodiment-wall-profile-station-v1.json) adds two matched-reading development runs. Pair by update fractions, manufactured wall and encoder phase across distinct task digests. Compare pre-adoption histories within each station only.
 
 The [matched endpoint matrix](embodiment-wall-profile-matrix-v1.json) stores two new simulations and six references to previously evaluated conditions through the source archives. Count eight unique runs across the four paired conditions. Keep the profile vector, actual and indicated wall thickness, task digest and encoder phase with each result. Treat all eight as development evidence.
+
+The [negative reading pair](embodiment-wall-profile-bias-negative-v1.json) retains two completed development runs with failing support verdicts. Compare with the matched station 01 lower endpoint using the same update vectors. The manufacturing deviation and reading error are each −20 µm relative to different references. The actual wall is 5.94 mm and the controller uses 5.92 mm.

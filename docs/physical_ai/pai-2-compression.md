@@ -13163,3 +13163,18 @@ For span L and w > 2e, place n interior planes evenly between virtual endpoints 
 With L = 1130 mm and w = 46 mm, the minimum rises from 24 to 25 planes. The respective worst gaps are 47.12 and 45.385 mm. With the synthetic displacement centered at 575 mm, both nominal layouts detect it. Moving each plane 1 mm away from the center removes both hits from the 24-plane layout. The 25-plane layout retains one. Direct mesh sections confirmed the decisions.
 
 For the archived WEB 400 obstruction at a 6.40 mm opening, the same illustrative error increases the count from 225 to 375. At 6.48 mm the 0.256 mm obstruction is too narrow for this guarantee. These estimates concern inspection geometry alone.
+
+### Shared shift and independent position errors
+
+The [mixed error control](separator-probe-shift-v1.json) separates a shared axial shift bounded by c from independent plane errors bounded by e. Shared translation leaves adjacent spacing unchanged but can widen an end gap. An interior gap can widen by 2e. An end gap can widen by c + e.
+
+For n ordered planes that remain inside a span L, equalize those worst gaps by setting pitch p = (L + 2c − 2e)/(n + 1) and the nominal first and last gaps to p + e − c. The largest possible gap is then p + 2e. Requiring it to be strictly below 46 mm gives these counts over 1130 mm.
+
+| Shared bound (mm) | Independent bound (mm) | Planes | Worst gap (mm) |
+|---:|---:|---:|---:|
+| 0 | 0 | 24 | 45.200 |
+| 1 | 0 | 24 | 45.280 |
+| 0.5 | 0.5 | 25 | 44.462 |
+| 0 | 1 | 25 | 45.385 |
+
+A synthetic displacement near the start blocks X = 10 through 56.156 mm. A shared +1 mm shift moves the first nominal plane from 55.2 to 56.2 mm, missing the obstruction. The revised 24-plane layout starts at 54.28 mm and still detects it after the shift. Independent outward errors defeat both 24-plane layouts at the central obstruction. These are modeled placement limits and synthetic challenges.

@@ -489,3 +489,5 @@ Run the [frozen placement control](separator-evidence.md#transferring-frozen-ins
 Use the [placement budget control](separator-evidence.md#sizing-a-uniform-grid) to test the minimum-width assumption behind a proposed inspection grid. Keep end gaps in the calculation. A future desktop result needs its own continuous reference before a sampled pass can be interpreted.
 
 Use the [position error replay](separator-evidence.md#allowing-for-position-error) to distinguish independent placement uncertainty from a common coordinate offset. The ±1 mm assumption is a local challenge parameter. No physical positioning accuracy has been measured.
+
+The [mixed position control](separator-evidence.md#distinguishing-common-and-independent-errors) separates registration drift from independent positioning uncertainty. Preserve both bounds when interpreting an inspection plan. A shared shift changes the end gaps without changing the internal pitch.
