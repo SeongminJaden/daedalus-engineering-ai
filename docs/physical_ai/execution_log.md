@@ -17110,3 +17110,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Paired static margins](embodiment.md#paired-static-margins) identify the shoulder as limiting at sample 376. Next evaluate incremental bracket inverse dynamics on a matched commanded trajectory using the registered inertia and center. Include the zero-speed, zero-acceleration gravity limit and separate prescribed-motion calculations from closed-loop response.
 
 [Local bridges](pai-2-compression.md#local-bridges-between-inspection-planes) exposed 0.4 mm closures between sampled stations. Next measure the remaining opening for partial obstructions and compare minimum contiguous passage with total open width under a centered obstruction. Preserve full-closure and subdivision controls. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Prescribed bracket dynamics and partial openings — 2026-12-21 KST
+
+[Bracket inverse dynamics](embodiment.md#bracket-inverse-dynamics) preserved positive sampled margins. Next construct a mass-matrix and bias adapter for the rigid bracket suitable for forward simulation. Verify positive semidefinite added inertia, independence from acceleration of the bias and round trips against prescribed torque. Keep original commands and payload fixed.
+
+[Contiguous opening](pai-2-compression.md#contiguous-opening-under-partial-obstruction) distinguished equal total widths with different local passage widths. Next compare a fixed straight probe with a laterally movable probe under offset obstructions. Distinguish local width, straight clearance and path connectivity. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

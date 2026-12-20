@@ -13,7 +13,7 @@ from scripts import deep_jaw_compare as compare
 PARENT = "a6d973c0ffa47fd2ee36d7cb406fc3ecb393974994e5567bb1edb8299f21473b"
 
 
-def closures(front, width):
+def arrangement(front, width):
     """Partition the axial span wherever a section endpoint can change order."""
     if width <= 0 or not len(front) or len(front) > 128:
         raise ValueError("Expected an open source and 1 to 128 front triangles")
@@ -40,8 +40,12 @@ def closures(front, width):
             z = (f-c)/(m-n)
             if max(a,d) < z < min(b,e):
                 marks.add(z)
+    return triangles, sorted(marks)
+
+
+def closures(front, width):
+    triangles, levels = arrangement(front,width)
     closed = []
-    levels = sorted(marks)
     for lo,hi in zip(levels,levels[1:]):
         z = (lo+hi)/2
         spans = []
@@ -62,6 +66,18 @@ def closures(front, width):
     return [[float(a*1000),float(b*1000)] for a,b in closed]
 
 
+def variant(mesh,width,fraction,center):
+    candidate = mesh.subdivide()
+    if fraction:
+        patch = trimesh.creation.box(extents=[width*fraction,.0001,.0004])
+        patch.apply_translation([width*center,.00005,.0015])
+        candidate = trimesh.util.concatenate([candidate,patch])
+    data = candidate.export(file_type="glb",include_normals=False)
+    decoded = compare.decode(data)
+    front = decoded.triangles[np.all(abs(decoded.triangles[:,:,1])<=1e-10,axis=1)]
+    return data,front
+
+
 def study(directory):
     parent = json.loads(compare.model.checked(compare.ROOT/"workcell-deep-jaw-compare-v1.json",PARENT))
     compare.bundle(directory,verify=True)
@@ -74,14 +90,7 @@ def study(directory):
         mesh = compare.decode(blob)
         width = float(np.float32(w*1e-6))
         for label,fraction in (("subdivision",0.),("partial",.5),("bridge",1.)):
-            candidate = mesh.subdivide()
-            if fraction:
-                patch = trimesh.creation.box(extents=[width*fraction,.0001,.0004])
-                patch.apply_translation([width*fraction/2,.00005,.0015])
-                candidate = trimesh.util.concatenate([candidate,patch])
-            data = candidate.export(file_type="glb",include_normals=False)
-            decoded = compare.decode(data)
-            front = decoded.triangles[np.all(abs(decoded.triangles[:,:,1])<=1e-10,axis=1)]
+            data,front = variant(mesh,width,fraction,fraction/2)
             intervals = closures(front,width)
             rows.append(dict(width_um=w,variant=label,metrics=compare.measure(data),
                              closed_z_mm=intervals,closed_length_mm=sum((b-a for a,b in intervals),0.)))

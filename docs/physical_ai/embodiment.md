@@ -3175,3 +3175,11 @@ The [matched comparison](embodiment-riser-bracket-margins-v1.json) holds the 2.4
 The shoulder had the smallest augmented margin at sample 376. Its largest same-pose loss of 6.303 mN·m occurred at sample 757. The distinction matters when selecting a pose for a load test. The sampled static calculation excludes acceleration, thermal limits and closed-loop response to the added mass.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_margins`.
+
+### Bracket inverse dynamics
+
+The [prescribed-motion study](embodiment-riser-bracket-dynamics-v1.json) uses 396 samples of a two-second joint spline, including both acceleration limits at each interior knot. The baseline retains the original links and 0.55 kg payload. The augmented calculation adds the 1.6632 g bracket through its centroidal force and rotational moment, including the gyroscopic term.
+
+The shoulder remained limiting at 1.901 s. Its minimum sampled margin fell from 4.94482 to 4.93852 N·m. All six simulated limits retained positive margins. Base yaw had the largest motion-only bracket increment at 38.84 µN·m even though its gravity increment vanishes. At zero speed and acceleration, the bracket torques agreed with the potential-energy gradient to within 2.42 × 10⁻¹³ N·m.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_dynamics`. The prescribed trajectory differs from the four-second tracked history used for static screening. This calculation leaves tracking response, intersample extrema and hardware limits unverified.

@@ -13906,3 +13906,16 @@ The continuous check projects registered front triangles into XZ. Triangle verti
 Both full bridges closed the opening from Z = 1.3 to 1.7 mm, about 6.67% of the 6 mm inspection span. Neither subdivision nor a half-width patch produced a full closure. A partial obstruction can still reduce clearance. This check covers the front plane only and does not certify passage at depth.
 
 Run `python -m scripts.deep_jaw_bridge artifacts/beta/deep-jaw-v1` after preparing the [registered bundle](#registered-jaw-bundle).
+
+### Contiguous opening under partial obstruction
+
+The [passage comparison](workcell-deep-jaw-passage-v1.json) moves the half-width patch from the left edge to the center. In both variants half the aperture remains open. Centering the patch splits the opening into two separate intervals.
+
+| Original width | Minimum total width, either placement | Widest interval at side obstruction | Widest interval at centered obstruction |
+| --- | ---: | ---: | ---: |
+| 1 µm | 0.50 µm | 0.50 µm | 0.25 µm |
+| 2 µm | 1.00 µm | 1.00 µm | 0.50 µm |
+
+The calculation minimizes both the sum of open widths and the widest interval over Z = −3 to +3 mm. Between adjacent section events each width varies linearly. Two widths can exchange which is largest inside an interval, so the calculation also checks their crossings. A slanted synthetic strip tests this interior minimum. Subdivision preserves the original openings and both full bridges give zero. Values are rounded from the decoded geometry.
+
+Run `python -m scripts.deep_jaw_passage artifacts/beta/deep-jaw-v1` with the [registered bundle](#registered-jaw-bundle). A wide interval at every station does not establish a connected route through the span.

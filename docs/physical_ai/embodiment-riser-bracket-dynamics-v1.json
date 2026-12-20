@@ -1,0 +1,248 @@
+{
+  "all_sampled_augmented_margins_nonnegative": true,
+  "bracket_inertia_sha256": "5d09037eda315ac9e108620e212c8a17b2b378fc6a375fb0b64e8590fdbe5ecc",
+  "bracket_kg": 0.0016632,
+  "by_joint": {
+    "j1_base_yaw": {
+      "augmented_margin_nm": 9.970661145596361,
+      "augmented_peak": {
+        "augmented_nm": -0.029338854403639134,
+        "baseline_nm": -0.029300877648607504,
+        "bracket_nm": -3.797675503162983e-05,
+        "gravity_nm": 0.0,
+        "rotation_nm": 1.4363961280177582e-08,
+        "segment": 1,
+        "subdivision": 32,
+        "time_s": 0.3333333333333333,
+        "translation_nm": -3.799111899291001e-05
+      },
+      "baseline_margin_nm": 9.970699122351393,
+      "bracket_peak": {
+        "augmented_nm": 0.02773042438618404,
+        "baseline_nm": 0.027691586673970633,
+        "bracket_nm": 3.883771221340529e-05,
+        "gravity_nm": 0.0,
+        "rotation_nm": -1.1976181481724166e-08,
+        "segment": 9,
+        "subdivision": 8,
+        "time_s": 1.5416666666666665,
+        "translation_nm": 3.884968839488701e-05
+      },
+      "limit_nm": 10.0,
+      "motion_only_peak": {
+        "augmented_nm": 0.02773042438618404,
+        "baseline_nm": 0.027691586673970633,
+        "bracket_nm": 3.883771221340529e-05,
+        "gravity_nm": 0.0,
+        "rotation_nm": -1.1976181481724166e-08,
+        "segment": 9,
+        "subdivision": 8,
+        "time_s": 1.5416666666666665,
+        "translation_nm": 3.884968839488701e-05
+      }
+    },
+    "j2_shoulder": {
+      "augmented_margin_nm": 4.9385243927075395,
+      "augmented_peak": {
+        "augmented_nm": 5.0614756072924605,
+        "baseline_nm": 5.055179360388814,
+        "bracket_nm": 0.006296246903646614,
+        "gravity_nm": 0.006302736084665635,
+        "rotation_nm": -8.572443794013535e-09,
+        "segment": 11,
+        "subdivision": 13,
+        "time_s": 1.9010416666666665,
+        "translation_nm": -6.480608575226924e-06
+      },
+      "baseline_margin_nm": 4.944820639611186,
+      "bracket_peak": {
+        "augmented_nm": 5.060115094032179,
+        "baseline_nm": 5.053812479480136,
+        "bracket_nm": 0.00630261455204269,
+        "gravity_nm": 0.00630315523230341,
+        "rotation_nm": -6.814055791994027e-10,
+        "segment": 11,
+        "subdivision": 32,
+        "time_s": 2.0,
+        "translation_nm": -5.399988551408416e-07
+      },
+      "limit_nm": 10.0,
+      "motion_only_peak": {
+        "augmented_nm": 4.466947817746071,
+        "baseline_nm": 4.460896070944814,
+        "bracket_nm": 0.006051746801256982,
+        "gravity_nm": 0.0060347696296841535,
+        "rotation_nm": 2.1489497678844723e-08,
+        "segment": 2,
+        "subdivision": 14,
+        "time_s": 0.40625,
+        "translation_nm": 1.6955682075150076e-05
+      }
+    },
+    "j3_elbow": {
+      "augmented_margin_nm": 7.513797637895639,
+      "augmented_peak": {
+        "augmented_nm": 2.4862023621043607,
+        "baseline_nm": 2.481766008857546,
+        "bracket_nm": 0.004436353246814594,
+        "gravity_nm": 0.004418206144614228,
+        "rotation_nm": 1.7121403978890104e-08,
+        "segment": 1,
+        "subdivision": 11,
+        "time_s": 0.22395833333333331,
+        "translation_nm": 1.812998079638709e-05
+      },
+      "baseline_margin_nm": 7.518233991142454,
+      "bracket_peak": {
+        "augmented_nm": 2.486138371927522,
+        "baseline_nm": 2.4817019056195737,
+        "bracket_nm": 0.004436466307948142,
+        "gravity_nm": 0.004419262974035333,
+        "rotation_nm": 1.6273432961168812e-08,
+        "segment": 1,
+        "subdivision": 7,
+        "time_s": 0.203125,
+        "translation_nm": 1.7187060479847557e-05
+      },
+      "limit_nm": 10.0,
+      "motion_only_peak": {
+        "augmented_nm": 2.4790715824734963,
+        "baseline_nm": 2.474651240152052,
+        "bracket_nm": 0.004420342321443995,
+        "gravity_nm": 0.004397777960917052,
+        "rotation_nm": 2.1530520175181348e-08,
+        "segment": 2,
+        "subdivision": 17,
+        "time_s": 0.421875,
+        "translation_nm": 2.2542830006768372e-05
+      }
+    },
+    "j4_wrist_roll": {
+      "augmented_margin_nm": 9.730615915014933,
+      "augmented_peak": {
+        "augmented_nm": 0.26938408498506744,
+        "baseline_nm": 0.26880324182754767,
+        "bracket_nm": 0.0005808431575197656,
+        "gravity_nm": 0.0005815203898823842,
+        "rotation_nm": 1.9138521249822016e-11,
+        "segment": 11,
+        "subdivision": 32,
+        "time_s": 2.0,
+        "translation_nm": -6.772515011398262e-07
+      },
+      "baseline_margin_nm": 9.731196758172452,
+      "bracket_peak": {
+        "augmented_nm": 0.26938408498506744,
+        "baseline_nm": 0.26880324182754767,
+        "bracket_nm": 0.0005808431575197656,
+        "gravity_nm": 0.0005815203898823842,
+        "rotation_nm": 1.9138521249822016e-11,
+        "segment": 11,
+        "subdivision": 32,
+        "time_s": 2.0,
+        "translation_nm": -6.772515011398262e-07
+      },
+      "limit_nm": 10.0,
+      "motion_only_peak": {
+        "augmented_nm": 0.24883964151542637,
+        "baseline_nm": 0.248302686122054,
+        "bracket_nm": 0.0005369553933723721,
+        "gravity_nm": 0.0005567775914826522,
+        "rotation_nm": 2.5182009314038207e-09,
+        "segment": 9,
+        "subdivision": 0,
+        "time_s": 1.5,
+        "translation_nm": -1.9824716311211476e-05
+      }
+    },
+    "j5_wrist_pitch": {
+      "augmented_margin_nm": 8.712100382355299,
+      "augmented_peak": {
+        "augmented_nm": 1.2878996176447015,
+        "baseline_nm": 1.2851033322174952,
+        "bracket_nm": 0.002796285427206283,
+        "gravity_nm": 0.002792423564659955,
+        "rotation_nm": 1.8781897511759667e-08,
+        "segment": 1,
+        "subdivision": 7,
+        "time_s": 0.203125,
+        "translation_nm": 3.8430806488158755e-06
+      },
+      "baseline_margin_nm": 8.714896667782504,
+      "bracket_peak": {
+        "augmented_nm": 1.287896156425252,
+        "baseline_nm": 1.2850997177493622,
+        "bracket_nm": 0.0027964386758898554,
+        "gravity_nm": 0.0027928917025080357,
+        "rotation_nm": 1.7218407244250288e-08,
+        "segment": 0,
+        "subdivision": 32,
+        "time_s": 0.16666666666666666,
+        "translation_nm": 3.5297549745752773e-06
+      },
+      "limit_nm": 10.0,
+      "motion_only_peak": {
+        "augmented_nm": 1.2871692705463273,
+        "baseline_nm": 1.284375351356826,
+        "bracket_nm": 0.0027939191895014303,
+        "gravity_nm": 0.0027891236772750695,
+        "rotation_nm": 2.4725337441408248e-08,
+        "segment": 1,
+        "subdivision": 32,
+        "time_s": 0.3333333333333333,
+        "translation_nm": 4.770786888919446e-06
+      }
+    },
+    "j6_tool_roll": {
+      "augmented_margin_nm": 9.980824821129918,
+      "augmented_peak": {
+        "augmented_nm": 0.01917517887008186,
+        "baseline_nm": 0.019123108465899256,
+        "bracket_nm": 5.207040418260315e-05,
+        "gravity_nm": 5.064856687365545e-05,
+        "rotation_nm": 6.2784137777947314e-09,
+        "segment": 0,
+        "subdivision": 32,
+        "time_s": 0.16666666666666666,
+        "translation_nm": 1.4155588951699029e-06
+      },
+      "baseline_margin_nm": 9.9808768915341,
+      "bracket_peak": {
+        "augmented_nm": 0.01917517887008186,
+        "baseline_nm": 0.019123108465899256,
+        "bracket_nm": 5.207040418260315e-05,
+        "gravity_nm": 5.064856687365545e-05,
+        "rotation_nm": 6.2784137777947314e-09,
+        "segment": 0,
+        "subdivision": 32,
+        "time_s": 0.16666666666666666,
+        "translation_nm": 1.4155588951699029e-06
+      },
+      "limit_nm": 10.0,
+      "motion_only_peak": {
+        "augmented_nm": 0.017043595712804734,
+        "baseline_nm": 0.0169973137800821,
+        "bracket_nm": 4.6281932722633286e-05,
+        "gravity_nm": 4.4234488274418704e-05,
+        "rotation_nm": 8.847311988807728e-09,
+        "segment": 2,
+        "subdivision": 32,
+        "time_s": 0.5,
+        "translation_nm": 2.0385971362257746e-06
+      }
+    }
+  },
+  "command_load_sha256": "f12d198e132e8764e027dea7e1df30b046d70bd73063c675cd0c6939ac04a29f",
+  "command_spline_sha256": "b20c7e2e4d276dd38ae0cecbfa65fe64f7e1d13c8c84de36bfe095be1ebbf5d7",
+  "duration_s": 2.0,
+  "gravity_world_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "max_rest_gradient_error_nm": 2.410788582651868e-13,
+  "payload_kg": 0.55,
+  "sample_count": 396,
+  "schema": "daedalus.riser_bracket_dynamics.v1",
+  "scope": "Frozen prescribed joint spline; both acceleration sides sampled at each internal knot. Nominal solid bracket rotates rigidly with tool. No bracket-augmented feedback, flexible response, intersample torque guarantee or physical drive validation."
+}
