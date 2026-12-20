@@ -1,0 +1,86 @@
+{
+  "schema": "daedalus.jacket_tracking.v1",
+  "source_sha256": [
+    "6247fecea5df7509c1fb6a2056adc0bb97f06673ad10b9399560fb7618954464",
+    "0ca477a7f28a45282b37528187f8cf31b6bc2c30ec2f0a4fbb0759133b823895"
+  ],
+  "cases": [
+    {
+      "repeat": false,
+      "views": 160,
+      "tests": [
+        {
+          "radius_mm": 2.24,
+          "gate_mm": 4.5,
+          "guard": false,
+          "correct": 40960,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "radius_mm": 2.26,
+          "gate_mm": 4.47,
+          "guard": false,
+          "correct": 5120,
+          "wrong": 0,
+          "abstain": 35840
+        },
+        {
+          "radius_mm": 2.26,
+          "gate_mm": 4.52,
+          "guard": false,
+          "correct": 15824,
+          "wrong": 13408,
+          "abstain": 11728
+        },
+        {
+          "radius_mm": 2.26,
+          "gate_mm": 4.47,
+          "guard": true,
+          "correct": 4608,
+          "wrong": 0,
+          "abstain": 36352
+        }
+      ]
+    },
+    {
+      "repeat": true,
+      "views": 40,
+      "tests": [
+        {
+          "radius_mm": 2.24,
+          "gate_mm": 4.5,
+          "guard": false,
+          "correct": 10240,
+          "wrong": 0,
+          "abstain": 0
+        },
+        {
+          "radius_mm": 2.26,
+          "gate_mm": 4.47,
+          "guard": false,
+          "correct": 640,
+          "wrong": 2560,
+          "abstain": 7040
+        },
+        {
+          "radius_mm": 2.26,
+          "gate_mm": 4.52,
+          "guard": false,
+          "correct": 3296,
+          "wrong": 6208,
+          "abstain": 736
+        },
+        {
+          "radius_mm": 2.26,
+          "gate_mm": 4.47,
+          "guard": true,
+          "correct": 640,
+          "wrong": 0,
+          "abstain": 9600
+        }
+      ]
+    }
+  ],
+  "scope": "Exact association maps on aligned scans. All 256 endpoint sign patterns per pair. Counts describe a finite stress test, not error probabilities or decoded labels."
+}

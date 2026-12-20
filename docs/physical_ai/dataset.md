@@ -998,3 +998,5 @@ The [six-case wall screen](embodiment-fixture-section-wall-pair-v1.json) adds tw
 The [encoder-origin comparison](embodiment-fixture-section-wall-origin-v1.json) distinguishes the support used to compute each stored displacement from the common rating checked against the stiffness intervals. Use the latter for cross-origin feasibility comparisons.
 
 The [additional encoder pairs](embodiment-fixture-section-origin-extension-v1.json) preserve physical dimensions, mass and inertia within each pair. Count only the two zero-origin trajectories as new. Use the support-specific metadata when comparing displacement and retain the first dwell confirmation time even on successful runs.
+
+The [wall and encoder matrix](embodiment-fixture-section-origin-matrix-v1.json) contains 12 development trajectories, ten reused and two new. Use task ID, physical wall, indicated wall and velocity origin as the key within this protocol. Keep both origins of each wall pair together when sampling.

@@ -12665,3 +12665,16 @@ Run `python -m scripts.workcell_jacket_matches` for the [correspondence comparis
 | Complete map | 160/160 | 160/160 |
 
 With positive matches alone, a competing interpretation can omit the same strand twice and match the fourth detection as well. Explicitly ruling out that association resolves the remaining cases. At 2.24 mm all pairs resolve without matches. The complete map is an idealized association input. This experiment does not measure a tracking algorithm.
+
+### Inferring matches from cable centers
+
+Run `python -m scripts.workcell_jacket_tracking` for the [aligned scan stress test](workcell-jacket-tracking-v1.json). Each detection moves independently to either endpoint of its error interval. Each pair contributes 256 patterns. The two color layouts share the same coordinates and count once. The matcher accepts reciprocal unique nearest neighbors within a distance gate and abstains below three matches. It scores the entire map, including nonmatches.
+
+| Error bound (mm) | Gate (mm) | Different omissions, correct / wrong / abstain | Repeated omission, correct / wrong / abstain |
+|---|---|---:|---:|
+| 2.24 | 4.50 | 40960 / 0 / 0 | 10240 / 0 / 0 |
+| 2.26 | 4.52 | 15824 / 13408 / 11728 | 3296 / 6208 / 736 |
+| 2.26 | 4.47 | 5120 / 0 / 35840 | 640 / 2560 / 7040 |
+| 2.26 | 4.47 with fourth-pair check | 4608 / 0 / 36352 | 640 / 0 / 9600 |
+
+At 2.26 mm a shared strand can move 4.52 mm between scans. Two neighboring strands can appear about 4.48 mm apart. The tighter gate excludes neighboring strands but can discard a true fourth match. When three matches survive, abstain if the remaining two detections lie within 4.52 mm of one another. This removes every wrong map in the sampled patterns at the cost of rejecting 45,952 of 51,200 pairs. These counts measure synthetic endpoint coverage. Camera noise and registration errors require separate measurements.

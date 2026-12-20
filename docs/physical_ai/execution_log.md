@@ -16438,3 +16438,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Additional wall cases](embodiment.md#additional-zero-origin-wall-cases) passed the frozen support check. The 5.90/5.92 mm replay reached dwell at 2.8125 s. Next run the 6.10 mm plant with 6.08 and 6.12 mm readings and aggregate both origins across all six pairs.
 
 [Scan correspondence](pai-2-compression.md#correspondences-across-incomplete-scans) resolved 160/160 pairs per layout with a complete ideal map at 2.26 mm uncertainty. Next compare mutual nearest neighbors with a distance threshold and abstention. Local synthetic data only. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Completed wall matrix and inferred scan matches — 2026-12-20 KST
+
+[Station 01](embodiment.md#wall-and-encoder-matrix) passed all 12 discrete support and dwell checks. Next evaluate the fixed design and controller on a different development target, preserving the thin-wall minimum-margin and slowest-dwell cases. Keep held-out targets sealed.
+
+[Mutual nearest neighbors](pai-2-compression.md#inferring-matches-from-cable-centers) produced 2,560 false nonmatches in the repeated-omission control at a 4.47 mm gate. Checking the remaining pair removed all sampled errors but retained only 5,248 of 51,200 maps. Next compare order-preserving feasible maps with abstention when several remain. Synthetic controls only. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

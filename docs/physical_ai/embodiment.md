@@ -1844,3 +1844,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_origin_extension`
 | 6.10 / 6.10 | 0.985062 | 210.1 → 420.0 | 2.25 → 2.3125 |
 
 Both pairs pass the support check without torque clipping. The thinner link with a high reading takes 0.5625 s longer to confirm dwell at zero offset. Structural displacement is calculated after rigid simulation and cannot explain this delay.
+
+### Wall and encoder matrix
+
+Run `python -m projects.manipulator.embodiment_fixture_section_origin_matrix` to reproduce the [station 01 matrix](embodiment-fixture-section-origin-matrix-v1.json). Two new zero-origin simulations complete the design. For a 6.10 mm wall, readings of 6.08 and 6.12 mm give peak displacements of 0.988156 and 0.982268 µm at 1,805,602.5 N·m/rad. The higher reading reduces peak displacement but delays dwell confirmation from 2.2500 to 2.5417 s.
+
+| Velocity origin | Support checks passed | Dwell confirmed | Latest confirmation (s) | Worst terminal error (µm) | Minimum stiffness margin (N·m/rad) |
+|---|---:|---:|---:|---:|---:|
+| Half bin | 6/6 | 6/6 | 2.2500 | 264.2 | 0.593 |
+| Zero | 6/6 | 6/6 | 2.8125 | 491.1 | 4767.798 |
+
+All 12 simulations completed without clipping. The half-bin runs determined the nominal rating. Only the zero-origin runs test transfer to another offset. Neither set establishes performance at intermediate offsets or other stations. The support checks use each trajectory's stiffness interval across the same 0–10% loss range.

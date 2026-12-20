@@ -363,3 +363,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 [Zero-origin transfer](embodiment.md#frozen-support-at-zero-velocity-offset) preserves dwell and the frozen support verdict for both thin-wall readings. The ordering of terminal errors reverses across the two velocity origins.
 
 [Additional wall cases](embodiment.md#additional-zero-origin-wall-cases) show that the same structural verdict can accompany a 0.5625 s change in simulated dwell confirmation. Record timing separately from support feasibility.
+
+The [station 01 matrix](embodiment.md#wall-and-encoder-matrix) closes the two-origin comparison. Both origins pass all six support checks. Retain dwell time and terminal error as separate design criteria because their worst values increase at zero offset.
