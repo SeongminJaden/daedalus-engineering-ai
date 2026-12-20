@@ -1,0 +1,49 @@
+{
+  "schema": "daedalus.separator_intervals.v1",
+  "source_sha256": "2fac15e4f75b58a98aa506b117f87cff8b928eea349f20c99c40cebda1bc2fa7",
+  "candidate_sha256": "050b63d7304886a21862b668e34931d079dc88fcd2583f1495aad607589302e0",
+  "opening_mm": 6.4,
+  "cable_spans_mm": {
+    "cable-1": {
+      "below": [],
+      "above": []
+    },
+    "cable-2": {
+      "below": [],
+      "above": []
+    },
+    "cable-4": {
+      "below": [
+        [
+          586.6667592811457,
+          633.3331940027584
+        ]
+      ],
+      "above": []
+    },
+    "cable-5": {
+      "below": [],
+      "above": []
+    }
+  },
+  "union_mm": [
+    [
+      586.6667592811457,
+      633.3331940027584
+    ]
+  ],
+  "interior_union_mm": [
+    [
+      586.6667592811457,
+      633.3331940027584
+    ]
+  ],
+  "interior_bounds_mm": [
+    10.0,
+    1140.0
+  ],
+  "total_length_mm": 46.666434721612745,
+  "interior_length_mm": 46.666434721612745,
+  "end_length_mm": 0.0,
+  "scope": "Closures of X projections strictly outside the fixed Z guide. Lengths count overlapping intervals once. No physical contact model."
+}

@@ -1080,3 +1080,5 @@ The [hard-limit example](embodiment-hard-limits-v1.json) keeps the benchmark dig
 The [6.00 mm pilot](embodiment-intermediate-wall-v1.json) stores two new development runs and links each schedule to both endpoint controls by record ID. Match on station 01, zero wall reading error and zero velocity phase. Keep this partial panel outside the frozen benchmark. The recorded joint pass covers dwell, clipping and structural checks. Apply mass and tracking requirements separately.
 
 The [wall mass record](embodiment-wall-mass-v1.json) links the candidate digest to the 6.00 mm pilot and includes the rejected adjacent grid choice. Treat the assumed manufacturing band as a design input separate from controller reading error. No additional trajectory enters the dataset.
+
+The [lower endpoint pair](embodiment-wall-lower-endpoint-v1.json) links the mass selection and 6.00 mm control by digest. Both rows use zero reading error and a −0.02 mm manufacturing deviation. Retain the three-update reserve failure and the four-update tracking failure separately. The stored joint pass excludes the additional tracking cap.

@@ -68,3 +68,9 @@ Run `python -m scripts.separator_guide` for the local displacement control. The 
 Run `python -m scripts.separator_evidence --envelope returned.glb` for the fixed and shared openings across triangle surfaces. The interior calculation clips triangles to X = 10 through 1140 mm. The full calculation includes the cable ends. Both use the constant Z midpoint of each source cable. The result gives the limiting coordinates in metres and the opening in millimetres.
 
 Run `python -m scripts.separator_envelope` to reproduce the local displacement control. Both spans require approximately 7.2 mm fixed or 6.6 mm with a shared adjustment. A smaller opening can reflect missing geometry. Check coverage before treating it as an improvement.
+
+## Finding blocked intervals
+
+Run `python -m scripts.separator_evidence --intervals returned.glb` for a 6.40 mm opening fixed to each source jacket. Project the parts of triangles strictly outside the guide onto X and merge overlapping projections. Endpoints delimit the closures of the blocked intervals. Equality alone does not count as an obstruction.
+
+Run `python -m scripts.separator_intervals` for the synthetic local displacement. Cable 4 should exceed the lower guide over approximately 46.67 mm, entirely inside the 10–1140 mm inspection span.

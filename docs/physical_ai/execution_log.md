@@ -16678,3 +16678,9 @@ The [6.00 mm pilot](embodiment.md#intermediate-wall-pilot) exceeds 0.79 kg by 1.
 The [5.96 mm nominal wall](embodiment.md#forearm-mass-boundary) retains 0.675 g at the upper manufactured limit. The next grid choice exceeds the mass cap. Next simulate the 5.94 mm lower endpoint with a matched reading, both adoption schedules and the station 01 pilot settings. Keep manufacturing variation separate from reading error.
 
 The [WEB 400 envelope](pai-2-compression.md#continuous-guide-bounds) flips the sampled 6.40 mm guide decision even after excluding the ends. Independent polygon clipping and extracted replays passed. Next localize the blocked intervals along X at that opening and separate end effects from interior obstructions. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Lower endpoint and obstruction extent — 2026-12-20 KST
+
+At [5.94 mm](embodiment.md#lower-manufactured-endpoint), three updates fail support reserve and four fail tracking at the original rating. Next test an intermediate adoption profile that redistributes controller updates under the same caps and matched reading. Preserve both endpoint schedules as controls.
+
+The [WEB 400 fixed guide](pai-2-compression.md#axial-extent-of-guide-interference) has 5.006 mm of interior interference and 4.519 mm near the ends. Fifteen independent section checks and two extracted package replays passed. Next quantify which guide openings produce false clearance across different sampling offsets. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

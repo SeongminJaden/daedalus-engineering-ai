@@ -13093,3 +13093,15 @@ The [WEB 400 triangle envelope](separator-envelope-web-400-v1.json) gives the op
 | All surfaces including ends | 6.842569 mm | 6.663438 mm |
 
 A hypothetical 6.40 mm fixed guide clears every sampled section but intersects cable 1 near X = 505.512 mm. Including the ends moves the limiting point to cable 2 at X = 1150.082 mm. Coverage and sampling density therefore affect the decision independently. The [local control](separator-envelope-control-v1.json) reproduces the sampled 7.2 mm fixed opening. See the [replay procedure](separator-evidence.md#continuous-guide-envelope). This geometric bound excludes dynamic contact, missing material and physical deformation.
+
+### Axial extent of guide interference
+
+For the [archived WEB 400 export](separator-intervals-web-400-v1.json), clip each triangle against the two fixed Z limits of a 6.40 mm guide and project the excess onto X. The union covers 9.525 mm of axial distance. The 10–1140 mm inspection span contains 5.006 mm of that total. The rest lies near the ends, including small excursions beyond the source X extent.
+
+| Cable | Side | Start X (mm) | End X (mm) |
+|---|---|---:|---:|
+| 1 | Upper | −0.071429 | 0.058971 |
+| 1 | Lower | 502.540615 | 507.546401 |
+| 2 | Upper | 1145.692988 | 1150.081515 |
+
+At each interval, independent sections 1 µm inside and outside both boundaries and at the midpoint confirmed the classification. The interior interval falls between the 500 and 508.01 mm probes. The [local control](separator-intervals-control-v1.json) gives a single 46.666 mm interval on cable 4. The [replay](separator-evidence.md#finding-blocked-intervals) measures geometric overlap with a hypothetical guide. It does not establish insertion forces or damage.

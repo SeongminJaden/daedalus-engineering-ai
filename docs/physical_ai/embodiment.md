@@ -2273,3 +2273,14 @@ The [mass inversion](embodiment-wall-mass-v1.json) holds the 80 × 100 mm outer 
 | 5.97 mm | 5.95–5.99 mm | 0.790551 kg | −0.551 g |
 
 The ±0.02 mm manufacturing allowance is an illustrative assumption independent of sensor error. The largest actual wall governs mass. The lower wall may instead govern bending. No controller or structural qualification follows from the mass screen.
+
+### Lower manufactured endpoint
+
+Run `python -m projects.manipulator.embodiment_wall_lower_endpoint` to reproduce the [station 01 comparison](embodiment-wall-lower-endpoint-v1.json). Both schedules use a 5.94 mm measured and actual wall, the lower endpoint of the 5.96 ± 0.02 mm design. The forearm weighs 0.784418 kg. Both 768-state runs met dwell and avoided torque clipping.
+
+| Updates | Tracking RMS (mm) | Peak absolute bending stress (kPa) | Peak displacement (µm) | Effective support margin (N·m/rad) |
+|---|---:|---:|---:|---:|
+| 3 | 8.415891 | 60.527 | 0.992040 | 28,271.562 |
+| 4 | 8.480867 | 60.210 | 0.987226 | 45,148.345 |
+
+At 2,030,000 N·m/rad nominal stiffness with 10% loss, both peak displacements stay below 1 µm. Three updates meet the 8.420 mm tracking limit but fall short of the required 36,500 N·m/rad reserve by 8,228.438 N·m/rad. Four updates meet the reserve but exceed the tracking limit by 60.867 µm. Neither schedule meets both requirements in this simulated condition. The comparison leaves other schedules and wall readings open.

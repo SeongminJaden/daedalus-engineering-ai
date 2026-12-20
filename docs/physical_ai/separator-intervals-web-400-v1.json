@@ -1,0 +1,67 @@
+{
+  "schema": "daedalus.separator_intervals.v1",
+  "source_sha256": "2fac15e4f75b58a98aa506b117f87cff8b928eea349f20c99c40cebda1bc2fa7",
+  "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "opening_mm": 6.4,
+  "cable_spans_mm": {
+    "cable-1": {
+      "below": [
+        [
+          502.5406146382838,
+          507.54640050063716
+        ]
+      ],
+      "above": [
+        [
+          -0.07142871618270874,
+          0.05897101882815112
+        ]
+      ]
+    },
+    "cable-2": {
+      "below": [],
+      "above": [
+        [
+          1145.692988221555,
+          1150.0815153121948
+        ]
+      ]
+    },
+    "cable-4": {
+      "below": [],
+      "above": []
+    },
+    "cable-5": {
+      "below": [],
+      "above": []
+    }
+  },
+  "union_mm": [
+    [
+      -0.07142871618270874,
+      0.05897101882815112
+    ],
+    [
+      502.5406146382838,
+      507.54640050063716
+    ],
+    [
+      1145.692988221555,
+      1150.0815153121948
+    ]
+  ],
+  "interior_union_mm": [
+    [
+      502.5406146382838,
+      507.54640050063716
+    ]
+  ],
+  "interior_bounds_mm": [
+    10.0,
+    1140.0
+  ],
+  "total_length_mm": 9.524712688004092,
+  "interior_length_mm": 5.0057858623533775,
+  "end_length_mm": 4.5189268256507145,
+  "scope": "Closures of X projections strictly outside the fixed Z guide. Lengths count overlapping intervals once. No physical contact model."
+}

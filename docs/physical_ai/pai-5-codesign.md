@@ -52,3 +52,5 @@ The [frozen forearm comparison](embodiment.md#frozen-forearm-comparison) selects
 The [vertical evaluation](embodiment.md#held-out-vertical-approaches) retained feasibility in all four runs under fixed braking. The next experiment should measure how actuator saturation changes the kinematic prediction under a declared load, with a separate evaluation family for any further selection.
 
 The [mass boundary](embodiment.md#forearm-mass-boundary) reduces the next candidate to 5.96 mm nominal on the specified grid. Evaluate controller adoption at the lower and upper manufactured thicknesses before considering a wider comparison.
+
+At the [lower manufactured endpoint](embodiment.md#lower-manufactured-endpoint), tracking and support reserve exclude opposite schedules. A displacement-only check would admit both. Any controller revision must retain the same support rating and tracking cap for this comparison.
