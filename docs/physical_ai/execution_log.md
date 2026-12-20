@@ -16846,3 +16846,9 @@ The [local offset study](pai-2-compression.md#baked-vertex-offsets-and-fixed-pin
 [Checkpoint six](embodiment.md#station-01-wall-study) covers 22/24 simulated conditions. All twelve station 01 cases passed. Next complete station 02 at 5.98 mm with matched half-bin and torque-only zero under the frozen schedule. Compare per-station extrema across all three walls.
 
 [One displaced bore](pai-2-compression.md#one-blocked-bore-among-36-placements) was correctly located before and after vertex reordering despite positive mean clearance. Next test registration when instance names are removed, rejecting ambiguous matches. Local controls only. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Complete wall study and unnamed instances — 2026-12-21 KST
+
+[Checkpoint seven](embodiment.md#complete-wall-and-schedule-study) covers 24/24 development simulations under the frozen limits. Next use the complete grid as design input. Implement a minimum-mass selector under user-specified stiffness, displacement and tracking constraints across both stations, returning the limiting trial and infeasible cases. Preserve the development split and avoid retuning on held-out tasks.
+
+[Anonymous registration](pai-2-compression.md#registration-without-placement-names) matched 36/36 instances per local control and recovered the isolated interference. Next test merged, disconnected components with the same fixed pin axes and reject fused or incomplete placements. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

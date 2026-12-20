@@ -58,3 +58,5 @@ The [parent control](pai-2-compression.md#portable-parent-control) is a local so
 [Vertex offset replay](pai-2-compression.md#baked-vertex-offsets-and-fixed-pin-axes) demonstrates why a changed node origin alone cannot establish an insertion defect. This local calibration adds no service reports.
 
 [Single displaced bore](pai-2-compression.md#one-blocked-bore-among-36-placements) isolates an interference that the mean clearance conceals. Both shifted files are local fixtures. No WEB issue was filed.
+
+[Anonymous registration](pai-2-compression.md#registration-without-placement-names) recovers placement labels after local name removal and traversal reversal. No new service job or issue is associated with this comparison.

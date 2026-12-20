@@ -18,8 +18,8 @@ def entry_limits(entry, visual_sha256, keys):
 
 
 def schedule_view():
-    raw = (ROOT / 'docs/physical_ai/embodiment-wall-profile-evidence-v6.json').read_bytes()
-    if hashlib.sha256(raw).hexdigest() != 'b057f122f0d52cf39671ad3b2c72b2279817216e2a3a1cbd683f367d3f4c4193':
+    raw = (ROOT / 'docs/physical_ai/embodiment-wall-profile-evidence-v7.json').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != '9cb228cef17ccbf265c58bdb0439e4fd382f08fe5d666321b575d87601ff84b2':
         raise ValueError("Unexpected schedule evidence")
     evidence = json.loads(raw)
     records = evidence['records']
@@ -54,8 +54,11 @@ def schedule_view():
                           '<thead><tr><th>Model · phase</th><th>Evidence</th><th>RMS (mm)</th>'
                           '<th>Margin (N·m/rad)</th><th>Peak (µm)</th></tr></thead>'
                           f'<tbody>{"".join(rows)}</tbody></table></div></details>')
-    summary = (f'<p>Across 24 development conditions, {counts["pass"]} passed, {counts["fail"]} failed '
-               f'and {counts["unknown"]} remain untested.</p>')
+    minima = [evidence['station_extrema']['panel_rows-'+station]['effective_margin_nm_rad']['value']
+              for station in ('01', '02')]
+    summary = (f'<p>{counts["pass"]} of 24 simulated development conditions passed. '
+               f'The minimum stiffness margin was {minima[0]:,.0f} N·m/rad at station 01 '
+               f'and {minima[1]:,.0f} N·m/rad at station 02.</p>')
     return summary + '\n'.join(groups)
 
 

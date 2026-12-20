@@ -13438,3 +13438,11 @@ Run `python -m scripts.workcell_parent_isolation` to reproduce the [local GLB co
 | Shifted and reordered | −102.861 | +383.082 | 1/36 |
 
 All node origins stayed fixed. Projecting each mesh onto the plane perpendicular to its original pin axis identified the same blocked bore in both shifted cases. The mean remained positive. Report the worst placement and its name alongside the mean. This experiment tests indexing invariance with known placement names. Merged or renamed instances require separate registration.
+
+### Registration without placement names
+
+Run `python -m scripts.workcell_parent_registration` to reproduce the [anonymous GLB controls](workcell-parent-registration-v1.json). Remove node and mesh names, reverse child traversal and retain the reindexed triangles. For each instance, match the world-space bounding box center to a single source center within 1 mm. Reject duplicate assignments, missing instances, distant candidates and overlapping matches. The nearest source centers are approximately 70 mm apart.
+
+All 36 instances matched in each control. The unshifted file retained +396.966 µm minimum clearance. The shifted file identified only `bushing-1-7` at −102.861 µm. Keeping the source pin axis fixed after registration preserves the interference signal. Recentering the pin on the observed bore would conceal it.
+
+The 1 mm gate is an association rule for this synthetic layout. It carries no mechanical acceptance criterion. The method assumes separate, translation-only instances in a common coordinate frame.

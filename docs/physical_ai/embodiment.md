@@ -2637,3 +2637,21 @@ Across the sampled endpoints, the additional 4.91 g increased the minimum simula
 ```sh
 python -m projects.manipulator.embodiment_wall_profile_evidence_v6 --station panel_rows-01 --wall-mm 5.98 --assignment torque_only --velocity-phase 0
 ```
+
+### Complete wall and schedule study
+
+The [final station 02 pair](embodiment-wall-profile-second-upper-v1.json) completes a 2 × 3 × 2 × 2 development grid over stations, physical walls, model assignments and quantizer phases. All 24 simulations passed the frozen limits. Each entry below gives the worst observed value across four assignment and phase combinations at one station. Columns list station 01 followed by station 02.
+
+| Wall (mm) | Maximum RMS (mm) | Minimum stiffness margin (N·m/rad) | Maximum displacement (µm) |
+|---:|---:|---:|---:|
+| 5.94 | 8.417945 / 8.395016 | 39,843 / 318,179 | 0.988744 / 0.903940 |
+| 5.96 | 8.417469 / 8.394929 | 43,410 / 320,818 | 0.987708 / 0.902941 |
+| 5.98 | 8.415932 / 8.393254 | 46,992 / 323,424 | 0.986662 / 0.901951 |
+
+The largest RMS was only 2.055 µm below the 8.420 mm limit. Both stations reached maximum RMS at 5.94 mm with matched models and zero phase. The lowest stiffness margin and highest displacement occurred at the same thickness with torque-only correction and half-bin phase. Station 01 limited the observed stiffness margin at all three thicknesses. Adding 4.91 g from the thinnest to thickest wall increased the minimum margin by 17.9% at station 01 and 1.6% at station 02. Maximum RMS changed by less than 0.003 mm at either station.
+
+The [complete index](embodiment-wall-profile-evidence-v7.json) retains the coordinates of every tied extremum. These development results include schedule selection cases. They cannot establish generalization to unseen targets, manufacturing yield or physical reliability.
+
+```sh
+python -m projects.manipulator.embodiment_wall_profile_evidence_v7 --station panel_rows-02 --wall-mm 5.98 --assignment matched --velocity-phase 0.5
+```

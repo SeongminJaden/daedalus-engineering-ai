@@ -1,0 +1,26 @@
+{
+  "gate_mm": 1.0,
+  "pin_radius_mm": 9.6,
+  "results": [
+    {
+      "blocked": [],
+      "candidate_sha256": "c84d83350187fdd6da0018d5b44cd6108a944a02a69745d00acfeb4b5b81bff2",
+      "maximum_center_error_um": 0.0,
+      "minimum_clearance_um": 396.9662498548612,
+      "registered": 36,
+      "shift_um": 0
+    },
+    {
+      "blocked": [
+        "bushing-1-7"
+      ],
+      "candidate_sha256": "d2abf86805472a59fe823f0bdebd374272c614ce5a0831d329c906e9fcaa2b09",
+      "maximum_center_error_um": 500.00008195638657,
+      "minimum_clearance_um": -102.86086541943895,
+      "registered": 36,
+      "shift_um": 500
+    }
+  ],
+  "schema": "daedalus.parent_registration.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

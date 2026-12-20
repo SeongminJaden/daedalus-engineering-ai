@@ -108,3 +108,5 @@ The [station 01 midpoint comparison](embodiment.md#complete-midpoint-at-station-
 The [paired midpoint](embodiment.md#paired-midpoint-at-both-stations) shows the same tracking and stiffness tradeoff in all four phase comparisons. Retain per-station minimum margins in the upper endpoint comparison.
 
 The [station 01 wall study](embodiment.md#station-01-wall-study) summarizes mass and worst-case response across four model and phase combinations at each wall. Compare the same extrema at station 02 before ranking the walls.
+
+The [complete wall and schedule study](embodiment.md#complete-wall-and-schedule-study) identifies station 01 as the limiting stiffness case at all three sampled thicknesses. A mass objective and a stiffness objective favor opposite endpoints. Preserve both when testing design selection under explicit constraints.
