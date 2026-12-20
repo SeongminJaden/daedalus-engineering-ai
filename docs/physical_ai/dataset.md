@@ -1012,3 +1012,5 @@ The [adoption comparison](embodiment-fixture-section-adoption-v1.json) adds two 
 The [two-update study](embodiment-fixture-section-adoption-two-v1.json) adds two trajectories and reuses four. Within each reading the one- and two-update runs share a verified 98-sample prefix. Keep the four-update prefix flag false because its archive omits the hash.
 
 The [four-schedule comparison](embodiment-fixture-section-adoption-three-v1.json) adds two three-update simulations and reuses six. Preserve full precision for the displacement check. Rounding the 5.90 mm three-update peak to three decimal places in µm hides the exceedance.
+
+The [support screen](embodiment-fixture-section-adoption-design-v1.json) replays six trajectories to recover both stiffness endpoints and checks their summaries against the schedule archive. Two four-update intervals come from the original matrix. These replays add no independent episodes.

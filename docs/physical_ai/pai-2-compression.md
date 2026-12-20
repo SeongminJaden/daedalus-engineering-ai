@@ -12753,3 +12753,16 @@ Run `python -m scripts.workcell_jacket_pitch` with the archived job 400 export a
 | WEB 400 export | 0 / 764 | 0.137441 |
 
 The smallest export residual was 0.012480 mm and the median was 0.049355 mm. The maximum occurred at X = 345 mm on cables 3 through 7. The synthetic 0.001 mm pitch allowance excludes every sampled export window even before camera noise. The registration results above therefore cannot be transferred directly to this mesh. This audit measures projected extent midpoints, which can shift when a jacket changes shape. It does not establish movement of a physical cable axis or an association failure.
+
+### Pitch calibration between sampled sections
+
+Run `python -m scripts.workcell_jacket_pitch_split` for the [section split](workcell-jacket-pitch-split-v1.json). Fit one allowance per mesh using only the maximum five-strand residual on the calibration planes. First split the archived 5 mm grid into two interleaved sets. Then cut 190 additional sections halfway between the archived planes. Each section contributes four overlapping windows.
+
+| WEB 400 calibration grid (mm) | Allowance (mm) | Check grid (mm) | Windows exceeding allowance |
+|---|---:|---|---:|
+| 100, 110, …, 1050 | 0.117913 | 105, 115, …, 1045 | 2 / 380 |
+| 105, 115, …, 1045 | 0.137441 | 100, 110, …, 1050 | 0 / 384 |
+| 100, 110, …, 1050 | 0.117913 | 102.5, 107.5, …, 1047.5 | 3 / 760 |
+| All archived planes | 0.137441 | 102.5, 107.5, …, 1047.5 | 0 / 760 |
+
+The first grid misses export peaks at 345 and 645 mm. The largest excess is 0.019529 mm. Among new planes the largest residual is 0.130925 mm at 347.5 mm. The source has no exceedances in any split. The alternating split is retrospective and the new planes share the same mesh. Neither comparison bounds the unsampled surface.

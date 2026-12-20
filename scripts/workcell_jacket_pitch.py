@@ -19,7 +19,7 @@ def fit(centers):
     return [float(np.ptp(residual[i:i+5])/2) for i in range(4)]
 
 
-def sections(path,digest):
+def sections(path,digest,stations=range(100,1051,5)):
     if sha256(path.read_bytes()).hexdigest()!=digest:
         raise ValueError("Unexpected workcell")
     tracks = {}
@@ -32,7 +32,7 @@ def sections(path,digest):
     if set(tracks)!={f"cable-{i}" for i in range(8)}:
         raise ValueError("Unexpected cable set")
     rows = []
-    for x in range(100,1051,5):
+    for x in stations:
         centers = []
         for i in range(8):
             segments = trimesh.intersections.mesh_plane(tracks[f"cable-{i}"],[1,0,0],[x/1000,0,0])

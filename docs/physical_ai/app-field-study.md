@@ -411,3 +411,5 @@ For the [biased landmark control](pai-2-compression.md#a-biased-registration-lan
 For [strand association under reference bias](pai-2-compression.md#strand-association-with-one-biased-reference), retain every map compatible with at least one supported translation interval. Report registration rejection, missing maps and ambiguous maps separately. Check the one-fault assumption against independently identified fixture features.
 
 Use the [WEB 400 pitch audit](pai-2-compression.md#pitch-model-audit-on-web-400) as a source-side control for a future desktop export. Measure projected centers before choosing the pitch allowance and reserve separate sections for validation. The WEB residuals do not establish desktop behavior.
+
+For [pitch calibration](pai-2-compression.md#pitch-calibration-between-sampled-sections), retain section coordinates and the calibration grid origin. Use the same planes on source and output, then check intermediate planes without revising the original allowance. Report the location and magnitude of misses.

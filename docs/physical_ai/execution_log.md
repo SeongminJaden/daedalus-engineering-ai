@@ -16480,3 +16480,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Three updates](embodiment.md#four-payload-adoption-schedules) missed the exact-reading allowance by 0.266 nm. Next derive the nominal stiffness needed by each schedule under 10% loss across both readings, compare worst tracking error and perform a sensitivity check on the displacement margin. Keep simulated estimates separate from physical tolerances.
 
 [WEB 400 pitch audit](pai-2-compression.md#pitch-model-audit-on-web-400) found zero of 764 export windows within the synthetic 0.001 mm allowance. Next estimate a geometry allowance on alternating sections and test it on the intervening sections. Keep the known full-grid maximum separate from calibration. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Support sizing and intermediate cable sections — 2026-12-20 KST
+
+[Support sizing](embodiment.md#support-sizing-by-payload-schedule) requires 2,007,269 N·m/rad rounded up for three updates versus 1,988,310 for four. Next test the three-update rating at the 5.88 mm reading at both encoder offsets on station 01 and compare with the four-update matrix. Keep the rating fixed across the new runs.
+
+[WEB 400 calibration](pai-2-compression.md#pitch-calibration-between-sampled-sections) on 10 mm sections missed three of 760 new midpoint windows. Next isolate the export peak near X = 345 mm using mesh vertex stations and compare projected centers against the regular grid. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

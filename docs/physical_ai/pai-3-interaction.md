@@ -377,3 +377,5 @@ The [reading contrast](embodiment.md#reading-effects-across-stations) reverses t
 The [two-update ramp](embodiment.md#two-update-payload-ramp) reduces peak displacement relative to one update but fails both structural checks. Keep these near-limit cases when comparing shorter schedules.
 
 [Three updates](embodiment.md#four-payload-adoption-schedules) pass only the higher reading. Across the four tested schedules, four updates are required to satisfy both readings at the frozen support rating.
+
+[Schedule-dependent sizing](embodiment.md#support-sizing-by-payload-schedule) exposes a tradeoff between nominal support stiffness and transfer RMS error. Use the two-reading requirements only for the sampled station and offset. The sensitivity band is hypothetical.

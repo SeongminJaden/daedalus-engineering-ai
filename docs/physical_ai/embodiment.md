@@ -1927,3 +1927,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_adoption_three` f
 | 5.92 mm | 1.008084 | 1.002495 | 0.997299 | 0.992453 |
 
 Three updates exceed the modeled limit by 0.266 nm at the exact reading and clear it by 2.701 nm at the higher reading. The corresponding transfer RMS errors are 8.411 and 8.396 mm. Four updates alone meet the displacement limit at both readings among the schedules tested. All eight simulations reach dwell without torque clipping. The first three schedules share the same 98-sample pre-update history and estimator fit within each reading. The fourth lacks a prefix hash. A sub-nanometre numerical difference warrants a sensitivity check before interpreting the pass boundary physically.
+
+### Support sizing by payload schedule
+
+Run `python -m projects.manipulator.embodiment_fixture_section_adoption_design` for the [support screen](embodiment-fixture-section-adoption-design-v1.json). Intersect the feasible stiffness intervals from the 5.90 and 5.92 mm readings at station 01 with zero velocity offset. Require the entire range from 90% to 100% of nominal stiffness to fit. The exact reading governs every row. No finite upper bound appears in these sampled intervals.
+
+| Updates | Minimum nominal stiffness rounded up (N·m/rad) | Worst transfer RMS error (mm) | Smallest displacement margin at original support (nm) |
+|---|---:|---:|---:|
+| 1 | 2,050,131 | 8.278812 | −11.080 |
+| 2 | 2,027,803 | 8.345141 | −5.477 |
+| 3 | 2,007,269 | 8.410848 | −0.266 |
+| 4 | 1,988,310 | 8.475853 | +4.593 |
+
+At the original nominal rating of 2,006,225 N·m/rad and 10% loss, adding or subtracting 1 nm from each predicted peak changes only the three-update verdict at the exact reading. This illustrative sensitivity band does not enter the sizing calculation. Increasing the nominal rating by 1,044 N·m/rad would admit three updates in the sampled model. Tracking errors come from rigid trajectories. Resizing the support has no feedback into those simulations.

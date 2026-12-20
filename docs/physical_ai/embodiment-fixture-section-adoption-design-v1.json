@@ -1,0 +1,463 @@
+{
+  "budget_m": 1e-06,
+  "effective_stiffness_nm_rad": 1805602.5,
+  "illustrative_peak_error_band_m": 1e-09,
+  "schedules": [
+    {
+      "cases": [
+        {
+          "indicated_mm": 5.9,
+          "peak_displacement_m": 1.0110800712561756e-06,
+          "sensitivity": {
+            "lower_margin_m": -1.2080071256175596e-08,
+            "nominal_margin_m": -1.1080071256175596e-08,
+            "status": "fails_band",
+            "upper_margin_m": -1.0080071256175595e-08
+          },
+          "stiffness_interval_nm_rad": [
+            1845117.8562782875,
+            null
+          ],
+          "terminal_m": 0.0004083236078180762,
+          "transfer_rms_m": 0.008278811611152487
+        },
+        {
+          "indicated_mm": 5.92,
+          "peak_displacement_m": 1.0080837460695614e-06,
+          "sensitivity": {
+            "lower_margin_m": -9.083746069561403e-09,
+            "nominal_margin_m": -8.083746069561403e-09,
+            "status": "fails_band",
+            "upper_margin_m": -7.083746069561403e-09
+          },
+          "stiffness_interval_nm_rad": [
+            1834353.6487788856,
+            null
+          ],
+          "terminal_m": 0.0004910783405998276,
+          "transfer_rms_m": 0.008264911813047325
+        }
+      ],
+      "sizing": {
+        "governing": [
+          "5.9"
+        ],
+        "loss_cases": {
+          "0": {
+            "5.9": {
+              "effective_minimum_nm_rad": 2006225.0,
+              "lower_margin_nm_rad": 161107.14372171252,
+              "passes": true
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 2006225.0,
+              "lower_margin_nm_rad": 171871.3512211144,
+              "passes": true
+            }
+          },
+          "0.05": {
+            "5.9": {
+              "effective_minimum_nm_rad": 1905913.75,
+              "lower_margin_nm_rad": 60795.89372171252,
+              "passes": true
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 1905913.75,
+              "lower_margin_nm_rad": 71560.1012211144,
+              "passes": true
+            }
+          },
+          "0.1": {
+            "5.9": {
+              "effective_minimum_nm_rad": 1805602.5,
+              "lower_margin_nm_rad": -39515.35627828748,
+              "passes": false
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 1805602.5,
+              "lower_margin_nm_rad": -28751.148778885603,
+              "passes": false
+            }
+          }
+        },
+        "lower_bound_replay": {
+          "5.9": {
+            "effective_minimum_nm_rad": 1845117.8562782875,
+            "lower_margin_nm_rad": 0.0,
+            "passes": true
+          },
+          "5.92": {
+            "effective_minimum_nm_rad": 1845117.8562782875,
+            "lower_margin_nm_rad": 10764.207499401877,
+            "passes": true
+          }
+        },
+        "maximum_supported_loss_fraction": 0.08030362682237162,
+        "minimum_nominal_nm_rad": 2050130.9514203195,
+        "nominal_nm_rad": 2006225,
+        "previous_nominal_nm_rad": 2050130.9514203193,
+        "previous_replay": {
+          "5.9": {
+            "effective_minimum_nm_rad": 1845117.8562782872,
+            "lower_margin_nm_rad": -2.3283064365386963e-10,
+            "passes": false
+          },
+          "5.92": {
+            "effective_minimum_nm_rad": 1845117.8562782872,
+            "lower_margin_nm_rad": 10764.207499401644,
+            "passes": true
+          }
+        },
+        "requested_loss_fraction": 0.1,
+        "required_effective_nm_rad": 1845117.8562782875
+      },
+      "updates": 1,
+      "worst_terminal_m": 0.0004910783405998276,
+      "worst_transfer_rms_m": 0.008278811611152487
+    },
+    {
+      "cases": [
+        {
+          "indicated_mm": 5.9,
+          "peak_displacement_m": 1.0054765602116264e-06,
+          "sensitivity": {
+            "lower_margin_m": -6.476560211626399e-09,
+            "nominal_margin_m": -5.4765602116263995e-09,
+            "status": "fails_band",
+            "upper_margin_m": -4.4765602116264e-09
+          },
+          "stiffness_interval_nm_rad": [
+            1825022.69192054,
+            null
+          ],
+          "terminal_m": 0.0004083234694451427,
+          "transfer_rms_m": 0.008345140752567098
+        },
+        {
+          "indicated_mm": 5.92,
+          "peak_displacement_m": 1.0024948379563486e-06,
+          "sensitivity": {
+            "lower_margin_m": -3.494837956348678e-09,
+            "nominal_margin_m": -2.494837956348678e-09,
+            "status": "fails_band",
+            "upper_margin_m": -1.494837956348678e-09
+          },
+          "stiffness_interval_nm_rad": [
+            1814425.5948114842,
+            null
+          ],
+          "terminal_m": 0.000491078163398957,
+          "transfer_rms_m": 0.00833090015918419
+        }
+      ],
+      "sizing": {
+        "governing": [
+          "5.9"
+        ],
+        "loss_cases": {
+          "0": {
+            "5.9": {
+              "effective_minimum_nm_rad": 2006225.0,
+              "lower_margin_nm_rad": 181202.30807945994,
+              "passes": true
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 2006225.0,
+              "lower_margin_nm_rad": 191799.40518851578,
+              "passes": true
+            }
+          },
+          "0.05": {
+            "5.9": {
+              "effective_minimum_nm_rad": 1905913.75,
+              "lower_margin_nm_rad": 80891.05807945994,
+              "passes": true
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 1905913.75,
+              "lower_margin_nm_rad": 91488.15518851578,
+              "passes": true
+            }
+          },
+          "0.1": {
+            "5.9": {
+              "effective_minimum_nm_rad": 1805602.5,
+              "lower_margin_nm_rad": -19420.191920540063,
+              "passes": false
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 1805602.5,
+              "lower_margin_nm_rad": -8823.094811484218,
+              "passes": false
+            }
+          }
+        },
+        "lower_bound_replay": {
+          "5.9": {
+            "effective_minimum_nm_rad": 1825022.6919205403,
+            "lower_margin_nm_rad": 2.3283064365386963e-10,
+            "passes": true
+          },
+          "5.92": {
+            "effective_minimum_nm_rad": 1825022.6919205403,
+            "lower_margin_nm_rad": 10597.097109056078,
+            "passes": true
+          }
+        },
+        "maximum_supported_loss_fraction": 0.09032003293721289,
+        "minimum_nominal_nm_rad": 2027802.9910228224,
+        "nominal_nm_rad": 2006225,
+        "previous_nominal_nm_rad": 2027802.9910228222,
+        "previous_replay": {
+          "5.9": {
+            "effective_minimum_nm_rad": 1825022.69192054,
+            "lower_margin_nm_rad": 0.0,
+            "passes": false
+          },
+          "5.92": {
+            "effective_minimum_nm_rad": 1825022.69192054,
+            "lower_margin_nm_rad": 10597.097109055845,
+            "passes": true
+          }
+        },
+        "requested_loss_fraction": 0.1,
+        "required_effective_nm_rad": 1825022.69192054
+      },
+      "updates": 2,
+      "worst_terminal_m": 0.000491078163398957,
+      "worst_transfer_rms_m": 0.008345140752567098
+    },
+    {
+      "cases": [
+        {
+          "indicated_mm": 5.9,
+          "peak_displacement_m": 1.0002662229363583e-06,
+          "sensitivity": {
+            "lower_margin_m": -1.2662229363583902e-09,
+            "nominal_margin_m": -2.662229363583901e-10,
+            "status": "changes_within_band",
+            "upper_margin_m": 7.3377706364161e-10
+          },
+          "stiffness_interval_nm_rad": [
+            1806541.56928291,
+            null
+          ],
+          "terminal_m": 0.000408323337694199,
+          "transfer_rms_m": 0.008410848086725419
+        },
+        {
+          "indicated_mm": 5.92,
+          "peak_displacement_m": 9.97299269565333e-07,
+          "sensitivity": {
+            "lower_margin_m": 1.7007304346669133e-09,
+            "nominal_margin_m": 2.7007304346669134e-09,
+            "status": "passes_band",
+            "upper_margin_m": 3.7007304346669133e-09
+          },
+          "stiffness_interval_nm_rad": [
+            1796101.2766931397,
+            null
+          ],
+          "terminal_m": 0.0004910779931412124,
+          "transfer_rms_m": 0.008396270275266312
+        }
+      ],
+      "sizing": {
+        "governing": [
+          "5.9"
+        ],
+        "loss_cases": {
+          "0": {
+            "5.9": {
+              "effective_minimum_nm_rad": 2006225.0,
+              "lower_margin_nm_rad": 199683.4307170899,
+              "passes": true
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 2006225.0,
+              "lower_margin_nm_rad": 210123.7233068603,
+              "passes": true
+            }
+          },
+          "0.05": {
+            "5.9": {
+              "effective_minimum_nm_rad": 1905913.75,
+              "lower_margin_nm_rad": 99372.18071708991,
+              "passes": true
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 1905913.75,
+              "lower_margin_nm_rad": 109812.47330686031,
+              "passes": true
+            }
+          },
+          "0.1": {
+            "5.9": {
+              "effective_minimum_nm_rad": 1805602.5,
+              "lower_margin_nm_rad": -939.0692829100881,
+              "passes": false
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 1805602.5,
+              "lower_margin_nm_rad": 9501.22330686031,
+              "passes": true
+            }
+          }
+        },
+        "lower_bound_replay": {
+          "5.9": {
+            "effective_minimum_nm_rad": 1806541.56928291,
+            "lower_margin_nm_rad": 0.0,
+            "passes": true
+          },
+          "5.92": {
+            "effective_minimum_nm_rad": 1806541.56928291,
+            "lower_margin_nm_rad": 10440.292589770397,
+            "passes": true
+          }
+        },
+        "maximum_supported_loss_fraction": 0.09953192225054014,
+        "minimum_nominal_nm_rad": 2007268.4103143446,
+        "nominal_nm_rad": 2006225,
+        "previous_nominal_nm_rad": 2007268.4103143443,
+        "previous_replay": {
+          "5.9": {
+            "effective_minimum_nm_rad": 1806541.5692829099,
+            "lower_margin_nm_rad": -2.3283064365386963e-10,
+            "passes": false
+          },
+          "5.92": {
+            "effective_minimum_nm_rad": 1806541.5692829099,
+            "lower_margin_nm_rad": 10440.292589770164,
+            "passes": true
+          }
+        },
+        "requested_loss_fraction": 0.1,
+        "required_effective_nm_rad": 1806541.56928291
+      },
+      "updates": 3,
+      "worst_terminal_m": 0.0004910779931412124,
+      "worst_transfer_rms_m": 0.008410848086725419
+    },
+    {
+      "cases": [
+        {
+          "indicated_mm": 5.9,
+          "peak_displacement_m": 9.95406537576832e-07,
+          "sensitivity": {
+            "lower_margin_m": 3.593462423168054e-09,
+            "nominal_margin_m": 4.593462423168054e-09,
+            "status": "passes_band",
+            "upper_margin_m": 5.593462423168054e-09
+          },
+          "stiffness_interval_nm_rad": [
+            1789478.909614063,
+            null
+          ],
+          "terminal_m": 0.0004083232136033751,
+          "transfer_rms_m": 0.008475853028615725
+        },
+        {
+          "indicated_mm": 5.92,
+          "peak_displacement_m": 9.924530729320103e-07,
+          "sensitivity": {
+            "lower_margin_m": 6.546927067989649e-09,
+            "nominal_margin_m": 7.546927067989648e-09,
+            "status": "passes_band",
+            "upper_margin_m": 8.546927067989649e-09
+          },
+          "stiffness_interval_nm_rad": [
+            1779181.4610128067,
+            null
+          ],
+          "terminal_m": 0.0004910778310796701,
+          "transfer_rms_m": 0.008460942595233738
+        }
+      ],
+      "sizing": {
+        "governing": [
+          "5.9"
+        ],
+        "loss_cases": {
+          "0": {
+            "5.9": {
+              "effective_minimum_nm_rad": 2006225.0,
+              "lower_margin_nm_rad": 216746.0903859369,
+              "passes": true
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 2006225.0,
+              "lower_margin_nm_rad": 227043.53898719326,
+              "passes": true
+            }
+          },
+          "0.05": {
+            "5.9": {
+              "effective_minimum_nm_rad": 1905913.75,
+              "lower_margin_nm_rad": 116434.8403859369,
+              "passes": true
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 1905913.75,
+              "lower_margin_nm_rad": 126732.28898719326,
+              "passes": true
+            }
+          },
+          "0.1": {
+            "5.9": {
+              "effective_minimum_nm_rad": 1805602.5,
+              "lower_margin_nm_rad": 16123.5903859369,
+              "passes": true
+            },
+            "5.92": {
+              "effective_minimum_nm_rad": 1805602.5,
+              "lower_margin_nm_rad": 26421.038987193257,
+              "passes": true
+            }
+          }
+        },
+        "lower_bound_replay": {
+          "5.9": {
+            "effective_minimum_nm_rad": 1789478.909614063,
+            "lower_margin_nm_rad": 0.0,
+            "passes": true
+          },
+          "5.92": {
+            "effective_minimum_nm_rad": 1789478.909614063,
+            "lower_margin_nm_rad": 10297.448601256358,
+            "passes": true
+          }
+        },
+        "maximum_supported_loss_fraction": 0.10803678071299923,
+        "minimum_nominal_nm_rad": 1988309.8995711813,
+        "nominal_nm_rad": 2006225,
+        "previous_nominal_nm_rad": 1988309.899571181,
+        "previous_replay": {
+          "5.9": {
+            "effective_minimum_nm_rad": 1789478.9096140629,
+            "lower_margin_nm_rad": -2.3283064365386963e-10,
+            "passes": false
+          },
+          "5.92": {
+            "effective_minimum_nm_rad": 1789478.9096140629,
+            "lower_margin_nm_rad": 10297.448601256125,
+            "passes": true
+          }
+        },
+        "requested_loss_fraction": 0.1,
+        "required_effective_nm_rad": 1789478.909614063
+      },
+      "updates": 4,
+      "worst_terminal_m": 0.0004910778310796701,
+      "worst_transfer_rms_m": 0.008475853028615725
+    }
+  ],
+  "schema": "daedalus.fixture_section_adoption_design.v1",
+  "scope": "Frozen station 01, zero origin and two discrete wall readings. One- through three-update replays recover both stiffness endpoints. Rating calculations cover 0 to 10% loss. The additive peak-displacement perturbation at the original support is a sensitivity calculation, not a measured error bound or an extra stiffness-sizing requirement.",
+  "source_sha256": [
+    "5e4d838758d1c0a7106faa432568faf8093908ad1986b537db646f114af2b63c",
+    "6d13c7776c8a35d72455d4537bd31a8871588fd0e66b095eff625b481e378b21"
+  ],
+  "split": "development",
+  "task_id": "panel_rows-01"
+}
