@@ -381,3 +381,5 @@ The [two-update ramp](embodiment.md#two-update-payload-ramp) reduces peak displa
 [Schedule-dependent sizing](embodiment.md#support-sizing-by-payload-schedule) exposes a tradeoff between nominal support stiffness and transfer RMS error. Use the two-reading requirements only for the sampled station and offset. The sensitivity band is hypothetical.
 
 The [low-reading transfer](embodiment.md#support-transfer-to-a-low-wall-reading) rejects the three-update rating at both tested offsets. Include both signs of measurement error when deriving a common rating.
+
+[Six-condition sizing](embodiment.md#six-condition-support-comparison) gives a 19,652 N·m/rad difference between the rounded three- and four-update requirements. At the original common rating only four updates cover every sampled condition.

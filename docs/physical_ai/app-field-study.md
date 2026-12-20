@@ -415,3 +415,5 @@ Use the [WEB 400 pitch audit](pai-2-compression.md#pitch-model-audit-on-web-400)
 For [pitch calibration](pai-2-compression.md#pitch-calibration-between-sampled-sections), retain section coordinates and the calibration grid origin. Use the same planes on source and output, then check intermediate planes without revising the original allowance. Report the location and magnitude of misses.
 
 For the [local peak comparison](pai-2-compression.md#local-pitch-peak-between-regular-sections), include axial vertex positions from each output mesh. At the largest residual, retain the opposing pair of center offsets so that the pitch error can be checked independently of a global translation.
+
+For [asymmetric cable sections](pai-2-compression.md#cable-profile-asymmetry-at-the-local-peak), record midpoint and area-centroid spacing independently. A silhouette can suggest a spacing change opposite to the area estimate. Use adjacent surface gaps for the separator clearance test.

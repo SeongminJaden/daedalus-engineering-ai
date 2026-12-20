@@ -16492,3 +16492,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Low-reading transfer](embodiment.md#support-transfer-to-a-low-wall-reading) failed both three-update support checks at the frozen rating. Next complete the three-update half-bin controls at 5.90 and 5.92 mm and derive the common three- versus four-update rating across all six thin-wall conditions. Keep sizing and transfer verdicts separate.
 
 [Local WEB 400 measurements](pai-2-compression.md#local-pitch-peak-between-regular-sections) raised the largest sampled pitch residual to 0.138112 mm at X = 346.142769 mm. Next compare the limiting pair's projected midpoints with section area centroids to distinguish profile asymmetry from center shift. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Six-condition sizing and section centroids — 2026-12-20 KST
+
+[Station 01 sizing](embodiment.md#six-condition-support-comparison) preserved three failures at the original rating. Next freeze the revised three-update rating and transfer the low and exact half-bin readings to development station 02. Compare with archived four-update controls and keep the held-out split sealed.
+
+[WEB 400 section centroids](pai-2-compression.md#cable-profile-asymmetry-at-the-local-peak) give a spacing change of +0.008520 mm at the local peak versus −0.276225 mm from projected extents. Next measure the adjacent facing gaps around cables 4 and 7 at those planes and evaluate blade clearance without using center spacing as a proxy. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

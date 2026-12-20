@@ -1016,3 +1016,5 @@ The [four-schedule comparison](embodiment-fixture-section-adoption-three-v1.json
 The [support screen](embodiment-fixture-section-adoption-design-v1.json) replays six trajectories to recover both stiffness endpoints and checks their summaries against the schedule archive. Two four-update intervals come from the original matrix. These replays add no independent episodes.
 
 The [low-reading transfer](embodiment-fixture-section-adoption-low-v1.json) adds two three-update trajectories and reuses two four-update controls. Keep the low reading outside the original sizing set when evaluating transfer. Preserve both negative margins and the support associated with each archived peak.
+
+The [six-condition support screen](embodiment-fixture-section-adoption-matrix-v1.json) adds two half-bin runs and reuses ten archived trajectories. Preserve the original rating checks separately from retrospective sizing. The revised values are development outputs.

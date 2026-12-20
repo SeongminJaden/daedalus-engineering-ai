@@ -12772,3 +12772,15 @@ The first grid misses export peaks at 345 and 645 mm. The largest excess is 0.01
 Run `python -m scripts.workcell_jacket_pitch_peak` with the archived WEB 400 export for the [local section comparison](workcell-jacket-pitch-peak-v1.json). Between X = 340 and 350 mm, augment the five regular sections with the axial coordinates of cable vertices and crossings of projected edges within each jacket. The resulting samples cover 111 distinct source planes and 272 export planes.
 
 The regular grid gives a maximum export residual of 0.137441 mm at X = 345 mm. A vertex plane at X = 346.142769 mm raises this to 0.138112 mm. Adding the crossing planes leaves the sampled maximum unchanged. Within the window spanning cables 3 through 7, the projected centers of cables 4 and 7 lie −0.125571 and +0.150653 mm from their nominal positions. Half their difference gives the residual after the best common translation. Direct edge interpolation at this plane agrees with the section midpoints to within 0.000001 mm. The source stays within 0.000001 mm throughout these samples. The search is local and does not establish a continuous maximum.
+
+### Cable profile asymmetry at the local peak
+
+Run `python -m scripts.workcell_jacket_centroid` for the [section comparison](workcell-jacket-centroid-v1.json). Cut cables 4 and 7 at the same three X coordinates on both meshes. Compare the midpoint of each projected Z extent with the Z coordinate of its uniform area centroid. Reject open, branching or disconnected contours. The source spacing is 27.000 mm to three decimals under either definition.
+
+| X (mm) | Export midpoint spacing (mm) | Export centroid spacing (mm) |
+|---|---:|---:|
+| 345.000 | 26.725117 | 27.012624 |
+| 346.143 | 26.723776 | 27.008522 |
+| 347.500 | 26.738150 | 26.996017 |
+
+At the local peak the projected midpoint spacing decreases by 0.276225 mm relative to the source while the centroid spacing increases by 0.008520 mm. An independent integration of section widths reproduced the six export centroids within 0.000001 mm. The opposing signs show why a projected width midpoint alone cannot establish a shift of the cable axis. For tool clearance, measure the facing surfaces directly. Neither center definition measures a physical axis.

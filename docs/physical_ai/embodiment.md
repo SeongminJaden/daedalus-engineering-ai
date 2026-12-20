@@ -1951,3 +1951,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_adoption_low` for
 | Half bin | 1.004724 | −16,746.35 | +940.19 |
 
 Both three-update simulations confirm dwell at 2.25 s without clipping but exceed the displacement allowance. The four-update intervals pass at the same rating. Their original peaks used different supports and are excluded from the table. The two-reading sizing result therefore does not cover the negative measurement error in these development simulations.
+
+### Six-condition support comparison
+
+Run `python -m projects.manipulator.embodiment_fixture_section_adoption_matrix` for the [paired sizing calculation](embodiment-fixture-section-adoption-matrix-v1.json). At station 01, cross three readings of the 5.90 mm wall with two velocity offsets. Test the original 2,007,269 N·m/rad rating first. Then calculate the minimum nominal stiffness covering all six stiffness intervals for each schedule with up to 10% loss.
+
+| Updates | Original rating passes | Revised nominal stiffness rounded up (N·m/rad) |
+|---|---:|---:|
+| 3 | 3/6 | 2,025,877 |
+| 4 | 6/6 | 2,006,225 |
+
+The 5.88 mm reading at half-bin governs both schedules. Under the original rating, three updates also fail at the exact reading with half-bin offset, where the peak reaches 1.001851 µm after loss. The 5.92 mm reading at that offset gives 0.997762 µm. Both new runs confirm dwell at 2.25 s without torque clipping. The revised ratings use the same observations that identified the failures and require separate validation.

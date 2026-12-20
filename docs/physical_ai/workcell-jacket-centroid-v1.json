@@ -1,0 +1,112 @@
+{
+  "schema": "daedalus.jacket_centroid.v1",
+  "source_sha256": "d3e9b56d87304411c13e06f9b93585235513a41d2dfdcb8246e694fd76e1396a",
+  "job": 400,
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "sections": [
+      {
+        "x_mm": 345.0,
+        "cable_4": {
+          "area_mm2": 28.000152310985847,
+          "centroid_z_mm": 67.00000153052017,
+          "midpoint_z_mm": 67.00000166999999
+        },
+        "cable_7": {
+          "area_mm2": 28.00014960735048,
+          "centroid_z_mm": 40.00000004402105,
+          "midpoint_z_mm": 40.00000097
+        },
+        "midpoint_spacing_mm": 27.000000699999987,
+        "centroid_spacing_mm": 27.000001486499116,
+        "midpoint_minus_centroid_mm": -7.864991289352474e-07
+      },
+      {
+        "x_mm": 346.1427688598633,
+        "cable_4": {
+          "area_mm2": 28.000149498042443,
+          "centroid_z_mm": 67.00000153264797,
+          "midpoint_z_mm": 67.00000166999999
+        },
+        "cable_7": {
+          "area_mm2": 28.000146795873974,
+          "centroid_z_mm": 40.00000004630762,
+          "midpoint_z_mm": 40.00000097
+        },
+        "midpoint_spacing_mm": 27.000000699999987,
+        "centroid_spacing_mm": 27.000001486340352,
+        "midpoint_minus_centroid_mm": -7.863403652663692e-07
+      },
+      {
+        "x_mm": 347.5,
+        "cable_4": {
+          "area_mm2": 28.000146162085727,
+          "centroid_z_mm": 67.00000148855378,
+          "midpoint_z_mm": 67.00000166999999
+        },
+        "cable_7": {
+          "area_mm2": 28.000143461851135,
+          "centroid_z_mm": 40.000000002238224,
+          "midpoint_z_mm": 40.00000097
+        },
+        "midpoint_spacing_mm": 27.000000699999987,
+        "centroid_spacing_mm": 27.000001486315554,
+        "midpoint_minus_centroid_mm": -7.863155673248912e-07
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "sections": [
+      {
+        "x_mm": 345.0,
+        "cable_4": {
+          "area_mm2": 26.270669926113992,
+          "centroid_z_mm": 67.01411928135579,
+          "midpoint_z_mm": 66.878504725
+        },
+        "cable_7": {
+          "area_mm2": 25.562502320375533,
+          "centroid_z_mm": 40.00149562576662,
+          "midpoint_z_mm": 40.153387679999994
+        },
+        "midpoint_spacing_mm": 26.725117045000005,
+        "centroid_spacing_mm": 27.012623655589167,
+        "midpoint_minus_centroid_mm": -0.28750661058916194
+      },
+      {
+        "x_mm": 346.1427688598633,
+        "cable_4": {
+          "area_mm2": 26.31679737556071,
+          "centroid_z_mm": 67.01471489763551,
+          "midpoint_z_mm": 66.874429095
+        },
+        "cable_7": {
+          "area_mm2": 25.648347483882453,
+          "centroid_z_mm": 40.00619330412416,
+          "midpoint_z_mm": 40.1506533
+        },
+        "midpoint_spacing_mm": 26.723775794999995,
+        "centroid_spacing_mm": 27.008521593511354,
+        "midpoint_minus_centroid_mm": -0.2847457985113593
+      },
+      {
+        "x_mm": 347.5,
+        "cable_4": {
+          "area_mm2": 26.419332013315984,
+          "centroid_z_mm": 67.01073871103227,
+          "midpoint_z_mm": 66.885555915
+        },
+        "cable_7": {
+          "area_mm2": 25.74188828063116,
+          "centroid_z_mm": 40.01472180219372,
+          "midpoint_z_mm": 40.147405765
+        },
+        "midpoint_spacing_mm": 26.738150149999996,
+        "centroid_spacing_mm": 26.996016908838556,
+        "midpoint_minus_centroid_mm": -0.2578667588385599
+      }
+    ]
+  },
+  "scope": "Single closed YZ sections, endpoints rounded to eight decimal places in mm. Projected width center and uniform area centroid are geometric estimators only."
+}
