@@ -1673,3 +1673,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_early_hold` for t
 | 02 | 548.941 g | 413.36 µm | 419.54 µm | 2.2708 s |
 
 Retaining the first estimate recovers row 01 and increases row 02 terminal error by 6.18 µm without delaying confirmation. Both early-only runs finish the 4 s simulation within tolerance, with no torque clipping. This result is conditional on the two development trajectories and the encoder grid. It does not establish performance on reserved tasks or hardware.
+
+### Velocity grid sensitivity of the hold rule
+
+Run `python -m projects.manipulator.embodiment_fixture_section_early_phase` for the [half-bin replay](embodiment-fixture-section-early-phase-v1.json). Shift only the quantization origin of the velocity observations used to estimate payload. The raw first-window histories match those at zero origin. Within each shifted pair the first fit and all 384 pre-hold state and torque samples agree.
+
+| Station | Zero origin, blend | Zero origin, early | Half bin, blend | Half bin, early |
+|---|---:|---:|---:|---:|
+| 01 | 539.05 µm | 423.85 µm | 68.68 µm | 196.71 µm |
+| 02 | 413.36 µm | 419.54 µm | 48.58 µm | 194.30 µm |
+
+Entries are position errors at 4 s. All four half-bin runs confirm dwell at 2.25 s and retain it through 4 s without torque clipping. At station 01 the lower-error rule changes with the velocity grid. Across the four station and origin combinations, retaining the first estimate meets dwell in all four and blending in three. These paired development cases share trajectories and cannot estimate population success rates.

@@ -12482,3 +12482,15 @@ Run `python -m scripts.workcell_paired_caps WEB_400.glb` for the [20-command com
 On tray 2, the smaller 12.04 µm cap still preserves more than 0.5 µm clearance. Across four trays, target 5 on tray 0 reduces the minimum to 0.4968 µm in the source and 0.4971 µm in WEB 400. At 12.25 µm, targets 3 and 5 on each tray can individually miss the requested allowance. All gaps remain positive. The loss of margin occurs in both representations.
 
 On a 0.01 µm grid the common cap is 12.03 µm with the bar and 13.44 µm with exact orientation. This comparison isolates the effect of the reference under the stated uncertainty model. It provides no evidence of physical contact.
+
+### Simultaneous clearance losses
+
+Run `python -m scripts.workcell_joint_clearance WEB_400.glb` for the [shared perturbation replay](workcell-joint-clearance-v1.json). Apply the same yaw increment about each tray center and one translation vector to all 20 targets. Restrict yaw to the intersection of the four paired-edge uncertainty intervals with the 550 mm reference. Within each combination of signs, bound each facet projection over the two continuous arcs. The number of targets that could lose the allowance gives an upper bound. Applying the two signed endpoint rotations together supplies a lower bound.
+
+| Chord limit | Individual losses possible | Maximum simultaneous losses |
+|---|---:|---:|
+| 12.03 µm | 0 | 0 |
+| 12.04 µm | 1 | 1 |
+| 12.25 µm | 8 | 3 |
+
+The bounds coincide for both the source and WEB 400. At 12.25 µm the positive chord and positive yaw put target 5 below the 0.5 µm allowance on trays 0, 2 and 3 together. The minimum gap remains positive. This example separates the number of exposed commands from the number affected by a single calibration error.

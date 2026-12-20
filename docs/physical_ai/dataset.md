@@ -970,3 +970,5 @@ The [row 01 replication](embodiment-fixture-section-replication-v1.json) retains
 For the [hold mass diagnostic](embodiment-fixture-section-hold-mass-v1.json), distinguish the stored estimate in `run.hold_fit` from the value supplied to the controller in `applied_hold_mass_kg`. Exclude the known-mass arm from policy success rates. Check the shared pre-hold digest and entry state before comparing endpoints.
 
 The [early-estimate comparison](embodiment-fixture-section-early-hold-v1.json) pairs each development task with its frozen blend by pre-hold digest. Both arms use observations. Keep the known-mass diagnostic separate. Record the signed terminal change even when dwell status is unchanged.
+
+For the [half-bin comparison](embodiment-fixture-section-early-phase-v1.json), pair hold rules within each station and velocity origin by the pre-hold digest. Across origins only the initial raw observation history must match. Altered payload estimates can change subsequent motion. Keep both origins on the development split.

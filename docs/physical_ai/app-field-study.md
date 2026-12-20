@@ -367,3 +367,5 @@ For a local identity control, run `python -m scripts.workcell_yaw_allowance docs
 The offline [chord control](pai-2-compression.md#chord-limits-with-a-550-mm-reference) runs with `python -m scripts.workcell_chord_allowance docs/physical_ai/complex-workcell-001.glb --candidate`. The identity copy must preserve both limiting targets and the 12.04 and 12.25 µm caps. Record the unrounded margins as well as the grid verdict in future comparisons.
 
 Run `python -m scripts.workcell_paired_caps docs/physical_ai/complex-workcell-001.glb --candidate` as an offline [whole-cell control](pai-2-compression.md#paired-edges-across-the-workcell). At 12.04 µm the identity pair should flag only tray 0 target 5 with the 550 mm reference. Distinguish a missed 0.5 µm allowance from a nonpositive gap.
+
+For the [shared perturbation control](pai-2-compression.md#simultaneous-clearance-losses), run `python -m scripts.workcell_joint_clearance docs/physical_ai/complex-workcell-001.glb --candidate`. Confirm that the witnessed and upper counts agree on the identity pair. If a future export leaves a gap between counts, report both bounds.

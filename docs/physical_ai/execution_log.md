@@ -16354,3 +16354,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Early estimate](embodiment.md#retaining-the-early-payload-estimate) restores dwell on row 01 without simulation truth and retains dwell on row 02. Next shift the velocity quantization origin by half a bin on both stations. Compare early-only and blended holds within the shifted condition, keeping geometry and gains fixed.
 
 [Paired edges](pai-2-compression.md#paired-edges-across-the-workcell) reduce the whole-cell cap to 12.03 µm in both representations. Tray 0 target 5 loses the allowance at 12.04 µm while tray 2 still passes. Next test whether a single shared rotation and translation can produce multiple simultaneous allowance losses at 12.25 µm. APP identity control passed offline. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Velocity grid and simultaneous losses — 2026-12-20 KST
+
+[Half-bin runs](embodiment.md#velocity-grid-sensitivity-of-the-hold-rule) confirm dwell at 2.25 s on both rows under both rules. The blend has lower terminal error at this origin. Next test a fixed 75% early and 25% late mass update on both rows and origins. Compare worst-case error and dwell against the existing rules without tuning by station.
+
+[Joint clearance](pai-2-compression.md#simultaneous-clearance-losses) bounds simultaneous allowance losses at three of 20 for both source and archived WEB 400 at 12.25 µm. Offline APP identity control passed. Next revisit archived cable recognition under partial visibility. Test whether local sequences of jacket colors identify source classes when absolute transverse position is unavailable. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.

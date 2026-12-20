@@ -335,3 +335,5 @@ Use [hold interval velocity](embodiment.md#hold-interval-velocity) for sensitivi
 The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) restores dwell using simulation truth. The remaining objective is to recover that performance from measurements across both development stations.
 
 [Retaining the early estimate](embodiment.md#retaining-the-early-payload-estimate) achieves dwell at both development stations with a 6.18 µm terminal regression on row 02. Test sensitivity to velocity quantization before selecting a hold rule.
+
+[Velocity grid sensitivity](embodiment.md#velocity-grid-sensitivity-of-the-hold-rule) reverses the terminal error ranking on station 01. Compare dwell coverage and worst-case position error separately across both origins.

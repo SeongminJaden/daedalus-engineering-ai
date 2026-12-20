@@ -6,6 +6,7 @@ import numpy as np
 
 from . import embodiment_fixture_slope_tracking as ref
 from .embodiment_fixture_refit_blend import INTERVALS, estimate_delayed, blend, hold_fit
+from .embodiment_fixture_live_phase import fit_shifted
 from .embodiment_fixture_selection_audit import MATRIX_SHA
 from .embodiment_fixture_section_screen import section_arm, SECTIONS
 from .embodiment_fixture_tracked_load import CELL
@@ -19,9 +20,11 @@ def terms(arm,q,v,mass,com):
             ref.inverse_dynamics(arm,q,v,np.zeros(arm.dof),ref.DENSITY)+gravity+bias)
 
 
-def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None, retain_early_mass=False):
+def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None, retain_early_mass=False, velocity_phase=0.):
     if hold_mass_override_kg is not None and not (np.isfinite(hold_mass_override_kg) and hold_mass_override_kg>=0):
         raise ValueError("Invalid hold mass override")
+    if velocity_phase not in (0.,.5):
+        raise ValueError('Unsupported velocity origin')
     role=CELL[1]
     spec=ref.load_spec((ref.ROOT/"embodiment-task-family-v1.json").read_bytes())
     model,task,design=ref.inputs(role,task_id)
@@ -65,12 +68,12 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
     violation=None
     for i in range(steps if prefix_updates is None else prefix_updates):
         if i==INTERVALS+1:
-            first=estimate_delayed(estimator_model,early)
+            first=(estimate_delayed if velocity_phase==0. else fit_shifted)(estimator_model,early)
             if first["mass_kg"] is not None:
                 nominal_mass=first["mass_kg"]
         if i==transfer:
             second=(dict(status="retained_early",mass_kg=first["mass_kg"]) if retain_early_mass
-                    else blend(first,hold_fit(estimator_model,list(window))))
+                    else blend(first,hold_fit(estimator_model,list(window),velocity_phase=velocity_phase)))
             if second["mass_kg"] is not None:
                 nominal_mass=second["mass_kg"]
             if hold_mass_override_kg is not None:
