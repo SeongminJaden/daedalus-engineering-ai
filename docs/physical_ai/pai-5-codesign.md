@@ -104,3 +104,5 @@ The [5.96 mm midpoint](embodiment.md#midpoint-of-the-wall-range) passed both sel
 The [station 02 midpoint](embodiment.md#midpoint-at-station-02) completes the matched zero-phase and torque-only half-bin comparisons at all three sampled walls. The opposite phase assignments still need verification at the two thicker walls.
 
 The [station 01 midpoint comparison](embodiment.md#complete-midpoint-at-station-01) pairs both encoder phases at each model assignment. Preserve the stiffness margin alongside tracking error when screening the remaining conditions.
+
+The [paired midpoint](embodiment.md#paired-midpoint-at-both-stations) shows the same tracking and stiffness tradeoff in all four phase comparisons. Retain per-station minimum margins in the upper endpoint comparison.

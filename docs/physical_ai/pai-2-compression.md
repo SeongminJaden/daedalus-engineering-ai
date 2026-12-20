@@ -13414,3 +13414,15 @@ python -m scripts.check_workcell_parent CANDIDATE.glb
 ```
 
 The source has zero origin error. Moving all 36 placements to scene roots while retaining their world origins within 0.001 µm triggers the flattening flag. A synthetic 20 µm displacement clears that flag. Changing only the parent name also leaves the flag clear. Missing names can indicate renaming or removal. Check the active count and unexpected names before inferring loss. The comparison measures node origins only. Baked vertex offsets, bore shape and camera performance require independent checks.
+
+### Baked vertex offsets and fixed pin axes
+
+Run `python -m scripts.workcell_parent_bake` to reproduce the [three local controls](workcell-parent-bake-v1.json). Each round trip serializes a shared mesh and 36 translations to GLB. The vertical pin axis stays at each original bore center. Clearance is the shortest projected distance to a triangle minus a 9.6 mm pin radius.
+
+| Mesh and child transform | Maximum origin error (µm) | Maximum vertex error (µm) | Minimum clearance (µm) | Blocked |
+|---|---:|---:|---:|---:|
+| Unchanged | 0 | 0 | +396.966 | 0/36 |
+| Vertices +500 µm along X | 0 | 500.001 | −102.861 | 36/36 |
+| Same vertices, child translations −500 µm along X | 500 | 0.001 | +396.966 | 0/36 |
+
+The unchanged origins concealed interference in every placement. The compensated export moved every origin while preserving clearance to within 0.002 µm. The 36 instances share one geometry and represent a single perturbation. Vertex correspondence requires identical topology and ordering. This diagnostic omits guide tilt, stock allowance and contact dynamics.

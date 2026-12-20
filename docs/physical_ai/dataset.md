@@ -1132,3 +1132,5 @@ The [second schedule checkpoint](embodiment-wall-profile-evidence-v2.json) adds 
 The [third checkpoint](embodiment-wall-profile-evidence-v3.json) fills two previously unknown station 02 rows. The shared batch loader checks the parent digest, development split, exact coordinates, schedule and limits before accepting a primary replay. Existing observed rows cannot be replaced.
 
 [Checkpoint four](embodiment-wall-profile-evidence-v4.json) replaces two unknown rows from checkpoint three with digest-linked [station 01 trials](embodiment-wall-profile-first-midpoint-v1.json). Count only those two rows as new simulations. All 18 evaluated conditions belong to development tasks. Six remain unknown.
+
+[Checkpoint five](embodiment-wall-profile-evidence-v5.json) adds [two station 02 simulations](embodiment-wall-profile-second-midpoint-v1.json) to checkpoint four. Pair stations by wall, assignment and phase. All eight midpoint rows now have primary evidence. The four missing rows are confined to 5.98 mm.

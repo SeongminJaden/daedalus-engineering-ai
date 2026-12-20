@@ -1,0 +1,429 @@
+{
+  "counts": {
+    "fail": 0,
+    "pass": 20,
+    "unknown": 4
+  },
+  "fractions": [
+    0.39333333333333315,
+    0.6666666666666666,
+    0.9199999999999999,
+    1.0
+  ],
+  "limits": {
+    "displacement_limit_m": 1e-06,
+    "loss_fraction": 0.1,
+    "mass_cap_kg": 0.79,
+    "nominal_nm_rad": 2030000,
+    "required_margin_nm_rad": 36500,
+    "tracking_cap_m": 0.00842
+  },
+  "parent_file": "embodiment-wall-profile-evidence-v4.json",
+  "parent_sha256": "99ae7c7c3a52a1ac122c6154e5bba034b25c751660008d94fe8ad110fc6df3bd",
+  "records": [
+    {
+      "assignment": "matched",
+      "evidence_role": "selection_replay",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 49003.222896629246,
+        "forearm_mass_kg": 0.7844183826092309,
+        "peak_displacement_m": 9.861208900678953e-07,
+        "transfer_rms_m": 0.008417945151242487
+      },
+      "source_file": "embodiment-wall-profile-schedule-v1.json",
+      "source_sha256": "f4ddfb18e454b57d8dd7aa57ff263a60549807ca804c49e62696290e23fd42db",
+      "station": "panel_rows-01",
+      "status": "pass",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.94
+    },
+    {
+      "assignment": "matched",
+      "evidence_role": "station01_followup",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 42962.8833935922,
+        "forearm_mass_kg": 0.7844183826092309,
+        "peak_displacement_m": 9.878525736757556e-07,
+        "transfer_rms_m": 0.008312096814748654
+      },
+      "source_file": "embodiment-wall-profile-schedule-matrix-v1.json",
+      "source_sha256": "2674a20d744823ca18ad4ddbf736341ae390730082a96acb64803ac6d475a94a",
+      "station": "panel_rows-01",
+      "status": "pass",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.94
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "station01_followup",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 45890.245459266705,
+        "forearm_mass_kg": 0.7844183826092309,
+        "peak_displacement_m": 9.87013614369956e-07,
+        "transfer_rms_m": 0.008381994838203377
+      },
+      "source_file": "embodiment-wall-profile-schedule-matrix-v1.json",
+      "source_sha256": "2674a20d744823ca18ad4ddbf736341ae390730082a96acb64803ac6d475a94a",
+      "station": "panel_rows-01",
+      "status": "pass",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.94
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "selection_replay",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 39843.35400589858,
+        "forearm_mass_kg": 0.7844183826092309,
+        "peak_displacement_m": 9.887441694778055e-07,
+        "transfer_rms_m": 0.008284077536533046
+      },
+      "source_file": "embodiment-wall-profile-schedule-v1.json",
+      "source_sha256": "f4ddfb18e454b57d8dd7aa57ff263a60549807ca804c49e62696290e23fd42db",
+      "station": "panel_rows-01",
+      "status": "pass",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.94
+    },
+    {
+      "assignment": "matched",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 52567.06028494728,
+        "forearm_mass_kg": 0.7868722605784615,
+        "peak_displacement_m": 9.850762615737287e-07,
+        "transfer_rms_m": 0.008417469391886924
+      },
+      "source_file": "embodiment-wall-profile-schedule-midpoint-v1.json",
+      "source_sha256": "e1a99c50ddef9a3f5c68c69da8b47b2fbc2aa592c55b47ba76b1d4926b36ae7c",
+      "station": "panel_rows-01",
+      "status": "pass",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.96
+    },
+    {
+      "assignment": "matched",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 46529.15487255016,
+        "forearm_mass_kg": 0.7868722605784615,
+        "peak_displacement_m": 9.868130748825715e-07,
+        "transfer_rms_m": 0.00831131092763654
+      },
+      "source_file": "embodiment-wall-profile-first-midpoint-v1.json",
+      "source_sha256": "09390f21941661492ca87f9a371d71c316ec3ed8b576bd476d72585da5037e7a",
+      "station": "panel_rows-01",
+      "status": "pass",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.96
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 49547.24511599052,
+        "forearm_mass_kg": 0.7868722605784615,
+        "peak_displacement_m": 9.859451577531734e-07,
+        "transfer_rms_m": 0.008382952799391002
+      },
+      "source_file": "embodiment-wall-profile-first-midpoint-v1.json",
+      "source_sha256": "09390f21941661492ca87f9a371d71c316ec3ed8b576bd476d72585da5037e7a",
+      "station": "panel_rows-01",
+      "status": "pass",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.96
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 43409.8378677587,
+        "forearm_mass_kg": 0.7868722605784615,
+        "peak_displacement_m": 9.877075784126734e-07,
+        "transfer_rms_m": 0.008283127688168338
+      },
+      "source_file": "embodiment-wall-profile-schedule-midpoint-v1.json",
+      "source_sha256": "e1a99c50ddef9a3f5c68c69da8b47b2fbc2aa592c55b47ba76b1d4926b36ae7c",
+      "station": "panel_rows-01",
+      "status": "pass",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.96
+    },
+    {
+      "assignment": "matched",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 56031.5379474666,
+        "forearm_mass_kg": 0.7893248817599999,
+        "peak_displacement_m": 9.840556338133822e-07,
+        "transfer_rms_m": 0.008415931714277198
+      },
+      "source_file": "embodiment-wall-profile-schedule-upper-v1.json",
+      "source_sha256": "16f58f0c6effb85f4b1330eaaf9096d1232ee0e1752148d4415c06006dba75a0",
+      "station": "panel_rows-01",
+      "status": "pass",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.98
+    },
+    {
+      "assignment": "matched",
+      "evidence_role": "unsampled",
+      "failure_reasons": null,
+      "metrics": null,
+      "source_file": null,
+      "source_sha256": null,
+      "station": "panel_rows-01",
+      "status": "unknown",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.98
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "unsampled",
+      "failure_reasons": null,
+      "metrics": null,
+      "source_file": null,
+      "source_sha256": null,
+      "station": "panel_rows-01",
+      "status": "unknown",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.98
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 46991.71312576975,
+        "forearm_mass_kg": 0.7893248817599999,
+        "peak_displacement_m": 9.866618323889963e-07,
+        "transfer_rms_m": 0.008283050043642088
+      },
+      "source_file": "embodiment-wall-profile-schedule-upper-v1.json",
+      "source_sha256": "16f58f0c6effb85f4b1330eaaf9096d1232ee0e1752148d4415c06006dba75a0",
+      "station": "panel_rows-01",
+      "status": "pass",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.98
+    },
+    {
+      "assignment": "matched",
+      "evidence_role": "station_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 325180.3875007918,
+        "forearm_mass_kg": 0.7844183826092309,
+        "peak_displacement_m": 9.016141089976465e-07,
+        "transfer_rms_m": 0.008395016422510369
+      },
+      "source_file": "embodiment-wall-profile-schedule-transfer-v1.json",
+      "source_sha256": "dd7c00de437db5764b1cc5deadfc9acfc0e276448c124147437e7aaf239f361a",
+      "station": "panel_rows-02",
+      "status": "pass",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.94
+    },
+    {
+      "assignment": "matched",
+      "evidence_role": "station_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 320592.9284056737,
+        "forearm_mass_kg": 0.7844183826092309,
+        "peak_displacement_m": 9.031414337620479e-07,
+        "transfer_rms_m": 0.008296468984507172
+      },
+      "source_file": "embodiment-wall-profile-schedule-stations-v1.json",
+      "source_sha256": "6de9028cf1a6e67cc7b31fd9541df1ef8eda4ef07b10bc2fcd8fdf3e50d76b15",
+      "station": "panel_rows-02",
+      "status": "pass",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.94
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "station_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 322649.74929280183,
+        "forearm_mass_kg": 0.7844183826092309,
+        "peak_displacement_m": 9.024534526452827e-07,
+        "transfer_rms_m": 0.008360200649041574
+      },
+      "source_file": "embodiment-wall-profile-schedule-transfer-v1.json",
+      "source_sha256": "dd7c00de437db5764b1cc5deadfc9acfc0e276448c124147437e7aaf239f361a",
+      "station": "panel_rows-02",
+      "status": "pass",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.94
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "station_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 318178.7344230232,
+        "forearm_mass_kg": 0.7844183826092309,
+        "peak_displacement_m": 9.039397603895495e-07,
+        "transfer_rms_m": 0.008271238188947585
+      },
+      "source_file": "embodiment-wall-profile-schedule-stations-v1.json",
+      "source_sha256": "6de9028cf1a6e67cc7b31fd9541df1ef8eda4ef07b10bc2fcd8fdf3e50d76b15",
+      "station": "panel_rows-02",
+      "status": "pass",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.94
+    },
+    {
+      "assignment": "matched",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 327787.7450056765,
+        "forearm_mass_kg": 0.7868722605784615,
+        "peak_displacement_m": 9.006196942735531e-07,
+        "transfer_rms_m": 0.008394929299814854
+      },
+      "source_file": "embodiment-wall-profile-station-midpoint-v1.json",
+      "source_sha256": "bb8db5abcd31e64fdb3d1d4e6c0010f83229833d000ea382ecbca15e706b0b2c",
+      "station": "panel_rows-02",
+      "status": "pass",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.96
+    },
+    {
+      "assignment": "matched",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 323086.9971424949,
+        "forearm_mass_kg": 0.7868722605784615,
+        "peak_displacement_m": 9.021889965396752e-07,
+        "transfer_rms_m": 0.008293863654032129
+      },
+      "source_file": "embodiment-wall-profile-second-midpoint-v1.json",
+      "source_sha256": "89daaebb533fbd271a5d42be162dc30990b25d6b85f1985ac28058b778ef4aa1",
+      "station": "panel_rows-02",
+      "status": "pass",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.96
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 325331.75408695405,
+        "forearm_mass_kg": 0.7868722605784615,
+        "peak_displacement_m": 9.014364184687572e-07,
+        "transfer_rms_m": 0.008361516528552753
+      },
+      "source_file": "embodiment-wall-profile-second-midpoint-v1.json",
+      "source_sha256": "89daaebb533fbd271a5d42be162dc30990b25d6b85f1985ac28058b778ef4aa1",
+      "station": "panel_rows-02",
+      "status": "pass",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.96
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 320818.1482478685,
+        "forearm_mass_kg": 0.7868722605784615,
+        "peak_displacement_m": 9.029410736079552e-07,
+        "transfer_rms_m": 0.008271205957258767
+      },
+      "source_file": "embodiment-wall-profile-station-midpoint-v1.json",
+      "source_sha256": "bb8db5abcd31e64fdb3d1d4e6c0010f83229833d000ea382ecbca15e706b0b2c",
+      "station": "panel_rows-02",
+      "status": "pass",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.96
+    },
+    {
+      "assignment": "matched",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 330297.00545801455,
+        "forearm_mass_kg": 0.7893248817599999,
+        "peak_displacement_m": 8.996553294812853e-07,
+        "transfer_rms_m": 0.008393253691598051
+      },
+      "source_file": "embodiment-wall-profile-station-upper-v1.json",
+      "source_sha256": "4961893892ba7e87651d6634112977043c72724eb8df4dd0400f822b1020ce28",
+      "station": "panel_rows-02",
+      "status": "pass",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.98
+    },
+    {
+      "assignment": "matched",
+      "evidence_role": "unsampled",
+      "failure_reasons": null,
+      "metrics": null,
+      "source_file": null,
+      "source_sha256": null,
+      "station": "panel_rows-02",
+      "status": "unknown",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.98
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "unsampled",
+      "failure_reasons": null,
+      "metrics": null,
+      "source_file": null,
+      "source_sha256": null,
+      "station": "panel_rows-02",
+      "status": "unknown",
+      "velocity_phase": 0.0,
+      "wall_mm": 5.98
+    },
+    {
+      "assignment": "torque_only",
+      "evidence_role": "wall_transfer",
+      "failure_reasons": [],
+      "metrics": {
+        "effective_margin_nm_rad": 323423.5918812754,
+        "forearm_mass_kg": 0.7893248817599999,
+        "peak_displacement_m": 9.019508262331301e-07,
+        "transfer_rms_m": 0.008271140452349664
+      },
+      "source_file": "embodiment-wall-profile-station-upper-v1.json",
+      "source_sha256": "4961893892ba7e87651d6634112977043c72724eb8df4dd0400f822b1020ce28",
+      "station": "panel_rows-02",
+      "status": "pass",
+      "velocity_phase": 0.5,
+      "wall_mm": 5.98
+    }
+  ],
+  "schema": "daedalus.wall_profile_evidence.v5",
+  "scope": "Rigid simulations and sampled one-way structural estimates. Exact sampled conditions only. Selection replays evaluated the nominated schedule. Other recorded conditions reused the frozen schedule.",
+  "sources": {
+    "embodiment-wall-lower-endpoint-v1.json": "fa2ba6e8dfb20a934af56e0613049a50b4176b14f3760f0518412518a8edf714",
+    "embodiment-wall-profile-first-midpoint-v1.json": "09390f21941661492ca87f9a371d71c316ec3ed8b576bd476d72585da5037e7a",
+    "embodiment-wall-profile-schedule-matrix-v1.json": "2674a20d744823ca18ad4ddbf736341ae390730082a96acb64803ac6d475a94a",
+    "embodiment-wall-profile-schedule-midpoint-v1.json": "e1a99c50ddef9a3f5c68c69da8b47b2fbc2aa592c55b47ba76b1d4926b36ae7c",
+    "embodiment-wall-profile-schedule-stations-v1.json": "6de9028cf1a6e67cc7b31fd9541df1ef8eda4ef07b10bc2fcd8fdf3e50d76b15",
+    "embodiment-wall-profile-schedule-transfer-v1.json": "dd7c00de437db5764b1cc5deadfc9acfc0e276448c124147437e7aaf239f361a",
+    "embodiment-wall-profile-schedule-upper-v1.json": "16f58f0c6effb85f4b1330eaaf9096d1232ee0e1752148d4415c06006dba75a0",
+    "embodiment-wall-profile-schedule-v1.json": "f4ddfb18e454b57d8dd7aa57ff263a60549807ca804c49e62696290e23fd42db",
+    "embodiment-wall-profile-second-midpoint-v1.json": "89daaebb533fbd271a5d42be162dc30990b25d6b85f1985ac28058b778ef4aa1",
+    "embodiment-wall-profile-station-midpoint-v1.json": "bb8db5abcd31e64fdb3d1d4e6c0010f83229833d000ea382ecbca15e706b0b2c",
+    "embodiment-wall-profile-station-upper-v1.json": "4961893892ba7e87651d6634112977043c72724eb8df4dd0400f822b1020ce28"
+  },
+  "split": "development"
+}

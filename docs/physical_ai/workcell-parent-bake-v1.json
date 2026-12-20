@@ -1,0 +1,37 @@
+{
+  "pin_radius_mm": 9.6,
+  "results": [
+    {
+      "blocked": 0,
+      "candidate_sha256": "060a1b6a85b0b5157f0c551cde9ca26f2bfa49b23c843ae9d03b98dee9c33dfe",
+      "compensated": false,
+      "max_origin_error_um": 0.0,
+      "max_vertex_error_um": 0.0,
+      "minimum_clearance_um": 396.9662498548612,
+      "offset_um": 0,
+      "placements": 36
+    },
+    {
+      "blocked": 36,
+      "candidate_sha256": "0ad58be8aaa24b0eea3c5167159badd3bbfba786c173c814ec731851d6fefa13",
+      "compensated": false,
+      "max_origin_error_um": 0.0,
+      "max_vertex_error_um": 500.0010132789612,
+      "minimum_clearance_um": -102.86086541943895,
+      "offset_um": 500,
+      "placements": 36
+    },
+    {
+      "blocked": 0,
+      "candidate_sha256": "35bccbfee3f04bd748b9905ce67400ff381c73f4eac70438ead16e5c7c8b9194",
+      "compensated": true,
+      "max_origin_error_um": 500.0000001018634,
+      "max_vertex_error_um": 0.001013177097775042,
+      "minimum_clearance_um": 396.96626385064883,
+      "offset_um": 500,
+      "placements": 36
+    }
+  ],
+  "schema": "daedalus.parent_bake.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}

@@ -18,8 +18,8 @@ def entry_limits(entry, visual_sha256, keys):
 
 
 def schedule_view():
-    raw = (ROOT / 'docs/physical_ai/embodiment-wall-profile-evidence-v4.json').read_bytes()
-    if hashlib.sha256(raw).hexdigest() != '99ae7c7c3a52a1ac122c6154e5bba034b25c751660008d94fe8ad110fc6df3bd':
+    raw = (ROOT / 'docs/physical_ai/embodiment-wall-profile-evidence-v5.json').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != '08fabde73e931eb4b235e266c200d52497ec80f83b6b367e8a437005132bf3b5':
         raise ValueError("Unexpected schedule evidence")
     evidence = json.loads(raw)
     records = evidence['records']

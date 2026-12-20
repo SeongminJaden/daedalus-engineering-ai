@@ -16834,3 +16834,9 @@ The [proxy translation study](pai-2-compression.md#lateral-collision-proxy-toler
 [Checkpoint four](embodiment.md#complete-midpoint-at-station-01) covers 18/24 simulated conditions. Both new trials passed. Next complete station 02 at 5.96 mm with matched half-bin and torque-only zero using the frozen schedule and linked batch extension.
 
 The [portable parent control](pai-2-compression.md#portable-parent-control) distinguishes 36 preserved root placements from missing names and detects a 20 µm shift. Next test baked vertex offsets against node-only diagnostics using local bore geometry. No new organizer email, uploads or spending. Live reports and APP eligibility remain unverified.
+
+### Paired midpoint and baked offsets — 2026-12-20 KST
+
+[Checkpoint five](embodiment.md#paired-midpoint-at-both-stations) covers 20/24 simulated conditions. All eight midpoint cases passed. Next complete station 01 at 5.98 mm with matched half-bin and torque-only zero under the same frozen schedule.
+
+The [local offset study](pai-2-compression.md#baked-vertex-offsets-and-fixed-pin-axes) found interference in all 36 shared placements with unchanged origins after a deliberate 500 µm shift. Compensation restored clearance. Next isolate one displaced placement among 35 unaffected instances and test clearance after vertex reordering. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

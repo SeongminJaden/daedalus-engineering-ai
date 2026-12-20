@@ -2604,3 +2604,20 @@ At both assignments, the half-bin phase reduced tracking error while reducing th
 ```sh
 python -m projects.manipulator.embodiment_wall_profile_evidence_v4 --station panel_rows-01 --wall-mm 5.96 --assignment matched --velocity-phase 0.5
 ```
+
+### Paired midpoint at both stations
+
+At 5.96 mm, [two new station 02 replays](embodiment-wall-profile-second-midpoint-v1.json) complete all eight development conditions across the two stations. All eight passed the original limits with the same schedule and a 0.786872 kg forearm.
+
+| Station 02 assignment and phase | Transfer RMS (mm) | Effective stiffness margin (N·m/rad) | Peak displacement (µm) |
+|---|---:|---:|---:|
+| Matched, zero | 8.394929 | 327,788 | 0.900620 |
+| Matched, half bin | 8.293864 | 323,087 | 0.902189 |
+| Torque only, zero | 8.361517 | 325,332 | 0.901436 |
+| Torque only, half bin | 8.271206 | 320,818 | 0.902941 |
+
+For both stations and both assignments, shifting from zero to half a bin reduced RMS by 0.090 to 0.106 mm and decreased the stiffness margin. The minimum margin across the four conditions was 43,410 N·m/rad at station 01 and 320,818 N·m/rad at station 02. Similar tracking errors therefore concealed a large station dependence in simulated stiffness margin. The comparison uses two development targets and does not estimate hardware reliability.
+
+```sh
+python -m projects.manipulator.embodiment_wall_profile_evidence_v5 --station panel_rows-02 --wall-mm 5.96 --assignment matched --velocity-phase 0.5
+```

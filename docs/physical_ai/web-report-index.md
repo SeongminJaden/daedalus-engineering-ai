@@ -54,3 +54,5 @@ The [transform precision experiment](pai-2-compression.md#precision-of-collision
 The [parent-origin replay](pai-2-compression.md#parent-origin-and-local-child-transforms) reproduces the far-origin issue locally with one fixed GLB by changing only transform composition. Treat it as a downstream integration check.
 
 The [parent control](pai-2-compression.md#portable-parent-control) is a local source fixture for distinguishing scene flattening from missing node names. It has no WEB job or issue receipt.
+
+[Vertex offset replay](pai-2-compression.md#baked-vertex-offsets-and-fixed-pin-axes) demonstrates why a changed node origin alone cannot establish an insertion defect. This local calibration adds no service reports.
