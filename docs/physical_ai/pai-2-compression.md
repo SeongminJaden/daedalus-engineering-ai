@@ -13811,3 +13811,11 @@ The [jaw fixture study](workcell-seam-jaw-validation-v1.json) replaces the bushi
 At 20 µm recess, the frozen opening model matched every measured peak, including 28 detections. Moving the backing to 0.5 µm behind the front plane placed it inside the 1 µm foreground gate. All 48 measured changes vanished. The two-edge model still predicted 28 detections, giving 28 false alarms and no misses. The largest coverage error was 41.80 percentage points. Edge separation alone cannot establish visibility when another surface occupies the gap.
 
 Run `python -m scripts.seam_jaw_validation`. The geometry and measurements are local synthetic controls.
+
+### Finite backing coverage
+
+The [depth sweep](workcell-seam-backing-v1.json) tests whether the third surface explains the original 28 false alarms. For each orthographic ray, the predictor checks the decoded backing rectangle in XZ and its nearest Y depth. A ray covered within the inclusive 1 µm gate contributes zero opening area while retaining its weight in the pixel denominator. Independent triangle intersections supply the observed foreground change.
+
+The two original controls preserve all ten GLB hashes. The shallow plate suppressed all 28 predictions. At 20 µm recess all 28 detections remained. Translating the plate by 5.5 mm along Z placed its edge across the middle camera field. At 0.75, 0.99 and 1.00 µm recess, 20 of 48 comparisons reached the 25% threshold. At 1.01 µm, 28 reached it. The nominal 1.00 µm surface decodes just inside the gate. All 288 predicted peaks matched the measured fractions. The four new depth settings share a fixture and camera grid.
+
+Run `python -m scripts.seam_backing`. The model assumes a registered axis-aligned plate behind the jaws. Unknown backing geometry and oblique viewing remain untested.

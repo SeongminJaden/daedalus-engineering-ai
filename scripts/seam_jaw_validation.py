@@ -13,7 +13,7 @@ from scripts.replay_seam_bundle import PIN, foreground, samples
 PRIOR = "be48e9909b651b58912fa3c2ad8ab65648850798d8be4478b5d3e6836f7f7818"
 
 
-def fixture(widths_um, backing_um):
+def fixture(widths_um, backing_um, *, backing_z_m=0.):
     parts = []
     edges = []
     for side in (-1,1):
@@ -30,7 +30,7 @@ def fixture(widths_um, backing_um):
         parts.append(jaw)
     # A recessed backing strip can still occupy the foreground depth gate.
     plate = trimesh.creation.box(extents=(.0002,.001,.011))
-    plate.apply_translation([0,.0005+backing_um*1e-6,0])
+    plate.apply_translation([0,.0005+backing_um*1e-6,backing_z_m])
     parts.append(plate)
     mesh = trimesh.util.concatenate(parts)
     blob = mesh.export(file_type="glb",include_normals=False)

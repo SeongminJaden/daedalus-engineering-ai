@@ -1208,3 +1208,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Sampled clearance](embodiment.md#sampled-link-clearance) reuses the branch feedback episode. The archive pins the joint history digest and records a worst-case pose and separating axis per nonadjacent pair. Solid attachment and environment labels remain unassessed.
 
 [Interpolated clearance](embodiment.md#interpolated-link-clearance) records separate hashes for the 768 substep starts and the 769 poses including the terminal state. The interval bounds belong to the existing tracked replay.
+
+[Attachment envelope](embodiment.md#attachment-envelope) adds four geometric variants to a single pose history. Preserve flange diagnostics separately when filtering on non-mounting separation. These variants share the same episode and split.

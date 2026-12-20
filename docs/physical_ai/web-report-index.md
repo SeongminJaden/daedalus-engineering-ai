@@ -130,3 +130,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [New rigid frames](pai-2-compression.md#validation-on-new-rigid-frames) test the frozen opening model against local mesh intersections with 16 depth exclusions.
 
 [Jaw backing depth](pai-2-compression.md#backing-depth-on-a-separate-fixture) exposes 28 local prediction errors when a third surface occupies the depth gate.
+
+[Finite backing coverage](pai-2-compression.md#finite-backing-coverage) resolves 28 false alarms in the local synthetic jaw study. No service output was used.

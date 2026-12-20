@@ -3076,3 +3076,13 @@ The [interval analysis](embodiment-riser-interpolated-clearance-v1.json) preserv
 All 7,680 pair-interval bounds were positive. The base column and wrist pitch body governed between 0.10417 and 0.10938 s. Subtracting a 0.07434 mm motion allowance left a 46.303 mm lower bound. The calculation covers the specified interpolation of rigid link boxes. Actual motion inside an integration step, adjacent joints, solid attachments and obstacles remain unassessed.
 
 Run `python -m projects.manipulator.embodiment_riser_interpolated_clearance` to reproduce the bounds.
+
+### Attachment envelope
+
+The [sphere study](embodiment-riser-attachment-v1.json) places a rigid sphere at the registered tool-frame payload center (40, 20, 0) mm. For each link box, subtract the radius from the point-to-box distance at 769 poses. Bound the relative center motion from the nearer endpoint of each of the 768 joint-linear intervals. Rotation about the sphere center leaves its surface unchanged.
+
+The wrist pitch body limited clearance among the five non-mounting links. Radii of 40 and 100 mm gave lower bounds of 80.450 and 20.450 mm respectively. At 120.5 mm the sphere touched the wrist within the 1 pm numerical guard at every pose. At 125 mm the envelopes overlapped by 4.5 mm throughout the sampled poses.
+
+The assumed mounting flange was tangent to the 40 mm sphere and intersected every larger sphere. The 100 mm result illustrates why separation from the remaining links alone cannot qualify a design. The replay keeps the original inertia and commands. Bracket geometry, obstacles, motion inside a solver step and hardware fit remain open.
+
+Run `python -m projects.manipulator.embodiment_riser_attachment --radii-mm 40 100 120.5 125`.

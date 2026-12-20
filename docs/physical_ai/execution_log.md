@@ -17062,3 +17062,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Interval analysis](embodiment.md#interpolated-link-clearance) preserved the original state digest and covered the final endpoint. Next build a parametric synthetic attachment envelope centered on the registered tool-local payload point. Evaluate clearance against non-mounting links, explicitly document the assumed mount and preserve contact or exclusion cases. Keep assumed geometry separate from hardware and inertial claims.
 
 [Jaw validation](pai-2-compression.md#backing-depth-on-a-separate-fixture) exposed 28 false alarms with shallow backing. Next extend the local predictor with a finite backing footprint and depth check. Test partial coverage and a separate depth sweep while retaining the original failure archive. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Tool envelope and finite backing — 2026-12-21 KST
+
+[Attachment screening](embodiment.md#attachment-envelope) separates the assumed terminal mount from five other links. Next evaluate a directional box envelope and compare its orientation sensitivity with the spherical bound on the same pose history. Preserve flange interference and identify which results depend on the assumed shape.
+
+[Finite backing](pai-2-compression.md#finite-backing-coverage) resolved 28 false alarms on the original synthetic fixture and matched four additional partial-coverage settings. Next test a tilted backing plane that crosses the depth gate within one camera field. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

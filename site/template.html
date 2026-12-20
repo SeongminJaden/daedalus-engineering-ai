@@ -119,6 +119,8 @@
 <p>Ten nonadjacent link pairs remained separated across 768 simulated states. The smallest sampled separation bound was 46.38 mm. Linear joint interpolation through the final pose gave a 46.30 mm lower bound across the intervals. This model excludes actual intra-step dynamics, solid attachments and obstacles.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#sampled-link-clearance">Review the clearance assumptions</a></p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#interpolated-link-clearance">Inspect the interval bounds</a></p>
+<p>A 100 mm radius sphere at the payload center cleared five links by at least 20.45 mm under the interpolation model. It intersected the assumed mounting flange. The study records both outcomes for each radius.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#attachment-envelope">Compare four attachment radii</a></p>
 <p>In the preliminary command screen, the largest sampled shoulder torque was 4.5423 N·m at station 02 with a 0.55 kg load. The command used a 0.50 kg model. The 10 N·m limit applies to shoulder output.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-commands-v1.json">Compensated commands and sampled load checks</a></p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-qualification-v1.json">Joint trajectories and kinematic limits</a></p>
@@ -176,6 +178,8 @@
 <h3>When should a camera comparison be discarded?</h3>
 <p>In a local synthetic control, a plate blocked a reference patch 5 mm from the seam. All 12 seam images retained their original peak differences. A separate depth check rejected the 12 occluded views and accepted 24 comparisons after face reordering or subdivision.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#world-space-reference-transfer">Reproduce the reference patch experiment</a></p>
+<p>Two projected edges suggested 28 visible openings that disappeared when a backing plate entered the 1 µm depth gate. Accounting for its footprint and depth reproduced all 288 local peak measurements across six plate configurations.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#finite-backing-coverage">Inspect the jaw depth sweep</a></p>
 <h3>Where does coordinate precision matter?</h3>
 <p>With translation (64, 64, −64) m stored on a GLB node, all 12 local comparisons recovered the original signal using double precision. Rounding world positions to single precision before inversion moved the reference 2.205 µm in depth. All 12 comparisons then failed the ±1 µm depth check.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#glb-node-precision">Review node and vertex precision controls</a></p>
