@@ -13758,3 +13758,11 @@ The [new-view archive](workcell-seam-new-views-v1.json) changes the four camera 
 Twenty-four comparisons failed the depth check. Among the 72 remaining comparisons, the screen flagged all six observed subdivision alarms and produced no extra warnings. The 2 µm positive signal disappeared in twelve cases, including all six alarms. Six other comparisons lost the signal without triggering a subdivision warning. Positive controls therefore remain necessary even with the refined screen.
 
 Run `python -m scripts.seam_new_views /path/to/new-dir`. The new poses test view sensitivity on a shared geometry lineage. They do not establish performance on other meshes or service outputs.
+
+### Positive edge retention
+
+The [paired edge check](workcell-seam-positive-screen-v1.json) compares both decoded endpoints of the 2 µm control with their zero-gap counterparts after camera-relative arithmetic. It raises a warning only when both projected endpoint pairs coincide exactly. The calculation uses no pixel measurements to decide whether the edge collapsed.
+
+Across 72 depth-valid views, the warning identified all twelve missed positives, including the six without a subdivision warning. The remaining 60 retained the positive signal. We excluded 24 invalid depth readings before scoring. Three rolls share each of 32 geometric comparisons. These results describe reused local controls. Partial narrowing, occlusion and loss below the sampling threshold can still occur with distinct endpoints.
+
+Run `python -m scripts.seam_positive_screen /path/to/new-dir` with the synthetic bundle.

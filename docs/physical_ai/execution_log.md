@@ -17032,3 +17032,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Continuation](embodiment.md#sampled-branch-continuation) retained two complete sequences. Next interpolate 1 → 4 on the registered two-second clock. Check continuous joint limits, rate and acceleration extrema, plus dense sampled FK error and static gravity between knots. Keep collision, closed-loop simulation and hardware claims separate. Preserve the original failures.
 
 [New camera poses](pai-2-compression.md#new-camera-poses) detected six subdivision alarms while twelve positive signals were missed. Next assess a separate positive-feature geometry check using retained edge separation after rounding against these local observations. Keep invalid depth and negative-control alarms separate. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Branch interpolation and positive feature retention — 2026-12-21 KST
+
+[Branch interpolation](embodiment.md#interpolation-of-branch-1-to-4) passes joint extrema and sampled gravity. Next evaluate loaded inverse dynamics and motion-dependent structural displacement on the same 2 s trajectory with both acceleration sides at each knot. Preserve tracking residuals separately from physical deformation. Collision and feedback validation remain open.
+
+[Positive edge retention](pai-2-compression.md#positive-edge-retention) identifies twelve lost positives among 72 depth-valid local comparisons. Next challenge exact coincidence with partial edge narrowing across intermediate translations, retaining measured coverage, signed separation and depth exclusions. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

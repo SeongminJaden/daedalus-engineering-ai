@@ -3016,3 +3016,17 @@ The [continuation study](embodiment-riser-branch-continuation-v1.json) starts fr
 Both complete sequences reached 0.873810 µm maximum static displacement at the first knot. The largest joint increment was 0.05378 rad. The two incomplete sequences retained every failed attempt after knot 3. We prioritize 1 → 4 for interpolation because it has more clearance to its joint stops. The sampled results leave intervening motion, dynamic loads and collisions unverified.
 
 Run `python -m projects.manipulator.embodiment_riser_branch_continuation`. All indices refer to the zero-based endpoint archive.
+
+### Interpolation of branch 1 to 4
+
+The [spline archive](embodiment-riser-branch-spline-v1.json) joins 13 joint postures over two seconds using cubic Hermite segments. The geometric Jacobian maps the registered Cartesian twist to joint rates at each knot. Polynomial extrema include both one-sided accelerations at internal knots.
+
+| Continuous joint check | Result | Limit |
+|---|---:|---:|
+| Minimum clearance to a mechanical stop | 1.001743 rad | ≥ 0 |
+| Maximum absolute speed | 0.324543 rad/s | 2 rad/s |
+| Maximum absolute acceleration | 0.560943 rad/s² | 8 rad/s² |
+
+At 385 samples, peak stationary displacement was 0.873810 µm. The largest position and orientation deviations from the Cartesian reference were 2.1045 µm and 14.8039 µrad at 1.9167 s. These exceed the tolerances used to solve the knots. The protocol defines no separate interpolation tolerance. The static calculation omits motion-dependent loads and does not establish collision clearance or closed-loop tracking.
+
+Run `python -m projects.manipulator.embodiment_riser_branch_spline` to regenerate the trajectory and sampled checks.

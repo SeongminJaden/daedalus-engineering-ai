@@ -655,3 +655,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Camera footprint refinement](pai-2-compression.md#camera-footprint-refinement) removes four extra warnings on the archived local controls. Independent validation remains open.
 
 [New camera poses](pai-2-compression.md#new-camera-poses) reveal six local positive misses without a subdivision warning.
+
+[Positive edge retention](pai-2-compression.md#positive-edge-retention) detects exact collapse in the local controls independently of the subdivision check.
