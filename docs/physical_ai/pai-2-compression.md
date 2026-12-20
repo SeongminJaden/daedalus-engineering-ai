@@ -13888,3 +13888,11 @@ python -m scripts.deep_jaw_bundle artifacts/beta/deep-jaw-v1 --verify
 ```
 
 Export requires a new directory. Use the second command alone for an existing bundle.
+
+### Jaw surface comparison
+
+The [local comparison](workcell-deep-jaw-compare-v1.json) checks the registered source bundle byte for byte before generating five synthetic variants. A second digest sorts oriented world triangles and normalizes cyclic vertex order. It preserves winding and triangle multiplicity. Reversing vertex and face order and rotating triangle indices changed all three file hashes while preserving each surface digest.
+
+At Z = −3, 0 and +3 mm, the comparator intersects front-plane triangles with each section and merges covered intervals. Closing the right jaw removed the 1 and 2 µm openings at all three stations. Both resulting surface digests matched the closed reference. All variants retained 36 triangles and three indexed components, so those counts alone missed both closures.
+
+Run `python -m scripts.deep_jaw_compare artifacts/beta/deep-jaw-v1` with the [registered bundle](#registered-jaw-bundle). The section method assumes a fixed left edge and registered front plane. The digest depends on triangulation. Measurements at three stations cannot rule out a local defect between them.

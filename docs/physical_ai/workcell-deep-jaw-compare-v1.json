@@ -1,0 +1,166 @@
+{
+  "parent_sha256": "c8da4cd1785babf43394a9471b237b182e53f626e69a1f27648fd10f59fc8f32",
+  "results": [
+    {
+      "candidate": {
+        "gap_um": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "indexed_components": 3,
+        "sha256": "a09f0268bb07a261c4d2ae3141aef4773ffa598a279645f5b1d0e8247ba23305",
+        "surface_sha256": "e5b160c2b07aaa7da17dc57a27e846d1f6f326bfc67c5e1e42e2c6fab1970656",
+        "triangles": 36
+      },
+      "change_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operation": "reordered",
+      "source": {
+        "gap_um": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "indexed_components": 3,
+        "sha256": "aab5ecb00f5afb710ca2feba097d78fb4662219e6bdc1c44d407e7851f512b9e",
+        "surface_sha256": "e5b160c2b07aaa7da17dc57a27e846d1f6f326bfc67c5e1e42e2c6fab1970656",
+        "triangles": 36
+      },
+      "source_um": 0
+    },
+    {
+      "candidate": {
+        "gap_um": [
+          0.9999999974752427,
+          0.9999999974752427,
+          0.9999999974752427
+        ],
+        "indexed_components": 3,
+        "sha256": "d538cb1dc20c4c17e0f5031f0252c60aed5a8bc098383720285f920058b5e590",
+        "surface_sha256": "ce21136ead6889946d50b7c6a4c6ab95795ee9b415f376ee7b69d20325de7df5",
+        "triangles": 36
+      },
+      "change_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operation": "reordered",
+      "source": {
+        "gap_um": [
+          0.9999999974752427,
+          0.9999999974752427,
+          0.9999999974752427
+        ],
+        "indexed_components": 3,
+        "sha256": "db45524d76ac75ca28ab633fd5422fcc5940a01a60a1a0038d49e99529b7a4a0",
+        "surface_sha256": "ce21136ead6889946d50b7c6a4c6ab95795ee9b415f376ee7b69d20325de7df5",
+        "triangles": 36
+      },
+      "source_um": 1
+    },
+    {
+      "candidate": {
+        "gap_um": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "indexed_components": 3,
+        "sha256": "a09f0268bb07a261c4d2ae3141aef4773ffa598a279645f5b1d0e8247ba23305",
+        "surface_sha256": "e5b160c2b07aaa7da17dc57a27e846d1f6f326bfc67c5e1e42e2c6fab1970656",
+        "triangles": 36
+      },
+      "change_um": [
+        -0.9999999974752427,
+        -0.9999999974752427,
+        -0.9999999974752427
+      ],
+      "operation": "closed",
+      "source": {
+        "gap_um": [
+          0.9999999974752427,
+          0.9999999974752427,
+          0.9999999974752427
+        ],
+        "indexed_components": 3,
+        "sha256": "db45524d76ac75ca28ab633fd5422fcc5940a01a60a1a0038d49e99529b7a4a0",
+        "surface_sha256": "ce21136ead6889946d50b7c6a4c6ab95795ee9b415f376ee7b69d20325de7df5",
+        "triangles": 36
+      },
+      "source_um": 1
+    },
+    {
+      "candidate": {
+        "gap_um": [
+          1.9999999949504854,
+          1.9999999949504854,
+          1.9999999949504854
+        ],
+        "indexed_components": 3,
+        "sha256": "4ab4efc8ec4770570c8404ca920c9b82d614dccfab8e996278cb9281b9d9e5ab",
+        "surface_sha256": "b062153c4582fe9524f4dc401711b4617630453c403a0440cab35dfbb57d3922",
+        "triangles": 36
+      },
+      "change_um": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "operation": "reordered",
+      "source": {
+        "gap_um": [
+          1.9999999949504854,
+          1.9999999949504854,
+          1.9999999949504854
+        ],
+        "indexed_components": 3,
+        "sha256": "a74e2770fad4c98c54bbd65d61f7723f906471611762888c86de034e0b21b7db",
+        "surface_sha256": "b062153c4582fe9524f4dc401711b4617630453c403a0440cab35dfbb57d3922",
+        "triangles": 36
+      },
+      "source_um": 2
+    },
+    {
+      "candidate": {
+        "gap_um": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "indexed_components": 3,
+        "sha256": "a09f0268bb07a261c4d2ae3141aef4773ffa598a279645f5b1d0e8247ba23305",
+        "surface_sha256": "e5b160c2b07aaa7da17dc57a27e846d1f6f326bfc67c5e1e42e2c6fab1970656",
+        "triangles": 36
+      },
+      "change_um": [
+        -1.9999999949504854,
+        -1.9999999949504854,
+        -1.9999999949504854
+      ],
+      "operation": "closed",
+      "source": {
+        "gap_um": [
+          1.9999999949504854,
+          1.9999999949504854,
+          1.9999999949504854
+        ],
+        "indexed_components": 3,
+        "sha256": "a74e2770fad4c98c54bbd65d61f7723f906471611762888c86de034e0b21b7db",
+        "surface_sha256": "b062153c4582fe9524f4dc401711b4617630453c403a0440cab35dfbb57d3922",
+        "triangles": 36
+      },
+      "source_um": 2
+    }
+  ],
+  "schema": "daedalus.deep_jaw_compare.v1",
+  "stations_z_m": [
+    -0.003,
+    0.0,
+    0.003
+  ]
+}

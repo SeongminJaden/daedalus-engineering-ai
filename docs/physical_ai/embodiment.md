@@ -3141,3 +3141,20 @@ The [inertia calculation](embodiment-riser-bracket-inertia-v1.json) assumes unif
 Manufacturing length limits of 21.9 and 22.1 mm give masses of 1.65564 and 1.67076 g. Separate solid blanks at the adjustment endpoints of 21.75 and 22.25 mm give 1.6443 and 1.6821 g. At the largest lateral offset the longer blank reaches 0.37055 mN·m. These are alternative solid geometries. A telescoping mechanism would retain its mass as it moves.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_inertia`. The original payload remains separate. The calculation excludes fastening hardware and dynamic loads.
+
+### Static bracket torque
+
+The [joint study](embodiment-riser-bracket-gravity-v1.json) projects the nominal bracket weight onto the six actuator axes at 769 frozen poses. It uses the assembly convention of gravity along negative Y at 9.80665 m/s². The earlier tool-origin bound used the rounded magnitude 9.81 m/s². Each value below is the signed holding increment at that joint's largest absolute sample.
+
+| Joint | Increment (mN·m) | Sample |
+| --- | ---: | ---: |
+| Base yaw | 0 | All |
+| Shoulder | +6.3030 | 757 |
+| Elbow | +4.4326 | 50 |
+| Wrist roll | +0.5818 | 371 |
+| Wrist pitch | +2.8052 | 62 |
+| Tool roll | +0.0736 | 87 |
+
+An initial calculation used negative Z. Both the Jacobian and potential-energy methods agreed under that incorrect assumption. The nonzero yaw increment exposed the error because the base axis is parallel to gravity. The corrected replay checks the assembly gravity vector and zero yaw independently. The largest difference between the two methods was below 2.51 × 10⁻¹³ N·m.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_gravity`. These samples isolate the added static load. They exclude changes to tracking, acceleration torque and between-sample extrema.

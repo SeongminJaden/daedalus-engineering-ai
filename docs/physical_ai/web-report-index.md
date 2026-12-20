@@ -142,3 +142,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Deep backing controls](pai-2-compression.md#deep-backing-controls) separate parallel 1 and 2 µm openings across 75 local camera placements per opening. All comparisons include a closed reference.
 
 [Registered jaw bundle](pai-2-compression.md#registered-jaw-bundle) provides three local synthetic controls with verified source hashes and world coordinates. No service output is included.
+
+[Jaw surface comparison](pai-2-compression.md#jaw-surface-comparison) distinguishes three index permutations from two deliberate closures with unchanged component counts. All five variants are local synthetic controls.

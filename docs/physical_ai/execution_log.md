@@ -17098,3 +17098,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Bracket mass properties](embodiment.md#bracket-mass-properties) bound the nominal static gravity moment at 0.34419 mN·m about the tool origin. Next project the added weight onto each joint of the tracked arm using the registered center. Cross-check the Jacobian result against a potential-energy gradient. Preserve original pose hashes and separate this static increment from dynamic replay.
 
 [Registered jaw bundle](pai-2-compression.md#registered-jaw-bundle) verified the original three GLB digests, corners and indexed connectivity. Next verify a geometry-based output comparison under vertex and face reordering and controlled seam closure. Keep source byte verification strict. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Bracket holding torque and jaw comparison — 2026-12-21 KST
+
+[Bracket gravity](embodiment.md#static-bracket-torque) uses the assembly negative Y gravity vector after a zero-yaw check rejected the initial negative Z assumption. Next compare baseline and augmented static loads at identical tracked poses, retaining original payload and limb weights. Compute paired actuator margins where ratings are registered. Keep dynamic claims separate.
+
+[Jaw comparison](pai-2-compression.md#jaw-surface-comparison) detects both deliberate closures with unchanged triangle counts. Next compare surface subdivision with a localized bridge between stations. Assess whether continuous axial coverage detects defects missed by sparse sections. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

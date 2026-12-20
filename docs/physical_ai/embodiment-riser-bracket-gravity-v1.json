@@ -1,0 +1,122 @@
+{
+  "bracket_mass_kg": 0.0016632,
+  "center_tool_m": [
+    0.011,
+    0.018,
+    0.0
+  ],
+  "central_difference_step_rad": 1e-05,
+  "extended_pose_history_sha256": "bd7284dfbc40cc8553899e9e150038757318d07c1507b42d2794f2e1290accd7",
+  "gravity_world_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "max_gradient_difference_nm": 2.502720253261259e-13,
+  "original_pose_history_sha256": "4bda4f71d94bfb5688d429d436f025bc6ec505f3381eeb2a271b231feeed4742",
+  "parent_sha256": "5d09037eda315ac9e108620e212c8a17b2b378fc6a375fb0b64e8590fdbe5ecc",
+  "peak_by_joint": {
+    "j1_base_yaw": {
+      "energy_gradient_nm": 0.0,
+      "max_nm": 0.0,
+      "min_nm": 0.0,
+      "q_rad": [
+        -0.09505767949761991,
+        1.0386158340622687,
+        -2.138256714747991,
+        -0.20403695863735855,
+        1.1080665677322612,
+        -0.08242836576317927
+      ],
+      "signed_peak_nm": 0.0,
+      "tick": 0,
+      "time_s": 0.0
+    },
+    "j2_shoulder": {
+      "energy_gradient_nm": 0.006302994987098011,
+      "max_nm": 0.006302994987239077,
+      "min_nm": 0.0060201804637809945,
+      "q_rad": [
+        -0.30484329485899575,
+        0.7933210094161502,
+        -1.8675300601040126,
+        -0.47670588778075246,
+        1.3867825556678706,
+        0.2688985720444197
+      ],
+      "signed_peak_nm": 0.006302994987239077,
+      "tick": 757,
+      "time_s": 3.9427083333333335
+    },
+    "j3_elbow": {
+      "energy_gradient_nm": 0.004432578896048272,
+      "max_nm": 0.0044325788960406015,
+      "min_nm": 0.004091180420327774,
+      "q_rad": [
+        -0.10014987479261547,
+        1.0371838819203245,
+        -2.1361556404371447,
+        -0.21317440622060205,
+        1.0483545628323347,
+        -0.12906340235850153
+      ],
+      "signed_peak_nm": 0.0044325788960406015,
+      "tick": 50,
+      "time_s": 0.2604166666666667
+    },
+    "j4_wrist_roll": {
+      "energy_gradient_nm": 0.0005818437462620488,
+      "max_nm": 0.0005818437462678536,
+      "min_nm": 0.00025364722584203774,
+      "q_rad": [
+        -0.305075156045091,
+        0.7924680609652669,
+        -1.8670574114825662,
+        -0.47793425958754376,
+        1.388042736433647,
+        0.2732490112630507
+      ],
+      "signed_peak_nm": 0.0005818437462678536,
+      "tick": 371,
+      "time_s": 1.9322916666666667
+    },
+    "j5_wrist_pitch": {
+      "energy_gradient_nm": 0.0028052333414235846,
+      "max_nm": 0.0028052333414338103,
+      "min_nm": 0.0025691489018237882,
+      "q_rad": [
+        -0.10419135073386951,
+        1.0344872091439807,
+        -2.1331414810398246,
+        -0.2194968752766451,
+        1.0357991660374601,
+        -0.14059094336243733
+      ],
+      "signed_peak_nm": 0.0028052333414338103,
+      "tick": 62,
+      "time_s": 0.3229166666666667
+    },
+    "j6_tool_roll": {
+      "energy_gradient_nm": 7.356739169968896e-05,
+      "max_nm": 7.356739169719402e-05,
+      "min_nm": -2.457853172025429e-05,
+      "q_rad": [
+        -0.11736563920745105,
+        1.02433044012609,
+        -2.1224253478909487,
+        -0.24042877830213466,
+        1.0231137207160257,
+        -0.14521089128268574
+      ],
+      "signed_peak_nm": 7.356739169719402e-05,
+      "tick": 87,
+      "time_s": 0.453125
+    }
+  },
+  "pose_count": 769,
+  "pose_source_sha256": "d6beb47332baaaa185a18266dcfe07c59b43e2faf7ce4d8e6fd86b89053655fd",
+  "sample_frequency_hz": 192,
+  "schema": "daedalus.riser_bracket_gravity.v1",
+  "scope": "Signed incremental actuator holding torque for the bracket alone under gravity at sampled rigid poses. The original trajectory and payload are unchanged. No dynamic response with the added bracket, actuator margin, intersample extrema or mount strength assessed.",
+  "source_inertia_gravity_m_s2": 9.81
+}

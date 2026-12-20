@@ -192,3 +192,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Discrete adjustment](embodiment.md#discrete-mount-adjustment) reduces the illustrative axial mismatch bound to 35 µm in either direction with full travel. A residual gap still interrupts a rigid load path.
 
 [Bracket inertia](embodiment.md#bracket-mass-properties) adds a 1.6632 g nominal blank. Evaluate joint torques using the arm configuration and gravity direction before attributing an actuator margin to the added mass.
+
+[Static bracket torque](embodiment.md#static-bracket-torque) peaks at the shoulder with a 6.303 mN·m increment. Compare signed loads at matched poses before drawing conclusions about actuator margins.

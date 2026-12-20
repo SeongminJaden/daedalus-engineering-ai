@@ -1220,3 +1220,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Discrete adjustment](embodiment.md#discrete-mount-adjustment) retains separate worst-case witnesses for residual gap and interference under a bounded measurement model. These variants share one parent tolerance range.
 
 [Bracket mass properties](embodiment.md#bracket-mass-properties) store the assumed density, tool-frame centroid, both tensor reference points and gravity moment bound separately from the payload.
+
+[Static bracket torque](embodiment.md#static-bracket-torque) records the world gravity vector, pose hashes, signed extrema and potential-energy checks. The peak poses belong to the original tracked episode. They do not represent a rollout with modified inertia.
