@@ -573,3 +573,5 @@ controls = summarize(evaluate(source, source))
 assert len(controls) == 8
 assert all(row["blocked"] == [0, 0] for row in controls.values())
 ```
+
+For a paired desktop study, verify that the isolated and full-scene source placements have identical world vertices and faces. Use `transitions(isolated_rows, full_rows)` from `scripts.workcell_ring_transfer` on the two outputs of `evaluate`. It pairs by offset and keeps candidate and source replay counts separate. Missing or repeated offsets invalidate the comparison. Preserve the [WEB layouts](pai-2-compression.md#ring-layouts-in-the-full-workcell) before measuring any candidate.

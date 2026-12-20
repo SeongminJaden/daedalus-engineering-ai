@@ -16786,3 +16786,9 @@ The [registration figure](workcell-probe-transfer.svg) distinguishes placement a
 [Retiming](embodiment.md#frozen-schedule-at-station-01) passed 4/4 station 01 cases versus 2/4 for B. Next transfer the frozen schedule to panel_rows-02 at zero quantizer phase with matched and torque-only geometry, paired against the prior station 02 controls.
 
 [WEB 415](pai-2-compression.md#local-and-distributed-depth-samples-at-equal-ray-count) showed ten blocked offsets for the selected local probe. Each distributed four-ray phase cleared all 25. The local APP source check cleared every layout. Next transfer the fixed layout comparison to bushing-3-0 in WEB 400 without reselecting settings. No organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Station 02 transfer and full-scene ring fits — 2026-12-20 KST
+
+[Station 02](embodiment.md#frozen-schedule-at-station-02) passed both zero-phase transfers. Next complete the station 02 half-bin cells for matched and torque-only assignments with both B and the frozen schedule. Reuse any exact archived controls.
+
+[WEB 400](pai-2-compression.md#ring-layouts-in-the-full-workcell) blocked 97/100 four-site settings at the same placement where WEB 415 cleared all 100. The 16-site ring cleared all 25 offsets. Next check the 16-site layout over all 36 workcell bushings with the same shifts, reusing the centered baseline and reporting per-placement changes. No organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

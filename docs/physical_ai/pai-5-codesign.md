@@ -88,3 +88,5 @@ The [station 01 support calculation](embodiment.md#support-sizing-across-quantiz
 [Retiming two cumulative updates](embodiment.md#retiming-payload-adoption-at-the-original-rating) recovered the original support rating for the two limiting development cases. Complete the remaining paired simulations before treating this as a substitute for a larger support.
 
 The [frozen update schedule](embodiment.md#frozen-schedule-at-station-01) passed all four station 01 combinations at the original support rating. The next transfer must preserve the four fractions, physical wall, model assignments and acceptance limits.
+
+At [station 02](embodiment.md#frozen-schedule-at-station-02) both zero-phase assignments retained their passes with the frozen schedule. Effective margins increased by 6,395 and 6,479 N·m/rad respectively. The missing half-bin cells limit the comparison across stations.

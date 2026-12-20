@@ -13314,3 +13314,16 @@ Run `python -m scripts.workcell_ring_registration RETURNED_415.glb` for the [pai
 | Sixteen ring sites | 0 / 25 | +350.61 | +381.76 |
 
 Each four-site phase cleared all 25 offsets. The experiment isolates the benefit of sampling a wider area in this selected case. The local layout was selected from a known failure, and the ring fits reuse samples across phases and densities. The counts do not estimate relative failure rates. Wider sampling also requires visibility across the face.
+
+### Ring layouts in the full workcell
+
+Run `python -m scripts.workcell_ring_transfer RETURNED_400.glb` to [replay the isolated layouts](workcell-ring-transfer-v1.json) on `bushing-3-0` in job 400. Keep the 25 offsets, starting phases, 19.2 mm pin and source pivot unchanged. The source vertices and faces match the isolated input exactly. Count contact as blocked. The last column applies directions inferred from job 400 to the original bore.
+
+| Layout | Blocked on 415 | Blocked on 400 | Blocked on source with 400 directions |
+|---|---:|---:|---:|
+| Local, 4 rays | 10 / 25 | 25 / 25 | 25 / 25 |
+| Ring, 4 rays | 0 / 100 | 97 / 100 | 90 / 100 |
+| Ring, 8 rays | 0 / 50 | 31 / 50 | 0 / 50 |
+| Ring, 16 rays | 0 / 25 | 0 / 25 | 0 / 25 |
+
+Eight rays gave a clear direction on the original bore at every sampled offset and phase. The same directions still produced 31 interferences on the workcell export. Sixteen rays gave at least 61.20 µm clearance on the workcell export, rounded to two decimals. A separate first-harmonic slope calculation reproduced all 350 ring margins within 0.000001 µm using the same ray heights and clearance routine. This comparison covers one placement. The isolated and full-scene exports have different triangle counts.

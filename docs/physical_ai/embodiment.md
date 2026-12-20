@@ -2494,3 +2494,14 @@ Run `python -m projects.manipulator.embodiment_wall_profile_schedule_matrix` for
 | Torque only | Half | 31,506 | 39,843 | 8.284078 |
 
 The retimed schedule passed all four combinations. B passed two. Each pair shared its first 98 samples and fitted payload. The smallest tracking headroom was 2.055 µm at matched zero phase. The smallest stiffness surplus was 3,343 N·m/rad at torque-only half phase. Peak sampled displacement reached 0.989 µm. All four retimed runs reached dwell without clipping. Selection and testing used the same development station, so independent transfer remains open.
+
+### Frozen schedule at station 02
+
+Run `python -m projects.manipulator.embodiment_wall_profile_schedule_transfer` for the [zero-phase transfer](embodiment-wall-profile-schedule-transfer-v1.json). Reuse the station 01 update fractions and 5.94 mm physical wall. Keep the nominal rating at 2,030,000 N·m/rad. Within each assignment the first 98 samples and fitted payload matched profile B.
+
+| Geometry | B margin (N·m/rad) | Retimed margin (N·m/rad) | Retimed tracking RMS (mm) | Peak displacement (µm) |
+|---|---:|---:|---:|---:|
+| Matched | 318,785 | 325,180 | 8.395016 | 0.901614 |
+| Torque only | 316,170 | 322,650 | 8.360201 | 0.902453 |
+
+Both schedules passed both transfers. The retimed runs met dwell without clipping. Across the four station 01 cases and two station 02 cases, the retimed schedule passed six and B passed four. Both stations belong to the same development family. Station 02 at half-bin phase remains untested.
