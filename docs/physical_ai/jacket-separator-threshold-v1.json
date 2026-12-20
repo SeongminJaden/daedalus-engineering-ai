@@ -1,0 +1,82 @@
+{
+  "schema": "daedalus.separator_threshold.v1",
+  "camera_sha256": "128446a33beda8ef7d0cc354b08a50e5104a6bfbbe4fba5c8991c4e4364a4a88",
+  "comparison": "WEB 400",
+  "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "subsamples_per_axis": 16,
+  "rows": [
+    {
+      "camera_z_m": 0.0515,
+      "first_cable": 1,
+      "threshold_px": 31,
+      "source": {
+        "min_px": 31,
+        "max_px": 32,
+        "flagged": 0,
+        "count": 240
+      },
+      "candidate": {
+        "min_px": 30,
+        "max_px": 31,
+        "flagged": 224,
+        "count": 240
+      },
+      "strict_separation_px": 0
+    },
+    {
+      "camera_z_m": 0.0515,
+      "first_cable": 4,
+      "threshold_px": 31,
+      "source": {
+        "min_px": 31,
+        "max_px": 32,
+        "flagged": 0,
+        "count": 240
+      },
+      "candidate": {
+        "min_px": 29,
+        "max_px": 30,
+        "flagged": 240,
+        "count": 240
+      },
+      "strict_separation_px": 1
+    },
+    {
+      "camera_z_m": 0.0915,
+      "first_cable": 1,
+      "threshold_px": 31,
+      "source": {
+        "min_px": 31,
+        "max_px": 32,
+        "flagged": 0,
+        "count": 240
+      },
+      "candidate": {
+        "min_px": 31,
+        "max_px": 31,
+        "flagged": 0,
+        "count": 240
+      },
+      "strict_separation_px": 0
+    },
+    {
+      "camera_z_m": 0.0915,
+      "first_cable": 4,
+      "threshold_px": 31,
+      "source": {
+        "min_px": 31,
+        "max_px": 32,
+        "flagged": 0,
+        "count": 240
+      },
+      "candidate": {
+        "min_px": 30,
+        "max_px": 30,
+        "flagged": 240,
+        "count": 240
+      },
+      "strict_separation_px": 1
+    }
+  ],
+  "scope": "Flag minimum widths strictly below the minimum across 16 source calibration phases. Test 240 other sixteenth-pixel offsets per view. Deterministic phase sweep on the same geometry."
+}

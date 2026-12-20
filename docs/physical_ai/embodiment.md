@@ -2123,3 +2123,14 @@ All six development runs met the sampled structural and dwell criteria without c
 Run `python -m projects.manipulator.embodiment_fixture_section_wall_interaction` for the [paired station 02 study](embodiment-fixture-section-wall-interaction-v1.json). Compare 6.08 and 6.10 mm readings on the 6.10 mm plant at zero and half-step encoder origins. The interaction subtracts the matched-reading phase effect from the low-reading phase effect within each frozen schedule.
 
 For both schedules, underestimating wall thickness reduced terminal error by 127.773 µm at zero phase but increased it by 3.105 µm at half phase. The resulting 130.878 µm interaction shows why a correction estimated at one origin may fail at another. Tracking RMS interactions were +27.784 and +27.626 µm for three and four updates respectively. All eight development simulations passed the sampled structural and dwell criteria. The comparison covers two discrete encoder origins.
+
+### Station 02 schedule ranking
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_matrix` for the [station 02 matrix](embodiment-fixture-section-wall-matrix-v1.json). We held the 6.10 mm plant and station 01 support ratings fixed. Each schedule had to satisfy dwell, actuator clipping and structural constraints at three wall readings and two encoder origins before ranking by worst transfer RMS.
+
+| Updates | Nominal stiffness (N·m/rad) | Conditions passed | Worst RMS (mm) | Minimum effective margin (N·m/rad) |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 2,025,388 | 6/6 | 8.399727 | 312,131 |
+| 4 | 2,006,662 | 6/6 | 8.465006 | 308,657 |
+
+Three updates reduced worst RMS by 65.280 µm at an additional nominal stiffness of 18,726 N·m/rad. Both designs had their worst tracking error at 6.08 mm and zero phase. Their lowest stiffness margins occurred at the same reading and half phase. A single worst tracking case would therefore miss the structural limit. This ranking covers discrete development simulations with one-way structural estimates.

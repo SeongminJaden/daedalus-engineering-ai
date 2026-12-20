@@ -12935,3 +12935,16 @@ Run `python -m scripts.jacket_separator_camera` with the archived WEB 400 export
 | 91.5 | 4–5 | 31–32 | 30 | 16/16 |
 
 At 16 × 16 subrays per pixel, each comparison lost at least 33 open pixels. The minimum opening shrank in 60 of 64 comparisons. Using 32 × 32 gave the same count, while 8 × 8 gave 56. Full-scene and four-cable visibility agreed at every sampled ray. These ideal projections detect silhouette changes. They cannot establish the one-micrometre blade-width boundary or predict performance with optical blur.
+
+### Source calibration under unknown pixel phase
+
+Run `python -m scripts.jacket_separator_threshold` for the [WEB 400 threshold screen](jacket-separator-threshold-v1.json). Each camera and gap used the smallest apparent width among 16 source calibration phases. All four thresholds were 31 pixels. A narrower opening triggers an alert. We evaluated the 240 remaining offsets on a 16 × 16 phase grid without using the source phase at inference.
+
+| Camera Z (mm) | Gap | Source alerts | Export alerts | Export alerts at 32 subrays per axis |
+| ---: | --- | ---: | ---: | ---: |
+| 51.5 | 1–2 | 0/240 | 224/240 | 235/240 |
+| 51.5 | 4–5 | 0/240 | 240/240 | 240/240 |
+| 91.5 | 1–2 | 0/240 | 0/240 | 0/240 |
+| 91.5 | 4–5 | 0/240 | 240/240 | 240/240 |
+
+The default uses 16 subrays per axis. Repeat with `--samples 32` to check sampling sensitivity. At gap 4–5 both cameras separated the meshes by one pixel across the tested offsets. At gap 1–2 the second camera missed every export despite the differences in the underlying masks. These offsets reuse the same scene and are correlated. Neither continuous phase coverage nor tolerance to optical noise follows from this test.

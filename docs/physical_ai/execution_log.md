@@ -16588,3 +16588,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 02 low-reading interaction](embodiment.md#wall-reading-and-encoder-phase) reversed the terminal effect across origins. Next complete the 6.12 mm half-step runs, then rank both schedules across the matched six conditions with frozen ratings.
 
 [WEB 400 camera comparison](pai-2-compression.md#camera-visibility-at-the-separator) found narrower openings in 60 of 64 comparisons at 16 and 32 subrays per axis. The reduced source preserved all projected masks. Next test whether a calibrated threshold on apparent width can distinguish source and export under unknown pixel phase. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Station 02 ranking and camera calibration — 2026-12-20 KST
+
+[Station 02 ranking](embodiment.md#station-02-schedule-ranking) covers twelve passing simulations. Three updates reduce worst RMS at higher stiffness. Next combine station 01 and 02 evidence for a joint mass, stiffness and tracking trade-off across both walls and schedules. Distinguish missing support intervals from failed constraints and retain the station 01 choices as controls.
+
+[WEB 400 camera calibration](pai-2-compression.md#source-calibration-under-unknown-pixel-phase) separated gap 4–5 at both cameras for all 240 new offsets per view. Gap 1–2 missed every export in the second camera. Next compare integrated opening area against minimum width using the same source calibration and phase split. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

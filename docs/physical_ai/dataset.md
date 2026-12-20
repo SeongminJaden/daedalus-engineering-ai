@@ -1048,3 +1048,5 @@ The [low reading pair](embodiment-fixture-section-wall-reading-v1.json) shares 9
 The [opposite reading comparison](embodiment-fixture-section-wall-symmetry-v1.json) adds two 6.12 mm simulations and joins four earlier runs by digest. Keep the six runs grouped by task and plant. The midpoint shifts are derived contrasts, not additional episodes.
 
 The [reading and phase interaction](embodiment-fixture-section-wall-interaction-v1.json) adds two low-reading half-step runs to six archived controls. Pair by schedule, task, plant and frozen rating. Keep the two readings and two phases together when splitting data.
+
+The [station 02 matrix](embodiment-fixture-section-wall-matrix-v1.json) adds two 6.12 mm half-step simulations to ten archived runs. Its twelve summary rows reference those same episodes. Store the worst tracking and minimum stiffness conditions separately and preserve the station 01 sizing digest.
