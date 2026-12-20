@@ -1627,3 +1627,9 @@ Run `python -m projects.manipulator.embodiment_fixture_section_estimator` for th
 | Terminal orientation error (rad) | 0.272206 | 0.003216 |
 
 With matched estimator geometry, the simulated tool enters tolerance at 2.021 s, completes the required 0.25 s dwell at 2.271 s and stays within tolerance through 4 s. Neither run clips torque. This result concerns one development task on a rigid plant. The separate 1 µm structural deflection criterion remains untested on this updated trajectory.
+
+### Tracked section displacement
+
+Run `python -m projects.manipulator.embodiment_fixture_section_trace` for the [tracked state history and stiffness comparison](embodiment-fixture-section-trace-v1.json). The heavy plant with matched estimator reproduces the previous rigid replay. The structural calculation uses its 768 sampled states. At 1.009276 MN·m/rad, the tool displacement peaks at 1.289 µm, compared with 1.285 µm on the prescribed trajectory. Both peaks occur at 0.5104 s.
+
+The tracked trajectory requires 1,540,432 N·m/rad rounded upward to meet the illustrative 1 µm displacement allowance, 0.55% above the prescribed estimate. The rigid simulation meets dwell while the reference support misses the structural allowance. This one-way calculation excludes feedback from structural motion.

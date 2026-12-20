@@ -323,3 +323,5 @@ Compare [predictor and torque models](embodiment.md#predictor-and-torque-models)
 The [heavy section hold](embodiment.md#heavy-section-terminal-hold) ends with low tool speed and a large position error. Require simultaneous pose and speed compliance throughout the dwell interval.
 
 [Matching the payload estimator to the plant](embodiment.md#estimator-geometry-and-terminal-error) restores dwell on the development transfer. Compare other tasks under the same controller settings before changing the section ranking.
+
+For the [tracked section comparison](embodiment.md#tracked-section-displacement), evaluate tracking and structural compliance independently. The predicted elastic displacement uses the rigid plant state before each integration substep.

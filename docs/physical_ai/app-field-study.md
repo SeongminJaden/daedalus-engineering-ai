@@ -355,3 +355,5 @@ Run `python -m scripts.workcell_blend_paths docs/physical_ai/complex-workcell-00
 Run `python -m scripts.workcell_edge_dropout docs/physical_ai/complex-workcell-001.glb --candidate` for the local edge-visibility control. Source and candidate brackets should agree for both single edges and the pair. Record which edge is retained.
 
 Run `python -m scripts.workcell_edge_contact docs/physical_ai/complex-workcell-001.glb --candidate` as a local control. Match both endpoint offsets, the limiting facet and the five-target clearance vector on each side of contact. These synthetic offsets assume the visible edge was identified correctly.
+
+Use `python -m scripts.workcell_edge_recovery docs/physical_ai/complex-workcell-001.glb --candidate` for a local identity replay. Keep the first edge perturbation fixed while restoring the second. Compare both nominal and bounded recovery on every target.

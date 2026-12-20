@@ -12433,3 +12433,9 @@ Both single-edge cases retain all 20 targets through 10 µm. Using both edges in
 Run `python -m scripts.workcell_edge_contact WEB_400.glb` for the [endpoint offsets and tray margins](workcell-edge-contact-v1.json). Move the two observed endpoints in opposite directions within their 5 µm disks. Refit the rotation about the fixed tray center and apply the same translation to all five targets.
 
 In archived job 400, the minimum-Z edge reaches facet 94 at target 5 on tray 2 at 12.644 µm. The maximum-Z edge reaches that facet at target 3 at 12.856 µm. The other four targets retain at least 3.33 µm clearance at either event. Moving 0.01 µm below the limiting chord clears the entire tray. Moving 0.01 µm above it blocks only the identified target. The original geometry produces the same target and facet identities.
+
+### Restoring the opposite edge
+
+Run `python -m scripts.workcell_edge_recovery WEB_400.glb` for the [paired replay](workcell-edge-recovery-v1.json). Keep the first edge's limiting endpoint offsets and translation. Add the opposite measured edge to the circular mean and refit all five commands about the same datum.
+
+At both archived contact translations the minimum tray clearance recovers to 2.768 µm with no added opposite-edge error. Allowing 5 µm disks on the restored endpoints leaves at least 1.310 µm. Even 0.01 µm beyond either original contact the minimum exceeds 1.300 µm. These bounds condition on the original endpoint perturbation and correct edge associations.

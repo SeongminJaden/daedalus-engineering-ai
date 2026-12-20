@@ -16318,3 +16318,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [The matched estimator](embodiment.md#estimator-geometry-and-terminal-error) reduces terminal position error from 37.994 to 0.413 mm and restores dwell. Next preserve the updated heavy trajectory at plant rate and verify its structural tool displacement against the prescribed-motion screen.
 
 [Single-edge contact](pai-2-compression.md#single-edge-contact-replay) reaches facet 94 on tray 2 in both geometries. Next replay the same observed edge offsets and translation with the opposite edge available and undisturbed to check recovery. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.
+
+### Tracked stiffness and opposite-edge recovery — 2026-12-20 KST
+
+[Tracked section displacement](embodiment.md#tracked-section-displacement) requires 0.55% more support stiffness than the prescribed-motion estimate. Next propagate the sampled tool displacement to the base frame and compare the corrected pose residuals during hold with the rigid scores. Preserve the one-way approximation.
+
+[Opposite-edge recovery](pai-2-compression.md#restoring-the-opposite-edge) retains more than 1.300 µm clearance beyond each original contact. Next test whether a systematic orientation bias shared by both edges removes this benefit. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

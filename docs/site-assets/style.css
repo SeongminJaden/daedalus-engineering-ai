@@ -22,3 +22,9 @@
 
 #entry-study p{margin:16px 0}
 .pin-grid .unresolved{background:repeating-linear-gradient(45deg,var(--muted) 0 3px,var(--panel) 3px 6px)}
+
+.study-notes details{border-top:1px solid var(--line)}
+.study-notes details:last-child{border-bottom:1px solid var(--line)}
+.study-notes summary{cursor:pointer;padding:15px 0;font-weight:500}
+.study-notes summary::marker{color:var(--lime)}
+.study-notes details p{color:var(--muted);margin:0 0 22px;line-height:1.7}

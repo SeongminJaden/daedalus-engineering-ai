@@ -19,7 +19,7 @@ def terms(arm,q,v,mass,com):
             ref.inverse_dynamics(arm,q,v,np.zeros(arm.dof),ref.DENSITY)+gravity+bias)
 
 
-def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False):
+def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None):
     task_id,role,_=CELL
     spec=ref.load_spec((ref.ROOT/"embodiment-task-family-v1.json").read_bytes())
     model,task,design=ref.inputs(role,task_id)
@@ -86,7 +86,10 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
             return np.linalg.solve(m,last-b)
         for sub in range(substeps):
             previous=q
-            q,v=ref.rk4_step(q,v,dt/substeps,acceleration(q,v),acceleration)
+            initial_acceleration=acceleration(q,v)
+            if plant_sample is not None:
+                plant_sample(i,sub,q.copy(),v.copy(),initial_acceleration.copy(),last.copy())
+            q,v=ref.rk4_step(q,v,dt/substeps,initial_acceleration,acceleration)
             if not plant.within_limits(q,tol=0.):
                 if prefix_updates is not None:
                     tick=i*substeps+sub+1
