@@ -16654,3 +16654,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 The [interactive query](embodiment.md#interactive-design-query) reproduced the eight reference decisions. Next compute the minimal constraint relaxations when no candidate qualifies. Preserve individual units and check dominance across all four designs.
 
 The [offset diagnostic](pai-2-compression.md#separating-shared-and-local-displacement) isolated a synthetic 0.6 mm local displacement under a common translation. Next test a deformation between registration stations and quantify missed displacement with denser sections. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Constraint relaxation and section density — 2026-12-20 KST
+
+[Three minimal proposals](embodiment.md#minimal-changes-to-infeasible-limits) survived threshold enumeration and forward replay. Next distinguish immutable requirements from negotiable limits and report the blocking constraints when no permitted change works.
+
+[WEB 400 section sampling](pai-2-compression.md#sampling-between-cable-landmarks) found a 0.176722 mm peak on cable 2. Both grids passed on the archive. Only the denser grid caught the synthetic deformation. The extracted package reproduced both records. Next measure changes in cross-section width that leave the center unchanged. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

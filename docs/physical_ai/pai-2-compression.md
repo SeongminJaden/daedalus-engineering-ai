@@ -13050,3 +13050,9 @@ The [portable replay](separator-evidence.md#registration-check) checks GLB node 
 The [archived WEB 400 diagnostic](separator-frame-v1.json) estimates a shared displacement of (+0.045341, −0.005976, +0.000104) mm in XYZ. Cable 2 retains the largest absolute residual component (0.120952 mm). The five sampled sections cannot exclude deformation between stations.
 
 In a synthetic control, all four jackets moved by (+3, −0.5, +0.3) mm. Cable 4 moved an additional −0.6 mm along Z. The diagnostic recovered the common shift and isolated the extra displacement to within 0.0001 mm. The original registration check still rejected the fixture. See the [diagnostic procedure](separator-evidence.md#diagnosing-an-offset).
+
+### Sampling between cable landmarks
+
+A [local positive control](separator-sampling-control-v1.json) moved cable 4 downward around X = 610 mm. The five original sections measured zero change. Adding sections at 10 mm intervals revealed a 0.600003 mm peak and five stations above the 0.2 mm registration threshold.
+
+For the [archived WEB 400 export](separator-sampling-web-400-v1.json), the largest absolute transverse component increased from 0.119668 to 0.176722 mm at the higher sampling density. Cable 2 had the largest change along Y at X = 570 mm. All 115 sampled sections per cable remained within the limit. These measurements use bounding-box centers in the original frame and cannot bound surface error between samples.

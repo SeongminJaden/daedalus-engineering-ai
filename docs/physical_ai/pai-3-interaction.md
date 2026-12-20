@@ -435,3 +435,5 @@ The [paired design benchmark](embodiment.md#paired-design-benchmark) tests wheth
 The [design query](embodiment.md#querying-design-limits) adds a tracking ceiling to the mass and stiffness limits. The output preserves rejected candidates so a user can identify which constraint prevents selection.
 
 The [interactive design query](embodiment.md#interactive-design-query) reports signed margins before ranking feasible candidates. Browser logic reproduced the eight Python reference decisions. Local Chromium checks at 390 and 1280 px confirmed that tightening the tracking cap clears the preferred design and reports infeasibility.
+
+The [infeasible example](embodiment.md#minimal-changes-to-infeasible-limits) has three minimal proposals. Independent enumeration over all combinations of candidate thresholds reproduced the set. Lowering any changed cap by one floating-point step leaves no qualifying design with the other caps fixed.

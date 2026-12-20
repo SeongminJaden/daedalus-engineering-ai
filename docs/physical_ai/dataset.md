@@ -1072,3 +1072,5 @@ The [benchmark JSON](embodiment-design-benchmark-v1.json) contains 48 records gr
 The [query examples](embodiment-design-query-v1.json) reference the v1 benchmark digest. These are decision records over the same 48 development cases. Headroom is expressed in kilograms, N·m/rad or metres according to the corresponding limit.
 
 The [interactive query](embodiment.md#interactive-design-query) reads the four candidate summaries from the digest-checked [reference file](embodiment-design-query-v1.json). Changing limits reuses the same twelve development conditions per candidate and adds no episodes.
+
+The [relaxation example](embodiment-design-relaxation-v1.json) records the original limits, four evaluated identifiers, nondominated increases and verified forward selections. It derives from the same development split. A relaxed cap changes eligibility without adding evidence of performance.

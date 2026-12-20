@@ -469,3 +469,5 @@ The [offline separator package](separator-evidence-v1.zip) combines the source f
 The [updated replay package](separator-evidence-v1.zip) reports world-coordinate registration errors per cable. Keep failed frame checks with the original GLB digest. Inspect scale, node identity and section geometry before attempting a comparison.
 
 For a suspected frame offset, run `python -m scripts.separator_evidence --diagnose returned.glb`. Retain the [estimated translation and residuals](separator-evidence.md#diagnosing-an-offset) alongside the raw registration decision. Leave the candidate in its original coordinates.
+
+Before interpreting a future desktop replay, [compare both section grids](separator-evidence.md#checking-between-landmarks). Run the synthetic positive control first. A sparse pass with a dense failure calls for local inspection at the reported X coordinate. No desktop export has been measured in this control.

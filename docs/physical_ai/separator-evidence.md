@@ -44,3 +44,9 @@ These limits are screening choices for this fixture. A rejected input can reflec
 Run `python -m scripts.separator_evidence --diagnose returned.glb` to examine the frame without scoring. The median difference across eight axial endpoints estimates the shared X translation. The diagnostic then samples corresponding sections and takes median Y and Z differences across four cables and five stations. It reports signed residuals per cable. The replay uses the original world coordinates and never applies this estimate as a correction.
 
 This calculation assumes corresponding sections exist and most landmarks share a translation. A common deformation can mimic a frame change. A missing section, unexpected scale or ambiguous identifier still blocks the diagnostic.
+
+## Checking between landmarks
+
+Run `python -m scripts.separator_evidence --sample returned.glb` to retain the five original stations and add interior sections at 10 mm intervals. The two screens share the same axial endpoints and 0.2 mm component limit. A failure on the denser grid warrants inspection before interpreting a replay. Both screens can miss changes between samples or changes in radius that preserve the section center.
+
+Run `python -m scripts.separator_sampling` for a synthetic positive control. Cable 4 moves by −0.6 mm along Z near X = 610 mm. The original stations miss the change. Five of the 115 dense stations exceed the limit.

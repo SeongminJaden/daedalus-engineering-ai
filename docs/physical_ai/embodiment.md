@@ -2221,3 +2221,19 @@ Only the 6.10 mm three-update design qualifies in this example. Its worst RMS is
 The [design query](https://seongminjaden.github.io/daedalus-engineering-ai/#design-query) compares four simulated forearm and controller combinations. Enter the tracking limit in millimetres on the site or metres in Python. A positive margin gives the remaining allowance. Blank fields impose no limit. The forearm mass excludes support hardware.
 
 At 0.81 kg and 2,050,000 N·m/rad, reducing the RMS cap from 8.420 to 8.410 mm removes the last qualifying design. The 4.131 µm initial margin describes the sampled development conditions only. Manufacturing uncertainty and hardware repeatability remain unmeasured.
+
+### Minimal changes to infeasible limits
+
+```sh
+python -m projects.manipulator.embodiment_design_relaxation --mass-cap-kg .79 --stiffness-cap-nm-rad 2030000 --tracking-cap-m .00842
+```
+
+None of the four simulated designs fits these limits. For each candidate, raise each violated cap just enough to admit it. Discard a proposal if another requires no greater increase on any axis and a smaller increase on at least one. This preserves trade-offs without converting a gram into an equivalent tracking error.
+
+| Wall and updates | Additional forearm mass allowed | Additional support stiffness allowed | Additional RMS allowed |
+|---|---:|---:|---:|
+| 5.90 mm, 3 | 0 | 36,431.613 N·m/rad | 0 |
+| 5.90 mm, 4 | 0 | 16,779.897 N·m/rad | 55.853 µm |
+| 6.10 mm, 3 | 14.0142 g | 0 | 0 |
+
+The 6.10 mm four-update option is dominated. Use the [full-precision revised limits](embodiment-design-relaxation-v1.json) for replay. The rounded increases above can miss an inclusive boundary. The calculation leaves the original requirements unchanged. A hard limit still rules out every proposal that exceeds it.

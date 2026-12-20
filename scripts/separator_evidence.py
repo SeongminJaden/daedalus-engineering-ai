@@ -8,7 +8,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT/"docs/physical_ai"
-MODULES = """separator_evidence separator_frame isolate_jacket_separator bound_workcell_cable_distance
+MODULES = """separator_evidence separator_frame separator_sampling isolate_jacket_separator bound_workcell_cable_distance
 workcell_stereo workcell_stereo_patch workcell_stereo_grid workcell_jacket_angle
 workcell_jacket_redesign workcell_jacket_witness workcell_jacket_blades workcell_jacket_span
 workcell_jacket_pitch jacket_separator_camera jacket_separator_polygon jacket_separator_fusion
@@ -92,6 +92,7 @@ if __name__=="__main__":
     group.add_argument("--build",type=Path)
     group.add_argument("--candidate",type=Path)
     group.add_argument("--diagnose",type=Path,help="Report offsets without scoring or correcting the GLB")
+    group.add_argument("--sample",type=Path,help="Compare sparse and dense world-frame sections")
     args = parser.parse_args()
     if args.build:
         blob = package()
@@ -101,7 +102,10 @@ if __name__=="__main__":
     else:
         if (ROOT/"SHA256SUMS").exists():
             check_files()
-        if args.diagnose:
+        if args.sample:
+            from scripts.separator_sampling import sample
+            result = sample(args.sample.read_bytes())
+        elif args.diagnose:
             from scripts.separator_frame import diagnose
             result = diagnose(args.diagnose.read_bytes())
         else:
