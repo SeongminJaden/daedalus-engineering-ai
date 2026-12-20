@@ -16576,3 +16576,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 02 at 6.08 mm indicated](embodiment.md#station-02-wall-underestimation) retained both schedules with lower terminal error but higher trajectory RMS. Next test the opposite 6.12 mm reading on the same 6.10 mm plant at zero phase and check whether the response is symmetric.
 
 [WEB 400 width selection](pai-2-compression.md#width-selection-under-rotation) brackets robust width between 2.535 and 2.536 mm for ±0.1° rotation. The candidate path reproduced the export and passed source self-transfer. Next assess whether the same design decision holds on an independent archived workcell or isolate a reduced cable-only control if no comparable scene exists. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Opposite reading errors and four-cable control — 2026-12-20 KST
+
+[Station 02 reading symmetry](embodiment.md#opposite-wall-reading-errors) shows different magnitudes for opposite errors at zero phase. Next test 6.08 mm at half phase and measure the interaction by subtracting the matched phase effect from the low-reading phase effect. Retain the same frozen support ratings.
+
+[WEB 400 four-cable control](pai-2-compression.md#four-cable-separator-control) preserves the angular witnesses and width decisions after extracting four jackets from the archived output. Next assess whether a fixed camera can resolve the projected differences between the two cable pairs under the archived workcell view. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

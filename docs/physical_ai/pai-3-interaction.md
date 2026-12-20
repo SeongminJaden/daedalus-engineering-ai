@@ -409,3 +409,5 @@ The [controller and support selector](embodiment.md#selecting-a-controller-and-s
 The [station 02 encoder comparison](embodiment.md#station-02-encoder-origin) improved tracking RMS while reducing structural margin at the sampled half-step. Record both responses when varying the estimator.
 
 [Station 02 wall underestimation](embodiment.md#station-02-wall-underestimation) reduced terminal error and increased trajectory RMS for both schedules. Keep both metrics alongside structural feasibility in transfer decisions.
+
+[Opposite reading errors](embodiment.md#opposite-wall-reading-errors) give asymmetric tracking and terminal responses. Use both signs when testing the interaction between controller geometry and estimator quantization.

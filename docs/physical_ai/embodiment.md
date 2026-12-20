@@ -2106,3 +2106,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_reading` for
 | 4 | 8.465006 | +6.580 | 0.903210 | 312,216 |
 
 Relative to the matched reading, terminal error fell by 127.773 µm for both schedules even as trajectory RMS increased. Both completed 768 samples, reached dwell and recorded zero clips. Endpoint error alone would miss the loss of tracking accuracy and stiffness margin in this development case.
+
+### Opposite wall reading errors
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_symmetry` for the [station 02 comparison](embodiment-fixture-section-wall-symmetry-v1.json). The 6.10 mm physical model, zero encoder phase and two support ratings remain fixed. Each change below is relative to the matched reading. The midpoint shift averages the two signed changes and would vanish for equal and opposite responses.
+
+| Updates | RMS change at 6.08 mm (µm) | RMS change at 6.12 mm (µm) | RMS midpoint shift (µm) | Margin at 6.12 mm (N·m/rad) |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | +6.186 | −31.683 | −12.749 | 332,556 |
+| 4 | +6.580 | −31.935 | −12.678 | 328,601 |
+
+All six development runs met the sampled structural and dwell criteria without clipping. For both schedules the lower reading reduced terminal error by 127.773 µm while the higher reading increased it by 1.122 µm. The response is asymmetric at these offsets. The three readings do not bound the intervening values.

@@ -1,0 +1,65 @@
+{
+  "schema": "daedalus.jacket_subset.v1",
+  "reference_sha256": "b30724c9dca4d4e59d5ba9cd83560a078031b9fe82545574290d1be61228dac2",
+  "scope": "Local extraction after processing. Each subset is compared with the original source. The export subset was never submitted as a separate job.",
+  "source": {
+    "parent_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "parent_bytes": 1220000,
+    "subset_sha256": "2fac15e4f75b58a98aa506b117f87cff8b928eea349f20c99c40cebda1bc2fa7",
+    "subset_bytes": 250108,
+    "triangles": {
+      "cable-1": 6188,
+      "cable-2": 6188,
+      "cable-4": 6188,
+      "cable-5": 6188
+    },
+    "decisions": [
+      [
+        2540,
+        "clear_at_base"
+      ],
+      [
+        2536,
+        "clear_at_base"
+      ],
+      [
+        2535,
+        "clear_at_base"
+      ],
+      [
+        2530,
+        "clear_at_base"
+      ]
+    ]
+  },
+  "export": {
+    "parent_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "parent_bytes": 460556,
+    "subset_sha256": "74cd322428f4e25bd92f803065c14c8ed6a04c0a3c0cec81b9c3a5928b51e44d",
+    "subset_bytes": 245832,
+    "triangles": {
+      "cable-1": 2158,
+      "cable-2": 2164,
+      "cable-4": 2049,
+      "cable-5": 2084
+    },
+    "decisions": [
+      [
+        2540,
+        "excluded_in_domain"
+      ],
+      [
+        2536,
+        "excluded_in_domain"
+      ],
+      [
+        2535,
+        "clear_at_base"
+      ],
+      [
+        2530,
+        "clear_at_base"
+      ]
+    ]
+  }
+}

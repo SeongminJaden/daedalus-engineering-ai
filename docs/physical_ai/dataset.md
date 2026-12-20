@@ -1044,3 +1044,5 @@ The [station 02 transfer pair](embodiment-fixture-section-wall-transfer-v1.json)
 The [station 02 phase comparison](embodiment-fixture-section-wall-phase-v1.json) links two new development runs to the zero-origin archive by digest. Changes are half-step minus zero within each update count. Group both phases by shared physical history when assigning splits.
 
 The [low reading pair](embodiment-fixture-section-wall-reading-v1.json) shares 98 pre-adoption samples across update counts. Across wall readings only the estimator timing matches. Preserve separate raw history digests and pair by task, plant, rating, phase and update count.
+
+The [opposite reading comparison](embodiment-fixture-section-wall-symmetry-v1.json) adds two 6.12 mm simulations and joins four earlier runs by digest. Keep the six runs grouped by task and plant. The midpoint shifts are derived contrasts, not additional episodes.

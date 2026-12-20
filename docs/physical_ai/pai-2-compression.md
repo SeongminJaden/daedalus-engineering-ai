@@ -12914,3 +12914,11 @@ Run `python -m scripts.workcell_jacket_redesign` for the [paired width screen](w
 At 2.536 mm nominal width, cable 1 excludes shifts above −27.185 µm within the search domain and cable 5 excludes shifts below −26.747 µm. The intervals overlap, so changing the command cannot restore robust clearance. At 2.535 mm and −27 µm the original conservative rotation envelope, reduced by half the width change, leaves at least 0.202 µm on both meshes. Narrowing to 2.530 mm raises the bound to 2.702 µm. The ±4 µm full-width tolerance is unchanged.
 
 Thus 2.535 mm is the largest feasible whole-micrometre nominal width up to 2.540 mm in this model. Wider blades contain the same overlap witnesses. The projection omits compliance, friction and assembly forces.
+
+### Four-cable separator control
+
+The [reduced source](jacket-separator-001.glb) retains cables 1, 2, 4 and 5 in their original frame. Run `python -m scripts.isolate_jacket_separator --source-only --fixture subset.glb` with a new output path. The extractor checks every world-space triangle after saving and reloading. The input shrinks from 1,220,000 to 250,108 bytes and retains 24,752 triangles.
+
+The [paired replay](jacket-separator-001.json) also extracts the same four names from the archived WEB 400 output. Those 8,455 triangles reproduce both angular witnesses and all four width decisions. All widths clear on the source. The export excludes 2.540 and 2.536 mm throughout the command domain and clears 2.535 and 2.530 mm at −27 µm.
+
+This check isolates the geometry needed to reproduce the decision after compression. Processing only the four source cables could change the optimizer's allocation of triangles. That experiment remains open.
