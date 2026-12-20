@@ -3215,3 +3215,20 @@ The [forearm calculation](embodiment-riser-bracket-structure-v1.json) replays th
 At 0.53125 s, including the direct load increased peak tool displacement from 0.96405 to 0.96585 µm. The remaining margin to the 1 µm limit was 34.15 nm. The largest bending stress magnitude occurred one sample later, with a signed value of −53.51 kPa. The effective support of 1,827,000 N·m/rad exceeded the calculated minimum by 118,169 N·m/rad, above the required margin of 36,500 N·m/rad.
 
 The displacement and stiffness checks passed while transfer tracking still failed. This one-way beam calculation excludes elastic feedback, axial strain, torsional twist, joint strength and between-sample extrema. Run `python -m projects.manipulator.embodiment_riser_bracket_structure`.
+
+### Bracket torque compensation
+
+The [paired replay](embodiment-riser-bracket-compensation-v1.json) changes only the torque calculation. At each of 384 updates, the compensated controller adds the known bracket mass matrix and bias at the predicted joint state. Both arms carry the same simulated bracket and 0.55 kg payload. The reference trajectory, gains, predictor and estimation algorithm stay fixed.
+
+| Measure | Original torque model | Bracket compensation |
+| --- | ---: | ---: |
+| Transfer RMS error, limit 8.420 mm | 8.538 mm | 8.237 mm |
+| First confirmed dwell | 2.25 s | Never |
+| Position error at 4 s | 0.0448 mm | 0.5405 mm |
+| Orientation error at 4 s | 0.613 mrad | 3.635 mrad |
+| Peak modeled tool displacement | 0.96585 µm | 0.96496 µm |
+| Failed criterion | Tracking | Dwell |
+
+Both runs completed without torque clipping and passed the sampled travel, displacement and support checks. Compensation restored transfer accuracy, but the tool failed to stay within the target conditions long enough to qualify. Neither configuration passed the complete task. The estimated payload changed from 0.55140 to 0.55156 kg. This comparison does not isolate the cause of the dwell failure.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_compensation`. This is one exploratory simulation with one-way beam response.

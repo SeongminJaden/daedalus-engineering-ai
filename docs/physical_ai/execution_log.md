@@ -17134,3 +17134,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Bracket loads](embodiment.md#bracket-loads) passed the sampled displacement and support checks on the failed rigid replay. Next add bracket compensation to the torque model alone, keeping the augmented plant, gains, predictor, estimator algorithm, payload and command fixed. Compare transfer RMS, dwell, clipping, travel and support response including direct bracket load. Retain both successes and failures.
 
 [Probe registration](pai-2-compression.md#probe-registration-clearance) found less than 2 nm of clearance at 101% slope. Next compare paths maximizing the worst planar registration margin under several slope limits, with the archived paths as controls. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Torque compensation and optimized probe routes — 2026-12-21 KST
+
+[Torque compensation](embodiment.md#bracket-torque-compensation) restored tracking but lost dwell. Next isolate the payload estimator by accounting for the known bracket during mass estimation while retaining compensated torque, the original predictor, gains and the augmented plant. Compare fitted mass, hold error and dwell with both archived cases. Keep the original structural and tracking checks.
+
+[Optimized paths](pai-2-compression.md#clearance-under-a-slope-limit) approximately doubled registration clearance at the same slope. Next test asymmetric opposing gates, using an independent feasibility check and preserving cases where the centered symmetric construction fails. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

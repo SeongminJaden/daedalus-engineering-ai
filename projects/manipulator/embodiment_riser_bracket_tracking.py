@@ -21,7 +21,7 @@ def metrics(case):
                 sampled_legacy_displacement_m=case["score"]["peak_displacement_m"], updates=run["updates"])
 
 
-def study(*, observe_structure=None):
+def study(*, observe_structure=None, torque_addition=None):
     sampled = adapter.prior.gravity.attachment.sampled
     fb = sampled.feedback
     fixture = fb.runner.fixture
@@ -41,7 +41,7 @@ def study(*, observe_structure=None):
         if tick != len(poses):
             raise ValueError("Discontinuous tracked pose history")
         poses.append(list(q))
-    live = fb.study(plant_addition=plant_only, observe_pose=capture, observe_structure=observe_structure,
+    live = fb.study(plant_addition=plant_only, torque_addition=torque_addition, observe_pose=capture, observe_structure=observe_structure,
                     observe_final_pose=lambda tick,q:final.append((tick,q)))
     last, = final
     capture(*last)
@@ -71,9 +71,10 @@ def study(*, observe_structure=None):
                 rigid_failures=[name for name,passed in checks.items() if not passed],
                 legacy_screen_failure_reasons=live["failure_reasons"],
                 augmented_structure_status="unassessed_missing_direct_bracket_wrench",
-                scope="Only plant RK4 accelerations include the rigid bracket. The predictor, controller, estimator, "
+                scope=("Plant and torque model include the bracket; predictor and estimator omit it." if torque_addition is not None else
+                      "Only plant RK4 accelerations include the rigid bracket. The predictor, controller, estimator, "
                       "initial state, payload and reference remain frozen. Sampled legacy displacement uses the "
-                      "changed trajectory but omits the bracket's direct load on the forearm.")
+                      "changed trajectory but omits the bracket's direct load on the forearm."))
 
 
 if __name__=="__main__":

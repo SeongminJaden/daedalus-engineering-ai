@@ -1,0 +1,168 @@
+{
+  "bracket_kg": 0.0016632,
+  "command_sha256": "b20c7e2e4d276dd38ae0cecbfa65fe64f7e1d13c8c84de36bfe095be1ebbf5d7",
+  "compensated": {
+    "failure_reasons": [
+      "dwell"
+    ],
+    "max_joint_wrench_residual_nm": 2.6020852139652106e-18,
+    "minimum_support_nm_rad": 1705859.262720507,
+    "peak_bending_pa": -53506.85310631996,
+    "peak_displacement_m": 9.64961046212186e-07,
+    "peak_displacement_tick": 102,
+    "pose_sha256": "0c0bb3c60cab1f39403cfd6115b1e2c98f875f59687f5666cd44bf23500f877f",
+    "rigid": {
+      "clip_count": 0,
+      "completed": true,
+      "criterion": {
+        "ever_qualified": false,
+        "first_confirmed_s": null,
+        "first_entry_s": 2.0,
+        "first_qualifying_interval_start_s": null,
+        "last_sample_finishes_dwell": false,
+        "longest_observed_residence_s": 0.0,
+        "observed_exits_after_confirmation_s": []
+      },
+      "dwell_pass": false,
+      "endpoint": {
+        "angle_rad": 0.0036352472436192366,
+        "position_base_m": [
+          -2.141079098277876e-05,
+          0.0005400176421334613,
+          6.317658996862763e-06
+        ],
+        "position_norm_m": 0.0005404788512061244,
+        "rotation_vector_base_rad": [
+          0.000624445809435043,
+          0.00012024056251662901,
+          0.0035791943451628826
+        ],
+        "speed_m_s": 2.1752340125231395e-06,
+        "tick": 192,
+        "time_s": 4.0
+      },
+      "fitted_mass_kg": 0.5515603121307195,
+      "minimum_requested_torque_margin_nm": 4.937682275359623,
+      "peak_requested_nm": [
+        0.030152592395174604,
+        5.062317724640377,
+        2.6541860437572313,
+        0.26983689262232186,
+        1.4011441647804634,
+        0.03015373823219802
+      ],
+      "sampled_legacy_displacement_m": 9.631610978664278e-07,
+      "status": "completed",
+      "tracking_margin_m": 0.00018251905461726808,
+      "transfer_rms_m": 0.008237480945382732,
+      "travel": {
+        "joint": "j3_elbow",
+        "rad": 1.0013852464348738,
+        "time_s": 0.11458333333333333
+      },
+      "updates": 384
+    },
+    "rigid_checks": {
+      "actuator": true,
+      "completed": true,
+      "dwell": false,
+      "tracking": true,
+      "travel": true
+    },
+    "status": "fail",
+    "support_headroom_nm_rad": 121140.7372794929
+  },
+  "condition": {
+    "assignment": "torque_only",
+    "physical_wall_mm": 5.94,
+    "predictor_and_estimator_wall_mm": 5.92,
+    "torque_wall_mm": 5.94,
+    "velocity_phase": 0.5
+  },
+  "limits": {
+    "displacement_limit_m": 1e-06,
+    "loss_fraction": 0.1,
+    "mass_cap_kg": 0.79,
+    "nominal_nm_rad": 2030000,
+    "required_margin_nm_rad": 36500,
+    "tracking_cap_m": 0.00842
+  },
+  "parent_sha256": "13a7281a81c02adce39473ea9f2e2fa804542072ad4e31ebd428f83d9026b156",
+  "physical_payload_kg": 0.55,
+  "plant_bracket_calls": 3072,
+  "schema": "daedalus.riser_bracket_compensation.v1",
+  "scope": "Known nominal rigid bracket enters the command mass matrix and bias at the predicted state. Both cases use the same augmented plant, raw reference, gains, predictor, estimator algorithm and payload. Fits and observations may change. Exploratory single registered condition. Direct bracket wrench included in sampled one-way beam response.",
+  "structural_samples": 768,
+  "torque_model_updates": 384,
+  "uncompensated": {
+    "failure_reasons": [
+      "tracking"
+    ],
+    "max_joint_wrench_residual_nm": 2.6020852139652106e-18,
+    "minimum_support_nm_rad": 1708831.3316749318,
+    "peak_bending_pa": -53510.288541652175,
+    "peak_displacement_m": 9.658494001080454e-07,
+    "peak_displacement_tick": 102,
+    "pose_sha256": "22b9063b5d5de2f004e45b4f24bd8cc787a1418e9d29621741b924320ee0689e",
+    "rigid": {
+      "clip_count": 0,
+      "completed": true,
+      "criterion": {
+        "ever_qualified": true,
+        "first_confirmed_s": 2.25,
+        "first_entry_s": 2.0,
+        "first_qualifying_interval_start_s": 2.0,
+        "last_sample_finishes_dwell": true,
+        "longest_observed_residence_s": 2.0,
+        "observed_exits_after_confirmation_s": []
+      },
+      "dwell_pass": true,
+      "endpoint": {
+        "angle_rad": 0.0006126713200163532,
+        "position_base_m": [
+          -2.7607966954779073e-05,
+          -3.5283656704049315e-05,
+          4.0301605433445964e-07
+        ],
+        "position_norm_m": 4.4802887091407725e-05,
+        "rotation_vector_base_rad": [
+          0.0002538171782834561,
+          -5.686958436464728e-05,
+          0.0005547150951191045
+        ],
+        "speed_m_s": 1.9349380331051952e-06,
+        "tick": 192,
+        "time_s": 4.0
+      },
+      "fitted_mass_kg": 0.5514015966204854,
+      "minimum_requested_torque_margin_nm": 4.937721507697308,
+      "peak_requested_nm": [
+        0.030169407249256746,
+        5.062278492302692,
+        2.654543265970898,
+        0.26967234940129436,
+        1.4014746930978197,
+        0.030996206989169123
+      ],
+      "sampled_legacy_displacement_m": 9.64047560385087e-07,
+      "status": "completed",
+      "tracking_margin_m": -0.00011776318443534536,
+      "transfer_rms_m": 0.008537763184435346,
+      "travel": {
+        "joint": "j3_elbow",
+        "rad": 1.0013592711461907,
+        "time_s": 0.11458333333333333
+      },
+      "updates": 384
+    },
+    "rigid_checks": {
+      "actuator": true,
+      "completed": true,
+      "dwell": true,
+      "tracking": false,
+      "travel": true
+    },
+    "status": "fail",
+    "support_headroom_nm_rad": 118168.6683250682
+  }
+}

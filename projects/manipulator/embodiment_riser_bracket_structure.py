@@ -37,7 +37,7 @@ def tip_wrench(arm, q, v, a, bracket):
     return ax.T@force, ax.T@moment, ax.T@(tool[:3,3]-tip), tau
 
 
-def study():
+def evaluate(*, torque_addition=None):
     fb = tracking.adapter.prior.gravity.attachment.sampled.feedback
     fixture = fb.runner.fixture
     src = fixture.load(PARENT,PARENT_SHA)
@@ -79,23 +79,27 @@ def study():
                 peaks[name] = dict(**result, bracket_tip_force_local_n=force.tolist(),bracket_tip_moment_local_nm=tip_m.tolist(),
                                    legacy_displacement_same_tick_m=float(np.linalg.norm(static+coef/support)),
                                    direct_tool_displacement_local_m=(d+c/support).tolist())
-    replay = tracking.study(observe_structure=observe)
-    if replay != src or count != src["pose_count"]-1 or not residual < 1e-11:
+    replay = tracking.study(observe_structure=observe, torque_addition=torque_addition)
+    if (torque_addition is None and replay != src) or count != replay["pose_count"]-1 or not residual < 1e-11:
         raise ValueError("Tracked replay, sample roster or bracket inverse-dynamics projection differs")
     feasible = impossible==0 and lo<=hi
     minimum = beam.value(lo) if feasible else None
     upper = beam.value(hi) if feasible and hi!=beam.MAX else None
     headroom = support-minimum if feasible else None
     passes = feasible and headroom>=src["limits"]["required_margin_nm_rad"] and (upper is None or support<=upper)
-    return dict(schema="daedalus.riser_bracket_structure.v1",parent_sha256=PARENT_SHA,
-                pose_sha256=src["pose_sha256"],structural_samples=count, max_joint_wrench_residual_nm=residual,
+    return replay, dict(schema="daedalus.riser_bracket_structure.v1",parent_sha256=PARENT_SHA,
+                pose_sha256=replay["pose_sha256"],structural_samples=count, max_joint_wrench_residual_nm=residual,
                 support_nm_rad=support, displacement_limit_m=cap, required_stiffness_margin_nm_rad=src["limits"]["required_margin_nm_rad"],
                 minimum_support_nm_rad=minimum, maximum_support_nm_rad=upper, support_headroom_nm_rad=headroom,
                 no_finite_support_samples=impossible, support_margin_pass=passes, peaks=peaks,
-                legacy_peak_m=src["augmented"]["sampled_legacy_displacement_m"], displacement_pass=peaks["displacement_m"]["displacement_m"]<=cap,
-                rigid_failures=src["rigid_failures"],transfer_rms_m=src["augmented"]["transfer_rms_m"],
+                legacy_peak_m=replay["augmented"]["sampled_legacy_displacement_m"], displacement_pass=peaks["displacement_m"]["displacement_m"]<=cap,
+                rigid_failures=replay["rigid_failures"],transfer_rms_m=replay["augmented"]["transfer_rms_m"],
                 scope="One-way sampled bending, shear and rotational support response including the direct bracket "
                       "force and moment. No flex feedback, torsional twist, axial strain, mount strength or intersample bound.")
+
+
+def study():
+    return evaluate()[1]
 
 
 if __name__=="__main__":

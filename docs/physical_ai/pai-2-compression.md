@@ -13954,3 +13954,19 @@ The [clearance study](workcell-deep-jaw-clearance-v1.json) holds each 101% slope
 The 1 and 2 µm apertures gave minimum distances of approximately 0.75 and 1.50 nm respectively. Both closest points were just inside the diagonal segment near the first patch. A Euclidean translation bound at 99% of the unrounded distance preserves positive clearance in every direction. At equality a translation toward the closest point reaches contact. The archive gives the corresponding offset vectors.
 
 Run `python -m scripts.deep_jaw_clearance`. These are numerical margins for synthetic geometry. They provide no evidence of nanometre positioning accuracy or physical assembly feasibility.
+
+### Clearance under a slope limit
+
+The [path comparison](workcell-deep-jaw-optimal-v1.json) maximizes the minimum planar translation to contact for the two symmetric half-width gates. The rectangular probe is 0.4 mm long and spans 30% of the aperture. A straight diagonal connects two constant-X sections centered in the free lanes.
+
+| Slope relative to the threshold | Clearance in a 1 µm aperture | Clearance in a 2 µm aperture |
+| --- | ---: | ---: |
+| 100% | Blocked | Blocked |
+| 101% | 1.50 nm | 3.00 nm |
+| 110% | 15.00 nm | 30.00 nm |
+| 150% | 75.00 nm | 150.00 nm |
+| 200% | 100.00 nm | 200.00 nm |
+
+Let G be the free axial advance, p the probe width and s the slope bound in consistent units. At distance r from the facing corners, the path must cover at least p + 2√(r² − t²) laterally over G − 2t of advance, where t is the axial offset toward the midpoint. Choosing t = rs/√(1 + s²) gives the bound r ≤ (sG − p)/(2√(1 + s²)). The centered lane also limits r to half the lane width remaining after subtracting p. For these fixtures the constructed paths attain the smaller bound within numerical tolerance. A separate segment-to-rectangle calculation checks every path.
+
+At 101% the optimized clearances are approximately twice the original witness margins. At 200% the walls govern. Values are rounded and apply to fixed orientation and synthetic geometry. Run `python -m scripts.deep_jaw_optimal`.

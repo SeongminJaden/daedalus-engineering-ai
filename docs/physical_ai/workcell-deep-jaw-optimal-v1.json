@@ -1,0 +1,446 @@
+{
+  "parent_sha256": "985c30a4e608b401c30e91afca57ec553c9856b58ded84d2940f50d4f6020e5a",
+  "results": [
+    {
+      "archived_gap_at_101_percent_nm": 0.7499991458995164,
+      "cases": [
+        {
+          "path_zx_m": null,
+          "ratio": 1.0,
+          "status": "blocked"
+        },
+        {
+          "limiter": "slope",
+          "path_zx_m": [
+            [
+              -0.003,
+              5.999999984851456e-07
+            ],
+            [
+              -0.0001650165251637548,
+              5.999999984851456e-07
+            ],
+            [
+              0.0001650165251637548,
+              9.999999974752428e-08
+            ],
+            [
+              0.003,
+              9.999999974752428e-08
+            ]
+          ],
+          "ratio": 1.01,
+          "slope_um_per_mm": 1.5149997802991078,
+          "status": "clear",
+          "upper_nm": 1.4999982747975598,
+          "verified": {
+            "contact_offset_zx_nm": [
+              -0.002272494448826503,
+              -1.4999965533842146
+            ],
+            "fraction": 0.19700000688565728,
+            "minimum_gap_nm": 1.4999982747975222,
+            "obstacle": "patch-0",
+            "segment": 1,
+            "trials": [
+              {
+                "contact_possible": false,
+                "positive_clearance": true,
+                "ratio": 0.99
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.0
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.01
+              }
+            ]
+          }
+        },
+        {
+          "limiter": "slope",
+          "path_zx_m": [
+            [
+              -0.003,
+              5.999999984851456e-07
+            ],
+            [
+              -0.00015151517310490212,
+              5.999999984851456e-07
+            ],
+            [
+              0.00015151517310490212,
+              9.999999974752428e-08
+            ],
+            [
+              0.003,
+              9.999999974752428e-08
+            ]
+          ],
+          "ratio": 1.1,
+          "slope_um_per_mm": 1.6499997607218007,
+          "status": "clear",
+          "upper_nm": 14.999979543426308,
+          "verified": {
+            "contact_offset_zx_nm": [
+              -0.02474992896667713,
+              -14.999959124751724
+            ],
+            "fraction": 0.170000081674754,
+            "minimum_gap_nm": 14.999979543426264,
+            "obstacle": "patch-0",
+            "segment": 1,
+            "trials": [
+              {
+                "contact_possible": false,
+                "positive_clearance": true,
+                "ratio": 0.99
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.0
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.01
+              }
+            ]
+          }
+        },
+        {
+          "limiter": "slope",
+          "path_zx_m": [
+            [
+              -0.003,
+              5.999999984851456e-07
+            ],
+            [
+              -0.00011111112694359488,
+              5.999999984851456e-07
+            ],
+            [
+              0.00011111112694359488,
+              9.999999974752428e-08
+            ],
+            [
+              0.003,
+              9.999999974752428e-08
+            ]
+          ],
+          "ratio": 1.5,
+          "slope_um_per_mm": 2.2499996737115464,
+          "status": "clear",
+          "upper_nm": 74.99980996766955,
+          "verified": {
+            "contact_offset_zx_nm": [
+              -0.16874912081013682,
+              -74.9996201251764
+            ],
+            "fraction": 0.050000759370935476,
+            "minimum_gap_nm": 74.99980996766952,
+            "obstacle": "patch-0",
+            "segment": 1,
+            "trials": [
+              {
+                "contact_possible": false,
+                "positive_clearance": true,
+                "ratio": 0.99
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.0
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.01
+              }
+            ]
+          }
+        },
+        {
+          "limiter": "wall",
+          "path_zx_m": [
+            [
+              -0.003,
+              5.999999984851456e-07
+            ],
+            [
+              -8.333334520769617e-05,
+              5.999999984851456e-07
+            ],
+            [
+              8.333334520769617e-05,
+              9.999999974752428e-08
+            ],
+            [
+              0.003,
+              9.999999974752428e-08
+            ]
+          ],
+          "ratio": 2.0,
+          "slope_um_per_mm": 2.9999995649487285,
+          "status": "clear",
+          "upper_nm": 99.99999974752427,
+          "verified": {
+            "contact_offset_zx_nm": [
+              0.0,
+              -99.99999974752426
+            ],
+            "fraction": 0.7200000114887953,
+            "minimum_gap_nm": 99.99999974752426,
+            "obstacle": "patch-0",
+            "segment": 0,
+            "trials": [
+              {
+                "contact_possible": false,
+                "positive_clearance": true,
+                "ratio": 0.99
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.0
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.01
+              }
+            ]
+          }
+        }
+      ],
+      "mesh_sha256": "f4089d7c758eb53c217f986be203d132bdfe3104be84c480a7e639cf5ca5b648",
+      "width_um": 1
+    },
+    {
+      "archived_gap_at_101_percent_nm": 1.4999931785925413,
+      "cases": [
+        {
+          "path_zx_m": null,
+          "ratio": 1.0,
+          "status": "blocked"
+        },
+        {
+          "limiter": "slope",
+          "path_zx_m": [
+            [
+              -0.003,
+              1.1999999969702912e-06
+            ],
+            [
+              -0.0001650165251637548,
+              1.1999999969702912e-06
+            ],
+            [
+              0.0001650165251637548,
+              1.9999999949504855e-07
+            ],
+            [
+              0.003,
+              1.9999999949504855e-07
+            ]
+          ],
+          "ratio": 1.01,
+          "slope_um_per_mm": 3.0299995605982155,
+          "status": "clear",
+          "upper_nm": 2.99998622117454,
+          "verified": {
+            "contact_offset_zx_nm": [
+              -0.009089915205265944,
+              -2.9999724499865326
+            ],
+            "fraction": 0.19700002754243923,
+            "minimum_gap_nm": 2.999986221174464,
+            "obstacle": "patch-0",
+            "segment": 1,
+            "trials": [
+              {
+                "contact_possible": false,
+                "positive_clearance": true,
+                "ratio": 0.99
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.0
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.01
+              }
+            ]
+          }
+        },
+        {
+          "limiter": "slope",
+          "path_zx_m": [
+            [
+              -0.003,
+              1.1999999969702912e-06
+            ],
+            [
+              -0.00015151517310490212,
+              1.1999999969702912e-06
+            ],
+            [
+              0.00015151517310490212,
+              1.9999999949504855e-07
+            ],
+            [
+              0.003,
+              1.9999999949504855e-07
+            ]
+          ],
+          "ratio": 1.1,
+          "slope_um_per_mm": 3.2999995214436013,
+          "status": "clear",
+          "upper_nm": 29.999836575639222,
+          "verified": {
+            "contact_offset_zx_nm": [
+              -0.09899890729556904,
+              -29.999673227910495
+            ],
+            "fraction": 0.17000032669634757,
+            "minimum_gap_nm": 29.999836575639137,
+            "obstacle": "patch-0",
+            "segment": 1,
+            "trials": [
+              {
+                "contact_possible": false,
+                "positive_clearance": true,
+                "ratio": 0.99
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.0
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.01
+              }
+            ]
+          }
+        },
+        {
+          "limiter": "slope",
+          "path_zx_m": [
+            [
+              -0.003,
+              1.1999999969702912e-06
+            ],
+            [
+              -0.00011111112694359488,
+              1.1999999969702912e-06
+            ],
+            [
+              0.00011111112694359488,
+              1.9999999949504855e-07
+            ],
+            [
+              0.003,
+              1.9999999949504855e-07
+            ]
+          ],
+          "ratio": 1.5,
+          "slope_um_per_mm": 4.499999347423093,
+          "status": "clear",
+          "upper_nm": 149.99848089479636,
+          "verified": {
+            "contact_offset_zx_nm": [
+              -0.6749862319420201,
+              -149.99696218368308
+            ],
+            "fraction": 0.05000303743761096,
+            "minimum_gap_nm": 149.99848089479627,
+            "obstacle": "patch-0",
+            "segment": 1,
+            "trials": [
+              {
+                "contact_possible": false,
+                "positive_clearance": true,
+                "ratio": 0.99
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.0
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.01
+              }
+            ]
+          }
+        },
+        {
+          "limiter": "wall",
+          "path_zx_m": [
+            [
+              -0.003,
+              1.1999999969702912e-06
+            ],
+            [
+              -8.333334520769617e-05,
+              1.1999999969702912e-06
+            ],
+            [
+              8.333334520769617e-05,
+              1.9999999949504855e-07
+            ],
+            [
+              0.003,
+              1.9999999949504855e-07
+            ]
+          ],
+          "ratio": 2.0,
+          "slope_um_per_mm": 5.999999129897457,
+          "status": "clear",
+          "upper_nm": 199.99999949504854,
+          "verified": {
+            "contact_offset_zx_nm": [
+              0.0,
+              -199.9999994950485
+            ],
+            "fraction": 0.7200000114887953,
+            "minimum_gap_nm": 199.9999994950485,
+            "obstacle": "patch-0",
+            "segment": 0,
+            "trials": [
+              {
+                "contact_possible": false,
+                "positive_clearance": true,
+                "ratio": 0.99
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.0
+              },
+              {
+                "contact_possible": true,
+                "positive_clearance": false,
+                "ratio": 1.01
+              }
+            ]
+          }
+        }
+      ],
+      "mesh_sha256": "b5ee66bca1e83d3876f7920f43f3156d872daba8d9fb13e89eab17a8ad652e94",
+      "width_um": 2
+    }
+  ],
+  "schema": "daedalus.deep_jaw_optimal.v1"
+}

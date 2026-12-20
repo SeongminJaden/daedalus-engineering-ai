@@ -204,3 +204,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Plant-only bracket tracking](embodiment.md#bracket-tracking) failed transfer accuracy despite surviving torque and travel checks. Preserve the fixed-controller case when testing model compensation and include the direct bracket load before scoring deflection.
 
 [Direct bracket loads](embodiment.md#bracket-loads) leave 34.15 nm of sampled displacement margin on the failed tracking case. Repeat this check on any compensated trajectory because the critical load depends on motion.
+
+[Torque compensation](embodiment.md#bracket-torque-compensation) improved transfer RMS by 0.300 mm but lost dwell. Keep transfer and hold outcomes separate when comparing model assignments.

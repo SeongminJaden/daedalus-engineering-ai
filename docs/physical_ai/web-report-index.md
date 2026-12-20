@@ -154,3 +154,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Lateral slope limits](pai-2-compression.md#lateral-slope-limits) include verified paths and blocked cases for the two synthetic opposing gates.
 
 [Probe registration clearance](pai-2-compression.md#probe-registration-clearance) measures the first-contact translation for two fixed synthetic paths. Both margins are below 2 nm.
+
+[Slope-constrained paths](pai-2-compression.md#clearance-under-a-slope-limit) approximately double the local registration margin at 101% of the limiting slope on both synthetic openings.

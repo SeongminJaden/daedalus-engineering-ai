@@ -105,6 +105,7 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
     if prefix_updates is not None and not (type(prefix_updates) is int and 0<prefix_updates<steps):
         raise ValueError("Invalid prefix length")
     violation=None
+    torque_addition = command_input.get("torque_addition") if command_input is not None else None
     plant_addition = command_input.get("plant_addition") if command_input is not None else None
     for i in range(steps if prefix_updates is None else prefix_updates):
         if i==INTERVALS+1:
@@ -131,6 +132,9 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
         sq,sv=sensed if last is None else ref.predict(*sensed,last,dt,nominal)
         sensed=q.copy(),v.copy()
         m,b=terms(torque_model,sq,sv,nominal_mass,com)
+        if torque_addition is not None:
+            extra_m, extra_b = torque_addition(torque_model,sq,sv)
+            m,b = m+extra_m,b+extra_b
         request=m@(ga+ctrl["gain_kp"]*(goal-sq)+ctrl["gain_kd"]*(gv-sv))+b
         last=np.clip(request,-limits,limits)
         peak=np.maximum(peak,np.abs(request))
