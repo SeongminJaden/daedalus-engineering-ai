@@ -164,3 +164,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Extending the transfer](embodiment.md#riser-transfer-duration) improved tracking by 18.1% at the cost of one extra second. The simulated displacement still exceeded the limit by 264 nm. Separate gravitational and motion-dependent loads before changing the schedule again.
 
 [Gravity at the peak pose](embodiment.md#gravity-at-the-displacement-peak) exceeds the displacement budget with zero acceleration and velocity. Check the static load at both required endpoints before searching alternative intermediate paths.
+
+[Static endpoint feasibility](embodiment.md#static-endpoint-feasibility) rules out retiming alone for the evaluated branch. Screen alternative joint postures against the original full-pose targets before searching for connecting motions.

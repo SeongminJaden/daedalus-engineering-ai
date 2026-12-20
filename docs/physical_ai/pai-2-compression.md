@@ -13734,3 +13734,11 @@ The [geometry screen](workcell-seam-precision-screen-v1.json) computes the perpe
 We flagged a possible alarm when the bound reached 25% coverage. Among 120 depth-valid local comparisons, the screen flagged the two observed false alarms and no other cases. We excluded 24 invalid depth comparisons from scoring. These observations reuse the same synthetic controls that motivated the screen. The bound concerns subdivision of the observed edge only. It cannot certify that a separate positive feature remains detectable.
 
 Run `python -m scripts.seam_precision_screen` to compare the geometric flags against archived camera decisions.
+
+### Quarter-point validation
+
+The [split-location study](workcell-seam-quarter-splits-v1.json) moves the subdivision to 25% and 75% of the seam edge. The midpoint screening rule and camera poses remain fixed. Each split yielded eight invalid depth comparisons, 38 clear views and two extra warnings. None of the 80 depth-valid views produced a false seam alarm, so this set cannot estimate sensitivity to actual alarms.
+
+The four warnings had nearly identical projected deviations of 1.623 µm. Maximum coverage change reached 15.63% for the first split and 1.95% for the second. The infinite strip bound omits the position of the displaced vertex relative to the camera footprint. Use the warning to request a closer measurement.
+
+Run `python -m scripts.seam_quarter_splits /path/to/new-dir` with the exported controls.

@@ -1,0 +1,289 @@
+{
+  "cases": [
+    {
+      "endpoint": "start",
+      "fk_error_to_intended": {
+        "orientation_rad": 5.851428305565612e-14,
+        "position_m": 4.2310140182170745e-14
+      },
+      "fk_error_to_task": {
+        "orientation_rad": 5.851428305565612e-14,
+        "position_m": 4.2310140182170745e-14
+      },
+      "fk_position_m": [
+        0.36000000000000576,
+        0.11500000000002858,
+        0.004999999999969335
+      ],
+      "gravity": {
+        "beam_displacement_m": [
+          -2.0167512829696152e-07,
+          -5.326669014408318e-07,
+          -4.951795856469508e-08
+        ],
+        "minimum_effective_nm_rad": 2684530.659991131,
+        "norm_m": 1.201135774128724e-06,
+        "passes_at_specified_support": false,
+        "support_displacement_m": [
+          -1.9290166718781317e-07,
+          -5.988591975175436e-07,
+          -3.2243815711649724e-08
+        ],
+        "tool_displacement_m": [
+          -3.945767954847747e-07,
+          -1.1315260989583755e-06,
+          -8.17617742763448e-08
+        ],
+        "total_root_force_n": [
+          -11.830162850719297,
+          -12.596720174324734,
+          3.645935353000777e-17
+        ],
+        "total_root_moment_nm": [
+          -0.18374671329070483,
+          0.17256504164823155,
+          -3.2050227332028753
+        ]
+      },
+      "intended_position_m": [
+        0.36,
+        0.115,
+        0.005
+      ],
+      "posture": "task_target_ik",
+      "q_rad": [
+        -0.0950576794974329,
+        -1.3842299642817795,
+        2.1382567147480054,
+        0.2630788626599015,
+        -0.7715139036826538,
+        -0.3652507986758853
+      ],
+      "task_position_m": [
+        0.36,
+        0.115,
+        0.005
+      ]
+    },
+    {
+      "endpoint": "start",
+      "fk_error_to_intended": {
+        "orientation_rad": 5.731693353250202e-14,
+        "position_m": 4.1780712751234415e-14
+      },
+      "fk_error_to_task": {
+        "orientation_rad": 5.731693353250202e-14,
+        "position_m": 2.2940503459556755e-06
+      },
+      "fk_position_m": [
+        0.35999916101316065,
+        0.11500212771754525,
+        0.005000177724845862
+      ],
+      "gravity": {
+        "beam_displacement_m": [
+          -2.0167661632984998e-07,
+          -5.326613925046246e-07,
+          -4.951865662290237e-08
+        ],
+        "minimum_effective_nm_rad": 2684477.883766576,
+        "norm_m": 1.2011255345026439e-06,
+        "passes_at_specified_support": false,
+        "support_displacement_m": [
+          -1.9290278452026609e-07,
+          -5.988528426683362e-07,
+          -3.224430357286501e-08
+        ],
+        "tool_displacement_m": [
+          -3.9457940085011607e-07,
+          -1.131514235172961e-06,
+          -8.176296019576738e-08
+        ],
+        "total_root_force_n": [
+          -11.830311104017603,
+          -12.596580941149712,
+          4.3766239258323115e-17
+        ],
+        "total_root_moment_nm": [
+          -0.1837458610761722,
+          0.17256831125544386,
+          -3.205000955169162
+        ]
+      },
+      "intended_position_m": [
+        0.35999916101315765,
+        0.11500212771751708,
+        0.00500017772487657
+      ],
+      "posture": "compensated_command_ik",
+      "q_rad": [
+        -0.09505895896251335,
+        -1.384224680607481,
+        2.138263200337102,
+        0.2630775176683376,
+        -0.7715255105517759,
+        -0.36524770055669786
+      ],
+      "task_position_m": [
+        0.36,
+        0.115,
+        0.005
+      ]
+    },
+    {
+      "endpoint": "finish",
+      "fk_error_to_intended": {
+        "orientation_rad": 2.15965344850744e-15,
+        "position_m": 3.0941242962354488e-15
+      },
+      "fk_error_to_task": {
+        "orientation_rad": 2.15965344850744e-15,
+        "position_m": 3.0941242962354488e-15
+      },
+      "fk_position_m": [
+        0.38499999999999945,
+        0.1300000000000011,
+        0.04499999999999715
+      ],
+      "gravity": {
+        "beam_displacement_m": [
+          -9.86287243274111e-08,
+          -5.764078569799077e-07,
+          -9.64240455208964e-08
+        ],
+        "minimum_effective_nm_rad": 2982417.0087075555,
+        "norm_m": 1.2578506617619376e-06,
+        "passes_at_specified_support": false,
+        "support_displacement_m": [
+          -8.723809483360868e-08,
+          -6.575359789876577e-07,
+          -6.176704938510528e-08
+        ],
+        "tool_displacement_m": [
+          -1.8586681916101978e-07,
+          -1.2339438359675654e-06,
+          -1.581910949060017e-07
+        ],
+        "total_root_force_n": [
+          -9.499133677518408,
+          -14.435947201393269,
+          2.1115513154088137e-16
+        ],
+        "total_root_moment_nm": [
+          -0.47173267749811726,
+          0.3104092652247862,
+          -3.3044359756261557
+        ]
+      },
+      "intended_position_m": [
+        0.385,
+        0.13,
+        0.045
+      ],
+      "posture": "task_target_ik",
+      "q_rad": [
+        -0.3048667595829502,
+        -1.2856823832834032,
+        1.867674519047611,
+        1.05266965515781,
+        -0.5460760998691484,
+        -0.8080693608511913
+      ],
+      "task_position_m": [
+        0.385,
+        0.13,
+        0.045
+      ]
+    },
+    {
+      "endpoint": "finish",
+      "fk_error_to_intended": {
+        "orientation_rad": 1.9217579694495067e-15,
+        "position_m": 3.2802772363841592e-15
+      },
+      "fk_error_to_task": {
+        "orientation_rad": 1.9217579694495067e-15,
+        "position_m": 2.3649480434290475e-06
+      },
+      "fk_position_m": [
+        0.38499901075316445,
+        0.13000213749466127,
+        0.045000213275688955
+      ],
+      "gravity": {
+        "beam_displacement_m": [
+          -9.863146529262417e-08,
+          -5.764041935875515e-07,
+          -9.642579649908523e-08
+        ],
+        "minimum_effective_nm_rad": 2982378.766082212,
+        "norm_m": 1.2578439243666066e-06,
+        "passes_at_specified_support": false,
+        "support_displacement_m": [
+          -8.724051033127587e-08,
+          -6.575316263730546e-07,
+          -6.176819504863604e-08
+        ],
+        "tool_displacement_m": [
+          -1.8587197562390004e-07,
+          -1.233935819960606e-06,
+          -1.5819399154772127e-07
+        ],
+        "total_root_force_n": [
+          -9.499287245762574,
+          -14.43584614933503,
+          -2.42564996574325e-16
+        ],
+        "total_root_moment_nm": [
+          -0.47173123250973387,
+          0.3104155055444389,
+          -3.304419241186099
+        ]
+      },
+      "intended_position_m": [
+        0.3849990107531657,
+        0.13000213749466016,
+        0.045000213275691765
+      ],
+      "posture": "compensated_command_ik",
+      "q_rad": [
+        -0.30486881828447465,
+        -1.2856799987495078,
+        1.8676827724565894,
+        1.0526569813137454,
+        -0.5460828624488688,
+        -0.8080532058903186
+      ],
+      "task_position_m": [
+        0.385,
+        0.13,
+        0.045
+      ]
+    }
+  ],
+  "effective_support_nm_rad": 1827000.0,
+  "limit_m": 1e-06,
+  "payload_com_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "physical_payload_kg": 0.55,
+  "schema": "daedalus.riser_endpoint_gravity.v1",
+  "scope": "Four stationary postures from two prescribed full poses on a reused task. The command correction uses its original nominal payload and reference section. All gravity screens use the actual plant section and payload. Other IK branches are unassessed.",
+  "section_mm": [
+    80,
+    100,
+    5.94
+  ],
+  "source_sha256": {
+    "embodiment-fixture-beam-convergence-v1.json": "141ec8608eaf35fc4bd12cfbfdb824a2e7c2affdecc9b0afc052698da0617af8",
+    "embodiment-riser-peak-gravity-v1.json": "58e3e298d8e95ffdffa66f6ba32b8e0bf00669123d05fe82e1ef079546f15ce8",
+    "embodiment-riser-time-scale-v1.json": "17b5a501c41cd9cba22b59d7639db0596b65cc52a2bda00e141fb22c410090c9",
+    "embodiment-transfer-commands-v1.json": "42ff5106cb7c2f56aa5791c4ca7b80ea6285ab0fb7c6bbb23726e4f8f53779fc",
+    "embodiment-transfer-qualification-v1.json": "79474be44696684db7603d72aada66af593f9c1a069444c869360b92f0976c23"
+  },
+  "task_id": "inspection_riser-01",
+  "task_sha256": "7910f031323262442935f8a248ebb99cff7cf89e27a9ef65ed4fcc0c6411f11e",
+  "use": "exploratory_reuse"
+}

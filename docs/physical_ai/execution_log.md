@@ -17014,3 +17014,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Stationary comparison](embodiment.md#gravity-at-the-displacement-peak) reproduced the archived motion and found a static violation at the same pose. Next check the prescribed start and finish postures under static gravity at the same payload, geometry and support. Verify forward kinematics and distinguish command knots from true task targets. If fixed endpoints already violate the limit, prioritize structural or posture alternatives. Keep this analysis exploratory.
 
 [Projected edge screening](pai-2-compression.md#projected-edge-precision-screen) flagged both subdivision alarms among 120 depth-valid comparisons. Next test the rule on new edge split fractions without tuning it to the outcomes. Separate extra flags from missed alarms. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Static endpoints and quarter-point validation — 2026-12-21 KST
+
+[Static endpoint checks](embodiment.md#static-endpoint-feasibility) found gravity violations at both ends of the current riser branch. Next enumerate alternative endpoint solutions with bounded deterministic multistart IK under the same physical geometry and payload. Preserve failures, verify full-pose residuals and joint limits, deduplicate equivalent solutions and screen gravity. Check path continuity separately before claiming a feasible motion.
+
+[Quarter-point validation](pai-2-compression.md#quarter-point-validation) recorded four extra flags and no observed alarms. Next limit the projected triangle bound to the camera footprint and compare against both midpoint and quarter-point controls without altering the alarm threshold. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

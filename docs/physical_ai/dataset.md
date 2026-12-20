@@ -1192,3 +1192,5 @@ The [riser sizing analysis](embodiment.md#exploratory-riser-support-redesign) ma
 [Time scaling](embodiment.md#riser-transfer-duration) adds one exploratory trajectory to the existing riser lineage. Distinguish it by transfer duration, source command digest and rate scaling. Keep the original trial as a paired reference.
 
 The [peak gravity comparison](embodiment.md#gravity-at-the-displacement-peak) pairs a simulated moving sample and a stationary calculation under the same task and payload. Count the latter as a derived observation attached to sample 437.
+
+The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task pose and intended command pose separately. Four static calculations share one riser task and add no independent episodes.

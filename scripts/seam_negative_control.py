@@ -14,18 +14,20 @@ from scripts.seam_control_gate import SOURCE, classify
 GATE = "a0787cd58d695512a75ec8e10d618d603dde386318c992bd68b7032134b18682"
 
 
-def subdivide(mesh, edge=0):
+def subdivide(mesh, edge=0, fraction=.5):
+    if not 0 < fraction < 1:
+        raise ValueError("Expected an interior split")
     if edge not in (0, 1, 2):
         raise ValueError("Unknown triangle edge")
     a, b, c = np.roll(mesh.faces[0], -edge)
-    middle = (mesh.vertices[a]+mesh.vertices[b]) / 2
+    middle = (1-fraction)*mesh.vertices[a] + fraction*mesh.vertices[b]
     n = len(mesh.vertices)
     vertices = np.vstack((mesh.vertices, middle))
     faces = np.vstack((mesh.faces[1:], [a,n,c], [n,b,c]))
     return trimesh.Trimesh(vertices, faces, process=False)
 
 
-def study(directory, *, edge=0, observe=None):
+def study(directory, *, edge=0, observe=None, fraction=.5, preflight=None):
     gate = json.loads(checked(ROOT / "workcell-seam-control-gate-v1.json", GATE))
     prior = json.loads(checked(ROOT / "workcell-seam-camera-relative-v1.json", SOURCE))
     nodes = json.loads(checked(ROOT / "workcell-seam-node-transfer-v1.json", NODE))
@@ -47,7 +49,7 @@ def study(directory, *, edge=0, observe=None):
             origin = rotation @ local + translation
             baseline = {}
             for split in (False, True):
-                mesh = subdivide(meshes[zero], edge) if split else meshes[zero]
+                mesh = subdivide(meshes[zero], edge, fraction) if split else meshes[zero]
                 blob = encode(mesh, matrix)
                 digest = sha256(blob).hexdigest()
                 matches_source = digest == node["files"][zero]["sha256"]
@@ -59,8 +61,10 @@ def study(directory, *, edge=0, observe=None):
                 world, _ = decode(blob, rounded, matrix)
                 for mode, delta in offsets(world, origin).items():
                     restored = trimesh.Trimesh(delta @ rotation + local, mesh.faces, process=False)
-                    coverage, image = assess(restored, spec, view, centers[key])
                     a, b = meshes[zero].faces[0][:2]
+                    if split and preflight is not None:
+                        preflight(restored.vertices[[a,b,-1]][:,[0,2]], spec)
+                    coverage, image = assess(restored, spec, view, centers[key])
                     midpoint = (restored.vertices[a]+restored.vertices[b])/2
                     if not split:
                         baseline[mode] = coverage, image, midpoint

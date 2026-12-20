@@ -2975,3 +2975,16 @@ The [stationary comparison](embodiment-riser-peak-gravity-v1.json) reproduces th
 Estimated tool displacement was 1.263893 µm in motion and 1.263822 µm at rest. The displacement magnitudes differ by 0.071 nm. The vector difference has magnitude 4.614 nm because the direction also changes. Gravity alone exceeds the 1 µm limit at this pose. The result covers one sampled pose in a one-way structural model. It cannot establish the response of an alternative path.
 
 Run `python -m projects.manipulator.embodiment_riser_peak_gravity` to replay the motion and evaluate the stationary load.
+
+### Static endpoint feasibility
+
+The [endpoint study](embodiment-riser-endpoint-gravity-v1.json) sets joint velocities and accelerations to zero for the first riser station. The forearm wall is 5.94 mm, the physical payload is 0.55 kg and effective support stiffness is 1,827,000 N·m/rad. Forward kinematics reproduced each intended pose within 4.24 × 10⁻¹⁴ m and 5.86 × 10⁻¹⁴ rad.
+
+| Endpoint | Task-target displacement (µm) | Compensated posture displacement (µm) | Command offset from target (µm) |
+|---|---:|---:|---:|
+| Start | 1.201136 | 1.201126 | 2.294050 |
+| Finish | 1.257851 | 1.257844 | 2.364948 |
+
+The command offset is an intentional geometric correction. All four gravity calculations exceed the 1 µm displacement budget. Retiming the intermediate motion cannot change those stationary values on this inverse kinematics branch. Other branches remain untested.
+
+Run `python -m projects.manipulator.embodiment_riser_endpoint_gravity` to reproduce the static calculations.

@@ -1,0 +1,1774 @@
+{
+  "cases": [
+    {
+      "counts": {
+        "clear": 38,
+        "extra": 2,
+        "hit": 0,
+        "invalid_depth": 8,
+        "miss": 0
+      },
+      "files": {
+        "0.25/face-0-gap-0nm.glb": "b3b4552e2400092f4cbea74978e0eeb19fef89f42ae4e46a467be877d426b180",
+        "0.25/face-384-gap-0nm.glb": "66b000dcf1ba34124495756086d1459695b7313b618501b90dfa944259894d5e",
+        "64.0/face-0-gap-0nm.glb": "a6005e3c7711238af5e84a058d1854da0c3c4dd77c47e47af24e9880aeafdf3c",
+        "64.0/face-384-gap-0nm.glb": "ebacfd0fa849cd31cde78f3dd5e4c874cb3d52ffb62b8c5d19ed21b827d441c6",
+        "8.0/face-0-gap-0nm.glb": "5255fa2db5261cf7f9ee07f5df1fb553e348e71918501c5a4d4df57687751bbf",
+        "8.0/face-384-gap-0nm.glb": "870a8270d7f4087569e0b9a92126c2fde8f3987ee659843f164c7aee8528c3e7"
+      },
+      "fraction": 0.25,
+      "results": [
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.0294321149528198
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.015531103361325179
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.029428149960736172
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.015531103359277959
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.029435219655983853
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.015531103361325179
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.029428149960736172
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.015531103361325179
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.021588027443057316
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.028966628778062786
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.021583652092306
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.02896662873880396
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.021587200997804694
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.02896662867852078
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.021583652092306
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.02896662873880396
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.0294321149528198
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.20358366841431946
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.029428151100263766
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.20358366830332855
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.029435219655983853
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.20358366830596858
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.029428151100263766
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.20358366830332855
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.021588027443057316
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.11966171739666778
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.02158365247240421
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.11966171737760598
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.021587200997804694
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.11966171737760598
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.02158365245230593
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.11966171737760598
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.0294321149528198
+        },
+        {
+          "coverage_bound": 0.3125,
+          "detected": null,
+          "flag": true,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-0-view-2",
+          "width_um": 1.623479594680776
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-0-view-2",
+          "width_um": 0.029428151999783752
+        },
+        {
+          "coverage_bound": 0.3125,
+          "detected": null,
+          "flag": true,
+          "mode": "both_first",
+          "peak": 0.15234375,
+          "positive_missed": true,
+          "screen_result": "extra",
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 1.6234795945981357
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.029435219655983853
+        },
+        {
+          "coverage_bound": 0.3125,
+          "detected": null,
+          "flag": true,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-0-view-38",
+          "width_um": 1.6234795947115308
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-0-view-38",
+          "width_um": 0.029428151999783752
+        },
+        {
+          "coverage_bound": 0.3125,
+          "detected": null,
+          "flag": true,
+          "mode": "both_first",
+          "peak": 0.15625,
+          "positive_missed": true,
+          "screen_result": "extra",
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 1.6234795945981357
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.021588027443057316
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-384-view-33",
+          "width_um": 1.2043759745676203e-12
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-384-view-33",
+          "width_um": 0.021583656975010697
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": true,
+          "screen_result": "clear",
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 2.4211681962964443e-12
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.021587200997804694
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-384-view-3",
+          "width_um": 2.4211681962964443e-12
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-384-view-3",
+          "width_um": 0.021583656975010697
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": true,
+          "screen_result": "clear",
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 2.4211681962964443e-12
+        }
+      ]
+    },
+    {
+      "counts": {
+        "clear": 38,
+        "extra": 2,
+        "hit": 0,
+        "invalid_depth": 8,
+        "miss": 0
+      },
+      "files": {
+        "0.25/face-0-gap-0nm.glb": "84c30ef8392b9e6619867ccfa556993b69838552e8e54550174626124bbf7f27",
+        "0.25/face-384-gap-0nm.glb": "ee033f65292fd5ed9e1c10262a30c09b77198923715fafd8d2da102945951e95",
+        "64.0/face-0-gap-0nm.glb": "f18ecbbb2454a1aa515d74be3391076a2f9454b36413a60965fa6dc6f00c4e95",
+        "64.0/face-384-gap-0nm.glb": "347ee2461b4aa81b36dca2f8f7abc15058758a36dc940d77781653ccf7e8f224",
+        "8.0/face-0-gap-0nm.glb": "2f79487fbc8b842c9a8148701416df2765d8989b62c02166bc2a7ade6fb3dcc8",
+        "8.0/face-384-gap-0nm.glb": "44fc016471b009b7bd724e26b56a624701f14a74d9097306ef07e1e1dcf51118"
+      },
+      "fraction": 0.75,
+      "results": [
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.02942590493986788
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.06640204791544363
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.029428150063561826
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.06640204791339667
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.02943521976697242
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.06640204780445488
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.00390625,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.029428150063561826
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.01171875,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.06640204780172596
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.021582838837899066
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.02896662869767026
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.02158365209616693
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.02896662873880396
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.00390625,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.02158378034025558
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.00390625,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.028966628758901047
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.00390625,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.02158365217272363
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.028966628815360097
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.02942590493986788
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0234375,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.20358366830332777
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.00390625,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.029428149568187238
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.01953125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.20358366841431869
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.02943521976697242
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.01953125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.20358366830332777
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.00390625,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.029428149568187238
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0234375,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.20358366841431869
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.021582838837899066
+        },
+        {
+          "coverage_bound": 0.125,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.5831402002885487
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.021583652824398333
+        },
+        {
+          "coverage_bound": 0.125,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.5831402001508251
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.00390625,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.02158378034025558
+        },
+        {
+          "coverage_bound": 0.125,
+          "detected": false,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.5831402002312196
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.021583652804300052
+        },
+        {
+          "coverage_bound": 0.125,
+          "detected": false,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.5831402002312196
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 0.02942590493986788
+        },
+        {
+          "coverage_bound": 0.3125,
+          "detected": null,
+          "flag": true,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-0-view-2",
+          "width_um": 1.623479594680776
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-0-view-2",
+          "width_um": 0.029428151999783752
+        },
+        {
+          "coverage_bound": 0.3125,
+          "detected": null,
+          "flag": true,
+          "mode": "both_first",
+          "peak": 0.015625,
+          "positive_missed": true,
+          "screen_result": "extra",
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-2",
+          "width_um": 1.6234795945981348
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 0.02943521976697242
+        },
+        {
+          "coverage_bound": 0.3125,
+          "detected": null,
+          "flag": true,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-0-view-38",
+          "width_um": 1.6234795945973368
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-0-view-38",
+          "width_um": 0.029428151999783752
+        },
+        {
+          "coverage_bound": 0.3125,
+          "detected": null,
+          "flag": true,
+          "mode": "both_first",
+          "peak": 0.01953125,
+          "positive_missed": true,
+          "screen_result": "extra",
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-0-view-38",
+          "width_um": 1.6234795945981348
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.0078125,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 0.021582838837899066
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-384-view-33",
+          "width_um": 1.1919597274071293e-12
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-384-view-33",
+          "width_um": 0.02158365697499844
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": true,
+          "screen_result": "clear",
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-33",
+          "width_um": 2.4087519491359498e-12
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": false,
+          "flag": false,
+          "mode": "relative_first",
+          "peak": 0.00390625,
+          "positive_missed": false,
+          "screen_result": "clear",
+          "status": "accepted",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 0.02158378034025558
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "vertices_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-384-view-3",
+          "width_um": 2.4087519491359498e-12
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "camera_first",
+          "peak": 0.0,
+          "positive_missed": false,
+          "screen_result": "invalid_depth",
+          "status": "invalid_depth",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": false,
+          "view": "edge-384-view-3",
+          "width_um": 0.02158365697499844
+        },
+        {
+          "coverage_bound": 0.0625,
+          "detected": null,
+          "flag": false,
+          "mode": "both_first",
+          "peak": 0.0,
+          "positive_missed": true,
+          "screen_result": "clear",
+          "status": "positive_missed",
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "valid": true,
+          "view": "edge-384-view-3",
+          "width_um": 2.4087519491359498e-12
+        }
+      ]
+    }
+  ],
+  "parent_sha256": "a6b665948afd8567a807d4e0d94619ebda158fd01c8b83e482a90ce94a25c8ca",
+  "schema": "daedalus.seam_quarter_splits.v1"
+}
