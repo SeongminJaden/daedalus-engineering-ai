@@ -16348,3 +16348,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Row 01](embodiment.md#hold-mass-intervention-on-row-01) confirms dwell at 2.50 s with known mass. The estimated-mass control still fails. Next compare a causal early-window-only hold estimate with the existing blend on both development rows. Freeze the transfer and report regressions on row 02.
 
 [Short reference](pai-2-compression.md#chord-limits-with-a-550-mm-reference) gives identical source and archived WEB 400 caps at 0.01 µm resolution. Next vary both observed edges within their full endpoint disks and check whether either cap survives. The offline APP identity copy reproduces the source. No organizer mail update. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Causal hold recovery and whole-cell limits — 2026-12-20 KST
+
+[Early estimate](embodiment.md#retaining-the-early-payload-estimate) restores dwell on row 01 without simulation truth and retains dwell on row 02. Next shift the velocity quantization origin by half a bin on both stations. Compare early-only and blended holds within the shifted condition, keeping geometry and gains fixed.
+
+[Paired edges](pai-2-compression.md#paired-edges-across-the-workcell) reduce the whole-cell cap to 12.03 µm in both representations. Tray 0 target 5 loses the allowance at 12.04 µm while tray 2 still passes. Next test whether a single shared rotation and translation can produce multiple simultaneous allowance losses at 12.25 µm. APP identity control passed offline. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

@@ -19,7 +19,7 @@ def terms(arm,q,v,mass,com):
             ref.inverse_dynamics(arm,q,v,np.zeros(arm.dof),ref.DENSITY)+gravity+bias)
 
 
-def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None):
+def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False, plant_sample=None, task_id=CELL[0], hold_mass_override_kg=None, retain_early_mass=False):
     if hold_mass_override_kg is not None and not (np.isfinite(hold_mass_override_kg) and hold_mass_override_kg>=0):
         raise ValueError("Invalid hold mass override")
     role=CELL[1]
@@ -69,7 +69,8 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
             if first["mass_kg"] is not None:
                 nominal_mass=first["mass_kg"]
         if i==transfer:
-            second=blend(first,hold_fit(estimator_model,list(window)))
+            second=(dict(status="retained_early",mass_kg=first["mass_kg"]) if retain_early_mass
+                    else blend(first,hold_fit(estimator_model,list(window))))
             if second["mass_kg"] is not None:
                 nominal_mass=second["mass_kg"]
             if hold_mass_override_kg is not None:

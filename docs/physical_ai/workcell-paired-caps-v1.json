@@ -1,0 +1,268 @@
+{
+  "schema": "daedalus.workcell_paired_caps.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "cases": [
+    {
+      "scene": "source",
+      "reference": "exact",
+      "clear_um": 13.449268247932196,
+      "loss_um": 13.449268252588809,
+      "tray2_clear_um": 13.454161621630192,
+      "tray2_loss_um": 13.454161626286805,
+      "commands": 20,
+      "limiting_tray": "0",
+      "limiting_target": 5,
+      "cap_um": 13.44,
+      "extra_yaw_urad": 0.0,
+      "checks": [
+        {
+          "chord_um": 12.04,
+          "minimum_um": 1.9090825336367256,
+          "tray2_minimum_um": 1.913975264840122,
+          "tray": "0",
+          "target": 5,
+          "failures": []
+        },
+        {
+          "chord_um": 12.25,
+          "minimum_um": 1.6991102119455785,
+          "tray2_minimum_um": 1.704002943148975,
+          "tray": "0",
+          "target": 5,
+          "failures": []
+        },
+        {
+          "chord_um": 13.44,
+          "minimum_um": 0.5092670281092637,
+          "tray2_minimum_um": 0.5141597593126601,
+          "tray": "0",
+          "target": 5,
+          "failures": []
+        },
+        {
+          "chord_um": 13.45,
+          "minimum_um": 0.49926834569345857,
+          "tray2_minimum_um": 0.504161076896855,
+          "tray": "0",
+          "target": 5,
+          "failures": [
+            [
+              "0",
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "source",
+      "reference": "550mm",
+      "clear_um": 12.03678175341338,
+      "loss_um": 12.036781758069992,
+      "tray2_clear_um": 12.041674912907183,
+      "tray2_loss_um": 12.041674917563796,
+      "commands": 20,
+      "limiting_tray": "0",
+      "limiting_target": 5,
+      "cap_um": 12.03,
+      "extra_yaw_urad": 20.181818182819935,
+      "checks": [
+        {
+          "chord_um": 12.03,
+          "minimum_um": 0.50678086300662,
+          "tray2_minimum_um": 0.5116733786778944,
+          "tray": "0",
+          "target": 5,
+          "failures": []
+        },
+        {
+          "chord_um": 12.04,
+          "minimum_um": 0.49678218105775684,
+          "tray2_minimum_um": 0.5016746967290313,
+          "tray": "0",
+          "target": 5,
+          "failures": [
+            [
+              "0",
+              5
+            ]
+          ]
+        },
+        {
+          "chord_um": 12.25,
+          "minimum_um": 0.28680985936660974,
+          "tray2_minimum_um": 0.2917023750378842,
+          "tray": "0",
+          "target": 5,
+          "failures": [
+            [
+              "0",
+              3
+            ],
+            [
+              "0",
+              5
+            ],
+            [
+              "1",
+              3
+            ],
+            [
+              "1",
+              5
+            ],
+            [
+              "2",
+              3
+            ],
+            [
+              "2",
+              5
+            ],
+            [
+              "3",
+              3
+            ],
+            [
+              "3",
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "visual",
+      "reference": "exact",
+      "clear_um": 13.449550294317305,
+      "loss_um": 13.449550298973918,
+      "tray2_clear_um": 13.454451570287347,
+      "tray2_loss_um": 13.45445157494396,
+      "commands": 20,
+      "limiting_tray": "0",
+      "limiting_target": 5,
+      "cap_um": 13.44,
+      "extra_yaw_urad": 0.0,
+      "checks": [
+        {
+          "chord_um": 12.04,
+          "minimum_um": 1.9093645439668752,
+          "tray2_minimum_um": 1.9142651721643382,
+          "tray": "0",
+          "target": 5,
+          "failures": []
+        },
+        {
+          "chord_um": 12.25,
+          "minimum_um": 1.699392222275728,
+          "tray2_minimum_um": 1.7042928504731911,
+          "tray": "0",
+          "target": 5,
+          "failures": []
+        },
+        {
+          "chord_um": 13.44,
+          "minimum_um": 0.5095490384394132,
+          "tray2_minimum_um": 0.5144496666368763,
+          "tray": "0",
+          "target": 5,
+          "failures": []
+        },
+        {
+          "chord_um": 13.45,
+          "minimum_um": 0.4995503560236081,
+          "tray2_minimum_um": 0.5044509842210712,
+          "tray": "0",
+          "target": 5,
+          "failures": [
+            [
+              "0",
+              5
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "visual",
+      "reference": "550mm",
+      "clear_um": 12.037063799798489,
+      "loss_um": 12.037063804455101,
+      "tray2_clear_um": 12.041964861564338,
+      "tray2_loss_um": 12.041964866220951,
+      "commands": 20,
+      "limiting_tray": "0",
+      "limiting_target": 5,
+      "cap_um": 12.03,
+      "extra_yaw_urad": 20.181818182819935,
+      "checks": [
+        {
+          "chord_um": 12.03,
+          "minimum_um": 0.5070628731968085,
+          "tray2_minimum_um": 0.5119632858582293,
+          "tray": "0",
+          "target": 5,
+          "failures": []
+        },
+        {
+          "chord_um": 12.04,
+          "minimum_um": 0.49706419124794543,
+          "tray2_minimum_um": 0.5019646039093661,
+          "tray": "0",
+          "target": 5,
+          "failures": [
+            [
+              "0",
+              5
+            ]
+          ]
+        },
+        {
+          "chord_um": 12.25,
+          "minimum_um": 0.28709186955679833,
+          "tray2_minimum_um": 0.29199228221821905,
+          "tray": "0",
+          "target": 5,
+          "failures": [
+            [
+              "0",
+              3
+            ],
+            [
+              "0",
+              5
+            ],
+            [
+              "1",
+              3
+            ],
+            [
+              "1",
+              5
+            ],
+            [
+              "2",
+              3
+            ],
+            [
+              "2",
+              5
+            ],
+            [
+              "3",
+              3
+            ],
+            [
+              "3",
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Fixed centers and edge associations. Independent 5 um endpoint disks on both edges. Either chord sign. Strict 0.5 um clearance. Reference is exact or a 550 mm bar with 5 um endpoint disks and 2 urad direction error. Failure lists identify individual worst cases, not simultaneous contact."
+}

@@ -1662,3 +1662,14 @@ With matched geometry the tool first enters tolerance at 2.104 s. It never maint
 Run `python -m projects.manipulator.embodiment_fixture_section_hold_mass` for the [paired diagnostic](embodiment-fixture-section-hold-mass-v1.json). At 2 s, replace the controller's 548.641 g estimate with the simulated 550 g payload. Both fits, all 384 pre-hold samples and the hold-entry joint positions and velocities agree between runs. The control reproduces the archived matched-estimator result.
 
 The terminal position error falls from 539.05 to 1.70 µm and the rotation error from 4.200 to 0.0166 mrad. The known-mass run enters tolerance at 2.042 s, starts a sustained interval at 2.25 s and confirms dwell at 2.50 s through the 4 s endpoint. Neither run clips torque. Correcting the 1.359 g bias alone suffices for this rigid simulation. The estimator still fails the task when limited to its own measurements.
+
+### Retaining the early payload estimate
+
+Run `python -m projects.manipulator.embodiment_fixture_section_early_hold` for the [two-station comparison](embodiment-fixture-section-early-hold-v1.json). The controller keeps its first estimate from 48 delayed encoder and applied-torque intervals. At 2 s the comparator averages that estimate with a second fit. Both use the heavy forearm model and the same velocity quantization origin. The 384 pre-hold samples and transfer scores match within each pair. Neither controller receives the true payload.
+
+| Development row | Early mass | Blended terminal error | Early-only terminal error | Dwell confirmation with early estimate |
+|---|---:|---:|---:|---:|
+| 01 | 548.930 g | 539.05 µm | 423.85 µm | 2.3125 s |
+| 02 | 548.941 g | 413.36 µm | 419.54 µm | 2.2708 s |
+
+Retaining the first estimate recovers row 01 and increases row 02 terminal error by 6.18 µm without delaying confirmation. Both early-only runs finish the 4 s simulation within tolerance, with no torque clipping. This result is conditional on the two development trajectories and the encoder grid. It does not establish performance on reserved tasks or hardware.

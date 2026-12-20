@@ -25,7 +25,9 @@ def threshold(slack, radial, normals):
     return lo,hi,int(margins(hi).argmin()),[margins(d) for d in (5.,10.,15.)]
 
 
-def assess(frame, sides):
+def command_slack(frame, sides, extra_yaw=0.):
+    if not np.isfinite(extra_yaw) or not 0 <= extra_yaw < np.pi/2:
+        raise ValueError("Invalid reference uncertainty")
     axes = (frame.axes-ORIGIN)*1e6
     radial = axes[np.linalg.norm(axes,axis=1).argmax()]
     all_slack,labels = [],[]
@@ -42,6 +44,7 @@ def assess(frame, sides):
             rotation = np.array([[c,s],[-s,c]])
         else:
             rotation,half = edge_reference(edges,5.)
+        half += extra_yaw
         for j,target in enumerate(TARGETS):
             i = start+2*j
             lever = (sides[0][str(group)]["nominal"][target]-center)@rotation*1e6
@@ -51,7 +54,12 @@ def assess(frame, sides):
             all_slack.append(frame.slack[i]-frame.normals@offset-motion)
             labels.append((str(group),target))
         start += len(commands)
-    lo,hi,i,rows = threshold(np.array(all_slack),radial,frame.normals)
+    return np.array(all_slack),radial,labels
+
+
+def assess(frame, sides):
+    slack,radial,labels = command_slack(frame,sides)
+    lo,hi,i,rows = threshold(slack,radial,frame.normals)
     return dict(clear_limit_um=lo,contact_limit_um=hi,limiting_tray=labels[i][0],target=labels[i][1],
                 samples=[dict(limit_um=d,minimum_um=float(r.min()),clear=int((r>0).sum()))
                          for d,r in zip((5,10,15),rows,strict=True)])

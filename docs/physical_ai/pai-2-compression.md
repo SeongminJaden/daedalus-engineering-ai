@@ -12474,3 +12474,11 @@ Run `python -m scripts.workcell_chord_allowance WEB_400.glb` to reproduce the [s
 | max Z | 3 | 12.25 µm | 0.5040 µm | 0.4940 µm |
 
 The source and archived export give identical caps on this grid. The reduction from each original contact chord is 0.603 to 0.606 µm. These bounds cover five tray 2 targets at a fixed center. They do not establish a compression defect or a physical positioning tolerance.
+
+### Paired edges across the workcell
+
+Run `python -m scripts.workcell_paired_caps WEB_400.glb` for the [20-command comparison](workcell-paired-caps-v1.json). Let all four endpoints on each tray vary independently within 5 µm disks. Keep the tray centers and associations fixed. Compare an exact orientation reference with the 550 mm bar under the same endpoint radius and 2 µrad direction uncertainty.
+
+On tray 2, the smaller 12.04 µm cap still preserves more than 0.5 µm clearance. Across four trays, target 5 on tray 0 reduces the minimum to 0.4968 µm in the source and 0.4971 µm in WEB 400. At 12.25 µm, targets 3 and 5 on each tray can individually miss the requested allowance. All gaps remain positive. The loss of margin occurs in both representations.
+
+On a 0.01 µm grid the common cap is 12.03 µm with the bar and 13.44 µm with exact orientation. This comparison isolates the effect of the reference under the stated uncertainty model. It provides no evidence of physical contact.
