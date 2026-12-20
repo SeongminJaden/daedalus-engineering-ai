@@ -80,3 +80,5 @@ With [predictor and torque corrected together](embodiment.md#correcting-predicto
 In the [station 01 factorial](embodiment.md#geometry-assignment-factorial), torque geometry separated passes and failures for B. A also required the correct estimator geometry. The narrowest passing tracking margin was 1.08 µm. Preserve both schedules and thresholds in transfer tests.
 
 [Station transfer](embodiment.md#transfer-of-the-torque-correction) retained three of four configurations across two development stations. The station 01 stiffness check rejected torque-only A even though station 02 accepted it.
+
+[Profile B at half-bin phase](embodiment.md#velocity-quantizer-phase-on-profile-b) failed the stiffness reserve under both matched and torque-only geometry despite improved tracking. Retain phase as a design constraint when comparing sections and support ratings.

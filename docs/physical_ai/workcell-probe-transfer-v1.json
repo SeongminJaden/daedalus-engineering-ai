@@ -1,0 +1,233 @@
+{
+  "schema": "daedalus.probe_transfer.v1",
+  "sha256": {
+    "source400": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "export400": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "source415": "6545ebe344f24aa4ec8674245e9aa051c92cdf354dd0d0783d65c48933ab528c",
+    "export415": "f414247eaa6b58f8415fde64ed9ca04a45fd71b4906f7d2bf777d34f67de7ebb"
+  },
+  "context_sha256": "f932bfdb909034f0a163aa0f6fcd8a307736a8da2c33f9a3af615b56d537b169",
+  "registration_sha256": "25fe6865eba590434d86631c94d8d395bb6635742300f311a65d54b0a5ee3050",
+  "reference": "bushing-2-5",
+  "placement": "bushing-3-0",
+  "site": 15,
+  "alignment": {
+    "translation_m": [
+      0.12999999523162842,
+      0.0,
+      0.06999999284744263
+    ],
+    "max_vertex_residual_um": 0.08429369702178807
+  },
+  "source415_max_deg": 0.0,
+  "grid_per_axis_um": [
+    -200,
+    -100,
+    0,
+    100,
+    200
+  ],
+  "spans_mm": [
+    0.5,
+    1,
+    2,
+    4
+  ],
+  "rotations_deg": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85
+  ],
+  "threshold_deg_exclusive": 5,
+  "results": {
+    "reference400": {
+      "triangles": 885,
+      "min_deg": 6.5192593341192895,
+      "max_deg": 9.248163019326848,
+      "minimum_at": {
+        "xz_um": [
+          200,
+          200
+        ],
+        "span_mm": 4,
+        "rotation_deg": 20
+      },
+      "above_by_offset": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "above_by_span": [
+        450,
+        450,
+        450,
+        450
+      ],
+      "above_all_offsets_by_span": [
+        18,
+        18,
+        18,
+        18
+      ],
+      "minimum_by_span_deg": [
+        7.16667260955136,
+        7.166672609566941,
+        7.174274075141252,
+        6.5192593341192895
+      ]
+    },
+    "placement400": {
+      "triangles": 814,
+      "min_deg": 0.05930818018484628,
+      "max_deg": 20.977289717599238,
+      "minimum_at": {
+        "xz_um": [
+          0,
+          100
+        ],
+        "span_mm": 0.5,
+        "rotation_deg": 40
+      },
+      "above_by_offset": [
+        50,
+        49,
+        49,
+        47,
+        19,
+        49,
+        48,
+        47,
+        31,
+        14,
+        48,
+        47,
+        45,
+        16,
+        10,
+        47,
+        45,
+        32,
+        11,
+        18,
+        46,
+        43,
+        17,
+        11,
+        18
+      ],
+      "above_by_span": [
+        312,
+        328,
+        217,
+        0
+      ],
+      "above_all_offsets_by_span": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimum_by_span_deg": [
+        0.05930818018484628,
+        0.23400428431695447,
+        2.700344452719915,
+        0.11582645776750047
+      ]
+    },
+    "isolated415": {
+      "triangles": 2638,
+      "min_deg": 0.0,
+      "max_deg": 0.633407008271557,
+      "minimum_at": {
+        "xz_um": [
+          -200,
+          -200
+        ],
+        "span_mm": 0.5,
+        "rotation_deg": 0
+      },
+      "above_by_offset": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "above_by_span": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "above_all_offsets_by_span": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimum_by_span_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.21426831303686858
+      ]
+    }
+  }
+}

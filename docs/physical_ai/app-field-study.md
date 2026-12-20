@@ -530,3 +530,19 @@ for name, site in [("bushing-2-5", 15), ("bushing-1-0", 13)]:
 ```
 
 For a future candidate, replace only the second part argument with the corresponding exported placement. Record its digest separately. Retain failed ray casts as missing observations. This control uses no APP output.
+
+### Exact placement control for site 15
+
+The [WEB transfer](pai-2-compression.md#transfer-to-the-isolated-bushing) motivates a separate local extraction of `bushing-2-5`. Preserve its world coordinates. The following source-only control reproduced identical triangle indices and vertex positions after reloading. It has no optimizer result.
+
+```python
+from hashlib import sha256
+import trimesh
+from scripts.workcell_probe_transfer import ROOT, bushings
+
+part = bushings(ROOT / "complex-workcell-001.glb")["bushing-2-5"]
+glb = trimesh.Scene(part).export(file_type="glb")
+assert sha256(glb).hexdigest() == "7f620d8d3559c96001425af7165add2881bd7f07e52b594030257ac0fadc0783"
+```
+
+If the serializer changes, recheck placement and connectivity before updating the digest. Only compare a future isolated export against a full-scene export from the same desktop build and preset.

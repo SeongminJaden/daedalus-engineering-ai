@@ -2444,3 +2444,14 @@ Run `python -m projects.manipulator.embodiment_wall_profile_assignment_transfer`
 | Torque only B | 8.360448 | 316,170 | Yes |
 
 All four configurations passed station 02. Torque-only A missed the station 01 stiffness requirement by 1,353 N·m/rad. Selecting on station 02 alone would have missed this failure. The two new simulations shared a 98-sample history and fitted 0.549502 kg. The matched controls fitted 0.548954 kg on a different history. Transfer within this family leaves generalization to held-out tasks untested.
+
+### Velocity quantizer phase on profile B
+
+Run `python -m projects.manipulator.embodiment_wall_profile_assignment_phase` for the [station 01 phase comparison](embodiment-wall-profile-assignment-phase-v1.json). Shift the origin of the estimator's velocity quantizer by half a bin. Keep controller timing, the 5.94 mm physical wall, profile B and acceptance limits fixed. Within each assignment the first 98 samples matched the zero-phase control.
+
+| Geometry | Half-bin tracking RMS (mm) | Peak displacement (µm) | Effective margin (N·m/rad) | Shortfall from 36,500 |
+|---|---:|---:|---:|---:|
+| Matched | 8.312355 | 0.990203 | 34,732 | 1,768 |
+| Torque only | 8.284342 | 0.991121 | 31,506 | 4,994 |
+
+Both zero-phase passes became failures on stiffness reserve alone. Both reached dwell without clipping. The fitted payload increased by approximately 1.57 g in each case. Tracking RMS improved by 106 µm and 98 µm respectively while effective margin fell by more than 6,300 N·m/rad. Screening on tracking alone would miss both failures. These two simulated origins do not bound all quantizer phases or establish hardware performance.

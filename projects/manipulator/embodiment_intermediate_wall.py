@@ -28,12 +28,12 @@ def screen(lo,hi,upper_is_witness=False):
                 effective_margin_nm_rad=margin,status_at_common_rating=status)
 
 
-def simulate(n, *, wall_mm=6., adoption_fractions=None, task_id=TASK, task_sha256=TASK_SHA, indicated_mm=None, estimator_matches_physical=False, torque_matches_physical=False, predictor_matches_physical=False):
+def simulate(n, *, wall_mm=6., adoption_fractions=None, task_id=TASK, task_sha256=TASK_SHA, indicated_mm=None, estimator_matches_physical=False, torque_matches_physical=False, predictor_matches_physical=False, velocity_phase=0.):
     case=measure(wall_mm,matched_controller=indicated_mm is None,
                  **({"predictor_matches_physical":True} if predictor_matches_physical else {}),
                 **({"torque_matches_physical":True} if torque_matches_physical else {}),
                 **({"estimator_matches_physical":True} if estimator_matches_physical else {}),
-                 **({"controller_wall_mm":indicated_mm} if indicated_mm is not None else {}),velocity_phase=0.,support=NOMINAL*.9,task_id=task_id,adoption_updates=n,
+                 **({"controller_wall_mm":indicated_mm} if indicated_mm is not None else {}),velocity_phase=velocity_phase,support=NOMINAL*.9,task_id=task_id,adoption_updates=n,
                  **({"adoption_fractions":adoption_fractions} if adoption_fractions is not None else {}))
     out=case["outcome"]
     if tuple(case["plant_section_mm"])!=(80,100,wall_mm) or out["task_sha256"]!=task_sha256 or n!=out["updates_to_adopt"]:

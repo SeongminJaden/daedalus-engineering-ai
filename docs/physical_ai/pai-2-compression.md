@@ -13259,3 +13259,22 @@ Run `python -m scripts.workcell_probe_registration RETURNED.glb` with WEB 400. S
 | bushing-1-0, 13 | 1.184° | 9.711° | 1,479 / 1,800 |
 
 Use site 15 on `bushing-2-5` for the next controlled retest. Its smallest tilt occurred at (+200, +200) µm with a 4 mm span and 20° rotation. The second site had a larger peak but crossed the threshold as the configuration changed. The [registration record](workcell-probe-registration-v1.json) describes discrete perturbations of the archived mesh. These measurements share geometry and do not estimate a physical failure rate.
+
+### Transfer to the isolated bushing
+
+Job 415 isolated `bushing-3-0`. The strongest registration result in job 400 came from `bushing-2-5`. Their source triangle indices match. Translating the first reference center by approximately (+130, 0, +70) mm aligned corresponding vertices within 0.085 µm. The isolated input exactly matched the world vertices and faces of `bushing-3-0`.
+
+Hold local site 15, the 25 registration offsets, four spacings and 18 probe rotations fixed. Both source placements yielded zero tilt. The [three export measurements](workcell-probe-transfer-v1.json) separate the change of placement within the workcell from the change of scene at a fixed placement.
+
+| Export and placement | Triangles | Tilt range (°) | Above 5° |
+|---|---:|---:|---:|
+| 400, bushing-2-5 | 885 | 6.519 to 9.248 | 1,800 / 1,800 |
+| 400, bushing-3-0 | 814 | 0.059 to 20.977 | 857 / 1,800 |
+| 415, bushing-3-0 | 2,638 | 0 to 0.633 | 0 / 1,800 |
+
+Job 415 cannot reproduce the persistent flag. Keep the full scene for regression and use 415 as a negative control. The different triangle counts prevent attributing the result solely to scene context. The isolated outcome for `bushing-2-5` remains unknown.
+
+```sh
+python -m scripts.workcell_probe_transfer artifacts/beta/complex-workcell-001/workcell_glb.low.glb \
+  artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb
+```

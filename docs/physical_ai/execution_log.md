@@ -16762,3 +16762,9 @@ Only [one of 21 depth-only flags](pai-2-compression.md#sensitivity-of-depth-only
 [Station 02](embodiment.md#transfer-of-the-torque-correction) accepted both matched and torque-only profiles. Only B passed torque-only at both development stations. Next test B on station 01 at a half-tick encoder phase under both assignments, preserving thresholds and checking archived coverage first.
 
 [WEB 400 registration](pai-2-compression.md#registration-sensitivity-at-two-bushing-sites) selected bushing-2-5 site 15 for retest. All 1,800 sampled configurations exceeded 5°. The local source control remained flat. Next determine whether the archived isolated bushing preserves this feature in local coordinates before recommending a smaller reproducer. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Quantizer sensitivity and isolated placement — 2026-12-20 KST
+
+[Profile B](embodiment.md#velocity-quantizer-phase-on-profile-b) lost both station 01 passes at half-bin phase. Next use the archived stiffness bounds to size a common support for both model assignments and phases under the same loss fraction. Check mass, rating and displacement constraints before claiming a feasible redesign.
+
+[WEB 415](pai-2-compression.md#transfer-to-the-isolated-bushing) did not reproduce the persistent WEB 400 site. A separate local extraction preserved the exact bushing-2-5 geometry. Next consolidate the existing report into a compact visual comparison of the three placements and their probe responses for future organizer follow-up. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
