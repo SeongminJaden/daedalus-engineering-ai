@@ -1,0 +1,214 @@
+{
+  "schema": "daedalus.jacket_angle.v1",
+  "grid_sha256": "3cae2eac43f34bafc9cadbbc10bb4a97fab968e01e3258e24a358b92cbe7bbac",
+  "scope": "Full-height XZ projection. Shared pivot at (508.01,75.973) mm with +/-1 mm axial and +/-10 um lateral translation. Independent +/-2 um local offsets and +/-4 um full width errors. Negative enclosure margins alone are inconclusive.",
+  "job": 400,
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "rows": [
+      {
+        "bound_deg": 0,
+        "status": "clear",
+        "lower_bound_mm": 0.18899931454658403,
+        "hits": []
+      },
+      {
+        "bound_deg": 0.01,
+        "status": "clear",
+        "lower_bound_mm": 0.18869365690814904,
+        "hits": []
+      },
+      {
+        "bound_deg": 0.02,
+        "status": "clear",
+        "lower_bound_mm": 0.18838754923724807,
+        "hits": []
+      },
+      {
+        "bound_deg": 0.025,
+        "status": "clear",
+        "lower_bound_mm": 0.1882343266425377,
+        "hits": []
+      },
+      {
+        "bound_deg": 0.026,
+        "status": "clear",
+        "lower_bound_mm": 0.1882036686230049,
+        "hits": []
+      },
+      {
+        "bound_deg": 0.03,
+        "status": "clear",
+        "lower_bound_mm": 0.1880809915432097,
+        "hits": []
+      },
+      {
+        "bound_deg": 0.05,
+        "status": "clear",
+        "lower_bound_mm": 0.18746652612307954,
+        "hits": []
+      },
+      {
+        "bound_deg": 0.1,
+        "status": "clear",
+        "lower_bound_mm": 0.18592248782317436,
+        "hits": []
+      }
+    ]
+  },
+  "export": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "rows": [
+      {
+        "bound_deg": 0,
+        "status": "clear",
+        "lower_bound_mm": 0.0007790222167958303,
+        "hits": []
+      },
+      {
+        "bound_deg": 0.01,
+        "status": "clear",
+        "lower_bound_mm": 0.00047336457836084635,
+        "hits": []
+      },
+      {
+        "bound_deg": 0.02,
+        "status": "clear",
+        "lower_bound_mm": 0.00016725690745986318,
+        "hits": []
+      },
+      {
+        "bound_deg": 0.025,
+        "status": "clear",
+        "lower_bound_mm": 1.4034312749506097e-05,
+        "hits": []
+      },
+      {
+        "bound_deg": 0.026,
+        "status": "witnessed_overlap",
+        "lower_bound_mm": -1.6623706783309403e-05,
+        "hits": [
+          {
+            "cable": 5,
+            "rotation_deg": -0.026,
+            "axial_shift_mm": 0.7545960437129635,
+            "lateral_error_mm": -0.01,
+            "center_error_mm": -0.002,
+            "local_x_mm": 1.74999,
+            "local_z_mm": -14.773986423112026,
+            "surface_xz_mm": [
+              510.50788164138794,
+              61.1882209777832
+            ],
+            "blade_offset_mm": -13.5
+          }
+        ]
+      },
+      {
+        "bound_deg": 0.03,
+        "status": "witnessed_overlap",
+        "lower_bound_mm": -0.00013930078657850564,
+        "hits": [
+          {
+            "cable": 1,
+            "rotation_deg": -0.03,
+            "axial_shift_mm": -0.755269885125886,
+            "lateral_error_mm": 0.01,
+            "center_error_mm": 0.002,
+            "local_x_mm": -1.74999,
+            "local_z_mm": 14.773932564874652,
+            "surface_xz_mm": [
+              505.5124759674072,
+              90.75784683227539
+            ],
+            "blade_offset_mm": 13.5
+          },
+          {
+            "cable": 5,
+            "rotation_deg": -0.03,
+            "axial_shift_mm": 0.7556274584158034,
+            "lateral_error_mm": -0.01,
+            "center_error_mm": -0.002,
+            "local_x_mm": 1.74999,
+            "local_z_mm": -14.77386475480676,
+            "surface_xz_mm": [
+              510.50788164138794,
+              61.1882209777832
+            ],
+            "blade_offset_mm": -13.5
+          }
+        ]
+      },
+      {
+        "bound_deg": 0.05,
+        "status": "witnessed_overlap",
+        "lower_bound_mm": -0.0007537662067086674,
+        "hits": [
+          {
+            "cable": 1,
+            "rotation_deg": -0.05,
+            "axial_shift_mm": -0.7604268557037926,
+            "lateral_error_mm": 0.01,
+            "center_error_mm": 0.002,
+            "local_x_mm": -1.74999,
+            "local_z_mm": 14.773325303365313,
+            "surface_xz_mm": [
+              505.5124759674072,
+              90.75784683227539
+            ],
+            "blade_offset_mm": 13.5
+          },
+          {
+            "cable": 5,
+            "rotation_deg": -0.05,
+            "axial_shift_mm": 0.7607844053235224,
+            "lateral_error_mm": -0.01,
+            "center_error_mm": -0.002,
+            "local_x_mm": 1.74999,
+            "local_z_mm": -14.773257493280896,
+            "surface_xz_mm": [
+              510.50788164138794,
+              61.1882209777832
+            ],
+            "blade_offset_mm": -13.5
+          }
+        ]
+      },
+      {
+        "bound_deg": 0.1,
+        "status": "witnessed_overlap",
+        "lower_bound_mm": -0.0022978045066138378,
+        "hits": [
+          {
+            "cable": 1,
+            "rotation_deg": -0.1,
+            "axial_shift_mm": -0.7733183657561971,
+            "lateral_error_mm": 0.01,
+            "center_error_mm": 0.002,
+            "local_x_mm": -1.74999,
+            "local_z_mm": 14.771815023843532,
+            "surface_xz_mm": [
+              505.5124759674072,
+              90.75784683227539
+            ],
+            "blade_offset_mm": 13.5
+          },
+          {
+            "cable": 5,
+            "rotation_deg": -0.1,
+            "axial_shift_mm": 0.7736758562003823,
+            "lateral_error_mm": -0.01,
+            "center_error_mm": -0.002,
+            "local_x_mm": 1.74999,
+            "local_z_mm": -14.771747213681655,
+            "surface_xz_mm": [
+              510.50788164138794,
+              61.1882209777832
+            ],
+            "blade_offset_mm": -13.5
+          }
+        ]
+      }
+    ]
+  }
+}

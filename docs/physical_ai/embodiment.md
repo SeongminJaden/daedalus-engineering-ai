@@ -2084,3 +2084,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_transfer` to
 | 4 | 2,006,662.008 | 321,025.603 | 8.458427 | 0.900237 |
 
 Both supports met the 1 µm structural displacement limit. The sampled stiffness intervals had no finite upper bound. Three updates reduced tracking RMS by 0.064886 mm at the higher nominal rating. Structural deformation was evaluated from rigid motion without feedback into the controller. This pair covers one development condition.
+
+### Station 02 encoder origin
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_phase` for the [half-step simulation](embodiment-fixture-section-wall-phase-v1.json). Shift only the velocity quantizer origin in the delayed estimator. Both schedules retain their respective station 01 support ratings. The true and indicated walls remain at 6.10 mm. The 98 pre-adoption samples, raw fit history and fit timing agree across origins.
+
+| Updates | Tracking RMS (mm) | RMS change (mm) | Peak structural displacement (µm) | Stiffness margin change (N·m/rad) |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 8.291565 | −0.101976 | 0.902115 | −5,174.890 |
+| 4 | 8.356991 | −0.101435 | 0.901870 | −4,784.399 |
+
+Relative to zero origin, both schedules tracked more closely while losing stiffness margin. Both reached dwell without clipping and retained over 316,000 N·m/rad after the assumed 10% loss. Two sampled origins establish neither a worst case nor an optimal encoder setting.

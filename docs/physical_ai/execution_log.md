@@ -16564,3 +16564,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 02 transfer](embodiment.md#station-02-transfer-after-resizing) passed both 6.10 mm schedules at matched reading and zero phase. Next isolate encoder phase with the same frozen ratings and a half-step origin before introducing reading error.
 
 [WEB 400 command resolution](pai-2-compression.md#command-resolution-across-two-meshes) gives a zero-origin pass at 3 µm but a failure at 2 µm. The local candidate path reproduced the archived comparison and passed source self-transfer. Next bound angular misalignment across the projected blade length. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Encoder origin and separator rotation — 2026-12-20 KST
+
+[Station 02 half-step transfer](embodiment.md#station-02-encoder-origin) improved tracking RMS by about 0.10 mm for each schedule while reducing the stiffness margin. Next isolate a 6.08 mm reading on the 6.10 mm plant at zero phase for both frozen schedules. Keep station 02 in development.
+
+[WEB 400 head rotation](pai-2-compression.md#angular-error-of-the-separator-head) clears ±0.025° but admits a projected overlap at −0.026°. The local candidate control reproduced the export and verified source clearance. Next check if a different discrete shift or narrower blades can tolerate ±0.1°. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

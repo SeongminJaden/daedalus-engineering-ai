@@ -405,3 +405,5 @@ The [controller and support selector](embodiment.md#selecting-a-controller-and-s
 [Support resizing](embodiment.md#resizing-the-support) changes which forearm and update count minimize worst station 01 tracking error under a residual stiffness constraint. Test transfer with the selected ratings frozen.
 
 [Station 02 transfer after resizing](embodiment.md#station-02-transfer-after-resizing) retained dwell and structural feasibility for both update counts with matched readings. The controller used rigid motion. Structural displacement and trajectory tracking error are separate outputs.
+
+The [station 02 encoder comparison](embodiment.md#station-02-encoder-origin) improved tracking RMS while reducing structural margin at the sampled half-step. Record both responses when varying the estimator.

@@ -1040,3 +1040,5 @@ The [margin study](embodiment-fixture-section-wall-margin-v1.json) reuses the ma
 The [resized support comparison](embodiment-fixture-section-wall-resize-v1.json) pairs fixed and resized decisions under identical caps. Preserve the distinction between a known upper bound and a passing witness. Station 02 rows describe only the original ratings. Resizing adds no new trajectories.
 
 The [station 02 transfer pair](embodiment-fixture-section-wall-transfer-v1.json) contains two development simulations at a single matched reading and encoder phase. Use the station 01 sizing digest and task digest to recover the pairing. Keep the 98 shared prefit samples together when splitting data. A null upper endpoint within a feasible interval means unbounded above.
+
+The [station 02 phase comparison](embodiment-fixture-section-wall-phase-v1.json) links two new development runs to the zero-origin archive by digest. Changes are half-step minus zero within each update count. Group both phases by shared physical history when assigning splits.

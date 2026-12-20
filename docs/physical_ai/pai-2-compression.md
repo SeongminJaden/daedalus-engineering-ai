@@ -12898,3 +12898,11 @@ At ±4 µm, applying the source command to the export gives −26.153 µm. Apply
 Run `python -m scripts.workcell_jacket_grid` for the [WEB 400 grid study](workcell-jacket-grid-v1.json). Intersect the source and export command intervals, then select the grid point nearest the midpoint. At ±4 µm full-width error the continuous joint radius is 0.813 µm. With the grid origin at zero, 1 and 3 µm pitches both select −27 µm and leave 0.779 µm clearance. A 2 µm pitch selects −26 µm and interferes by 0.153 µm. The source-only command rounds to zero and fails on the export at every tested pitch.
 
 If the grid origin is known before rounding but can vary across machines, the worst distance to the nearest point is half a pitch. Only the 1 µm pitch among those tested keeps positive clearance for every origin. At ±6 µm full-width error even a continuous command fails. This offline projection assumes exact calibration and excludes tool rotation and contact dynamics.
+
+### Angular error of the separator head
+
+Run `python -m scripts.workcell_jacket_angle` for the [projected rotation study](workcell-jacket-angle-v1.json). Hold the shared command at −27 µm with a 3.5 mm blade length, a 2.54 mm nominal width and ±4 µm width tolerance. Rotate both blades around their midpoint in the XZ plane. Retain ±1 mm axial motion, ±10 µm lateral motion and ±2 µm local center errors.
+
+We enlarged the axial clipping window and the lateral blade envelope by the maximum componentwise corner displacements over each angle interval. This gives a sufficient clearance test. When the envelope touches a cable, we separately look for a surface point strictly inside a rotated blade at an allowed translation.
+
+The source clears the entire ±0.1° range. The export clears ±0.025° with only 14 nm of projected clearance guaranteed by the enclosure. At −0.026° a vertex of cable 5 lies inside the projected blade. This brackets the loss of robust clearance for this command. The nanometre scale describes the archived mesh arithmetic and carries no implication of physical measurement precision.
