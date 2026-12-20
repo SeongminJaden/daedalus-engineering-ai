@@ -1,0 +1,402 @@
+{
+  "additional_nominal_vs_midpoint_nm_rad": 3962.759846511064,
+  "all_conditions": {
+    "binding_cases": [
+      {
+        "assignment": "torque_only",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.94
+      }
+    ],
+    "conditions": 24,
+    "installed_replay": {
+      "above_upper": [],
+      "insufficient": [],
+      "passes": true,
+      "rating_nm_rad": 2030000,
+      "worst_effective_margin_after_reserve_nm_rad": 3343.354005898582
+    },
+    "minimum_nominal_nm_rad": 2026285.1622156682,
+    "preceding_replay": {
+      "above_upper": [],
+      "insufficient": [
+        {
+          "assignment": "torque_only",
+          "station": "panel_rows-01",
+          "velocity_phase": 0.5,
+          "wall_mm": 5.94
+        }
+      ],
+      "passes": false,
+      "rating_nm_rad": 2026285.162215668,
+      "worst_effective_margin_after_reserve_nm_rad": -2.0954757928848267e-10
+    },
+    "required_effective_nm_rad": 1787156.6459941014,
+    "threshold_replay": {
+      "above_upper": [],
+      "insufficient": [],
+      "passes": true,
+      "rating_nm_rad": 2026285.1622156682,
+      "worst_effective_margin_after_reserve_nm_rad": 0.0
+    }
+  },
+  "limits": {
+    "displacement_limit_m": 1e-06,
+    "loss_fraction": 0.1,
+    "mass_cap_kg": 0.79,
+    "nominal_nm_rad": 2030000,
+    "required_margin_nm_rad": 36500,
+    "tracking_cap_m": 0.00842
+  },
+  "midpoint": {
+    "binding_cases": [
+      {
+        "assignment": "torque_only",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.96
+      }
+    ],
+    "conditions": 8,
+    "installed_replay": {
+      "above_upper": [],
+      "insufficient": [],
+      "passes": true,
+      "rating_nm_rad": 2030000,
+      "worst_effective_margin_after_reserve_nm_rad": 6909.8378677587025
+    },
+    "minimum_nominal_nm_rad": 2022322.4023691572,
+    "preceding_replay": {
+      "above_upper": [],
+      "insufficient": [
+        {
+          "assignment": "torque_only",
+          "station": "panel_rows-01",
+          "velocity_phase": 0.5,
+          "wall_mm": 5.96
+        }
+      ],
+      "passes": false,
+      "rating_nm_rad": 2022322.402369157,
+      "worst_effective_margin_after_reserve_nm_rad": -4.656612873077393e-11
+    },
+    "required_effective_nm_rad": 1783590.1621322413,
+    "threshold_replay": {
+      "above_upper": [],
+      "insufficient": [],
+      "passes": true,
+      "rating_nm_rad": 2022322.4023691572,
+      "worst_effective_margin_after_reserve_nm_rad": 1.6298145055770873e-10
+    }
+  },
+  "rows": [
+    {
+      "archived_minimum_nominal_nm_rad": 2016107.5301148565,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.94
+      },
+      "lower_nm_rad": 1777996.7771033708,
+      "source_file": "embodiment-wall-profile-schedule-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 2022819.0184515642,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.94
+      },
+      "lower_nm_rad": 1784037.1166064078,
+      "source_file": "embodiment-wall-profile-schedule-matrix-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 2019566.3939341481,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.94
+      },
+      "lower_nm_rad": 1781109.7545407333,
+      "source_file": "embodiment-wall-profile-schedule-matrix-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 2026285.1622156682,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.94
+      },
+      "lower_nm_rad": 1787156.6459941014,
+      "source_file": "embodiment-wall-profile-schedule-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 2012147.710794503,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.96
+      },
+      "lower_nm_rad": 1774432.9397150527,
+      "source_file": "embodiment-wall-profile-schedule-midpoint-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 2018856.4945860554,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.96
+      },
+      "lower_nm_rad": 1780470.8451274498,
+      "source_file": "embodiment-wall-profile-first-midpoint-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 2015503.060982233,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.96
+      },
+      "lower_nm_rad": 1777452.7548840095,
+      "source_file": "embodiment-wall-profile-first-midpoint-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 2022322.4023691572,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.96
+      },
+      "lower_nm_rad": 1783590.1621322413,
+      "source_file": "embodiment-wall-profile-schedule-midpoint-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 2008298.2911694816,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.98
+      },
+      "lower_nm_rad": 1770968.4620525334,
+      "source_file": "embodiment-wall-profile-schedule-upper-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 2014896.7267097146,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.98
+      },
+      "lower_nm_rad": 1776907.054038743,
+      "source_file": "embodiment-wall-profile-first-upper-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 2011554.0530047177,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.98
+      },
+      "lower_nm_rad": 1773898.6477042458,
+      "source_file": "embodiment-wall-profile-first-upper-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 2018342.5409713672,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-01",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.98
+      },
+      "lower_nm_rad": 1780008.2868742303,
+      "source_file": "embodiment-wall-profile-schedule-upper-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1709244.0138880091,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.94
+      },
+      "lower_nm_rad": 1501819.6124992082,
+      "source_file": "embodiment-wall-profile-schedule-transfer-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1714341.1906603626,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.94
+      },
+      "lower_nm_rad": 1506407.0715943263,
+      "source_file": "embodiment-wall-profile-schedule-stations-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1712055.8341191092,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.94
+      },
+      "lower_nm_rad": 1504350.2507071982,
+      "source_file": "embodiment-wall-profile-schedule-transfer-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1717023.6284188633,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.94
+      },
+      "lower_nm_rad": 1508821.2655769768,
+      "source_file": "embodiment-wall-profile-schedule-stations-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1706346.9499936928,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.96
+      },
+      "lower_nm_rad": 1499212.2549943235,
+      "source_file": "embodiment-wall-profile-station-midpoint-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1711570.0031750058,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.96
+      },
+      "lower_nm_rad": 1503913.002857505,
+      "source_file": "embodiment-wall-profile-second-midpoint-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1709075.8287922733,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.96
+      },
+      "lower_nm_rad": 1501668.245913046,
+      "source_file": "embodiment-wall-profile-second-midpoint-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1714090.9463912572,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.96
+      },
+      "lower_nm_rad": 1506181.8517521315,
+      "source_file": "embodiment-wall-profile-station-midpoint-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1703558.8828244284,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.98
+      },
+      "lower_nm_rad": 1496702.9945419854,
+      "source_file": "embodiment-wall-profile-station-upper-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1708682.7708459254,
+      "condition": {
+        "assignment": "matched",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.98
+      },
+      "lower_nm_rad": 1501314.4937613327,
+      "source_file": "embodiment-wall-profile-second-upper-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1706200.130042111,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.0,
+        "wall_mm": 5.98
+      },
+      "lower_nm_rad": 1499080.1170378998,
+      "source_file": "embodiment-wall-profile-second-upper-v1.json",
+      "upper_nm_rad": null
+    },
+    {
+      "archived_minimum_nominal_nm_rad": 1711196.0090208051,
+      "condition": {
+        "assignment": "torque_only",
+        "station": "panel_rows-02",
+        "velocity_phase": 0.5,
+        "wall_mm": 5.98
+      },
+      "lower_nm_rad": 1503576.4081187246,
+      "source_file": "embodiment-wall-profile-station-upper-v1.json",
+      "upper_nm_rad": null
+    }
+  ],
+  "schema": "daedalus.development_support_rating.v1",
+  "scope": "Archived displacement intervals on 24 sampled rigid development trajectories. Reserve applies at maximum loss. Finite upper bounds apply at full nominal rating. No new simulation or hardware evidence.",
+  "source_sha256": {
+    "embodiment-development-compliance-v4.json": "071a36fbf68d9ba74cf1222b5eb6d95f922e21be17cc336cf339417e58268fa6",
+    "embodiment-wall-profile-evidence-v7.json": "9cb228cef17ccbf265c58bdb0439e4fd382f08fe5d666321b575d87601ff84b2",
+    "embodiment-wall-profile-first-midpoint-v1.json": "09390f21941661492ca87f9a371d71c316ec3ed8b576bd476d72585da5037e7a",
+    "embodiment-wall-profile-first-upper-v1.json": "2d36318e95903b6b7553fac994126b7c594fffed198973f688820fd450bce44e",
+    "embodiment-wall-profile-schedule-matrix-v1.json": "2674a20d744823ca18ad4ddbf736341ae390730082a96acb64803ac6d475a94a",
+    "embodiment-wall-profile-schedule-midpoint-v1.json": "e1a99c50ddef9a3f5c68c69da8b47b2fbc2aa592c55b47ba76b1d4926b36ae7c",
+    "embodiment-wall-profile-schedule-stations-v1.json": "6de9028cf1a6e67cc7b31fd9541df1ef8eda4ef07b10bc2fcd8fdf3e50d76b15",
+    "embodiment-wall-profile-schedule-transfer-v1.json": "dd7c00de437db5764b1cc5deadfc9acfc0e276448c124147437e7aaf239f361a",
+    "embodiment-wall-profile-schedule-upper-v1.json": "16f58f0c6effb85f4b1330eaaf9096d1232ee0e1752148d4415c06006dba75a0",
+    "embodiment-wall-profile-schedule-v1.json": "f4ddfb18e454b57d8dd7aa57ff263a60549807ca804c49e62696290e23fd42db",
+    "embodiment-wall-profile-second-midpoint-v1.json": "89daaebb533fbd271a5d42be162dc30990b25d6b85f1985ac28058b778ef4aa1",
+    "embodiment-wall-profile-second-upper-v1.json": "8d7d052e71603921b71d4223516690294ac11f0e96b0e05bb00a196d90813634",
+    "embodiment-wall-profile-station-midpoint-v1.json": "bb8db5abcd31e64fdb3d1d4e6c0010f83229833d000ea382ecbca15e706b0b2c",
+    "embodiment-wall-profile-station-upper-v1.json": "4961893892ba7e87651d6634112977043c72724eb8df4dd0400f822b1020ce28"
+  },
+  "split": "development"
+}

@@ -16990,3 +16990,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Eight development histories](embodiment.md#midpoint-support-envelope) identify the torque-only half-bin condition at station 01 as governing. Next use the frozen development evidence to compute a common support rating across all 24 panel conditions with loss and reserve. Verify the active case and compare with the midpoint rating. Avoid rerunning archived simulations where existing stiffness intervals suffice. Keep the transfer archive frozen.
 
 [Camera-relative precision](pai-2-compression.md#camera-relative-precision) isolated four false negatives under independent rounding. Next use the positive and zero controls to implement a per-view validity check that rejects hidden signal loss even when depth passes. Preserve invalid outcomes separately from negatives. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Tolerance-wide support rating and per-view controls — 2026-12-21 KST
+
+[Support sizing](embodiment.md#support-rating-across-the-wall-tolerance) found a 3,962.76 N·m/rad nominal penalty for endpoint coverage in the panel study. Next build an exploratory support redesign comparison using the frozen v12 failure intervals separately from development. Compare the panel baseline against a feasible alternative under identical loss and reserve, preserve infeasibility under any applicable cap, and require a fresh independent task lineage for evaluation. No hardware validation is implied.
+
+[Control checks](pai-2-compression.md#per-view-control-checks) rejected eight invalid depth groups and four hidden positive losses. Next replace the zero self-comparison with an independently serialized equivalent negative control and quantify false alarms under the same arithmetic modes. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

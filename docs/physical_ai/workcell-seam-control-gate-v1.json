@@ -1,0 +1,588 @@
+{
+  "counts": {
+    "accepted": 36,
+    "invalid_depth": 8,
+    "positive_missed": 4
+  },
+  "manifest_sha256": "1d2bf1ed248679a633ff96ad1c2893ea82a155c822f6d16a927a53393eb10e27",
+  "results": [
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": null,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": null,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": null,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "positive_missed",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": null,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": null,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": null,
+      "file": "face-0-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "positive_missed",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": null,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": null,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": null,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "positive_missed",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "relative_first",
+      "status": "accepted",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": null,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "vertices_first",
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": null,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "camera_first",
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": null,
+      "file": "face-384-gap-1500nm.glb",
+      "mode": "both_first",
+      "status": "positive_missed",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "view": "edge-384-view-3"
+    }
+  ],
+  "schema": "daedalus.seam_control_gate.v1",
+  "source_sha256": "43f356534fe358742c6d78732c3723151deda663535f0314707b47f6df359420"
+}

@@ -13702,3 +13702,11 @@ The [camera-relative replay](workcell-seam-camera-relative-v1.json) holds the se
 Rounding both operands independently produced a different failure. At (64, 64, −64) m all 12 reference checks passed, yet all four 2 µm openings went undetected. Five of the six displaced vertices across the two positive controls rounded to the same positions as their zero-gap counterparts. A valid foreground check alone cannot establish that a small feature survived conversion.
 
 Run `python -m scripts.seam_camera_relative /path/to/new-dir`. The experiment simulates rounding of positions and origins. Rotation back into the local frame and ray intersection use binary64. No GPU or service rendering was measured.
+
+### Per-view control checks
+
+The [controlled replay](workcell-seam-control-gate-v1.json) groups 144 archived measurements by translation, camera pose and arithmetic mode. Each group contains a zero reference, a 2 µm positive control and a 1.5 µm candidate. We withhold the candidate label and evaluate its raw peak only when all depth checks pass, the zero peak stays below 25% and the positive peak reaches 25%.
+
+Of 48 groups, eight failed depth checks and four lost the positive signal despite valid depth. All twelve receive a missing decision. The other 36 candidate peaks fell below threshold. The zero reference is a self-comparison, so this experiment cannot estimate a false-alarm rate from independent negative samples. The four deliberately selected poses also limit generalization.
+
+Run `python -m scripts.seam_control_gate` to reconstruct the decisions without rendering or service access.

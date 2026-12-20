@@ -2933,3 +2933,16 @@ The [eight-condition midpoint archive](embodiment-development-compliance-v4.json
 | 02 | 0.902941 | 2,455.99 | 2,268.85 |
 
 The effect of model bias increased with encoder phase at station 01 and decreased at station 02. The common stiffness interval has no finite upper bound in this sampled model. It covers the nominal wall only. Reproduce with `python -m projects.manipulator.embodiment_development_compliance_v4`.
+
+### Support rating across the wall tolerance
+
+The [support rating study](embodiment-development-support-rating-v1.json) checks the 24 archived panel intervals against one nominal rating. At 10% stiffness loss the effective support must exceed each displacement threshold by 36,500 N·m/rad. Any finite upper bound must also hold at full rating.
+
+| Development conditions | Governing effective threshold (N·m/rad) | Minimum whole-unit nominal rating (N·m/rad) |
+|---|---:|---:|
+| Eight at 5.96 mm | 1,783,590.16 | 2,022,323 |
+| All 24 at 5.94, 5.96 and 5.98 mm | 1,787,156.65 | 2,026,286 |
+
+The 5.94 mm case at station 01 with torque-only correction and half-bin phase governs. The unrounded minimum nominal rating rises by 3,962.76 N·m/rad when both endpoints enter the calculation. At the modeled 2,030,000 N·m/rad rating, the residual effective margin after reserve is 3,343.35 N·m/rad. The immediately smaller binary64 value below the computed minimum fails only the governing case.
+
+Run `python -m projects.manipulator.embodiment_development_support_rating`. The calculation reuses simulated loads. Installed stiffness remains unmeasured, and the panel result does not resolve the inspection riser failures.

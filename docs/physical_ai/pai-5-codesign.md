@@ -156,3 +156,5 @@ The [complete riser sweep](embodiment.md#complete-riser-sweep) leaves at least 1
 [Zero-phase model bias](embodiment.md#support-under-model-bias) raised the minimum effective stiffness at both panel stations. The governing condition across six histories remains the matched half-bin case at station 01.
 
 The [midpoint envelope](embodiment.md#midpoint-support-envelope) shifts the governing case to station 01 under torque-only correction at half-bin phase. Compare the full manufacturing band before sizing the support.
+
+The [panel support rating](embodiment.md#support-rating-across-the-wall-tolerance) leaves 3,343.35 N·m/rad after loss and reserve. Keep the 2,030,000 N·m/rad design as the baseline for a paired redesign. The frozen transfer failures remain part of the record.
