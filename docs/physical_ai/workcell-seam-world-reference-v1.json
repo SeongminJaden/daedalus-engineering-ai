@@ -1,0 +1,278 @@
+{
+  "files": {
+    "occluded/face-0-gap-0nm.glb": "8cf126713043f51b83940e4dc36c5139bb8a97a679c56cf2f84ad1b65caa15db",
+    "occluded/face-0-gap-1500nm.glb": "88549e63dddd228d0bf69433b8ac98cc5e33e37be4d8c74613c96c140491f637",
+    "occluded/face-0-gap-2000nm.glb": "dc1bfc0eaeeca6a9b5eb41fe4a79d42350020be5f3dca099f490191aff94e1b4",
+    "occluded/face-384-gap-0nm.glb": "f0ccbdb3abcb2df3ed16e76f6fd04b439efc6fb1a94df73df948ee3241ab02db",
+    "occluded/face-384-gap-1500nm.glb": "0bd8d766034aad45d69b34ec57cd9678dd76b9866572b08843676168e1bc0792",
+    "occluded/face-384-gap-2000nm.glb": "d4988b405a8301655089e005ecb3d32e3959830361457021392a774ade5ba8cb",
+    "reversed/face-0-gap-0nm.glb": "c81ad791886b62653fbefe79b708bed6d475b3c7f3c8744353496fbb39743da9",
+    "reversed/face-0-gap-1500nm.glb": "cf15176bdff6aadab25637ea496bf2d61462c6fe7d58de170d0d9b2fa41a679b",
+    "reversed/face-0-gap-2000nm.glb": "3e6af228475e913e309746549d33f44c03b04d8a86fef193406a6b529d6f947d",
+    "reversed/face-384-gap-0nm.glb": "cd26206fd743ca9c0397093bcfb3af7d6eb0fb3608705497e85efe505fef3d42",
+    "reversed/face-384-gap-1500nm.glb": "0c6da220f56ef58663c819f56492ec76c20f29a8d4ac6adc9a29197717a6d8a9",
+    "reversed/face-384-gap-2000nm.glb": "cd1c8cbda03dd4483bcd26784d2ea020f34494c320c37fa6020caaa847de1248",
+    "split/face-0-gap-0nm.glb": "d5d16d30deee662c4b787ac409ae964ea6e9a72b56c9339d71db39e919d7ef48",
+    "split/face-0-gap-1500nm.glb": "4af9204399ff5ede71a39e71a9d5c92435ea3fe91cc60341d9728e2ec2b8f3c7",
+    "split/face-0-gap-2000nm.glb": "c415bd379e6f39406584896b6f798a7da543f8d75d2377894f5bdc0cb9afa276",
+    "split/face-384-gap-0nm.glb": "11667beddbef078b06a7755a45b4b2208fb7029ef61c9f110a8ee0f86297d216",
+    "split/face-384-gap-1500nm.glb": "b1cbf9906f269b597e712677a08d11b11bae1b097f28ac132d82246de6df2fc9",
+    "split/face-384-gap-2000nm.glb": "1e3c300c55c10e7e57c6ab9bb5af330e72b8c14c8659f633c0ddb5732ec34b0d"
+  },
+  "parent_sha256": "94bedd06dba7349ae95a5759fc47abbd3dcd80818ee44071a7633030d3cefbde",
+  "results": [
+    {
+      "control": "reversed/face-0-gap-0nm.glb",
+      "detected": false,
+      "raw_peak": 0.0,
+      "reference_min": 1.0,
+      "view": "edge-0-view-2"
+    },
+    {
+      "control": "reversed/face-0-gap-1500nm.glb",
+      "detected": false,
+      "raw_peak": 0.20703125,
+      "reference_min": 1.0,
+      "view": "edge-0-view-2"
+    },
+    {
+      "control": "reversed/face-0-gap-2000nm.glb",
+      "detected": true,
+      "raw_peak": 0.27734375,
+      "reference_min": 1.0,
+      "view": "edge-0-view-2"
+    },
+    {
+      "control": "split/face-0-gap-0nm.glb",
+      "detected": false,
+      "raw_peak": 0.0,
+      "reference_min": 1.0,
+      "view": "edge-0-view-2"
+    },
+    {
+      "control": "split/face-0-gap-1500nm.glb",
+      "detected": false,
+      "raw_peak": 0.20703125,
+      "reference_min": 1.0,
+      "view": "edge-0-view-2"
+    },
+    {
+      "control": "split/face-0-gap-2000nm.glb",
+      "detected": true,
+      "raw_peak": 0.27734375,
+      "reference_min": 1.0,
+      "view": "edge-0-view-2"
+    },
+    {
+      "control": "occluded/face-0-gap-0nm.glb",
+      "detected": null,
+      "raw_peak": 0.0,
+      "reference_min": 0.0,
+      "view": "edge-0-view-2"
+    },
+    {
+      "control": "occluded/face-0-gap-1500nm.glb",
+      "detected": null,
+      "raw_peak": 0.20703125,
+      "reference_min": 0.0,
+      "view": "edge-0-view-2"
+    },
+    {
+      "control": "occluded/face-0-gap-2000nm.glb",
+      "detected": null,
+      "raw_peak": 0.27734375,
+      "reference_min": 0.0,
+      "view": "edge-0-view-2"
+    },
+    {
+      "control": "reversed/face-0-gap-0nm.glb",
+      "detected": false,
+      "raw_peak": 0.0,
+      "reference_min": 1.0,
+      "view": "edge-0-view-38"
+    },
+    {
+      "control": "reversed/face-0-gap-1500nm.glb",
+      "detected": false,
+      "raw_peak": 0.203125,
+      "reference_min": 1.0,
+      "view": "edge-0-view-38"
+    },
+    {
+      "control": "reversed/face-0-gap-2000nm.glb",
+      "detected": true,
+      "raw_peak": 0.27734375,
+      "reference_min": 1.0,
+      "view": "edge-0-view-38"
+    },
+    {
+      "control": "split/face-0-gap-0nm.glb",
+      "detected": false,
+      "raw_peak": 0.0,
+      "reference_min": 1.0,
+      "view": "edge-0-view-38"
+    },
+    {
+      "control": "split/face-0-gap-1500nm.glb",
+      "detected": false,
+      "raw_peak": 0.203125,
+      "reference_min": 1.0,
+      "view": "edge-0-view-38"
+    },
+    {
+      "control": "split/face-0-gap-2000nm.glb",
+      "detected": true,
+      "raw_peak": 0.27734375,
+      "reference_min": 1.0,
+      "view": "edge-0-view-38"
+    },
+    {
+      "control": "occluded/face-0-gap-0nm.glb",
+      "detected": null,
+      "raw_peak": 0.0,
+      "reference_min": 0.0,
+      "view": "edge-0-view-38"
+    },
+    {
+      "control": "occluded/face-0-gap-1500nm.glb",
+      "detected": null,
+      "raw_peak": 0.203125,
+      "reference_min": 0.0,
+      "view": "edge-0-view-38"
+    },
+    {
+      "control": "occluded/face-0-gap-2000nm.glb",
+      "detected": null,
+      "raw_peak": 0.27734375,
+      "reference_min": 0.0,
+      "view": "edge-0-view-38"
+    },
+    {
+      "control": "reversed/face-384-gap-0nm.glb",
+      "detected": false,
+      "raw_peak": 0.0,
+      "reference_min": 1.0,
+      "view": "edge-384-view-33"
+    },
+    {
+      "control": "reversed/face-384-gap-1500nm.glb",
+      "detected": false,
+      "raw_peak": 0.203125,
+      "reference_min": 1.0,
+      "view": "edge-384-view-33"
+    },
+    {
+      "control": "reversed/face-384-gap-2000nm.glb",
+      "detected": true,
+      "raw_peak": 0.2734375,
+      "reference_min": 1.0,
+      "view": "edge-384-view-33"
+    },
+    {
+      "control": "split/face-384-gap-0nm.glb",
+      "detected": false,
+      "raw_peak": 0.0,
+      "reference_min": 1.0,
+      "view": "edge-384-view-33"
+    },
+    {
+      "control": "split/face-384-gap-1500nm.glb",
+      "detected": false,
+      "raw_peak": 0.203125,
+      "reference_min": 1.0,
+      "view": "edge-384-view-33"
+    },
+    {
+      "control": "split/face-384-gap-2000nm.glb",
+      "detected": true,
+      "raw_peak": 0.2734375,
+      "reference_min": 1.0,
+      "view": "edge-384-view-33"
+    },
+    {
+      "control": "occluded/face-384-gap-0nm.glb",
+      "detected": null,
+      "raw_peak": 0.0,
+      "reference_min": 0.0,
+      "view": "edge-384-view-33"
+    },
+    {
+      "control": "occluded/face-384-gap-1500nm.glb",
+      "detected": null,
+      "raw_peak": 0.203125,
+      "reference_min": 0.0,
+      "view": "edge-384-view-33"
+    },
+    {
+      "control": "occluded/face-384-gap-2000nm.glb",
+      "detected": null,
+      "raw_peak": 0.2734375,
+      "reference_min": 0.0,
+      "view": "edge-384-view-33"
+    },
+    {
+      "control": "reversed/face-384-gap-0nm.glb",
+      "detected": false,
+      "raw_peak": 0.0,
+      "reference_min": 1.0,
+      "view": "edge-384-view-3"
+    },
+    {
+      "control": "reversed/face-384-gap-1500nm.glb",
+      "detected": false,
+      "raw_peak": 0.19921875,
+      "reference_min": 1.0,
+      "view": "edge-384-view-3"
+    },
+    {
+      "control": "reversed/face-384-gap-2000nm.glb",
+      "detected": true,
+      "raw_peak": 0.26953125,
+      "reference_min": 1.0,
+      "view": "edge-384-view-3"
+    },
+    {
+      "control": "split/face-384-gap-0nm.glb",
+      "detected": false,
+      "raw_peak": 0.0,
+      "reference_min": 1.0,
+      "view": "edge-384-view-3"
+    },
+    {
+      "control": "split/face-384-gap-1500nm.glb",
+      "detected": false,
+      "raw_peak": 0.19921875,
+      "reference_min": 1.0,
+      "view": "edge-384-view-3"
+    },
+    {
+      "control": "split/face-384-gap-2000nm.glb",
+      "detected": true,
+      "raw_peak": 0.26953125,
+      "reference_min": 1.0,
+      "view": "edge-384-view-3"
+    },
+    {
+      "control": "occluded/face-384-gap-0nm.glb",
+      "detected": null,
+      "raw_peak": 0.0,
+      "reference_min": 0.0,
+      "view": "edge-384-view-3"
+    },
+    {
+      "control": "occluded/face-384-gap-1500nm.glb",
+      "detected": null,
+      "raw_peak": 0.19921875,
+      "reference_min": 0.0,
+      "view": "edge-384-view-3"
+    },
+    {
+      "control": "occluded/face-384-gap-2000nm.glb",
+      "detected": null,
+      "raw_peak": 0.26953125,
+      "reference_min": 0.0,
+      "view": "edge-384-view-3"
+    }
+  ],
+  "schema": "daedalus.seam_world_reference.v1"
+}

@@ -2887,3 +2887,16 @@ The [final register](embodiment-transfer-closed-loop-v12.json) covers two statio
 Moving from 5.96 to 5.98 mm reduced displacement by 1.116–1.183 nm in all eight pairs. Tracking RMS rose in six. The two reductions occurred under torque-only correction at station 01 with zero phase and station 02 with half-bin phase. Even the smallest remaining displacement excess was 178.6 nm. The next design question is how much of that excess originates in support compliance.
 
 Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v12` to replay the final pair from checkpoint eleven and reconstruct both sets of paired comparisons. No hardware measurements enter the register.
+
+### Development support compliance
+
+The [development replay](embodiment-development-compliance-v1.json) separates link bending and shear from root rotation for the matched 5.96 mm panel trials at zero encoder phase. Each trial contains 768 samples at 192 Hz. The finite-support displacement is the norm of the signed vector sum. Adding the two component magnitudes would overestimate it.
+
+| Panel station | Rigid support (µm) | Rotation alone (µm) | Combined (µm) | Minimum effective stiffness (N·m/rad) |
+|---|---:|---:|---:|---:|
+| 01 | 0.482604 | 0.504955 | 0.985076 | 1,774,432.94 |
+| 02 | 0.447809 | 0.455931 | 0.900620 | 1,499,212.25 |
+
+All peaks occurred at 0.53125 s. The baseline effective stiffness of 1,827,000 N·m/rad exceeds the governing displacement threshold by 52,567 N·m/rad. Each minimum passes an exact rational check of the sampled inequality and the preceding representable value fails. These bounds address the 1 µm displacement criterion alone. They do not establish the required reserve or predict a new fixture's response.
+
+Run `python -m projects.manipulator.embodiment_development_compliance`. This one-way calculation holds the rigid trajectories fixed. It excludes elastic feedback, hardware observations and riser trials.

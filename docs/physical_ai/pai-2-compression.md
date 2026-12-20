@@ -13664,3 +13664,11 @@ Before interpreting a shared-camera difference, we checked the nearest unchanged
 The check rejected all 24 out-of-gate depth perturbations. We recorded their decisions as missing. It retained all 80 lateral shifts, 16 in-gate depth shifts and four aligned comparisons. Each retained pair detected the 2 µm opening. This reference verifies depth coverage only. A uniform patch cannot establish lateral alignment.
 
 Run `python -m scripts.seam_foreground /path/to/new-dir` on the exported controls. Face correspondence is known for these synthetic meshes. Remeshed service outputs may require a world-coordinate reference.
+
+### World-space reference transfer
+
+The [reference transfer archive](workcell-seam-world-reference-v1.json) records 18 serialized GLB digests and 36 local comparisons. We retained the world coordinates of the reference patch and reversed the triangle order. A second control split the reference triangle into three at its centroid before reversing the order. Both variants reproduced all 12 original peak fractions and classifications without consulting candidate face IDs.
+
+A 100 µm square plate placed 50 µm in front of the reference blocked the patch without changing the seam image. All 12 occluded views returned a missing decision, including four with an apparent positive seam signal. This experiment holds world transforms fixed and does not assess registration across coordinate systems.
+
+Run `python -m scripts.seam_world_reference /path/to/new-dir` after exporting the diagnostic bundle. The transformed files are serialized in memory and reloaded before measurement.

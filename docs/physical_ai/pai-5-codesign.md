@@ -148,3 +148,5 @@ The [upper-wall pair](embodiment.md#upper-wall-at-zero-phase) reduced estimated 
 [Upper-wall torque-only trials](embodiment.md#upper-wall-with-model-bias) show opposite tracking responses to increasing wall thickness across the two stations. Retain station-level contrasts when reporting the full sweep.
 
 The [complete riser sweep](embodiment.md#complete-riser-sweep) leaves at least 178.6 nm of excess displacement across the registered conditions. Estimate the rigid-support limit on development loads before allocating further trials to wall thickness or controller adaptation. Treat redesign informed by the completed sweep as exploratory.
+
+[Support decomposition](embodiment.md#development-support-compliance) places the governing development displacement threshold at 1,774,432.94 N·m/rad for the two matched midpoint trials. Evaluate the remaining development conditions before selecting a support rating. Reserve a new fixture lineage for evaluation.

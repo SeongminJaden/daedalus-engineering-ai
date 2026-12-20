@@ -16966,3 +16966,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [All 24 conditions](embodiment.md#complete-riser-sweep) passed dwell without torque clipping and failed both structural checks. Freeze v12. Next separate support compliance from link bending on development loads by computing the rigid-support limit and minimum feasible support stiffness. Verify against the current finite-support baseline and retain impossible cases. Use fresh held-out tasks for any subsequent redesign evaluation.
 
 [Foreground validity](pai-2-compression.md#foreground-validity) rejected 24 invalid depth cases and retained 100 comparisons. Next transfer the fixed reference coordinates to reordered or retessellated controls without face correspondence and include an occluded reference as a negative control. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Development compliance and reference transfer — 2026-12-21 KST
+
+[Development compliance](embodiment.md#development-support-compliance) reproduced both midpoint baselines and separated link and support motion. Next extend the pinned development evidence to both matched half-bin midpoint trials. Preserve the initial records and compare governing ticks and minimum stiffness across phase. Keep v12 frozen.
+
+[World-space reference transfer](pai-2-compression.md#world-space-reference-transfer) retained 24 valid comparisons and rejected all 12 occluded controls. Next test known rigid frame changes on the bundle with inverse registration and a missing-transform control, quantifying binary32 error separately. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

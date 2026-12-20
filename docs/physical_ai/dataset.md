@@ -1176,3 +1176,5 @@ The [fourth transfer checkpoint](embodiment-transfer-closed-loop-v4.json) comple
 [Checkpoint eleven](embodiment.md#upper-wall-with-model-bias) preserves the first 20 simulations and adds two upper-wall torque-only failures. The last two registered conditions use the same model bias at half-bin phase.
 
 The [complete register](embodiment.md#complete-riser-sweep) has 24 unique executed conditions, all structural failures. Count each terminal record once. Earlier checkpoints contain overlapping prefixes. Keep the two stations in one lineage and reserve fresh targets for independent evaluation of any redesign.
+
+[Development support compliance](embodiment.md#development-support-compliance) is a derived analysis of two existing panel histories. Reuse their task hashes and count zero additional independent episodes. Preserve signed component vectors, binding ticks and infeasible intervals.

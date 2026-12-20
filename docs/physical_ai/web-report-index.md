@@ -98,3 +98,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Registration sensitivity](pai-2-compression.md#registration-sensitivity) shows why comparisons must share camera coordinates and verify the foreground depth gate. This sweep used local controls only.
 
 [Foreground validity](pai-2-compression.md#foreground-validity) distinguishes 24 invalid local depth comparisons from negative seam detections.
+
+[World-space transfer](pai-2-compression.md#world-space-reference-transfer) validates local face reordering, subdivision and reference occlusion before service testing.

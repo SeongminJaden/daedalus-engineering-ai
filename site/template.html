@@ -82,11 +82,15 @@
 <p>With this failure included, 5.96 ± 0.02 mm is the lightest qualifying option among the three nominal designs. Its nominal forearm mass is 786.87 g. The tests cover the center and two endpoints only.</p>
 <p>Raising the required stiffness margin to 42,000 N·m/rad rules out the 5.96 mm band. Its lower endpoint provides only 39,843 N·m/rad. The nominal thickness alone passes that requirement.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#lower-endpoint-failure">Inspect nominal and endpoint trials</a></p>
-<h3 id="transfer-protocol">Which targets remain unseen?</h3>
+<h3>How much motion comes from the support?</h3>
+<p>At panel station 01 the matched 5.96 mm model reached 0.985 µm of displacement. Holding the same loads and removing root rotation reduced the estimate to 0.483 µm. The corresponding values at station 02 were 0.901 and 0.448 µm.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#development-support-compliance">Examine the two development histories</a></p>
+<h3 id="transfer-protocol">Does the selected design transfer to a new fixture?</h3>
 <p>Both panel tasks informed design selection. Earlier controller experiments used both slot tasks. None of the four original targets qualifies as unseen.</p>
 <p>The new inspection riser has two stations 30 mm apart. Both share one motion template. The protocol assigns 12 simulations per station and retains failed qualifications. Both paths passed all 13 inverse kinematics checks and the continuous joint limits.</p>
+<p>The 24 panel trials passed. On the inspection riser, both stations met the dwell requirement without torque clipping. Estimated peak displacement reached 1.263–1.266 µm at station 01 and 1.179–1.181 µm at station 02. All 24 trials exceeded the displacement limit and fell short of the stiffness reserve.</p>
 <div class="study-notes">{{TRANSFER_VIEW}}</div>
-<p>The largest sampled shoulder torque was 4.5423 N·m at station 02 with a 0.55 kg load. The command used a 0.50 kg model. The 10 N·m limit applies to shoulder output.</p>
+<p>In the preliminary command screen, the largest sampled shoulder torque was 4.5423 N·m at station 02 with a 0.55 kg load. The command used a 0.50 kg model. The 10 N·m limit applies to shoulder output.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-commands-v1.json">Compensated commands and sampled load checks</a></p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-qualification-v1.json">Joint trajectories and kinematic limits</a></p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-fixture-v1.json">Inspection riser poses and registration checks</a></p>
@@ -140,6 +144,9 @@
 <p>The same bushing placement exceeded the tilt threshold in 857 of 1,800 workcell measurements and none after isolation. The isolated export retained more triangles. The comparison cannot separate scene context from the reduction budget. Even below 5°, <a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#insertion-below-the-tilt-threshold">68 isolated probe directions</a> caused interference in a geometric test with a 19.2 mm pin. <a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#local-and-distributed-depth-samples-at-equal-ray-count">Spreading four rays around the ring</a> cleared all 25 sampled offsets on this isolated part. At the same placement in the <a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#ring-layouts-in-the-full-workcell">full workcell</a>, only three of 100 four-ray settings cleared. A 16-ray ring cleared all 25 offsets.</p>
 <a href="workcell-probe-transfer.svg"><img loading="lazy" style="width:100%;height:auto;max-width:1050px" width="1050" height="590" src="workcell-probe-transfer.svg" alt="Tilt above five degrees at 1,800 and 857 settings in two workcell placements, and zero settings on the isolated export."></a>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#transfer-to-the-isolated-bushing">Probe locations, source alignment and measurement protocol</a></p>
+<h3>When should a camera comparison be discarded?</h3>
+<p>In a local synthetic control, a plate blocked a reference patch 5 mm from the seam. All 12 seam images retained their original peak differences. A separate depth check rejected the 12 occluded views and accepted 24 comparisons after face reordering or subdivision.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#world-space-reference-transfer">Reproduce the reference patch experiment</a></p>
 </section>
 <section class="section wrap" aria-labelledby="ring-title">
 <p class="eyebrow">WEB 400 / PROBE REGISTRATION</p>

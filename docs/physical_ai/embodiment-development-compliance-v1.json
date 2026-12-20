@@ -1,0 +1,182 @@
+{
+  "assignment": "matched",
+  "cases": [
+    {
+      "boundary_replay": {
+        "minimum_pass": true,
+        "preceding_float_nm_rad": 1774432.9397150525,
+        "preceding_float_pass": false
+      },
+      "budget_m": 1e-06,
+      "effective_baseline_nm_rad": 1827000.0,
+      "impossible_ticks": [],
+      "lower_binding_tick": 102,
+      "maximum_effective_nm_rad": null,
+      "minimum_effective_nm_rad": 1774432.9397150527,
+      "peaks": {
+        "finite_support": {
+          "beam_local_m": [
+            -2.399249679683839e-07,
+            -3.9978426289903966e-07,
+            1.2456141421487793e-07
+          ],
+          "displacement_m": 9.850762615737287e-07,
+          "support_local_m": [
+            -2.0851891624673819e-07,
+            -4.5219852495797137e-07,
+            8.376201946823606e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.484438842151221e-07,
+            -8.51982787857011e-07,
+            2.0832343368311398e-07
+          ]
+        },
+        "rigid_support": {
+          "beam_local_m": [
+            -2.399249679683839e-07,
+            -3.9978426289903966e-07,
+            1.2456141421487793e-07
+          ],
+          "displacement_m": 4.826043856281964e-07,
+          "support_local_m": [
+            -2.0851891624673819e-07,
+            -4.5219852495797137e-07,
+            8.376201946823606e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.484438842151221e-07,
+            -8.51982787857011e-07,
+            2.0832343368311398e-07
+          ]
+        },
+        "support_only": {
+          "beam_local_m": [
+            -2.399249679683839e-07,
+            -3.9978426289903966e-07,
+            1.2456141421487793e-07
+          ],
+          "displacement_m": 5.04955166635887e-07,
+          "support_local_m": [
+            -2.0851891624673819e-07,
+            -4.5219852495797137e-07,
+            8.376201946823606e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.484438842151221e-07,
+            -8.51982787857011e-07,
+            2.0832343368311398e-07
+          ]
+        }
+      },
+      "sample_count": 768,
+      "source": "embodiment-wall-profile-schedule-midpoint-v1.json",
+      "status": "feasible",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+      "upper_binding_tick": null,
+      "verified_baseline": true
+    },
+    {
+      "boundary_replay": {
+        "minimum_pass": true,
+        "preceding_float_nm_rad": 1499212.2549943232,
+        "preceding_float_pass": false
+      },
+      "budget_m": 1e-06,
+      "effective_baseline_nm_rad": 1827000.0,
+      "impossible_ticks": [],
+      "lower_binding_tick": 102,
+      "maximum_effective_nm_rad": null,
+      "minimum_effective_nm_rad": 1499212.2549943235,
+      "peaks": {
+        "finite_support": {
+          "beam_local_m": [
+            -2.4004626970631134e-07,
+            -3.5125276849401525e-07,
+            1.3975844078849287e-07
+          ],
+          "displacement_m": 9.006196942735531e-07,
+          "support_local_m": [
+            -2.0084159411230792e-07,
+            -3.980441378748892e-07,
+            9.53752900049263e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.4088786381861923e-07,
+            -7.492969063689044e-07,
+            2.3513373079341917e-07
+          ]
+        },
+        "rigid_support": {
+          "beam_local_m": [
+            -2.4004626970631134e-07,
+            -3.5125276849401525e-07,
+            1.3975844078849287e-07
+          ],
+          "displacement_m": 4.478092682674803e-07,
+          "support_local_m": [
+            -2.0084159411230792e-07,
+            -3.980441378748892e-07,
+            9.53752900049263e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.4088786381861923e-07,
+            -7.492969063689044e-07,
+            2.3513373079341917e-07
+          ]
+        },
+        "support_only": {
+          "beam_local_m": [
+            -2.4004626970631134e-07,
+            -3.5125276849401525e-07,
+            1.3975844078849287e-07
+          ],
+          "displacement_m": 4.559308363838321e-07,
+          "support_local_m": [
+            -2.0084159411230792e-07,
+            -3.980441378748892e-07,
+            9.53752900049263e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.4088786381861923e-07,
+            -7.492969063689044e-07,
+            2.3513373079341917e-07
+          ]
+        }
+      },
+      "sample_count": 768,
+      "source": "embodiment-wall-profile-station-midpoint-v1.json",
+      "status": "feasible",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179",
+      "upper_binding_tick": null,
+      "verified_baseline": true
+    }
+  ],
+  "common_effective_interval_nm_rad": [
+    1774432.9397150527,
+    null
+  ],
+  "schema": "daedalus.development_compliance.v1",
+  "scope": "Two nominal-wall matched zero-phase rigid trajectories. One-way equivalent-static bending, shear and root rotation at 192 Hz. Stiffness interval addresses the displacement limit only.",
+  "source_sha256": {
+    "embodiment-wall-profile-schedule-midpoint-v1.json": "e1a99c50ddef9a3f5c68c69da8b47b2fbc2aa592c55b47ba76b1d4926b36ae7c",
+    "embodiment-wall-profile-station-midpoint-v1.json": "bb8db5abcd31e64fdb3d1d4e6c0010f83229833d000ea382ecbca15e706b0b2c"
+  },
+  "split": "development",
+  "velocity_phase": 0.0,
+  "wall_mm": 5.96
+}
