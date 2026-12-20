@@ -18,7 +18,7 @@ def raw_command(spline):
                 rates_rad_s=spline["rates_rad_s"],status="pass")
 
 
-def study(*, observe_pose=None, observe_final_pose=None, plant_addition=None):
+def study(*, observe_pose=None, observe_final_pose=None, plant_addition=None, observe_structure=None):
     prior=runner.fixture.load(PARENT,PARENT_SHA)
     spline=runner.fixture.load(loads.PARENT,prior["parent_sha256"])
     if not all(prior["checks"].values()) or prior["task_sha256"]!=spline["task_sha256"]:
@@ -42,7 +42,9 @@ def study(*, observe_pose=None, observe_final_pose=None, plant_addition=None):
     joints=arm.actuated_joints()
     low,high=(np.array([getattr(j,k) for j in joints]) for k in ("lower_limit","upper_limit"))
     positions=[]
-    def observe(state,*_):
+    def observe(state,*beam_response):
+        if observe_structure is not None:
+            observe_structure(state,*beam_response)
         if state["tick"]!=len(positions):
             raise ValueError("Noncontiguous tracked states")
         positions.append(state["q_rad"])

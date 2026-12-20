@@ -3206,4 +3206,12 @@ The [closed-loop comparison](embodiment-riser-bracket-tracking-v1.json) adds a 1
 
 The bracket changed the tracking verdict from pass to fail. Both runs completed 384 controller updates without clipping and confirmed dwell at 2.25 s. The modified simulation evaluated bracket mass and bias at all 3,072 Runge–Kutta stages. A first-step regression checks identical initial commands and different accelerations.
 
-The existing beam calculation omits the force and moment transmitted directly by the bracket. Its displacement estimate cannot qualify the modified structure. Run `python -m projects.manipulator.embodiment_riser_bracket_tracking` to reproduce the rigid simulation.
+The original tracking archive omits the direct bracket load. The [subsequent beam calculation](#bracket-loads) includes that load on the same poses. Run `python -m projects.manipulator.embodiment_riser_bracket_tracking` to reproduce the rigid simulation.
+
+### Bracket loads
+
+The [forearm calculation](embodiment-riser-bracket-structure-v1.json) replays the failed tracking case and adds the bracket force and moment to the beam calculation at 768 substep starts. The pose digest matches the earlier simulation. Projecting the transmitted load onto all six joint axes reproduced the bracket inverse dynamics within 2.61 × 10⁻¹⁸ N·m.
+
+At 0.53125 s, including the direct load increased peak tool displacement from 0.96405 to 0.96585 µm. The remaining margin to the 1 µm limit was 34.15 nm. The largest bending stress magnitude occurred one sample later, with a signed value of −53.51 kPa. The effective support of 1,827,000 N·m/rad exceeded the calculated minimum by 118,169 N·m/rad, above the required margin of 36,500 N·m/rad.
+
+The displacement and stiffness checks passed while transfer tracking still failed. This one-way beam calculation excludes elastic feedback, axial strain, torsional twist, joint strength and between-sample extrema. Run `python -m projects.manipulator.embodiment_riser_bracket_structure`.

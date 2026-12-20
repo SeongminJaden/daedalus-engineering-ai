@@ -17128,3 +17128,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Bracket tracking](embodiment.md#bracket-tracking) increased transfer RMS from 8.302 to 8.538 mm against the 8.420 mm cap. Next include the bracket force and moment in the tracked forearm structural calculation. Cross-check the transmitted load with the bracket inverse dynamics and preserve the failed rigid case. Then compare a bracket-aware control model against the same physical plant without changing gains.
 
 [Lateral slope](pai-2-compression.md#lateral-slope-limits) produced two verified positive-clearance paths at 101% of the limiting slopes. Next quantify the minimum gap along each witness and sensitivity to bounded registration error, including contact at equality. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Direct bracket loads and path registration — 2026-12-21 KST
+
+[Bracket loads](embodiment.md#bracket-loads) passed the sampled displacement and support checks on the failed rigid replay. Next add bracket compensation to the torque model alone, keeping the augmented plant, gains, predictor, estimator algorithm, payload and command fixed. Compare transfer RMS, dwell, clipping, travel and support response including direct bracket load. Retain both successes and failures.
+
+[Probe registration](pai-2-compression.md#probe-registration-clearance) found less than 2 nm of clearance at 101% slope. Next compare paths maximizing the worst planar registration margin under several slope limits, with the archived paths as controls. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

@@ -13946,3 +13946,11 @@ The [bounded route study](workcell-deep-jaw-slope-v1.json) revisits the two oppo
 The values are rounded. The calculation uses decoded coordinates for the exact comparison. At 99% of the limit the available shift is insufficient. Equality would require contact. At 101% a four-point path clears both gates. Verification checks each complete line segment against the expanded obstacles. The 0.8 mm probe remains blocked at every slope because it spans both patches simultaneously.
 
 Run `python -m scripts.deep_jaw_slope`. This planar calculation bounds lateral displacement per unit advance. It imposes no acceleration or force limits.
+
+### Probe registration clearance
+
+The [clearance study](workcell-deep-jaw-clearance-v1.json) holds each 101% slope path fixed and asks how far the entire path can translate in the XZ plane before first contact. The probe remains axis aligned. Expanding the patches by its footprint reduces the check to line segments against rectangles. Splitting each segment where it crosses a rectangle boundary yields quadratic squared distances. The minimum can occur inside a segment, so the calculation checks stationary points as well as endpoints.
+
+The 1 and 2 µm apertures gave minimum distances of approximately 0.75 and 1.50 nm respectively. Both closest points were just inside the diagonal segment near the first patch. A Euclidean translation bound at 99% of the unrounded distance preserves positive clearance in every direction. At equality a translation toward the closest point reaches contact. The archive gives the corresponding offset vectors.
+
+Run `python -m scripts.deep_jaw_clearance`. These are numerical margins for synthetic geometry. They provide no evidence of nanometre positioning accuracy or physical assembly feasibility.

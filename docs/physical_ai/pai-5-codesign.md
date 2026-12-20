@@ -202,3 +202,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Bracket forward dynamics](embodiment.md#bracket-forward-dynamics) reproduced commanded accelerations under the prescribed torques. Keep controller settings fixed in the first integrated comparison to isolate the effect of the added mass.
 
 [Plant-only bracket tracking](embodiment.md#bracket-tracking) failed transfer accuracy despite surviving torque and travel checks. Preserve the fixed-controller case when testing model compensation and include the direct bracket load before scoring deflection.
+
+[Direct bracket loads](embodiment.md#bracket-loads) leave 34.15 nm of sampled displacement margin on the failed tracking case. Repeat this check on any compensated trajectory because the critical load depends on motion.

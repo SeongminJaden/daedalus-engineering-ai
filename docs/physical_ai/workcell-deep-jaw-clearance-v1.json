@@ -1,0 +1,64 @@
+{
+  "parent_sha256": "630eefe190fb29843b853da614375270a7e37075b3bd689b17461a3efff3707f",
+  "results": [
+    {
+      "contact_offset_zx_nm": [
+        -0.0011306222637835163,
+        -0.7499982936935928
+      ],
+      "fraction": 5.653110513392558e-09,
+      "mesh_sha256": "f4089d7c758eb53c217f986be203d132bdfe3104be84c480a7e639cf5ca5b648",
+      "minimum_gap_nm": 0.7499991458995164,
+      "obstacle": "patch-0",
+      "segment": 1,
+      "trials": [
+        {
+          "contact_possible": false,
+          "positive_clearance": true,
+          "ratio": 0.99
+        },
+        {
+          "contact_possible": true,
+          "positive_clearance": false,
+          "ratio": 1.0
+        },
+        {
+          "contact_possible": true,
+          "positive_clearance": false,
+          "ratio": 1.01
+        }
+      ],
+      "width_um": 1
+    },
+    {
+      "contact_offset_zx_nm": [
+        -0.004522458222590979,
+        -1.4999863610032529
+      ],
+      "fraction": 2.2612287890876765e-08,
+      "mesh_sha256": "b5ee66bca1e83d3876f7920f43f3156d872daba8d9fb13e89eab17a8ad652e94",
+      "minimum_gap_nm": 1.4999931785925413,
+      "obstacle": "patch-0",
+      "segment": 1,
+      "trials": [
+        {
+          "contact_possible": false,
+          "positive_clearance": true,
+          "ratio": 0.99
+        },
+        {
+          "contact_possible": true,
+          "positive_clearance": false,
+          "ratio": 1.0
+        },
+        {
+          "contact_possible": true,
+          "positive_clearance": false,
+          "ratio": 1.01
+        }
+      ],
+      "width_um": 2
+    }
+  ],
+  "schema": "daedalus.deep_jaw_clearance.v1"
+}

@@ -1230,3 +1230,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Forward dynamics checks](embodiment.md#bracket-forward-dynamics) record extrema with their command segment, subdivision and time. The solves reuse the prescribed samples and do not add independent episodes.
 
 [Bracket tracking](embodiment.md#bracket-tracking) retains the failed transfer, trajectory digest, baseline hash and individual rigid checks. The unassessed structural label must remain distinct from a pass.
+
+[Bracket loads](embodiment.md#bracket-loads) reuse the failed tracking pose digest. The direct-load calculation adds sampled displacement and stiffness verdicts without changing the original incomplete structural record or the rigid failure.

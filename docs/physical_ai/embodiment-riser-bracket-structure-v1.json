@@ -1,0 +1,96 @@
+{
+  "displacement_limit_m": 1e-06,
+  "displacement_pass": true,
+  "legacy_peak_m": 9.64047560385087e-07,
+  "max_joint_wrench_residual_nm": 2.6020852139652106e-18,
+  "maximum_support_nm_rad": null,
+  "minimum_support_nm_rad": 1708831.3316749318,
+  "no_finite_support_samples": 0,
+  "parent_sha256": "46d874acb1fed489ad3e501a926b38e6bf26020a5eef3ddc566f16f6fbbd219f",
+  "peaks": {
+    "bending_pa": {
+      "bending_pa": -53510.288541652175,
+      "bracket_tip_force_local_n": [
+        0.015703748761076674,
+        -0.008070061223535471,
+        -0.0001283521248729156
+      ],
+      "bracket_tip_moment_local_nm": [
+        -0.00036103747887962886,
+        -0.000645160308867167,
+        -0.003610132254653911
+      ],
+      "corner_yz_sign": [
+        -1,
+        1
+      ],
+      "direct_tool_displacement_local_m": [
+        7.999858183333728e-10,
+        -1.5930149064941751e-09,
+        2.6667549029987585e-10
+      ],
+      "displacement_m": 9.657938795834304e-07,
+      "legacy_displacement_same_tick_m": 9.639920090228207e-07,
+      "moment_local_nm": [
+        -0.16263675620353704,
+        -0.28241434670748206,
+        -2.654543265970871
+      ],
+      "tick": 103,
+      "time_s": 0.5364583333333334,
+      "tool_vector_local_m": [
+        4.2187038561298194e-07,
+        -8.603686449933757e-07,
+        1.2061919538709561e-07
+      ]
+    },
+    "displacement_m": {
+      "bending_pa": -53466.58913024847,
+      "bracket_tip_force_local_n": [
+        0.01570415846528745,
+        -0.008065399296354882,
+        -0.00012678166688027587
+      ],
+      "bracket_tip_moment_local_nm": [
+        -0.0003591550960633281,
+        -0.0006425317166788209,
+        -0.003610306934859548
+      ],
+      "corner_yz_sign": [
+        -1,
+        1
+      ],
+      "direct_tool_displacement_local_m": [
+        7.995776162455331e-10,
+        -1.5933633821170934e-09,
+        2.657254704144055e-10
+      ],
+      "displacement_m": 9.658494001080454e-07,
+      "legacy_displacement_same_tick_m": 9.64047560385087e-07,
+      "moment_local_nm": [
+        -0.16253507804835798,
+        -0.2802889798520894,
+        -2.6545432659708856
+      ],
+      "tick": 102,
+      "time_s": 0.53125,
+      "tool_vector_local_m": [
+        4.2166855692187667e-07,
+        -8.606535859389031e-07,
+        1.1973344062124156e-07
+      ]
+    }
+  },
+  "pose_sha256": "22b9063b5d5de2f004e45b4f24bd8cc787a1418e9d29621741b924320ee0689e",
+  "required_stiffness_margin_nm_rad": 36500,
+  "rigid_failures": [
+    "tracking"
+  ],
+  "schema": "daedalus.riser_bracket_structure.v1",
+  "scope": "One-way sampled bending, shear and rotational support response including the direct bracket force and moment. No flex feedback, torsional twist, axial strain, mount strength or intersample bound.",
+  "structural_samples": 768,
+  "support_headroom_nm_rad": 118168.6683250682,
+  "support_margin_pass": true,
+  "support_nm_rad": 1827000.0,
+  "transfer_rms_m": 0.008537763184435346
+}
