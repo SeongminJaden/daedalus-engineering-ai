@@ -2030,3 +2030,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_design_thick_half
 | 6.12 | 0.982818 | 8.349902 / 8.414869 | 242.153 |
 
 Both schedules meet the support criterion and confirm dwell at 2.25 s across the three readings. The low reading raises required stiffness by 9,104 and 9,035 N·m/rad relative to the exact reading for three and four updates respectively. The high reading reduces the modeled peak but produces the largest transfer RMS error for both schedules. The four-update intervals retain their original support metadata. Their pre-update histories remain unverified.
+
+### Six thicker forearm conditions
+
+Run `python -m projects.manipulator.embodiment_fixture_section_design_thick_matrix` for the [6.10 mm matrix](embodiment-fixture-section-design-thick-matrix-v1.json). Two zero-offset runs complete the comparison across three readings and two encoder offsets at station 01. Keep the nominal ratings selected on the 5.90 mm wall.
+
+| Updates | Support and dwell passes | Worst transfer RMS (mm) | Minimum stiffness margin (N·m/rad) |
+|---|---:|---:|---:|
+| 3 | 6/6 | 8.415869 | 36,940 |
+| 4 | 6/6 | 8.481249 | 36,107 |
+
+Both schedules have their largest transfer RMS error at the 6.08 mm reading with zero offset. Their smallest stiffness margins occur at the same reading with half-bin offset. The high reading at zero offset gives a smaller three-update transfer RMS error of 8.393635 mm but increases terminal position error from 289.659 to 473.671 µm relative to the low reading. The four-update controls retain their archived support labels and lack pre-update hashes.

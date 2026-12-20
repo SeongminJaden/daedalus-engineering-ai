@@ -35,7 +35,7 @@ def partition(limit,start,end,tolerance=.001,*,length=LENGTH):
     return result
 
 
-def capacity(path,control):
+def placement(path,control):
     if sha256(path.read_bytes()).hexdigest()!=control["sha256"]:
         raise ValueError("Changed workcell")
     tracks = {m.metadata["name"]:m for m in trimesh.load_scene(path,process=False).dump()}
@@ -49,8 +49,13 @@ def capacity(path,control):
             else:
                 z = surface_vertices(mesh,[a/1000,b/1000])[:,2]*1000
             extents[i] = [float(z.min()),float(z.max())]
-        return summarize([dict(gaps=screen(extents,(1,4)))])["translated_max_width_mm"]
+        return summarize([dict(gaps=screen(extents,(1,4)))])
     return limit
+
+
+def capacity(path,control):
+    report = placement(path,control)
+    return lambda a,b:report(a,b)["translated_max_width_mm"]
 
 
 def inspect(path,control):

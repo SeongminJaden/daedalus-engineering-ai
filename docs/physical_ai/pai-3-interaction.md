@@ -395,3 +395,5 @@ The [controller and support selector](embodiment.md#selecting-a-controller-and-s
 [Matched 6.10 mm transfer](embodiment.md#transfer-to-a-thicker-forearm) retains the three-update tracking advantage at both encoder offsets. Both support ratings were selected on the 5.90 mm plant.
 
 [Thick-wall measurement errors](embodiment.md#thicker-forearm-with-signed-reading-errors) separate the reading that governs support from the reading with the largest transfer RMS error at half-bin offset. Retain both extremes for design screening.
+
+[Six thicker forearm conditions](embodiment.md#six-thicker-forearm-conditions) preserve both rating checks. The low reading governs worst tracking and support at different encoder offsets, so both offsets matter when ranking designs.

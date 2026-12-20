@@ -16534,3 +16534,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Thick-wall half-bin comparisons](embodiment.md#thicker-forearm-with-signed-reading-errors) passed at all three readings. Next complete the two perturbed thick-wall readings at zero offset on station 01 and aggregate both offsets before extending the design selector.
 
 [WEB 400 axial error](pai-2-compression.md#axial-error-and-lateral-adjustment) changed the 4 mm tool verdict at −0.50 mm. The 3.5 mm tool requires lateral adjustment over ±0.25 mm. Next quantify how many discrete Z commands cover the 3.5 mm tool over ±1 mm and whether a coarse X measurement suffices. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Thick-wall matrix and discrete separator commands — 2026-12-20 KST
+
+[Station 01 thicker forearm](embodiment.md#six-thicker-forearm-conditions) passed all six comparisons per schedule. Next extend the design selector to rank the four wall and schedule combinations on matched station 01 conditions, reporting physical mass and worst tracking under stiffness and mass caps. Preserve missing station 02 evidence for the thick wall.
+
+[WEB 400 command tables](pai-2-compression.md#discrete-lateral-commands-for-a-short-separator) require nine lateral shifts at 64 bins and eight at 128. Next optimize the minimum side margin at a fixed command count and test explicit lateral execution error. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

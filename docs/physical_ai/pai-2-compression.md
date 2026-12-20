@@ -12848,3 +12848,15 @@ Run `python -m scripts.workcell_jacket_alignment_error` for the [placement compa
 | 5.0 | −15.187 | −15.187 | −15.187 |
 
 At 4 mm length, the export still interferes for either sign of a 0.25 mm placement error. A −0.50 mm shift allows a fit while +0.50 mm still interferes. The 3.5 mm tool clears every tested position within ±1 mm when lateral adjustment is available, yet a single fixed shift fails over ±0.25 mm. This calculation assumes rigid, full-height blades and exact knowledge of X for the adjustable case.
+
+### Discrete lateral commands for a short separator
+
+Run `python -m scripts.workcell_jacket_commands` for the [command tables](workcell-jacket-commands-v1.json). Divide the ±1 mm axial error range into equal bins around X = 508.01 mm. For each bin, intersect the allowed lateral shifts for both 3.5 mm long, 2.60 mm wide blades over every possible footprint. An empty interval prevents a single command from covering that bin. Otherwise, group intervals by the earliest right endpoint they contain and use the midpoint of each group's intersection. The intervals that start successive groups are disjoint, establishing the minimum command count.
+
+| Axial bins | Bin width (mm) | Minimum distinct Z commands, WEB 400 |
+|---:|---:|---:|
+| 32 | 0.062500 | Infeasible at bin 27, numbered from zero |
+| 64 | 0.031250 | 9 |
+| 128 | 0.015625 | 8 |
+
+The source needs one command at every resolution. On the export, 129 individual placements require at least seven commands even if X is known exactly. Direct clipping of each 64- and 128-bin footprint verified the selected shifts, but the smallest side margins are only about 7 nm. These counts assume exact bin identification and ideal lateral execution. They provide no hardware accuracy guarantee.
