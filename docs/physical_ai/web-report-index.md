@@ -90,3 +90,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Finite pixel coverage](pai-2-compression.md#finite-pixel-coverage) shows that the integration rule can change a local detection result. No WEB output was involved.
 
 [Analytical strip coverage](pai-2-compression.md#analytical-strip-coverage) isolates coarse pixel integration as the cause of 218 local false positives relative to the strip model. This result does not concern a WEB export.
+
+[Compact seam diagnostics](pai-2-compression.md#compact-seam-diagnostics) provide six local GLB controls for future comparisons. No service run is associated with this bundle.

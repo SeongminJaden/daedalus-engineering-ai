@@ -2841,3 +2841,14 @@ Holding station, model assignment and encoder phase fixed gives eight paired com
 | Tracking RMS (µm) | +0.014 | +1.371 |
 
 Increasing thickness reduced displacement and increased tracking error in every pair. No verdict changed. All 16 executed conditions failed the structural criteria. Eight upper-wall conditions remain untested. Both stations share one fixture lineage.
+
+### Upper wall at zero phase
+
+[Checkpoint nine](embodiment-transfer-closed-loop-v9.json) holds the synthetic controller and zero encoder phase fixed while matching the torque, predictor and estimator models to a 5.98 mm wall. Both stations passed tracking and dwell without clipping. The one-way structural estimate over 768 samples per station exceeded the 1 µm displacement limit at both stations.
+
+| Station | Tracking RMS (mm) | Peak displacement (µm) | Effective stiffness margin (N·m/rad) | Displacement change from 5.96 mm (nm) |
+|---|---:|---:|---:|---:|
+| 01 | 8.1888 | 1.2633 | −1,181,621 | −1.181 |
+| 02 | 8.1774 | 1.1786 | −737,153 | −1.127 |
+
+A further 0.02 mm of wall thickness recovered less than 1% of the nominal displacement excess at either station. Six conditions remain unexecuted. Reproduce the pair with `python -m projects.manipulator.embodiment_transfer_closed_loop_v9`.

@@ -51,7 +51,7 @@ def extend(version,parent_sha):
         any(c["condition"]!=protocol["evaluation_cells_per_target"][index] for c in added)):
         raise ValueError("Unexpected new replay coordinates")
     report=runner.report(manifest,protocol,parent["development_parity"],parent["cases"]+added)
-    report.update({k:v for k,v in parent.items() if k.endswith("_wall_comparison")})
+    report.update({k:v for k,v in parent.items() if k.endswith("_wall_comparison") or k=="wall_delta_summary"})
     report.update(schema=f"daedalus.transfer_closed_loop.v{version}",parent_file=name,parent_sha256=parent_sha,
                   added_cases=len(added),progress="next_pair_assessed",scope=parent["scope"])
     return report

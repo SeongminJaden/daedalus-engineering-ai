@@ -16942,3 +16942,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Checkpoint eight](embodiment.md#eight-paired-wall-comparisons) records 16 structural failures. Next run the registered 5.98 mm matched zero-phase pair. Preserve the lower-to-nominal summary, compare upper against nominal under identical conditions and refresh the site digest.
 
 [Analytical coverage](pai-2-compression.md#analytical-strip-coverage) identified 218 coarse integration false positives at 1.5 µm. Next use the strip reference to choose a compact diagnostic set that includes threshold-adjacent hits, misses and zero controls, retaining source hashes and view coordinates. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Upper wall and compact seam diagnostics — 2026-12-21 KST
+
+[Checkpoint nine](embodiment.md#upper-wall-at-zero-phase) records 18 structural failures. Next run the registered 5.98 mm matched half-bin pair with the v9 digest pinned. Compare against nominal, retain prior summaries and refresh the site digest.
+
+[Compact seam diagnostics](pai-2-compression.md#compact-seam-diagnostics) reproduce all twelve local decisions. Next independently replay the exported files using the manifest hashes and view coordinates, rejecting swapped or mutated files. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

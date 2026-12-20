@@ -1,0 +1,244 @@
+{
+  "area_sha256": "0438d21126abc430635f1dbee390ad985d7ede6c4cbd621880c499d4dc6c2f87",
+  "files": {
+    "face-0-gap-0nm.glb": "fab27b5bdac9bdf2837b2e46dabfab7484d015b6e68f5cbaf40308bfbad4d83e",
+    "face-0-gap-1500nm.glb": "1d062d1923df6aef0a9a30e7e6883132be4d35a9793e1f689806f93a6bd4c3ad",
+    "face-0-gap-2000nm.glb": "4fc6636a92cd71908f933401b4f25e47378c3cc255fae29205bd852120d55195",
+    "face-384-gap-0nm.glb": "28799bcbe6a57897df757957656261e0e46a2087af3c0193da0f127a90273bf3",
+    "face-384-gap-1500nm.glb": "f608e15258c4222f9b38340d59d6d9a69060d73d5d33c7e8b5f1595c1cad16ea",
+    "face-384-gap-2000nm.glb": "27780ec421932381a34967c430215597b5b91a9ce714f9cb7098bea2275d30ba"
+  },
+  "frame_size": [
+    4,
+    2
+  ],
+  "minimum_change": 0.25,
+  "near_depth_um": 1,
+  "pixel_pitch_m": 8e-06,
+  "schema": "daedalus.seam_diagnostics.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2",
+  "subrays_per_side": 16,
+  "viewing_direction": "+Y",
+  "views": [
+    {
+      "camera_center_xz_m": [
+        0.9509918595395013,
+        -0.6902698208808199
+      ],
+      "cases": [
+        {
+          "analytical_fraction": 0.0,
+          "decoded_um": 0.0,
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "sampled_fraction": 0.0
+        },
+        {
+          "analytical_fraction": 0.20387941087314587,
+          "decoded_um": 1.4911293636586194,
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "sampled_fraction": 0.20703125
+        },
+        {
+          "analytical_fraction": 0.2772040912047784,
+          "decoded_um": 2.0274100182628683,
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "sampled_fraction": 0.27734375
+        }
+      ],
+      "face": 0,
+      "layout": "square",
+      "offsets_pixels": [
+        [
+          -0.25,
+          -0.25
+        ],
+        [
+          -0.25,
+          0.25
+        ],
+        [
+          0.25,
+          -0.25
+        ],
+        [
+          0.25,
+          0.25
+        ]
+      ],
+      "plane_y_m": 0.7459999918937683,
+      "roll_deg": 22.5,
+      "selected_for": "miss",
+      "shift_um": -1.5,
+      "view_id": "edge-0-view-2",
+      "view_index": 2
+    },
+    {
+      "camera_center_xz_m": [
+        0.9509958583378918,
+        -0.6902699189187264
+      ],
+      "cases": [
+        {
+          "analytical_fraction": 0.0,
+          "decoded_um": 0.0,
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "sampled_fraction": 0.0
+        },
+        {
+          "analytical_fraction": 0.19978016382361552,
+          "decoded_um": 1.4911293636586194,
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "sampled_fraction": 0.203125
+        },
+        {
+          "analytical_fraction": 0.2716305610080685,
+          "decoded_um": 2.0274100182628683,
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "sampled_fraction": 0.27734375
+        }
+      ],
+      "face": 0,
+      "layout": "square",
+      "offsets_pixels": [
+        [
+          -0.25,
+          -0.25
+        ],
+        [
+          -0.25,
+          0.25
+        ],
+        [
+          0.25,
+          -0.25
+        ],
+        [
+          0.25,
+          0.25
+        ]
+      ],
+      "plane_y_m": 0.7459999918937683,
+      "roll_deg": 67.5,
+      "selected_for": "hit",
+      "shift_um": 2.5,
+      "view_id": "edge-0-view-38",
+      "view_index": 38
+    },
+    {
+      "camera_center_xz_m": [
+        0.9475809382019658,
+        -0.6979625000780808
+      ],
+      "cases": [
+        {
+          "analytical_fraction": 0.0,
+          "decoded_um": 0.0,
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "sampled_fraction": 0.0
+        },
+        {
+          "analytical_fraction": 0.20177408653597884,
+          "decoded_um": 1.475729577070015,
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "sampled_fraction": 0.203125
+        },
+        {
+          "analytical_fraction": 0.27090534244682624,
+          "decoded_um": 1.9813397909437507,
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "sampled_fraction": 0.2734375
+        }
+      ],
+      "face": 384,
+      "layout": "square",
+      "offsets_pixels": [
+        [
+          -0.25,
+          -0.25
+        ],
+        [
+          -0.25,
+          0.25
+        ],
+        [
+          0.25,
+          -0.25
+        ],
+        [
+          0.25,
+          0.25
+        ]
+      ],
+      "plane_y_m": 0.7459999918937683,
+      "roll_deg": 67.5,
+      "selected_for": "miss",
+      "shift_um": -2.5,
+      "view_id": "edge-384-view-33",
+      "view_index": 33
+    },
+    {
+      "camera_center_xz_m": [
+        0.9475823173248414,
+        -0.6979639485324619
+      ],
+      "cases": [
+        {
+          "analytical_fraction": 0.0,
+          "decoded_um": 0.0,
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "sampled_fraction": 0.0
+        },
+        {
+          "analytical_fraction": 0.19771669214647358,
+          "decoded_um": 1.475729577070015,
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "sampled_fraction": 0.19921875
+        },
+        {
+          "analytical_fraction": 0.26545781528711465,
+          "decoded_um": 1.9813397909437507,
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "sampled_fraction": 0.26953125
+        }
+      ],
+      "face": 384,
+      "layout": "square",
+      "offsets_pixels": [
+        [
+          -0.25,
+          -0.25
+        ],
+        [
+          -0.25,
+          0.25
+        ],
+        [
+          0.25,
+          -0.25
+        ],
+        [
+          0.25,
+          0.25
+        ]
+      ],
+      "plane_y_m": 0.7459999918937683,
+      "roll_deg": 22.5,
+      "selected_for": "hit",
+      "shift_um": -0.5,
+      "view_id": "edge-384-view-3",
+      "view_index": 3
+    }
+  ]
+}

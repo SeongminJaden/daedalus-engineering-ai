@@ -625,3 +625,5 @@ The [width controls](pai-2-compression.md#opening-width-and-missed-views) includ
 The [pixel coverage comparison](pai-2-compression.md#finite-pixel-coverage) records the subray budget and foreground threshold explicitly. All images are numerical controls independent of APP execution.
 
 The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks local sampling convergence before interpreting rendered differences. The 32 × 32 grid uses a mathematical model without APP execution.
+
+[Compact seam diagnostics](pai-2-compression.md#compact-seam-diagnostics) provide six local GLB controls for future comparisons. No service run is associated with this bundle.

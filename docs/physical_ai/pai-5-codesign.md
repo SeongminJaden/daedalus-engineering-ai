@@ -140,3 +140,5 @@ At the [lower endpoint](embodiment.md#inspection-riser-lower-wall), every model 
 [Equal-bias comparisons](embodiment.md#constant-bias-at-zero-phase) show small displacement reductions at the nominal wall while both structural failures persist. Retain the same bias for the nominal half-bin pair.
 
 [Eight paired comparisons](embodiment.md#eight-paired-wall-comparisons) show consistent but small displacement reductions. Keep the upper-wall sweep independent of these findings and preserve the preselected schedule.
+
+The [upper-wall pair](embodiment.md#upper-wall-at-zero-phase) reduced estimated displacement by only 1.13–1.18 nm relative to nominal. The remaining excess exceeds 178 nm at both stations, motivating a separate support redesign study after the registered sweep.

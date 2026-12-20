@@ -13629,3 +13629,9 @@ Run `python -m scripts.workcell_seam_area` to reproduce the [area comparison](wo
 | Analytical strip | 0 / 256 | 256 / 256 | 0 |
 
 The mesh and strip sampling calculations agreed pixel by pixel through 16 × 16. The 32 × 32 row uses strip samples only. The 218 coarse-grid detections at 1.5 µm were false positives relative to the analytical strip. Matching the binary decision at 8 × 8 did not eliminate area error. The comparison covers two local edges and assumes uniform pixel sensitivity.
+
+### Compact seam diagnostics
+
+The [diagnostic manifest](workcell-seam-diagnostics-v1.json) pairs three openings at four fixed camera poses. For each bushing face (0 and 384), we selected the view closest to 25% analytical pixel coverage change at each of 1.5 and 2 µm from 128 candidates. All four selected views use a square layout. Analytical peaks span 19.77–20.39% at 1.5 µm and 26.55–27.72% at 2 µm. A 16 × 16 subray grid reproduced all twelve threshold decisions. The zero controls showed no change.
+
+Run `python -m scripts.workcell_seam_diagnostics --export /path/to/new-dir` to write six hashed GLBs into a new directory. Existing directories are refused. These deliberately selected local views test the decision boundary. They provide no estimate of detection frequency in production or performance after service compression.

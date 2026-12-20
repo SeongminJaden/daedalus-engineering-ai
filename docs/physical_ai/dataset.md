@@ -1168,3 +1168,5 @@ The [fourth transfer checkpoint](embodiment-transfer-closed-loop-v4.json) comple
 [Checkpoint seven](embodiment-transfer-closed-loop-v7.json) adds two torque-only zero-phase trials. The comparison matches the signed predictor bias across thicknesses. Both earlier matched-model comparisons are retained.
 
 [Checkpoint eight](embodiment-transfer-closed-loop-v8.json) retains all eight lower-to-nominal pairs, with extrema and the coordinates at which they occurred. Count 16 reserved episodes. Differences and summary rows are derived from those episodes.
+
+[Checkpoint nine](embodiment.md#upper-wall-at-zero-phase) preserves the first 16 records and adds two matched 5.98 mm zero-phase trials. Both are simulated structural failures from the same fixture lineage.
