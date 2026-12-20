@@ -16780,3 +16780,9 @@ The [registration figure](workcell-probe-transfer.svg) distinguishes placement a
 [Step three](embodiment.md#retiming-payload-adoption-at-the-original-rating) passed the two limiting simulations at the original rating. Next freeze its exact fractions and run matched half-bin and torque-only zero on station 01. Compare all four outcomes with B without tuning the schedule again.
 
 [WEB 415](pai-2-compression.md#insertion-below-the-tilt-threshold) showed interference in 68 of 1,800 probe-directed insertion settings despite no tilt flags. The original bore blocked 36 replayed directions. Both local source-on-source controls passed all settings. Next compare local and ring estimates on the same registration grid for job 415. No new organizer email. Live replies and APP eligibility remain unverified. No uploads or spending.
+
+### Completed schedule matrix and ring comparison — 2026-12-20 KST
+
+[Retiming](embodiment.md#frozen-schedule-at-station-01) passed 4/4 station 01 cases versus 2/4 for B. Next transfer the frozen schedule to panel_rows-02 at zero quantizer phase with matched and torque-only geometry, paired against the prior station 02 controls.
+
+[WEB 415](pai-2-compression.md#local-and-distributed-depth-samples-at-equal-ray-count) showed ten blocked offsets for the selected local probe. Each distributed four-ray phase cleared all 25. The local APP source check cleared every layout. Next transfer the fixed layout comparison to bushing-3-0 in WEB 400 without reselecting settings. No organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

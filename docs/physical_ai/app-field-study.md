@@ -561,3 +561,15 @@ for name in ("bushing-2-5", "bushing-3-0"):
     row = evaluate(parts[name], parts[name], 15)
     assert row["source"]["counts"]["within_clear"] == 1800
 ```
+
+The [equal-ray comparison](pai-2-compression.md#local-and-distributed-depth-samples-at-equal-ray-count) provides eight layouts for a future isolated placement. The following source-only check returned a minimum radial clearance of 396.97 µm. For a desktop comparison pass the returned mesh as the second argument and retain missing rays as failed coverage checks.
+
+```python
+import trimesh
+from scripts.workcell_ring_registration import ROOT, evaluate, summarize
+
+source = trimesh.load_scene(ROOT / "isolated-bushing-415-source.glb", process=False).to_mesh()
+controls = summarize(evaluate(source, source))
+assert len(controls) == 8
+assert all(row["blocked"] == [0, 0] for row in controls.values())
+```

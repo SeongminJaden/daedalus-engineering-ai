@@ -2481,3 +2481,16 @@ Extrapolate the matched tracking change and torque-only stiffness change from A 
 | Matched, zero | 8.417945 | 0.986121 | 49,003 |
 
 Both simulations met dwell without clipping. Each retained its corresponding B fit and first 98 samples. In the torque-only half-bin case the schedule reversed a 4,994 N·m/rad shortfall into a 3,343 N·m/rad surplus. The matched zero-phase run retained 2.055 µm tracking headroom. Two other phase and geometry combinations remain untested with this schedule.
+
+### Frozen schedule at station 01
+
+Run `python -m projects.manipulator.embodiment_wall_profile_schedule_matrix` for the [paired results](embodiment-wall-profile-schedule-matrix-v1.json). Keep the selected cumulative update fractions fixed. Test matched geometry at half-bin phase and torque-only correction at zero phase, then join the two preceding simulations. The physical wall remains 5.94 mm and the nominal support rating remains 2,030,000 N·m/rad.
+
+| Geometry | Phase | B margin (N·m/rad) | Retimed margin (N·m/rad) | Retimed tracking RMS (mm) |
+|---|---|---:|---:|---:|
+| Matched | Zero | 41,059 | 49,003 | 8.417945 |
+| Matched | Half | 34,732 | 42,963 | 8.312097 |
+| Torque only | Zero | 37,840 | 45,890 | 8.381995 |
+| Torque only | Half | 31,506 | 39,843 | 8.284078 |
+
+The retimed schedule passed all four combinations. B passed two. Each pair shared its first 98 samples and fitted payload. The smallest tracking headroom was 2.055 µm at matched zero phase. The smallest stiffness surplus was 3,343 N·m/rad at torque-only half phase. Peak sampled displacement reached 0.989 µm. All four retimed runs reached dwell without clipping. Selection and testing used the same development station, so independent transfer remains open.

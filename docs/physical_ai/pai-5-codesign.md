@@ -86,3 +86,5 @@ In the [station 01 factorial](embodiment.md#geometry-assignment-factorial), torq
 The [station 01 support calculation](embodiment.md#support-sizing-across-quantizer-phases) rules out profile B under a nominal ceiling of 2,030,000 N·m/rad across the four tested conditions. The relaxed ceiling is a design sensitivity study. Component availability remains unknown.
 
 [Retiming two cumulative updates](embodiment.md#retiming-payload-adoption-at-the-original-rating) recovered the original support rating for the two limiting development cases. Complete the remaining paired simulations before treating this as a substitute for a larger support.
+
+The [frozen update schedule](embodiment.md#frozen-schedule-at-station-01) passed all four station 01 combinations at the original support rating. The next transfer must preserve the four fractions, physical wall, model assignments and acceptance limits.

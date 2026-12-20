@@ -23,12 +23,13 @@ def guided_margin_um(mesh, pivot, slope, pin_radius_mm):
     return 1000 * (1000 * radial_m - pin_radius_mm)
 
 
-def ring_alignments(mesh, original, pivot, *, occlusion=False):
+def ring_alignments(mesh, original, pivot, *, occlusion=False, probe_shift_m=(0., 0.)):
     # Fixed phase avoids seams and keeps the sites identical for every mesh.
     angles = 2 * np.pi * (np.arange(16) + .5) / 16
     offsets = .015 * np.column_stack([np.cos(angles), np.sin(angles)])
-    heights, _ = first_hits([("bushing", mesh)], 1, 1, pivot[0] + offsets[:, 0],
-                             pivot[2] + offsets[:, 1])
+    # Move only the inspection rays. The pin retains its original CAD pivot.
+    x, z = np.asarray(pivot)[[0, 2]] + np.asarray(probe_shift_m)
+    heights, _ = first_hits([("bushing", mesh)], 1, 1, x + offsets[:, 0], z + offsets[:, 1])
     if not np.isfinite(heights).all():
         raise ValueError("An inspection ray missed the bushing")
     def fit(sites):

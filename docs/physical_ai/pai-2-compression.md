@@ -13301,3 +13301,16 @@ All three vertical controls cleared. On job 415, a 4 mm span rotated by 40° at 
 python -m scripts.workcell_probe_insertion artifacts/beta/complex-workcell-001/workcell_glb.low.glb \
   artifacts/beta/bushing-control-001/bushing-3-0_glb.low.glb
 ```
+
+### Local and distributed depth samples at equal ray count
+
+Run `python -m scripts.workcell_ring_registration RETURNED_415.glb` for the [paired offsets and radial margins](workcell-ring-registration-v1.json). Use the previously identified job 415 setting at site 15, with a 4 mm span and 40° rotation. Compare those four local rays with four sites spaced 90° apart on the 15 mm sampling ring. Translate both layouts by the same 25 offsets while holding the 19.2 mm pin pivot fixed. Fit the ring plane separately for each starting phase.
+
+| Direction estimate | Blocked on export | Worst export margin (µm) | Worst source replay margin (µm) |
+|---|---:|---:|---:|
+| Four local rays | 10 / 25 | −58.35 | −45.81 |
+| Four ring sites, four phases | 0 / 100 | +315.73 | +344.63 |
+| Eight ring sites, two phases | 0 / 50 | +327.45 | +356.69 |
+| Sixteen ring sites | 0 / 25 | +350.61 | +381.76 |
+
+Each four-site phase cleared all 25 offsets. The experiment isolates the benefit of sampling a wider area in this selected case. The local layout was selected from a known failure, and the ring fits reuse samples across phases and densities. The counts do not estimate relative failure rates. Wider sampling also requires visibility across the face.
