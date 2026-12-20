@@ -13656,3 +13656,11 @@ The [registration sweep](workcell-seam-registration-v1.json) holds the zero-gap 
 Across 80 lateral shifts, mismatched coordinates produced 16 false alarms and missed 28 gaps. Matching the grid recovered all 80 gap signals. At all 24 depth shifts beyond 1 µm, both candidates differed maximally from the fixed reference yet became indistinguishable from each other. A shared camera therefore needs a separate foreground validity check.
 
 Run `python -m scripts.seam_registration /path/to/new-dir` on the exported diagnostic controls. These are local sensitivity measurements at selected poses. The counts cannot estimate the frequency of errors in service outputs.
+
+### Foreground validity
+
+Before interpreting a shared-camera difference, we checked the nearest unchanged coplanar triangle centroid outside the modified face. The [foreground archive](workcell-seam-foreground-v1.json) records faces 24 and 408 and their world coordinates. The reference grid shares the seam camera rotation, lateral offset and depth gate. Every subray must reach the foreground in all three local files.
+
+The check rejected all 24 out-of-gate depth perturbations. We recorded their decisions as missing. It retained all 80 lateral shifts, 16 in-gate depth shifts and four aligned comparisons. Each retained pair detected the 2 µm opening. This reference verifies depth coverage only. A uniform patch cannot establish lateral alignment.
+
+Run `python -m scripts.seam_foreground /path/to/new-dir` on the exported controls. Face correspondence is known for these synthetic meshes. Remeshed service outputs may require a world-coordinate reference.

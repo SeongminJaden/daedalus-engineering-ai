@@ -146,3 +146,5 @@ The [upper-wall pair](embodiment.md#upper-wall-at-zero-phase) reduced estimated 
 [Matched half-bin trials](embodiment.md#upper-wall-at-half-bin-phase) reproduced the small displacement reduction under the second encoder origin. Neither station passed the support constraints at either phase.
 
 [Upper-wall torque-only trials](embodiment.md#upper-wall-with-model-bias) show opposite tracking responses to increasing wall thickness across the two stations. Retain station-level contrasts when reporting the full sweep.
+
+The [complete riser sweep](embodiment.md#complete-riser-sweep) leaves at least 178.6 nm of excess displacement across the registered conditions. Estimate the rigid-support limit on development loads before allocating further trials to wall thickness or controller adaptation. Treat redesign informed by the completed sweep as exploratory.

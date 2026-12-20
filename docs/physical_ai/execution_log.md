@@ -16960,3 +16960,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Checkpoint eleven](embodiment.md#upper-wall-with-model-bias) records 22 structural failures. Next run the final 5.98 mm torque-only half-bin pair with v11 pinned. Summarize all eight upper-minus-nominal pairs separately from the lower comparison, retain station differences, check the complete roster and update the site.
 
 [Registration sensitivity](pai-2-compression.md#registration-sensitivity) identified 24 depth offsets where the two controls became indistinguishable. Next add a foreground validity check using a reference surface independent of the gap. Measure rejection of invalid depth and retention of valid lateral comparisons. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Registered sweep complete and foreground checks — 2026-12-21 KST
+
+[All 24 conditions](embodiment.md#complete-riser-sweep) passed dwell without torque clipping and failed both structural checks. Freeze v12. Next separate support compliance from link bending on development loads by computing the rigid-support limit and minimum feasible support stiffness. Verify against the current finite-support baseline and retain impossible cases. Use fresh held-out tasks for any subsequent redesign evaluation.
+
+[Foreground validity](pai-2-compression.md#foreground-validity) rejected 24 invalid depth cases and retained 100 comparisons. Next transfer the fixed reference coordinates to reordered or retessellated controls without face correspondence and include an occluded reference as a negative control. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

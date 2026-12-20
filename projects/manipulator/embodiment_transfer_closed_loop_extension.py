@@ -9,7 +9,7 @@ runner=v2.v1
 
 def validate(manifest,protocol,parent,index):
     cells=protocol["evaluation_cells_per_target"]
-    if not 0<=index<len(cells):
+    if not 0<=index<=len(cells):
         raise ValueError("Invalid cell index")
     sources=parent["source_sha256"]
     if (sources.get(runner.COMMANDS)!=runner.COMMANDS_SHA or
@@ -43,6 +43,8 @@ def extend(version,parent_sha):
     parent=runner.fixture.load(name,parent_sha)
     if parent["schema"]!=f"daedalus.transfer_closed_loop.v{version-1}":
         raise ValueError("Parent schema mismatch")
+    if index >= len(protocol["evaluation_cells_per_target"]):
+        raise ValueError("No remaining registered pair")
     validate(manifest,protocol,parent,index)
     names=[t["task_id"] for t in manifest["tasks"]]
     with ProcessPoolExecutor(max_workers=2) as pool:

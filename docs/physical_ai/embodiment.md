@@ -2874,3 +2874,16 @@ The estimated reduction from increasing thickness rounds to the same thousandth 
 | 02 | 8.1589 | 1.1791 | −739,212 | +0.063 |
 
 Increasing thickness reduced estimated peak displacement by 1.173 and 1.128 nm respectively. The tracking changes have opposite signs across stations. Reproduce with `python -m projects.manipulator.embodiment_transfer_closed_loop_v11`.
+
+### Complete riser sweep
+
+The [final register](embodiment-transfer-closed-loop-v12.json) covers two stations, three wall thicknesses, two model assignments and two encoder origins. All 24 rigid simulations passed dwell without torque clipping. Every one-way support estimate exceeded the 1 µm displacement limit and failed the lower stiffness margin. These trials share a fixture lineage and a fixed synthetic controller.
+
+| Station | Peak displacement across 12 conditions (µm) | Final torque-only half-bin RMS at 5.98 mm (mm) |
+|---|---:|---:|
+| 01 | 1.2633–1.2664 | 8.1380 |
+| 02 | 1.1786–1.1814 | 8.1450 |
+
+Moving from 5.96 to 5.98 mm reduced displacement by 1.116–1.183 nm in all eight pairs. Tracking RMS rose in six. The two reductions occurred under torque-only correction at station 01 with zero phase and station 02 with half-bin phase. Even the smallest remaining displacement excess was 178.6 nm. The next design question is how much of that excess originates in support compliance.
+
+Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v12` to replay the final pair from checkpoint eleven and reconstruct both sets of paired comparisons. No hardware measurements enter the register.

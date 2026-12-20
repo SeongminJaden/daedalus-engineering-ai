@@ -96,3 +96,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Independent replay](pai-2-compression.md#independent-bundle-replay) verifies the local control files and camera poses before any service comparison.
 
 [Registration sensitivity](pai-2-compression.md#registration-sensitivity) shows why comparisons must share camera coordinates and verify the foreground depth gate. This sweep used local controls only.
+
+[Foreground validity](pai-2-compression.md#foreground-validity) distinguishes 24 invalid local depth comparisons from negative seam detections.

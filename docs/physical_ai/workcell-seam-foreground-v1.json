@@ -1,0 +1,1033 @@
+{
+  "manifest_sha256": "1d2bf1ed248679a633ff96ad1c2893ea82a155c822f6d16a927a53393eb10e27",
+  "poses": [
+    {
+      "center_xz_m": [
+        0.9559674859046936,
+        -0.6909645398457845
+      ],
+      "reference_face": 24,
+      "view": "edge-0-view-2"
+    },
+    {
+      "center_xz_m": [
+        0.9559674859046936,
+        -0.6909645398457845
+      ],
+      "reference_face": 24,
+      "view": "edge-0-view-38"
+    },
+    {
+      "center_xz_m": [
+        0.9506086707115173,
+        -0.7019727428754171
+      ],
+      "reference_face": 408,
+      "view": "edge-384-view-33"
+    },
+    {
+      "center_xz_m": [
+        0.9506086707115173,
+        -0.7019727428754171
+      ],
+      "reference_face": 408,
+      "view": "edge-384-view-3"
+    }
+  ],
+  "registration_sha256": "51508e64ed9b8afcbbeab93062449a780ba7a77d3de34972dab9fb5a8f9ec3ae",
+  "results": [
+    {
+      "axis": "aligned",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -4,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -2,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -1.01,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 1.01,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 2,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 4,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -4,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -2,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -1.01,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 1.01,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 2,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 4,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -4,
+      "valid": false,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -2,
+      "valid": false,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -1.01,
+      "valid": false,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 1.01,
+      "valid": false,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 2,
+      "valid": false,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 4,
+      "valid": false,
+      "view": "edge-0-view-2"
+    },
+    {
+      "axis": "aligned",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -4,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -2,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -1.01,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 1.01,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 2,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 4,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -4,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -2,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -1.01,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 1.01,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 2,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 4,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -4,
+      "valid": false,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -2,
+      "valid": false,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -1.01,
+      "valid": false,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 1.01,
+      "valid": false,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 2,
+      "valid": false,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 4,
+      "valid": false,
+      "view": "edge-0-view-38"
+    },
+    {
+      "axis": "aligned",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -4,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -2,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -1.01,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 1.01,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 2,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 4,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -4,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -2,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -1.01,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 1.01,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 2,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 4,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -4,
+      "valid": false,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -2,
+      "valid": false,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -1.01,
+      "valid": false,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 1.01,
+      "valid": false,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 2,
+      "valid": false,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 4,
+      "valid": false,
+      "view": "edge-384-view-33"
+    },
+    {
+      "axis": "aligned",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -4,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -2,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -1.01,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 1.01,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 2,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "x",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 4,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -4,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -2,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -1.01,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 1.01,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 2,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "z",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 4,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -4,
+      "valid": false,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -2,
+      "valid": false,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": -1.01,
+      "valid": false,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.99,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": -0.5,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.5,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "depth",
+      "detected": true,
+      "min_coverage": 1.0,
+      "offset_um": 0.99,
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 1.01,
+      "valid": false,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 2,
+      "valid": false,
+      "view": "edge-384-view-3"
+    },
+    {
+      "axis": "depth",
+      "detected": null,
+      "min_coverage": 0.0,
+      "offset_um": 4,
+      "valid": false,
+      "view": "edge-384-view-3"
+    }
+  ],
+  "schema": "daedalus.seam_foreground.v1"
+}

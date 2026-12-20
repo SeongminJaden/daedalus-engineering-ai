@@ -62,8 +62,8 @@ def schedule_view():
     return summary + '\n'.join(groups)
 
 
-TRANSFER_FILE = "embodiment-transfer-closed-loop-v11.json"
-TRANSFER_SHA = "1a76e6812b5b69bc7c848962338aa860a261d597e4ad46e277195d8f06bcc6ce"
+TRANSFER_FILE = "embodiment-transfer-closed-loop-v12.json"
+TRANSFER_SHA = "4e8bd8a0bab764833412d9a46a78e405a7c2c5883336b8e8b4918e28344de30e"
 
 
 def transfer_view():
@@ -97,7 +97,7 @@ def transfer_view():
             '<th>Model · phase</th><th>RMS (mm)</th><th>Peak (µm)</th><th>Result</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div></details>'
             '<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/'
-            f'docs/physical_ai/{TRANSFER_FILE}">Feedback trials and pending conditions</a></p>')
+            f'docs/physical_ai/{TRANSFER_FILE}">Complete transfer results and paired wall comparisons</a></p>')
 
 
 def render():

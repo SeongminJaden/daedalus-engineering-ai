@@ -7,11 +7,13 @@ from .embodiment_transfer_closed_loop_v5 import compare
 PARENT_SHA = "a31fedb25afc4376ac3c7f05a1035c526969405171f3b7dd8b3be3460792a09a"
 
 
-def summarize(report):
+def summarize(report, *, upper=False):
+    prefix = "upper_" if upper else ""
+    delta = "upper_minus_nominal" if upper else "nominal_minus_lower"
     pairs = []
     for assignment in ("matched", "torque_only"):
         for phase, origin in ((0., "zero"), (.5, "half")):
-            field = f"{assignment}_{origin}_wall_comparison"
+            field = f"{prefix}{assignment}_{origin}_wall_comparison"
             for row in report[field]:
                 pairs.append(dict(assignment=assignment, velocity_phase=phase, **row))
     expected = {(t, a, p) for t in ("inspection_riser-01","inspection_riser-02")
@@ -20,7 +22,7 @@ def summarize(report):
         raise ValueError("Expected eight distinct same-station and same-model-assignment pairs")
     changes = {}
     for metric in ("transfer_rms_m","peak_displacement_m","effective_margin_nm_rad"):
-        observed = [(r["nominal_minus_lower"][metric],r) for r in pairs if r["nominal_minus_lower"][metric] is not None]
+        observed = [(r[delta][metric],r) for r in pairs if r[delta][metric] is not None]
         bounds = {}
         for name, f in (("minimum", min), ("maximum", max)):
             value = f((v for v,_ in observed),default=None)
@@ -28,7 +30,7 @@ def summarize(report):
                                                        for v,r in observed if v==value])
         changes[metric] = dict(observed_pairs=len(observed),increases=sum(v>0 for v,_ in observed),
                                decreases=sum(v<0 for v,_ in observed),unchanged=sum(v==0 for v,_ in observed),**bounds)
-    return dict(report,wall_delta_summary=dict(pairs=len(pairs),nominal_minus_lower=changes))
+    return {**report, f"{prefix}wall_delta_summary": {"pairs":len(pairs), delta:changes}}
 
 
 def study():
