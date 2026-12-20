@@ -209,4 +209,6 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 
 [Estimator correction](embodiment.md#bracket-aware-payload-estimation) recovered dwell while keeping transfer error below the cap. The torque-only configuration had lower transfer RMS yet failed the complete task. Evaluate unchanged settings under a second sensor condition before tuning.
 
-[Velocity quantization](embodiment.md#velocity-grid-sensitivity) preserved both task checks under two grid origins. A smaller mass error coincided with a larger terminal error. Retain both metrics when varying physical wall thickness.
+[Velocity quantization](embodiment.md#bracket-estimator-velocity-grid) preserved both task checks under two grid origins. A smaller mass error coincided with a larger terminal error. Retain both metrics when varying physical wall thickness.
+
+[Wall contrast](embodiment.md#bracket-wall-contrast) shows why endpoint precision needs a separate score. Adding 2.454 g to the simulated forearm reduced transfer RMS and peak elastic displacement while final position error rose from 57.81 to 438.51 µm. Both cases satisfied the registered criteria.

@@ -1237,4 +1237,6 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 
 [Bracket-aware estimation](embodiment.md#bracket-aware-payload-estimation) records two fits on one observation window and three controller outcomes on the same task. Keep the entire comparison in one split and preserve both failed controls.
 
-[Velocity grid sensitivity](embodiment.md#velocity-grid-sensitivity) pins the common raw observation digest and the two quantized histories. The half-step result is reused from the estimator comparison and must be counted only once.
+[Velocity grid sensitivity](embodiment.md#bracket-estimator-velocity-grid) pins the common raw observation digest and the two quantized histories. The half-step result is reused from the estimator comparison and must be counted only once.
+
+[Wall contrast](embodiment.md#bracket-wall-contrast) pairs a stored half-step reference with one new plant simulation. The command hash identifies the shared input. Preserve the parent hash and split assignment across the pair. The two section records carry simulated forearm mass and bending properties. Score the forearm mass cap separately from tracking and structural limits.

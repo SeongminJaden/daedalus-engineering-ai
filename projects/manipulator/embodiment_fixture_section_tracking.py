@@ -61,6 +61,13 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
     estimator_model=control_section if estimator_uses_plant else model
     if estimator_matches_physical:
         estimator_model=plant
+    if command_input is not None and "fixed_torque_wall_mm" in command_input:
+        torque_model=section_arm(model,(*dims[:2],command_input["fixed_torque_wall_mm"]))
+        expected=command_input["expected_model_walls_m"]
+        actual=[m.link("forearm").genome.section.wall_thickness_m for m in
+                (plant,torque_model,predictor_model,estimator_model)]
+        if actual != expected:
+            raise ValueError("Plant, torque, predictor or estimator wall differs from registered contrast")
     ctrl=spec["controller"]
     com=ctrl["known_payload_center_tool_m"]
     nominal_mass=ctrl["nominal_payload_kg"]

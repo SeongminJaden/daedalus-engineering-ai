@@ -17149,6 +17149,12 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 
 ### Velocity grid sensitivity and serialized gates — 2026-12-21 KST
 
-[Velocity grid sensitivity](embodiment.md#velocity-grid-sensitivity) retained tracking and dwell at both estimator origins. Next vary the physical forearm wall from 5.94 to 5.96 mm at the original half-step origin. Keep the 5.94 mm torque model, 5.92 mm estimator and predictor, bracket correction, gains, initial state and command fixed. Recompute plant mass and actual structural section properties, keeping the original geometry as the comparator.
+[Velocity grid sensitivity](embodiment.md#bracket-estimator-velocity-grid) retained tracking and dwell at both estimator origins. Next vary the physical forearm wall from 5.94 to 5.96 mm at the original half-step origin. Keep the 5.94 mm torque model, 5.92 mm estimator and predictor, bracket correction, gains, initial state and command fixed. Recompute plant mass and actual structural section properties, keeping the original geometry as the comparator.
 
 [Gate geometry](pai-2-compression.md#gate-geometry-after-glb-export) retained all eight analytic verdicts. Next perturb one decoded patch edge independently around the feasibility boundary and compare old paths, replanning and blocked outcomes. Keep the original files untouched. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Forearm wall contrast and gate boundaries — 2026-12-21 KST
+
+[Wall contrast](embodiment.md#bracket-wall-contrast) passed both thicknesses. At 5.96 mm the payload estimate rose by 1.473 g and final position error increased by 380.71 µm despite lower transfer RMS. Next replay the same 5.96 mm plant using the 5.94 mm reference fitted payload at the same update. Hold torque and prediction models fixed to isolate the effect of that estimate.
+
+[Single-edge transition](pai-2-compression.md#single-gate-edge-transition) separated failure of a stored route from loss of all feasible routes at the imposed slope limit. Next apply a bounded position quantization control to the archived complex workcell and compare predicted clearance changes with decoded geometry. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

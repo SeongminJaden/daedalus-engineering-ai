@@ -3247,7 +3247,7 @@ Only the third configuration satisfied both the 8.420 mm transfer limit and the 
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_estimator`. This result covers a single reused simulated condition with known bracket properties. Generalization and hardware performance remain open.
 
-### Velocity grid sensitivity
+### Bracket estimator velocity grid
 
 The [paired replay](embodiment-riser-bracket-phase-v1.json) shifts only the origin of the estimator’s 0.01 rad/s velocity grid. Both fits use 48 delayed intervals ending at 0.500 s and update at tick 49, approximately 0.5104 s. The half-step fit reproduced the prior estimate exactly on the same raw observations. The controller retains the updated mass through the hold.
 
@@ -3259,3 +3259,16 @@ The [paired replay](embodiment-riser-bracket-phase-v1.json) shifts only the orig
 Both simulations confirmed dwell at 2.25 s without torque clipping. The zero-origin fit was closer to the simulated 550 g payload, yet its terminal position error was 19.06 µm larger. Its remaining transfer margin was 0.0951 mm. Both passed the sampled structural checks.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_phase`. The two settings share a task and geometry. They provide a sensitivity check on this estimator only.
+
+### Bracket wall contrast
+
+The [wall study](embodiment-riser-bracket-wall-v1.json) changes the simulated forearm wall from 5.94 to 5.96 mm. The 80 × 100 mm outer profile, payload, bracket, command, initial state and gains remain fixed. Plant inertia and beam properties follow the new section. Torque compensation retains the 5.94 mm wall, while prediction and payload estimation retain 5.92 mm. The velocity grid starts at a half step.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_wall`. The comparison reuses the archived reference and evaluates one new trajectory. A single wall perturbation cannot establish a manufacturing tolerance interval.
+
+| Wall | Forearm mass | Estimated payload | Transfer RMS | Final position error | Peak modeled displacement |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5.94 mm | 784.418 g | 550.045 g | 8.3218 mm | 57.81 µm | 0.96332 µm |
+| 5.96 mm | 786.872 g | 551.518 g | 8.2708 mm | 438.51 µm | 0.96121 µm |
+
+Both cases confirmed dwell at 2.25 s without clipping and passed the 790 g mass cap and sampled structural checks. The thicker wall reduced transfer RMS by 0.051 mm while increasing final position error by a factor of 7.59. The true simulated payload remained 550 g. The change in fitted mass motivates an estimator control at fixed plant geometry.

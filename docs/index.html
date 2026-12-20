@@ -156,7 +156,9 @@
 <p>Subtracting the known bracket torque brought the estimate from 551.560 g to 550.045 g for a 550 g payload. Final position error fell from 540.48 to 57.81 µm. This was the only configuration to pass both transfer and dwell in the three-way simulation.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#bracket-aware-payload-estimation">Compare all three controller outcomes</a></p>
 <p>Shifting the estimator’s velocity grid by half a step preserved tracking and dwell. The estimate moved closer to the simulated payload while final position error increased from 57.81 to 76.87 µm.</p>
-<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#velocity-grid-sensitivity">Compare velocity grid origins</a></p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#bracket-estimator-velocity-grid">Compare velocity grid origins</a></p>
+<p>Increasing the simulated forearm wall from 5.94 to 5.96 mm reduced transfer RMS by 0.051 mm. Final position error rose from 57.81 to 438.51 µm under the same controller. Both trajectories met the dwell criterion.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#bracket-wall-contrast">Compare physical wall thicknesses</a></p>
 <p>In the preliminary command screen, the largest sampled shoulder torque was 4.5423 N·m at station 02 with a 0.55 kg load. The command used a 0.50 kg model. The 10 N·m limit applies to shoulder output.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-commands-v1.json">Compensated commands and sampled load checks</a></p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-qualification-v1.json">Joint trajectories and kinematic limits</a></p>
@@ -244,6 +246,8 @@
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#asymmetric-gate-placement">Test asymmetric gate placement</a></p>
 <p>Decoding the eight synthetic GLBs in world coordinates preserved the six feasible paths and both blocked cases. All six paths cleared the obstacles at 99% of the calculated registration bound.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#gate-geometry-after-glb-export">Inspect the decoded gate manifest</a></p>
+<p>Moving one edge by 15 nm in the 1 µm opening blocked the original path. Replanning recovered a route until the shift reached approximately 30 nm.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#single-gate-edge-transition">Locate the feasibility boundary</a></p>
 <h3>Where does coordinate precision matter?</h3>
 <p>With translation (64, 64, −64) m stored on a GLB node, all 12 local comparisons recovered the original signal using double precision. Rounding world positions to single precision before inversion moved the reference 2.205 µm in depth. All 12 comparisons then failed the ±1 µm depth check.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#glb-node-precision">Review node and vertex precision controls</a></p>

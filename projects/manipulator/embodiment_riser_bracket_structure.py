@@ -37,14 +37,17 @@ def tip_wrench(arm, q, v, a, bracket):
     return ax.T@force, ax.T@moment, ax.T@(tool[:3,3]-tip), tau
 
 
-def evaluate(*, torque_addition=None, early_payload_fit=None):
+def evaluate(*, torque_addition=None, early_payload_fit=None, physical_wall_mm=None):
     fb = tracking.adapter.prior.gravity.attachment.sampled.feedback
     fixture = fb.runner.fixture
     src = fixture.load(PARENT,PARENT_SHA)
     ref = fixture.load(fb.PARENT,fb.PARENT_SHA)
     bracket = fixture.load(tracking.adapter.prior.gravity.PARENT,tracking.adapter.prior.gravity.PARENT_SHA)["cases"]["nominal"]
     _, _, base = next(t for t in fb.runner.cmds.qualification.frozen_arms() if t[0]=="candidate")
-    arm = beam.section_arm(base,ref["section_mm"])
+    dims = list(ref["section_mm"])
+    if physical_wall_mm is not None:
+        dims[2] = physical_wall_mm
+    arm = beam.section_arm(base,dims)
     mesh = fixture.load("embodiment-fixture-beam-convergence-v1.json",beam.BEAM_SHA)
     link = arm.link("forearm")
     prop = link.genome.section_properties()
@@ -56,6 +59,8 @@ def evaluate(*, torque_addition=None, early_payload_fit=None):
     peaks, count, residual, lo, hi, impossible = {}, 0, 0., 1, beam.MAX, 0
     def observe(state, link, moment, static, coef):
         nonlocal count, residual, lo, hi, impossible
+        if link.genome.section.wall_thickness_m != dims[2]/1000:
+            raise ValueError("Tracked structural geometry differs from bracket response section")
         if state["tick"] != count:
             raise ValueError("Missing structural state")
         count += 1
@@ -79,7 +84,7 @@ def evaluate(*, torque_addition=None, early_payload_fit=None):
                 peaks[name] = dict(**result, bracket_tip_force_local_n=force.tolist(),bracket_tip_moment_local_nm=tip_m.tolist(),
                                    legacy_displacement_same_tick_m=float(np.linalg.norm(static+coef/support)),
                                    direct_tool_displacement_local_m=(d+c/support).tolist())
-    replay = tracking.study(observe_structure=observe, torque_addition=torque_addition, early_payload_fit=early_payload_fit)
+    replay = tracking.study(observe_structure=observe, torque_addition=torque_addition, early_payload_fit=early_payload_fit, physical_wall_mm=physical_wall_mm)
     if (torque_addition is None and replay != src) or count != replay["pose_count"]-1 or not residual < 1e-11:
         raise ValueError("Tracked replay, sample roster or bracket inverse-dynamics projection differs")
     feasible = impossible==0 and lo<=hi

@@ -6,6 +6,21 @@ PARENT = "embodiment-riser-bracket-structure-v1.json"
 PARENT_SHA = "13a7281a81c02adce39473ea9f2e2fa804542072ad4e31ebd428f83d9026b156"
 
 
+def case(replay,response):
+    failed = list(replay["rigid_failures"])
+    for key in ("displacement_pass","support_margin_pass"):
+        if not response[key]:
+            failed.append(key)
+    return dict(rigid=replay["augmented"], rigid_checks=replay["rigid_checks"],
+                pose_sha256=replay["pose_sha256"],failure_reasons=failed,status="fail" if failed else "pass",
+                peak_displacement_m=response["peaks"]["displacement_m"]["displacement_m"],
+                peak_displacement_tick=response["peaks"]["displacement_m"]["tick"],
+                peak_bending_pa=response["peaks"]["bending_pa"]["bending_pa"],
+                minimum_support_nm_rad=response["minimum_support_nm_rad"],
+                support_headroom_nm_rad=response["support_headroom_nm_rad"],
+                max_joint_wrench_residual_nm=response["max_joint_wrench_residual_nm"])
+
+
 def study(*, early_payload_fit=None):
     adapter = structure.tracking.adapter
     fixture = adapter.prior.gravity.attachment.sampled.feedback.runner.fixture
@@ -24,19 +39,6 @@ def study(*, early_payload_fit=None):
             raise ValueError("Frozen treatment condition differs: "+field)
     if calls != live["augmented"]["updates"] or live["pose_sha256"] != beam["pose_sha256"]:
         raise ValueError("Control update count or tracked structural history differs")
-    def case(replay,response):
-        failed = list(replay["rigid_failures"])
-        for key in ("displacement_pass","support_margin_pass"):
-            if not response[key]:
-                failed.append(key)
-        return dict(rigid=replay["augmented"], rigid_checks=replay["rigid_checks"],
-                    pose_sha256=replay["pose_sha256"],failure_reasons=failed,status="fail" if failed else "pass",
-                    peak_displacement_m=response["peaks"]["displacement_m"]["displacement_m"],
-                    peak_displacement_tick=response["peaks"]["displacement_m"]["tick"],
-                    peak_bending_pa=response["peaks"]["bending_pa"]["bending_pa"],
-                    minimum_support_nm_rad=response["minimum_support_nm_rad"],
-                    support_headroom_nm_rad=response["support_headroom_nm_rad"],
-                    max_joint_wrench_residual_nm=response["max_joint_wrench_residual_nm"])
     return dict(schema="daedalus.riser_bracket_compensation.v1",parent_sha256=PARENT_SHA,
                 command_sha256=live["raw_spline_sha256"], condition=live["condition"], limits=live["limits"],
                 physical_payload_kg=live["physical_payload_kg"], bracket_kg=bracket["mass_kg"],

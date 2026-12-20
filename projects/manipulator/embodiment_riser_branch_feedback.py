@@ -18,7 +18,7 @@ def raw_command(spline):
                 rates_rad_s=spline["rates_rad_s"],status="pass")
 
 
-def study(*, observe_pose=None, observe_final_pose=None, plant_addition=None, observe_structure=None, torque_addition=None, early_payload_fit=None):
+def study(*, observe_pose=None, observe_final_pose=None, plant_addition=None, observe_structure=None, torque_addition=None, early_payload_fit=None, physical_wall_mm=None):
     prior=runner.fixture.load(PARENT,PARENT_SHA)
     spline=runner.fixture.load(loads.PARENT,prior["parent_sha256"])
     if not all(prior["checks"].values()) or prior["task_sha256"]!=spline["task_sha256"]:
@@ -35,6 +35,11 @@ def study(*, observe_pose=None, observe_final_pose=None, plant_addition=None, ob
         raise ValueError("Frozen candidate identity mismatch")
     raw=raw_command(spline)
     inp=runner.adapter(arm,task,design,raw)
+    if physical_wall_mm is not None:
+        cell=dict(cell,physical_wall_mm=physical_wall_mm)
+        inp["fixed_torque_wall_mm"]=cell["torque_wall_mm"]
+        inp["expected_model_walls_m"]=[v/1000 for v in (physical_wall_mm,cell["torque_wall_mm"],
+            cell["predictor_and_estimator_wall_mm"],cell["predictor_and_estimator_wall_mm"])]
     if early_payload_fit is not None:
         inp["early_payload_fit"] = early_payload_fit
     if torque_addition is not None:
@@ -59,7 +64,7 @@ def study(*, observe_pose=None, observe_final_pose=None, plant_addition=None, ob
                                 task_sha256=task["task_sha256"],velocity_phase=cell["velocity_phase"],command_input=inp,
                                 indicated_mm=cell["predictor_and_estimator_wall_mm"],torque_matches_physical=True,observe=observe)
     control=runner.fixture.load(runner.evidence.CONTROL,protocol["source_sha256"][runner.evidence.CONTROL])
-    score=runner.evidence.cell(-20,trial,control)
+    score=runner.evidence.cell(round(1000*(cell["predictor_and_estimator_wall_mm"]-cell["physical_wall_mm"])),trial,control)
     reasons=list(score["failure_reasons"])
     if not trial["run"]["fit"] or trial["run"]["fit"]["mass_kg"] is None:
         reasons.append("unassessed_payload_estimate")

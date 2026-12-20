@@ -21,7 +21,7 @@ def metrics(case):
                 sampled_legacy_displacement_m=case["score"]["peak_displacement_m"], updates=run["updates"])
 
 
-def study(*, observe_structure=None, torque_addition=None, early_payload_fit=None):
+def study(*, observe_structure=None, torque_addition=None, early_payload_fit=None, physical_wall_mm=None):
     sampled = adapter.prior.gravity.attachment.sampled
     fb = sampled.feedback
     fixture = fb.runner.fixture
@@ -41,11 +41,20 @@ def study(*, observe_structure=None, torque_addition=None, early_payload_fit=Non
         if tick != len(poses):
             raise ValueError("Discontinuous tracked pose history")
         poses.append(list(q))
-    live = fb.study(plant_addition=plant_only, torque_addition=torque_addition, early_payload_fit=early_payload_fit, observe_pose=capture, observe_structure=observe_structure,
+    live = fb.study(plant_addition=plant_only, torque_addition=torque_addition, early_payload_fit=early_payload_fit, physical_wall_mm=physical_wall_mm, observe_pose=capture, observe_structure=observe_structure,
                     observe_final_pose=lambda tick,q:final.append((tick,q)))
     last, = final
     capture(*last)
-    for key in ("condition","limits","command","raw_spline_sha256","parent_sha256","task_sha256","v12_sha256","branch"):
+    expected_condition=old["condition"] if physical_wall_mm is None else dict(old["condition"],physical_wall_mm=physical_wall_mm)
+    if live["condition"] != expected_condition:
+        raise ValueError("Unexpected physical contrast")
+    if physical_wall_mm is not None:
+        arm=fb.loads.prior.ep.peak.beam.section_arm(next(a for r,_,a in fb.runner.cmds.qualification.frozen_arms() if r=="candidate"),
+                                                   (80,100,physical_wall_mm))
+        expected_mass=arm.link("forearm").mass_kg(adapter.prior.DENSITY)
+        if live["trial"]["forearm_mass_kg"] != expected_mass:
+            raise ValueError("Actual beam mass differs from requested plant")
+    for key in ("limits","command","raw_spline_sha256","parent_sha256","task_sha256","v12_sha256","branch"):
         if live[key] != old[key]:
             raise ValueError("Frozen condition or reference changed")
     if calls != 4*(len(poses)-1):
@@ -63,7 +72,7 @@ def study(*, observe_structure=None, torque_addition=None, early_payload_fit=Non
                 augmented["tracking_margin_m"]>=0, actuator=augmented["completed"] and augmented["clip_count"]==0,
                 travel=augmented["completed"] and augmented["travel"]["rad"]>=0, dwell=augmented["dwell_pass"])
     return dict(schema="daedalus.riser_bracket_tracking.v1", use="exploratory_reuse", adapter_sha256=PARENT_SHA,
-                baseline_sha256=sampled.PARENT_SHA, raw_spline_sha256=old["raw_spline_sha256"], condition=old["condition"],
+                baseline_sha256=sampled.PARENT_SHA, raw_spline_sha256=old["raw_spline_sha256"], condition=live["condition"],
                 bracket_kg=bracket["mass_kg"], physical_payload_kg=loads["physical_payload_kg"], limits=old["limits"],
                 control_hz=96, plant_hz=192, initial_q_rad=poses[0], initial_velocity_rad_s=[0.]*len(poses[0]),
                 pose_count=len(poses), pose_sha256=fixture.digest(poses), rk4_bracket_calls=calls,

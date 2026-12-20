@@ -13993,3 +13993,11 @@ The [decoded gate manifest](workcell-deep-jaw-gate-v1.json) records eight local 
 Six feasible layouts retained their computed registration bounds and the earlier paths still cleared the expanded obstacles at 99% of the bounds. Both 60% / 50% layouts remained infeasible. Equal fractional edge positions round together in these fixtures. The unchanged margins therefore say little about independent movement of the two edges during mesh simplification.
 
 Run `python -m scripts.deep_jaw_gate artifacts/beta/deep-jaw-v1 --export artifacts/beta/deep-jaw-gates-v1` after preparing the [source bundle](#registered-jaw-bundle). Omit the export option to repeat the in-memory comparison. Export requires a new directory.
+
+### Single gate edge transition
+
+The [boundary study](workcell-deep-jaw-boundary-v1.json) moves only the inner edge of the first patch toward the opposite wall. It retains the 0.4 mm probe, original slope limit and second patch. The available lateral shift equals the slope limit times the free axial advance. Subtracting probe width gives a critical edge displacement of approximately 30 nm for the 1 µm jaw and 60 nm for the 2 µm jaw. Positive clearance requires strictly less than that displacement.
+
+Halfway to each boundary the original path failed, but a new route still cleared both gates. The last feasible and first blocked coordinates were adjacent float32 values after GLB decoding. The calculation compares the decoded coordinates as exact rational numbers and verifies each feasible path against the full obstacle rectangles. The transition describes numerical sensitivity of this synthetic geometry, without implying that a service or physical instrument resolves these differences.
+
+Run `python -m scripts.deep_jaw_boundary artifacts/beta/deep-jaw-gates-v1` after [exporting the gates](#gate-geometry-after-glb-export). The script verifies source hashes and edits in-memory copies.

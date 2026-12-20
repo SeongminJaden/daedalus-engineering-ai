@@ -695,3 +695,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Asymmetric gate placement](pai-2-compression.md#asymmetric-gate-placement) separates recoverable path misalignment from a blocked route at fixed slope in eight local analytic cases.
 
 [Decoded gate geometry](pai-2-compression.md#gate-geometry-after-glb-export) retains six feasible and two infeasible cases after local GLB export. The eight files remain unsubmitted.
+
+[Single gate edge transition](pai-2-compression.md#single-gate-edge-transition) separates fixed-path failure from infeasibility after replanning on two local GLBs.
