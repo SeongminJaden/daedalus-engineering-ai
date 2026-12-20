@@ -667,3 +667,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Jaw backing depth](pai-2-compression.md#backing-depth-on-a-separate-fixture) exposes 28 local prediction errors when a third surface occupies the depth gate.
 
 [Finite backing coverage](pai-2-compression.md#finite-backing-coverage) resolves 28 false alarms in the local synthetic jaw study. No service output was used.
+
+[Tilted backing](pai-2-compression.md#tilted-backing-across-a-depth-gate) isolates 19 missed detections in the local minimum-depth approximation. The synthetic study uses no service output.

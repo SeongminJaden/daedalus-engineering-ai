@@ -3086,3 +3086,17 @@ The wrist pitch body limited clearance among the five non-mounting links. Radii 
 The assumed mounting flange was tangent to the 40 mm sphere and intersected every larger sphere. The 100 mm result illustrates why separation from the remaining links alone cannot qualify a design. The replay keeps the original inertia and commands. Bracket geometry, obstacles, motion inside a solver step and hardware fit remain open.
 
 Run `python -m projects.manipulator.embodiment_riser_attachment --radii-mm 40 100 120.5 125`.
+
+### Oriented tool boxes
+
+The [orientation study](embodiment-riser-tool-box-v1.json) replaces the 125 mm radius sphere with a 246 × 36 × 26.230 mm box whose corners lie on that sphere. Each replay fixes one orientation about tool Z at the same payload center. The pose history and loads remain fixed. The wrist pitch body limited separation in every configuration.
+
+| Fixed angle | Five non-mounting links | Flange |
+| --- | --- | --- |
+| 0° | Wrist overlap at all 769 poses | Overlap |
+| 45° | At least 33.286 mm clearance | Overlap |
+| 90° | At least 102.141 mm clearance | 22 mm gap |
+
+The sphere overlapped the wrist by 4.5 mm at every sampled pose. Its conservative shape concealed two orientations with positive separation bounds across 768 joint-linear intervals. For the box, a point strictly inside both envelopes establishes overlap. Negative projection margins alone do not measure penetration. The 90° orientation leaves a gap that requires a separate mount. A continuous rotation between orientations was never commanded.
+
+Run `python -m projects.manipulator.embodiment_riser_tool_box`.

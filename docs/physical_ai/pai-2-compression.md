@@ -13819,3 +13819,16 @@ The [depth sweep](workcell-seam-backing-v1.json) tests whether the third surface
 The two original controls preserve all ten GLB hashes. The shallow plate suppressed all 28 predictions. At 20 µm recess all 28 detections remained. Translating the plate by 5.5 mm along Z placed its edge across the middle camera field. At 0.75, 0.99 and 1.00 µm recess, 20 of 48 comparisons reached the 25% threshold. At 1.01 µm, 28 reached it. The nominal 1.00 µm surface decodes just inside the gate. All 288 predicted peaks matched the measured fractions. The four new depth settings share a fixture and camera grid.
 
 Run `python -m scripts.seam_backing`. The model assumes a registered axis-aligned plate behind the jaws. Unknown backing geometry and oblique viewing remain untested.
+
+### Tilted backing across a depth gate
+
+A single minimum depth can conceal a visible opening. The [tilted plate study](workcell-seam-tilt-v1.json) shears a 10 µm wide backing strip along Y. The front surface crosses the 1 µm gate at nominal X positions of 0.4 or 1.6 µm. Each setting uses four jaw profiles and twelve orthographic camera views. The reference and open jaws share the same plate.
+
+| Depth slope dY/dX | Crossing at 0.4 µm | Crossing at 1.6 µm |
+| --- | ---: | ---: |
+| −0.12 | 0/48 | 7/48 |
+| +0.12 | 12/48 | 0/48 |
+
+Counts include peaks equal to the 25% coverage threshold. The minimum-depth approximation missed all 19 detections. Interpolating the front depth at each ray from the decoded plate corners matched the triangle intersections for all 192 peak measurements. With a negative slope and a 1.6 µm crossing, the maximum peak was exactly 25%. The seven detections in that cell depend on the inclusive threshold.
+
+Run `python -m scripts.seam_tilt`. This local control assumes a known rectangular footprint, a plane with depth varying only along X and an orthographic camera.

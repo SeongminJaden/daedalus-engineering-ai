@@ -1,0 +1,361 @@
+{
+  "assumed_mount": "tool_flange",
+  "cases": [
+    {
+      "all_non_mounting_separated": false,
+      "excluded_mount": {
+        "endpoint_guarded_projection_m": [
+          -0.018000000000058382,
+          -0.018000000000058424
+        ],
+        "interior_witness": {
+          "point_base_m": [
+            0.359697311278042,
+            0.13469615505626506,
+            0.0015402521225420952
+          ],
+          "tick": 0
+        },
+        "interval_start_tick": 742,
+        "minimum_interval_bound_m": -0.018000000000058424,
+        "relative_motion_allowance_m": 0.0,
+        "status": "sampled_overlap",
+        "status_counts": {
+          "envelope_overlap": 769
+        }
+      },
+      "limiting_link": "wrist_pitch_body",
+      "non_mounting": {
+        "base_column": {
+          "endpoint_guarded_projection_m": [
+            0.12476646561201207,
+            0.12477188073482592
+          ],
+          "interval_start_tick": 35,
+          "minimum_interval_bound_m": 0.12440315790394178,
+          "relative_motion_allowance_m": 0.0003633077080702729,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        },
+        "forearm": {
+          "endpoint_guarded_projection_m": [
+            0.05521263714379792,
+            0.05521240118105715
+          ],
+          "interval_start_tick": 366,
+          "minimum_interval_bound_m": 0.05520077565409429,
+          "relative_motion_allowance_m": 1.1625526962848914e-05,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        },
+        "upper_arm": {
+          "endpoint_guarded_projection_m": [
+            0.17339550501450707,
+            0.17339340852996427
+          ],
+          "interval_start_tick": 365,
+          "minimum_interval_bound_m": 0.17337091513292385,
+          "relative_motion_allowance_m": 2.249339704037217e-05,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        },
+        "wrist_pitch_body": {
+          "endpoint_guarded_projection_m": [
+            -0.002500000000055108,
+            -0.0025000000000550615
+          ],
+          "interior_witness": {
+            "point_base_m": [
+              0.27950363808159573,
+              0.1346961550602037,
+              0.00855628941303446
+            ],
+            "tick": 0
+          },
+          "interval_start_tick": 144,
+          "minimum_interval_bound_m": -0.002600426288913069,
+          "relative_motion_allowance_m": 0.00010042628885795969,
+          "status": "sampled_overlap",
+          "status_counts": {
+            "envelope_overlap": 769
+          }
+        },
+        "wrist_roll_body": {
+          "endpoint_guarded_projection_m": [
+            0.05345125093308654,
+            0.053449562416633074
+          ],
+          "interval_start_tick": 320,
+          "minimum_interval_bound_m": 0.053389331031831154,
+          "relative_motion_allowance_m": 6.0231384801910164e-05,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        }
+      },
+      "rotation_tool_z_deg": 0.0
+    },
+    {
+      "all_non_mounting_separated": true,
+      "excluded_mount": {
+        "endpoint_guarded_projection_m": [
+          -0.01800000000005839,
+          -0.018000000000058452
+        ],
+        "interval_start_tick": 463,
+        "minimum_interval_bound_m": -0.018000000000058452,
+        "relative_motion_allowance_m": 0.0,
+        "status": "sampled_overlap",
+        "status_counts": {
+          "envelope_overlap": 769
+        }
+      },
+      "limiting_link": "wrist_pitch_body",
+      "non_mounting": {
+        "base_column": {
+          "endpoint_guarded_projection_m": [
+            0.14671063126354358,
+            0.14671375018378127
+          ],
+          "interval_start_tick": 63,
+          "minimum_interval_bound_m": 0.1461962775904157,
+          "relative_motion_allowance_m": 0.0005143536731278412,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        },
+        "forearm": {
+          "endpoint_guarded_projection_m": [
+            0.13589531397389337,
+            0.1358937539376968
+          ],
+          "interval_start_tick": 354,
+          "minimum_interval_bound_m": 0.13586921528955248,
+          "relative_motion_allowance_m": 2.4538648144267153e-05,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        },
+        "upper_arm": {
+          "endpoint_guarded_projection_m": [
+            0.24278981712490902,
+            0.24278766312765837
+          ],
+          "interval_start_tick": 361,
+          "minimum_interval_bound_m": 0.2427483080381071,
+          "relative_motion_allowance_m": 3.935508955125285e-05,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        },
+        "wrist_pitch_body": {
+          "endpoint_guarded_projection_m": [
+            0.033294860374794365,
+            0.033293601900960326
+          ],
+          "interval_start_tick": 245,
+          "minimum_interval_bound_m": 0.03328654832255939,
+          "relative_motion_allowance_m": 7.053578400934183e-06,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        },
+        "wrist_roll_body": {
+          "endpoint_guarded_projection_m": [
+            0.09147146954861121,
+            0.09147006184553255
+          ],
+          "interval_start_tick": 336,
+          "minimum_interval_bound_m": 0.09142822737796331,
+          "relative_motion_allowance_m": 4.183446756922448e-05,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        }
+      },
+      "rotation_tool_z_deg": 45.0
+    },
+    {
+      "all_non_mounting_separated": true,
+      "excluded_mount": {
+        "endpoint_guarded_projection_m": [
+          0.021999999999941604,
+          0.021999999999941528
+        ],
+        "interval_start_tick": 745,
+        "minimum_interval_bound_m": 0.021999999999941528,
+        "relative_motion_allowance_m": 0.0,
+        "status": "separated_interpolation",
+        "status_counts": {
+          "separated": 769
+        }
+      },
+      "limiting_link": "wrist_pitch_body",
+      "non_mounting": {
+        "base_column": {
+          "endpoint_guarded_projection_m": [
+            0.22535953371365272,
+            0.22536212962849075
+          ],
+          "interval_start_tick": 73,
+          "minimum_interval_bound_m": 0.2248743307051473,
+          "relative_motion_allowance_m": 0.00048520300850537124,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        },
+        "forearm": {
+          "endpoint_guarded_projection_m": [
+            0.13587966441911417,
+            0.13588045445796212
+          ],
+          "interval_start_tick": 370,
+          "minimum_interval_bound_m": 0.1358557725462918,
+          "relative_motion_allowance_m": 2.389187282235383e-05,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        },
+        "upper_arm": {
+          "endpoint_guarded_projection_m": [
+            0.19820761418954755,
+            0.1982069168929633
+          ],
+          "interval_start_tick": 420,
+          "minimum_interval_bound_m": 0.19819932308644775,
+          "relative_motion_allowance_m": 7.5938065155190974e-06,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        },
+        "wrist_pitch_body": {
+          "endpoint_guarded_projection_m": [
+            0.10249999999994486,
+            0.10249999999994494
+          ],
+          "interval_start_tick": 144,
+          "minimum_interval_bound_m": 0.10214125851869117,
+          "relative_motion_allowance_m": 0.00035874148125367785,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        },
+        "wrist_roll_body": {
+          "endpoint_guarded_projection_m": [
+            0.15843102385813443,
+            0.1584300336404011
+          ],
+          "interval_start_tick": 335,
+          "minimum_interval_bound_m": 0.15839104487831798,
+          "relative_motion_allowance_m": 3.8988762083071406e-05,
+          "status": "separated_interpolation",
+          "status_counts": {
+            "separated": 769
+          }
+        }
+      },
+      "rotation_tool_z_deg": 90.0
+    }
+  ],
+  "center_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "circumsphere_radius_mm": 125.0,
+  "interval_count": 768,
+  "interval_s": 0.005208333333333333,
+  "parent_sha256": "68df7b0d8ae4d0406c01a3c76c6014026511a9ae42cbe27470132b57da8dc121",
+  "pose_sha256": "bd7284dfbc40cc8553899e9e150038757318d07c1507b42d2794f2e1290accd7",
+  "sample_count": 769,
+  "schema": "daedalus.riser_tool_box.v1",
+  "scope": "Three fixed orientations of one synthetic rigid box, rotated about tool Z through its center. SAT separation bounds on joint-linear intervals; negative projection is not a penetration depth. Mount overlap is recorded separately. No mounting hardware, obstacles, measured payload solid, inertial redesign or actual within-step dynamics qualification.",
+  "sphere_comparison": {
+    "by_non_mounting_link": {
+      "base_column": {
+        "contact_samples": 0,
+        "interval_motion_allowance_m": 0.0004066441507671038,
+        "interval_start_tick": 78,
+        "lowest_interval_bound_m": 0.13412662934777084,
+        "minimum_sampled_gap_m": 0.13452789185287067,
+        "overlap_samples": 0,
+        "sample_tick": 76,
+        "status": "separated_interpolation"
+      },
+      "forearm": {
+        "contact_samples": 0,
+        "interval_motion_allowance_m": 8.333400528813181e-06,
+        "interval_start_tick": 372,
+        "lowest_interval_bound_m": 0.0455377705745335,
+        "minimum_sampled_gap_m": 0.04554585520243759,
+        "overlap_samples": 0,
+        "sample_tick": 371,
+        "status": "separated_interpolation"
+      },
+      "upper_arm": {
+        "contact_samples": 0,
+        "interval_motion_allowance_m": 1.4128691417914404e-05,
+        "interval_start_tick": 366,
+        "lowest_interval_bound_m": 0.14735027026605646,
+        "minimum_sampled_gap_m": 0.1473621880099945,
+        "overlap_samples": 0,
+        "sample_tick": 370,
+        "status": "separated_interpolation"
+      },
+      "wrist_pitch_body": {
+        "contact_samples": 0,
+        "interval_motion_allowance_m": 4.9963946144221905e-05,
+        "interval_start_tick": 144,
+        "lowest_interval_bound_m": -0.004549963947144311,
+        "minimum_sampled_gap_m": -0.004500000000000143,
+        "overlap_samples": 769,
+        "sample_tick": 609,
+        "status": "sampled_overlap"
+      },
+      "wrist_roll_body": {
+        "contact_samples": 0,
+        "interval_motion_allowance_m": 4.2344060112310366e-05,
+        "interval_start_tick": 315,
+        "lowest_interval_bound_m": 0.052006350469733696,
+        "minimum_sampled_gap_m": 0.05202814408501635,
+        "overlap_samples": 0,
+        "sample_tick": 360,
+        "status": "separated_interpolation"
+      }
+    },
+    "excluded_mount_diagnostic": {
+      "contact_samples": 0,
+      "interval_motion_allowance_m": 5e-324,
+      "interval_start_tick": 22,
+      "lowest_interval_bound_m": -0.0850000000010001,
+      "minimum_sampled_gap_m": -0.08500000000000008,
+      "overlap_samples": 769,
+      "sample_tick": 23,
+      "status": "sampled_overlap"
+    },
+    "limiting_link": "wrist_pitch_body",
+    "non_mounting_all_separated": false,
+    "radius_mm": 125.0
+  },
+  "unrotated_size_xyz_mm": [
+    246.0,
+    36.0,
+    26.229754097207998
+  ]
+}

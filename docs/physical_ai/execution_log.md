@@ -17068,3 +17068,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Attachment screening](embodiment.md#attachment-envelope) separates the assumed terminal mount from five other links. Next evaluate a directional box envelope and compare its orientation sensitivity with the spherical bound on the same pose history. Preserve flange interference and identify which results depend on the assumed shape.
 
 [Finite backing](pai-2-compression.md#finite-backing-coverage) resolved 28 false alarms on the original synthetic fixture and matched four additional partial-coverage settings. Next test a tilted backing plane that crosses the depth gate within one camera field. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Directional tool envelope and tilted backing — 2026-12-21 KST
+
+[Oriented tool boxes](embodiment.md#oriented-tool-boxes) recovered two non-mounting clearance cases hidden by the sphere. Next model a finite bracket bridging the 90° tool and flange. Verify intended contact footprints and non-mounting clearance, preserving gap and interference controls. Keep inertial changes separate.
+
+[Tilted backing](pai-2-compression.md#tilted-backing-across-a-depth-gate) exposed seven peaks exactly on the 25% threshold. Next measure sensitivity to subpixel sampling density on those views and nearby controls before treating threshold crossings as robust. No organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

@@ -182,3 +182,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Interval bounds](embodiment.md#interpolated-link-clearance) leave 46.303 mm between nonadjacent link envelopes under linear joint interpolation. Define the tool envelope and intended mounting interface separately before assessing attachment interference.
 
 [Attachment envelope](embodiment.md#attachment-envelope) varies a sphere radius at a fixed payload center. Check both the mounting interface and the remaining links before interpreting a candidate as feasible.
+
+[Tool orientation](embodiment.md#oriented-tool-boxes) changes wrist interference at constant circumsphere radius. The 90° case requires a bracket across a 22 mm flange gap before a load path can be evaluated.
