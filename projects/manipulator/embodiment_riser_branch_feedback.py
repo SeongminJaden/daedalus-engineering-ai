@@ -18,7 +18,7 @@ def raw_command(spline):
                 rates_rad_s=spline["rates_rad_s"],status="pass")
 
 
-def study():
+def study(*, observe_pose=None):
     prior=runner.fixture.load(PARENT,PARENT_SHA)
     spline=runner.fixture.load(loads.PARENT,prior["parent_sha256"])
     if not all(prior["checks"].values()) or prior["task_sha256"]!=spline["task_sha256"]:
@@ -42,6 +42,8 @@ def study():
         if state["tick"]!=len(positions):
             raise ValueError("Noncontiguous tracked states")
         positions.append(state["q_rad"])
+        if observe_pose is not None:
+            observe_pose(state["tick"],state["q_rad"])
     f=protocol["controller"]["cumulative_adoption_fractions"]
     trial=runner.pilot.simulate(len(f),wall_mm=cell["physical_wall_mm"],adoption_fractions=f,task_id=task["task_id"],
                                 task_sha256=task["task_sha256"],velocity_phase=cell["velocity_phase"],command_input=inp,

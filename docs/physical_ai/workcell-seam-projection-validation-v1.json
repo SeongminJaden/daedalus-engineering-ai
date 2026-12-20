@@ -1,0 +1,748 @@
+{
+  "counts": {
+    "correct_negative": 12,
+    "hit": 44,
+    "invalid_depth": 16
+  },
+  "files": {
+    "17/face-0-gap-0nm.glb": "8053493eb03815160883e690019d40f9dff63cb0414c9e78365b458270db4e67",
+    "17/face-0-gap-2000nm.glb": "580b04da69f1336e331d58c466696bfc2e0a76067c56e644216cce9c887b55e3",
+    "17/face-384-gap-0nm.glb": "c35f20f0ffd2ed18893b5a8c094c35b11d8115d44932bb4ce14cefae5ec058f4",
+    "17/face-384-gap-2000nm.glb": "7bb3455c1865ccebd1faf6e2d8cd19fbc574a872c3b5898dd9651029657e94cf",
+    "37/face-0-gap-0nm.glb": "b3aa8c7e9b3d6e9cea6a9c7a80a45ba5647166ef6e045192c2eb9ee77886452f",
+    "37/face-0-gap-2000nm.glb": "f1ecdcdc46896e4890ab5833a70b159dc59c26517bd2bc3d9f38cf2a8261a03b",
+    "37/face-384-gap-0nm.glb": "ce366be704fdbc58769dc7b674cbabd440796653be29fb50f2927bda64a823e9",
+    "37/face-384-gap-2000nm.glb": "da4b3d34106fe778e241189990e6a36c2a7557d9641180950946eb2d39857207",
+    "71/face-0-gap-0nm.glb": "b1e57662d639ef41c016eec7496fae842b0ff6cc570aa06aca077cdc5c24966b",
+    "71/face-0-gap-2000nm.glb": "096eb3dbf8dcd17fe0ac67ccbcff2b1f7a3e4b49f5edafae7fb1fd3a2600052f",
+    "71/face-384-gap-0nm.glb": "3be68b7f9531c7f24a5d5d34df4bfa8a4000430ca32dca631f2ce6add0414709",
+    "71/face-384-gap-2000nm.glb": "6efb5efaec8a46d9a92dfb5ea4c5f528e3ac37ba7b02f170d587c0795e7cf5cb"
+  },
+  "model_sha256": "ee61a3d3d8bcf55c5742e931f01d63de3e051cd6f9e93b3cfb249067b9594792",
+  "prior_sha256": "7b5bae2ff5953d8225f9d4561834e309865cc13e60a45084f77cd08397dc6c09",
+  "reference_sha256": "94bedd06dba7349ae95a5759fc47abbd3dcd80818ee44071a7633030d3cefbde",
+  "results": [
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 17,
+      "measured": 0.296875,
+      "mode": "relative_first",
+      "predicted": 0.296875,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 17,
+      "measured": 0.265625,
+      "mode": "relative_first",
+      "predicted": 0.265625,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 17,
+      "measured": 0.3125,
+      "mode": "vertices_first",
+      "predicted": 0.3125,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 17,
+      "measured": 0.2734375,
+      "mode": "vertices_first",
+      "predicted": 0.2734375,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 17,
+      "measured": 0.3125,
+      "mode": "both_first",
+      "predicted": 0.3125,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 17,
+      "measured": 0.2734375,
+      "mode": "both_first",
+      "predicted": 0.2734375,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 17,
+      "measured": 0.30078125,
+      "mode": "relative_first",
+      "predicted": 0.30078125,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 17,
+      "measured": 0.265625,
+      "mode": "relative_first",
+      "predicted": 0.265625,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 17,
+      "measured": 0.31640625,
+      "mode": "vertices_first",
+      "predicted": 0.31640625,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 17,
+      "measured": 0.2734375,
+      "mode": "vertices_first",
+      "predicted": 0.2734375,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 17,
+      "measured": 0.31640625,
+      "mode": "both_first",
+      "predicted": 0.31640625,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 17,
+      "measured": 0.2734375,
+      "mode": "both_first",
+      "predicted": 0.2734375,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 17,
+      "measured": 0.2578125,
+      "mode": "relative_first",
+      "predicted": 0.2578125,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 17,
+      "measured": 0.296875,
+      "mode": "relative_first",
+      "predicted": 0.296875,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 17,
+      "measured": 0.2265625,
+      "mode": "vertices_first",
+      "predicted": 0.2265625,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "correct_negative"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 17,
+      "measured": 0.25390625,
+      "mode": "vertices_first",
+      "predicted": 0.25390625,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 17,
+      "measured": 0.22265625,
+      "mode": "both_first",
+      "predicted": 0.22265625,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "correct_negative"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 17,
+      "measured": 0.25390625,
+      "mode": "both_first",
+      "predicted": 0.25390625,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 17,
+      "measured": 0.2578125,
+      "mode": "relative_first",
+      "predicted": 0.2578125,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 17,
+      "measured": 0.29296875,
+      "mode": "relative_first",
+      "predicted": 0.29296875,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 17,
+      "measured": 0.2265625,
+      "mode": "vertices_first",
+      "predicted": 0.2265625,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "correct_negative"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 17,
+      "measured": 0.25390625,
+      "mode": "vertices_first",
+      "predicted": 0.25390625,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 17,
+      "measured": 0.22265625,
+      "mode": "both_first",
+      "predicted": 0.22265625,
+      "roll_deg": 31,
+      "rotation_deg": 17,
+      "status": "correct_negative"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 17,
+      "measured": 0.25390625,
+      "mode": "both_first",
+      "predicted": 0.25390625,
+      "roll_deg": 76,
+      "rotation_deg": 17,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 37,
+      "measured": 0.296875,
+      "mode": "relative_first",
+      "predicted": 0.296875,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 37,
+      "measured": 0.265625,
+      "mode": "relative_first",
+      "predicted": 0.265625,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 37,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.72265625,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 37,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.6953125,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 37,
+      "measured": 0.7265625,
+      "mode": "both_first",
+      "predicted": 0.7265625,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 37,
+      "measured": 0.6953125,
+      "mode": "both_first",
+      "predicted": 0.6953125,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 37,
+      "measured": 0.30078125,
+      "mode": "relative_first",
+      "predicted": 0.30078125,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 37,
+      "measured": 0.265625,
+      "mode": "relative_first",
+      "predicted": 0.265625,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 37,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.7265625,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 37,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.6875,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 37,
+      "measured": 0.71484375,
+      "mode": "both_first",
+      "predicted": 0.71484375,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 37,
+      "measured": 0.6953125,
+      "mode": "both_first",
+      "predicted": 0.6953125,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 37,
+      "measured": 0.2578125,
+      "mode": "relative_first",
+      "predicted": 0.2578125,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 37,
+      "measured": 0.296875,
+      "mode": "relative_first",
+      "predicted": 0.296875,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 37,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.2578125,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 37,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.28515625,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 37,
+      "measured": 0.2578125,
+      "mode": "both_first",
+      "predicted": 0.2578125,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 37,
+      "measured": 0.28515625,
+      "mode": "both_first",
+      "predicted": 0.28515625,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 37,
+      "measured": 0.2578125,
+      "mode": "relative_first",
+      "predicted": 0.2578125,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 37,
+      "measured": 0.29296875,
+      "mode": "relative_first",
+      "predicted": 0.29296875,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 37,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.2578125,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 37,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.2890625,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 37,
+      "measured": 0.2578125,
+      "mode": "both_first",
+      "predicted": 0.2578125,
+      "roll_deg": 31,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 37,
+      "measured": 0.28515625,
+      "mode": "both_first",
+      "predicted": 0.28515625,
+      "roll_deg": 76,
+      "rotation_deg": 43,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 71,
+      "measured": 0.296875,
+      "mode": "relative_first",
+      "predicted": 0.296875,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 71,
+      "measured": 0.265625,
+      "mode": "relative_first",
+      "predicted": 0.265625,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 71,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.0,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 71,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.0,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 71,
+      "measured": 0.0,
+      "mode": "both_first",
+      "predicted": 0.0,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "correct_negative"
+    },
+    {
+      "base": "edge-0-view-2",
+      "distance_m": 71,
+      "measured": 0.0,
+      "mode": "both_first",
+      "predicted": 0.0,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "correct_negative"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 71,
+      "measured": 0.30078125,
+      "mode": "relative_first",
+      "predicted": 0.30078125,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 71,
+      "measured": 0.265625,
+      "mode": "relative_first",
+      "predicted": 0.265625,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "hit"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 71,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.0,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 71,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.0,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 71,
+      "measured": 0.0,
+      "mode": "both_first",
+      "predicted": 0.0,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "correct_negative"
+    },
+    {
+      "base": "edge-0-view-38",
+      "distance_m": 71,
+      "measured": 0.0,
+      "mode": "both_first",
+      "predicted": 0.0,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "correct_negative"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 71,
+      "measured": 0.2578125,
+      "mode": "relative_first",
+      "predicted": 0.2578125,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 71,
+      "measured": 0.296875,
+      "mode": "relative_first",
+      "predicted": 0.296875,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 71,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.0,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 71,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.0,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 71,
+      "measured": 0.0,
+      "mode": "both_first",
+      "predicted": 0.0,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "correct_negative"
+    },
+    {
+      "base": "edge-384-view-33",
+      "distance_m": 71,
+      "measured": 0.0,
+      "mode": "both_first",
+      "predicted": 0.0,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "correct_negative"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 71,
+      "measured": 0.2578125,
+      "mode": "relative_first",
+      "predicted": 0.2578125,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 71,
+      "measured": 0.29296875,
+      "mode": "relative_first",
+      "predicted": 0.29296875,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "hit"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 71,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.0,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 71,
+      "measured": null,
+      "mode": "vertices_first",
+      "predicted": 0.0,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "invalid_depth"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 71,
+      "measured": 0.0,
+      "mode": "both_first",
+      "predicted": 0.0,
+      "roll_deg": 31,
+      "rotation_deg": 79,
+      "status": "correct_negative"
+    },
+    {
+      "base": "edge-384-view-3",
+      "distance_m": 71,
+      "measured": 0.0,
+      "mode": "both_first",
+      "predicted": 0.0,
+      "roll_deg": 76,
+      "rotation_deg": 79,
+      "status": "correct_negative"
+    }
+  ],
+  "schema": "daedalus.seam_projection_validation.v1",
+  "threshold": 0.25
+}

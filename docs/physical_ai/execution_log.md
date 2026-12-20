@@ -17050,3 +17050,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Branch feedback](embodiment.md#closed-loop-branch-replay) passed one exploratory replay with unchanged support. Next check self-collision and attachment clearance along tracked states. Capture the state history through the existing observer, verify replay against the pinned result and identify the geometry covered by the check. Keep missing environment or payload geometry explicitly unassessed. Leave the original transfer archive intact.
 
 [Projected opening coverage](pai-2-compression.md#projected-opening-coverage) reproduced all 192 valid archived peak fractions. Next freeze the model and validate on previously unused translations and rotations with independent mesh intersections. Report exclusions, false alarms and missed positives separately. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Sampled self-clearance and new frame validation — 2026-12-21 KST
+
+[Tracked link envelopes](embodiment.md#sampled-link-clearance) separated at 768 states. Next bound nonadjacent envelope clearance between samples for an explicit interpolation model. Preserve the pose digest, include the final state if available and distinguish interpolated motion from true dynamics. Do not infer solid attachment or environment clearance.
+
+[Frame validation](pai-2-compression.md#validation-on-new-rigid-frames) matched 56 valid peaks and excluded 16 invalid views. Next vary geometry lineage with a separately generated synthetic fixture and test the frozen opening model against independent mesh intersections. Document where known edge correspondence is required. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

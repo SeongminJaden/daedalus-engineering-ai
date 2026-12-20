@@ -3060,3 +3060,11 @@ The [feedback replay](embodiment-riser-branch-feedback-v1.json) starts on branch
 Dwell was confirmed at 2.25 s with no subsequent exit. No torque command clipped. The sampled structural peak increased by 85.84 nm relative to the prescribed spline, leaving 38.41 nm of displacement headroom. The one-way calculation uses 768 simulated states over the transfer and hold.
 
 Run `python -m projects.manipulator.embodiment_riser_branch_feedback`. This exploratory pass reuses one scored condition. The original failed trial used another posture and compensated commands, so the comparison cannot isolate either change. The original register remains unchanged. Collision clearance and hardware performance remain unverified.
+
+### Sampled link clearance
+
+The [clearance replay](embodiment-riser-branch-clearance-v1.json) reproduced the archived feedback result and evaluated six oriented rectangular link envelopes. All ten nonadjacent pairs were separated at 768 sampled states, giving 7,680 pair checks. The smallest lower bound on separation after accounting for numerical roundoff was 46.377 mm between the base column and wrist pitch body at 0.10417 s.
+
+The point payload center was 40 mm from the flange envelope. A point has no physical extent, so this distance cannot establish attachment clearance. No obstacle solids were registered. The check excludes adjacent articulations, detailed joint hardware, cables, motion between samples and the final post-step pose. Samples cover 0 to 3.99479 s.
+
+Run `python -m projects.manipulator.embodiment_riser_branch_clearance` to replay the controller and reconstruct the separating axes.

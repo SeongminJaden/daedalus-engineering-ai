@@ -176,3 +176,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Loaded dynamics](embodiment.md#loaded-branch-dynamics) place the alternative posture below the structural displacement limit under the prescribed motion. Replay the feedback controller before comparing its outcome with the original closed-loop failures.
 
 [Feedback replay](embodiment.md#closed-loop-branch-replay) retained 38.41 nm of sampled displacement headroom on one previously scored condition. Evaluate geometric clearance before expanding the posture search. Control for command compensation in subsequent paired comparisons.
+
+[Link-envelope checks](embodiment.md#sampled-link-clearance) found positive separation at each tracked sample. Bound motion between samples and distinguish geometric assumptions for the tool and environment before using clearance as a selection criterion.

@@ -1204,3 +1204,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Loaded branch evaluation](embodiment.md#loaded-branch-dynamics) stores segment and subdivision indices. Retain both sides at the 11 internal knots because acceleration can change at equal times. The 396 records describe one prescribed trajectory.
 
 [Branch feedback](embodiment.md#closed-loop-branch-replay) is one exploratory episode with 384 controller updates and 768 plant samples. Its command digest and branch distinguish it from the compensated transfer trial. Preserve both outcomes under the same task lineage.
+
+[Sampled clearance](embodiment.md#sampled-link-clearance) reuses the branch feedback episode. The archive pins the joint history digest and records a worst-case pose and separating axis per nonadjacent pair. Solid attachment and environment labels remain unassessed.

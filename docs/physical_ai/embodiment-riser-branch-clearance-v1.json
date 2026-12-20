@@ -1,0 +1,412 @@
+{
+  "all_nonadjacent_sampled_separated": true,
+  "attachment_clearance": "unassessed: only a point payload center is supplied; no solid attachment geometry",
+  "branch": [
+    1,
+    4
+  ],
+  "environment_clearance": "unassessed: no registered obstacle solids",
+  "excluded_adjacent_pairs": [
+    [
+      "base_column",
+      "upper_arm"
+    ],
+    [
+      "upper_arm",
+      "forearm"
+    ],
+    [
+      "forearm",
+      "wrist_roll_body"
+    ],
+    [
+      "wrist_roll_body",
+      "wrist_pitch_body"
+    ],
+    [
+      "wrist_pitch_body",
+      "tool_flange"
+    ]
+  ],
+  "full_feedback_replay_equal": true,
+  "last_sample_s": 3.9947916666666665,
+  "link_size_local_xyz_m": {
+    "base_column": [
+      0.15,
+      0.09,
+      0.09
+    ],
+    "forearm": [
+      0.14546153846153848,
+      0.1,
+      0.08
+    ],
+    "tool_flange": [
+      0.0805,
+      0.04,
+      0.04
+    ],
+    "upper_arm": [
+      0.19303846153846152,
+      0.08,
+      0.06
+    ],
+    "wrist_pitch_body": [
+      0.0805,
+      0.045,
+      0.045
+    ],
+    "wrist_roll_body": [
+      0.0805,
+      0.05,
+      0.05
+    ]
+  },
+  "pairs": [
+    {
+      "pair": [
+        "base_column",
+        "forearm"
+      ],
+      "status_counts": {
+        "separated": 768
+      },
+      "worst": {
+        "axis_world": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "guarded_projection_m": 0.09073763960985935,
+        "projection_margin_m": 0.09073763960990722,
+        "q_rad": [
+          -0.305075156045091,
+          0.7924680609652669,
+          -1.8670574114825662,
+          -0.47793425958754376,
+          1.388042736433647,
+          0.2732490112630507
+        ],
+        "roundoff_guard_m": 4.7851738245937796e-14,
+        "status": "separated",
+        "tick": 371,
+        "time_s": 1.9322916666666667
+      }
+    },
+    {
+      "pair": [
+        "base_column",
+        "wrist_roll_body"
+      ],
+      "status_counts": {
+        "separated": 768
+      },
+      "worst": {
+        "axis_world": [
+          0.879918709272974,
+          0.4540242629522083,
+          0.14001797642476985
+        ],
+        "guarded_projection_m": 0.050610714812747946,
+        "projection_margin_m": 0.050610714812792584,
+        "q_rad": [
+          -0.15780299744501666,
+          0.9869737097186603,
+          -2.08649324476982,
+          -0.30460827740008345,
+          1.0875890504721857,
+          -0.018991361309618125
+        ],
+        "roundoff_guard_m": 4.46276487481424e-14,
+        "status": "separated",
+        "tick": 134,
+        "time_s": 0.6979166666666666
+      }
+    },
+    {
+      "pair": [
+        "base_column",
+        "wrist_pitch_body"
+      ],
+      "status_counts": {
+        "separated": 768
+      },
+      "worst": {
+        "axis_world": [
+          -0.9954463408944122,
+          -1.3089647592246922e-05,
+          -0.09532356596659095
+        ],
+        "guarded_projection_m": 0.046377327281713045,
+        "projection_margin_m": 0.04637732728175828,
+        "q_rad": [
+          -0.09546852037700192,
+          1.0390494637125363,
+          -2.138604796803886,
+          -0.205281038939747,
+          1.0909316359140442,
+          -0.09327004180076173
+        ],
+        "roundoff_guard_m": 4.5225882397275606e-14,
+        "status": "separated",
+        "tick": 20,
+        "time_s": 0.10416666666666667
+      }
+    },
+    {
+      "pair": [
+        "base_column",
+        "tool_flange"
+      ],
+      "status_counts": {
+        "separated": 768
+      },
+      "worst": {
+        "axis_world": [
+          0.994931354014315,
+          0.0,
+          0.10055645578102752
+        ],
+        "guarded_projection_m": 0.12571619053314967,
+        "projection_margin_m": 0.12571619053319683,
+        "q_rad": [
+          -0.10072669601137381,
+          1.0368251062676417,
+          -2.135744606174831,
+          -0.21407903806922385,
+          1.0459939148303539,
+          -0.1312679877893572
+        ],
+        "roundoff_guard_m": 4.712258069758894e-14,
+        "status": "separated",
+        "tick": 52,
+        "time_s": 0.2708333333333333
+      }
+    },
+    {
+      "pair": [
+        "upper_arm",
+        "wrist_roll_body"
+      ],
+      "status_counts": {
+        "separated": 768
+      },
+      "worst": {
+        "axis_world": [
+          -0.8579871053697179,
+          0.5069987679902127,
+          -0.08252500394243606
+        ],
+        "guarded_projection_m": 0.06672676476039535,
+        "projection_margin_m": 0.06672676476044458,
+        "q_rad": [
+          -0.09588945446403035,
+          1.0390970391737302,
+          -2.1385775323023677,
+          -0.2061498398201104,
+          1.0822339658033315,
+          -0.09972220116701734
+        ],
+        "roundoff_guard_m": 4.921586404312498e-14,
+        "status": "separated",
+        "tick": 26,
+        "time_s": 0.13541666666666666
+      }
+    },
+    {
+      "pair": [
+        "upper_arm",
+        "wrist_pitch_body"
+      ],
+      "status_counts": {
+        "separated": 768
+      },
+      "worst": {
+        "axis_world": [
+          -0.8578124824848785,
+          0.507413482470008,
+          -0.08178815746053227
+        ],
+        "guarded_projection_m": 0.13640410635975814,
+        "projection_margin_m": 0.1364041063598081,
+        "q_rad": [
+          -0.09505767949761991,
+          1.0386158340622687,
+          -2.138256714747991,
+          -0.20403695863735855,
+          1.1080665677322612,
+          -0.08242836576317927
+        ],
+        "roundoff_guard_m": 4.9918427320607394e-14,
+        "status": "separated",
+        "tick": 0,
+        "time_s": 0.0
+      }
+    },
+    {
+      "pair": [
+        "upper_arm",
+        "tool_flange"
+      ],
+      "status_counts": {
+        "separated": 768
+      },
+      "worst": {
+        "axis_world": [
+          -0.6793455503362114,
+          0.7019689416578987,
+          -0.21384393418116757
+        ],
+        "guarded_projection_m": 0.1867279128450916,
+        "projection_margin_m": 0.1867279128451441,
+        "q_rad": [
+          -0.30496005738684995,
+          0.792638021329875,
+          -1.8673644381489178,
+          -0.478165297533419,
+          1.3879526168351661,
+          0.2753850005255903
+        ],
+        "roundoff_guard_m": 5.2469933454952116e-14,
+        "status": "separated",
+        "tick": 362,
+        "time_s": 1.8854166666666667
+      }
+    },
+    {
+      "pair": [
+        "forearm",
+        "wrist_pitch_body"
+      ],
+      "status_counts": {
+        "separated": 768
+      },
+      "worst": {
+        "axis_world": [
+          -0.45409216564593713,
+          0.8794054599179439,
+          -0.1429907065703649
+        ],
+        "guarded_projection_m": 0.058374669825175654,
+        "projection_margin_m": 0.0583746698252275,
+        "q_rad": [
+          -0.3050640057558134,
+          0.7924795232469648,
+          -1.8670914388028874,
+          -0.4779972961708999,
+          1.3880483398667742,
+          0.2737350347702762
+        ],
+        "roundoff_guard_m": 5.184354499433559e-14,
+        "status": "separated",
+        "tick": 369,
+        "time_s": 1.921875
+      }
+    },
+    {
+      "pair": [
+        "forearm",
+        "tool_flange"
+      ],
+      "status_counts": {
+        "separated": 768
+      },
+      "worst": {
+        "axis_world": [
+          0.5218859659546856,
+          -0.8408921863099349,
+          -0.1433016732018242
+        ],
+        "guarded_projection_m": 0.07090150214026639,
+        "projection_margin_m": 0.07090150214032023,
+        "q_rad": [
+          -0.3046770863541707,
+          0.7931185243212431,
+          -1.8680639145564972,
+          -0.47821683665480264,
+          1.3875510918770049,
+          0.27709575250187135
+        ],
+        "roundoff_guard_m": 5.3834728680756533e-14,
+        "status": "separated",
+        "tick": 354,
+        "time_s": 1.84375
+      }
+    },
+    {
+      "pair": [
+        "wrist_roll_body",
+        "tool_flange"
+      ],
+      "status_counts": {
+        "separated": 768
+      },
+      "worst": {
+        "axis_world": [
+          -0.9507706630998928,
+          -0.2558586889626124,
+          0.17484701161565092
+        ],
+        "guarded_projection_m": 0.055916299805757234,
+        "projection_margin_m": 0.05591629980580831,
+        "q_rad": [
+          -0.3050640057558134,
+          0.7924795232469648,
+          -1.8670914388028874,
+          -0.4779972961708999,
+          1.3880483398667742,
+          0.2737350347702762
+        ],
+        "roundoff_guard_m": 5.107251100250214e-14,
+        "status": "separated",
+        "tick": 369,
+        "time_s": 1.921875
+      }
+    }
+  ],
+  "parent_sha256": "3c86937e42d3125cfe3d9babc424f18be06d7271bc6b8befccf5dd9280a8aa77",
+  "payload_center_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "point_payload_center_to_link_boxes": {
+    "base_column": {
+      "distance_m": 0.2595278918528707,
+      "tick": 76,
+      "time_s": 0.3958333333333333
+    },
+    "forearm": {
+      "distance_m": 0.1705458552024376,
+      "tick": 371,
+      "time_s": 1.9322916666666667
+    },
+    "tool_flange": {
+      "distance_m": 0.03999999999999992,
+      "tick": 153,
+      "time_s": 0.796875
+    },
+    "upper_arm": {
+      "distance_m": 0.2723621880099945,
+      "tick": 370,
+      "time_s": 1.9270833333333333
+    },
+    "wrist_pitch_body": {
+      "distance_m": 0.12049999999999986,
+      "tick": 609,
+      "time_s": 3.171875
+    },
+    "wrist_roll_body": {
+      "distance_m": 0.17702814408501635,
+      "tick": 360,
+      "time_s": 1.875
+    }
+  },
+  "pose_history_sha256": "4bda4f71d94bfb5688d429d436f025bc6ec505f3381eeb2a271b231feeed4742",
+  "sample_count": 768,
+  "sample_rate_hz": 192,
+  "schema": "daedalus.riser_branch_clearance.v1",
+  "scope": "Ten nonadjacent pairs of six rigid rectangular section envelopes at RK4 substep starts. A positive guarded projection is a lower bound on box distance. Adjacent articulation, detailed joints, cables, finite payload, swept intervals and the final post-step pose are outside this check.",
+  "task_sha256": "7910f031323262442935f8a248ebb99cff7cf89e27a9ef65ed4fcc0c6411f11e",
+  "use": "exploratory_reuse"
+}

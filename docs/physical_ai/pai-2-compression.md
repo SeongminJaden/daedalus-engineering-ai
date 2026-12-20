@@ -13795,3 +13795,11 @@ The [two-segment model](workcell-seam-opening-projection-v1.json) projects each 
 The intermediate comparisons motivated the model. The outer set provides a separate replay of previously inspected cases. Both use the same mesh family. Agreement on these observations does not establish generalization to new geometry or scenes with occlusion.
 
 Run `python -m scripts.seam_opening_projection /path/to/new-dir` using the exported controls.
+
+### Validation on new rigid frames
+
+The [frame validation](workcell-seam-projection-validation-v1.json) pins the prediction code and threshold before evaluating new GLBs. The translation vector (d, d, −d) m and rotation about Y use the pairs (17 m, 17°), (37 m, 43°) and (71 m, 79°). Each frame uses four camera centers, two new rolls (31° and 76°) and three rounding modes.
+
+Of 72 comparisons, 16 failed the depth check. The projected model reproduced the full mesh peak fraction in all 56 valid comparisons. It predicted 44 visible openings and 12 losses of the known 2 µm feature, with no classification disagreements. Subtracting the camera origin before rounding preserved the signal in all 24 corresponding comparisons. The mesh intersections and predictions share a camera grid and geometry lineage. The validation changes frame coordinates and does not address other mesh families.
+
+Run `python -m scripts.seam_projection_validation /path/to/new-dir` with the exported controls.
