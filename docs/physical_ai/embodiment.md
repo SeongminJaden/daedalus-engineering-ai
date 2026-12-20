@@ -2946,3 +2946,11 @@ The [support rating study](embodiment-development-support-rating-v1.json) checks
 The 5.94 mm case at station 01 with torque-only correction and half-bin phase governs. The unrounded minimum nominal rating rises by 3,962.76 N·m/rad when both endpoints enter the calculation. At the modeled 2,030,000 N·m/rad rating, the residual effective margin after reserve is 3,343.35 N·m/rad. The immediately smaller binary64 value below the computed minimum fails only the governing case.
 
 Run `python -m projects.manipulator.embodiment_development_support_rating`. The calculation reuses simulated loads. Installed stiffness remains unmeasured, and the panel result does not resolve the inspection riser failures.
+
+### Exploratory riser support redesign
+
+The [inverse sizing study](embodiment-riser-support-redesign-v1.json) reuses the 24 scored riser histories. Both the panel minimum and the modeled 2,030,000 N·m/rad rating fall short of the required reserve in every riser condition. The largest deficit after reserve is 1,241,828 N·m/rad.
+
+Station 01 at 5.94 mm with torque-only correction and half-bin phase requires 3,032,328.38 N·m/rad effective stiffness before reserve. Adding 36,500 N·m/rad and allowing 10% loss raises the nominal minimum to 3,409,809.31 N·m/rad, about 68% above the modeled rating. The first passing whole-unit value, 3,409,810 N·m/rad, leaves only 0.62 N·m/rad beyond the specified reserve. This is a numerical boundary. Physical implementation requires a support design and installed stiffness measurements.
+
+Run `python -m projects.manipulator.embodiment_riser_support_redesign`. The comparison holds simulated loads fixed and checks stiffness intervals. The original 24 failures remain unchanged. A revised system needs evaluation on a fresh task lineage.

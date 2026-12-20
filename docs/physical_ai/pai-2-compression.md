@@ -13710,3 +13710,11 @@ The [controlled replay](workcell-seam-control-gate-v1.json) groups 144 archived 
 Of 48 groups, eight failed depth checks and four lost the positive signal despite valid depth. All twelve receive a missing decision. The other 36 candidate peaks fell below threshold. The zero reference is a self-comparison, so this experiment cannot estimate a false-alarm rate from independent negative samples. The four deliberately selected poses also limit generalization.
 
 Run `python -m scripts.seam_control_gate` to reconstruct the decisions without rendering or service access.
+
+### Subdivided negative control
+
+The [negative-control archive](workcell-seam-negative-control-v1.json) uses a separate GLB for each edge and translation. Bisecting the first edge of the zero-gap triangle preserves its oriented area before serialization. We compare its decoded image with the unsplit zero-gap image at the same pose and arithmetic mode.
+
+Two of 40 depth-valid groups exceeded the 25% threshold without an intended opening. Both involved edge 0 with independently rounded world positions and camera origins at the largest translation. Their peak differences were 30.47% and 30.08%. Both also missed the positive signal. Four groups in total missed that signal, eight failed depth checks and 36 retained the candidate measurement. The overlapping failures must be counted once per group.
+
+Run `python -m scripts.seam_negative_control /path/to/new-dir` on the exported controls. These views share the same source geometry and do not estimate a production false-alarm rate.

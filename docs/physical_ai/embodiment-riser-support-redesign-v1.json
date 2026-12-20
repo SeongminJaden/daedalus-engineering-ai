@@ -1,0 +1,718 @@
+{
+  "alternative_whole_unit_rating": {
+    "all_verified": true,
+    "counts": {
+      "verified": 24
+    },
+    "nominal_nm_rad": 3409810,
+    "worst_effective_margin_after_reserve_nm_rad": 0.6202443391084671
+  },
+  "feasible_with_frozen_rating_as_cap": false,
+  "frozen_panel_rating_on_risers": {
+    "all_verified": false,
+    "counts": {
+      "insufficient_lower_margin": 24
+    },
+    "nominal_nm_rad": 2030000,
+    "worst_effective_margin_after_reserve_nm_rad": -1241828.379755661
+  },
+  "limits": {
+    "displacement_limit_m": 1e-06,
+    "loss_fraction": 0.1,
+    "mass_cap_kg": 0.79,
+    "nominal_nm_rad": 2030000,
+    "required_margin_nm_rad": 36500,
+    "tracking_cap_m": 0.00842
+  },
+  "minimum_panel_rating_on_risers": {
+    "all_verified": false,
+    "counts": {
+      "insufficient_lower_margin": 24
+    },
+    "nominal_nm_rad": 2026285.1622156682,
+    "worst_effective_margin_after_reserve_nm_rad": -1245171.7337615595
+  },
+  "minimum_riser_rating": {
+    "binding_cases": [
+      {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.94,
+        "predictor_and_estimator_wall_mm": 5.92,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.94,
+        "velocity_phase": 0.5
+      }
+    ],
+    "conditions": 24,
+    "installed_replay": {
+      "above_upper": [],
+      "insufficient": [
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.94,
+          "predictor_and_estimator_wall_mm": 5.94,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.94,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.94,
+          "predictor_and_estimator_wall_mm": 5.94,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.94,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.94,
+          "predictor_and_estimator_wall_mm": 5.94,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.94,
+          "velocity_phase": 0.5
+        },
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.94,
+          "predictor_and_estimator_wall_mm": 5.94,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.94,
+          "velocity_phase": 0.5
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.94,
+          "predictor_and_estimator_wall_mm": 5.92,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.94,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.94,
+          "predictor_and_estimator_wall_mm": 5.92,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.94,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.94,
+          "predictor_and_estimator_wall_mm": 5.92,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.94,
+          "velocity_phase": 0.5
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.94,
+          "predictor_and_estimator_wall_mm": 5.92,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.94,
+          "velocity_phase": 0.5
+        },
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.96,
+          "predictor_and_estimator_wall_mm": 5.96,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.96,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.96,
+          "predictor_and_estimator_wall_mm": 5.96,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.96,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.96,
+          "predictor_and_estimator_wall_mm": 5.96,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.96,
+          "velocity_phase": 0.5
+        },
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.96,
+          "predictor_and_estimator_wall_mm": 5.96,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.96,
+          "velocity_phase": 0.5
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.96,
+          "predictor_and_estimator_wall_mm": 5.94,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.96,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.96,
+          "predictor_and_estimator_wall_mm": 5.94,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.96,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.96,
+          "predictor_and_estimator_wall_mm": 5.94,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.96,
+          "velocity_phase": 0.5
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.96,
+          "predictor_and_estimator_wall_mm": 5.94,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.96,
+          "velocity_phase": 0.5
+        },
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.98,
+          "predictor_and_estimator_wall_mm": 5.98,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.98,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.98,
+          "predictor_and_estimator_wall_mm": 5.98,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.98,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.98,
+          "predictor_and_estimator_wall_mm": 5.98,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.98,
+          "velocity_phase": 0.5
+        },
+        {
+          "assignment": "matched",
+          "physical_wall_mm": 5.98,
+          "predictor_and_estimator_wall_mm": 5.98,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.98,
+          "velocity_phase": 0.5
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.98,
+          "predictor_and_estimator_wall_mm": 5.96,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.98,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.98,
+          "predictor_and_estimator_wall_mm": 5.96,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.98,
+          "velocity_phase": 0.0
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.98,
+          "predictor_and_estimator_wall_mm": 5.96,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.98,
+          "velocity_phase": 0.5
+        },
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.98,
+          "predictor_and_estimator_wall_mm": 5.96,
+          "task_id": "inspection_riser-02",
+          "torque_wall_mm": 5.98,
+          "velocity_phase": 0.5
+        }
+      ],
+      "passes": false,
+      "rating_nm_rad": 2030000,
+      "worst_effective_margin_after_reserve_nm_rad": -1241828.379755661
+    },
+    "minimum_nominal_nm_rad": 3409809.310839623,
+    "preceding_replay": {
+      "above_upper": [],
+      "insufficient": [
+        {
+          "assignment": "torque_only",
+          "physical_wall_mm": 5.94,
+          "predictor_and_estimator_wall_mm": 5.92,
+          "task_id": "inspection_riser-01",
+          "torque_wall_mm": 5.94,
+          "velocity_phase": 0.5
+        }
+      ],
+      "passes": false,
+      "rating_nm_rad": 3409809.3108396227,
+      "worst_effective_margin_after_reserve_nm_rad": -4.1909515857696534e-10
+    },
+    "required_effective_nm_rad": 3032328.379755661,
+    "threshold_replay": {
+      "above_upper": [],
+      "insufficient": [],
+      "passes": true,
+      "rating_nm_rad": 3409809.310839623,
+      "worst_effective_margin_after_reserve_nm_rad": 0.0
+    }
+  },
+  "nominal_increase_over_frozen_nm_rad": 1379809.3108396232,
+  "rows": [
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.94,
+        "predictor_and_estimator_wall_mm": 5.94,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.94,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3027993.6696795383,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.94,
+        "predictor_and_estimator_wall_mm": 5.94,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.94,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2578234.525764047,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.94,
+        "predictor_and_estimator_wall_mm": 5.94,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.94,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3029451.1598139186,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.94,
+        "predictor_and_estimator_wall_mm": 5.94,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.94,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2578559.5484331013,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.94,
+        "predictor_and_estimator_wall_mm": 5.92,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.94,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3030796.6671699886,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.94,
+        "predictor_and_estimator_wall_mm": 5.92,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.94,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2580348.392498334,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.94,
+        "predictor_and_estimator_wall_mm": 5.92,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.94,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3032328.379755661,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.94,
+        "predictor_and_estimator_wall_mm": 5.92,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.94,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2580832.064708316,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.96,
+        "predictor_and_estimator_wall_mm": 5.96,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.96,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3018234.6649185056,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.96,
+        "predictor_and_estimator_wall_mm": 5.96,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.96,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2571140.7027898426,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.96,
+        "predictor_and_estimator_wall_mm": 5.96,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.96,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3019613.689042686,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.96,
+        "predictor_and_estimator_wall_mm": 5.96,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.96,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2571468.9335021893,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.96,
+        "predictor_and_estimator_wall_mm": 5.94,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.96,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3021009.514404203,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.96,
+        "predictor_and_estimator_wall_mm": 5.94,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.96,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2573215.145466903,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.96,
+        "predictor_and_estimator_wall_mm": 5.94,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.96,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3022534.783841281,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.96,
+        "predictor_and_estimator_wall_mm": 5.94,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.96,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2573695.3088115226,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.98,
+        "predictor_and_estimator_wall_mm": 5.98,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.98,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3008621.3866313,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.98,
+        "predictor_and_estimator_wall_mm": 5.98,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.98,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2564152.57556156,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.98,
+        "predictor_and_estimator_wall_mm": 5.98,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.98,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3009991.343774191,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "matched",
+        "physical_wall_mm": 5.98,
+        "predictor_and_estimator_wall_mm": 5.98,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.98,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2564479.0001822505,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.98,
+        "predictor_and_estimator_wall_mm": 5.96,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.98,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3011427.028609115,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.98,
+        "predictor_and_estimator_wall_mm": 5.96,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.98,
+        "velocity_phase": 0.0
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2566212.19793247,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.98,
+        "predictor_and_estimator_wall_mm": 5.96,
+        "task_id": "inspection_riser-01",
+        "torque_wall_mm": 5.98,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 3012890.4793261853,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    },
+    {
+      "condition": {
+        "assignment": "torque_only",
+        "physical_wall_mm": 5.98,
+        "predictor_and_estimator_wall_mm": 5.96,
+        "task_id": "inspection_riser-02",
+        "torque_wall_mm": 5.98,
+        "velocity_phase": 0.5
+      },
+      "frozen_failure_reasons": [
+        "sampled_displacement",
+        "insufficient_lower_margin"
+      ],
+      "frozen_status": "fail",
+      "lower_nm_rad": 2566750.63584482,
+      "upper_is_witness": false,
+      "upper_nm_rad": null
+    }
+  ],
+  "schema": "daedalus.riser_support_redesign.v1",
+  "scope": "Archive-only inverse sizing of sampled structural displacement with 10% loss and an effective reserve. The frozen nominal rating is the cap for the unchanged design comparison. The alternative requires relaxing it. Scored targets have informed redesign. Independent evaluation requires a new task lineage and mechanically verified support properties.",
+  "sources": {
+    "embodiment-development-support-rating-v1.json": "a69fcda3905254ef63d083af780a6cdb49b3674ad012d8ca949fd4e5a6988d66",
+    "embodiment-transfer-closed-loop-v12.json": "4e8bd8a0bab764833412d9a46a78e405a7c2c5883336b8e8b4918e28344de30e",
+    "embodiment-transfer-commands-v1.json": "42ff5106cb7c2f56aa5791c4ca7b80ea6285ab0fb7c6bbb23726e4f8f53779fc",
+    "embodiment-transfer-fixture-v1.json": "0df9a3ebf11b7625b44434b826cb2908b1004361b8c37f56a8c4fbca24ce6582",
+    "embodiment-wall-profile-transfer-protocol-v1.json": "09a66fc73ef4b295256f6cfd206ac2e780b1978ea7327f7f9821853cc7aab8e1"
+  },
+  "use": "exploratory_reuse_of_scored_transfer_targets"
+}

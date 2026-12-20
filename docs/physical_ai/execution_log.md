@@ -16996,3 +16996,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Support sizing](embodiment.md#support-rating-across-the-wall-tolerance) found a 3,962.76 N·m/rad nominal penalty for endpoint coverage in the panel study. Next build an exploratory support redesign comparison using the frozen v12 failure intervals separately from development. Compare the panel baseline against a feasible alternative under identical loss and reserve, preserve infeasibility under any applicable cap, and require a fresh independent task lineage for evaluation. No hardware validation is implied.
 
 [Control checks](pai-2-compression.md#per-view-control-checks) rejected eight invalid depth groups and four hidden positive losses. Next replace the zero self-comparison with an independently serialized equivalent negative control and quantify false alarms under the same arithmetic modes. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Exploratory riser sizing and independent zero control — 2026-12-21 KST
+
+[Inverse sizing](embodiment.md#exploratory-riser-support-redesign) gives a 3,409,810 N·m/rad whole-unit threshold using previously scored loads. Next test a bounded trajectory alternative under the unchanged 2,030,000 rating. Compare a time-scaled version of the governing riser motion with its original under fixed endpoints, payload, model bias and encoder phase. Check actual motion timing, actuator and support criteria, preserve failures and label reuse exploratory. Reserve fresh targets for evaluation.
+
+[Subdivided controls](pai-2-compression.md#subdivided-negative-control) identified two false alarms overlapping positive misses. Next isolate midpoint rounding by splitting the same triangle on a different edge and compare projected edge shifts against camera changes. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

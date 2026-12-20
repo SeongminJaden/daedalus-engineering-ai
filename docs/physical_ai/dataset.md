@@ -1186,3 +1186,5 @@ The [complete register](embodiment.md#complete-riser-sweep) has 24 unique execut
 The [midpoint support envelope](embodiment.md#midpoint-support-envelope) includes eight unique panel histories and identifies the station, assignment, phase and sample that govern the common lower bound. Nested parent records are retained for provenance.
 
 [Support sizing](embodiment.md#support-rating-across-the-wall-tolerance) joins 24 existing development intervals by station, wall, model assignment and phase. This derived table contributes no new episodes. The nominal rating is a model input.
+
+The [riser sizing analysis](embodiment.md#exploratory-riser-support-redesign) marks reuse of scored targets explicitly. Preserve the original transfer labels. Once these loads inform design, exclude their lineage from independent evaluation of that redesign.

@@ -1,0 +1,693 @@
+{
+  "counts": {
+    "accepted": 36,
+    "invalid_depth": 8,
+    "positive_missed": 2,
+    "zero_alarm": 2
+  },
+  "gate_sha256": "a0787cd58d695512a75ec8e10d618d603dde386318c992bd68b7032134b18682",
+  "node_sha256": "5efa9b2647b408a3667e0ac394c1acf7dc669bd3020e259a9b3b9ac95d2ee61b",
+  "results": [
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "mode": "vertices_first",
+      "peak": 0.0078125,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "mode": "both_first",
+      "peak": 0.00390625,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "mode": "vertices_first",
+      "peak": 0.0078125,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "mode": "both_first",
+      "peak": 0.00390625,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "mode": "vertices_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "mode": "both_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "mode": "vertices_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "mode": "both_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        0.25,
+        0.25,
+        -0.25
+      ],
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "mode": "vertices_first",
+      "peak": 0.05859375,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "mode": "both_first",
+      "peak": 0.0546875,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "mode": "vertices_first",
+      "peak": 0.05859375,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "mode": "both_first",
+      "peak": 0.0546875,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "mode": "vertices_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "mode": "both_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "mode": "vertices_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "mode": "both_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        8.0,
+        8.0,
+        -8.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": null,
+      "mode": "vertices_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": false,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": null,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": false,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": null,
+      "mode": "both_first",
+      "peak": 0.3046875,
+      "positive_missed": true,
+      "status": "zero_alarm",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-2"
+    },
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": null,
+      "mode": "vertices_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": false,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": null,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": false,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": null,
+      "mode": "both_first",
+      "peak": 0.30078125,
+      "positive_missed": true,
+      "status": "zero_alarm",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": true,
+      "view": "edge-0-view-38"
+    },
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": null,
+      "mode": "vertices_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": false,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": null,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": false,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": null,
+      "mode": "both_first",
+      "peak": 0.0,
+      "positive_missed": true,
+      "status": "positive_missed",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-33"
+    },
+    {
+      "detected": false,
+      "mode": "relative_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "accepted",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": null,
+      "mode": "vertices_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": false,
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": null,
+      "mode": "camera_first",
+      "peak": 0.0,
+      "positive_missed": false,
+      "status": "invalid_depth",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": false,
+      "view": "edge-384-view-3"
+    },
+    {
+      "detected": null,
+      "mode": "both_first",
+      "peak": 0.0,
+      "positive_missed": true,
+      "status": "positive_missed",
+      "translation_m": [
+        64.0,
+        64.0,
+        -64.0
+      ],
+      "valid": true,
+      "view": "edge-384-view-3"
+    }
+  ],
+  "schema": "daedalus.seam_negative_control.v1",
+  "split_files": {
+    "0.25/face-0-gap-0nm.glb": "d10900ef6446df311013dc7a3093619d1511d687fbc235625dce702f431ac0e2",
+    "0.25/face-384-gap-0nm.glb": "9196821624011909dcf3795dc1b82bbdf2afd649f86e8968211ae72a0a0a8e3c",
+    "64.0/face-0-gap-0nm.glb": "a8584ad58106b9325a6682e436467b9566fd63d72d45ce2809c7445697a2da95",
+    "64.0/face-384-gap-0nm.glb": "7be823bf337b14d754e6aad811833b65a60a0c1f8557cb42efe30e40464c1c1d",
+    "8.0/face-0-gap-0nm.glb": "eae93bec1a8f1fb635442c44ddd40a98db40c1e69917ca8239c7adffd29e068d",
+    "8.0/face-384-gap-0nm.glb": "65350946df5ec42b1eee79d54d640e9f5c1dc32eec388b099ce0bc155c591cd7"
+  }
+}

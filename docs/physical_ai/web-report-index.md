@@ -108,3 +108,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Camera-relative precision](pai-2-compression.md#camera-relative-precision) reproduces four missed local signals despite valid foreground checks. Keep a known positive feature in the comparison.
 
 [Per-view control checks](pai-2-compression.md#per-view-control-checks) exclude twelve local comparisons before interpreting candidate peaks.
+
+[Subdivided negative controls](pai-2-compression.md#subdivided-negative-control) identify two local false alarms that also missed the positive signal.

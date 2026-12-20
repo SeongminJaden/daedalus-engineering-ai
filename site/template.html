@@ -96,6 +96,8 @@
 <p>The new inspection riser has two stations 30 mm apart. Both share one motion template. The protocol assigns 12 simulations per station and retains failed qualifications. Both paths passed all 13 inverse kinematics checks and the continuous joint limits.</p>
 <p>The 24 panel trials passed. On the inspection riser, both stations met the dwell requirement without torque clipping. Estimated peak displacement reached 1.263–1.266 µm at station 01 and 1.179–1.181 µm at station 02. All 24 trials exceeded the displacement limit and fell short of the stiffness reserve.</p>
 <div class="study-notes">{{TRANSFER_VIEW}}</div>
+<p>Reusing the scored riser loads for exploratory sizing raised the nominal stiffness requirement by about 68% over the modeled support. The first passing whole-unit rating was 3,409,810 N·m/rad. The original transfer failures remain in the record.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#exploratory-riser-support-redesign">Examine the sizing assumptions</a></p>
 <p>In the preliminary command screen, the largest sampled shoulder torque was 4.5423 N·m at station 02 with a 0.55 kg load. The command used a 0.50 kg model. The 10 N·m limit applies to shoulder output.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-commands-v1.json">Compensated commands and sampled load checks</a></p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-qualification-v1.json">Joint trajectories and kinematic limits</a></p>
