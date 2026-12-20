@@ -1022,3 +1022,5 @@ The [six-condition support screen](embodiment-fixture-section-adoption-matrix-v1
 The [revised support transfer](embodiment-fixture-section-adoption-transfer-v1.json) adds two station 02 trajectories and reuses two four-update controls. Preserve each design's stiffness separately. The target is part of development and the reserved split remains sealed.
 
 The [zero-offset replay](embodiment-fixture-section-adoption-zero-v1.json) adds two development runs. Compare schedules within a reading and offset, then compare offsets within a schedule. The prefix checks pair schedules only.
+
+The [station 02 comparison](embodiment-fixture-section-adoption-high-v1.json) adds two high-reading runs and reuses ten trajectories. Group by controller reading and velocity offset to recover the six schedule pairs. The station 01 sizing data and station 02 transfer data are both development records.

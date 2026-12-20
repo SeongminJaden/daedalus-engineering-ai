@@ -12806,3 +12806,15 @@ Run `python -m scripts.workcell_jacket_span` for the [crossed separator study](w
 | 100 to 1050 | +0.02942 mm | −0.01519 mm |
 
 The source retains about 0.200 mm clearance in all four configurations. On the export, extending the three-blade head still leaves positive clearance. The full-length seven-blade head fails even after translation. Pairs (0, 4), (1, 4) and (1, 5) have disjoint admissible shifts. Enumerating all subsets shows that at most five positions can share a shift over the long span. Three five-blade subsets fit. This checks rigid projected clearance and excludes approach motion and cable compliance.
+
+### Two-blade reproduction of the full-span conflict
+
+Run `python -m scripts.workcell_jacket_witness` for the [surface witnesses](workcell-jacket-witness-v1.json). For each incompatible pair, locate the opposing jacket extrema that set the lower and upper limits on a common Z shift. Retain flat edges as intervals. The shortest distance between the two sets of X coordinates gives the span needed to retain the full deficit. A smaller interference could persist over a shorter span.
+
+| Blade indices | Opposing X coordinates (mm) | Span (mm) | Shift deficit for 2.60 mm blades (µm) |
+|---|---:|---:|---:|
+| 0, 4 | 510.508 and 772.686 | 262.178 | 6.410 |
+| 1, 4 | 510.508 and 505.512 | 4.995 | 30.374 |
+| 1, 5 | 359.195 and 505.512 | 146.317 | 6.410 |
+
+Clipping the original meshes to X = 505.51 through 510.51 mm and retaining blade positions 1 and 4 gives limiting widths of 2.999997 mm on the source and 2.569626 mm on the export. This 5 mm control reproduces the 950 mm seven-blade limit on the export. The shift deficit is twice the interference per side at the best common shift. This is a local replay of WEB 400, with no new optimizer run.

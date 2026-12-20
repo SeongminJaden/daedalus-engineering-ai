@@ -18,6 +18,25 @@ def simulate(reading, *, phase=.5):
                    adoption_updates=3,task_id="panel_rows-02")
 
 
+def compare(reading,case,four):
+    out=case["outcome"]
+    run=out["run"]
+    struct=out["structure"]
+    if out["task_sha256"]!=four["task_sha256"] or list(case["plant_section_mm"])!=[80,100,5.90]:
+        raise ValueError("Incorrect task or actual plant")
+    verified=out["prefix_count"]==98
+    if verified and (out["prefix_sha256"]!=four["prefix_sha256"] or run["fit"]!=four["fit"]):
+        raise ValueError("Pre-update state or torque history differs")
+    rating=None
+    complete=run["status"]=="completed" and out["sample_count"]==768
+    if complete and struct["finite_solution"]:
+        rating=check({"three":(struct["minimum_nm_rad"],struct["maximum_nm_rad"])},NOMINAL,.10)["three"]
+    return dict(indicated_mm=reading,three_updates=dict(run=run,peaks=case["peaks"],
+                     prefix_sha256=out["prefix_sha256"],sample_count=out["sample_count"],rating=rating,
+                     required_stiffness_nm_rad=struct["minimum_nm_rad"] if complete else None),
+                     four_updates=four,same_prefix_and_fit_verified=verified)
+
+
 def study(*, phase=.5):
     matrix=ref.frozen("embodiment-fixture-section-adoption-matrix-v1.json",MATRIX_SHA)
     prior=ref.frozen("embodiment-fixture-section-station-matched-v1.json",MATCHED_SHA)
@@ -27,22 +46,7 @@ def study(*, phase=.5):
     with ProcessPoolExecutor(max_workers=2) as pool:
         for reading,case in zip(READINGS,pool.map(partial(simulate,phase=phase),READINGS),strict=True):
             four,=(r["station02"] for r in prior["cases"] if (r["indicated_mm"],r["velocity_phase"])==(reading,phase))
-            out=case["outcome"]
-            run=out["run"]
-            struct=out["structure"]
-            if out["task_sha256"]!=four["task_sha256"] or list(case["plant_section_mm"])!=[80,100,5.90]:
-                raise ValueError("Incorrect task or actual plant")
-            verified=out["prefix_count"]==98
-            if verified and (out["prefix_sha256"]!=four["prefix_sha256"] or run["fit"]!=four["fit"]):
-                raise ValueError("Pre-update state or torque history differs")
-            rating=None
-            complete=run["status"]=="completed" and out["sample_count"]==768
-            if complete and struct["finite_solution"]:
-                rating=check({"three":(struct["minimum_nm_rad"],struct["maximum_nm_rad"])},NOMINAL,.10)["three"]
-            rows.append(dict(indicated_mm=reading,three_updates=dict(run=run,peaks=case["peaks"],
-                             prefix_sha256=out["prefix_sha256"],sample_count=out["sample_count"],rating=rating,
-                             required_stiffness_nm_rad=struct["minimum_nm_rad"] if complete else None),
-                             four_updates=four,same_prefix_and_fit_verified=verified))
+            rows.append(compare(reading,case,four))
     return dict(schema="daedalus.fixture_section_adoption_transfer.v1",split="development",task_id="panel_rows-02",
                 source_sha256=[MATRIX_SHA,MATCHED_SHA],actual_mm=5.90,velocity_phase=phase,budget_m=1e-6,
                 three_nominal_stiffness_nm_rad=NOMINAL,three_effective_stiffness_nm_rad=EFFECTIVE,

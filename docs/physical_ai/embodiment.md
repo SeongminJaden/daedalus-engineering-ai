@@ -1984,3 +1984,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_adoption_zero` fo
 | 5.90 | 0.910129 / 0.910131 | 8.391629 / 8.456516 | +224.356 |
 
 All four zero-offset trajectories confirm dwell at 2.25 s without torque clipping and pass the displacement check. At each reading, the schedules agree on the first 98 samples and the estimator fit. Changing the velocity offset shifts terminal error by more than 100 µm in both three-update runs, while changing the schedule at zero offset shifts it by less than 0.001 µm.
+
+### Six paired transfers at station 02
+
+Run `python -m projects.manipulator.embodiment_fixture_section_adoption_high` to complete the [station 02 comparison](embodiment-fixture-section-adoption-high-v1.json). The 5.92 mm reading at both velocity offsets completes the six pairs. Each design retains the nominal rating selected at station 01 and incurs 10% stiffness loss. The first 98 samples and estimator fits match within every pair.
+
+| Updates | Nominal stiffness (N·m/rad) | Worst transfer RMS (mm) | Largest displacement (µm) | Support and dwell passes |
+|---|---:|---:|---:|---:|
+| 3 | 2,025,877 | 8.401428 | 0.914422 | 6/6 |
+| 4 | 2,006,225 | 8.466698 | 0.914336 | 6/6 |
+
+Three updates reduce transfer RMS error by 0.064763 to 0.065648 mm across the six pairs and require a higher nominal rating in the station 01 sizing study. Both designs confirm dwell by 2.25 s without clipping. These are paired development simulations with separate structural estimates. They do not measure the effect of support compliance on controller tracking.

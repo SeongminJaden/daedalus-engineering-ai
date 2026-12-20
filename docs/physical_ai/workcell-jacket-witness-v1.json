@@ -1,0 +1,172 @@
+{
+  "control": {
+    "source": {
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "independent": [
+        {
+          "first_cable": 1,
+          "shift_mm": -1.1622905731201172e-06,
+          "max_width_mm": 2.99999862909317
+        },
+        {
+          "first_cable": 4,
+          "shift_mm": 1.862645149230957e-06,
+          "max_width_mm": 3.0000023543834686
+        }
+      ],
+      "fixed_max_width_mm": 2.999996304512024,
+      "translated_max_width_mm": 2.999997466802597,
+      "best_shift_mm": -5.811452865600586e-07,
+      "minimum_gap_mm": 2.99999862909317,
+      "widths": [
+        {
+          "width_mm": 2.6,
+          "fixed_clearance_mm": 0.19999815225601192,
+          "translated_clearance_mm": 0.19999873340129848
+        },
+        {
+          "width_mm": 2.9,
+          "fixed_clearance_mm": 0.04999815225601201,
+          "translated_clearance_mm": 0.04999873340129857
+        }
+      ]
+    },
+    "export": {
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+      "independent": [
+        {
+          "first_cable": 1,
+          "shift_mm": -0.201322313864857,
+          "max_width_mm": 2.9183382922804952
+        },
+        {
+          "first_cable": 4,
+          "shift_mm": 0.1053842782172083,
+          "max_width_mm": 2.8343266008680104
+        }
+      ],
+      "fixed_max_width_mm": 2.5156936645507812,
+      "translated_max_width_mm": 2.5696258544921875,
+      "best_shift_mm": -0.026966094970703125,
+      "minimum_gap_mm": 2.8343266008680104,
+      "widths": [
+        {
+          "width_mm": 2.6,
+          "fixed_clearance_mm": -0.04215316772460942,
+          "translated_clearance_mm": -0.015187072753906294
+        },
+        {
+          "width_mm": 2.9,
+          "fixed_clearance_mm": -0.19215316772460933,
+          "translated_clearance_mm": -0.1651870727539062
+        }
+      ]
+    }
+  },
+  "control_span_mm": [
+    505.51,
+    510.51
+  ],
+  "control_blades": [
+    1,
+    4
+  ],
+  "schema": "daedalus.jacket_witness.v1",
+  "source_sha256": "4f7dc40d4f4c6ce47c9cba1ad0248e0792b0f641f10b5eeca738e0350f87bdaa",
+  "export_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "job": 400,
+  "cases": [
+    {
+      "blades": [
+        0,
+        4
+      ],
+      "lower_cable": 5,
+      "upper_cable": 0,
+      "lower_max_z_mm": 61.1882209777832,
+      "upper_min_z_mm": 99.7818112373352,
+      "lower_x_mm": [
+        [
+          510.50788164138794,
+          510.50788164138794
+        ]
+      ],
+      "upper_x_mm": [
+        [
+          772.6863622665405,
+          772.6863622665405
+        ]
+      ],
+      "witness_x_mm": [
+        510.50788164138794,
+        772.6863622665405
+      ],
+      "length_mm": 262.1784806251526,
+      "limiting_width_mm": 2.593590259552002,
+      "shift_deficit_mm": 0.006409740447998136
+    },
+    {
+      "blades": [
+        1,
+        4
+      ],
+      "lower_cable": 5,
+      "upper_cable": 1,
+      "lower_max_z_mm": 61.1882209777832,
+      "upper_min_z_mm": 90.75784683227539,
+      "lower_x_mm": [
+        [
+          510.50788164138794,
+          510.50788164138794
+        ]
+      ],
+      "upper_x_mm": [
+        [
+          505.5124759674072,
+          505.5124759674072
+        ]
+      ],
+      "witness_x_mm": [
+        510.50788164138794,
+        505.5124759674072
+      ],
+      "length_mm": 4.995405673980713,
+      "limiting_width_mm": 2.5696258544921875,
+      "shift_deficit_mm": 0.03037414550781259
+    },
+    {
+      "blades": [
+        1,
+        5
+      ],
+      "lower_cable": 6,
+      "upper_cable": 1,
+      "lower_max_z_mm": 52.16425657272339,
+      "upper_min_z_mm": 90.75784683227539,
+      "lower_x_mm": [
+        [
+          359.1952919960022,
+          359.1952919960022
+        ],
+        [
+          791.5399670600891,
+          791.5399670600891
+        ]
+      ],
+      "upper_x_mm": [
+        [
+          505.5124759674072,
+          505.5124759674072
+        ]
+      ],
+      "witness_x_mm": [
+        359.1952919960022,
+        505.5124759674072
+      ],
+      "length_mm": 146.31718397140503,
+      "limiting_width_mm": 2.593590259552002,
+      "shift_deficit_mm": 0.006409740447998136
+    }
+  ],
+  "scope": "Shortest interval containing both opposing full-span extrema for each pair. A weaker interference may occur over a shorter span."
+}
