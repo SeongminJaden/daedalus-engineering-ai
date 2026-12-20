@@ -152,3 +152,5 @@ The [complete riser sweep](embodiment.md#complete-riser-sweep) leaves at least 1
 [Support decomposition](embodiment.md#development-support-compliance) places the governing development displacement threshold at 1,774,432.94 N·m/rad for the two matched midpoint trials. Evaluate the remaining development conditions before selecting a support rating. Reserve a new fixture lineage for evaluation.
 
 [Half-bin replay](embodiment.md#support-sensitivity-to-encoder-phase) increased the common minimum effective stiffness by 6,038 N·m/rad. Include the second phase when screening support candidates under model bias.
+
+[Zero-phase model bias](embodiment.md#support-under-model-bias) raised the minimum effective stiffness at both panel stations. The governing condition across six histories remains the matched half-bin case at station 01.

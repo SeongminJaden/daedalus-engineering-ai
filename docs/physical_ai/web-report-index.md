@@ -102,3 +102,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [World-space transfer](pai-2-compression.md#world-space-reference-transfer) validates local face reordering, subdivision and reference occlusion before service testing.
 
 [Rigid frame transfer](pai-2-compression.md#rigid-frame-transfer) isolates local binary32 coordinate error before attributing camera differences to a service.
+
+[GLB node precision](pai-2-compression.md#glb-node-precision) separates local storage precision from world-coordinate rounding. No service renderer was tested.

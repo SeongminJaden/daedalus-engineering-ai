@@ -2911,3 +2911,14 @@ The [paired replay](embodiment-development-compliance-v2.json) retains both matc
 | 02 | 0.902189 | 1.569 | 1,503,913.00 | 4,700.75 |
 
 The common minimum is set by station 01 at half-bin phase. The effective baseline exceeds it by 46,529.15 N·m/rad. This difference measures headroom against sampled displacement alone. Run `python -m projects.manipulator.embodiment_development_compliance_v2` to rebuild the phase comparison.
+
+### Support under model bias
+
+The [zero-phase comparison](embodiment-development-compliance-v3.json) uses a 5.96 mm wall for physical geometry and torque compensation. Prediction and estimation assume 5.94 mm. Each paired control uses 5.96 mm throughout.
+
+| Panel station | Combined peak (µm) | Increase from matched (nm) | Minimum effective stiffness (N·m/rad) | Increase from matched (N·m/rad) |
+|---|---:|---:|---:|---:|
+| 01 | 0.985945 | 0.869 | 1,777,452.75 | 3,019.82 |
+| 02 | 0.901436 | 0.817 | 1,501,668.25 | 2,455.99 |
+
+Both displacement bounds remain active at sample 102. The matched half-bin case at station 01 still governs the six development histories. The remaining half-bin trials are needed to compare how model bias interacts with encoder phase. Reproduce with `python -m projects.manipulator.embodiment_development_compliance_v3`.

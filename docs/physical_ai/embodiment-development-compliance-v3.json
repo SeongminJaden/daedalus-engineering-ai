@@ -1,0 +1,597 @@
+{
+  "common_effective_interval_nm_rad": [
+    1780470.8451274498,
+    null
+  ],
+  "matched": {
+    "assignment": "matched",
+    "common_effective_interval_nm_rad": [
+      1780470.8451274498,
+      null
+    ],
+    "half_interval_nm_rad": [
+      1780470.8451274498,
+      null
+    ],
+    "half_phase_cases": [
+      {
+        "boundary_replay": {
+          "minimum_pass": true,
+          "preceding_float_nm_rad": 1780470.8451274496,
+          "preceding_float_pass": false
+        },
+        "budget_m": 1e-06,
+        "effective_baseline_nm_rad": 1827000.0,
+        "impossible_ticks": [],
+        "lower_binding_tick": 102,
+        "maximum_effective_nm_rad": null,
+        "minimum_effective_nm_rad": 1780470.8451274498,
+        "peaks": {
+          "finite_support": {
+            "beam_local_m": [
+              -2.403801651888809e-07,
+              -4.0049971004391567e-07,
+              1.2483764359977458e-07
+            ],
+            "displacement_m": 9.868130748825715e-07,
+            "support_local_m": [
+              -2.088735148640673e-07,
+              -4.5295181271940467e-07,
+              8.3948548498862e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.4925368005294817e-07,
+              -8.534515227633203e-07,
+              2.0878619209863657e-07
+            ]
+          },
+          "rigid_support": {
+            "beam_local_m": [
+              -2.403801651888809e-07,
+              -4.0049971004391567e-07,
+              1.2483764359977458e-07
+            ],
+            "displacement_m": 4.834946523189668e-07,
+            "support_local_m": [
+              -2.088735148640673e-07,
+              -4.5295181271940467e-07,
+              8.3948548498862e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.4925368005294817e-07,
+              -8.534515227633203e-07,
+              2.0878619209863657e-07
+            ]
+          },
+          "support_only": {
+            "beam_local_m": [
+              -2.403801651888809e-07,
+              -4.0049971004391567e-07,
+              1.2483764359977458e-07
+            ],
+            "displacement_m": 5.058071259408374e-07,
+            "support_local_m": [
+              -2.088735148640673e-07,
+              -4.5295181271940467e-07,
+              8.3948548498862e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.4925368005294817e-07,
+              -8.534515227633203e-07,
+              2.0878619209863657e-07
+            ]
+          }
+        },
+        "sample_count": 768,
+        "source": "embodiment-wall-profile-first-midpoint-v1.json",
+        "status": "feasible",
+        "task_id": "panel_rows-01",
+        "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+        "upper_binding_tick": null,
+        "verified_baseline": true
+      },
+      {
+        "boundary_replay": {
+          "minimum_pass": true,
+          "preceding_float_nm_rad": 1503913.0028575049,
+          "preceding_float_pass": false
+        },
+        "budget_m": 1e-06,
+        "effective_baseline_nm_rad": 1827000.0,
+        "impossible_ticks": [],
+        "lower_binding_tick": 102,
+        "maximum_effective_nm_rad": null,
+        "minimum_effective_nm_rad": 1503913.002857505,
+        "peaks": {
+          "finite_support": {
+            "beam_local_m": [
+              -2.404952058576961e-07,
+              -3.518666733476347e-07,
+              1.4005868220353197e-07
+            ],
+            "displacement_m": 9.021889965396752e-07,
+            "support_local_m": [
+              -2.0118021077235278e-07,
+              -3.986942918361826e-07,
+              9.558097779510982e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.416754166300489e-07,
+              -7.505609651838173e-07,
+              2.3563965999864178e-07
+            ]
+          },
+          "rigid_support": {
+            "beam_local_m": [
+              -2.404952058576961e-07,
+              -3.518666733476347e-07,
+              1.4005868220353197e-07
+            ],
+            "displacement_m": 4.486251601435843e-07,
+            "support_local_m": [
+              -2.0118021077235278e-07,
+              -3.986942918361826e-07,
+              9.558097779510982e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.416754166300489e-07,
+              -7.505609651838173e-07,
+              2.3563965999864178e-07
+            ]
+          },
+          "support_only": {
+            "beam_local_m": [
+              -2.404952058576961e-07,
+              -3.518666733476347e-07,
+              1.4005868220353197e-07
+            ],
+            "displacement_m": 4.566906380312965e-07,
+            "support_local_m": [
+              -2.0118021077235278e-07,
+              -3.986942918361826e-07,
+              9.558097779510982e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.416754166300489e-07,
+              -7.505609651838173e-07,
+              2.3563965999864178e-07
+            ]
+          }
+        },
+        "sample_count": 768,
+        "source": "embodiment-wall-profile-second-midpoint-v1.json",
+        "status": "feasible",
+        "task_id": "panel_rows-02",
+        "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179",
+        "upper_binding_tick": null,
+        "verified_baseline": true
+      }
+    ],
+    "parent_sha256": "e04bee13a5d2031c16c9adab5ec402190cead61171001a5c860c724a8a59c48c",
+    "schema": "daedalus.development_compliance.v2",
+    "scope": "Four frozen midpoint development runs. Stiffness bounds cover sampled equivalent-static displacement at 192 Hz under the two specified velocity encoder phases.",
+    "source_sha256": {
+      "embodiment-wall-profile-first-midpoint-v1.json": "09390f21941661492ca87f9a371d71c316ec3ed8b576bd476d72585da5037e7a",
+      "embodiment-wall-profile-schedule-midpoint-v1.json": "e1a99c50ddef9a3f5c68c69da8b47b2fbc2aa592c55b47ba76b1d4926b36ae7c",
+      "embodiment-wall-profile-second-midpoint-v1.json": "89daaebb533fbd271a5d42be162dc30990b25d6b85f1985ac28058b778ef4aa1",
+      "embodiment-wall-profile-station-midpoint-v1.json": "bb8db5abcd31e64fdb3d1d4e6c0010f83229833d000ea382ecbca15e706b0b2c"
+    },
+    "split": "development",
+    "station_comparisons": [
+      {
+        "half_binding_tick": 102,
+        "half_minus_zero_minimum_nm_rad": 6037.905412397115,
+        "half_minus_zero_peaks_m": {
+          "finite_support": 1.7368133088427652e-09,
+          "rigid_support": 8.902666907703128e-10,
+          "support_only": 8.519593049503602e-10
+        },
+        "task_id": "panel_rows-01",
+        "zero_binding_tick": 102
+      },
+      {
+        "half_binding_tick": 102,
+        "half_minus_zero_minimum_nm_rad": 4700.747863181634,
+        "half_minus_zero_peaks_m": {
+          "finite_support": 1.5693022661221243e-09,
+          "rigid_support": 8.158918761040185e-10,
+          "support_only": 7.598016474644486e-10
+        },
+        "task_id": "panel_rows-02",
+        "zero_binding_tick": 102
+      }
+    ],
+    "wall_mm": 5.96,
+    "zero_interval_nm_rad": [
+      1774432.9397150527,
+      null
+    ],
+    "zero_phase_cases": [
+      {
+        "boundary_replay": {
+          "minimum_pass": true,
+          "preceding_float_nm_rad": 1774432.9397150525,
+          "preceding_float_pass": false
+        },
+        "budget_m": 1e-06,
+        "effective_baseline_nm_rad": 1827000.0,
+        "impossible_ticks": [],
+        "lower_binding_tick": 102,
+        "maximum_effective_nm_rad": null,
+        "minimum_effective_nm_rad": 1774432.9397150527,
+        "peaks": {
+          "finite_support": {
+            "beam_local_m": [
+              -2.399249679683839e-07,
+              -3.9978426289903966e-07,
+              1.2456141421487793e-07
+            ],
+            "displacement_m": 9.850762615737287e-07,
+            "support_local_m": [
+              -2.0851891624673819e-07,
+              -4.5219852495797137e-07,
+              8.376201946823606e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.484438842151221e-07,
+              -8.51982787857011e-07,
+              2.0832343368311398e-07
+            ]
+          },
+          "rigid_support": {
+            "beam_local_m": [
+              -2.399249679683839e-07,
+              -3.9978426289903966e-07,
+              1.2456141421487793e-07
+            ],
+            "displacement_m": 4.826043856281964e-07,
+            "support_local_m": [
+              -2.0851891624673819e-07,
+              -4.5219852495797137e-07,
+              8.376201946823606e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.484438842151221e-07,
+              -8.51982787857011e-07,
+              2.0832343368311398e-07
+            ]
+          },
+          "support_only": {
+            "beam_local_m": [
+              -2.399249679683839e-07,
+              -3.9978426289903966e-07,
+              1.2456141421487793e-07
+            ],
+            "displacement_m": 5.04955166635887e-07,
+            "support_local_m": [
+              -2.0851891624673819e-07,
+              -4.5219852495797137e-07,
+              8.376201946823606e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.484438842151221e-07,
+              -8.51982787857011e-07,
+              2.0832343368311398e-07
+            ]
+          }
+        },
+        "sample_count": 768,
+        "source": "embodiment-wall-profile-schedule-midpoint-v1.json",
+        "status": "feasible",
+        "task_id": "panel_rows-01",
+        "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+        "upper_binding_tick": null,
+        "verified_baseline": true
+      },
+      {
+        "boundary_replay": {
+          "minimum_pass": true,
+          "preceding_float_nm_rad": 1499212.2549943232,
+          "preceding_float_pass": false
+        },
+        "budget_m": 1e-06,
+        "effective_baseline_nm_rad": 1827000.0,
+        "impossible_ticks": [],
+        "lower_binding_tick": 102,
+        "maximum_effective_nm_rad": null,
+        "minimum_effective_nm_rad": 1499212.2549943235,
+        "peaks": {
+          "finite_support": {
+            "beam_local_m": [
+              -2.4004626970631134e-07,
+              -3.5125276849401525e-07,
+              1.3975844078849287e-07
+            ],
+            "displacement_m": 9.006196942735531e-07,
+            "support_local_m": [
+              -2.0084159411230792e-07,
+              -3.980441378748892e-07,
+              9.53752900049263e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.4088786381861923e-07,
+              -7.492969063689044e-07,
+              2.3513373079341917e-07
+            ]
+          },
+          "rigid_support": {
+            "beam_local_m": [
+              -2.4004626970631134e-07,
+              -3.5125276849401525e-07,
+              1.3975844078849287e-07
+            ],
+            "displacement_m": 4.478092682674803e-07,
+            "support_local_m": [
+              -2.0084159411230792e-07,
+              -3.980441378748892e-07,
+              9.53752900049263e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.4088786381861923e-07,
+              -7.492969063689044e-07,
+              2.3513373079341917e-07
+            ]
+          },
+          "support_only": {
+            "beam_local_m": [
+              -2.4004626970631134e-07,
+              -3.5125276849401525e-07,
+              1.3975844078849287e-07
+            ],
+            "displacement_m": 4.559308363838321e-07,
+            "support_local_m": [
+              -2.0084159411230792e-07,
+              -3.980441378748892e-07,
+              9.53752900049263e-08
+            ],
+            "tick": 102,
+            "time_s": 0.53125,
+            "total_local_m": [
+              -4.4088786381861923e-07,
+              -7.492969063689044e-07,
+              2.3513373079341917e-07
+            ]
+          }
+        },
+        "sample_count": 768,
+        "source": "embodiment-wall-profile-station-midpoint-v1.json",
+        "status": "feasible",
+        "task_id": "panel_rows-02",
+        "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179",
+        "upper_binding_tick": null,
+        "verified_baseline": true
+      }
+    ]
+  },
+  "model_walls_mm": {
+    "estimator": 5.94,
+    "physical": 5.96,
+    "predictor": 5.94,
+    "torque": 5.96
+  },
+  "parent_sha256": "46a9b3d3c3c3d6de7828c902ecb9e5f12bae1392b61fe15da7f35802c2b78aca",
+  "schema": "daedalus.development_compliance.v3",
+  "scope": "Six sampled development trajectories. Torque-only comparison uses zero phase in both arms of each comparison. The structural estimate is one-way and covers the 1 micrometre displacement limit.",
+  "source_sha256": {
+    "embodiment-wall-profile-first-midpoint-v1.json": "09390f21941661492ca87f9a371d71c316ec3ed8b576bd476d72585da5037e7a",
+    "embodiment-wall-profile-second-midpoint-v1.json": "89daaebb533fbd271a5d42be162dc30990b25d6b85f1985ac28058b778ef4aa1"
+  },
+  "split": "development",
+  "station_comparisons": [
+    {
+      "matched_binding_tick": 102,
+      "task_id": "panel_rows-01",
+      "torque_only_binding_tick": 102,
+      "torque_only_minus_matched_minimum_nm_rad": 3019.8151689567603,
+      "torque_only_minus_matched_peaks_m": {
+        "finite_support": 8.688961794446703e-10,
+        "rigid_support": 4.264285978457778e-10,
+        "support_only": 4.438686364209824e-10
+      }
+    },
+    {
+      "matched_binding_tick": 102,
+      "task_id": "panel_rows-02",
+      "torque_only_binding_tick": 102,
+      "torque_only_minus_matched_minimum_nm_rad": 2455.9909187224694,
+      "torque_only_minus_matched_peaks_m": {
+        "finite_support": 8.167241952040942e-10,
+        "rigid_support": 4.0479373477429384e-10,
+        "support_only": 4.139701546242664e-10
+      }
+    }
+  ],
+  "torque_only_cases": [
+    {
+      "boundary_replay": {
+        "minimum_pass": true,
+        "preceding_float_nm_rad": 1777452.7548840092,
+        "preceding_float_pass": false
+      },
+      "budget_m": 1e-06,
+      "effective_baseline_nm_rad": 1827000.0,
+      "impossible_ticks": [],
+      "lower_binding_tick": 102,
+      "maximum_effective_nm_rad": null,
+      "minimum_effective_nm_rad": 1777452.7548840095,
+      "peaks": {
+        "finite_support": {
+          "beam_local_m": [
+            -2.400417127289702e-07,
+            -4.001932563798194e-07,
+            1.246759848171732e-07
+          ],
+          "displacement_m": 9.859451577531734e-07,
+          "support_local_m": [
+            -2.086151590301219e-07,
+            -4.52636575294802e-07,
+            8.383335244644358e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.486568717590921e-07,
+            -8.528298316746214e-07,
+            2.0850933726361678e-07
+          ]
+        },
+        "rigid_support": {
+          "beam_local_m": [
+            -2.400417127289702e-07,
+            -4.001932563798194e-07,
+            1.246759848171732e-07
+          ],
+          "displacement_m": 4.830308142260422e-07,
+          "support_local_m": [
+            -2.086151590301219e-07,
+            -4.52636575294802e-07,
+            8.383335244644358e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.486568717590921e-07,
+            -8.528298316746214e-07,
+            2.0850933726361678e-07
+          ]
+        },
+        "support_only": {
+          "beam_local_m": [
+            -2.400417127289702e-07,
+            -4.001932563798194e-07,
+            1.246759848171732e-07
+          ],
+          "displacement_m": 5.05399035272308e-07,
+          "support_local_m": [
+            -2.086151590301219e-07,
+            -4.52636575294802e-07,
+            8.383335244644358e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.486568717590921e-07,
+            -8.528298316746214e-07,
+            2.0850933726361678e-07
+          ]
+        }
+      },
+      "sample_count": 768,
+      "source": "embodiment-wall-profile-first-midpoint-v1.json",
+      "status": "feasible",
+      "task_id": "panel_rows-01",
+      "task_sha256": "66a4f509c3d2b8cd3cbeac7d0c3e017bd559db4376a621fb8c429a53fad916ec",
+      "upper_binding_tick": null,
+      "verified_baseline": true
+    },
+    {
+      "boundary_replay": {
+        "minimum_pass": true,
+        "preceding_float_nm_rad": 1501668.2459130457,
+        "preceding_float_pass": false
+      },
+      "budget_m": 1e-06,
+      "effective_baseline_nm_rad": 1827000.0,
+      "impossible_ticks": [],
+      "lower_binding_tick": 102,
+      "maximum_effective_nm_rad": null,
+      "minimum_effective_nm_rad": 1501668.245913046,
+      "peaks": {
+        "finite_support": {
+          "beam_local_m": [
+            -2.4017801734762203e-07,
+            -3.516254173584913e-07,
+            1.3989257030662158e-07
+          ],
+          "displacement_m": 9.014364184687572e-07,
+          "support_local_m": [
+            -2.0094852315925347e-07,
+            -3.984441547564891e-07,
+            9.545956754104358e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.411265405068755e-07,
+            -7.500695721149805e-07,
+            2.3535213784766517e-07
+          ]
+        },
+        "rigid_support": {
+          "beam_local_m": [
+            -2.4017801734762203e-07,
+            -3.516254173584913e-07,
+            1.3989257030662158e-07
+          ],
+          "displacement_m": 4.4821406200225457e-07,
+          "support_local_m": [
+            -2.0094852315925347e-07,
+            -3.984441547564891e-07,
+            9.545956754104358e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.411265405068755e-07,
+            -7.500695721149805e-07,
+            2.3535213784766517e-07
+          ]
+        },
+        "support_only": {
+          "beam_local_m": [
+            -2.4017801734762203e-07,
+            -3.516254173584913e-07,
+            1.3989257030662158e-07
+          ],
+          "displacement_m": 4.5634480653845634e-07,
+          "support_local_m": [
+            -2.0094852315925347e-07,
+            -3.984441547564891e-07,
+            9.545956754104358e-08
+          ],
+          "tick": 102,
+          "time_s": 0.53125,
+          "total_local_m": [
+            -4.411265405068755e-07,
+            -7.500695721149805e-07,
+            2.3535213784766517e-07
+          ]
+        }
+      },
+      "sample_count": 768,
+      "source": "embodiment-wall-profile-second-midpoint-v1.json",
+      "status": "feasible",
+      "task_id": "panel_rows-02",
+      "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179",
+      "upper_binding_tick": null,
+      "verified_baseline": true
+    }
+  ],
+  "torque_only_interval_nm_rad": [
+    1777452.7548840095,
+    null
+  ],
+  "velocity_phase": 0.0
+}

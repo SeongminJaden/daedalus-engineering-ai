@@ -13686,3 +13686,11 @@ The [frame archive](workcell-seam-frame-transfer-v1.json) applies a 30° rotatio
 Every valid classification agreed with the original. Baking the 64 m offsets into binary32 positions moved the reference beyond its ±1 µm depth gate even after inversion. These 12 invalid comparisons provide no evidence about seam closure. The result concerns local serialization at the tested coordinates. It does not establish a universal distance cutoff.
 
 Run `python -m scripts.seam_frame_transfer /path/to/new-dir` on the exported controls.
+
+### GLB node precision
+
+The [node transform archive](workcell-seam-node-transfer-v1.json) repeats the three frame translations with local vertex positions. For each of 18 GLBs the reader checks the serialized column-major matrix against the intended pose, checks the decoded scene graph and compares world positions with a binary64 reference. All local vertices and faces remained unchanged.
+
+Inverting the pose in binary64 recovered all 36 peak fractions. Rounding the decoded world positions to binary32 before inversion reproduced the baked-coordinate control at every pose. At the largest translation, all 12 rounded comparisons lost the foreground reference. The same files yielded four positive and eight negative decisions when world positions retained binary64 precision. The storage layout alone therefore cannot guarantee precision through the rendering pipeline.
+
+Run `python -m scripts.seam_node_transfer /path/to/new-dir` on the diagnostic bundle. These results use the local reader and a simulated rounding step.

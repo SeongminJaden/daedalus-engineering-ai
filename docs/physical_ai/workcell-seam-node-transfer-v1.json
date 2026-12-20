@@ -1,0 +1,678 @@
+{
+  "cases": [
+    {
+      "files": {
+        "face-0-gap-0nm.glb": {
+          "sha256": "692e6ff0242c8516cacd65b511d0e5eb25706e1208584146805c443ce181f8e5",
+          "world_error_m": 0.0
+        },
+        "face-0-gap-1500nm.glb": {
+          "sha256": "19c63aaf0652143f409e2c033f80356b85bb47a384a113cd4b4e04d21a1d4e63",
+          "world_error_m": 0.0
+        },
+        "face-0-gap-2000nm.glb": {
+          "sha256": "6b5415c8b1ef79a587d38975c5fddaa92d388b5378bf4e8a507b9bd41729578e",
+          "world_error_m": 0.0
+        },
+        "face-384-gap-0nm.glb": {
+          "sha256": "71f80cf5deeeafe994e271dfc053a914572a85f31044dea688da07aa010b7ba5",
+          "world_error_m": 0.0
+        },
+        "face-384-gap-1500nm.glb": {
+          "sha256": "2d2bfbaf17ac7402dff329a5948e80842c16748d9221cf6a9058e81748a53880",
+          "world_error_m": 0.0
+        },
+        "face-384-gap-2000nm.glb": {
+          "sha256": "b9883a1b2fa2d29488a0f67af59ba19b0039757b877fda3c791d5ae12566ff7b",
+          "world_error_m": 0.0
+        }
+      },
+      "matrix": [
+        [
+          0.8660254037844387,
+          0.0,
+          0.49999999999999994,
+          0.25
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.25
+        ],
+        [
+          -0.49999999999999994,
+          0.0,
+          0.8660254037844387,
+          -0.25
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "results": [
+        {
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.20703125,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.27734375,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.20703125,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.27734375,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.203125,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.27734375,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.20703125,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.2734375,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.203125,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.2734375,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.203125,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.26953125,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.19921875,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.26953125,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.19921875,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.265625,
+          "view": "edge-384-view-3"
+        }
+      ]
+    },
+    {
+      "files": {
+        "face-0-gap-0nm.glb": {
+          "sha256": "88b03e1b92960c42cdfc2b6c1aa6c7c1325849bd611765aa01c355978f1d69ce",
+          "world_error_m": 0.0
+        },
+        "face-0-gap-1500nm.glb": {
+          "sha256": "b1ae9a154ca81ace7b7b9e747b5a98007f0793c1cbf88754b239ea2716b763e6",
+          "world_error_m": 0.0
+        },
+        "face-0-gap-2000nm.glb": {
+          "sha256": "cf20e16d98a926b1cb9841968796731c4cc3ae79dc9deb42f5bdea6d4896156d",
+          "world_error_m": 0.0
+        },
+        "face-384-gap-0nm.glb": {
+          "sha256": "021fbb6331e64eae7eb30f21c36c6c00e7faff2638fec58b82fa895e5e33491b",
+          "world_error_m": 0.0
+        },
+        "face-384-gap-1500nm.glb": {
+          "sha256": "b94a5925a6f2c25c28a9ef1fe7c7dcde1654fce7d0a29c9e8cedd8f4f366b377",
+          "world_error_m": 0.0
+        },
+        "face-384-gap-2000nm.glb": {
+          "sha256": "13f33c4daaa4f875a17fbbeee5fa3522eef6abb6c905aace815dce396e444732",
+          "world_error_m": 0.0
+        }
+      },
+      "matrix": [
+        [
+          0.8660254037844387,
+          0.0,
+          0.49999999999999994,
+          8.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          8.0
+        ],
+        [
+          -0.49999999999999994,
+          0.0,
+          0.8660254037844387,
+          -8.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "results": [
+        {
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.20703125,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.27734375,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.1484375,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.29296875,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.203125,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.27734375,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.14453125,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.28515625,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.203125,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.2734375,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.16015625,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.28515625,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.19921875,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.26953125,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.16015625,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.28125,
+          "view": "edge-384-view-3"
+        }
+      ]
+    },
+    {
+      "files": {
+        "face-0-gap-0nm.glb": {
+          "sha256": "eed1ff89140a0e792ce038782711ffbf693f324e20407cb8e9bb66487295eab8",
+          "world_error_m": 0.0
+        },
+        "face-0-gap-1500nm.glb": {
+          "sha256": "ddf4f67cc015dd344926f87f30a0897e52b509438ff4344c99774d563db194d1",
+          "world_error_m": 0.0
+        },
+        "face-0-gap-2000nm.glb": {
+          "sha256": "8fbef4d07a3c223c7f02c4e8381abc128fe14d131e5ca871853b0375112d151b",
+          "world_error_m": 0.0
+        },
+        "face-384-gap-0nm.glb": {
+          "sha256": "0e256de484f1b9a034c61d35eaa9d922c2ad8ae99250400c6279a3ff9c0740d2",
+          "world_error_m": 0.0
+        },
+        "face-384-gap-1500nm.glb": {
+          "sha256": "ba312685907d9db40030268849502f4123faa6e6a0f16351dcfd3d3dbad3bcad",
+          "world_error_m": 0.0
+        },
+        "face-384-gap-2000nm.glb": {
+          "sha256": "d1159977729cd7bcdbcf6104a7c8b6cfdd21a4e2fd3efea869d305cd9906b872",
+          "world_error_m": 0.0
+        }
+      },
+      "matrix": [
+        [
+          0.8660254037844387,
+          0.0,
+          0.49999999999999994,
+          64.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          64.0
+        ],
+        [
+          -0.49999999999999994,
+          0.0,
+          0.8660254037844387,
+          -64.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "results": [
+        {
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.20703125,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.27734375,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": null,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-0-view-2"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.203125,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": true,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.27734375,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "file": "face-0-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "file": "face-0-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": null,
+          "file": "face-0-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-0-view-38"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.203125,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.2734375,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": null,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-384-view-33"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "node",
+          "peak": 0.0,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": false,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "node",
+          "peak": 0.19921875,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": true,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "node",
+          "peak": 0.26953125,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "file": "face-384-gap-0nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "file": "face-384-gap-1500nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-384-view-3"
+        },
+        {
+          "detected": null,
+          "file": "face-384-gap-2000nm.glb",
+          "mode": "flatten32",
+          "peak": 0.0,
+          "view": "edge-384-view-3"
+        }
+      ]
+    }
+  ],
+  "frame_sha256": "d1cb7b732da66c16cca21eaff9069975a0235677e4a21d794172c2c26dd6caed",
+  "schema": "daedalus.seam_node_transfer.v1"
+}

@@ -1180,3 +1180,5 @@ The [complete register](embodiment.md#complete-riser-sweep) has 24 unique execut
 [Development support compliance](embodiment.md#development-support-compliance) is a derived analysis of two existing panel histories. Reuse their task hashes and count zero additional independent episodes. Preserve signed component vectors, binding ticks and infeasible intervals.
 
 [Phase sensitivity](embodiment.md#support-sensitivity-to-encoder-phase) pairs two encoder origins by station and task digest. Its four development histories include the original two zero-phase records. Count each source trajectory once.
+
+[Model bias replay](embodiment.md#support-under-model-bias) retains the four matched histories and adds two torque-only histories. Pair by task hash and velocity phase. Keep physical, torque, predictor and estimator thicknesses separate.

@@ -16978,3 +16978,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Matched midpoint replay](embodiment.md#support-sensitivity-to-encoder-phase) found that station 01 at half-bin phase governs all four development records. Next add the torque-only zero-phase midpoint panels under the registered model bias, compare against matched zero phase and preserve the v2 records. Keep transfer v12 frozen.
 
 [Frame precision](pai-2-compression.md#rigid-frame-transfer) invalidated all 12 local GLB comparisons at the largest offset. Next compare baking transforms into vertices against storing a GLB node transform with local geometry. Verify actual serialized node transforms and decoded world positions. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Model bias and node transforms — 2026-12-21 KST
+
+[Zero-phase replay](embodiment.md#support-under-model-bias) reproduced the torque-only midpoint panel trajectories. Next complete the midpoint set with both torque-only half-bin histories. Compare model bias across phases within each station and summarize the eight-condition stiffness interval. Keep the transfer archive frozen.
+
+[Node transforms](pai-2-compression.md#glb-node-precision) preserved 36 local classifications until world positions were rounded. Next compare camera-relative subtraction before and after binary32 conversion at each offset. Include both a binary64 camera origin and a separately rounded origin to isolate cancellation. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
