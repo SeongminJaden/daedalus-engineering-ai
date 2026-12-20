@@ -1905,3 +1905,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_adoption` for the
 | 5.92 mm | 4 | 8.46094 | 0.992453 | 60.401 | 2.81250 |
 
 Immediate adoption reduces transfer RMS error by about 0.197 mm and 0.196 mm, respectively. Both immediate runs exceed the modeled 1 µm allowance, while both ramps remain within it. Dwell confirmation time stays constant within each pair. The comparison uses a rigid trajectory and a separate sampled structural model. It cannot establish a hardware failure or the best ramp duration.
+
+### Two-update payload ramp
+
+Run `python -m projects.manipulator.embodiment_fixture_section_adoption_two` for the [three schedules](embodiment-fixture-section-adoption-two-v1.json). The first 98 state and torque samples have identical hashes for the one- and two-update runs at each reading. Their estimator fits also match. The four-update record permits comparison of estimated mass only.
+
+| Reading | One update, peak (µm) | Two updates, peak (µm) | Four updates, peak (µm) | Two updates, transfer RMS (mm) |
+|---|---:|---:|---:|---:|
+| 5.90 mm | 1.011080 | 1.005477 | 0.995407 | 8.345141 |
+| 5.92 mm | 1.008084 | 1.002495 | 0.992453 | 8.330900 |
+
+Two updates reduce the modeled peak relative to immediate adoption, but exceed the 1 µm limit by 5.477 and 2.495 nm. Only four updates pass both readings among these three schedules. The small margins warrant checking sensitivity to the structural model and sample rate before drawing hardware conclusions.

@@ -373,3 +373,5 @@ The [reading contrast](embodiment.md#reading-effects-across-stations) reverses t
 [Matched readings](embodiment.md#matched-wall-readings-as-controls) expose a larger terminal error at the center reading than at either endpoint for station 02 at zero velocity offset. Include the center reading in controller comparisons.
 
 [Payload adoption](embodiment.md#payload-estimate-adoption-and-structural-feasibility) changes the structural verdict at fixed wall geometry. At both sampled readings a one-update change improves transfer tracking but exceeds the displacement allowance. Apply the structural constraint before ranking feasible schedules by tracking error.
+
+The [two-update ramp](embodiment.md#two-update-payload-ramp) reduces peak displacement relative to one update but fails both structural checks. Keep these near-limit cases when comparing shorter schedules.

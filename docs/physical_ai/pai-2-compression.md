@@ -12731,3 +12731,14 @@ Run `python -m scripts.workcell_jacket_consensus` for the [three-reference contr
 | 0.25 | 64 / 0 | 64 / 0 |
 
 At 0.10 mm bias, a third reference detects nine additional conflicts but still leaves 19 misleading intervals. Under the assumption of at most one biased landmark, keep the union of all pairwise intersections. The two unbiased landmarks retain the true translation in every sampled case. Disconnected intervals must stay separate because the intervening translations can lack support. This experiment scores registration before strand association.
+
+### Strand association with one biased reference
+
+Run `python -m scripts.workcell_jacket_association` for the [association comparison](workcell-jacket-association-v1.json). At 2.26 mm cable center error, cross 51,200 scan patterns with 64 landmark patterns. Bias one reference by 0.10 mm in either direction. Each sign produces the following counts. Require a unique strand map over the entire allowed translation set, retaining any gaps between supported intervals.
+
+| Required references | Correct | Wrong | Ambiguous | No compatible map | Registration rejected |
+|---|---:|---:|---:|---:|---:|
+| All three | 881,956 | 34,116 | 57,204 | 818,724 | 1,484,800 |
+| At least two | 3,092,480 | 0 | 184,320 | 0 | 0 |
+
+Requiring agreement among all three references can exclude the true translation while leaving an incorrect map. Accepting translations supported by any pair retained the true map throughout this synthetic grid. The matcher abstained on 184,320 patterns. The result assumes two correctly identified references within their error bounds. It does not cover common calibration drift or two faulty landmarks.

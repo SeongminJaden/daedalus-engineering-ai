@@ -1,0 +1,83 @@
+{
+  "schema": "daedalus.jacket_association.v1",
+  "source_sha256": [
+    "4a2d24c7f3ac9fb155c81353a05ed5ab363fc662db75d867d54a1745448b4560",
+    "0ca477a7f28a45282b37528187f8cf31b6bc2c30ec2f0a4fbb0759133b823895"
+  ],
+  "radius_mm": 2.26,
+  "cases": [
+    {
+      "repeat": false,
+      "offset_mm": -0.1,
+      "all": {
+        "correct": 705624,
+        "wrong": 26240,
+        "ambiguous": 43976,
+        "no_map": 657760,
+        "registration_rejected": 1187840
+      },
+      "two": {
+        "correct": 2478080,
+        "wrong": 0,
+        "ambiguous": 143360,
+        "no_map": 0,
+        "registration_rejected": 0
+      }
+    },
+    {
+      "repeat": false,
+      "offset_mm": 0.1,
+      "all": {
+        "correct": 705624,
+        "wrong": 26240,
+        "ambiguous": 43976,
+        "no_map": 657760,
+        "registration_rejected": 1187840
+      },
+      "two": {
+        "correct": 2478080,
+        "wrong": 0,
+        "ambiguous": 143360,
+        "no_map": 0,
+        "registration_rejected": 0
+      }
+    },
+    {
+      "repeat": true,
+      "offset_mm": -0.1,
+      "all": {
+        "correct": 176332,
+        "wrong": 7876,
+        "ambiguous": 13228,
+        "no_map": 160964,
+        "registration_rejected": 296960
+      },
+      "two": {
+        "correct": 614400,
+        "wrong": 0,
+        "ambiguous": 40960,
+        "no_map": 0,
+        "registration_rejected": 0
+      }
+    },
+    {
+      "repeat": true,
+      "offset_mm": 0.1,
+      "all": {
+        "correct": 176332,
+        "wrong": 7876,
+        "ambiguous": 13228,
+        "no_map": 160964,
+        "registration_rejected": 296960
+      },
+      "two": {
+        "correct": 614400,
+        "wrong": 0,
+        "ambiguous": 40960,
+        "no_map": 0,
+        "registration_rejected": 0
+      }
+    }
+  ],
+  "scope": "Synthetic endpoint patterns. All three landmarks versus at least two. Accept only one distinct strand map across the translation set."
+}

@@ -16468,3 +16468,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Immediate adoption](embodiment.md#payload-estimate-adoption-and-structural-feasibility) exceeded 1 µm in both station 01 simulations despite lower transfer RMS error and unchanged dwell confirmation. Next test two updates at the same readings, compare pre-update hashes against the one-update runs and preserve the four-update history limitation.
 
 [Three references](pai-2-compression.md#a-biased-registration-landmark) still admitted 19 misleading intervals in 64 patterns per sign at 0.10 mm bias. Next propagate the union of pairwise intersections through strand matching and count abstentions. Synthetic controls only. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Two-update ramp and strand association — 2026-12-20 KST
+
+[Two updates](embodiment.md#two-update-payload-ramp) exceeded the displacement allowance by 5.477 and 2.495 nm. Next test three updates at both readings, verify the shared prefixes and compare all four schedules under the same support and tracking criteria.
+
+[Strand association](pai-2-compression.md#strand-association-with-one-biased-reference) retained 3,092,480 correct maps per bias sign with 184,320 abstentions. Next return to archived WEB 400 cable geometry, measure the departures from the nominal spacing model at multiple cross sections and check whether the synthetic registration assumptions apply. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

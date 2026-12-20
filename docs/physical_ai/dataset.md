@@ -1008,3 +1008,5 @@ The [crossed station study](embodiment-fixture-section-station-cross-v1.json) ad
 The [matched-reading archive](embodiment-fixture-section-station-matched-v1.json) adds two exact-reading trajectories for station 02 and reuses ten controls. The eight signed differences share four references. Keep each reference and both perturbations together when resampling.
 
 The [adoption comparison](embodiment-fixture-section-adoption-v1.json) adds two immediate-update trajectories and reuses two four-update controls. Preserve both structural failures despite successful dwell. Distinguish matching mass estimates from verified equality of the pre-update state histories.
+
+The [two-update study](embodiment-fixture-section-adoption-two-v1.json) adds two trajectories and reuses four. Within each reading the one- and two-update runs share a verified 98-sample prefix. Keep the four-update prefix flag false because its archive omits the hash.
