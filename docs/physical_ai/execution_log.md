@@ -17008,3 +17008,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Three-second transfer](embodiment.md#riser-transfer-duration) improved tracking while both structural failures persisted. Next separate gravity and motion-dependent loads at the governing sample of the slower command. Replay the archived peak as a consistency check and evaluate a stationary counterfactual at identical pose and payload. Keep the reused riser exploratory.
 
 [Edge selection](pai-2-compression.md#triangle-edge-selection) isolated the two false alarms to the seam midpoint. Next test a local precision safeguard using the projected deviation from the original straight edge to flag candidate representations before rendering. Validate against the paired control archives and keep depth failures separate. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Peak gravity and edge precision — 2026-12-21 KST
+
+[Stationary comparison](embodiment.md#gravity-at-the-displacement-peak) reproduced the archived motion and found a static violation at the same pose. Next check the prescribed start and finish postures under static gravity at the same payload, geometry and support. Verify forward kinematics and distinguish command knots from true task targets. If fixed endpoints already violate the limit, prioritize structural or posture alternatives. Keep this analysis exploratory.
+
+[Projected edge screening](pai-2-compression.md#projected-edge-precision-screen) flagged both subdivision alarms among 120 depth-valid comparisons. Next test the rule on new edge split fractions without tuning it to the outcomes. Separate extra flags from missed alarms. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

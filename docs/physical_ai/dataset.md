@@ -1190,3 +1190,5 @@ The [midpoint support envelope](embodiment.md#midpoint-support-envelope) include
 The [riser sizing analysis](embodiment.md#exploratory-riser-support-redesign) marks reuse of scored targets explicitly. Preserve the original transfer labels. Once these loads inform design, exclude their lineage from independent evaluation of that redesign.
 
 [Time scaling](embodiment.md#riser-transfer-duration) adds one exploratory trajectory to the existing riser lineage. Distinguish it by transfer duration, source command digest and rate scaling. Keep the original trial as a paired reference.
+
+The [peak gravity comparison](embodiment.md#gravity-at-the-displacement-peak) pairs a simulated moving sample and a stationary calculation under the same task and payload. Count the latter as a derived observation attached to sample 437.

@@ -21,7 +21,7 @@ def retime(command, factor):
                 command_ik=command["command_ik"],status=command["status"])
 
 
-def study():
+def study(*, observe=None):
     riser=redesign.evidence.ref.frozen(redesign.RISER,redesign.RISER_SHA)
     manifest,p=runner.cmds.qualification.assets()
     key=lambda c:c["trial"]["support"]["lower_nm_rad"]
@@ -41,6 +41,7 @@ def study():
     limits=p["limits"]
     outcome=measure(cell["physical_wall_mm"],controller_wall_mm=cell["predictor_and_estimator_wall_mm"],
                     velocity_phase=cell["velocity_phase"],torque_matches_physical=True,adoption_fractions=f,adoption_updates=len(f),
+                    **({"observe":observe} if observe is not None else {}),
                     support=limits["nominal_nm_rad"]*(1-limits["loss_fraction"]),task_id=task["task_id"],command_input=inp)
     r=outcome["outcome"]
     run=r["run"]

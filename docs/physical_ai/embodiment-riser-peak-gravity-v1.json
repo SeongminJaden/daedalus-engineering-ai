@@ -1,0 +1,146 @@
+{
+  "displacement_limit_m": 1e-06,
+  "frame": "forearm local",
+  "full_replay_equal": true,
+  "motion_dependent": {
+    "beam_displacement_m": [
+      5.203335877642066e-10,
+      -2.9319392020484134e-10,
+      2.5291892635395245e-09
+    ],
+    "support_displacement_m": [
+      3.0245564914259304e-10,
+      -4.629360944323698e-10,
+      1.9470884550202155e-09
+    ],
+    "tool_displacement_m": [
+      8.227892369068128e-10,
+      -7.561300146371052e-10,
+      4.4762777185597466e-09
+    ],
+    "total_root_force_n": [
+      0.032659647448852525,
+      -0.019729105140005032,
+      0.0304802183442526
+    ],
+    "total_root_moment_nm": [
+      -0.0007594597646868873,
+      -0.009777954033933611,
+      -0.0023247879881043154
+    ]
+  },
+  "motion_displacement_norm_m": 4.613651150778444e-09,
+  "moving": {
+    "beam_displacement_m": [
+      -1.081334187312419e-07,
+      -5.791130253379711e-07,
+      -9.102935394326573e-08
+    ],
+    "minimum_effective_nm_rad": 3019640.8191676983,
+    "norm_m": 1.2638926254192044e-06,
+    "passes_at_specified_support": false,
+    "support_displacement_m": [
+      -9.777220365337516e-08,
+      -6.589603133883848e-07,
+      -5.797350238649224e-08
+    ],
+    "tool_displacement_m": [
+      -2.0590562238461706e-07,
+      -1.2380733387263559e-06,
+      -1.4900285632975798e-07
+    ],
+    "total_root_force_n": [
+      -9.681339990003911,
+      -14.311976068733454,
+      0.030480218344252352
+    ],
+    "total_root_moment_nm": [
+      -0.4434913705371933,
+      0.29113327648762377,
+      -3.3091889779764547
+    ]
+  },
+  "moving_minus_stationary_norm_m": 7.050354685066286e-11,
+  "payload_com_tool_m": [
+    0.04,
+    0.02,
+    0.0
+  ],
+  "physical_payload_kg": 0.55,
+  "replayed_samples": 960,
+  "schema": "daedalus.riser_peak_gravity.v1",
+  "scope": "One previously scored trajectory sample. Stationary evaluation retains the identical pose, geometry, gravity, payload and support. Motion-dependent terms are signed vector differences. This counterfactual does not predict a full stationary trajectory or compliant transient dynamics.",
+  "source_sha256": {
+    "embodiment-fixture-beam-convergence-v1.json": "141ec8608eaf35fc4bd12cfbfdb824a2e7c2affdecc9b0afc052698da0617af8",
+    "embodiment-riser-time-scale-v1.json": "17b5a501c41cd9cba22b59d7639db0596b65cc52a2bda00e141fb22c410090c9"
+  },
+  "state": {
+    "acceleration_rad_s2": [
+      0.10494582133733776,
+      -0.07599379529020671,
+      0.1948454825458062,
+      -0.5276282998891373,
+      -0.15197021736195357,
+      0.43702369800587076
+    ],
+    "applied_nm": [
+      0.010833002636315146,
+      4.328630161377395,
+      3.3091889779764325,
+      0.4433761127504336,
+      0.879479094026083,
+      0.0024780019019261016
+    ],
+    "q_rad": [
+      -0.2870120902082666,
+      -1.3012117677034118,
+      1.8981621672788942,
+      0.9555875294032703,
+      -0.5429079450764319,
+      -0.795001190673998
+    ],
+    "tick": 437,
+    "time_s": 2.2760416666666665,
+    "velocity_rad_s": [
+      -0.05387446484612644,
+      0.04835833612974091,
+      -0.10709517201199151,
+      0.3112723880853644,
+      0.03973066685406974,
+      -0.165774867572611
+    ]
+  },
+  "stationary_gravity": {
+    "beam_displacement_m": [
+      -1.0865375231900611e-07,
+      -5.788198314177663e-07,
+      -9.355854320680526e-08
+    ],
+    "minimum_effective_nm_rad": 3019879.1258090907,
+    "norm_m": 1.2638221218723537e-06,
+    "passes_at_specified_support": false,
+    "support_displacement_m": [
+      -9.807465930251775e-08,
+      -6.584973772939524e-07,
+      -5.992059084151246e-08
+    ],
+    "tool_displacement_m": [
+      -2.0672841162152388e-07,
+      -1.2373172087117187e-06,
+      -1.5347913404831773e-07
+    ],
+    "total_root_force_n": [
+      -9.713999637452764,
+      -14.292246963593449,
+      -2.473881502115841e-16
+    ],
+    "total_root_moment_nm": [
+      -0.4427319107725064,
+      0.3009112305215574,
+      -3.3068641899883504
+    ]
+  },
+  "support_nm_rad": 1827000.0,
+  "task_sha256": "7910f031323262442935f8a248ebb99cff7cf89e27a9ef65ed4fcc0c6411f11e",
+  "use": "exploratory_reuse"
+}

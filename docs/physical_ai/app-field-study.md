@@ -647,3 +647,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Subdivided negative controls](pai-2-compression.md#subdivided-negative-control) identify two local false alarms that also missed the positive signal.
 
 [Triangle edge selection](pai-2-compression.md#triangle-edge-selection) isolates the two local false alarms to subdivision of the observed edge.
+
+[Projected edge screening](pai-2-compression.md#projected-edge-precision-screen) flags both archived local subdivision alarms. Depth and positive controls remain necessary.

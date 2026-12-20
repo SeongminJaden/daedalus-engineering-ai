@@ -7,12 +7,14 @@ STRESS_SHA="b2fc2ec8a161c37c3ae0933d3a42f9c28a6b47152f2059aa22f1906c90d08175"
 NOMINAL=(80,100,6)
 
 
-def measure(wall, *, matched_controller=False, controller_wall_mm=None, velocity_phase=.5, support=SUPPORT, task_id=None, adoption_updates=4, adoption_fractions=None, estimator_matches_physical=False, torque_matches_physical=False, predictor_matches_physical=False, command_input=None):
+def measure(wall, *, matched_controller=False, controller_wall_mm=None, velocity_phase=.5, support=SUPPORT, task_id=None, adoption_updates=4, adoption_fractions=None, estimator_matches_physical=False, torque_matches_physical=False, predictor_matches_physical=False, command_input=None, observe=None):
     dims=(*NOMINAL[:2],wall)
     peaks={}
     def capture(state,link,moment,static,coef):
         if link.genome.section.wall_thickness_m!=wall/1000:
             raise ValueError("Unexpected structural section")
+        if observe is not None:
+            observe(state,link,moment,static,coef)
         row=matched_point(state,link,moment,static,coef,support=support)
         for key in ("bending_pa","displacement_m"):
             if key not in peaks or abs(row[key])>abs(peaks[key][key]):

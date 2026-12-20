@@ -162,3 +162,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Inverse sizing on the riser](embodiment.md#exploratory-riser-support-redesign) requires about 68% higher nominal stiffness under the same assumed loss and reserve. Use the original support as a constrained baseline. Compare support resizing with changes to the trajectory before selecting a physical design.
 
 [Extending the transfer](embodiment.md#riser-transfer-duration) improved tracking by 18.1% at the cost of one extra second. The simulated displacement still exceeded the limit by 264 nm. Separate gravitational and motion-dependent loads before changing the schedule again.
+
+[Gravity at the peak pose](embodiment.md#gravity-at-the-displacement-peak) exceeds the displacement budget with zero acceleration and velocity. Check the static load at both required endpoints before searching alternative intermediate paths.

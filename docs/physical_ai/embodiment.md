@@ -2967,3 +2967,11 @@ The [timing experiment](embodiment-riser-time-scale-v1.json) stretches the gover
 The longer command reduced RMS tracking error by 18.1% while peak displacement fell by only 2.49 nm. Dwell was confirmed at 3.25 s with no subsequent exits. Both structural criteria still failed. The experiment changes the transfer deadline and retains the controller clock. It measures one reused task under a synthetic controller.
 
 Run `python -m projects.manipulator.embodiment_riser_time_scale`. The five-second replay contains 960 plant samples and 480 controller updates. The scoring clock runs at 48 Hz.
+
+### Gravity at the displacement peak
+
+The [stationary comparison](embodiment-riser-peak-gravity-v1.json) reproduces the three-second transfer report over 960 samples. At the peak displacement pose (sample 437, 2.27604 s), we set joint velocities and accelerations to zero while retaining gravity, joint positions, the 0.55 kg payload and the same support.
+
+Estimated tool displacement was 1.263893 µm in motion and 1.263822 µm at rest. The displacement magnitudes differ by 0.071 nm. The vector difference has magnitude 4.614 nm because the direction also changes. Gravity alone exceeds the 1 µm limit at this pose. The result covers one sampled pose in a one-way structural model. It cannot establish the response of an alternative path.
+
+Run `python -m projects.manipulator.embodiment_riser_peak_gravity` to replay the motion and evaluate the stationary load.

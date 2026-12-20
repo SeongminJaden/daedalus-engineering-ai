@@ -13726,3 +13726,11 @@ The [edge comparison](workcell-seam-split-edges-v1.json) bisects each edge of th
 Only the seam-edge split produced false alarms. At the largest translation, rounding the camera and vertices separately displaced the new midpoint by −3.256 µm along the original inward normal relative to the decoded straight edge. The two affected poses showed 30.47% and 30.08% peak coverage changes. Subdividing either other edge left the observed seam straight and yielded zero coverage change in every depth-valid view. Both alternate subdivisions still missed the positive control in four groups.
 
 Run `python -m scripts.seam_split_edges /path/to/new-dir`. The comparison isolates a local representation effect before service processing.
+
+### Projected edge precision screen
+
+The [geometry screen](workcell-seam-precision-screen-v1.json) computes the perpendicular distance of a decoded midpoint from the decoded straight edge before ray intersection. For an isolated coplanar split, the changed triangle lies inside a strip of that width. With an n × n grid and square pixel pitch p, the projection of one grid step onto the edge normal is at least p/(n√2) along one grid axis. A strip of width w therefore covers at most min(n, 1 + floor(wn√2/p)) samples per line along that axis.
+
+We flagged a possible alarm when the bound reached 25% coverage. Among 120 depth-valid local comparisons, the screen flagged the two observed false alarms and no other cases. We excluded 24 invalid depth comparisons from scoring. These observations reuse the same synthetic controls that motivated the screen. The bound concerns subdivision of the observed edge only. It cannot certify that a separate positive feature remains detectable.
+
+Run `python -m scripts.seam_precision_screen` to compare the geometric flags against archived camera decisions.

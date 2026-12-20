@@ -101,6 +101,8 @@
 <h3>Can a slower transfer recover the displacement margin?</h3>
 <p>On the governing riser task, extending the transfer from two to three seconds reduced tracking RMS from 8.14 to 6.67 mm. Peak displacement fell by just 2.49 nm and remained above the 1 µm limit. The same two-second hold followed each motion.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#riser-transfer-duration">Compare the paired trajectories</a></p>
+<p>At the slower trajectory’s peak displacement pose, setting velocity and acceleration to zero left 1.264 µm of estimated displacement under gravity alone. The same 0.55 kg payload remained attached.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#gravity-at-the-displacement-peak">Inspect the stationary load calculation</a></p>
 <p>In the preliminary command screen, the largest sampled shoulder torque was 4.5423 N·m at station 02 with a 0.55 kg load. The command used a 0.50 kg model. The 10 N·m limit applies to shoulder output.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-commands-v1.json">Compensated commands and sampled load checks</a></p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-qualification-v1.json">Joint trajectories and kinematic limits</a></p>
