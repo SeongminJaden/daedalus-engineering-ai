@@ -3246,3 +3246,16 @@ The [estimator comparison](embodiment-riser-bracket-estimator-v1.json) subtracts
 Only the third configuration satisfied both the 8.420 mm transfer limit and the dwell requirement. Compared with torque compensation alone, correcting the estimator raised transfer RMS by 0.084 mm while reducing final position error by 89.3%. The simulation retained the 550 g payload, gains, reference and original predictor. No torque command clipped. Peak modeled displacement was 0.96332 µm and support headroom was 126,622 N·m/rad.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_estimator`. This result covers a single reused simulated condition with known bracket properties. Generalization and hardware performance remain open.
+
+### Velocity grid sensitivity
+
+The [paired replay](embodiment-riser-bracket-phase-v1.json) shifts only the origin of the estimator’s 0.01 rad/s velocity grid. Both fits use 48 delayed intervals ending at 0.500 s and update at tick 49, approximately 0.5104 s. The half-step fit reproduced the prior estimate exactly on the same raw observations. The controller retains the updated mass through the hold.
+
+| Velocity grid origin | Fitted mass | Transfer RMS | Final position error | Peak modeled displacement |
+| --- | ---: | ---: | ---: | ---: |
+| Half step | 550.045 g | 8.3218 mm | 57.81 µm | 0.96332 µm |
+| Zero | 549.997 g | 8.3249 mm | 76.87 µm | 0.96327 µm |
+
+Both simulations confirmed dwell at 2.25 s without torque clipping. The zero-origin fit was closer to the simulated 550 g payload, yet its terminal position error was 19.06 µm larger. Its remaining transfer margin was 0.0951 mm. Both passed the sampled structural checks.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_phase`. The two settings share a task and geometry. They provide a sensitivity check on this estimator only.

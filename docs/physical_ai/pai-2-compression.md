@@ -13985,3 +13985,11 @@ A linear program chooses a lateral position for each gate and maximizes the comm
 | 0.60 and 0.50 | Blocked | Infeasible | Infeasible |
 
 Entries give the limiting half-width. Contact at the limit is excluded. Moving both edges together invalidated the old path but preserved the attainable margin. Moving only the first edge required more lateral travel than the fixed slope allowed, even with zero registration error. Run `python -m scripts.deep_jaw_asymmetric` for these local controls.
+
+### Gate geometry after GLB export
+
+The [decoded gate manifest](workcell-deep-jaw-gate-v1.json) records eight local GLBs of 3,944 bytes each. Each mesh contains two jaws, a recessed plate and two patch solids. The audit separates indexed components in world coordinates, identifies the front patches by their axial extents and checks all eight corners of each rectangular patch. The symmetric controls reproduce the original source hashes.
+
+Six feasible layouts retained their computed registration bounds and the earlier paths still cleared the expanded obstacles at 99% of the bounds. Both 60% / 50% layouts remained infeasible. Equal fractional edge positions round together in these fixtures. The unchanged margins therefore say little about independent movement of the two edges during mesh simplification.
+
+Run `python -m scripts.deep_jaw_gate artifacts/beta/deep-jaw-v1 --export artifacts/beta/deep-jaw-gates-v1` after preparing the [source bundle](#registered-jaw-bundle). Omit the export option to repeat the in-memory comparison. Export requires a new directory.

@@ -208,3 +208,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Torque compensation](embodiment.md#bracket-torque-compensation) improved transfer RMS by 0.300 mm but lost dwell. Keep transfer and hold outcomes separate when comparing model assignments.
 
 [Estimator correction](embodiment.md#bracket-aware-payload-estimation) recovered dwell while keeping transfer error below the cap. The torque-only configuration had lower transfer RMS yet failed the complete task. Evaluate unchanged settings under a second sensor condition before tuning.
+
+[Velocity quantization](embodiment.md#velocity-grid-sensitivity) preserved both task checks under two grid origins. A smaller mass error coincided with a larger terminal error. Retain both metrics when varying physical wall thickness.

@@ -17146,3 +17146,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Estimator correction](embodiment.md#bracket-aware-payload-estimation) passed the sampled rigid and structural checks in one exploratory replay. Next freeze this controller and change only the velocity quantization phase from 0.5 to 0.0 on the same arm. Verify the delayed estimator uses the same causal cutoff and includes the known bracket torque. Report all failures and retain the original condition separately. Treat both as exploratory.
 
 [Asymmetric gates](pai-2-compression.md#asymmetric-gate-placement) separated recoverable misalignment from insufficient lateral travel. Next serialize the asymmetric patches into GLB and independently recover gate positions from decoded world geometry. Compare analytic and decoded margins. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Velocity grid sensitivity and serialized gates — 2026-12-21 KST
+
+[Velocity grid sensitivity](embodiment.md#velocity-grid-sensitivity) retained tracking and dwell at both estimator origins. Next vary the physical forearm wall from 5.94 to 5.96 mm at the original half-step origin. Keep the 5.94 mm torque model, 5.92 mm estimator and predictor, bracket correction, gains, initial state and command fixed. Recompute plant mass and actual structural section properties, keeping the original geometry as the comparator.
+
+[Gate geometry](pai-2-compression.md#gate-geometry-after-glb-export) retained all eight analytic verdicts. Next perturb one decoded patch edge independently around the feasibility boundary and compare old paths, replanning and blocked outcomes. Keep the original files untouched. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

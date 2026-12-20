@@ -1236,3 +1236,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Bracket torque compensation](embodiment.md#bracket-torque-compensation) keeps the tracking and dwell failures under one command hash with distinct pose hashes. Treat both as unsuccessful episodes when scoring the complete task.
 
 [Bracket-aware estimation](embodiment.md#bracket-aware-payload-estimation) records two fits on one observation window and three controller outcomes on the same task. Keep the entire comparison in one split and preserve both failed controls.
+
+[Velocity grid sensitivity](embodiment.md#velocity-grid-sensitivity) pins the common raw observation digest and the two quantized histories. The half-step result is reused from the estimator comparison and must be counted only once.

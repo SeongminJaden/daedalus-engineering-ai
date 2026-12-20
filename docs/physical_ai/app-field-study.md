@@ -693,3 +693,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Slope-constrained paths](pai-2-compression.md#clearance-under-a-slope-limit) approximately double the local registration margin at 101% of the limiting slope on both synthetic openings.
 
 [Asymmetric gate placement](pai-2-compression.md#asymmetric-gate-placement) separates recoverable path misalignment from a blocked route at fixed slope in eight local analytic cases.
+
+[Decoded gate geometry](pai-2-compression.md#gate-geometry-after-glb-export) retains six feasible and two infeasible cases after local GLB export. The eight files remain unsubmitted.
