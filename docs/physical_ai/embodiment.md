@@ -3001,3 +3001,18 @@ The [multistart search](embodiment-riser-endpoint-branches-v1.json) fixes each t
 The passing configurations share the same displacement within each endpoint at the displayed precision. The forearm wall, payload and effective support remain 5.94 mm, 0.55 kg and 1,827,000 N·m/rad. All 34 unresolved attempts remain in the archive. The search is incomplete and does not establish continuity, collision clearance or dynamic feasibility between endpoints.
 
 Run `python -m projects.manipulator.embodiment_riser_endpoint_branches` to repeat the exploratory search.
+
+### Sampled branch continuation
+
+The [continuation study](embodiment-riser-branch-continuation-v1.json) starts from each of four gravity-feasible postures and uses the last successful joint solution to initialize the next Cartesian knot. The reference contains 13 poses over two seconds. Joint travel is measured in physical coordinates without wrapping across mechanical stops.
+
+| Start index | Finish index | Solved knots | Minimum sampled joint clearance to stop (rad) |
+|---|---|---:|---:|
+| 1 | 4 | 13 | 1.0017 |
+| 3 | 6 | 13 | 0.0935 |
+| 4 | Unresolved | 4 | — |
+| 5 | Unresolved | 4 | — |
+
+Both complete sequences reached 0.873810 µm maximum static displacement at the first knot. The largest joint increment was 0.05378 rad. The two incomplete sequences retained every failed attempt after knot 3. We prioritize 1 → 4 for interpolation because it has more clearance to its joint stops. The sampled results leave intervening motion, dynamic loads and collisions unverified.
+
+Run `python -m projects.manipulator.embodiment_riser_branch_continuation`. All indices refer to the zero-based endpoint archive.

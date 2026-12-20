@@ -13750,3 +13750,11 @@ The [footprint comparison](workcell-seam-footprint-screen-v1.json) retains the 2
 Of 144 seam-edge comparisons, 24 lacked valid depth. The strip screen flagged six of the remaining 120. The triangle test retained both observed midpoint alarms and removed the four extra quarter-point warnings. Occupancy still overestimated the measured peak in four of the six flagged cases. This geometric check ignores visibility and uses the same poses that informed its design. Independent validation requires new views.
 
 Run `python -m scripts.seam_footprint_screen` to replay both stages.
+
+### New camera poses
+
+The [new-view archive](workcell-seam-new-views-v1.json) changes the four camera centers by +0.375 µm along X and uses rolls of 13°, 51° and 109°. We retained the two-stage rule, the 25% threshold and the same synthetic meshes. Two translations and four arithmetic modes give 96 paired comparisons.
+
+Twenty-four comparisons failed the depth check. Among the 72 remaining comparisons, the screen flagged all six observed subdivision alarms and produced no extra warnings. The 2 µm positive signal disappeared in twelve cases, including all six alarms. Six other comparisons lost the signal without triggering a subdivision warning. Positive controls therefore remain necessary even with the refined screen.
+
+Run `python -m scripts.seam_new_views /path/to/new-dir`. The new poses test view sensitivity on a shared geometry lineage. They do not establish performance on other meshes or service outputs.

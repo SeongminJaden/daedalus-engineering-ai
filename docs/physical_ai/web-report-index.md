@@ -118,3 +118,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Quarter-point validation](pai-2-compression.md#quarter-point-validation) records four conservative warnings among 80 depth-valid local comparisons.
 
 [Camera footprint refinement](pai-2-compression.md#camera-footprint-refinement) removes four extra warnings on the archived local controls. Independent validation remains open.
+
+[New camera poses](pai-2-compression.md#new-camera-poses) reveal six local positive misses without a subdivision warning.

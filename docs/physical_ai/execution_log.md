@@ -17026,3 +17026,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Endpoint search](embodiment.md#alternative-endpoint-postures) identified four static passes at each end with unchanged hardware parameters. Next follow the prescribed Cartesian reference from each passing start posture using deterministic IK continuation. Match the finish to the archived candidates, check joint travel and limits without wrapping across stops, and evaluate static gravity along the sampled path. Preserve unsuccessful branches. Collision and dynamic checks remain separate.
 
 [Footprint refinement](pai-2-compression.md#camera-footprint-refinement) retained both midpoint alarms and removed four extra warnings on the same controls. Next freeze both stages and validate on previously unused camera poses with actual paired mesh measurements. Keep depth failures and missed positives separate. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Sampled branch continuation and new camera poses — 2026-12-21 KST
+
+[Continuation](embodiment.md#sampled-branch-continuation) retained two complete sequences. Next interpolate 1 → 4 on the registered two-second clock. Check continuous joint limits, rate and acceleration extrema, plus dense sampled FK error and static gravity between knots. Keep collision, closed-loop simulation and hardware claims separate. Preserve the original failures.
+
+[New camera poses](pai-2-compression.md#new-camera-poses) detected six subdivision alarms while twelve positive signals were missed. Next assess a separate positive-feature geometry check using retained edge separation after rounding against these local observations. Keep invalid depth and negative-control alarms separate. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

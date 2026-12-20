@@ -1196,3 +1196,5 @@ The [peak gravity comparison](embodiment.md#gravity-at-the-displacement-peak) pa
 The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task pose and intended command pose separately. Four static calculations share one riser task and add no independent episodes.
 
 [Endpoint search](embodiment.md#alternative-endpoint-postures) links 68 seed attempts to 14 distinct endpoint solutions on the reused riser task. Unresolved attempts have no solution index. The solutions are static design candidates and contribute no motion episodes.
+
+[Branch continuation](embodiment.md#sampled-branch-continuation) records four sequences and 52 knot attempts on one reused task. Keep unresolved knots and their seed indices. The two complete sequences are sampled reference candidates.

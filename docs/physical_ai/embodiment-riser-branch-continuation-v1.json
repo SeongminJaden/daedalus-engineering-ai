@@ -1,0 +1,1238 @@
+{
+  "cases": [
+    {
+      "all_knots_solved": true,
+      "finish_solution_index": 4,
+      "knots": [
+        {
+          "fk_error": {
+            "orientation_rad": 3.347082591626063e-14,
+            "position_m": 4.0544524134897376e-14
+          },
+          "index": 0,
+          "limit_margin_rad": 1.001743285252009,
+          "nfev": 0,
+          "q_rad": [
+            -0.09505767949761991,
+            1.0386158340622687,
+            -2.138256714747991,
+            -0.20403695863735855,
+            1.1080665677322612,
+            -0.08242836576317927
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": null,
+          "solved": true,
+          "static_displacement_m": 8.738096058439384e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 3.2688015534156077e-16,
+            "position_m": 7.852378676284824e-17
+          },
+          "index": 1,
+          "limit_margin_rad": 1.0027578874630616,
+          "nfev": 4,
+          "q_rad": [
+            -0.09648868731875054,
+            1.0374702767306836,
+            -2.1372421125369385,
+            -0.20616503690487584,
+            1.1096331797443346,
+            -0.08035315451633124
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 0,
+          "solved": true,
+          "static_displacement_m": 8.731649153785556e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0021280782675172916
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 2.4335704043158093e-16,
+            "position_m": 1.0016807685299136e-16
+          },
+          "index": 2,
+          "limit_margin_rad": 1.0089107251904417,
+          "nfev": 5,
+          "q_rad": [
+            -0.10496216353395353,
+            1.030589407180986,
+            -2.1310892748095585,
+            -0.2186997706696028,
+            1.1189817506917472,
+            -0.06805192461771406
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 1,
+          "solved": true,
+          "static_displacement_m": 8.693225532182059e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.012534733764726969
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 2.2755188329215585e-16,
+            "position_m": 1.1123893155135927e-16
+          },
+          "index": 3,
+          "limit_margin_rad": 1.0232202010557012,
+          "nfev": 5,
+          "q_rad": [
+            -0.12342758009803648,
+            1.0149925608590957,
+            -2.116779798944299,
+            -0.2456242241727018,
+            1.1397900314558398,
+            -0.04112626206873226
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 2,
+          "solved": true,
+          "static_displacement_m": 8.608030542561377e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0269256625489818
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 2.0883121517950906e-16,
+            "position_m": 4.0608835428777945e-17
+          },
+          "index": 4,
+          "limit_margin_rad": 1.0470561796057298,
+          "nfev": 5,
+          "q_rad": [
+            -0.15093195149257543,
+            0.9901004580651867,
+            -2.0929438203942703,
+            -0.28473555659496186,
+            1.1719420003786047,
+            -0.000499630782260786
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 3,
+          "solved": true,
+          "static_displacement_m": 8.477459327764204e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.040626631286471475
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 7.436401456614546e-16,
+            "position_m": 2.4379228774978956e-15
+          },
+          "index": 5,
+          "limit_margin_rad": 1.0801926003864226,
+          "nfev": 5,
+          "q_rad": [
+            -0.183837043627829,
+            0.9573395100622255,
+            -2.0598073996135775,
+            -0.329934688414549,
+            1.2123820195658772,
+            0.04951576963648272
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 4,
+          "solved": true,
+          "static_displacement_m": 8.315442262045196e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.05001540041874351
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 5.84558094809e-16,
+            "position_m": 3.739960823639112e-15
+          },
+          "index": 6,
+          "limit_margin_rad": 1.1204915167830665,
+          "nfev": 5,
+          "q_rad": [
+            -0.21749854924571668,
+            0.9197883424231758,
+            -2.0195084832169337,
+            -0.37424805588223786,
+            1.2562748587224974,
+            0.10329893381820238
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 5,
+          "solved": true,
+          "static_displacement_m": 8.142840133132217e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.053783164181719655
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 5.959098940778707e-16,
+            "position_m": 2.0445613085188947e-15
+          },
+          "index": 7,
+          "limit_margin_rad": 1.163880493868042,
+          "nfev": 5,
+          "q_rad": [
+            -0.24782458667591184,
+            0.8815873083873093,
+            -1.976119506131958,
+            -0.4122477724261205,
+            1.2983907902532683,
+            0.15528752059641632
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 6,
+          "solved": true,
+          "static_displacement_m": 7.980805997783336e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.05198858677821394
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 7.174779272670951e-17,
+            "position_m": 9.309503074677274e-17
+          },
+          "index": 8,
+          "limit_margin_rad": 1.2050054098975593,
+          "nfev": 5,
+          "q_rad": [
+            -0.2721644157517096,
+            0.8471112043107647,
+            -1.9349945901024408,
+            -0.44112245723360344,
+            1.3343075840558747,
+            0.20058438182990185
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 7,
+          "solved": true,
+          "static_displacement_m": 7.845696215508386e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.04529686123348553
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 8.208131081603375e-17,
+            "position_m": 7.88106850030428e-17
+          },
+          "index": 9,
+          "limit_margin_rad": 1.2385037917799893,
+          "nfev": 5,
+          "q_rad": [
+            -0.2894189198763753,
+            0.820077727874011,
+            -1.9014962082200109,
+            -0.4604843325153195,
+            1.3611247112867662,
+            0.23535408981586983
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 8,
+          "solved": true,
+          "static_displacement_m": 7.74686337945406e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.034769707985967985
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 7.27083846402031e-17,
+            "position_m": 7.110250420355456e-17
+          },
+          "index": 10,
+          "limit_margin_rad": 1.2605954999884514,
+          "nfev": 5,
+          "q_rad": [
+            -0.299715700836005,
+            0.8027038067822311,
+            -1.8794045000115487,
+            -0.47149889425883673,
+            1.3777449192595688,
+            0.25744624075973244
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 9,
+          "solved": true,
+          "static_displacement_m": 7.686579468105367e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.022092150943862604
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 2.7060179376970398e-14,
+            "position_m": 2.6452542494981188e-14
+          },
+          "index": 11,
+          "limit_margin_rad": 1.2706356307262137,
+          "nfev": 4,
+          "q_rad": [
+            -0.304137596909556,
+            0.7949179956633695,
+            -1.8693643692737865,
+            -0.47608542022551575,
+            1.3850378854691732,
+            0.26729505876950915
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 10,
+          "solved": true,
+          "static_displacement_m": 7.660379281056314e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.01004013073776222
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 1.7589835489180517e-16,
+            "position_m": 6.359601310784502e-17
+          },
+          "index": 12,
+          "limit_margin_rad": 1.272325480952398,
+          "nfev": 4,
+          "q_rad": [
+            -0.304866759582961,
+            0.7936140795960446,
+            -1.867674519047602,
+            -0.47683277348203545,
+            1.3862498976914752,
+            0.2689417199148051
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 11,
+          "solved": true,
+          "static_displacement_m": 7.656040657644675e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0016898502261843973
+        }
+      ],
+      "peak_displacement_m": 8.738096058439384e-07,
+      "peak_knot": 0,
+      "sampled_checks_pass": true,
+      "start_solution_index": 1,
+      "travel": {
+        "maximum_step_rad": 0.053783164181719655,
+        "total_absolute_rad": [
+          0.2098090800853411,
+          0.24500175446622408,
+          0.2705821957003891,
+          0.2727958148446769,
+          0.278183329959214,
+          0.35137008567798445
+        ]
+      }
+    },
+    {
+      "all_knots_solved": true,
+      "finish_solution_index": 6,
+      "knots": [
+        {
+          "fk_error": {
+            "orientation_rad": 2.9985866152112474e-16,
+            "position_m": 3.102440301380354e-16
+          },
+          "index": 0,
+          "limit_margin_rad": 0.09346502590782801,
+          "nfev": 0,
+          "q_rad": [
+            3.046534974092172,
+            2.1029768195273206,
+            2.13825671474799,
+            2.937555694952382,
+            1.1080665677320556,
+            -0.08242836576310024
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": null,
+          "solved": true,
+          "static_displacement_m": 8.738096058441452e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 5.311757330297773e-16,
+            "position_m": 1.0956876562685744e-15
+          },
+          "index": 1,
+          "limit_margin_rad": 0.09489603372895461,
+          "nfev": 4,
+          "q_rad": [
+            3.0451039662710455,
+            2.1041223768591055,
+            2.1372421125369434,
+            2.9354276166849207,
+            1.1096331797443357,
+            -0.08035315451633337
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 0,
+          "solved": true,
+          "static_displacement_m": 8.731649153785548e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0021280782674613086
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 4.231940546220819e-16,
+            "position_m": 1.3947004136484323e-16
+          },
+          "index": 2,
+          "limit_margin_rad": 0.1033695099441605,
+          "nfev": 5,
+          "q_rad": [
+            3.0366304900558396,
+            2.111003246408807,
+            2.131089274809559,
+            2.9228928829201903,
+            1.1189817506917477,
+            -0.06805192461771416
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 1,
+          "solved": true,
+          "static_displacement_m": 8.693225532182056e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.012534733764730355
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 1.233391357412758e-15,
+            "position_m": 3.939489793789974e-15
+          },
+          "index": 3,
+          "limit_margin_rad": 0.12183492650822547,
+          "nfev": 5,
+          "q_rad": [
+            3.0181650734917747,
+            2.1266000927306905,
+            2.11677979894431,
+            2.8959684294171124,
+            1.1397900314558411,
+            -0.04112626206874299
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 2,
+          "solved": true,
+          "static_displacement_m": 8.608030542561359e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.02692566254897117
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 1.2888284886881762e-13,
+            "position_m": 3.9701213045999724e-13
+          },
+          "index": 4,
+          "limit_margin_rad": 0.1493392979010686,
+          "nfev": 5,
+          "q_rad": [
+            2.9906607020989315,
+            2.1514921955239914,
+            2.0929438203954285,
+            2.8568570969968454,
+            1.1719420003788754,
+            -0.000499630783348434
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 3,
+          "solved": true,
+          "static_displacement_m": 8.477459327760525e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.04062663128539455
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 1.9696836356252858e-16,
+            "position_m": 5.763878168445254e-17
+          },
+          "index": 5,
+          "limit_margin_rad": 0.1822443900380355,
+          "nfev": 6,
+          "q_rad": [
+            2.9577556099619646,
+            2.184253143527576,
+            2.0598073996135637,
+            2.811657965175244,
+            1.2123820195658728,
+            0.04951576963648436
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 4,
+          "solved": true,
+          "static_displacement_m": 8.31544226204525e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.050015400419832795
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 2.482805426259257e-16,
+            "position_m": 1.1188630228279524e-16
+          },
+          "index": 6,
+          "limit_margin_rad": 0.21590589565592166,
+          "nfev": 6,
+          "q_rad": [
+            2.9240941043440785,
+            2.2218043111666312,
+            2.0195084832169123,
+            2.767344597707557,
+            1.2562748587224908,
+            0.10329893381820446
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 5,
+          "solved": true,
+          "static_displacement_m": 8.142840133132288e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0537831641817201
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 2.8272340807479136e-13,
+            "position_m": 9.285317389990581e-13
+          },
+          "index": 7,
+          "limit_margin_rad": 0.2462319330837155,
+          "nfev": 5,
+          "q_rad": [
+            2.8937680669162846,
+            2.2600053452002804,
+            1.9761195061364012,
+            2.7293448811664898,
+            1.2983907902547795,
+            0.1552875205941741
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 6,
+          "solved": true,
+          "static_displacement_m": 7.980805997766268e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.05198858677596965
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 1.9647836803683853e-14,
+            "position_m": 7.679115096696271e-14
+          },
+          "index": 8,
+          "limit_margin_rad": 0.2705717621617656,
+          "nfev": 5,
+          "q_rad": [
+            2.8694282378382345,
+            2.2944814492788312,
+            1.9349945901028438,
+            2.7004701963563695,
+            1.3343075840560241,
+            0.2005843818297282
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 7,
+          "solved": true,
+          "static_displacement_m": 7.845696215506774e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0452968612355541
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 5.919674132099651e-16,
+            "position_m": 1.3032011253867433e-15
+          },
+          "index": 9,
+          "limit_margin_rad": 0.2878262662865807,
+          "nfev": 5,
+          "q_rad": [
+            2.8521737337134194,
+            2.3215149257157783,
+            1.9014962082200186,
+            2.681108321074476,
+            1.3611247112867693,
+            0.23535408981586706
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 8,
+          "solved": true,
+          "static_displacement_m": 7.746863379454036e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.03476970798613885
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 2.2372923754809875e-16,
+            "position_m": 2.0966485394705203e-16
+          },
+          "index": 10,
+          "limit_margin_rad": 0.2981230472462122,
+          "nfev": 5,
+          "q_rad": [
+            2.841876952753788,
+            2.3388888468075617,
+            1.879404500011549,
+            2.6700937593309564,
+            1.3777449192595688,
+            0.2574462407597324
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 9,
+          "solved": true,
+          "static_displacement_m": 7.686579468105371e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.022092150943865324
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 3.518647343672672e-16,
+            "position_m": 1.3329179921125024e-16
+          },
+          "index": 11,
+          "limit_margin_rad": 0.3025449433197931,
+          "nfev": 5,
+          "q_rad": [
+            2.837455056680207,
+            2.346674657926538,
+            1.869364369273619,
+            2.6655072333642336,
+            1.3850378854691487,
+            0.26729505876956794
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 10,
+          "solved": true,
+          "static_displacement_m": 7.660379281056652e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.010040130737929864
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 1.8868958200221074e-16,
+            "position_m": 1.1443916996305594e-16
+          },
+          "index": 12,
+          "limit_margin_rad": 0.30327410599316806,
+          "nfev": 4,
+          "q_rad": [
+            2.836725894006832,
+            2.347978573993749,
+            1.8676745190476018,
+            2.6647598801077574,
+            1.386249897691475,
+            0.26894171991480514
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 11,
+          "solved": true,
+          "static_displacement_m": 7.656040657644686e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0016898502260171977
+        }
+      ],
+      "peak_displacement_m": 8.738096058441452e-07,
+      "peak_knot": 0,
+      "sampled_checks_pass": true,
+      "start_solution_index": 3,
+      "travel": {
+        "maximum_step_rad": 0.0537831641817201,
+        "total_absolute_rad": [
+          0.20980908008534005,
+          0.24500175446642825,
+          0.270582195700388,
+          0.27279581484462456,
+          0.2781833299594194,
+          0.3513700856779054
+        ]
+      }
+    },
+    {
+      "all_knots_solved": false,
+      "finish_solution_index": null,
+      "knots": [
+        {
+          "fk_error": {
+            "orientation_rad": 4.110477076300636e-14,
+            "position_m": 1.7717949860401962e-13
+          },
+          "index": 0,
+          "limit_margin_rad": 0.08083571217283492,
+          "nfev": 0,
+          "q_rad": [
+            3.0465349740912657,
+            2.1029768195273038,
+            2.1382567147480236,
+            -0.204036958638456,
+            -1.1080665677321335,
+            3.059164287827165
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": null,
+          "solved": true,
+          "static_displacement_m": 8.738096058440769e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 3.579090168858144e-16,
+            "position_m": 5.745575946153046e-17
+          },
+          "index": 1,
+          "limit_margin_rad": 0.07876050092653797,
+          "nfev": 5,
+          "q_rad": [
+            3.045103966271043,
+            2.10412237685911,
+            2.137242112536938,
+            -0.2061650369048758,
+            -1.1096331797443346,
+            3.061239499073462
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 0,
+          "solved": true,
+          "static_displacement_m": 8.731649153785559e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0021280782664198084
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 4.032702213208962e-16,
+            "position_m": 1.4214415619089612e-16
+          },
+          "index": 2,
+          "limit_margin_rad": 0.06645927102792104,
+          "nfev": 6,
+          "q_rad": [
+            3.0366304900558396,
+            2.111003246408807,
+            2.1310892748095585,
+            -0.21869977066960286,
+            -1.118981750691747,
+            3.073540728972079
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 1,
+          "solved": true,
+          "static_displacement_m": 8.693225532182062e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.012534733764727052
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 2.861075995516942e-16,
+            "position_m": 1.3825648157697098e-16
+          },
+          "index": 3,
+          "limit_margin_rad": 0.03953360847893972,
+          "nfev": 7,
+          "q_rad": [
+            3.0181650734917573,
+            2.126600092730697,
+            2.1167797989443,
+            -0.24562422417270122,
+            -1.13979003145584,
+            3.1004663915210604
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 2,
+          "solved": true,
+          "static_displacement_m": 8.608030542561376e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.02692566254898132
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.00015523660112015385,
+            "position_m": 0.00032464374253004483
+          },
+          "index": 4,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 15,
+          "q_rad": [
+            2.9920208829974295,
+            2.152055110124311,
+            2.093350128515788,
+            -0.28305250370372864,
+            -1.1727191506265218,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.039533608478939275
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.008055596946495974,
+            "position_m": 0.015894871582341166
+          },
+          "index": 5,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 11,
+          "q_rad": [
+            3.0232971137688547,
+            2.2081211357050767,
+            2.0828312765122448,
+            -0.2515931789784883,
+            -1.2499518352190773,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.11016180376323725
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.018670124114376917,
+            "position_m": 0.0340866052821073
+          },
+          "index": 6,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 13,
+          "q_rad": [
+            3.0627065444283312,
+            2.264388977695248,
+            2.075522319736281,
+            -0.21474819825986455,
+            -1.3352423532774105,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.19545232182157046
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.03166456039925644,
+            "position_m": 0.05277332718263903
+          },
+          "index": 7,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 23,
+          "q_rad": [
+            3.107346125036123,
+            2.3118221282159137,
+            2.070846182407628,
+            -0.1755187050726726,
+            -1.4151594393842917,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.27536940792845166
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.04673260146234177,
+            "position_m": 0.06884141332021859
+          },
+          "index": 8,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 19,
+          "q_rad": [
+            3.1399999999999997,
+            2.353832948980876,
+            2.0711135943358423,
+            -0.150172714313399,
+            -1.491863368054869,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.35207333659902895
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.04113010145184047,
+            "position_m": 0.08903473293048507
+          },
+          "index": 9,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 27,
+          "q_rad": [
+            2.898744062745452,
+            2.508385082385693,
+            2.15478239348196,
+            -0.4133787679482239,
+            -1.761744640317727,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.621954608861887
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.03961679920585523,
+            "position_m": 0.09765823444021869
+          },
+          "index": 10,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 25,
+          "q_rad": [
+            2.8500330769737867,
+            2.538150516460264,
+            2.1636619180529495,
+            -0.4719908654559575,
+            -1.8154576405544074,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.6756676090985674
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.0391387575223664,
+            "position_m": 0.10113850666465991
+          },
+          "index": 11,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 28,
+          "q_rad": [
+            2.832355184203894,
+            2.549576928490844,
+            2.1663322474871536,
+            -0.49409766656647464,
+            -1.8360465501309333,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.6962565186750933
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.03906645948815356,
+            "position_m": 0.10170424571249767
+          },
+          "index": 12,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 29,
+          "q_rad": [
+            2.8295674745783916,
+            2.5514113213698715,
+            2.166726129460453,
+            -0.49762908934112143,
+            -1.8393496774806848,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.6995596460248448
+        }
+      ],
+      "peak_displacement_m": 8.738096058440769e-07,
+      "peak_knot": 0,
+      "sampled_checks_pass": false,
+      "start_solution_index": 4,
+      "travel": null
+    },
+    {
+      "all_knots_solved": false,
+      "finish_solution_index": null,
+      "knots": [
+        {
+          "fk_error": {
+            "orientation_rad": 2.7215540073008894e-15,
+            "position_m": 3.209877050004227e-15
+          },
+          "index": 0,
+          "limit_margin_rad": 0.0808357121733203,
+          "nfev": 0,
+          "q_rad": [
+            -0.09505767949760431,
+            1.038615834062469,
+            -2.1382567147479947,
+            2.9375556949524033,
+            -1.108066567732062,
+            3.05916428782668
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": null,
+          "solved": true,
+          "static_displacement_m": 8.738096058441384e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 3.6828087266021344e-16,
+            "position_m": 7.943821393640659e-17
+          },
+          "index": 1,
+          "limit_margin_rad": 0.07876050092653797,
+          "nfev": 5,
+          "q_rad": [
+            -0.0964886873187505,
+            1.0374702767306834,
+            -2.137242112536938,
+            2.9354276166849176,
+            -1.1096331797443346,
+            3.061239499073462
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 0,
+          "solved": true,
+          "static_displacement_m": 8.731649153785556e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.0021280782674857335
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 1.2319638537740015e-16,
+            "position_m": 1.0091633612717039e-16
+          },
+          "index": 2,
+          "limit_margin_rad": 0.06645927102792104,
+          "nfev": 6,
+          "q_rad": [
+            -0.10496216353395353,
+            1.0305894071809858,
+            -2.1310892748095585,
+            2.9228928829201903,
+            -1.1189817506917472,
+            3.073540728972079
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 1,
+          "solved": true,
+          "static_displacement_m": 8.693225532182056e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.012534733764727246
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 2.0471150156176866e-16,
+            "position_m": 9.972774239617184e-17
+          },
+          "index": 3,
+          "limit_margin_rad": 0.039533608478939275,
+          "nfev": 7,
+          "q_rad": [
+            -0.12342758009803634,
+            1.0149925608590962,
+            -2.1167797989442994,
+            2.8959684294170915,
+            -1.1397900314558396,
+            3.100466391521061
+          ],
+          "secant_speed_limit_pass": true,
+          "seed_knot": 2,
+          "solved": true,
+          "static_displacement_m": 8.608030542561375e-07,
+          "static_pass": true,
+          "step_from_seed_rad": 0.026925662548981766
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.00015523659978739984,
+            "position_m": 0.0003246437431673467
+          },
+          "index": 4,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 13,
+          "q_rad": [
+            -0.14957177059339524,
+            0.9895375434251703,
+            -2.0933501284816836,
+            2.858540149884482,
+            -1.1727191506332988,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.03953360847893883
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.008055596953053372,
+            "position_m": 0.015894871579017818
+          },
+          "index": 5,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 11,
+          "q_rad": [
+            -0.11829554037597119,
+            0.933471517356496,
+            -2.0828312767570543,
+            2.8899994740279147,
+            -1.2499518360417279,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.11016180458588831
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.01867012438901607,
+            "position_m": 0.0340866051316788
+          },
+          "index": 6,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 15,
+          "q_rad": [
+            -0.07888612903120723,
+            0.8772036569991183,
+            -2.075522330107605,
+            2.9268444346014015,
+            -1.3352423841631422,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.19545235270730266
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.03166455367625822,
+            "position_m": 0.05277333121650393
+          },
+          "index": 7,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 24,
+          "q_rad": [
+            -0.03424631073176222,
+            0.8297707282996847,
+            -2.0708460582430317,
+            2.9660741777476076,
+            -1.4151590976541408,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.27536906619830126
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.045148804608652254,
+            "position_m": 0.06981252611126
+          },
+          "index": 8,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 41,
+          "q_rad": [
+            0.017309123191408534,
+            0.8040980620818319,
+            -2.062015813265505,
+            3.011091158220194,
+            -1.4653725202536665,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.3255824887978269
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.054200611596590016,
+            "position_m": 0.08466683814379279
+          },
+          "index": 9,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 35,
+          "q_rad": [
+            0.07929352977461503,
+            0.8157733625925149,
+            -2.039657398671932,
+            3.0688430649207428,
+            -1.4565744977434836,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.316784466287644
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.05848950918973216,
+            "position_m": 0.0950201492190558
+          },
+          "index": 10,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 27,
+          "q_rad": [
+            0.11929199844661502,
+            0.8318948185402469,
+            -2.022075675169533,
+            3.1066589590414284,
+            -1.4392077272241397,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.29941769576830013
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.060187604011814944,
+            "position_m": 0.09969717926047568
+          },
+          "index": 11,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 24,
+          "q_rad": [
+            0.1356914538095373,
+            0.8392394256233159,
+            -2.0145447793269855,
+            3.1221110549452846,
+            -1.4317849738611024,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.2919949424052628
+        },
+        {
+          "fk_error": {
+            "orientation_rad": 0.06046219836667605,
+            "position_m": 0.10047961156822016
+          },
+          "index": 12,
+          "limit_margin_rad": 4.440892098500626e-16,
+          "nfev": 24,
+          "q_rad": [
+            0.13834740944126472,
+            0.840459631092452,
+            -2.013312656401496,
+            3.124609003321338,
+            -1.4305889494164048,
+            3.1399999999999997
+          ],
+          "secant_speed_limit_pass": null,
+          "seed_knot": 3,
+          "solved": false,
+          "step_from_seed_rad": 0.29079891796056523
+        }
+      ],
+      "peak_displacement_m": 8.738096058441384e-07,
+      "peak_knot": 0,
+      "sampled_checks_pass": false,
+      "start_solution_index": 5,
+      "travel": null
+    }
+  ],
+  "comparison": "Physical joint coordinates without wrapping; secant speeds are necessary conditions only.",
+  "knots_per_path": 13,
+  "parent_sha256": "872c09a97b423547b9a8acb9f2df5dc231114e81e68b6532e729086064b746d4",
+  "passing_paths": 2,
+  "qualification_sha256": "79474be44696684db7603d72aada66af593f9c1a069444c869360b92f0976c23",
+  "reference_duration_s": 2.0,
+  "schema": "daedalus.riser_branch_continuation.v1",
+  "scope": "Static gravity at sampled IK postures only; continuous Cartesian tracking, intervening loads, joint rates/accelerations, dynamic response and collisions remain unassessed.",
+  "task_sha256": "7910f031323262442935f8a248ebb99cff7cf89e27a9ef65ed4fcc0c6411f11e",
+  "use": "exploratory_reuse"
+}

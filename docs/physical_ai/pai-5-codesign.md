@@ -168,3 +168,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Static endpoint feasibility](embodiment.md#static-endpoint-feasibility) rules out retiming alone for the evaluated branch. Screen alternative joint postures against the original full-pose targets before searching for connecting motions.
 
 [Posture selection](embodiment.md#alternative-endpoint-postures) brought both endpoints within the static displacement limit without changing the support. Connecting those postures requires a path along the prescribed Cartesian motion with continuous joint coordinates.
+
+[Sampled continuation](embodiment.md#sampled-branch-continuation) identifies two posture sequences with the same peak static displacement. Prioritize the sequence with 1.0017 rad of minimum sampled joint clearance before testing dynamic feasibility.
