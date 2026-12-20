@@ -26,6 +26,18 @@ def screen(a, b, point, pitch, side, threshold):
     return dict(width_um=width*1e6, coverage_bound=count/side, flag=count/side >= threshold)
 
 
+def projected_edge(view, r, edges, matrices, fraction):
+    endpoints = edges[view["face"]]
+    matrix = matrices[tuple(r["translation_m"])]
+    rot, trans = matrix[:3,:3], matrix[:3,3]
+    x,z = view["camera_center_xz_m"]
+    local = np.array([x,view["plane_y_m"],z])
+    points = np.vstack((endpoints, (1-fraction)*endpoints[0]+fraction*endpoints[1])).astype(np.float32).astype(float)
+    delta = offsets(points @ rot.T + trans, rot @ local + trans)[r["mode"]]
+    a,b,p = (delta @ rot + local)[:,[0,2]]
+    return a,b,p
+
+
 def study():
     prior = json.loads(checked(ROOT / "workcell-seam-split-edges-v1.json", SPLITS))
     nodes = json.loads(checked(ROOT / "workcell-seam-node-transfer-v1.json", NODE))
@@ -37,14 +49,7 @@ def study():
     for case in prior["cases"]:
         for r in case["results"]:
             view = views[r["view"]]
-            endpoints = edges[view["face"]]
-            matrix = matrices[tuple(r["translation_m"])]
-            rot, trans = matrix[:3,:3], matrix[:3,3]
-            x,z = view["camera_center_xz_m"]
-            local = np.array([x,view["plane_y_m"],z])
-            points = np.vstack((endpoints, endpoints.mean(axis=0))).astype(np.float32).astype(float)
-            delta = offsets(points @ rot.T + trans, rot @ local + trans)[r["mode"]]
-            a,b,p = (delta @ rot + local)[:,[0,2]]
+            a,b,p = projected_edge(view, r, edges, matrices, .5)
             if case["edge"] != 0:
                 p = (a+b)/2
             result = screen(a,b,p,spec["pixel_pitch_m"],spec["subrays_per_side"],spec["minimum_change"])

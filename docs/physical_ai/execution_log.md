@@ -17020,3 +17020,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Static endpoint checks](embodiment.md#static-endpoint-feasibility) found gravity violations at both ends of the current riser branch. Next enumerate alternative endpoint solutions with bounded deterministic multistart IK under the same physical geometry and payload. Preserve failures, verify full-pose residuals and joint limits, deduplicate equivalent solutions and screen gravity. Check path continuity separately before claiming a feasible motion.
 
 [Quarter-point validation](pai-2-compression.md#quarter-point-validation) recorded four extra flags and no observed alarms. Next limit the projected triangle bound to the camera footprint and compare against both midpoint and quarter-point controls without altering the alarm threshold. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Alternative endpoint postures and camera footprint — 2026-12-21 KST
+
+[Endpoint search](embodiment.md#alternative-endpoint-postures) identified four static passes at each end with unchanged hardware parameters. Next follow the prescribed Cartesian reference from each passing start posture using deterministic IK continuation. Match the finish to the archived candidates, check joint travel and limits without wrapping across stops, and evaluate static gravity along the sampled path. Preserve unsuccessful branches. Collision and dynamic checks remain separate.
+
+[Footprint refinement](pai-2-compression.md#camera-footprint-refinement) retained both midpoint alarms and removed four extra warnings on the same controls. Next freeze both stages and validate on previously unused camera poses with actual paired mesh measurements. Keep depth failures and missed positives separate. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

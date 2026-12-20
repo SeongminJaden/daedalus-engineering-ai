@@ -166,3 +166,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Gravity at the peak pose](embodiment.md#gravity-at-the-displacement-peak) exceeds the displacement budget with zero acceleration and velocity. Check the static load at both required endpoints before searching alternative intermediate paths.
 
 [Static endpoint feasibility](embodiment.md#static-endpoint-feasibility) rules out retiming alone for the evaluated branch. Screen alternative joint postures against the original full-pose targets before searching for connecting motions.
+
+[Posture selection](embodiment.md#alternative-endpoint-postures) brought both endpoints within the static displacement limit without changing the support. Connecting those postures requires a path along the prescribed Cartesian motion with continuous joint coordinates.

@@ -2988,3 +2988,16 @@ The [endpoint study](embodiment-riser-endpoint-gravity-v1.json) sets joint veloc
 The command offset is an intentional geometric correction. All four gravity calculations exceed the 1 µm displacement budget. Retiming the intermediate motion cannot change those stationary values on this inverse kinematics branch. Other branches remain untested.
 
 Run `python -m projects.manipulator.embodiment_riser_endpoint_gravity` to reproduce the static calculations.
+
+### Alternative endpoint postures
+
+The [multistart search](embodiment-riser-endpoint-branches-v1.json) fixes each task position and orientation. We initialized the bounded inverse kinematics solver at the archived solution, the joint-range midpoint and 32 deterministic Halton points. We checked final poses by forward kinematics and merged joint vectors within 10⁻⁵ rad after angle wrapping.
+
+| Endpoint | Solved attempts | Distinct postures | Static passes | Original displacement (µm) | Passing displacement (µm) |
+|---|---:|---:|---:|---:|---:|
+| Start | 16/34 | 7 | 4 | 1.201136 | 0.873810 |
+| Finish | 18/34 | 7 | 4 | 1.257851 | 0.765604 |
+
+The passing configurations share the same displacement within each endpoint at the displayed precision. The forearm wall, payload and effective support remain 5.94 mm, 0.55 kg and 1,827,000 N·m/rad. All 34 unresolved attempts remain in the archive. The search is incomplete and does not establish continuity, collision clearance or dynamic feasibility between endpoints.
+
+Run `python -m projects.manipulator.embodiment_riser_endpoint_branches` to repeat the exploratory search.

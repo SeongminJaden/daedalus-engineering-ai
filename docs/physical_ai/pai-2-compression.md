@@ -13742,3 +13742,11 @@ The [split-location study](workcell-seam-quarter-splits-v1.json) moves the subdi
 The four warnings had nearly identical projected deviations of 1.623 µm. Maximum coverage change reached 15.63% for the first split and 1.95% for the second. The infinite strip bound omits the position of the displaced vertex relative to the camera footprint. Use the warning to request a closer measurement.
 
 Run `python -m scripts.seam_quarter_splits /path/to/new-dir` with the exported controls.
+
+### Camera footprint refinement
+
+The [footprint comparison](workcell-seam-footprint-screen-v1.json) retains the 25% threshold. For each strip warning we count the subrays inside the triangle formed by the decoded endpoints and split vertex. This second stage uses the original camera grid without tracing the whole mesh.
+
+Of 144 seam-edge comparisons, 24 lacked valid depth. The strip screen flagged six of the remaining 120. The triangle test retained both observed midpoint alarms and removed the four extra quarter-point warnings. Occupancy still overestimated the measured peak in four of the six flagged cases. This geometric check ignores visibility and uses the same poses that informed its design. Independent validation requires new views.
+
+Run `python -m scripts.seam_footprint_screen` to replay both stages.

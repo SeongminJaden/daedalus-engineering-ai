@@ -1,0 +1,2055 @@
+{
+  "cases": [
+    {
+      "depth_valid": 40,
+      "extra": 0,
+      "fraction": 0.5,
+      "missed": 0,
+      "refined_flags": 2,
+      "results": [
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.00390625,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.00390625,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.05859375,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0546875,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.05859375,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0546875,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": true,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.4375,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": true,
+          "measured_peak": 0.3046875,
+          "mode": "both_first",
+          "observed": "zero_alarm",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.44140625,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": true,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.4296875,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": true,
+          "measured_peak": 0.30078125,
+          "mode": "both_first",
+          "observed": "zero_alarm",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.43359375,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "positive_missed",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "positive_missed",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        }
+      ],
+      "strip_flags": 2
+    },
+    {
+      "depth_valid": 40,
+      "extra": 0,
+      "fraction": 0.25,
+      "missed": 0,
+      "refined_flags": 0,
+      "results": [
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.15234375,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.15234375,
+          "mode": "both_first",
+          "observed": "positive_missed",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.15234375,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.15234375,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.15625,
+          "mode": "both_first",
+          "observed": "positive_missed",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.15625,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "positive_missed",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "positive_missed",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        }
+      ],
+      "strip_flags": 2
+    },
+    {
+      "depth_valid": 40,
+      "extra": 0,
+      "fraction": 0.75,
+      "missed": 0,
+      "refined_flags": 0,
+      "results": [
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.00390625,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.01171875,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.00390625,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.00390625,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.00390625,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            0.25,
+            0.25,
+            -0.25
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0234375,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.00390625,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.01953125,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.01953125,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.00390625,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0234375,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.00390625,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "camera_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            8.0,
+            8.0,
+            -8.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.15234375,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.015625,
+          "mode": "both_first",
+          "observed": "positive_missed",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.15234375,
+          "view": "edge-0-view-2"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.15625,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.01953125,
+          "mode": "both_first",
+          "observed": "positive_missed",
+          "strip_flag": true,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": 0.15625,
+          "view": "edge-0-view-38"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0078125,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "positive_missed",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-33"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.00390625,
+          "mode": "relative_first",
+          "observed": "accepted",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "vertices_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "camera_first",
+          "observed": "invalid_depth",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        },
+        {
+          "flag": false,
+          "measured_peak": 0.0,
+          "mode": "both_first",
+          "observed": "positive_missed",
+          "strip_flag": false,
+          "translation_m": [
+            64.0,
+            64.0,
+            -64.0
+          ],
+          "triangle_peak": null,
+          "view": "edge-384-view-3"
+        }
+      ],
+      "strip_flags": 2
+    }
+  ],
+  "manifest_sha256": "1d2bf1ed248679a633ff96ad1c2893ea82a155c822f6d16a927a53393eb10e27",
+  "node_sha256": "5efa9b2647b408a3667e0ac394c1acf7dc669bd3020e259a9b3b9ac95d2ee61b",
+  "quarters_sha256": "2c798e4ec7fc7f26f6ba644216b323d56924610b0485c50b90895929d9273109",
+  "schema": "daedalus.seam_footprint_screen.v1",
+  "splits_sha256": "1a12d6ce196fccd1f9860a88d0659b8e97f80eb3849a23d119d0433db316aade"
+}
