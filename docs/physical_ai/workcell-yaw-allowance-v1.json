@@ -1,0 +1,614 @@
+{
+  "schema": "daedalus.workcell_yaw_allowance.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "matches_web_400": true,
+  "results": [
+    {
+      "scene": "source",
+      "original": "min_z",
+      "tray": "2",
+      "initial_minimum_um": 1.3107448439941354,
+      "cases": [
+        {
+          "allowance_um": 0.0,
+          "status": "bracketed",
+          "clear_urad": 18.73058336786926,
+          "contact_urad": 18.730583600699905,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.03840195854126982,
+              "status": "finite",
+              "sufficient_mm": 533.8862012028351,
+              "endpoint_radius_at_550mm_um": 5.15091042586286,
+              "rounded_mm": 534,
+              "verified_minimum_um": 0.00027933404356161873
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.1015557241169569,
+              "status": "finite",
+              "sufficient_mm": 597.7077894170334,
+              "endpoint_radius_at_550mm_um": 4.6009104259494045,
+              "rounded_mm": 598,
+              "verified_minimum_um": 0.000572106894732638
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.31149223519238234,
+              "status": "finite",
+              "sufficient_mm": 728.3011750043387,
+              "endpoint_radius_at_550mm_um": 3.7759104260454026,
+              "rounded_mm": 729,
+              "verified_minimum_um": 0.0009210845418290425
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6613863858816513,
+              "status": "finite",
+              "sufficient_mm": 1145.3988329038293,
+              "endpoint_radius_at_550mm_um": 2.4009104261335463,
+              "rounded_mm": 1146,
+              "verified_minimum_um": 0.0003205005587343379
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.361174558092051,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 0.5,
+          "status": "bracketed",
+          "clear_urad": 11.585567146539692,
+          "contact_urad": 11.585567379370335,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.03840195854126982,
+              "status": "finite",
+              "sufficient_mm": 863.1428978606758,
+              "endpoint_radius_at_550mm_um": 3.1860309652271406,
+              "rounded_mm": 864,
+              "verified_minimum_um": 0.500804284004861
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.1015557241169569,
+              "status": "finite",
+              "sufficient_mm": 1043.2350895129928,
+              "endpoint_radius_at_550mm_um": 2.636030965258047,
+              "rounded_mm": 1044,
+              "verified_minimum_um": 0.5004914794271644
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.31149223519238234,
+              "status": "finite",
+              "sufficient_mm": 1518.4721038531459,
+              "endpoint_radius_at_550mm_um": 1.8110309652853245,
+              "rounded_mm": 1519,
+              "verified_minimum_um": 0.5001601707496288
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6613863858816513,
+              "status": "finite",
+              "sufficient_mm": 6306.891525740791,
+              "endpoint_radius_at_550mm_um": 0.4360309652982326,
+              "rounded_mm": 6307,
+              "verified_minimum_um": 0.5000019203162389
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.361174558092051,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 1.0,
+          "status": "bracketed",
+          "clear_urad": 4.44055232219398,
+          "contact_urad": 4.440552555024624,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.03840195854126982,
+              "status": "finite",
+              "sufficient_mm": 2251.9721139311073,
+              "endpoint_radius_at_550mm_um": 1.2211518885993313,
+              "rounded_mm": 2252,
+              "verified_minimum_um": 1.00000385590135
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.1015557241169569,
+              "status": "finite",
+              "sufficient_mm": 4097.433154401804,
+              "endpoint_radius_at_550mm_um": 0.6711518886026782,
+              "rounded_mm": 4098,
+              "verified_minimum_um": 1.0000236317063185
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.31149223519238234,
+              "status": "direction_exhausts_allowance"
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6613863858816513,
+              "status": "direction_exhausts_allowance"
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.361174558092051,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 1.5,
+          "status": "insufficient_initial_clearance"
+        }
+      ]
+    },
+    {
+      "scene": "source",
+      "original": "max_z",
+      "tray": "2",
+      "initial_minimum_um": 1.3107444356664977,
+      "cases": [
+        {
+          "allowance_um": 0.0,
+          "status": "bracketed",
+          "clear_urad": 18.730533309280872,
+          "contact_urad": 18.73053354211152,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.038398561220006844,
+              "status": "finite",
+              "sufficient_mm": 533.8876280489983,
+              "endpoint_radius_at_550mm_um": 5.150896659751057,
+              "rounded_mm": 534,
+              "verified_minimum_um": 0.0002758296456089049
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.10155951954145515,
+              "status": "finite",
+              "sufficient_mm": 597.7095777884888,
+              "endpoint_radius_at_550mm_um": 4.600896659837599,
+              "rounded_mm": 598,
+              "verified_minimum_um": 0.0005686033229870269
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.3114966535302912,
+              "status": "finite",
+              "sufficient_mm": 728.303830234687,
+              "endpoint_radius_at_550mm_um": 3.775896659933597,
+              "rounded_mm": 729,
+              "verified_minimum_um": 0.0009175819548232766
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6613919110980642,
+              "status": "finite",
+              "sufficient_mm": 1145.4054003203532,
+              "endpoint_radius_at_550mm_um": 2.4008966600217403,
+              "rounded_mm": 1146,
+              "verified_minimum_um": 0.0003169962769571377
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.3611825546510463,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 0.5,
+          "status": "bracketed",
+          "clear_urad": 11.585535947233438,
+          "contact_urad": 11.58553618006408,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.038398561220006844,
+              "status": "finite",
+              "sufficient_mm": 863.1452222641155,
+              "endpoint_radius_at_550mm_um": 3.186022385417922,
+              "rounded_mm": 864,
+              "verified_minimum_um": 0.5008021042931303
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.10155951954145515,
+              "status": "finite",
+              "sufficient_mm": 1043.2384850676315,
+              "endpoint_radius_at_550mm_um": 2.636022385448828,
+              "rounded_mm": 1044,
+              "verified_minimum_um": 0.5004892989424361
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.3114966535302912,
+              "status": "finite",
+              "sufficient_mm": 1518.4792976907595,
+              "endpoint_radius_at_550mm_um": 1.8110223854761052,
+              "rounded_mm": 1519,
+              "verified_minimum_um": 0.5001579894461008
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6613919110980642,
+              "status": "finite",
+              "sufficient_mm": 6307.015629291112,
+              "endpoint_radius_at_550mm_um": 0.4360223854890131,
+              "rounded_mm": 6308,
+              "verified_minimum_um": 0.5000173281172056
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.3611825546510463,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 1.0,
+          "status": "bracketed",
+          "clear_urad": 4.44053765386343,
+          "contact_urad": 4.440537886694074,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.038398561220006844,
+              "status": "finite",
+              "sufficient_mm": 2251.9795528211544,
+              "endpoint_radius_at_550mm_um": 1.22114785480843,
+              "rounded_mm": 2252,
+              "verified_minimum_um": 1.0000028223626
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.10155951954145515,
+              "status": "finite",
+              "sufficient_mm": 4097.457781149038,
+              "endpoint_radius_at_550mm_um": 0.671147854811777,
+              "rounded_mm": 4098,
+              "verified_minimum_um": 1.0000225982095121
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.3114966535302912,
+              "status": "direction_exhausts_allowance"
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6613919110980642,
+              "status": "direction_exhausts_allowance"
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.3611825546510463,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 1.5,
+          "status": "insufficient_initial_clearance"
+        }
+      ]
+    },
+    {
+      "scene": "visual",
+      "original": "min_z",
+      "tray": "2",
+      "initial_minimum_um": 1.3107078862073354,
+      "cases": [
+        {
+          "allowance_um": 0.0,
+          "status": "bracketed",
+          "clear_urad": 18.730055307969455,
+          "contact_urad": 18.7300555408001,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.03836500062485415,
+              "status": "finite",
+              "sufficient_mm": 533.9012531548581,
+              "endpoint_radius_at_550mm_um": 5.150765209390439,
+              "rounded_mm": 534,
+              "verified_minimum_um": 0.0002423761232615007
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.10159268204763627,
+              "status": "finite",
+              "sufficient_mm": 597.7266551953917,
+              "endpoint_radius_at_550mm_um": 4.600765209476978,
+              "rounded_mm": 598,
+              "verified_minimum_um": 0.0005351489744613858
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.31152919314445926,
+              "status": "finite",
+              "sufficient_mm": 728.3291855721661,
+              "endpoint_radius_at_550mm_um": 3.7757652095729695,
+              "rounded_mm": 729,
+              "verified_minimum_um": 0.0008841266215933175
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6614233438693966,
+              "status": "finite",
+              "sufficient_mm": 1145.468115304867,
+              "endpoint_radius_at_550mm_um": 2.400765209661105,
+              "rounded_mm": 1146,
+              "verified_minimum_um": 0.0002835426384377726
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.3612115161511555,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 0.5,
+          "status": "bracketed",
+          "clear_urad": 11.585039086639881,
+          "contact_urad": 11.585039319470527,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.03836500062485415,
+              "status": "finite",
+              "sufficient_mm": 863.182240943486,
+              "endpoint_radius_at_550mm_um": 3.1858857487547025,
+              "rounded_mm": 864,
+              "verified_minimum_um": 0.5007673261355623
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.10159268204763627,
+              "status": "finite",
+              "sufficient_mm": 1043.2925635213771,
+              "endpoint_radius_at_550mm_um": 2.6358857487856064,
+              "rounded_mm": 1044,
+              "verified_minimum_um": 0.5004545215578342
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.31152919314445926,
+              "status": "finite",
+              "sufficient_mm": 1518.5938714260426,
+              "endpoint_radius_at_550mm_um": 1.8108857488128802,
+              "rounded_mm": 1519,
+              "verified_minimum_um": 0.5001232128802648
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6614233438693966,
+              "status": "finite",
+              "sufficient_mm": 6308.992683078336,
+              "endpoint_radius_at_550mm_um": 0.4358857488257851,
+              "rounded_mm": 6309,
+              "verified_minimum_um": 0.5000001357751738
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.3612115161511555,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 1.0,
+          "status": "bracketed",
+          "clear_urad": 4.440024262294173,
+          "contact_urad": 4.440024495124818,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.03836500062485415,
+              "status": "finite",
+              "sufficient_mm": 2252.2399449380096,
+              "endpoint_radius_at_550mm_um": 1.221006672126886,
+              "rounded_mm": 2253,
+              "verified_minimum_um": 1.0001048212836012
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.10159268204763627,
+              "status": "finite",
+              "sufficient_mm": 4098.319903838851,
+              "endpoint_radius_at_550mm_um": 0.6710066721302319,
+              "rounded_mm": 4099,
+              "verified_minimum_um": 1.0000283336736628
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.31152919314445926,
+              "status": "direction_exhausts_allowance"
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6614233438693966,
+              "status": "direction_exhausts_allowance"
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.3612115161511555,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 1.5,
+          "status": "insufficient_initial_clearance"
+        }
+      ]
+    },
+    {
+      "scene": "visual",
+      "original": "max_z",
+      "tray": "2",
+      "initial_minimum_um": 1.310707471962854,
+      "cases": [
+        {
+          "allowance_um": 0.0,
+          "status": "bracketed",
+          "clear_urad": 18.73000501655042,
+          "contact_urad": 18.73000524938107,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.03836159761845348,
+              "status": "finite",
+              "sufficient_mm": 533.902686718363,
+              "endpoint_radius_at_550mm_um": 5.150751379250208,
+              "rounded_mm": 534,
+              "verified_minimum_um": 0.00023886604711309545
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.10159648313178371,
+              "status": "finite",
+              "sufficient_mm": 597.7284519983008,
+              "endpoint_radius_at_550mm_um": 4.600751379336746,
+              "rounded_mm": 598,
+              "verified_minimum_um": 0.0005316397244676807
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.3115336171037826,
+              "status": "finite",
+              "sufficient_mm": 728.3318533576636,
+              "endpoint_radius_at_550mm_um": 3.775751379432737,
+              "rounded_mm": 729,
+              "verified_minimum_um": 0.0008806183562759529
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6614288746434998,
+              "status": "finite",
+              "sufficient_mm": 1145.474714065906,
+              "endpoint_radius_at_550mm_um": 2.4007513795208717,
+              "rounded_mm": 1146,
+              "verified_minimum_um": 0.0002800326784577756
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.3612195181403886,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 0.5,
+          "status": "bracketed",
+          "clear_urad": 11.585007887333632,
+          "contact_urad": 11.585008120164275,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.03836159761845348,
+              "status": "finite",
+              "sufficient_mm": 863.1845655588289,
+              "endpoint_radius_at_550mm_um": 3.1858771689454852,
+              "rounded_mm": 864,
+              "verified_minimum_um": 0.5007651406544831
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.10159648313178371,
+              "status": "finite",
+              "sufficient_mm": 1043.2959594501626,
+              "endpoint_radius_at_550mm_um": 2.6358771689763887,
+              "rounded_mm": 1044,
+              "verified_minimum_um": 0.500452335303815
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.3115336171037826,
+              "status": "finite",
+              "sufficient_mm": 1518.6010664174648,
+              "endpoint_radius_at_550mm_um": 1.8108771690036616,
+              "rounded_mm": 1519,
+              "verified_minimum_um": 0.5001210258075055
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6614288746434998,
+              "status": "finite",
+              "sufficient_mm": 6309.116869334075,
+              "endpoint_radius_at_550mm_um": 0.4358771690165666,
+              "rounded_mm": 6310,
+              "verified_minimum_um": 0.5000155267445137
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.3612195181403886,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 1.0,
+          "status": "bracketed",
+          "clear_urad": 4.44000936113298,
+          "contact_urad": 4.440009593963624,
+          "trials": [
+            {
+              "direction_urad": 0,
+              "minimum_at_550mm_um": 0.03836159761845348,
+              "status": "finite",
+              "sufficient_mm": 2252.2475037037098,
+              "endpoint_radius_at_550mm_um": 1.2210025743075577,
+              "rounded_mm": 2253,
+              "verified_minimum_um": 1.000103782177093
+            },
+            {
+              "direction_urad": 2,
+              "minimum_at_550mm_um": -0.10159648313178371,
+              "status": "finite",
+              "sufficient_mm": 4098.344932318858,
+              "endpoint_radius_at_550mm_um": 0.6710025743109037,
+              "rounded_mm": 4099,
+              "verified_minimum_um": 1.0000272944049462
+            },
+            {
+              "direction_urad": 5,
+              "minimum_at_550mm_um": -0.3115336171037826,
+              "status": "direction_exhausts_allowance"
+            },
+            {
+              "direction_urad": 10,
+              "minimum_at_550mm_um": -0.6614288746434998,
+              "status": "direction_exhausts_allowance"
+            },
+            {
+              "direction_urad": 20,
+              "minimum_at_550mm_um": -1.3612195181403886,
+              "status": "direction_exhausts_allowance"
+            }
+          ]
+        },
+        {
+          "allowance_um": 1.5,
+          "status": "insufficient_initial_clearance"
+        }
+      ]
+    }
+  ],
+  "scope": "Strict clearance allowances at the original single-edge contact translation. Both restored-edge and bar endpoint radii are 5 um. Independent bounded error in the assigned bar direction adds to the angular measurement bound. Exact datum."
+}

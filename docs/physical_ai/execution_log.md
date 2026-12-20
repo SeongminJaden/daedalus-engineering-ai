@@ -16336,3 +16336,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Hold interval velocity](embodiment.md#hold-interval-velocity) changes no diagnostic classifications across 95 matched intervals. Next replicate the heavy-section estimator comparison on the other development row with the same gains, payload and zero velocity-grid phase. Keep reserved tasks separate.
 
 [Reference sizing](pai-2-compression.md#orientation-reference-length) gives only 0.038 µm remaining at 550 mm in the limiting replay. Next test an explicit minimum clearance allowance and assess how reference direction uncertainty affects feasibility. No new organizer email. Live reports and APP access remain unverified. No uploads or spending.
+
+### Estimator replication and calibration tolerance — 2026-12-20 KST
+
+[Row 01](embodiment.md#estimator-replication-on-row-01) misses the terminal position limit by 39 µm with the matched estimator. Next replace only the hold mass with the true simulated payload and compare against the same pre-hold trajectory to isolate residual bias.
+
+[Calibration tolerance](pai-2-compression.md#reference-direction-and-clearance) requires a 1044 mm reference for 0.5 µm clearance at 2 µrad under the stated error bounds. The local identity control agrees. Next bound how much the two translations must shrink for a 550 mm bar. No new organizer email. Live access and APP eligibility remain unverified. No uploads or spending.

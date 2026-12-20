@@ -361,3 +361,5 @@ Use `python -m scripts.workcell_edge_recovery docs/physical_ai/complex-workcell-
 Run `python -m scripts.workcell_shared_yaw docs/physical_ai/complex-workcell-001.glb --candidate` to check the common-bias identity control. Preserve the sign of the calibration error separately from endpoint uncertainty.
 
 Run `python -m scripts.workcell_yaw_baseline docs/physical_ai/complex-workcell-001.glb --candidate` as a source control. Check endpoint uncertainty on the reference separately from uncertainty on the restored tray edge. The reference bar is synthetic.
+
+For a local identity control, run `python -m scripts.workcell_yaw_allowance docs/physical_ai/complex-workcell-001.glb --candidate`. Compare the two tray 2 translations at 2 µrad with a 0.5 µm clearance requirement. Keep these [reference calculations](pai-2-compression.md#reference-direction-and-clearance) separate from future APP measurements.

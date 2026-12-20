@@ -12451,3 +12451,15 @@ With an undisturbed restored edge, first contact occurs at approximately +39.56 
 Run `python -m scripts.workcell_yaw_baseline WEB_400.glb` for the [reference length calculation](workcell-yaw-baseline-v1.json). Assume a calibration bar of known direction experiences the same yaw as both tray edges. With endpoint error radius e and baseline L, subtracting its observed yaw leaves an angular error bounded by asin(2e/L). Choose L above 2e/sin(α), where α is the last verified clear angle.
 
 At 5 µm reference endpoint error, the two archived contact cases require about 253 mm of separation with an undisturbed restored edge and 534 mm when that edge also has 5 µm endpoint uncertainty. In the latter case a 500 mm reference admits contact. A 550 mm reference clears both cases, with only 0.038 µm remaining in the limiting replay. The calculation assumes an exact reference direction and a fixed tray center.
+
+### Reference direction and clearance
+
+Run `python -m scripts.workcell_yaw_allowance WEB_400.glb` to reproduce the [allowance sweep](workcell-yaw-allowance-v1.json). Add the uncertainty in the assigned reference direction to the bar measurement angle. The table gives sufficient whole-millimetre lengths for both tray 2 translations in the source and archived WEB 400 geometry. Each restored edge and bar endpoint has a 5 µm error radius. The tray center remains fixed.
+
+| Direction bound | Clearance > 0 | Clearance > 0.5 µm | Clearance > 1 µm |
+|---|---:|---:|---:|
+| 0 µrad | 534 mm | 864 mm | 2253 mm |
+| 2 µrad | 598 mm | 1044 mm | 4099 mm |
+| 5 µrad | 729 mm | 1519 mm | Infeasible |
+
+At 2 µrad, a 550 mm bar can retain over 0.5 µm if its endpoint error radius falls to 2.63 µm. Even perfect calibration leaves only 1.31 µm under the restored-edge uncertainty. These are geometric bounds on archived cases. No sensor precision was measured.

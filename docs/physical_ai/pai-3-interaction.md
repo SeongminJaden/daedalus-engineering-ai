@@ -329,3 +329,5 @@ For the [tracked section comparison](embodiment.md#tracked-section-displacement)
 [Base-frame residuals](embodiment.md#hold-residuals-in-the-base-frame) separate the 500 µm task tolerance from the illustrative 1 µm elastic allowance. Passing one condition does not imply passing the other.
 
 Use [hold interval velocity](embodiment.md#hold-interval-velocity) for sensitivity analysis. The rigid instantaneous speed remains the quantity used in the original dwell evaluation.
+
+[Row 01](embodiment.md#estimator-replication-on-row-01) reproduces the reduction in payload bias but fails dwell with either geometry. Keep the 0.25 s criterion fixed for follow-up tests.

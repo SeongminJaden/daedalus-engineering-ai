@@ -1645,3 +1645,14 @@ The 384 structural samples start at 2 s and stop before 4 s. The 4 s terminal sc
 Run `python -m projects.manipulator.embodiment_fixture_section_rate` for the [95 matched intervals](embodiment-fixture-section-rate-v1.json). Compute the norm of the base-frame displacement difference divided by elapsed time. The first 20.83 ms interval gives 0.4853 mm/s for the rigid trajectory. Instantaneous rigid speeds at its endpoints are 0.5078 and 0.4648 mm/s.
 
 Including the modeled deformation changes the interval velocity magnitude by at most 2.875 nm/s at the specified support and 2.291 nm/s at the sized support. No interval changes classification at 1 mm/s. The last interval ends at 3.9792 s. These averages cannot establish instantaneous flexible speed or a revised dwell score.
+
+### Estimator replication on row 01
+
+Run `python -m projects.manipulator.embodiment_fixture_section_replication` for the [paired replay](embodiment-fixture-section-replication-v1.json). Both runs use the same heavy forearm in the rigid plant, predictor and torque model. Only the estimator geometry changes. The first 98 plant samples match exactly by digest. Neither run clips torque.
+
+| Estimator | Hold payload error | Transfer position RMS | Position error at 4 s | Longest observed dwell |
+|---|---:|---:|---:|---:|
+| Reference | +101.209 g | 22.298 mm | 35.099 mm | 0 s |
+| Heavy | −1.359 g | 8.282 mm | 0.539 mm | 0.0625 s |
+
+With matched geometry the tool first enters tolerance at 2.104 s. It never maintains the required 0.25 s dwell and ends 39 µm beyond the 0.5 mm position limit. The improvement in payload estimation replicates across both development stations. Dwell recovery occurs only on row 02. A replay with the exact simulated payload during hold can isolate the contribution of the residual mass error.
