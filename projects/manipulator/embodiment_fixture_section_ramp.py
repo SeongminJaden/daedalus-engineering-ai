@@ -8,7 +8,7 @@ STRUCTURE_SHA = "8f6856eea8cf01cd218e1f9851d43caf4acc6cb69d0f4af7672d1ad845a74e8
 TASK = "panel_rows-01"
 
 
-def run_case(updates):
+def run_case(updates, *, phases=()):
     control = ref.frozen("embodiment-fixture-section-early-structure-v1.json", STRUCTURE_SHA)
     spec = ref.load_spec((ref.ROOT / "embodiment-task-family-v1.json").read_bytes())
     states = []
@@ -29,12 +29,17 @@ def run_case(updates):
                 early_ramp_updates=updates, plant_sample=capture)
     mesh = ref.frozen("embodiment-fixture-beam-convergence-v1.json", BEAM_SHA)
     arm, task, _ = ref.inputs("candidate", TASK)
-    structural = assess(arm,list(dims),dict(states=states, physical_payload_kg=spec["evaluator_only"]["physical_payload_kg"]),
-                        spec["controller"]["known_payload_center_tool_m"],
-                        mesh["shear_area_factor"]*mesh["assumed_isotropic_shear_modulus_pa"],
-                        control["specified_support_nm_rad"], control["budget_m"]) if states else None
-    return dict(updates_to_adopt=updates, prefix_sha256=prefix.hexdigest(), prefix_count=min(len(states),98),
-                task_sha256=task["task_sha256"], run=run, structure=structural, sample_count=len(states))
+    def screen(samples):
+        return assess(arm,list(dims),dict(states=samples, physical_payload_kg=spec["evaluator_only"]["physical_payload_kg"]),
+                      spec["controller"]["known_payload_center_tool_m"],
+                      mesh["shear_area_factor"]*mesh["assumed_isotropic_shear_modulus_pa"],
+                      control["specified_support_nm_rad"], control["budget_m"]) if samples else None
+
+    result = dict(updates_to_adopt=updates, prefix_sha256=prefix.hexdigest(), prefix_count=min(len(states),98),
+                  task_sha256=task["task_sha256"], run=run, structure=screen(states), sample_count=len(states))
+    if phases:
+        result["phases"] = {name: screen(states[start:stop]) for name,start,stop in phases}
+    return result
 
 
 def study():

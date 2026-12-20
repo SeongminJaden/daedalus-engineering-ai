@@ -978,3 +978,5 @@ The [fixed-weight comparison](embodiment-fixture-section-weighted-v1.json) recor
 The [early-only structural archive](embodiment-fixture-section-early-structure-v1.json) stores the full trajectory digest and sampled peaks per task and velocity origin. Report rigid dwell and the specified-support verdict separately. Structural sampling ends one substep before the 4 s rigid score.
 
 The [adoption schedule pair](embodiment-fixture-section-ramp-v1.json) shares the fitted mass and pre-update digest. The intervention begins at controller update 49, so post-update transfer trajectories may differ. Preserve the four weights and distinguish the 96 Hz controller index from the 192 Hz structural sample index.
+
+The [phase breakdown](embodiment-fixture-section-ramp-phases-v1.json) partitions each rigid replay into contiguous half-open plant tick ranges. Keep the pre-fit digest with the lower bound. A design that changes the earlier motion requires a new bound.

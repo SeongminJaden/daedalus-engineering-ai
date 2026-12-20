@@ -16378,3 +16378,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Gradual adoption](embodiment.md#gradual-adoption-of-the-payload-estimate) shifts peak displacement to the last ramp update. Next separate the stiffness requirement before the first fit, during the ramp, during the remaining transfer and during hold. Determine whether changing adoption alone could meet the budget given the fixed pre-update history.
 
 [Frozen jacket lookup](pai-2-compression.md#when-a-jacket-landmark-disappears) mislabels six of twelve width-three views when C becomes A. The conservative rule abstains on all twelve. Next test two independently distinguishable strands under a single lost code and quantify the coverage cost of requiring unambiguous decisions. Offline fixture only. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Fixed pre-fit bound and redundant jacket colors — 2026-12-20 KST
+
+[Phase screening](embodiment.md#displacement-before-the-first-estimate) rules out adoption timing alone at the specified support. Next evaluate a nominal 2 MN·m/rad support across the four early-only trajectories and the station 01 ramp. Calculate allowable stiffness loss and test 5% and 10% shortfalls as illustrative manufacturing sensitivities.
+
+[Two distinct landmarks](pai-2-compression.md#two-landmarks-with-one-lost-code) resolve every width-five crop with one allowed loss. Test whether misreading one landmark as the other breaks this guarantee, retaining the original classifier before broadening its error model. GLB verified locally only. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

@@ -12539,3 +12539,17 @@ Run `python -m scripts.workcell_jacket_dropout` for the [frozen lookup replay](w
 | B | 8 / 0 / 4 | 0 / 0 / 12 |
 
 For example, misreading the first three strands as `A B A` makes them indistinguishable from strands 5 through 7, which have the opposite alternating classes. The conservative rule avoids every wrong decision in these trials but can leave the entire bundle unresolved. These are controlled code substitutions after first-hit sampling. They do not measure the frequency of errors in an optimizer or camera.
+
+### Two landmarks with one lost code
+
+Run `python -m scripts.workcell_jacket_pair --fixture pair.glb` with a new output path for the [28 placements](workcell-jacket-pair-v1.json) and [local fixture](jacket-pair.glb). Two different colors, C and D, replace two codes in the synthetic harness. A crop may contain one unknown slot or one landmark misread as A or B. The lookup includes all allowed readings from both directions. It assigns the alternating classes only when every compatible crop agrees.
+
+The smallest width that resolves every view is five strands. Nine placements reach that width. Among them, indices 1 and 2 and their reflection at 5 and 6 give the best worst-case coverage at width three. We used the first pair, yielding `A C D A A A B A`.
+
+| Width | Clean views accepted | Minimum accepted across error conditions |
+|---|---:|---:|
+| 3 | 10/12 | 8/12 |
+| 4 | 10/10 | 8/10 |
+| 5 | 8/8 | 8/8 |
+
+Each error condition fixes the erased slot or a single landmark substitution across all views. With only the original landmark at index 2, the minimum count is zero at every width under the same rule. The two-landmark result assumes the remaining codes are exact, the order is intact and the layout is known. It describes a synthetic control derived from the WEB 400 code pattern.

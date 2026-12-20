@@ -1722,3 +1722,16 @@ Run `python -m projects.manipulator.embodiment_fixture_section_ramp` for the [pa
 | Transfer position RMS | 8.176 mm | 8.375 mm |
 
 The ramp lowers the required support stiffness by 3.05% while increasing transfer error. Both rigid simulations confirm dwell at 2.25 s through 4 s and finish with 196.71 µm position error. Neither encounters sampled joint travel violations or torque clipping. The reference support exceeds the displacement budget under both schedules. These equivalent-static estimates cover one development condition and exclude compliance feedback.
+
+### Displacement before the first estimate
+
+Run `python -m projects.manipulator.embodiment_fixture_section_ramp_phases` for the [phase comparison](embodiment-fixture-section-ramp-phases-v1.json). Both 768-sample runs reproduce the frozen station 01 half-bin rigid and structural results. The same 192 Hz sample windows apply to both schedules.
+
+| Plant ticks, inclusive | Immediate minimum stiffness | Ramp minimum stiffness |
+|---|---:|---:|
+| 0–97, before estimation | 1,683,417 | 1,683,417 |
+| 98–105, adoption | 1,833,355 | 1,777,410 |
+| 106–383, remaining transfer | 1,714,325 | 1,747,948 |
+| 384–767, hold | 1,502,185 | 1,502,154 |
+
+Stiffnesses are in N·m/rad, rounded up. The ramp lowers the adoption peak but raises the requirement during the remaining transfer. At 0.1875 s, both trajectories already reach 1.357 µm at the reference support. A change starting at tick 98 cannot meet the 1 µm allowance while those earlier samples and the support remain fixed. This bound uses the equivalent-static model and does not establish hardware performance.
