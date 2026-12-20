@@ -1,0 +1,1474 @@
+{
+  "schema": "daedalus.separator_probe_transfer.v1",
+  "source_sha256": "2fac15e4f75b58a98aa506b117f87cff8b928eea349f20c99c40cebda1bc2fa7",
+  "plan_sha256": {
+    "web-400": "81a806b82b135c01c61621d2be3f3b03e21f72f39486d9617824b8e798d16f28",
+    "control": "ba78eee1146c48cfb9a1bcc299ec0e301f9f6893f838e225fd4206f4d7af65c8"
+  },
+  "planes_per_plan": 8,
+  "positions_m": {
+    "uniform": [
+      0.01,
+      0.17142857142857143,
+      0.33285714285714285,
+      0.4942857142857143,
+      0.6557142857142857,
+      0.8171428571428572,
+      0.9785714285714285,
+      1.14
+    ],
+    "web-400": [
+      0.053508371114730835,
+      0.1679999679327011,
+      0.4504823684692383,
+      0.5055124759674072,
+      0.5105078816413879,
+      0.906676173210144,
+      0.9179561138153076,
+      1.0520265102386475
+    ],
+    "control": [
+      0.01796874962747097,
+      0.1639648494310677,
+      0.30996094923466444,
+      0.4559570490382612,
+      0.6019531488418579,
+      0.7364648616313934,
+      0.8709765744209289,
+      1.0054882872104645
+    ]
+  },
+  "opening_mm": 6.4,
+  "misses": {
+    "uniform": 73,
+    "web-400": 75,
+    "control": 68
+  },
+  "rows": [
+    {
+      "center_mm": 75,
+      "sha256": "fac818b6639ecf5f637f9f882ab40b30c485d99b4e4d281418e03498a56a7d4f",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.510702810718833,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 85,
+      "sha256": "49559fef81b7fdc8c6a6a288c30957478a04a5098fab2bd73ff5cd5c39d0f1f0",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 95,
+      "sha256": "618f8cbe85d129674a26623d50370ba9cbfd8e3f59fdc2bd6ef59269318802a9",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 105,
+      "sha256": "3ce8a957c0985271bfafff6835e3a2f0fa8126034b39ecb67317a2bfb929c7b2",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 115,
+      "sha256": "589002b0861cd136fdc63ccb618577d82c02a8dd1484e8ea98d4ddca14c1b765",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 125,
+      "sha256": "2753b553e21beda099d648acef6df67dcb7862a3a6a14e8682c45af8dab93314",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 135,
+      "sha256": "761e832398fe72352af24e31ecf74e0d8255b024533a90b2f201a1847a8b1d8b",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.0592314832435825,
+        "control": 6.147652854252172
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 145,
+      "sha256": "40f9e3796fe241dc645517ccdc4627f9a865d774cc6b871db5b1aeac9031f05e",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.236985774640602,
+        "web-400": 6.419992478524151,
+        "control": 6.662100525572784
+      },
+      "missed_by": [
+        "uniform"
+      ]
+    },
+    {
+      "center_mm": 155,
+      "sha256": "f5e5cd206570e480bbd4e0438a1648914f689f5c5864aca4c6e5588fcfe37d21",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.814285629284933,
+        "web-400": 6.960768410098378,
+        "control": 7.114455086138449
+      },
+      "missed_by": []
+    },
+    {
+      "center_mm": 165,
+      "sha256": "3a8464d2c835f7704a61aa83b7b4621ba7f1a6255baf6678e180907c9bbce390",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.177292368300947,
+        "web-400": 7.200002670288086,
+        "control": 7.200002670288086
+      },
+      "missed_by": []
+    },
+    {
+      "center_mm": 175,
+      "sha256": "414711be2c75ac62cd2167fbefe04c669255f91c19057579404cb29d091ce4af",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.200002670288086,
+        "web-400": 7.140768445230844,
+        "control": 7.052347074222254
+      },
+      "missed_by": []
+    },
+    {
+      "center_mm": 185,
+      "sha256": "41e44638e6da1393fc0db48050298baddaf904181f242203a26d7b01c8ccc42b",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.963000455867424,
+        "web-400": 6.779992548789082,
+        "control": 6.537884501740448
+      },
+      "missed_by": []
+    },
+    {
+      "center_mm": 195,
+      "sha256": "5500652a6c92fb4c311c04c297a5627380492318b0e0a817a3685e5ea6d2ddfd",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.385714299189493,
+        "web-400": 6.239231518376048,
+        "control": 6.0855448423359775
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 205,
+      "sha256": "322f260768c67518ba0211527e6f82c7a8b2b17facd55c366ed7c9da9c639179",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.022706356978658,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 215,
+      "sha256": "380c27f599cebddbe1db3e18e0d855b8068a63080b40450f2df1f5e9a4ee50ec",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 225,
+      "sha256": "60596bf626dbe5d77117ce3ef6a1f3634d6595bdb8522d8791fa394070603464",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 235,
+      "sha256": "efbb8db9835a27780709b8b8405766fe697947247df7becab0650b2ea5a77a88",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 245,
+      "sha256": "f52f265dd0d8f458c2669c40a520036e649f406c93f25b7218b7269f55a055a0",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 255,
+      "sha256": "79bed564dd1d596046635ab3a2f929b9eca511a850fc29777d2486fc5901a768",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 265,
+      "sha256": "b1f625390025a2fc58c60bdb6db4d76679f1323edaae59124bca4834bb0b6f59",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 275,
+      "sha256": "91823067a5aa01b9794fcc38b51f4f14943700fbba3317dd31f47b84cf2f9e60",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 285,
+      "sha256": "6217c155188f376e4e990d825ef27899083dbe68ca39d4978374a31b257dea16",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.3023407570994285
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 295,
+      "sha256": "a5dec6d6dda03113b7aaf45c864cb55460765be2635a609270fe629ddf5c0f97",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.902336012569704
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 305,
+      "sha256": "7456d75a23ce77c0f670a7ab03ee6b5234f43cfa8a9c30b84675fb859213ee42",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.147191872380942,
+        "web-400": 6.000004708766937,
+        "control": 7.200002670288086
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 315,
+      "sha256": "9a7d6b0b7686653e6a4fc62d7db10f49001c73f05db41f8b2e5854f75d6d7e8f",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.728564981199225,
+        "web-400": 6.000004708766937,
+        "control": 7.200002670288086
+      },
+      "missed_by": [
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 325,
+      "sha256": "40e9b622b6eed61ab549af413a0c5a0783817c7317f59fd015045f42753c8dd8",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.1813805236360935,
+        "web-400": 6.000004708766937,
+        "control": 6.897659171374998
+      },
+      "missed_by": [
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 335,
+      "sha256": "7eecef71f0e77dbb87ea56072f94126127f72b193afd665e5c6e5d711a136944",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.200002670288086,
+        "web-400": 6.000004708766937,
+        "control": 6.297649014743528
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 345,
+      "sha256": "6969b83ea14683216aaa0eac3a3a9045f8bfcc66ec93bf1e47a5e2262083279b",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.052808056093484,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 355,
+      "sha256": "5d61472ef70762786500a0c1fb929a90b5a496e0fa2c0a654115c60a90c2eaab",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.471420046114007,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 365,
+      "sha256": "98f566500b5aa11170c91dae81ab44cae229b81d4ea7ba7ff8ee5e6a3daefd25",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.018619404838333,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 375,
+      "sha256": "df452c16b8cd0d5c45111de9da87c2b299ba559eeb936fc0eadb6418b0681d37",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 385,
+      "sha256": "3753c43c2326fc207520e05dc61f122df7efac4382f3cbe67847bc1c58897192",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 395,
+      "sha256": "ccdc26f8529d1d1624c5e6ed6d577cb785696a994be9d162a104463a143bc240",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 405,
+      "sha256": "4f12948f7110eb0800ca111ed2a2d8b7bf1d5efe505a81ca7680ebc3d57c5053",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 415,
+      "sha256": "668d46d3051a789c7547bb073768af1ed392987ad040a561377d65f0870d9064",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 425,
+      "sha256": "04b5a64144ea78582953ddb43267b5c57cad0311dc64e8103d8f58652241525a",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.298080703779629,
+        "control": 6.08671422416715
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 435,
+      "sha256": "6c2b2938f89d33c84a01791c32b21239ea12ae303641753bfeeb342bfba33213",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.871059369270737,
+        "control": 6.542577808721667
+      },
+      "missed_by": [
+        "uniform"
+      ]
+    },
+    {
+      "center_mm": 445,
+      "sha256": "011a2f0bd6bd8796af2b41ef7ffcba9984e94de0f08cdaa7bb00b28dd409c751",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 7.172971179147725,
+        "control": 7.05585609821116
+      },
+      "missed_by": [
+        "uniform"
+      ]
+    },
+    {
+      "center_mm": 455,
+      "sha256": "5d0f778570a0ed1fd632458290978729f2f89a0366c0b9292eb78da385b442f1",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 7.200002670288086,
+        "control": 7.200002670288086
+      },
+      "missed_by": [
+        "uniform"
+      ]
+    },
+    {
+      "center_mm": 465,
+      "sha256": "373e0ddc704d36fad10b9aef15a43a9d2a2289d19c64d36f8fdb32491ab4f84b",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.050722663070884,
+        "web-400": 6.901906419322951,
+        "control": 7.11328197903166
+      },
+      "missed_by": [
+        "uniform"
+      ]
+    },
+    {
+      "center_mm": 475,
+      "sha256": "2bcc76a84cf6e0137c1d7bf7fdd6ac1bbd35f9b8f979ecf819c848ce884224a8",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.642860056154499,
+        "web-400": 6.328940559203689,
+        "control": 6.657422119752759
+      },
+      "missed_by": [
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 485,
+      "sha256": "425de9515d9ab9f6263f9eb0e236494acad02cdec9d2c88bbc5ae1b32c34d349",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.19212990674023,
+        "web-400": 6.569248121100935,
+        "control": 6.144143830263266
+      },
+      "missed_by": [
+        "control"
+      ]
+    },
+    {
+      "center_mm": 495,
+      "sha256": "7f5f59270f463b8c652397a49bca1b8d0c9c5062da78ba46fd3bf25c92adbcb9",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.200002670288086,
+        "web-400": 7.086646714295486,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "control"
+      ]
+    },
+    {
+      "center_mm": 505,
+      "sha256": "8d07599aaf83288989cd2401a84a131a53fcc5d30f3b478287bc4646b049f085",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.149262604881912,
+        "web-400": 7.200002670288086,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "control"
+      ]
+    },
+    {
+      "center_mm": 515,
+      "sha256": "ff26e2bcb716dcf5823627f3017fada66bca3270f586962c3515769abc2774ba",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.557139872319928,
+        "web-400": 7.179948244808027,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "control"
+      ]
+    },
+    {
+      "center_mm": 525,
+      "sha256": "9603e2ce863914a16f8f57bae3cadb9a37069ad13a97cd42bfb86cff65439aea",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.007870021734196,
+        "web-400": 6.930476810627473,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 535,
+      "sha256": "09f5be4b10f38f091d1469e15df97199b68ba7d628817c1249b0103f9670a8c4",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.350521079476063,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 545,
+      "sha256": "de8d32ea59d74de27d5e5fca5ab4614ba83b9614eb4b61c68f8231b8e170b868",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 555,
+      "sha256": "be27b585eadcc884e848ab7d0c246359dc7f54f57f880dd9647204c9d9af4229",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 565,
+      "sha256": "1ec5a6e1bd81a7e94575a4e35a48a5d4b3175f3ab74e5abf2365e417e67c5184",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 575,
+      "sha256": "0109a3d02939bcb953ece2349b3f27f231846f8f17cd25243632aa499a7e2e1d",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.182804703712463
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 585,
+      "sha256": "cfbb58aeb661d8b1bf27a5f56d9d5b5a565e92d8920a90f6940895929d990437",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.782814860343933
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 595,
+      "sha256": "98105ca37605220dfc5442bcd83fa51f9abfb458997e806f387aa2032a7306ac",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 7.200002670288086
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 605,
+      "sha256": "a085f3f62b61a8a3ec899cfaf805a04cf7f26f11dadbd6ea983c203cf6657aa0",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 7.200002670288086
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 615,
+      "sha256": "5f0172eb60502a272c43c42aa72df6b6227f16640e59b0b8f18c600a5cd9d415",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 7.017180323600769
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 625,
+      "sha256": "5d4d3ab8763ca1296bcc9d5317ce377dd9a8ee36b173d53bfc4d059eca1c5b52",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.007868539659011,
+        "web-400": 6.000004708766937,
+        "control": 6.417185068130493
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 635,
+      "sha256": "29d39de463f0e636b8def3bf24ee7602d4899cfccb9fb2bced5cdcbc8b4eaf31",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.557138499549808,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 645,
+      "sha256": "ba65968abcf3be48fdd5a85437e12400ae8615f77f2d5b90beac0b0739cf3299",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.1492624735473855,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 655,
+      "sha256": "f7383a091434ef7e3fdb8edd35dad3d3c5d5e10c21fec60092543dc7ca5ebaa4",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.200002670288086,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 665,
+      "sha256": "c699a2b7b77153eba511c823d2a6eafaf4bcbc62b255667f00558ba041685afe",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.192131148213793,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 675,
+      "sha256": "ba0bcdef887198bab5838ca8752c73ecdd8c05628999fe03a8b4460dddb363e6",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.642861428924618,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 685,
+      "sha256": "9ebe5b7d6cd29adfdac8f2d43cde08fa905f88832d4388f463682a816a632af0",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.0507227943674415,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 695,
+      "sha256": "6df17539dfda76fa28ca63d47f568293c28af0ca5852e84883c7a47e0ff4a518",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 705,
+      "sha256": "86844a9f065cdc13867b410d670b729ab8d992fb0bd03e1ee5ba0a868d79d06b",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.012317390004101
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 715,
+      "sha256": "518ba9fcdd58b47840f3961e5eaa129eaec989e8bbde9d8abbda91bb0dd57820",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.512111244513397
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 725,
+      "sha256": "5b2d09a272372d9be3bfe3f1898d16585a481937314054ef40156b0346cf0d62",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 7.099786368165911
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 735,
+      "sha256": "635625eee39432900d8d15582281f0de94ca2014083702146791cc117e747ff4",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 7.200002670288086
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 745,
+      "sha256": "83adb8bb87851279750e752cea5a48c73b6051763596301b4ba0f05100761ea7",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 7.187682117341221
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 755,
+      "sha256": "df05a1b5d78832e7a373e94bc7c4962811e703a0714b942e631a10f1c53f37ee",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.687888683961029
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 765,
+      "sha256": "0dd8d478244a3c485bd27876d1aa8ee50f002288300d6ea041b97b8660cdba29",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.100213560308515
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 775,
+      "sha256": "d3aeee5f5bbf3547293a9f8b7ac8c8aff5490edaf47b152e7443757614d6456f",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 785,
+      "sha256": "b99f76b03205c0607b61a983149983fe53d4b117abf0caad078d92ccb738ade3",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.018619659842517,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 795,
+      "sha256": "98566c5361f54d5663a7c3ed1f5de1662b750e03f7b4b8fd61fa8b548fa74252",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.4714204037426555,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 805,
+      "sha256": "c454a06c49a4f87a7b12b4f6da2e1a89d5889847ad486da8fbabb4a4ebdf88a1",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.05280815871795,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 815,
+      "sha256": "5c0a08f265c4338ef1a8055f9d78771a1a36fbd958f56067be80ab3392f9b196",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.200002670288086,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 825,
+      "sha256": "08b1cfacc5d452faa035186c90683d2c11496c3bec301a065bb1bcf5fed448ff",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.1813802686319095,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 835,
+      "sha256": "902c1f4ffbadc29b51edd956a75808d2ea79f72a5e9189005e857a79a9465321",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.728564623570577,
+        "web-400": 6.000004708766937,
+        "control": 6.008475429225641
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 845,
+      "sha256": "9837a707f7da56d5de4fc94549f9227edae3f1488cdf6178f12294c1230bdce1",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.147191769756477,
+        "web-400": 6.000004708766937,
+        "control": 6.241407628682833
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 855,
+      "sha256": "afaafbefb1ccc2799cf0b7e8897df11424d286d97aa4106b4a9b60d55074313a",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 6.832924713113808
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 865,
+      "sha256": "e72083acb57c075fa4b884fc4cc6e32511b8261b4713cc69e38ab89724a6f6e7",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 7.200002670288086
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 875,
+      "sha256": "8e1aec3e52d38156a00a67cc8be7d844558142467f61b18cc5c8dbd19b15b76d",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.032678786275392,
+        "control": 7.1915236569905785
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 885,
+      "sha256": "2265823ab98a619044f1df60fb456bde7aab4b77900bdb81c41200462feeaf6a",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.499432975635183,
+        "control": 6.958592299791594
+      },
+      "missed_by": [
+        "uniform"
+      ]
+    },
+    {
+      "center_mm": 895,
+      "sha256": "923e7812de7a99a20821723d60ede316a6fab10820a1206a9d713fa089a36e7d",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 7.066747939828727,
+        "control": 6.367075215360618
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 905,
+      "sha256": "c8a3a4f10f522ad031fd854ca60db29ab5a493f706fdd39472e59bcb983800ce",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 7.200002670288086,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 915,
+      "sha256": "42433128f0e458393004f434d5b6a56b0f11bfc7d12bdb12a5be9ba65c43bdab",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 7.195959238438466,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 925,
+      "sha256": "ed4de6f248868438d0d759a710a5dea7d65e418a808faa06c11ec4516823a405",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 7.200002670288086,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 935,
+      "sha256": "80b36dee47a79ec4c271c9f8d889fca7d8584e9946b758ca3867f460065caee3",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.773325578621925,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 945,
+      "sha256": "1c7c78491fd1617e1ac44598c8d302734c26dffe7eb84c8caabfa9c0afb77f05",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.022706039437359,
+        "web-400": 6.177358853840076,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 955,
+      "sha256": "90b2e83397a69dd3529cea5f20b155624aac7b5a67394c1ca200b3579477163b",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.385713690554656,
+        "web-400": 6.004040690035961,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 965,
+      "sha256": "69237505cff37827587484907f1361cba376fa16b6d47d86b1f1823e47c18af0",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.963000164773886,
+        "web-400": 6.000004708766937,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 975,
+      "sha256": "13611344584513c7b35ae058248dd096ecd79f7b10805e6c6efcf5b151728cd7",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.200002670288086,
+        "web-400": 6.000004708766937,
+        "control": 6.039342928861463
+      },
+      "missed_by": [
+        "web-400",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 985,
+      "sha256": "f64d23ff6e211a3868b761d8dfe6d98f2671acdb57d468119da063f066925db3",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 7.177292685859066,
+        "web-400": 6.000004708766937,
+        "control": 6.570699268322572
+      },
+      "missed_by": [
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 995,
+      "sha256": "90ef51421e2ce0ec9ddb58446734d005eb186549b84a65f6188fe6f77acc115e",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.81428623791977,
+        "web-400": 6.000004708766937,
+        "control": 7.131350116505036
+      },
+      "missed_by": [
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 1005,
+      "sha256": "94ab1b3c758210308587eba39188b3c3f9f2597de01402bd788be1ebf3f13a0f",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.23698606571732,
+        "web-400": 6.000004708766937,
+        "control": 7.200002670288086
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 1015,
+      "sha256": "eb9c92fc48abe7b8be060cb3acb3aad9c6df141bb71b3d028a32fe3a9f59c706",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.000004708766937,
+        "control": 7.160656999612963
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 1025,
+      "sha256": "4fb7c8702b5649833686398526d12f67ba0f74c899ecb2db9f58f1ffdb4dea89",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.207835409977408,
+        "control": 6.629300660151855
+      },
+      "missed_by": [
+        "uniform",
+        "web-400"
+      ]
+    },
+    {
+      "center_mm": 1035,
+      "sha256": "06defa0b7f12e10df46bf93ee297419ea1125d70ffcec604d52069c0ff47f6fc",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.778403292347191,
+        "control": 6.0686361741955075
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 1045,
+      "sha256": "6016b240c0c9235f0d069c83b17521f334a1b01e2e577025aa8c73d728ec2fc8",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 7.170573879752312,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 1055,
+      "sha256": "06f513ee8f52ae0578b9b3347a3800fa9c2af7c08c8ae1da9bdabf77373f4911",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 7.200002670288086,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 1065,
+      "sha256": "718224527e8d27ae6febf10513cba5125d416139b80edd5e10ed0fe1319f4027",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.9921645184970185,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    },
+    {
+      "center_mm": 1075,
+      "sha256": "0aaa80b1889137707c6c134aaab4c5490b3224d28b5578072e103407f6b99281",
+      "reference_required_mm": 7.200002670288086,
+      "measured_mm": {
+        "uniform": 6.000004708766937,
+        "web-400": 6.421583152401294,
+        "control": 6.000004708766937
+      },
+      "missed_by": [
+        "uniform",
+        "control"
+      ]
+    }
+  ],
+  "scope": "Local synthetic sweep. Only cable 4 moves. No probe is selected from a test mesh. The shifted positions are correlated and do not represent field frequencies."
+}

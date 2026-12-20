@@ -1086,3 +1086,5 @@ The [lower endpoint pair](embodiment-wall-lower-endpoint-v1.json) links the mass
 The [adoption profile pair](embodiment-wall-adoption-profile-v1.json) adds two development runs. Pair by the lower endpoint control digest, task, encoder origin and fitted mass. Retain the cumulative fractions as controller inputs and each failed tracking verdict. The two archived comparisons reuse existing trajectories.
 
 The [profile screen](embodiment-wall-profile-screen-v1.json) contains fourteen estimated candidate rows and two new simulated development runs. Preserve each cumulative update vector, matched prefix digest, control lineage and per-limit verdict. Exclude the twelve unreplayed candidates from episode counts and success rates.
+
+The [upper endpoint archive](embodiment-wall-profile-upper-v1.json) adds two station 01 development simulations. Match the frozen cumulative vector to its lower endpoint record before computing paired differences. Both actual and indicated thickness change together. These pairs cannot isolate sensor error.

@@ -483,3 +483,5 @@ Run the [6.40 mm interval check](separator-evidence.md#finding-blocked-intervals
 Use the [probe spacing replay](separator-evidence.md#sensitivity-to-probe-spacing) on a registered desktop export before selecting inspection spacing. Report the full interior envelope alongside the miss fraction. Preserve null values where the interior is clear.
 
 For a future desktop comparison, use the [eight-plane replay](separator-evidence.md#locating-eight-inspection-planes) as a diagnostic after measuring the complete envelope. Keep the positions selected from each export separate. Record the actual positioning resolution before comparing a snapped plan with physical inspection.
+
+Run the [frozen placement control](separator-evidence.md#transferring-frozen-inspection-positions) separately from any desktop output. A result obtained by choosing inspection locations on the current mesh measures localization. Transfer requires a layout fixed before evaluating the new geometry.

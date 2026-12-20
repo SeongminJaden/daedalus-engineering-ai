@@ -2306,3 +2306,14 @@ Run `python -m projects.manipulator.embodiment_wall_profile_screen` for the [14 
 | B | 1/3 + 0.03 | 0.95 | 8.418185 | 0.988397 | 60.303 | 4,558.614 |
 
 Both 768-state runs met dwell without clipping and retained the original mass, support, displacement and tracking limits. The 5.94 mm wall and controller reading matched at station 01 with zero encoder phase. Profile B had 1.815 µm of tracking headroom. The 0.080 µm RMS difference between profiles is small relative to unmeasured physical uncertainty. Only two profiles received full simulation. The remaining twelve predictions carry no feasibility verdict.
+
+### Upper endpoint transfer
+
+Run `python -m projects.manipulator.embodiment_wall_profile_upper` to reproduce the [upper endpoint replays](embodiment-wall-profile-upper-v1.json). The simulator reused both cumulative mass update vectors selected at 5.94 mm. The 5.98 mm forearm weighs 0.789325 kg. Both runs used the matched reading, station 01 and zero encoder phase.
+
+| Frozen profile | Tracking RMS (mm) | Peak displacement (µm) | Peak absolute bending stress (kPa) | Effective margin (N·m/rad) |
+|---|---:|---:|---:|---:|
+| A | 8.416252 | 0.987085 | 60.062 | 45,523.344 |
+| B | 8.416172 | 0.986327 | 60.015 | 48,157.134 |
+
+Both profiles met the original limits at both sampled endpoints. Each upper replay completed 768 states with no clipping and met dwell. Relative to the lower endpoint, tracking RMS fell by approximately 2.013 µm for both profiles. The lower wall had less tracking and stiffness headroom, while the upper wall had less mass headroom. The interior of the tolerance band, sensor error and transfer across stations remain untested for these profiles.

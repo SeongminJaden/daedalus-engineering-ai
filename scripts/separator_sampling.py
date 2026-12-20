@@ -37,7 +37,7 @@ def sample(blob):
                 cables=rows,scope="Uncorrected section bounding-box centers. Sampled maxima only.")
 
 
-def control():
+def control(center_m=.610):
     source = (DATA/"jacket-separator-001.glb").read_bytes()
     scene = trimesh.load_scene(BytesIO(source),file_type="glb",process=False)
     pose,key = scene.graph["cable-4"]
@@ -45,7 +45,7 @@ def control():
         raise ValueError("Expected world-aligned control")
     v = scene.geometry[key].vertices
     # Flat central 20 mm plateau, taper to zero at 30 mm from the center.
-    v[:,2] -= .0006*np.clip((.030-abs(v[:,0]-.610))/.020,0,1)
+    v[:,2] -= .0006*np.clip((.030-abs(v[:,0]-center_m))/.020,0,1)
     return scene.export(file_type="glb")
 
 

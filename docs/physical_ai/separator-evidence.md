@@ -86,3 +86,9 @@ Run `python -m scripts.separator_phase` for the displaced control. Every tested 
 Run `python -m scripts.separator_evidence --probes returned.glb`. The uniform rule places eight planes from 10 to 1140 mm including both ends. The second rule starts at each jacket's upper and lower Z extrema in this interval. Both round positions to the nearest grid point and fill duplicate locations by bisecting the widest remaining gap. A zero step keeps the original coordinates.
 
 Run `python -m scripts.separator_probes` for the local displacement control. The eight unsnapped uniform planes miss the displaced patch. The mesh-informed planes recover the 7.2 mm requirement. They use the complete candidate geometry for placement, so this comparison holds plane count fixed without matching information or computation.
+
+## Transferring frozen inspection positions
+
+Run `python -m scripts.separator_probe_transfer` to hold the eight positions from each recorded layout fixed while moving the local cable 4 displacement. The 101 centers run from 75 through 1075 mm in 10 mm steps. The original 610 mm center is excluded. The guide opening stays at 6.40 mm.
+
+The package includes the planning records and synthetic source. It reconstructs each shift locally without the returned service mesh. Each row preserves the test digest, continuous obstruction and the decision for each plan.

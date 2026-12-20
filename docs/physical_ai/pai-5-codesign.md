@@ -58,3 +58,5 @@ At the [lower manufactured endpoint](embodiment.md#lower-manufactured-endpoint),
 [Delaying the final part of the mass update](embodiment.md#delayed-mass-adoption) restores the required support reserve at the lower endpoint. Both profiles exceed the tracking cap. Any subsequent selection using these outcomes belongs to development and requires an independent transfer check.
 
 [Two redistributed updates](embodiment.md#redistributing-the-mass-update) met the original limits on the matched lower endpoint. Freeze both vectors before checking the upper manufactured wall. This development comparison leaves equal-budget policy evaluation and physical validation open.
+
+[Upper endpoint transfer](embodiment.md#upper-endpoint-transfer) retained feasibility for both schedules without retuning. Preserve the same vectors for station 02. A result at two manufactured walls does not bound all intermediate sections.

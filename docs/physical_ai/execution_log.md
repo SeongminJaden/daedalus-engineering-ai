@@ -16696,3 +16696,9 @@ The [WEB 400 fixed guide](pai-2-compression.md#axial-extent-of-guide-interferenc
 [Both selected profiles](embodiment.md#redistributing-the-mass-update) meet the original limits at the 5.94 mm endpoint. Next freeze both vectors and evaluate the 5.98 mm upper endpoint at station 01, matched reading and zero phase. Keep both results even if either fails.
 
 [Eight inspection planes](pai-2-compression.md#selecting-inspection-planes) at mesh extrema recovered all six obstructed WEB 400 openings before rounding. A 1 mm step missed one. Independent plane checks and extracted replays passed. Next test whether fixed positions chosen on one mesh transfer to a shifted local deformation without access to its extrema. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Upper wall replay and frozen inspection layouts — 2026-12-20 KST
+
+[Both profiles](embodiment.md#upper-endpoint-transfer) passed the 5.98 mm station 01 replay at matched reading and zero phase. Next transfer both frozen vectors to station 02 at the more restrictive 5.94 mm tracking and support endpoint. Keep the original caps.
+
+The [frozen WEB 400 layout](pai-2-compression.md#transfer-of-fixed-inspection-positions) missed 75 of 101 shifted synthetic obstructions. The extracted package reproduced the sweep. Next derive a placement budget from the smallest blocked width and check it against shifted cases without selecting positions on the test geometry. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

@@ -13133,3 +13133,15 @@ The [eight-plane comparison](separator-probes-web-400-v1.json) uses the same X p
 | 5 mm | 6.234799 | 6.469769 | 6 | 1 |
 
 The unsnapped result follows directly from selecting extrema on the evaluated mesh. Independent plane intersections verified the reported values. At 1 and 5 mm resolution the targeted planes miss the obstruction at 6.48 mm. The coarser grid happens to land closer to the limiting vertex. The [synthetic control](separator-probes-control-v1.json) also favors targeted placement. The [procedure](separator-evidence.md#locating-eight-inspection-planes) matches plane count only. It requires a full geometry pass and does not establish transfer to another mesh.
+
+### Transfer of fixed inspection positions
+
+The [local transfer experiment](separator-probe-transfer-v1.json) freezes three eight-plane layouts before moving a 0.6 mm downward displacement along cable 4. The displacement center ranges from 75 to 1075 mm in 10 mm steps, excluding the original 610 mm location. Every synthetic mesh exceeds the fixed 6.40 mm opening. The same eight positions inspect all four cables.
+
+| Layout chosen before the sweep | Detected | Missed |
+|---|---:|---:|
+| Uniform | 28 | 73 |
+| Extrema of archived WEB 400 | 26 | 75 |
+| Extrema of original local displacement | 33 | 68 |
+
+The previous same-mesh result depended on knowing the test geometry. Reusing its inspection locations missed most shifted obstructions. These counts describe a correlated synthetic sweep. They cannot estimate field prevalence or rank the service. The [offline replay](separator-evidence.md#transferring-frozen-inspection-positions) requires only the recorded coordinates and source fixture.
