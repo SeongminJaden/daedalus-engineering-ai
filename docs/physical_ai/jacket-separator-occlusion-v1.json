@@ -1,0 +1,205 @@
+{
+  "schema": "daedalus.separator_occlusion.v1",
+  "fusion_sha256": "b2441efed44a16f48b1ca9df84063ec13a6e66afe437cd21055453b09ce0dce2",
+  "comparison": "WEB 400",
+  "candidate_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "scope": "Paired counts use the same centered opaque square on both projections. Robust thresholds allow independent visibility losses from zero to the budget at each observation.",
+  "views": [
+    {
+      "camera_z_m": 0.0515,
+      "count": 3120,
+      "limit_px2": 1828.984375,
+      "source_headroom_px2": 0.9076255048253188,
+      "results": [
+        {
+          "budget_px2": 0.0,
+          "source_alerts": 0,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 0,
+          "frozen_separates": true,
+          "robust_limit_exists": true,
+          "source_safe_limit_px2": 1829.8920005048253,
+          "unobstructed_candidate_max_px2": 1797.1842931589408
+        },
+        {
+          "budget_px2": 0.25,
+          "source_alerts": 0,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 0,
+          "frozen_separates": true,
+          "robust_limit_exists": true,
+          "source_safe_limit_px2": 1829.6420005048253,
+          "unobstructed_candidate_max_px2": 1797.1842931589408
+        },
+        {
+          "budget_px2": 0.5,
+          "source_alerts": 0,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 0,
+          "frozen_separates": true,
+          "robust_limit_exists": true,
+          "source_safe_limit_px2": 1829.3920005048253,
+          "unobstructed_candidate_max_px2": 1797.1842931589408
+        },
+        {
+          "budget_px2": 1.0,
+          "source_alerts": 524,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 0,
+          "frozen_separates": false,
+          "robust_limit_exists": true,
+          "source_safe_limit_px2": 1828.8920005048253,
+          "unobstructed_candidate_max_px2": 1797.1842931589408
+        },
+        {
+          "budget_px2": 4.0,
+          "source_alerts": 3120,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 0,
+          "frozen_separates": false,
+          "robust_limit_exists": true,
+          "source_safe_limit_px2": 1825.8920005048253,
+          "unobstructed_candidate_max_px2": 1797.1842931589408
+        },
+        {
+          "budget_px2": 16.0,
+          "source_alerts": 3120,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 0,
+          "frozen_separates": false,
+          "robust_limit_exists": true,
+          "source_safe_limit_px2": 1813.8920005048253,
+          "unobstructed_candidate_max_px2": 1797.1842931589408
+        },
+        {
+          "budget_px2": 32.0,
+          "source_alerts": 3120,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 0,
+          "frozen_separates": false,
+          "robust_limit_exists": true,
+          "source_safe_limit_px2": 1797.8920005048253,
+          "unobstructed_candidate_max_px2": 1797.1842931589408
+        },
+        {
+          "budget_px2": 33.0,
+          "source_alerts": 3120,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 0,
+          "frozen_separates": false,
+          "robust_limit_exists": false,
+          "source_safe_limit_px2": 1796.8920005048253,
+          "unobstructed_candidate_max_px2": 1797.1842931589408
+        },
+        {
+          "budget_px2": 36.0,
+          "source_alerts": 3120,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 0,
+          "frozen_separates": false,
+          "robust_limit_exists": false,
+          "source_safe_limit_px2": 1793.8920005048253,
+          "unobstructed_candidate_max_px2": 1797.1842931589408
+        }
+      ]
+    },
+    {
+      "camera_z_m": 0.0915,
+      "count": 3120,
+      "limit_px2": 1829.625,
+      "source_headroom_px2": 0.26700050482304505,
+      "results": [
+        {
+          "budget_px2": 0.0,
+          "source_alerts": 0,
+          "candidate_alerts": 2040,
+          "additional_candidate_alerts": 0,
+          "frozen_separates": false,
+          "robust_limit_exists": false,
+          "source_safe_limit_px2": 1829.892000504823,
+          "unobstructed_candidate_max_px2": 1831.8547869167855
+        },
+        {
+          "budget_px2": 0.25,
+          "source_alerts": 0,
+          "candidate_alerts": 2272,
+          "additional_candidate_alerts": 232,
+          "frozen_separates": false,
+          "robust_limit_exists": false,
+          "source_safe_limit_px2": 1829.642000504823,
+          "unobstructed_candidate_max_px2": 1831.8547869167855
+        },
+        {
+          "budget_px2": 0.5,
+          "source_alerts": 3120,
+          "candidate_alerts": 2456,
+          "additional_candidate_alerts": 416,
+          "frozen_separates": false,
+          "robust_limit_exists": false,
+          "source_safe_limit_px2": 1829.392000504823,
+          "unobstructed_candidate_max_px2": 1831.8547869167855
+        },
+        {
+          "budget_px2": 1.0,
+          "source_alerts": 3120,
+          "candidate_alerts": 2640,
+          "additional_candidate_alerts": 600,
+          "frozen_separates": false,
+          "robust_limit_exists": false,
+          "source_safe_limit_px2": 1828.892000504823,
+          "unobstructed_candidate_max_px2": 1831.8547869167855
+        },
+        {
+          "budget_px2": 4.0,
+          "source_alerts": 3120,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 1080,
+          "frozen_separates": false,
+          "robust_limit_exists": false,
+          "source_safe_limit_px2": 1825.892000504823,
+          "unobstructed_candidate_max_px2": 1831.8547869167855
+        },
+        {
+          "budget_px2": 16.0,
+          "source_alerts": 3120,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 1080,
+          "frozen_separates": false,
+          "robust_limit_exists": false,
+          "source_safe_limit_px2": 1813.892000504823,
+          "unobstructed_candidate_max_px2": 1831.8547869167855
+        },
+        {
+          "budget_px2": 32.0,
+          "source_alerts": 3120,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 1080,
+          "frozen_separates": false,
+          "robust_limit_exists": false,
+          "source_safe_limit_px2": 1797.892000504823,
+          "unobstructed_candidate_max_px2": 1831.8547869167855
+        },
+        {
+          "budget_px2": 33.0,
+          "source_alerts": 3120,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 1080,
+          "frozen_separates": false,
+          "robust_limit_exists": false,
+          "source_safe_limit_px2": 1796.892000504823,
+          "unobstructed_candidate_max_px2": 1831.8547869167855
+        },
+        {
+          "budget_px2": 36.0,
+          "source_alerts": 3120,
+          "candidate_alerts": 3120,
+          "additional_candidate_alerts": 1080,
+          "frozen_separates": false,
+          "robust_limit_exists": false,
+          "source_safe_limit_px2": 1793.892000504823,
+          "unobstructed_candidate_max_px2": 1831.8547869167855
+        }
+      ]
+    }
+  ]
+}

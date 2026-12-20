@@ -56,7 +56,7 @@ def integrate(uv):
     return total
 
 
-def inspect(path,digest,offsets,limit,*,camera_z=.0915):
+def projected_crops(path,digest,offsets,camera_z):
     if sha256(path.read_bytes()).hexdigest()!=digest:
         raise ValueError("Changed geometry")
     tri = clip(trimesh.load_scene(path,process=False).to_mesh().triangles)
@@ -66,10 +66,15 @@ def inspect(path,digest,offsets,limit,*,camera_z=.0915):
     start = np.rint(project(np.array([.50801,.765,.0895]),nominal)*10000)-[NX//2,NZ//2]
     test = np.ones((16,16),dtype=bool)
     test[::4,::4] = False
-    rows = []
     for dx,dz in offsets:
         cam = nominal+np.array([dx,0.,dz])/1000
-        values = integrate(project(tri,cam)*10000-start)[test]
+        uv = project(tri,cam)*10000-start
+        yield (dx,dz),uv,integrate(uv)[test]
+
+
+def inspect(path,digest,offsets,limit,*,camera_z=.0915):
+    rows = []
+    for (dx,dz),_,values in projected_crops(path,digest,offsets,camera_z):
         rows.append(dict(offset_xz_mm=[dx,dz],area_px2=[float(values.min()),float(values.max())],
                          alerts=int((values<limit).sum()),nearest_limit_px2=float(abs(values-limit).min())))
     return rows

@@ -2178,3 +2178,9 @@ Lower stiffness ceilings retain their previous decisions. Under 0.79 kg and 2.05
 Run `python -m projects.manipulator.embodiment_fixture_section_wall_four` for the [5.88 mm reading on the 5.90 mm plant](embodiment-fixture-section-wall-four-v1.json). The station 01 four-update design requires 2,046,779.897 N·m/rad nominal stiffness. After 10% loss, the station 02 margins were 322,413 N·m/rad at zero encoder origin and 318,792 N·m/rad at half-step. Both intervals were unbounded above. Peak displacements were 0.903994 and 0.905180 µm respectively.
 
 The archived motion summary, prefix digest, original support verdict and peak witnesses matched. A full historical state digest was unavailable. The 0.79 kg and 2.05 MN·m/rad decision still requires both origins at 5.90 and 5.92 mm indicated thickness.
+
+### Matched four-update replay
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_four_matched` for the [matched 5.90 mm four-update replay](embodiment-fixture-section-wall-four-matched-v1.json). Both station 02 intervals were unbounded above. After 10% loss the nominal rating of 2,046,779.897 N·m/rad retained margins of 331,566 and 326,767 N·m/rad at zero and half-step origins. The corresponding peak displacements were 0.901018 and 0.902597 µm.
+
+These two simulations reproduce the archived motion summaries and original support checks. Together with the low reading they establish four passing cases. Both origins at 5.92 mm indicated thickness remain unassessed.

@@ -13010,3 +13010,16 @@ Run `python -m scripts.jacket_separator_fusion` for the [two-view projection stu
 At 91.5 mm, no single lower-area threshold detects every export while accepting every source. At 51.5 mm the minimum source area exceeds the maximum export area by 32.708 px². This camera alone separates the sampled cases.
 
 Pairing all offsets independently within each shared translation gives 748,800 phase pairs. Flagging either view detects every export pair. Requiring agreement detects 489,600. Neither rule flags a source pair. These counts enumerate correlated projections of one workcell and do not estimate field accuracy.
+
+### Partial obstruction of the inspection window
+
+Run `python -m scripts.jacket_separator_occlusion` for the [occlusion screen](jacket-separator-occlusion-v1.json). A central 6 × 6 pixel square lies inside every crop and outside the bounding boxes of all projected blockers. Placing a smaller opaque square inside that region removes its full area from both openings. The model uses ideal projected visibility.
+
+| Covered area (px²) | Source alerts at Z = 51.5 mm | Export alerts at Z = 51.5 mm | Source alerts at Z = 91.5 mm | Export alerts at Z = 91.5 mm |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 3,120 | 0 | 2,040 |
+| 0.5 | 0 | 3,120 | 3,120 | 2,456 |
+| 1 | 524 | 3,120 | 3,120 | 2,640 |
+| 4 | 3,120 | 3,120 | 3,120 | 3,120 |
+
+Obstruction can only decrease visible area. With the fixed lower threshold it can introduce false alerts but cannot suppress an existing alert. At 51.5 mm the source has only 0.908 px² of headroom. If the obstruction varies independently between observations, a new threshold can separate the sampled meshes when the minimum source area minus the obstruction budget strictly exceeds the maximum unobstructed export area. This holds for 32 px² and fails for 33 px². The 91.5 mm view fails even without obstruction. This retrospective bound uses both meshes.

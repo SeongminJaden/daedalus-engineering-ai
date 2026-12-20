@@ -16624,3 +16624,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Four-update station 02 recovery](embodiment.md#four-update-thin-wall-replay) confirms the low-reading pair. Next recover matched 5.90 mm readings at both origins and reconcile the remaining high-reading cases without repeating the three-update runs.
 
 [Paired polygon decisions](pai-2-compression.md#single-and-paired-camera-decisions) show that the 51.5 mm camera alone separates the sampled cases. Next quantify whether a bounded obstruction of the inspection window can cause false alerts or missed changes. Keep source and candidate occlusion controls paired. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Matched four-update replay and partial obstruction — 2026-12-20 KST
+
+[Station 02 four-update recovery](embodiment.md#matched-four-update-replay) now covers four cases. Next recover both 5.92 mm intervals and reconcile all four designs across two stations. Preserve the prior provisional choices and compare the two lighter alternatives under the 0.79 kg cap.
+
+[Partial obstruction](pai-2-compression.md#partial-obstruction-of-the-inspection-window) introduces 524 source alerts in the 51.5 mm view with a 1 px² opaque square. Next test a source-only calibration with a declared obstruction allowance on the second gap and check transfer without tuning on the export. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

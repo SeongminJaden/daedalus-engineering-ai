@@ -1060,3 +1060,5 @@ The [matched recovery](embodiment-fixture-section-wall-recovery-matched-v1.json)
 The [revised ranking](embodiment-fixture-section-wall-recovery-high-v1.json) reconciles all six thin-wall three-update intervals and retains the provisional decisions. Replay verification uses the archived run summaries, pre-adoption hashes and original peaks. Full historical state hashes were unavailable.
 
 The [four-update low-reading replay](embodiment-fixture-section-wall-four-v1.json) restores two support intervals for existing development episodes. Preserve the update count and rating in the pairing key so these records remain distinct from the three-update replays.
+
+The [matched four-update replay](embodiment-fixture-section-wall-four-matched-v1.json) reconciles four station 02 verdicts. Its two matched cases retain the original summary and peak checks. The earlier full state digest was unavailable.
