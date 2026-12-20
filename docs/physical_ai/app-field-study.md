@@ -395,3 +395,5 @@ The [combined error control](pai-2-compression.md#missing-detections-with-a-land
 For the [scan direction control](pai-2-compression.md#scan-direction-after-a-missed-detection), record direction and crop origin separately. The local replay assumes both cues are exact when supplied. Neither cue identifies the omitted strand.
 
 The [aligned scan comparison](pai-2-compression.md#two-aligned-scans-with-different-omissions) treats the underlying color error as common to both views. Keep repeated omissions as a control. Report whether the omission relation is known and whether both scans or only the first must resolve.
+
+For the [correspondence control](pai-2-compression.md#correspondences-across-incomplete-scans), distinguish a confirmed unmatched detection from an untested association. The ideal complete-map result assumes all three supplied matches and the remaining nonmatch are correct.

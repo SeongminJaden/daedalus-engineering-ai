@@ -996,3 +996,5 @@ The [wall input study](embodiment-fixture-section-wall-error-v1.json) adds two s
 The [six-case wall screen](embodiment-fixture-section-wall-pair-v1.json) adds two controller readings and reproduces four earlier metric records. Use `verified_prior_metrics` to avoid counting the control replays as new episodes. Each row retains both bounds of the feasible support interval.
 
 The [encoder-origin comparison](embodiment-fixture-section-wall-origin-v1.json) distinguishes the support used to compute each stored displacement from the common rating checked against the stiffness intervals. Use the latter for cross-origin feasibility comparisons.
+
+The [additional encoder pairs](embodiment-fixture-section-origin-extension-v1.json) preserve physical dimensions, mass and inertia within each pair. Count only the two zero-origin trajectories as new. Use the support-specific metadata when comparing displacement and retain the first dwell confirmation time even on successful runs.

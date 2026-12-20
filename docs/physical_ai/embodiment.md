@@ -1833,3 +1833,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_origin` for 
 | 5.90 mm | 0.995407 µm | 408.3 µm | 188.5 µm |
 
 Both zero-origin runs retain dwell without torque clipping. For the half-bin controls, evaluate the frozen support against the archived feasible intervals. The original displacement samples in those controls used 1.8 MN·m/rad. All four interval checks pass. The half-bin 5.88 mm reading has only 0.593 N·m/rad of stiffness margin after loss, a consequence of rounding the minimum nominal value upward. This margin cannot establish manufacturing robustness.
+
+### Additional zero-origin wall cases
+
+Run `python -m projects.manipulator.embodiment_fixture_section_origin_extension` for [two more station 01 comparisons](embodiment-fixture-section-origin-extension-v1.json). Keep nominal support stiffness fixed at 2,006,225 N·m/rad. The displacement column uses the zero-origin replay at 10% stiffness loss. For the half-bin comparison, use the archived stiffness interval because the original displacement samples use a different support.
+
+| Actual / indicated wall (mm) | Peak displacement (µm) | Terminal error, half → zero (µm) | Dwell confirmation, half → zero (s) |
+|---|---:|---:|---:|
+| 5.90 / 5.92 | 0.992453 | 264.2 → 491.1 | 2.25 → 2.8125 |
+| 6.10 / 6.10 | 0.985062 | 210.1 → 420.0 | 2.25 → 2.3125 |
+
+Both pairs pass the support check without torque clipping. The thinner link with a high reading takes 0.5625 s longer to confirm dwell at zero offset. Structural displacement is calculated after rigid simulation and cannot explain this delay.

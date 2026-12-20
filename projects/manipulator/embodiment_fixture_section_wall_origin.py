@@ -10,12 +10,21 @@ NOMINAL=2_006_225
 EFFECTIVE=NOMINAL*9/10
 
 
-def replay(indicated):
-    case=measure(5.9,controller_wall_mm=indicated,velocity_phase=0.,support=EFFECTIVE)
+def replay(indicated, *, actual=5.9):
+    case=measure(actual,controller_wall_mm=indicated,velocity_phase=0.,support=EFFECTIVE)
     s=case["outcome"]["structure"]
     return dict(indicated_mm=indicated,metrics=summarize(case),mass_kg=s["mass_kg"],
                 dimensions_mm=s["width_height_wall_mm"],inertia_kg_m2=s["principal_inertias_at_com_kg_m2"],
                 stiffness_interval_nm_rad=(s["minimum_nm_rad"],s["maximum_nm_rad"]))
+
+
+def compare(row,old):
+    if any(old[key]!=row[key] for key in ("dimensions_mm","mass_kg","inertia_kg_m2")):
+        raise ValueError("Physical plant differs between encoder origins")
+    ratings=check({phase:r["stiffness_interval_nm_rad"] for phase,r in (("zero",row),("half",old))},NOMINAL,.1)
+    if ratings["zero"]["passes"]!=row["metrics"]["displacement_passes"]:
+        raise ValueError("Direct replay disagrees with stiffness interval")
+    return dict(indicated_mm=row["indicated_mm"],ratings=ratings,zero=row,half=old)
 
 
 def study():
@@ -25,12 +34,7 @@ def study():
     cases=[]
     for row in rows:
         old,=(c for c in source["cases"] if (c["actual_mm"],c["indicated_mm"])==(5.9,row["indicated_mm"]))
-        if any(old[key]!=row[key] for key in ("dimensions_mm","mass_kg","inertia_kg_m2")):
-            raise ValueError("Physical plant differs between encoder origins")
-        ratings=check({phase:r["stiffness_interval_nm_rad"] for phase,r in (("zero",row),("half",old))},NOMINAL,.1)
-        if ratings["zero"]["passes"]!=row["metrics"]["displacement_passes"]:
-            raise ValueError("Direct replay disagrees with stiffness interval")
-        cases.append(dict(indicated_mm=row["indicated_mm"],ratings=ratings,zero=row,half=old))
+        cases.append(compare(row,old))
     return dict(schema="daedalus.fixture_section_wall_origin.v1",source_sha256=SOURCE,task_id=source["task_id"],
                 actual_mm=5.9,budget_m=source["budget_m"],nominal_stiffness_nm_rad=NOMINAL,
                 stiffness_after_loss_nm_rad=EFFECTIVE,half_metrics_displacement_support_nm_rad=source["support_nm_rad"],

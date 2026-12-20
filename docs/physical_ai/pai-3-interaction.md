@@ -361,3 +361,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 [Common support sizing](embodiment.md#one-support-across-six-wall-readings) requires 2,006,225 N·m/rad nominal stiffness for the six wall cases at up to 10% loss. The thin wall with a negative measurement error governs.
 
 [Zero-origin transfer](embodiment.md#frozen-support-at-zero-velocity-offset) preserves dwell and the frozen support verdict for both thin-wall readings. The ordering of terminal errors reverses across the two velocity origins.
+
+[Additional wall cases](embodiment.md#additional-zero-origin-wall-cases) show that the same structural verdict can accompany a 0.5625 s change in simulated dwell confirmation. Record timing separately from support feasibility.

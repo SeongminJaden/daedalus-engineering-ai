@@ -1,0 +1,167 @@
+{
+  "schema": "daedalus.jacket_matches.v1",
+  "source_sha256": [
+    "7f0d1972f435ec292c441e5495448321350d84387025d23a3e4de090e6e0a208",
+    "089bed4d35b79d4c9fb93354733f4585c3514d16951ea9748838105a5b8807e4",
+    "0ca477a7f28a45282b37528187f8cf31b6bc2c30ec2f0a4fbb0759133b823895"
+  ],
+  "cases": [
+    {
+      "indices": [
+        1,
+        2
+      ],
+      "tests": [
+        {
+          "radius_mm": 2.24,
+          "views": 160,
+          "complete_map": 160,
+          "partial": [
+            {
+              "matches": 0,
+              "all_choices_resolve": 160,
+              "some_choice_resolves": 160,
+              "resolved_subsets": 160,
+              "subsets": 160
+            },
+            {
+              "matches": 1,
+              "all_choices_resolve": 160,
+              "some_choice_resolves": 160,
+              "resolved_subsets": 480,
+              "subsets": 480
+            },
+            {
+              "matches": 2,
+              "all_choices_resolve": 160,
+              "some_choice_resolves": 160,
+              "resolved_subsets": 480,
+              "subsets": 480
+            },
+            {
+              "matches": 3,
+              "all_choices_resolve": 160,
+              "some_choice_resolves": 160,
+              "resolved_subsets": 160,
+              "subsets": 160
+            }
+          ]
+        },
+        {
+          "radius_mm": 2.26,
+          "views": 160,
+          "complete_map": 160,
+          "partial": [
+            {
+              "matches": 0,
+              "all_choices_resolve": 4,
+              "some_choice_resolves": 4,
+              "resolved_subsets": 4,
+              "subsets": 160
+            },
+            {
+              "matches": 1,
+              "all_choices_resolve": 4,
+              "some_choice_resolves": 32,
+              "resolved_subsets": 40,
+              "subsets": 480
+            },
+            {
+              "matches": 2,
+              "all_choices_resolve": 4,
+              "some_choice_resolves": 84,
+              "resolved_subsets": 120,
+              "subsets": 480
+            },
+            {
+              "matches": 3,
+              "all_choices_resolve": 108,
+              "some_choice_resolves": 108,
+              "resolved_subsets": 108,
+              "subsets": 160
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "indices": [
+        2,
+        4
+      ],
+      "tests": [
+        {
+          "radius_mm": 2.24,
+          "views": 160,
+          "complete_map": 160,
+          "partial": [
+            {
+              "matches": 0,
+              "all_choices_resolve": 160,
+              "some_choice_resolves": 160,
+              "resolved_subsets": 160,
+              "subsets": 160
+            },
+            {
+              "matches": 1,
+              "all_choices_resolve": 160,
+              "some_choice_resolves": 160,
+              "resolved_subsets": 480,
+              "subsets": 480
+            },
+            {
+              "matches": 2,
+              "all_choices_resolve": 160,
+              "some_choice_resolves": 160,
+              "resolved_subsets": 480,
+              "subsets": 480
+            },
+            {
+              "matches": 3,
+              "all_choices_resolve": 160,
+              "some_choice_resolves": 160,
+              "resolved_subsets": 160,
+              "subsets": 160
+            }
+          ]
+        },
+        {
+          "radius_mm": 2.26,
+          "views": 160,
+          "complete_map": 160,
+          "partial": [
+            {
+              "matches": 0,
+              "all_choices_resolve": 4,
+              "some_choice_resolves": 4,
+              "resolved_subsets": 4,
+              "subsets": 160
+            },
+            {
+              "matches": 1,
+              "all_choices_resolve": 4,
+              "some_choice_resolves": 40,
+              "resolved_subsets": 48,
+              "subsets": 480
+            },
+            {
+              "matches": 2,
+              "all_choices_resolve": 4,
+              "some_choice_resolves": 100,
+              "resolved_subsets": 144,
+              "subsets": 480
+            },
+            {
+              "matches": 3,
+              "all_choices_resolve": 112,
+              "some_choice_resolves": 112,
+              "resolved_subsets": 112,
+              "subsets": 160
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "True omissions differ. Rival explanations may repeat an omission. Positive matches constrain scan-local pairs only. A complete map also rules out unreported matches. Both label vectors must be unique for every shared substitution and center error."
+}

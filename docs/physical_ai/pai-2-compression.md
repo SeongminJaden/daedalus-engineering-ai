@@ -12653,3 +12653,15 @@ Run `python -m scripts.workcell_jacket_two_views` for the [paired scan bounds](w
 | 2.26 mm | Spaced | 0/40 | 4/160 |
 
 The table assumes the classifier knows whether the omissions differ. Removing this information preserves the two-scan counts for different omissions. At 2.26 mm with spaced marks, the number of pairs resolving the first scan alone falls from 36 to 32. A second view can identify all four labels in one scan while leaving the other ambiguous. These are synthetic ordered scan pairs, with no measured camera motion.
+
+### Correspondences across incomplete scans
+
+Run `python -m scripts.workcell_jacket_matches` for the [correspondence comparison](workcell-jacket-matches-v1.json). Each scan omits a different strand, leaving three shared detections. A positive match identifies two scan-local positions belonging to the same strand. A complete map additionally confirms that the remaining two detections do not match. The classifier sees no absolute strand indices.
+
+| Exact information at 2.26 mm center error | Adjacent layout | Spaced layout |
+|---|---:|---:|
+| No matches supplied | 4/160 | 4/160 |
+| Three positive matches | 108/160 | 112/160 |
+| Complete map | 160/160 | 160/160 |
+
+With positive matches alone, a competing interpretation can omit the same strand twice and match the fourth detection as well. Explicitly ruling out that association resolves the remaining cases. At 2.24 mm all pairs resolve without matches. The complete map is an idealized association input. This experiment does not measure a tracking algorithm.
