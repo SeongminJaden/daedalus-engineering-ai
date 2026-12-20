@@ -16816,3 +16816,9 @@ The [local proxy](pai-2-compression.md#shared-collision-geometry-under-visual-gu
 The [schedule index](embodiment.md#retimed-schedule-coverage) distinguishes 12 passing simulations and 12 unknowns. Next add a separate digest-linked extension for station 02 at 5.98 mm, matched zero and torque-only half phase. Preserve the frozen index as a coverage checkpoint.
 
 The [proxy translation study](pai-2-compression.md#lateral-collision-proxy-tolerance) found a 35.71 µm lower bound on permitted lateral movement and a 35.72 µm failure of the reserve. Next verify whether the common pin decision survives plausible transform rounding in a local scene round trip, checking existing precision studies first. No new organizer email. Live replies and APP eligibility remain unverified. No uploads or spending.
+
+### Station 02 upper wall and transform precision — 2026-12-20 KST
+
+[Checkpoint two](embodiment.md#upper-wall-at-station-02) covers 14/24 conditions. Next complete the two station 02 midpoint transfers for the same assignments. Generalize the evidence extension to accept future digest-linked batches without duplicating the query implementation.
+
+[Local collision transform rounding](pai-2-compression.md#precision-of-collision-transforms) at a 4,096 m origin produced 22 reserve misses with visual guidance held fixed. Next compare a parent origin plus local child transforms against flattened world translations and verify the serialized hierarchy. No organizer email, uploads or spending. Live reports and APP eligibility remain unverified.

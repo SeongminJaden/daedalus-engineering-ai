@@ -1,0 +1,108 @@
+{
+  "schema": "daedalus.proxy_precision.v1",
+  "reference_sha256": "646f091594267795b546d7923c73573baa8231fdb99e153fd893545b0594199f",
+  "layer_sha256": "5703db71e9ae0ffaf0cf7c6415aca9562bb585d14cca00223b80ba761e8a1b97",
+  "nominal_mm": 19.1,
+  "maximum_diameter_mm": 19.11,
+  "reserve_um": 25.0,
+  "cases": [
+    {
+      "origin_xz_m": 0,
+      "max_translation_error_um": 0.02232447299041516,
+      "failing_pairs": 0,
+      "minimum_surplus_um": 35.71538711912261,
+      "limiting_seat": "bushing-1-7",
+      "probe_offset_um": [
+        100,
+        200
+      ],
+      "limiting_shift_xz_um": [
+        0.003330928144418266,
+        -0.002444721758365631
+      ],
+      "failures_by_seat": {}
+    },
+    {
+      "origin_xz_m": 256,
+      "max_translation_error_um": 16.378716567751997,
+      "failing_pairs": 0,
+      "minimum_surplus_um": 33.94193111580037,
+      "limiting_seat": "bushing-1-7",
+      "probe_offset_um": [
+        100,
+        200
+      ],
+      "limiting_shift_xz_um": [
+        -3.662354725542105,
+        0.6085028871893883
+      ],
+      "failures_by_seat": {}
+    },
+    {
+      "origin_xz_m": 512,
+      "max_translation_error_um": 30.59153284253812,
+      "failing_pairs": 0,
+      "minimum_surplus_um": 39.73112274573545,
+      "limiting_seat": "bushing-1-7",
+      "probe_offset_um": [
+        100,
+        200
+      ],
+      "limiting_shift_xz_um": [
+        26.855223399457895,
+        -14.650286175310612
+      ],
+      "failures_by_seat": {}
+    },
+    {
+      "origin_xz_m": 1024,
+      "max_translation_error_um": 60.39627609426452,
+      "failing_pairs": 0,
+      "minimum_surplus_um": 2.662225960359166,
+      "limiting_seat": "bushing-1-7",
+      "probe_offset_um": [
+        100,
+        200
+      ],
+      "limiting_shift_xz_um": [
+        -34.1799328505421,
+        -14.650286175310612
+      ],
+      "failures_by_seat": {}
+    },
+    {
+      "origin_xz_m": 2048,
+      "max_translation_error_um": 128.91072257619481,
+      "failing_pairs": 0,
+      "minimum_surplus_um": 69.80973855843544,
+      "limiting_seat": "bushing-1-7",
+      "probe_offset_um": [
+        100,
+        200
+      ],
+      "limiting_shift_xz_um": [
+        87.8903796494579,
+        -14.650286175310612
+      ],
+      "failures_by_seat": {}
+    },
+    {
+      "origin_xz_m": 4096,
+      "max_translation_error_um": 222.9041557535976,
+      "failing_pairs": 22,
+      "minimum_surplus_um": -19.72686835277102,
+      "limiting_seat": "bushing-1-7",
+      "probe_offset_um": [
+        100,
+        200
+      ],
+      "limiting_shift_xz_um": [
+        -156.25024535054212,
+        107.42002632468939
+      ],
+      "failures_by_seat": {
+        "bushing-1-7": 22
+      }
+    }
+  ]
+}

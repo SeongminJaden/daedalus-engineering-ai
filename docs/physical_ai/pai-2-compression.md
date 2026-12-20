@@ -13376,3 +13376,18 @@ Run `python -m scripts.workcell_proxy_translation RETURNED_400.glb` for the [tra
 Translating a proxy horizontally by distance d moves its projection by at most d. The distance from the pin axis to the nearest projected triangle therefore decreases by at most d. Every translation of Euclidean length at most 35.71 µm preserves the reserve in this calculation. This is a bound on total shift, not an allowance on each axis.
 
 At `bushing-1-7` with probe offset (+100, +200) µm, translate the proxy toward the axis along the recorded XZ direction. A 35.72 µm shift misses the reserve by 0.0031 µm. Replaying the explicit mesh translation and moving the pivot oppositely agree within 0.000001 µm. The failure concerns the specified reserve. The pin still has positive clearance. The calculation excludes rotation, deformation and errors in the direction estimate beyond the sampled grid.
+
+### Precision of collision transforms
+
+Run `python -m scripts.workcell_proxy_precision RETURNED_400.glb` for the [local GLB round trips](workcell-proxy-precision-v1.json). Add the same distance to X and Z in every collision node translation, round the sum to binary32, export and reload the GLB, then subtract the origin in double precision. Keep the visual guidance and pin pivot in the local frame. This models mixed precision in a downstream application. The WEB export stays unchanged.
+
+| Origin added per axis (m) | Largest translation error (µm) | Minimum surplus over 25 µm (µm) | Misses out of 900 |
+|---:|---:|---:|---:|
+| 0 | 0.022 | 35.715 | 0 |
+| 256 | 16.379 | 33.942 | 0 |
+| 512 | 30.592 | 39.731 | 0 |
+| 1,024 | 60.396 | 2.662 | 0 |
+| 2,048 | 128.911 | 69.810 | 0 |
+| 4,096 | 222.904 | −19.727 | 22 |
+
+For the 19.10 mm stock, all 22 misses occurred at `bushing-1-7`. The worst case retained 5.27 µm of positive clearance. The direction of rounding matters, so the sampled origins do not define a monotonic cutoff. Keeping relative transforms near the local origin preserved the reserve for these placements. The trial did not measure GPU arithmetic or the optimizer's internal coordinate precision.

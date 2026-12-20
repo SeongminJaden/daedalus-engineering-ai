@@ -1126,3 +1126,5 @@ The [upper-wall replay](embodiment-wall-profile-schedule-upper-v1.json) adds two
 The [wall midpoint comparison](embodiment-wall-profile-schedule-midpoint-v1.json) contributes two simulated development trajectories. The endpoint averages are predictions derived from earlier runs. Keep their signed residuals separate from simulated measurements.
 
 The [retimed schedule index](embodiment-wall-profile-evidence-v1.json) adds no trajectories. Join by station, physical wall, assignment and velocity phase. Preserve the evidence role and source digest for observed rows. Missing metrics on an unsampled row mean unknown. An interrupted replay retains its failure status.
+
+The [second schedule checkpoint](embodiment-wall-profile-evidence-v2.json) adds two station 02 trajectories. Verify the parent digest and retain the latest record for each coordinate when counting simulations across checkpoints.

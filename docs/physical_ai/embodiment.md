@@ -2541,7 +2541,7 @@ Both simulations passed. Tracking, stiffness margin, displacement and mass fell 
 
 ### Retimed schedule coverage
 
-The [evidence table](embodiment-wall-profile-evidence-v1.json) records 24 combinations of two development stations, three wall thicknesses, two geometry assignments and two velocity quantizer phases. All 12 simulated cases passed. The other 12 have no measurements. The [site view](https://SeongminJaden.github.io/daedalus-engineering-ai/#schedule-coverage) links each measured row to its trajectory archive.
+The [first checkpoint](embodiment-wall-profile-evidence-v1.json) records 24 combinations of two development stations, three wall thicknesses, two geometry assignments and two velocity quantizer phases. At this checkpoint 12 cases passed and 12 were untested. The [second checkpoint](#upper-wall-at-station-02) adds two simulations. The [site view](https://SeongminJaden.github.io/daedalus-engineering-ai/#schedule-coverage) links each measured row to its trajectory archive.
 
 | Physical wall | Station 01 tested | Station 02 tested |
 |---|---:|---:|
@@ -2557,3 +2557,18 @@ python -m projects.manipulator.embodiment_wall_profile_evidence \
 ```
 
 This query returns `unknown`. Omitting all four arguments rebuilds the complete record. Out-of-grid queries are rejected.
+
+### Upper wall at station 02
+
+The [second checkpoint](embodiment-wall-profile-evidence-v2.json) retains the previous records and fills two station 02 cases at 5.98 mm. The [primary replay](embodiment-wall-profile-station-upper-v1.json) used the frozen controller schedule and a nominal support rating of 2,030,000 N·m/rad.
+
+| Assignment and phase | Tracking RMS (mm) | Effective stiffness margin (N·m/rad) | Peak displacement (µm) |
+|---|---:|---:|---:|
+| Matched, zero | 8.393254 | 330,297 | 0.899655 |
+| Torque only, half bin | 8.271140 | 323,424 | 0.901951 |
+
+Both passed. The second checkpoint has 14 passing simulations and ten untested conditions. The predictor and estimator use 5.96 mm in the torque-only case. These runs share the development fixture family.
+
+```sh
+python -m projects.manipulator.embodiment_wall_profile_evidence_v2 --station panel_rows-02 --wall-mm 5.98 --assignment torque_only --velocity-phase 0.5
+```

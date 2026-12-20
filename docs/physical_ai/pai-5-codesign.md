@@ -98,3 +98,5 @@ The [5.98 mm endpoint](embodiment.md#retimed-schedule-at-the-upper-wall) passed 
 The [5.96 mm midpoint](embodiment.md#midpoint-of-the-wall-range) passed both selected conditions. The 0.531 µm tracking residual at matched zero phase matters against only 2.531 µm of simulated headroom.
 
 [Schedule coverage](embodiment.md#retimed-schedule-coverage) is complete at 5.94 mm on both stations. The two thicker walls have partial station 01 coverage and no station 02 runs for the retimed schedule.
+
+[Station 02 at the upper endpoint](embodiment.md#upper-wall-at-station-02) passed matched zero and torque-only half phase. The other two station 02 upper-wall combinations remain untested.

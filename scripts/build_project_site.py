@@ -18,10 +18,15 @@ def entry_limits(entry, visual_sha256, keys):
 
 
 def schedule_view():
-    raw = (ROOT / 'docs/physical_ai/embodiment-wall-profile-evidence-v1.json').read_bytes()
-    if hashlib.sha256(raw).hexdigest() != '6109bb47678c5bf0b98e9ffb6933b40dc7a7a435095074347dac16fca68108f8':
+    raw = (ROOT / 'docs/physical_ai/embodiment-wall-profile-evidence-v2.json').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != '5a1b7d81674ac2702417d906a2af47a462c7c1db42691f5b7c8f17c14aa973c6':
         raise ValueError("Unexpected schedule evidence")
-    records = json.loads(raw)['records']
+    evidence = json.loads(raw)
+    records = evidence['records']
+    counts = evidence['counts']
+    if len(records) != 24 or any(sum(r['status'] == k for r in records) != counts[k]
+                                 for k in ('pass', 'fail', 'unknown')):
+        raise ValueError("Unexpected schedule counts")
     groups = []
     roles = {'selection_replay': 'Selection', 'station01_followup': 'Follow-up',
              'station_transfer': 'Station transfer', 'wall_transfer': 'Wall transfer'}
@@ -49,7 +54,9 @@ def schedule_view():
                           '<thead><tr><th>Model · phase</th><th>Evidence</th><th>RMS (mm)</th>'
                           '<th>Margin (N·m/rad)</th><th>Peak (µm)</th></tr></thead>'
                           f'<tbody>{"".join(rows)}</tbody></table></div></details>')
-    return '\n'.join(groups)
+    summary = (f'<p>Across 24 development conditions, {counts["pass"]} passed, {counts["fail"]} failed '
+               f'and {counts["unknown"]} remain untested.</p>')
+    return summary + '\n'.join(groups)
 
 
 def render():
