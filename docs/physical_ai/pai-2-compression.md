@@ -12627,3 +12627,16 @@ Run `python -m scripts.workcell_jacket_joint_loss` for the [combined error study
 | GLB, 2.26 mm | 0/40 | 0/40 |
 
 Exact GLB coordinates distinguish some crops through small deviations from nominal spacing. At 2.26 mm neither layout resolves any view under every possible substitution. With the spaced marks, 18 views still resolve when the observed colors are correct but the classifier allows a substitution. These are bounds on overlapping synthetic views. They do not estimate camera error rates.
+
+### Scan direction after a missed detection
+
+Run `python -m scripts.workcell_jacket_direction` for the [cue comparison](workcell-jacket-direction-v1.json). Fix the five-strand crop, one missing detection and at most one substitution of a remaining landmark. Direction tells the classifier whether indices increase or decrease. Crop origin gives the lowest index before deletion. Neither cue locates the missing strand. Counts below require a unique visible class vector under every permitted reading.
+
+| Marks | Center radius | Neither cue | Direction | Crop origin | Both |
+|---|---:|---:|---:|---:|---:|
+| Adjacent | 2.24 mm | 16/40 | 24/40 | 32/40 | 36/40 |
+| Spaced | 2.24 mm | 32/40 | 40/40 | 38/40 | 40/40 |
+| Adjacent | 2.26 mm | 0/40 | 0/40 | 2/40 | 6/40 |
+| Spaced | 2.26 mm | 0/40 | 0/40 | 4/40 | 8/40 |
+
+For spaced marks at 2.26 mm, indices 0, 2, 3, 4 with C read as B can produce the same observed sequence as indices 0, 1, 3, 4 without substitution. Both have the same origin and direction. The second visible strand has opposite class in these two views. The example assumes exact pose cues and a synthetic layout.

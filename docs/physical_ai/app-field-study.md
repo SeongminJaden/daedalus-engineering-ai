@@ -391,3 +391,5 @@ The [continuous position control](pai-2-compression.md#continuous-relative-posit
 Compare the [spaced jacket marks](jacket-spaced.glb) with the [adjacent pair](jacket-pair.glb). The [placement screen](pai-2-compression.md#landmark-placement-under-bounded-localization-error) verifies the new codes at 936 local first hits. Record code survival and geometric localization separately before scoring any future exported candidate.
 
 The [combined error control](pai-2-compression.md#missing-detections-with-a-landmark-substitution) keeps the two fixture layouts fixed. Report both the number of views containing the changed landmark and the number uniquely resolved. An omitted landmark cannot also be the misread strand.
+
+For the [scan direction control](pai-2-compression.md#scan-direction-after-a-missed-detection), record direction and crop origin separately. The local replay assumes both cues are exact when supplied. Neither cue identifies the omitted strand.

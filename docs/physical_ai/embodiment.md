@@ -1807,3 +1807,18 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_error` for t
 | 6.00 mm | 655.9 µm | 60.025 kPa | 0.983138 µm | Fail |
 
 Both 0.02 mm offsets retain dwell at 2.25 s. At 1.8 MN·m/rad the lower reading exceeds the modeled 1 µm allowance by 1.59 nm. The higher reading leaves 5.29 nm. These are discrete startup errors at station 01 with the half-bin velocity origin. Neither a continuous sensor tolerance nor physical accuracy follows from the sampled model.
+
+### One support across six wall readings
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_pair` for the [six-case screen](embodiment-fixture-section-wall-pair-v1.json). At station 01 with the half-bin velocity offset, replay the four archived controls and add two readings for the 6.10 mm plant. Check the entire support interval from 90% to 100% of the nominal stiffness against each trajectory.
+
+| Actual wall | Controller input | Final position error | Displacement at 1.8 MN·m/rad |
+|---|---:|---:|---:|
+| 5.90 mm | 5.88 mm | 247.7 µm | 1.001594 µm |
+| 5.90 mm | 5.90 mm | 188.5 µm | 0.998722 µm |
+| 5.90 mm | 5.92 mm | 264.2 µm | 0.994715 µm |
+| 6.10 mm | 6.08 mm | 223.2 µm | 0.991113 µm |
+| 6.10 mm | 6.10 mm | 210.1 µm | 0.988454 µm |
+| 6.10 mm | 6.12 mm | 242.2 µm | 0.984543 µm |
+
+All six rigid simulations confirm dwell at 2.25 s without torque clipping. Only the first row exceeds the 1 µm allowance at 1.8 MN·m/rad. Its minimum effective stiffness is 1,805,601.91 N·m/rad. Allowing 10% loss gives a common nominal requirement of 2,006,225 N·m/rad rounded upward. This value covers six sampled trajectories at one station and encoder origin. It does not establish a continuous thickness tolerance.

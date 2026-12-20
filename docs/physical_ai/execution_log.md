@@ -16420,3 +16420,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Thinner arm](embodiment.md#wall-measurement-error-on-the-thinner-arm) exceeds the displacement limit by 1.59 nm at a 5.88 mm reading despite successful dwell. Next repeat the signed 0.02 mm input errors on the 6.10 mm plant. Determine the common nominal support needed for both plants at 10% stiffness loss, retaining the discrete scope.
 
 [Combined jacket errors](pai-2-compression.md#missing-detections-with-a-landmark-substitution) eliminate guaranteed coverage at a 2.26 mm radius on both layouts. Next condition on known scan direction and quantify what remains ambiguous when the absolute strand index is unknown. Local controls only. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Six wall conditions and scan direction — 2026-12-20 KST
+
+[Six wall readings](embodiment.md#one-support-across-six-wall-readings) all meet rigid dwell. The 5.90 mm plant read as 5.88 mm governs structural sizing. Next replay this combination and the exact 5.90 mm control at the zero velocity origin. Test the frozen 2,006,225 N·m/rad nominal support under 10% loss.
+
+[Known scan direction](pai-2-compression.md#scan-direction-after-a-missed-detection) resolves every spaced view at 2.24 mm but none under every substitution at 2.26 mm. Next test a second aligned view with a different missing strand and a shared landmark substitution. Offline fixture only. No organizer mail update. Live reports and APP eligibility remain unverified. No uploads or spending.

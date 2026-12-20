@@ -357,3 +357,5 @@ The [hold mass intervention](embodiment.md#hold-mass-intervention-on-row-01) res
 [Known-wall calibration](embodiment.md#calibration-with-known-wall-thickness) restores dwell at both simulated thicknesses. The 5.9 mm case retains 1.28 nm of displacement margin, making it the first candidate for measurement-error tests.
 
 [Supplied wall errors](embodiment.md#wall-measurement-error-on-the-thinner-arm) preserve rigid dwell at both ±0.02 mm offsets. The lower reading misses the modeled displacement limit, motivating a separate support check.
+
+[Common support sizing](embodiment.md#one-support-across-six-wall-readings) requires 2,006,225 N·m/rad nominal stiffness for the six wall cases at up to 10% loss. The thin wall with a negative measurement error governs.
