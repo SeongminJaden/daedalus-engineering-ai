@@ -611,3 +611,5 @@ The [depth control](pai-2-compression.md#camera-relative-depth-comparison) compa
 The [phase sweep](pai-2-compression.md#sampling-phase-and-depth-sensitivity) is a local reference for subpixel sensitivity. Record grid origin and pitch alongside numerical precision in a future APP comparison.
 
 The [equal-ray comparison](pai-2-compression.md#equal-ray-budgets-across-sampling-directions) uses four synthetic exposures per image. It provides a reference for directional sampling. No APP timing or device result was collected.
+
+The [roll comparison](pai-2-compression.md#camera-roll-and-directional-sampling) provides a local four-exposure baseline for rotated inspection views. It has no APP performance measurements.

@@ -1154,3 +1154,5 @@ The [riser qualification archive](embodiment-transfer-qualification-v1.json) rec
 The [command archive](embodiment-transfer-commands-v1.json) separates the nominal payload used to generate commands from the two loads used for evaluation. The four combinations of encoder phase and model assignment share each path and wall screen. This step adds zero closed-loop episodes.
 
 The [first feedback archive](embodiment-transfer-closed-loop-v1.json) adds two failed reserved episodes. Retain tracking, dwell and structural labels separately. Keep the 22 unexecuted entries out of outcome denominators. The panel replay is a development control.
+
+The [second feedback checkpoint](embodiment-transfer-closed-loop-v2.json) retains both original episodes and adds two half-bin trials. Pair by station, physical wall and model assignment. The new development digest receipt is a reproducibility check and adds no reserved episodes.

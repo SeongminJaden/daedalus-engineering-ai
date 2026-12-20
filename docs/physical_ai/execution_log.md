@@ -16900,3 +16900,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Both 5.94 mm matched zero-phase cases](embodiment.md#inspection-riser-feedback-replay) failed displacement and stiffness margin. Preserve both. The development control matched numerically after tuple normalization. Its initial receipt lacks the direct live hash. Next verify full digest parity with the updated runner and advance the next registered condition at both stations, retaining all previous outcomes and fixed limits.
 
 [Equal-ray sampling](pai-2-compression.md#equal-ray-budgets-across-sampling-directions) detected the known horizontal displacement at 8/8 positions versus 4/8 for square sampling. Next test the same layouts with a rotated camera to isolate directional bias. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Half-bin feedback and camera roll — 2026-12-21 KST
+
+[Checkpoint two](embodiment.md#inspection-riser-encoder-phases) records direct development digest parity and four structural failures. Next advance the registered 5.94 mm torque-only zero-phase pair with the frozen 5.92 mm predictor and estimator, retaining the verified parity receipt and prior trials. Use a shared extension runner for subsequent pairs.
+
+[Camera roll](pai-2-compression.md#camera-roll-and-directional-sampling) reversed the directional ranking. Test the exploratory stratified pattern without modification on intermediate angles and a separate edge before generalizing. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.

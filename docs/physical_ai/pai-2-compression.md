@@ -13536,3 +13536,16 @@ Run `python -m scripts.workcell_seam_interlace` to reproduce the [directional sa
 | Vertical | 8 × 2 | 2/8 | 16 |
 
 Horizontal sampling spread the same number of changed rays across more positions. At 4096 m, subtracting the camera origin in binary64 before casting reproduced all reference masks. Adding world coordinates in binary32 erased every detection. These synthetic exposures share a static scene. Equal ray counts do not imply equal acquisition time or a benefit for edges of unknown orientation.
+
+### Camera roll and directional sampling
+
+Run `python -m scripts.workcell_seam_roll` to reproduce the [roll comparison](workcell-seam-roll-v1.json). Rotate the orthographic grid around its viewing axis while retaining the original edge and eight base-X scan positions. The rectangular field rotates with the camera. Each image uses 32 rays in four exposures. A fourth, exploratory layout assigns each horizontal and vertical quarter-pixel stratum to exactly one exposure. The vertical order is 2, 4, 1, 3 as the horizontal stratum increases.
+
+| Camera roll | Square | Horizontal | Vertical | Stratified |
+|---:|---:|---:|---:|---:|
+| 0° | 4/8 | 8/8 | 2/8 | 8/8 |
+| 45° | 6/8 | 8/8 | 8/8 | 8/8 |
+| 90° | 4/8 | 2/8 | 8/8 | 8/8 |
+| 135° | 5/8 | 8/8 | 8/8 | 8/8 |
+
+A quarter turn reversed the advantage of horizontal over vertical sampling. The stratified layout detected the displacement at all 32 sampled angle and position combinations. It was added after inspecting the directional comparison. This result is exploratory and does not establish orientation independence. The calculation uses binary64 local coordinates without optical blur or noise.

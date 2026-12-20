@@ -22,11 +22,13 @@ def adapter(model,task,design,command):
                 feed=dict(task_sha256=task["task_sha256"],design_sha256=design["design_sha256"],command_ik=command["command_ik"]))
 
 
-def run(command_input, protocol):
-    cell=protocol["evaluation_cells_per_target"][0]
+def run(command_input, protocol, cell_index=0):
+    if type(cell_index) is not int or cell_index not in (0,1):
+        raise ValueError("Unsupported registered cell")
+    cell=protocol["evaluation_cells_per_target"][cell_index]
     if cell != dict(assignment="matched", physical_wall_mm=5.94, predictor_and_estimator_wall_mm=5.94,
-                    torque_wall_mm=5.94,velocity_phase=0.):
-        raise ValueError("First frozen cell mismatch")
+                    torque_wall_mm=5.94,velocity_phase=(0.,.5)[cell_index]):
+        raise ValueError("Frozen matched cell mismatch")
     f=protocol["controller"]["cumulative_adoption_fractions"]
     task=command_input["task"]
     return pilot.simulate(len(f),wall_mm=cell["physical_wall_mm"],adoption_fractions=f,task_id=task["task_id"],
@@ -63,19 +65,19 @@ def parity_summary(old,got,task_id,sha):
     return result
 
 
-def riser(task_id):
+def riser(task_id, *, cell_index=0):
     manifest,protocol=cmds.qualification.assets()
     commands=fixture.load(COMMANDS,COMMANDS_SHA)
     task,=(t for t in manifest["tasks"] if t["task_id"]==task_id)
     record,=(s for s in commands["stations"] if s["task_sha256"]==task["task_sha256"])
-    cell=protocol["evaluation_cells_per_target"][0]
+    cell=protocol["evaluation_cells_per_target"][cell_index]
     condition,=(c for c in record["conditions"] if all(c[k]==v for k,v in cell.items()))
     if condition["status"]!="eligible":
         return dict(task_id=task_id,task_sha256=task["task_sha256"],condition=cell,status="excluded",reason=condition["reason"])
     _,design,arm=next(t for t in cmds.qualification.frozen_arms() if t[0]=="candidate")
     if design["design_sha256"]!=protocol["embodiment"]["reference_candidate_sha256"]:
         raise ValueError("Frozen arm mismatch")
-    trial=run(adapter(arm,task,design,record["command"]),protocol)
+    trial=run(adapter(arm,task,design,record["command"]),protocol,cell_index)
     control=fixture.load(evidence.CONTROL,protocol["source_sha256"][evidence.CONTROL])
     score=evidence.cell(0,trial,control)
     failures=list(score["failure_reasons"])

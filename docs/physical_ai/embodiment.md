@@ -2761,3 +2761,14 @@ The [first reserved simulations](embodiment-transfer-closed-loop-v1.json) used 5
 These two failures exclude an all-condition pass for the selected design on the new fixture. The remaining 22 conditions are unexecuted. Structural estimates use simulated loads without feeding deflection back into the controller. No physical measurements were collected.
 
 Run `python -m projects.manipulator.embodiment_transfer_closed_loop` to replay the panel control before the two reserved simulations. The initial diagnostic compared all 11 development fields. Ten matched directly. The structural peak records matched after normalizing coordinate tuples to JSON arrays. The diagnostic retained only the differing field, so the archived receipt reports value agreement and lacks a direct digest of the complete live replay. Subsequent runs compute the complete digest.
+
+### Inspection riser encoder phases
+
+Run `python -m projects.manipulator.embodiment_transfer_closed_loop_v2` to reproduce the [second checkpoint](embodiment-transfer-closed-loop-v2.json). A direct canonical digest of the complete 768-sample development replay record matched the archived digest before the two additional trials. Both used 5.94 mm matched models with a half-bin shift of the velocity encoder origin.
+
+| Station | RMS at zero / half bin (mm) | Peak displacement at zero / half bin (µm) |
+|---|---:|---:|
+| 01 | 8.188753 / 8.159311 | 1.265639 / 1.265889 |
+| 02 | 8.177232 / 8.168418 | 1.180886 / 1.180954 |
+
+Tracking RMS decreased at both stations. The half-bin runs still exceeded the 1 µm sampled displacement limit and missed the stiffness margin requirement. Both passed dwell with zero torque clips. The four failures cover one wall and one assignment. Twenty conditions remain unexecuted.

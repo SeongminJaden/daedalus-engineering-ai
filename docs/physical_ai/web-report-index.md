@@ -76,3 +76,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Sampling phase](pai-2-compression.md#sampling-phase-and-depth-sensitivity) changes visibility even in the local binary64 reference. Preserve the reference mask for each grid before comparing exports. No WEB run was performed.
 
 [Directional sampling](pai-2-compression.md#equal-ray-budgets-across-sampling-directions) compares three layouts locally. Count detected positions separately from changed rays when assessing a later WEB export.
+
+[Camera roll](pai-2-compression.md#camera-roll-and-directional-sampling) reversed the directional ranking on an unchanged synthetic seam. These local ray counts do not measure WEB output.

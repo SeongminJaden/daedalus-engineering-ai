@@ -71,7 +71,7 @@ def test_transfer_section_matches_protocol():
     assert protocol["transfer_execution"]["executed_cases"] == 0
     fixture = ROOT / "docs/physical_ai/embodiment-transfer-fixture-v1.json"
     registration = json.loads(fixture.read_bytes())
-    assert fixture.name in section and "Two of 24 controller simulations have run" in section
+    assert fixture.name in section and "Four of 24 controller simulations have run" in section
     assert registration["assignment"]["total_assigned"] == 24
     assert registration["assignment"]["executed_cases"] == 0
     qualification = ROOT / "docs/physical_ai/embodiment-transfer-qualification-v1.json"
@@ -87,8 +87,8 @@ def test_transfer_section_matches_protocol():
                for wall in station["physical_load_screens"] for load in wall["loads"]
                for j in load["joint_peaks"] if j["joint"] == "j2_shoulder")
     assert f"{peak:.4f} N·m" in section
-    archive = ROOT / "docs/physical_ai/embodiment-transfer-closed-loop-v1.json"
+    archive = ROOT / "docs/physical_ai/embodiment-transfer-closed-loop-v2.json"
     result = json.loads(archive.read_bytes())
-    assert archive.name in section and result["executed_cases"] == 2
+    assert archive.name in section and result["executed_cases"] == 4
     assert all("sampled_displacement" in c["failure_reasons"] for c in result["cases"])
-    assert sum(r["status"] == "unexecuted" for r in result["roster"]) == 22
+    assert sum(r["status"] == "unexecuted" for r in result["roster"]) == 20

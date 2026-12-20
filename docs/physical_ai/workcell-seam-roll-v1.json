@@ -1,0 +1,331 @@
+{
+  "center_shifts_um": [
+    -3.5,
+    -2.5,
+    -1.5,
+    -0.5,
+    0.5,
+    1.5,
+    2.5,
+    3.5
+  ],
+  "offsets_pixels": {
+    "horizontal": [
+      [
+        -0.375,
+        0.0
+      ],
+      [
+        -0.125,
+        0.0
+      ],
+      [
+        0.125,
+        0.0
+      ],
+      [
+        0.375,
+        0.0
+      ]
+    ],
+    "square": [
+      [
+        -0.25,
+        -0.25
+      ],
+      [
+        -0.25,
+        0.25
+      ],
+      [
+        0.25,
+        -0.25
+      ],
+      [
+        0.25,
+        0.25
+      ]
+    ],
+    "stratified": [
+      [
+        -0.375,
+        -0.125
+      ],
+      [
+        -0.125,
+        0.375
+      ],
+      [
+        0.125,
+        -0.375
+      ],
+      [
+        0.375,
+        0.125
+      ]
+    ],
+    "vertical": [
+      [
+        0.0,
+        -0.375
+      ],
+      [
+        0.0,
+        -0.125
+      ],
+      [
+        0.0,
+        0.125
+      ],
+      [
+        0.0,
+        0.375
+      ]
+    ]
+  },
+  "rays_per_image": 32,
+  "results": [
+    {
+      "detections": 4,
+      "hits": [
+        0,
+        0,
+        4,
+        4,
+        0,
+        0,
+        4,
+        4
+      ],
+      "layout": "square",
+      "roll_deg": 0
+    },
+    {
+      "detections": 8,
+      "hits": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "horizontal",
+      "roll_deg": 0
+    },
+    {
+      "detections": 2,
+      "hits": [
+        8,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "layout": "vertical",
+      "roll_deg": 0
+    },
+    {
+      "detections": 8,
+      "hits": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "stratified",
+      "roll_deg": 0
+    },
+    {
+      "detections": 6,
+      "hits": [
+        2,
+        4,
+        4,
+        0,
+        4,
+        4,
+        0,
+        4
+      ],
+      "layout": "square",
+      "roll_deg": 45
+    },
+    {
+      "detections": 8,
+      "hits": [
+        3,
+        2,
+        3,
+        4,
+        2,
+        2,
+        4,
+        3
+      ],
+      "layout": "horizontal",
+      "roll_deg": 45
+    },
+    {
+      "detections": 8,
+      "hits": [
+        2,
+        2,
+        4,
+        4,
+        2,
+        2,
+        4,
+        4
+      ],
+      "layout": "vertical",
+      "roll_deg": 45
+    },
+    {
+      "detections": 8,
+      "hits": [
+        2,
+        6,
+        4,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "layout": "stratified",
+      "roll_deg": 45
+    },
+    {
+      "detections": 4,
+      "hits": [
+        0,
+        0,
+        8,
+        8,
+        0,
+        0,
+        8,
+        8
+      ],
+      "layout": "square",
+      "roll_deg": 90
+    },
+    {
+      "detections": 2,
+      "hits": [
+        16,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "layout": "horizontal",
+      "roll_deg": 90
+    },
+    {
+      "detections": 8,
+      "hits": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "layout": "vertical",
+      "roll_deg": 90
+    },
+    {
+      "detections": 8,
+      "hits": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "layout": "stratified",
+      "roll_deg": 90
+    },
+    {
+      "detections": 5,
+      "hits": [
+        0,
+        4,
+        4,
+        0,
+        4,
+        4,
+        0,
+        4
+      ],
+      "layout": "square",
+      "roll_deg": 135
+    },
+    {
+      "detections": 8,
+      "hits": [
+        3,
+        2,
+        3,
+        4,
+        2,
+        2,
+        4,
+        3
+      ],
+      "layout": "horizontal",
+      "roll_deg": 135
+    },
+    {
+      "detections": 8,
+      "hits": [
+        4,
+        2,
+        2,
+        4,
+        2,
+        2,
+        4,
+        2
+      ],
+      "layout": "vertical",
+      "roll_deg": 135
+    },
+    {
+      "detections": 8,
+      "hits": [
+        2,
+        5,
+        4,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "layout": "stratified",
+      "roll_deg": 135
+    }
+  ],
+  "schema": "daedalus.seam_roll.v1",
+  "source_sha256": "b9a709ff3ef3031861f0f62fcabca264dfb6cbd37ee24a3f8d0021fbd8a905d2"
+}
