@@ -19,13 +19,14 @@ def terms(arm,q,v,mass,com):
             ref.inverse_dynamics(arm,q,v,np.zeros(arm.dof),ref.DENSITY)+gravity+bias)
 
 
-def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False):
+def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_plant=False, estimator_uses_plant=False):
     task_id,role,_=CELL
     spec=ref.load_spec((ref.ROOT/"embodiment-task-family-v1.json").read_bytes())
     model,task,design=ref.inputs(role,task_id)
     plant=section_arm(model,dims)
     predictor_model=plant if predictor_uses_plant else model
     torque_model=plant if torque_uses_plant else model
+    estimator_model=plant if estimator_uses_plant else model
     ctrl=spec["controller"]
     com=ctrl["known_payload_center_tool_m"]
     nominal_mass=ctrl["nominal_payload_kg"]
@@ -62,11 +63,11 @@ def trial(dims, *, prefix_updates=None, predictor_uses_plant=False, torque_uses_
     violation=None
     for i in range(steps if prefix_updates is None else prefix_updates):
         if i==INTERVALS+1:
-            first=estimate_delayed(model,early)
+            first=estimate_delayed(estimator_model,early)
             if first["mass_kg"] is not None:
                 nominal_mass=first["mass_kg"]
         if i==transfer:
-            second=blend(first,hold_fit(model,list(window)))
+            second=blend(first,hold_fit(estimator_model,list(window)))
             if second["mass_kg"] is not None:
                 nominal_mass=second["mass_kg"]
         goal,gv,ga=((spline(i*dt,nu=o) for o in range(3)) if i<transfer else

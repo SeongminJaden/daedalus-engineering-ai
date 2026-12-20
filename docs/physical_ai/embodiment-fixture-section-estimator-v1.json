@@ -1,0 +1,140 @@
+{
+  "assessment": {
+    "any_clipping": false,
+    "completed": true,
+    "dwell_achieved": true,
+    "early_mass_error_kg": -0.001058578356538109,
+    "hold_model_mass_error_kg": -0.0010430524183335788,
+    "late_fit_error_kg": -0.0010275264801290485
+  },
+  "estimator_section_mm": [
+    80,
+    100,
+    6
+  ],
+  "paired": {
+    "first_fit_input_sha256": "9b87f8ba78e8de7524fc6a1cd3a99773ea3d20f64c85b06bf03a3049bcd7524d",
+    "terminal_angle_change_rad": -0.2689902612339335,
+    "terminal_position_change_m": -0.03758054262754109,
+    "transfer_position_rms_change_m": -0.01631161445816759
+  },
+  "physical_payload_kg": 0.55,
+  "previous_assessment": {
+    "any_clipping": false,
+    "completed": true,
+    "dwell_achieved": false,
+    "early_mass_error_kg": 0.10101402029867002,
+    "hold_model_mass_error_kg": 0.11048809148548555,
+    "late_fit_error_kg": 0.1199621626723012
+  },
+  "previous_estimator_section_mm": [
+    50,
+    70,
+    4
+  ],
+  "run": {
+    "at_2s": {
+      "angle_rad": 0.00243694965220004,
+      "position_base_m": [
+        -3.412963676641123e-05,
+        -0.0004994889851430706,
+        3.7518589661701685e-05
+      ],
+      "position_norm_m": 0.0005020574896914345,
+      "rotation_vector_base_rad": [
+        0.000764358852079889,
+        -0.0012223414942484506,
+        -0.001964779993801717
+      ],
+      "tick": 96,
+      "time_s": 2.0
+    },
+    "at_4s": {
+      "angle_rad": 0.003215795028408892,
+      "position_base_m": [
+        -4.620663889587373e-05,
+        -0.000410218062887463,
+        -2.1194540107571935e-05
+      ],
+      "position_norm_m": 0.00041335592547775055,
+      "rotation_vector_base_rad": [
+        0.001568733832393273,
+        1.249358550069108e-05,
+        -0.0028071793206286984
+      ],
+      "speed_m_s": 4.4530734896293334e-07,
+      "tick": 192,
+      "time_s": 4.0
+    },
+    "clip_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "criterion": {
+      "ever_qualified": true,
+      "first_confirmed_s": 2.2708333333333335,
+      "first_entry_s": 2.0208333333333335,
+      "first_qualifying_interval_start_s": 2.0208333333333335,
+      "last_sample_finishes_dwell": true,
+      "longest_observed_residence_s": 1.9791666666666667,
+      "observed_exits_after_confirmation_s": []
+    },
+    "fit": {
+      "first_sample_s": 0.0,
+      "intervals": 48,
+      "last_sample_s": 0.5,
+      "mass_kg": 0.5489414216434619,
+      "raw_history_sha256": "9b87f8ba78e8de7524fc6a1cd3a99773ea3d20f64c85b06bf03a3049bcd7524d",
+      "residual_rms_nm": 0.044168413204561115,
+      "rms_sensitivity_nm_per_kg": 2.0245068939925925,
+      "status": "interior",
+      "unbounded_estimate_kg": 0.5489414216434619,
+      "update_index": 49,
+      "update_s": 0.5104166666666666
+    },
+    "hold_fit": {
+      "late_fit": {
+        "first_sample_s": 1.4895833333333333,
+        "intervals": 48,
+        "last_sample_s": 1.9895833333333333,
+        "mass_kg": 0.548972473519871,
+        "raw_history_sha256": "744227ce299c01bae389bd8ca05568b05084a4f1304754604c46194c58531dd5",
+        "residual_rms_nm": 0.0558751606527517,
+        "rms_sensitivity_nm_per_kg": 2.2918782346859308,
+        "status": "interior",
+        "unbounded_estimate_kg": 0.548972473519871,
+        "update_index": 192,
+        "update_s": 2.0
+      },
+      "mass_kg": 0.5489569475816665,
+      "status": "equal_weight"
+    },
+    "peak_requested_nm": [
+      0.027439552694888195,
+      5.3791931159538064,
+      2.5720823077451582,
+      0.358510158055229,
+      1.3766275266909562,
+      0.023010279158857165
+    ],
+    "rigid_command_tracking_rms_m": 0.008263239288265764,
+    "status": "completed",
+    "transfer_orientation_rms_rad": 0.059502518246831344,
+    "transfer_position_rms_m": 0.008262121095061713,
+    "updates": 384,
+    "width_height_wall_mm": [
+      80,
+      100,
+      6
+    ]
+  },
+  "schema": "daedalus.fixture_section_estimator.v1",
+  "scope": "Only the estimator geometry changes, in both delayed fits. Subsequent observations may change after the first update. Physical payload is used for simulation and post-run error calculation.",
+  "source_sha256": "92db6366c1d8ee0ea9039e1ec0504068b980bf0f4a53c22e21edfaea4f018005",
+  "task_id": "panel_rows-02",
+  "task_sha256": "feab321fe78d8550c5c1e8056ea735a39145305818d6b3a88035d0c948d43179"
+}

@@ -321,3 +321,5 @@ The [matched tracking interval](embodiment.md#matched-tracking-interval) isolate
 Compare [predictor and torque models](embodiment.md#predictor-and-torque-models) using both Cartesian tracking and joint travel. The predictor-only change avoids the sampled violation while increasing position error.
 
 The [heavy section hold](embodiment.md#heavy-section-terminal-hold) ends with low tool speed and a large position error. Require simultaneous pose and speed compliance throughout the dwell interval.
+
+[Matching the payload estimator to the plant](embodiment.md#estimator-geometry-and-terminal-error) restores dwell on the development transfer. Compare other tasks under the same controller settings before changing the section ranking.

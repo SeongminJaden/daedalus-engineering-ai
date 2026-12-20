@@ -956,3 +956,5 @@ The [matched tracking interval](embodiment-fixture-section-prefix-v1.json) inclu
 The [controller model comparison](embodiment-fixture-section-models-v1.json) records plant, predictor and torque-model section dimensions separately. Treat the four combinations as one paired experiment. A successful prefix does not supply a terminal score.
 
 The [heavy section hold](embodiment-fixture-section-hold-v1.json) preserves signed payload estimation errors and terminal pose residuals. Completion of the simulation and qualification of the dwell are separate labels. Retain completed failures.
+
+The [estimator replay](embodiment-fixture-section-estimator-v1.json) pairs two closed-loop outcomes by the initial observation digest and update schedule. The second estimation window follows the first intervention. Its samples can differ across runs.

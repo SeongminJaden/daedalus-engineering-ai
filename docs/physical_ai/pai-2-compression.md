@@ -12427,3 +12427,9 @@ Run `python -m scripts.workcell_edge_dropout WEB_400.glb` for the [single-edge c
 | Both | 13.949 | 13.950 | 0, 5 |
 
 Both single-edge cases retain all 20 targets through 10 µm. Using both edges increases the translation allowance by at least 1.09 µm in this scene. The experiment assumes correct association of the visible edge. It does not measure camera detection under occlusion.
+
+### Single-edge contact replay
+
+Run `python -m scripts.workcell_edge_contact WEB_400.glb` for the [endpoint offsets and tray margins](workcell-edge-contact-v1.json). Move the two observed endpoints in opposite directions within their 5 µm disks. Refit the rotation about the fixed tray center and apply the same translation to all five targets.
+
+In archived job 400, the minimum-Z edge reaches facet 94 at target 5 on tray 2 at 12.644 µm. The maximum-Z edge reaches that facet at target 3 at 12.856 µm. The other four targets retain at least 3.33 µm clearance at either event. Moving 0.01 µm below the limiting chord clears the entire tray. Moving 0.01 µm above it blocks only the identified target. The original geometry produces the same target and facet identities.

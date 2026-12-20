@@ -1612,3 +1612,18 @@ Updating the predictor alone increased RMS error by 0.790 mm. With the heavy tor
 Run `python -m projects.manipulator.embodiment_fixture_section_hold` for the [four-second replay](embodiment-fixture-section-hold-v1.json). The predictor and torque model use the heavy section. The payload estimator retains the reference geometry. The simulated arm completes all 384 updates without a travel violation or torque clipping, yet never meets the dwell criterion.
 
 The early and late estimates are 0.6510 and 0.6700 kg for a 0.5500 kg payload. Their mean overestimates the payload by 110.5 g. Position RMS during transfer is 24.57 mm. At 4 s the tool speed is 0.011 mm/s while position and orientation errors remain 37.99 mm and 0.2722 rad. A matched estimator replay is needed to isolate the effect of its geometry.
+
+### Estimator geometry and terminal error
+
+Run `python -m projects.manipulator.embodiment_fixture_section_estimator` for the [paired estimator replay](embodiment-fixture-section-estimator-v1.json). Only the payload estimator's geometry changes. Both runs use the heavy plant, predictor and torque model. The first estimate uses identical observation histories and timing. Later observations depend on the first update.
+
+| Metric | Reference estimator | Heavy-section estimator |
+| --- | ---: | ---: |
+| Early payload error (g) | +101.014 | −1.059 |
+| Late payload error (g) | +119.962 | −1.028 |
+| Blended payload error (g) | +110.488 | −1.043 |
+| Transfer position RMS (mm) | 24.574 | 8.262 |
+| Terminal position error (mm) | 37.994 | 0.413 |
+| Terminal orientation error (rad) | 0.272206 | 0.003216 |
+
+With matched estimator geometry, the simulated tool enters tolerance at 2.021 s, completes the required 0.25 s dwell at 2.271 s and stays within tolerance through 4 s. Neither run clips torque. This result concerns one development task on a rigid plant. The separate 1 µm structural deflection criterion remains untested on this updated trajectory.

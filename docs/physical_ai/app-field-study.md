@@ -353,3 +353,5 @@ Run `python -m scripts.workcell_edge_blend docs/physical_ai/complex-workcell-001
 Run `python -m scripts.workcell_blend_paths docs/physical_ai/complex-workcell-001.glb --candidate` for the local full-tray control. The 100 rows per geometry should agree exactly for identical inputs. Compare margin distributions as well as target counts.
 
 Run `python -m scripts.workcell_edge_dropout docs/physical_ai/complex-workcell-001.glb --candidate` for the local edge-visibility control. Source and candidate brackets should agree for both single edges and the pair. Record which edge is retained.
+
+Run `python -m scripts.workcell_edge_contact docs/physical_ai/complex-workcell-001.glb --candidate` as a local control. Match both endpoint offsets, the limiting facet and the five-target clearance vector on each side of contact. These synthetic offsets assume the visible edge was identified correctly.
