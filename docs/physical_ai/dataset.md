@@ -1214,3 +1214,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Oriented tool boxes](embodiment.md#oriented-tool-boxes) pair three fixed tool orientations with their common circumsphere. Group the variants by pose digest when assigning splits.
 
 [Bracket geometry](embodiment.md#bracket-geometry) records axial fit, flange rim overlap and link separation for four variants of one tracked episode. Preserve failed contacts even when non-mounting clearance is positive.
+
+[Bracket tolerances](embodiment.md#bracket-tolerance-stack) record independent bounded inputs and witnesses for gap, interference and minimum support. The bounds describe one synthetic design without an assumed frequency distribution.

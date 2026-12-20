@@ -186,3 +186,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Tool orientation](embodiment.md#oriented-tool-boxes) changes wrist interference at constant circumsphere radius. The 90° case requires a bracket across a 22 mm flange gap before a load path can be evaluated.
 
 [Bracket geometry](embodiment.md#bracket-geometry) narrows four mounting variants to one nominal contact case. Specify fabrication tolerances and joining assumptions before evaluating load transfer.
+
+[Assembly variation](embodiment.md#bracket-tolerance-stack) requires at least 0.50 mm of axial adjustment under the assumed tolerances. Include measurement error and adjustment resolution before selecting a joint.

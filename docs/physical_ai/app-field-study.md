@@ -671,3 +671,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Tilted backing](pai-2-compression.md#tilted-backing-across-a-depth-gate) isolates 19 missed detections in the local minimum-depth approximation. The synthetic study uses no service output.
 
 [Sampling density](pai-2-compression.md#subpixel-sampling-density) checks seven local threshold detections against continuous pixel coverage. All share a 37° camera roll.
+
+[Camera alignment](pai-2-compression.md#camera-alignment-on-tilted-jaws) changed seven local classifications with geometry held fixed. Match camera registration before attributing a visibility change to compression.

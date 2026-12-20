@@ -3110,3 +3110,11 @@ Only this placement passed both contact and clearance checks. Shortening the str
 The wrist pitch body limited separation over 768 joint-linear intervals. Adding the nominal bracket reduced the lower bound for the five non-mounting links from 102.141 to 80.449 mm. This geometric calculation omits fastening, fabrication tolerances, joint strength and added inertia.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket`.
+
+### Bracket tolerance stack
+
+The [illustrative tolerance study](embodiment-riser-bracket-tolerance-v1.json) assigns independent half-widths of 0.10 mm to strut length and 0.15 mm to standoff. Subtracting length from standoff gives a range from 0.25 mm interference to 0.25 mm gap. A proposed adjustable joint would need at least 0.50 mm of total axial travel centered on nominal before allowing for measurement error.
+
+With independent placement errors of ±1.5 mm in Y and ±0.5 mm in Z, the minimum projected support after axial adjustment falls from 28 to 21 mm² on the rim. The tool retains 28 mm². The area calculation partitions the placement range at rectangle edge crossings and evaluates each bilinear region at its corners. A guide limiting Y error to ±1 mm would retain full support under the stated Z tolerance.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_tolerance --y-tol-mm 1.5`. These are assumed tolerances. Locking, preload, joint strength and clearance under adjustment remain open.

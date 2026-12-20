@@ -1,0 +1,50 @@
+{
+  "full_geometry_guaranteed_without_adjustment": false,
+  "full_rim_strip_y_tolerance_mm": 1.0,
+  "minimum_adjustment_mm": {
+    "extend": 0.25,
+    "shorten": 0.25,
+    "total_travel": 0.5
+  },
+  "minimum_projected_footprints": {
+    "rim": {
+      "area_mm2": 21.0,
+      "witness_center_yz_mm": [
+        16.5,
+        -0.5
+      ]
+    },
+    "tool": {
+      "area_mm2": 28.0,
+      "witness_center_yz_mm": [
+        16.5,
+        -0.5
+      ]
+    }
+  },
+  "nominal_contact_area_mm2": 28.0,
+  "nominal_length_mm": 22.0,
+  "nominal_standoff_mm": 22.0,
+  "parent_sha256": "dfcb9fb3d442238d01aaf4adcfa6504868547d999a9625de8742779dc701be35",
+  "proposed_joint": "Measure the installed standoff and strut, adjust the effective axial length in either direction then lock it. Locate the strut on the +Y rim with a lateral guide; apply the reported footprint limit.",
+  "schema": "daedalus.riser_bracket_tolerance.v1",
+  "scope": "Independent bounded translations; fixed parallel faces and fixed cross sections. Areas are projected support available once axial contact is established. No fastener, preload, tolerance on section dimensions, strength, collision recheck or inertial change is included.",
+  "signed_gap_mm": [
+    -0.25,
+    0.25
+  ],
+  "tolerances_mm": {
+    "length": 0.1,
+    "placement_y": 1.5,
+    "placement_z": 0.5,
+    "standoff": 0.15
+  },
+  "worst_gap_witness": {
+    "length_mm": 21.9,
+    "standoff_mm": 22.15
+  },
+  "worst_interference_witness": {
+    "length_mm": 22.1,
+    "standoff_mm": 21.85
+  }
+}

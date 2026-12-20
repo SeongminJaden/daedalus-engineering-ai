@@ -13844,3 +13844,19 @@ The [density study](workcell-seam-density-v1.json) revisits all 96 comparisons w
 All grids and the continuous calculation detected the same seven cases. Each occurred at 37° roll with a nominal crossing of 1.6 µm. The continuous peak of 25.0388% leaves only 0.0388 percentage points above threshold. These views share a geometric limit and do not constitute seven independent trials. Grid agreement at a fixed camera pose leaves sensitivity to camera alignment open.
 
 Run `python -m scripts.seam_density`. The clipping reference assumes a descending plane spanning the opening and the sampled axial extent.
+
+### Camera alignment on tilted jaws
+
+The [registration sweep](workcell-seam-tilt-registration-v1.json) holds each synthetic mesh fixed and moves the common camera grid. Continuous pixel coverage was evaluated for 24 comparisons at each of 25 settings. The table counts comparisons reaching 25% coverage. Columns give lateral displacement from the original camera center in micrometres.
+
+| Roll | −1 | −0.25 | 0 | +0.25 | +1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 36.5° | 0 | 0 | 0 | 0 | 0 |
+| 36.9° | 0 | 0 | 7 | 0 | 0 |
+| 37.0° | 0 | 0 | 7 | 0 | 0 |
+| 37.1° | 0 | 0 | 7 | 0 | 7 |
+| 37.5° | 0 | 0 | 7 | 7 | 7 |
+
+At 37° either sign of a 0.25 µm displacement removed all seven detections. Each original positive survived seven settings. All 17 original negatives stayed below threshold. The selected grid measures sensitivity, with no probability distribution over camera errors. A change in the binary result alone cannot establish a change in geometry.
+
+Run `python -m scripts.seam_tilt_registration` to reproduce the local control.

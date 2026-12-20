@@ -17080,3 +17080,9 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Bracket geometry](embodiment.md#bracket-geometry) retained 80.449 mm of non-mounting separation. Next evaluate a synthetic tolerance stack for strut length, standoff and lateral placement. Report the worst axial gap, interference and remaining rim area. Separate nominal contact from assembly feasibility and state how the proposed joint would accommodate variation.
 
 [Sampling density](pai-2-compression.md#subpixel-sampling-density) preserved seven threshold detections across seven grids. Next perturb camera roll and lateral registration around 37° using continuous pixel coverage. Retain adjacent negative controls. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Mount variation and camera alignment — 2026-12-21 KST
+
+[Bracket tolerances](embodiment.md#bracket-tolerance-stack) expose 0.25 mm axial mismatch in either direction and 21 mm² minimum projected rim support. Next compare fixed and adjustable mounts with bounded measurement error, travel limits and discrete adjustment steps. Preserve residual gap and interference separately.
+
+[Camera alignment](pai-2-compression.md#camera-alignment-on-tilted-jaws) removed seven detections without a geometry change. Next test whether a deeper backing gives a reliable positive control under the same 25 camera settings, pairing each with a closed reference and threshold margin. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
