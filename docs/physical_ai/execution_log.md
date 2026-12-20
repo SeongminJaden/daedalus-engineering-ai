@@ -16570,3 +16570,9 @@ Joint endpoint and marker uncertainty reduces archived job 400 coverage to 15/20
 [Station 02 half-step transfer](embodiment.md#station-02-encoder-origin) improved tracking RMS by about 0.10 mm for each schedule while reducing the stiffness margin. Next isolate a 6.08 mm reading on the 6.10 mm plant at zero phase for both frozen schedules. Keep station 02 in development.
 
 [WEB 400 head rotation](pai-2-compression.md#angular-error-of-the-separator-head) clears ±0.025° but admits a projected overlap at −0.026°. The local candidate control reproduced the export and verified source clearance. Next check if a different discrete shift or narrower blades can tolerate ±0.1°. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.
+
+### Wall underestimation and separator redesign — 2026-12-20 KST
+
+[Station 02 at 6.08 mm indicated](embodiment.md#station-02-wall-underestimation) retained both schedules with lower terminal error but higher trajectory RMS. Next test the opposite 6.12 mm reading on the same 6.10 mm plant at zero phase and check whether the response is symmetric.
+
+[WEB 400 width selection](pai-2-compression.md#width-selection-under-rotation) brackets robust width between 2.535 and 2.536 mm for ±0.1° rotation. The candidate path reproduced the export and passed source self-transfer. Next assess whether the same design decision holds on an independent archived workcell or isolate a reduced cable-only control if no comparable scene exists. No new organizer email. Live reports and APP eligibility remain unverified. No uploads or spending.

@@ -2095,3 +2095,14 @@ Run `python -m projects.manipulator.embodiment_fixture_section_wall_phase` for t
 | 4 | 8.356991 | −0.101435 | 0.901870 | −4,784.399 |
 
 Relative to zero origin, both schedules tracked more closely while losing stiffness margin. Both reached dwell without clipping and retained over 316,000 N·m/rad after the assumed 10% loss. Two sampled origins establish neither a worst case nor an optimal encoder setting.
+
+### Station 02 wall underestimation
+
+Run `python -m projects.manipulator.embodiment_fixture_section_wall_reading` for the [6.08 mm reading comparison](embodiment-fixture-section-wall-reading-v1.json). The simulated forearm retains its 6.10 mm wall. Both station 01 support ratings and the zero encoder origin remain fixed. The indicated thickness enters the controller, predictor and estimator. Fit timing matched across readings, but the raw trajectories differed before controller adoption.
+
+| Updates | Tracking RMS (mm) | RMS change (µm) | Peak displacement (µm) | Effective margin (N·m/rad) |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 8.399727 | +6.186 | 0.903354 | 315,981 |
+| 4 | 8.465006 | +6.580 | 0.903210 | 312,216 |
+
+Relative to the matched reading, terminal error fell by 127.773 µm for both schedules even as trajectory RMS increased. Both completed 768 samples, reached dwell and recorded zero clips. Endpoint error alone would miss the loss of tracking accuracy and stiffness margin in this development case.

@@ -1,0 +1,151 @@
+{
+  "schema": "daedalus.jacket_redesign.v1",
+  "reference_sha256": "9798a84b8cea60ecacaaabe255a2e575c091bb134b89d3f69ad81d1c5d0d9046",
+  "rotation_controls": [
+    {
+      "bound_deg": 0.1,
+      "status": "clear",
+      "lower_bound_mm": 0.18592248782317436,
+      "hits": []
+    },
+    {
+      "bound_deg": 0.1,
+      "status": "witnessed_overlap",
+      "lower_bound_mm": -0.0022978045066138378,
+      "hits": [
+        {
+          "cable": 1,
+          "rotation_deg": -0.1,
+          "axial_shift_mm": -0.7733183657561971,
+          "lateral_error_mm": 0.01,
+          "center_error_mm": 0.002,
+          "local_x_mm": -1.74999,
+          "local_z_mm": 14.771815023843532,
+          "surface_xz_mm": [
+            505.5124759674072,
+            90.75784683227539
+          ],
+          "blade_offset_mm": 13.5
+        },
+        {
+          "cable": 5,
+          "rotation_deg": -0.1,
+          "axial_shift_mm": 0.7736758562003823,
+          "lateral_error_mm": -0.01,
+          "center_error_mm": -0.002,
+          "local_x_mm": 1.74999,
+          "local_z_mm": -14.771747213681655,
+          "surface_xz_mm": [
+            510.50788164138794,
+            61.1882209777832
+          ],
+          "blade_offset_mm": -13.5
+        }
+      ]
+    }
+  ],
+  "comparison": "export",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "comparison_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "command_domain_um": [
+    -50.0,
+    0.0
+  ],
+  "base_command_um": -27.0,
+  "rotation_bound_deg": 0.1,
+  "scope": "Continuous shifts relative to 76 mm. Both meshes must clear. Each open exclusion uses a separate allowed axial shift and error realization. Full width error +/-4 um.",
+  "rows": [
+    {
+      "width_um": 2540,
+      "base_margin_lower_um": -2.2978045066138377,
+      "exclusions": [
+        {
+          "cable": 1,
+          "open_interval_um": [
+            -29.18497282856056,
+            2514.8111524388446
+          ],
+          "mesh": "comparison"
+        },
+        {
+          "cable": 5,
+          "open_interval_um": [
+            -2568.743342380249,
+            -24.747217112843643
+          ],
+          "mesh": "comparison"
+        }
+      ],
+      "status": "excluded_in_domain"
+    },
+    {
+      "width_um": 2536,
+      "base_margin_lower_um": -0.2978045066138377,
+      "exclusions": [
+        {
+          "cable": 1,
+          "open_interval_um": [
+            -27.184975874732984,
+            2512.811155485017
+          ],
+          "mesh": "comparison"
+        },
+        {
+          "cable": 5,
+          "open_interval_um": [
+            -2566.7433454264215,
+            -26.74721406667122
+          ],
+          "mesh": "comparison"
+        }
+      ],
+      "status": "excluded_in_domain"
+    },
+    {
+      "width_um": 2535,
+      "base_margin_lower_um": 0.20219549338616227,
+      "exclusions": [
+        {
+          "cable": 1,
+          "open_interval_um": [
+            -26.684976636277867,
+            2512.311156246562
+          ],
+          "mesh": "comparison"
+        },
+        {
+          "cable": 5,
+          "open_interval_um": [
+            -2566.2433461879664,
+            -27.247213305126337
+          ],
+          "mesh": "comparison"
+        }
+      ],
+      "status": "clear_at_base"
+    },
+    {
+      "width_um": 2530,
+      "base_margin_lower_um": 2.7021954933861623,
+      "exclusions": [
+        {
+          "cable": 1,
+          "open_interval_um": [
+            -24.184980443993396,
+            2509.8111600542775
+          ],
+          "mesh": "comparison"
+        },
+        {
+          "cable": 5,
+          "open_interval_um": [
+            -2563.743349995682,
+            -29.747209497410807
+          ],
+          "mesh": "comparison"
+        }
+      ],
+      "status": "clear_at_base"
+    }
+  ]
+}

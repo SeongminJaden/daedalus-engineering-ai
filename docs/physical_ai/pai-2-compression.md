@@ -12906,3 +12906,11 @@ Run `python -m scripts.workcell_jacket_angle` for the [projected rotation study]
 We enlarged the axial clipping window and the lateral blade envelope by the maximum componentwise corner displacements over each angle interval. This gives a sufficient clearance test. When the envelope touches a cable, we separately look for a surface point strictly inside a rotated blade at an allowed translation.
 
 The source clears the entire ±0.1° range. The export clears ±0.025° with only 14 nm of projected clearance guaranteed by the enclosure. At −0.026° a vertex of cable 5 lies inside the projected blade. This brackets the loss of robust clearance for this command. The nanometre scale describes the archived mesh arithmetic and carries no implication of physical measurement precision.
+
+### Width selection under rotation
+
+Run `python -m scripts.workcell_jacket_redesign` for the [paired width screen](workcell-jacket-redesign-v1.json). We allowed any lateral shift from −50 to 0 µm relative to the nominal 76 mm pivot and retained ±0.1° rotation. For each cable witness, hold the local axial coordinate fixed and solve for the continuous range of shifts that places the point inside the blade. Axial translation varies linearly with local lateral position, so checking both endpoints suffices. Each witness may use a different allowed translation. A robust command must avoid both open intervals.
+
+At 2.536 mm nominal width, cable 1 excludes shifts above −27.185 µm within the search domain and cable 5 excludes shifts below −26.747 µm. The intervals overlap, so changing the command cannot restore robust clearance. At 2.535 mm and −27 µm the original conservative rotation envelope, reduced by half the width change, leaves at least 0.202 µm on both meshes. Narrowing to 2.530 mm raises the bound to 2.702 µm. The ±4 µm full-width tolerance is unchanged.
+
+Thus 2.535 mm is the largest feasible whole-micrometre nominal width up to 2.540 mm in this model. Wider blades contain the same overlap witnesses. The projection omits compliance, friction and assembly forces.
