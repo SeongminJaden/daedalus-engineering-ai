@@ -16,3 +16,8 @@
 .schedule-table th,.schedule-table td{padding:.7rem 1rem .7rem 0;text-align:left;border-top:1px solid var(--line);font-size:.94rem}
 .schedule-table thead,.schedule-table td[colspan]{color:var(--muted)}
 .schedule-table td:nth-child(n+3),.schedule-table th:nth-child(n+3){text-align:right}
+#endpoint-selector {margin:2rem 0}
+#endpoint-selector select {width:100%;padding:.65rem;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.25rem}
+#endpoint-selector select:focus-visible,#endpoint-table:focus-visible {outline:2px solid var(--lime)}
+#endpoint-status {font-weight:600}
+#endpoint-table th[scope="row"],#endpoint-table td:last-child {text-align:left}

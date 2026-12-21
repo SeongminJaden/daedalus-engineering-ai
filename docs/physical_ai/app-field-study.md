@@ -709,3 +709,5 @@ Use the [binding audit](pai-2-compression.md#shared-mesh-binding-audit) on a dec
 [Overhead ray controls](pai-2-compression.md#overhead-rays-at-the-shared-bore) separate label loss from a missing instance and a 100 µm displacement. Compare the four individual edge offsets when scoring an APP export. The WEB 400 measurements refer to the expanded scene.
 
 Keep the [four registered bore rays](pai-2-compression.md#bore-ray-coverage-across-four-trays) fixed before decoding any APP result. Record projected gaps independently. The shared reference passes all 144 rays, and the two inner rays missed one failure on the archived expanded WEB return.
+
+The [translation controls](pai-2-compression.md#translation-sensitivity-of-the-four-bore-rays) missed all 16 Z-direction interferences with X-only probes. Retain independent projected clearance measurements on each registered APP axis even when sampled depths match.

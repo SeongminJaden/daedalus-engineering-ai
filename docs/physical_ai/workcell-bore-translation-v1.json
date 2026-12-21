@@ -1,0 +1,348 @@
+{
+  "schema": "daedalus.workcell_bore_translation.v1",
+  "source_sha256": "ea5627500f0730ccdfc96921884e799edd52396a2098e110090acc2851062e75",
+  "edge_x_mm": [
+    -10.05,
+    -9.95,
+    9.95,
+    10.05
+  ],
+  "depth_limit_mm": 0.5,
+  "pin_diameter_mm": 19.96,
+  "translated_counts": {
+    "X": {
+      "detected": 8,
+      "missed": 8,
+      "clear": 4
+    },
+    "Z": {
+      "missed": 16,
+      "clear": 4
+    }
+  },
+  "cases": {
+    "bushing-0-1": [
+      {
+        "axis": "X",
+        "offset_um": 0,
+        "gap_um": 16.966249854860962,
+        "failed_indices": [],
+        "verdict": "clear"
+      },
+      {
+        "axis": "X",
+        "offset_um": -100,
+        "gap_um": -82.9820556860865,
+        "failed_indices": [
+          0,
+          2
+        ],
+        "verdict": "detected"
+      },
+      {
+        "axis": "X",
+        "offset_um": -60,
+        "gap_um": -42.99410349310057,
+        "failed_indices": [
+          0,
+          2
+        ],
+        "verdict": "detected"
+      },
+      {
+        "axis": "X",
+        "offset_um": -40,
+        "gap_um": -23.000127396600664,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "X",
+        "offset_um": -20,
+        "gap_um": -3.006151300116375,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "X",
+        "offset_um": -10,
+        "gap_um": 6.990836748139648,
+        "failed_indices": [],
+        "verdict": "clear"
+      },
+      {
+        "axis": "X",
+        "offset_um": 10,
+        "gap_um": 6.990692772419413,
+        "failed_indices": [],
+        "verdict": "clear"
+      },
+      {
+        "axis": "X",
+        "offset_um": 20,
+        "gap_um": -3.0062951317157833,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "X",
+        "offset_um": 40,
+        "gap_um": -23.00027093996189,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "X",
+        "offset_um": 60,
+        "gap_um": -42.994246748221876,
+        "failed_indices": [
+          1,
+          3
+        ],
+        "verdict": "detected"
+      },
+      {
+        "axis": "X",
+        "offset_um": 100,
+        "gap_um": -82.98219836472623,
+        "failed_indices": [
+          1,
+          3
+        ],
+        "verdict": "detected"
+      },
+      {
+        "axis": "Z",
+        "offset_um": -100,
+        "gap_um": -82.98860839106581,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": -60,
+        "gap_um": -43.00064505574283,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": -40,
+        "gap_um": -23.006663388192365,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": -20,
+        "gap_um": -3.012681720532609,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": -10,
+        "gap_um": 6.984309113354515,
+        "failed_indices": [],
+        "verdict": "clear"
+      },
+      {
+        "axis": "Z",
+        "offset_um": 10,
+        "gap_um": 6.984309113354515,
+        "failed_indices": [],
+        "verdict": "clear"
+      },
+      {
+        "axis": "Z",
+        "offset_um": 20,
+        "gap_um": -3.012681720532609,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": 40,
+        "gap_um": -23.006663388192365,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": 60,
+        "gap_um": -43.00064505574283,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": 100,
+        "gap_um": -82.98860839106581,
+        "failed_indices": [],
+        "verdict": "missed"
+      }
+    ],
+    "bushing-1-8": [
+      {
+        "axis": "X",
+        "offset_um": 0,
+        "gap_um": 16.966249854860962,
+        "failed_indices": [],
+        "verdict": "clear"
+      },
+      {
+        "axis": "X",
+        "offset_um": -100,
+        "gap_um": -82.98205568606394,
+        "failed_indices": [
+          0,
+          2
+        ],
+        "verdict": "detected"
+      },
+      {
+        "axis": "X",
+        "offset_um": -60,
+        "gap_um": -42.994103493093625,
+        "failed_indices": [
+          0,
+          2
+        ],
+        "verdict": "detected"
+      },
+      {
+        "axis": "X",
+        "offset_um": -40,
+        "gap_um": -23.00012739657985,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "X",
+        "offset_um": -20,
+        "gap_um": -3.0061513001233138,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "X",
+        "offset_um": -10,
+        "gap_um": 6.990836748134443,
+        "failed_indices": [],
+        "verdict": "clear"
+      },
+      {
+        "axis": "X",
+        "offset_um": 10,
+        "gap_um": 6.990692772405535,
+        "failed_indices": [],
+        "verdict": "clear"
+      },
+      {
+        "axis": "X",
+        "offset_um": 20,
+        "gap_um": -3.006295131729661,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "X",
+        "offset_um": 40,
+        "gap_um": -23.000270939948013,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "X",
+        "offset_um": 60,
+        "gap_um": -42.994246748221876,
+        "failed_indices": [
+          1,
+          3
+        ],
+        "verdict": "detected"
+      },
+      {
+        "axis": "X",
+        "offset_um": 100,
+        "gap_um": -82.98219836471235,
+        "failed_indices": [
+          1,
+          3
+        ],
+        "verdict": "detected"
+      },
+      {
+        "axis": "Z",
+        "offset_um": -100,
+        "gap_um": -82.98860839106581,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": -60,
+        "gap_um": -43.00064505574283,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": -40,
+        "gap_um": -23.006663388192365,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": -20,
+        "gap_um": -3.012681720532609,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": -10,
+        "gap_um": 6.9843091132434925,
+        "failed_indices": [],
+        "verdict": "clear"
+      },
+      {
+        "axis": "Z",
+        "offset_um": 10,
+        "gap_um": 6.9843091132434925,
+        "failed_indices": [],
+        "verdict": "clear"
+      },
+      {
+        "axis": "Z",
+        "offset_um": 20,
+        "gap_um": -3.012681720532609,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": 40,
+        "gap_um": -23.006663388192365,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": 60,
+        "gap_um": -43.00064505574283,
+        "failed_indices": [],
+        "verdict": "missed"
+      },
+      {
+        "axis": "Z",
+        "offset_um": 100,
+        "gap_um": -82.98860839106581,
+        "failed_indices": [],
+        "verdict": "missed"
+      }
+    ]
+  },
+  "scope": "Local translations of one decoded placement at a time. Zero controls excluded from totals."
+}

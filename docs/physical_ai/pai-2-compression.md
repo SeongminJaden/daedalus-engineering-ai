@@ -14085,3 +14085,16 @@ We enumerated subsets by size and then ray index to find the shortest set detect
 Retain all four rays for the prospective comparison. Folds share one asset and the returned sites contain no positive gaps, so this replay cannot establish performance on unseen scenes or estimate false alarms on clear returned bores.
 
 Run `python -m scripts.workcell_bore_rays result.glb` with a decoded candidate. The script checks the input digests and rejects unregistered placements.
+
+### Translation sensitivity of the four bore rays
+
+The [local displacement controls](workcell-bore-translation-v1.json) move a single decoded instance at a time, first at `bushing-0-1` and then at the previously missed `bushing-1-8`. Each axis uses ±10, ±20, ±40, ±60 and ±100 µm. The four X offsets and 0.5 mm depth threshold remain fixed. Ground truth for this screen is the projected surface gap on the original 19.96 mm pin axis. A zero gap counts as interference.
+
+| Translation | Detected interferences | Missed interferences | Clear cases | False alarms |
+| --- | ---: | ---: | ---: | ---: |
+| X | 8 | 8 | 4 | 0 |
+| Z | 0 | 16 | 4 | 0 |
+
+Both zero controls passed and are excluded from the table. The X probes detected the 60 and 100 µm X shifts. All 16 interfering Z shifts passed the depth screen, including a 100 µm shift at the held-out site with −82.99 µm projected clearance. The four-ray screen can miss contact even on a closed mesh. These counts describe two placements of one synthetic part.
+
+Run `python -m scripts.workcell_bore_translation`. The experiment edits in-memory transforms only.

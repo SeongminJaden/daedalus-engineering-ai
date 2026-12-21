@@ -224,3 +224,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Matched estimator comparison](embodiment.md#wall-comparison-with-fixed-estimator-geometry) ranks the 5.96 mm forearm first on transfer RMS and deflection across the two sampled origins. The thinner forearm leads on both endpoint measures. Both designs remain nondominated.
 
 [Endpoint selection](embodiment.md#selecting-a-design-under-endpoint-limits) exposes the tradeoff between tracking and deflection at declared position and angle limits. A 100 µm and 1 mrad requirement admits only the 5.94 / 5.92 mm pair. Tightening position to 50 µm excludes every tested pair.
+
+The [interactive selector](https://seongminjaden.github.io/daedalus-engineering-ai/#endpoint-selector) exposes endpoint bounds and the objective. The browser compares unrounded measurements before displaying the table. Values equal to the limits qualify.

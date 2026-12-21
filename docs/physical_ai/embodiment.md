@@ -3356,3 +3356,5 @@ The tightest example misses its position limit by at least 26.87 µm. These illu
 python -m projects.manipulator.embodiment_riser_bracket_selector \
   --position-um 100 --orientation-mrad 1 --minimize tracking
 ```
+
+The [interactive forearm selector](https://seongminjaden.github.io/daedalus-engineering-ai/#endpoint-selector) runs the same two-origin comparisons locally in the browser. Enter 500 µm and 7 mrad, then switch between transfer tracking and peak deflection to compare the chosen estimator. The controls read archived simulations and do not launch a new trajectory.

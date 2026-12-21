@@ -123,6 +123,10 @@ def render():
     candidates = [{key: row[key] for key in ('design_id', 'actual', 'worst_tracking_conditions')}
                   for row in json.loads(raw)['reference_scenarios'][0]['candidates']]
     page = (ROOT / 'site/template.html').read_text(encoding='utf-8')
+    selector = (ROOT / 'docs/physical_ai/embodiment-riser-bracket-selector-v1.json').read_bytes()
+    if hashlib.sha256(selector).hexdigest() != 'c4e2f2786c6ceeac5f2b631a9b0cc8761cfc0bdcf9acb6f2a1a0cc46de81fada':
+        raise ValueError('Unexpected endpoint selector archive')
+    page = page.replace('{{ENDPOINT_SELECTOR}}', json.dumps(json.loads(selector)['designs'], allow_nan=False).replace('<', r'\u003c'))
     page = page.replace('{{SCHEDULE_VIEW}}', schedule_view())
     page = page.replace('{{TRANSFER_VIEW}}', transfer_view())
     page = page.replace('{{DESIGN_QUERY}}', json.dumps(candidates, allow_nan=False).replace('<', r'\u003c'))
@@ -148,10 +152,11 @@ def main():
     pages = rendered.replace('href="style.css"', 'href="site-assets/style.css"').replace('src="app.js"', 'src="site-assets/app.js"').replace('href="mark.svg"', 'href="site-assets/mark.svg"').replace('src="mark.svg"', 'src="site-assets/mark.svg"')
     pages = pages.replace('href="architecture.svg"', 'href="site-assets/architecture.svg"').replace('src="architecture.svg"', 'src="site-assets/architecture.svg"')
     pages = pages.replace('src="design-query.js"', 'src="site-assets/design-query.js"').replace('href="design-query.css"', 'href="site-assets/design-query.css"')
+    pages = pages.replace('src="endpoint-selector.js"', 'src="site-assets/endpoint-selector.js"')
     pages = pages.replace('workcell-probe-transfer.svg', 'physical_ai/workcell-probe-transfer.svg')
     targets = {ROOT / 'site/index.html': rendered, ROOT / 'docs/index.html': pages, ROOT / 'docs/.nojekyll': ''}
     targets[ROOT / 'site/workcell-probe-transfer.svg'] = (ROOT / 'docs/physical_ai/workcell-probe-transfer.svg').read_text(encoding='utf-8')
-    for name in ('style.css', 'app.js', 'mark.svg', 'architecture.svg', 'design-query.js', 'design-query.css'):
+    for name in ('style.css', 'app.js', 'mark.svg', 'architecture.svg', 'design-query.js', 'design-query.css', 'endpoint-selector.js'):
         targets[ROOT / 'docs/site-assets' / name] = (ROOT / 'site' / name).read_text(encoding='utf-8')
     if args.check:
         stale = [str(path.relative_to(ROOT)) for path, text in targets.items()
