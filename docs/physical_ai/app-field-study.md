@@ -801,3 +801,5 @@ The [mark spacing control](pai-2-compression.md#mark-spacing-as-a-calibration-er
 Retain the [third-mark check](pai-2-compression.md#a-third-mark-for-checking-the-baseline) as a local control. Count rejected frames and simulated contacts separately, since small measurement discrepancies can reject clear placements.
 
 The [four-mark control](pai-2-compression.md#isolating-a-displaced-mark) separates unique recovery from ambiguous and inconsistent frames. Track all three outcomes for any future camera comparison.
+
+The [common shift control](pai-2-compression.md#shared-translation-defeats-relative-checks) requires an independent reference attached to the fixture. Relative mark geometry alone cannot validate registration to the bores.

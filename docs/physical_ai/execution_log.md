@@ -17388,3 +17388,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Fixed-workpiece feedback](pai-4-demonstrations.md#closed-loop-tracking-at-the-fixed-workpiece) reduced terminal position error from 50.036 to 0.139 mm. The final tool orientation differs by 0.09829 rad. Next solve full-pose IK using the frozen world positions and original tool rotations. Keep failures and compare pose residuals, branch continuity and clearance against position-only IK before replay.
 
 [Four marks](pai-2-compression.md#isolating-a-displaced-mark) isolated either 140 µm single-endpoint shift in every sampled phase. Next combine the three-mark screen with four-mark recovery, testing false acceptance under a displaced check mark and common-mode shift. WEB reports remain New (17, no replies), release 2.0.16. No upload or provisioning pending verified pricing and APP eligibility.
+
+### Full-pose IK and shared marker displacement — 2026-12-21 KST
+
+[Full-pose IK](pai-4-demonstrations.md#preserving-tool-orientation-after-the-lift) reduced sampled reference rotation deviation to 4.30 µrad while retaining 18.05 mm of minimum sampled floor clearance. Next run aligned dynamic feedback for the full-pose path at both rates. Compare position, rotation and torque against position-only feedback, retaining the original world reference and the independent position goals.
+
+[Combined registration](pai-2-compression.md#shared-translation-defeats-relative-checks) accepted every shared 20 µm shift. Next use an independent bore-referenced observation to separate a shifted mark pattern from a genuinely moved fixture. Include a matched true-motion control and localization uncertainty. WEB remains at 17 New reports without replies and release 2.0.16. No upload or provisioning pending verified pricing and APP eligibility.

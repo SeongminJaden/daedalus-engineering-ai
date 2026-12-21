@@ -479,3 +479,20 @@ The original sequence tracked its own command closely while missing the workpiec
 The final tool orientation differed from the original reference by 0.09829 rad. Peak orientation error against the retargeted command was only 0.000582 rad. The position-only adapter accounts for most of the orientation change. A task requiring the original orientation remains unresolved. The simulation excludes motion to the initial pose, contact and clearance checks on the tracked states.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_fixed_replay` to reproduce [fixed-frame scores and signed knot residuals](embodiment-behavior-clone-fixed-replay-v1.json).
+
+### Preserving tool orientation after the lift
+
+We paired each frozen Cartesian command with the original tool rotation from forward kinematics. A bounded least-squares solve minimized the position residual in metres and the rotation vector in radians. The first solve started from the original joint configuration. Subsequent solves used the last successful solution. All four knots met the numerical tolerances of 10⁻⁷ m and 10⁻⁷ rad. The original position-only solve used a looser 0.1 mm position tolerance.
+
+| Quantity | Position only | Position and orientation |
+| --- | ---: | ---: |
+| Maximum sampled position deviation | 18.51 µm | 4.20 µm |
+| Maximum sampled rotation deviation | 0.10714 rad | 4.30 µrad |
+| Largest single-joint change between knots | 0.03233 rad | 0.03242 rad |
+| Minimum floor gap | 21.56 mm | 18.05 mm |
+| Minimum stand separation margin | 21.67 mm | 18.90 mm |
+| Minimum nonadjacent link separation margin | 61.33 mm | 60.68 mm |
+
+The reference for the sampled deviations is the original unraised joint interpolation evaluated by forward kinematics. The 145 samples describe prescribed motion. They exclude controller tracking and the approach to the first knot. Maintaining orientation cost 3.51 mm of sampled floor clearance. Static torque headroom at the four knots remained above 7.56 N·m.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_fixed_pose` to reproduce the [target rotations, joint solutions and limiting samples](embodiment-behavior-clone-fixed-pose-v1.json).

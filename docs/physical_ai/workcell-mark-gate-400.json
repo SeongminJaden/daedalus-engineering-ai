@@ -1,0 +1,199 @@
+{
+  "schema": "daedalus.workcell_mark_gate.v1",
+  "parent_sha256": "80caf65b9380285362112809e38bb59b7128a6cf5bcf01d377a191d5cd9a5874",
+  "cases": [
+    {
+      "case": "nominal",
+      "width_px": 2048,
+      "shift_um": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "direct": 256,
+      "recovered": 0,
+      "withheld": 0,
+      "direct_contacts": 0,
+      "recovered_contacts": 0,
+      "minimum_um": 9.441787065779527
+    },
+    {
+      "case": "right",
+      "width_px": 2048,
+      "shift_um": [
+        0,
+        140,
+        0,
+        0
+      ],
+      "direct": 0,
+      "recovered": 256,
+      "withheld": 0,
+      "direct_contacts": 0,
+      "recovered_contacts": 0,
+      "minimum_um": 10.042217656800606
+    },
+    {
+      "case": "lower",
+      "width_px": 2048,
+      "shift_um": [
+        0,
+        0,
+        140,
+        0
+      ],
+      "direct": 0,
+      "recovered": 256,
+      "withheld": 0,
+      "direct_contacts": 0,
+      "recovered_contacts": 0,
+      "minimum_um": 10.534213326085506
+    },
+    {
+      "case": "upper",
+      "width_px": 2048,
+      "shift_um": [
+        0,
+        0,
+        0,
+        140
+      ],
+      "direct": 256,
+      "recovered": 0,
+      "withheld": 0,
+      "direct_contacts": 0,
+      "recovered_contacts": 0,
+      "minimum_um": 9.441787065779527
+    },
+    {
+      "case": "both",
+      "width_px": 2048,
+      "shift_um": [
+        -70,
+        70,
+        0,
+        0
+      ],
+      "direct": 0,
+      "recovered": 0,
+      "withheld": 256,
+      "direct_contacts": 0,
+      "recovered_contacts": 0,
+      "minimum_um": null
+    },
+    {
+      "case": "common",
+      "width_px": 2048,
+      "shift_um": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "direct": 256,
+      "recovered": 0,
+      "withheld": 0,
+      "direct_contacts": 8773,
+      "recovered_contacts": 0,
+      "minimum_um": -9.887094209092007
+    },
+    {
+      "case": "nominal",
+      "width_px": 4096,
+      "shift_um": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "direct": 256,
+      "recovered": 0,
+      "withheld": 0,
+      "direct_contacts": 0,
+      "recovered_contacts": 0,
+      "minimum_um": 13.911908688501311
+    },
+    {
+      "case": "right",
+      "width_px": 4096,
+      "shift_um": [
+        0,
+        140,
+        0,
+        0
+      ],
+      "direct": 0,
+      "recovered": 256,
+      "withheld": 0,
+      "direct_contacts": 0,
+      "recovered_contacts": 0,
+      "minimum_um": 14.092563262317267
+    },
+    {
+      "case": "lower",
+      "width_px": 4096,
+      "shift_um": [
+        0,
+        0,
+        140,
+        0
+      ],
+      "direct": 0,
+      "recovered": 256,
+      "withheld": 0,
+      "direct_contacts": 0,
+      "recovered_contacts": 0,
+      "minimum_um": 14.063707743648331
+    },
+    {
+      "case": "upper",
+      "width_px": 4096,
+      "shift_um": [
+        0,
+        0,
+        0,
+        140
+      ],
+      "direct": 256,
+      "recovered": 0,
+      "withheld": 0,
+      "direct_contacts": 0,
+      "recovered_contacts": 0,
+      "minimum_um": 13.911908688501311
+    },
+    {
+      "case": "both",
+      "width_px": 4096,
+      "shift_um": [
+        -70,
+        70,
+        0,
+        0
+      ],
+      "direct": 0,
+      "recovered": 0,
+      "withheld": 256,
+      "direct_contacts": 0,
+      "recovered_contacts": 0,
+      "minimum_um": null
+    },
+    {
+      "case": "common",
+      "width_px": 4096,
+      "shift_um": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "direct": 256,
+      "recovered": 0,
+      "withheld": 0,
+      "direct_contacts": 9216,
+      "recovered_contacts": 0,
+      "minimum_um": -5.176022505161762
+    }
+  ],
+  "scope": "Synthetic shifts along X in micrometres for left, right, lower and upper marks. Source bores fixed. Lower check gates the direct pair. Fourth point used only for recovery. No insertion scored on withheld phases."
+}

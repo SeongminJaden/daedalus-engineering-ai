@@ -265,3 +265,5 @@ Job 400 · [Mark spacing sensitivity](pai-2-compression.md#mark-spacing-as-a-cal
 Job 400 · [Third-mark consistency](pai-2-compression.md#a-third-mark-for-checking-the-baseline) is a synthetic check of calibration geometry. The source fixture supplies the contact labels.
 
 Job 400 · [Four-mark recovery](pai-2-compression.md#isolating-a-displaced-mark) evaluates a synthetic registration alternative on the source fixture. Ambiguous frames are excluded from contact scoring.
+
+Job 400 · The [combined registration check](pai-2-compression.md#shared-translation-defeats-relative-checks) exposes an undetected common displacement of synthetic marks with fixed source bores. No service defect is inferred.

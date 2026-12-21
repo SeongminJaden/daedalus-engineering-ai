@@ -1,0 +1,292 @@
+{
+  "angle_tolerance_rad": 1e-07,
+  "content_sha256": "6c0422c829f1500e3a8cd2262a30b120516567650119aaa140b4ffef406d0839",
+  "full_pose_path": {
+    "limiting_joint": "j2_shoulder",
+    "limiting_segment": 2,
+    "max_error_vs_original_unraised_fk_samples": {
+      "position_m": 4.198826926164412e-06,
+      "rotation_rad": 4.295252666192826e-06
+    },
+    "max_unwrapped_step_rad": 0.032418032553287235,
+    "minimum_continuous_travel_margin_rad": 1.7949795402699247,
+    "passes": true,
+    "per_joint_travel_rad": [
+      0.032387361716876985,
+      0.09504679238770275,
+      0.07047761319606027,
+      0.008698601261013869,
+      0.01886916326224633,
+      0.00557856803654674
+    ],
+    "sample_count": 145,
+    "worst": {
+      "ground": {
+        "links": [
+          "forearm"
+        ],
+        "margin_m": 0.018046666586760768,
+        "time_s": 0.0
+      },
+      "nonadjacent": {
+        "links": [
+          "base_column",
+          "forearm"
+        ],
+        "margin_m": 0.060675507452004805,
+        "time_s": 0.0
+      },
+      "stand": {
+        "links": [
+          "upper_arm"
+        ],
+        "margin_m": 0.018902245047386013,
+        "time_s": 0.0
+      }
+    }
+  },
+  "original_trajectory_sha256": "63303a65fd61fb38ecc96e98865dd0ce43280b088f2c1f0f522a3fdf20ff9b72",
+  "passes": true,
+  "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+  "pose_knots": [
+    {
+      "knot": 0,
+      "nfev": 6,
+      "orientation_error_rad": 2.519005645513821e-17,
+      "position_error_m": 1.249000902703301e-16,
+      "position_residual_m": [
+        -1.1102230246251565e-16,
+        5.551115123125783e-17,
+        -1.3877787807814457e-17
+      ],
+      "q_rad": [
+        -0.0832536644930089,
+        -0.8937334429237662,
+        1.3450204597300754,
+        -0.01830587248231217,
+        -0.12301890291210746,
+        0.010628758458751938
+      ],
+      "reached": true,
+      "seed_knot": null,
+      "static_headroom_nm": 7.6855290151085,
+      "time_s": 0.0,
+      "within_joint_limits": true,
+      "world_command_m": [
+        0.475,
+        0.2,
+        0.04
+      ],
+      "world_rotation": [
+        [
+          0.9431277718914949,
+          -0.32065467492320543,
+          -0.08769598244434026
+        ],
+        [
+          0.3224226069577936,
+          0.9465741120723575,
+          0.006411932389540393
+        ],
+        [
+          0.08095473061856678,
+          -0.03432243878749524,
+          0.9961266494709164
+        ]
+      ]
+    },
+    {
+      "knot": 1,
+      "nfev": 5,
+      "orientation_error_rad": 9.579171492463264e-18,
+      "position_error_m": 2.8609792490763984e-17,
+      "position_residual_m": [
+        0.0,
+        2.7755575615628914e-17,
+        6.938893903907228e-18
+      ],
+      "q_rad": [
+        -0.07231157360711078,
+        -0.8627975107730369,
+        1.3228283151396911,
+        -0.015139868443897982,
+        -0.12912299271802846,
+        0.008519128389258796
+      ],
+      "reached": true,
+      "seed_knot": 0,
+      "static_headroom_nm": 7.646054926613112,
+      "time_s": 0.5,
+      "within_joint_limits": true,
+      "world_command_m": [
+        0.4789926394605551,
+        0.2059882170810415,
+        0.03501188563819198
+      ],
+      "world_rotation": [
+        [
+          0.9431288442983827,
+          -0.32357844006931813,
+          -0.07619039424168739
+        ],
+        [
+          0.3249149459755911,
+          0.945727196240397,
+          0.005508917584829268
+        ],
+        [
+          0.070272760968072,
+          -0.029951016904011918,
+          0.9970780689857439
+        ]
+      ]
+    },
+    {
+      "knot": 2,
+      "nfev": 5,
+      "orientation_error_rad": 2.1811440727585844e-16,
+      "position_error_m": 7.858125020761362e-17,
+      "position_residual_m": [
+        -5.551115123125783e-17,
+        5.551115123125783e-17,
+        -3.469446951953614e-18
+      ],
+      "q_rad": [
+        -0.061507586131483404,
+        -0.8311046830893507,
+        1.2993442253420793,
+        -0.012245947133034998,
+        -0.13542348017269684,
+        0.00666612015441081
+      ],
+      "reached": true,
+      "seed_knot": 1,
+      "static_headroom_nm": 7.60646296377012,
+      "time_s": 1.0,
+      "within_joint_limits": true,
+      "world_command_m": [
+        0.4829926254254952,
+        0.21198819378847072,
+        0.03001191339902604
+      ],
+      "world_rotation": [
+        [
+          0.9432326539064249,
+          -0.32574802302220074,
+          -0.06481038575545364
+        ],
+        [
+          0.32671488750371225,
+          0.9451116169995304,
+          0.004627493486687664
+        ],
+        [
+          0.059745651624863526,
+          -0.02553932085354834,
+          0.9978868674365146
+        ]
+      ]
+    },
+    {
+      "knot": 3,
+      "nfev": 5,
+      "orientation_error_rad": 4.347735750988692e-17,
+      "position_error_m": 2.797157557069881e-17,
+      "position_residual_m": [
+        0.0,
+        2.7755575615628914e-17,
+        3.469446951953614e-18
+      ],
+      "q_rad": [
+        -0.05086630277613192,
+        -0.7986866505360635,
+        1.2745428465340152,
+        -0.009607271221298301,
+        -0.1418880661743538,
+        0.005050190422205197
+      ],
+      "reached": true,
+      "seed_knot": 2,
+      "static_headroom_nm": 7.566882865994154,
+      "time_s": 1.5,
+      "within_joint_limits": true,
+      "world_command_m": [
+        0.4869926253927781,
+        0.2179881937393048,
+        0.025011913464529318
+      ],
+      "world_rotation": [
+        [
+          0.9434550434102271,
+          -0.32714084179079106,
+          -0.0535859188240625
+        ],
+        [
+          0.32780028724978133,
+          0.9447395240618672,
+          0.0037687337817207344
+        ],
+        [
+          0.049391828704425156,
+          -0.021121110476706083,
+          0.9985561305953029
+        ]
+      ]
+    }
+  ],
+  "position_archive_sha256": "c11d5c3656a50983dd5a6c8e7db72ef0b5f49c4406795a865a4d68067a6f3303",
+  "position_only_max_knot_errors": {
+    "orientation_rad": 0.1071390994167562,
+    "position_m": 1.851224646865925e-05
+  },
+  "position_only_path": {
+    "limiting_joint": "j2_shoulder",
+    "limiting_segment": 2,
+    "max_error_vs_original_unraised_fk_samples": {
+      "position_m": 1.8512245998844564e-05,
+      "rotation_rad": 0.1071390994167562
+    },
+    "max_unwrapped_step_rad": 0.03232779446597689,
+    "minimum_continuous_travel_margin_rad": 1.7427007690069003,
+    "passes": true,
+    "per_joint_travel_rad": [
+      0.03236021751402184,
+      0.09484991168490253,
+      0.07745592858353989,
+      0.0033065869738789716,
+      0.003363823882331196,
+      5.406835377693477e-19
+    ],
+    "sample_count": 145,
+    "worst": {
+      "ground": {
+        "links": [
+          "forearm"
+        ],
+        "margin_m": 0.021560011367221667,
+        "time_s": 0.0
+      },
+      "nonadjacent": {
+        "links": [
+          "base_column",
+          "forearm"
+        ],
+        "margin_m": 0.061325694844261536,
+        "time_s": 0.0
+      },
+      "stand": {
+        "links": [
+          "upper_arm"
+        ],
+        "margin_m": 0.021669485761251155,
+        "time_s": 0.0
+      }
+    }
+  },
+  "position_tolerance_m": 1e-07,
+  "schema": "daedalus.bc_fixed_pose.v1",
+  "scope": "Use archived learned world positions and original FK tool rotations, bounded at 160 solver function evaluations per knot, warm-starting at the original first joint pose then the preceding solved pose. Rejected knots remain in output. Branch continuity is described by unwrapped joint steps without an invented jump threshold. Sample interpolation is compared with original unraised FK. Stand and pedestal are fixed to the previous installation. Joint travel extrema are analytic; geometry and inter-knot pose errors are sampled at 96 Hz. Initial access, dynamic replay, continuous clearance and hardware remain unassessed.",
+  "source_sha256": "507b244e8f87f2b3604a078c07a6e528bf12775f858f3c08b66e3b0fd16d7027",
+  "split": "development",
+  "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907"
+}

@@ -14515,3 +14515,20 @@ A fourth spot 70 mm above the baseline midpoint completes a diamond. For each po
 Each row uses 256 phases per resolution. All unique recoveries identified the displaced endpoint. The smallest simulated gap after recovery was 9.57 µm across 36 sites per recovered phase. A withheld command contributes no insertion evidence. The uniform-scale case illustrates why this procedure should operate as a recovery step after an inconsistency check. A healthy pattern need not identify a faulty point.
 
 Run `python -m scripts.workcell_four_marks` for [omission counts and minimum clearances](workcell-four-marks-400.json). The spots are synthetic, with the first three observations matched to the prior test and a separate noise seed for the fourth.
+
+### Shared translation defeats relative checks
+
+We combined the three-point screen with four-point recovery. If the lower mark agrees with the baseline prediction, the robot uses the baseline directly. Otherwise it requires exactly one plausible omission. We held the bores fixed and shifted selected marks horizontally.
+
+| Mark displacement | Outcome at both resolutions | Contacts at 2048 px | Contacts at 4096 px |
+| --- | --- | ---: | ---: |
+| None | 256 direct | 0 | 0 |
+| Right endpoint +140 µm | 256 recovered | 0 | 0 |
+| Lower check +140 µm | 256 recovered | 0 | 0 |
+| Upper check +140 µm | 256 direct | 0 | 0 |
+| Endpoints moved apart by 140 µm | 256 withheld | No commands | No commands |
+| All four +20 µm | 256 direct | 8773 | 9216 |
+
+The upper check participates only in recovery. A common shift preserves the relative geometry of every mark while moving the estimated tray origin. At 4096 px all 9,216 accepted placements contacted the source bore in this case. Relative consistency cannot distinguish fixture motion from motion of the entire mark pattern relative to the fixture.
+
+Run `python -m scripts.workcell_mark_gate` to reproduce the [direct, recovered and withheld decisions](workcell-mark-gate-400.json). These synthetic shifts model registration faults independently of the mesh optimizer.

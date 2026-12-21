@@ -1346,3 +1346,5 @@ The [aligned replay record](embodiment-behavior-clone-base-replay-v1.json) pairs
 The [fixed-world IK record](embodiment-behavior-clone-base-retarget-v1.json) distinguishes commanded position, task goal, joint solution, orientation change and signed command residual. An unreachable-target regression checks that later solutions remain available.
 
 The [fixed-frame replay](embodiment-behavior-clone-fixed-replay-v1.json) separates RMS relative to each command from RMS relative to the original world path. Independent task residuals exist at the four prescribed knots only.
+
+The [full-pose record](embodiment-behavior-clone-fixed-pose-v1.json) links the target rotation at each knot to original forward kinematics. Position commands come from the frozen clone. Each solver record identifies its preceding successful seed.

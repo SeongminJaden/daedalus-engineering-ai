@@ -3462,3 +3462,5 @@ The [aligned base replay](pai-4-demonstrations.md#tracking-with-aligned-base-ine
 [Fixed-world retargeting](pai-4-demonstrations.md#retargeting-a-fixed-workpiece) preserves the learned Cartesian commands after the mount changes. The new joint path trades floor clearance and orientation for position accuracy.
 
 The [fixed-workpiece simulation](pai-4-demonstrations.md#closed-loop-tracking-at-the-fixed-workpiece) distinguishes tracking a joint reference from reaching a world target. The retargeted controller meets the position criterion with an orientation change of 0.09829 rad at the endpoint.
+
+The [full-pose comparison](pai-4-demonstrations.md#preserving-tool-orientation-after-the-lift) reuses the original tool rotations as an added requirement. The orientation constraint changes the joint path and its floor clearance.
