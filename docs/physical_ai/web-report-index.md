@@ -451,3 +451,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Roller pin sampling](pai-2-compression.md#roller-pin-detection-under-sparse-sampling) on job 400 isolated four phase-dependent misses at pin-17-1. This offline inspection limitation does not warrant duplicating the roller report.
 
 [Job 400 sparse crop shifts](pai-2-compression.md#registration-limits-for-sparse-roller-inspection) isolated two ray sets that missed pin-17-1 while both controls passed. This result concerns the inspection method and adds no separate service report.
+
+[Selective roller reinspection](pai-2-compression.md#selective-roller-reinspection) on job 400 recovered the dense inspection range using a scene-specific height check. No new product issue.

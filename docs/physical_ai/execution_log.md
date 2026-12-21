@@ -17946,3 +17946,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Compensation before command five](pai-4-demonstrations.md#compensation-during-outbound-motion) recovered both 2 mm holds and neither 3 mm hold. Next test a single early estimate after two completed commands, the shortest observable prefix for centered differences. Preserve both timeouts and compare arrival errors, torque and clearance before selecting an update time.
 
 [Registration limits](pai-2-compression.md#registration-limits-for-sparse-roller-inspection) at 32 and 128 rays were ±1.5 and ±3.5 mm per axis on the integer grid. Next evaluate a selective second pass using only measured relief margins to decide when to increase sampling. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Shortest estimate and selective reinspection
+
+[Updating after two commands](pai-4-demonstrations.md#shortest-centered-estimate) recovered three first holds. Next compare 192 and 384 Hz plant integration with the same 48 Hz controller for the 3 mm arm at 275 g. Preserve the deadline, examine tick 60 speed and recompute the estimator from each trajectory.
+
+[Selective reinspection](pai-2-compression.md#selective-roller-reinspection) matched dense decisions within ±3.5 mm with 41.24 modeled rays per export site. Next test vertical datum sensitivity and an independent deck reference for the height rule. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

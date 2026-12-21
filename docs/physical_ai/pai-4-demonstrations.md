@@ -1766,3 +1766,18 @@ The controller started with a 250 g load setting. At 83.3 ms we fitted mass from
 The early update recovered two of four releases. Fixed compensation and updates at arrival each recovered none. Supplying the known mass from the start released all four. Both 3 mm trials passed the command residual window but missed the sustained motion requirement. The earlier, less accurate estimate therefore improved first-hold outcomes for one design. Neither design has a full structural or return assessment under this protocol.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_early_mass` for the [paired histories](embodiment-behavior-clone-detour-early-mass-v1.json). These simulations assume noise-free measurements and no computation latency.
+
+### Shortest centered estimate
+
+After two applied commands and three observed positions, the estimator has one centered acceleration sample across six joints. We updated compensation at 41.7 ms, keeping the same motion reference, initial state and hold deadline as the four-command update at 83.3 ms.
+
+| Wall | Load | Arrival error at 83.3 ms update | Arrival error at 41.7 ms update | Hold ticks, later → earlier |
+|---|---:|---:|---:|---|
+| 2 mm | 225 g | 1.576 mm | 0.869 mm | 68 → 63 |
+| 2 mm | 275 g | 1.516 mm | 0.847 mm | 66 → 65 |
+| 3 mm | 225 g | 1.590 mm | 0.970 mm | Timeout → 71 |
+| 3 mm | 275 g | 1.201 mm | 0.652 mm | Timeout → Timeout |
+
+The earlier estimate reduced arrival error in all four simulations. Minimum torque headroom rose from 6.089 to 6.124 N·m and minimum sampled clearance from 66.260 to 66.426 mm. No command clipped. At 275 g the 3 mm arm reached 1.0019 mm/s at tick 60, the first sample of its last possible dwell window. All twelve following samples were below 1 mm/s. This narrow miss warrants a time-step check before changing the controller.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_mass` for [paired histories](embodiment-behavior-clone-detour-two-mass-v1.json). The simulation excludes noise, processing delay and return motion.

@@ -15857,3 +15857,21 @@ We shifted the 16 × 32 crop by every integer displacement up to eight native pi
 Both layouts tolerated a one-pixel shift in either direction on both axes. At the 2 mm boundary, all eight sparse failures occurred with a +2 mm Z displacement and missed pin-17-1. The source and removal controls still passed. These eight shift-phase combinations correspond to only two distinct ray sets. Their relief fell 0.3125 mm below threshold. The study covers discrete translations on this scene and excludes sensor noise and changes in viewpoint.
 
 Run `python -m scripts.workcell_pin_registration` to reproduce the [displacement rings and per-grid margins](workcell-pin-registration-v1.json).
+
+### Selective roller reinspection
+
+We tested a second pass when the measured relief was within 1, 5 or 10 mm of the classification threshold. A second pass adds 96 rays to the original 32 by filling the nested 128-ray grid. At 2 mm displacement the 1 mm band corrected all eight export misses. At 2.5 mm displacement all three bands missed the same 32 of 640 layouts. A zero relief reading could place a present pin 22.75 mm below threshold.
+
+We then added a scene-specific check. If any sparse sample falls between 770 and 790 mm in height, it votes for pin presence. A disagreement with the relief decision triggers the same second pass. The check uses the nominal 780 mm axle height and assumes a registered vertical datum.
+
+| Maximum absolute shift on either axis | Layouts on boundary | Failures with 1 mm band | Failures with band and height check | Full 128-ray failures |
+|---|---:|---:|---:|---:|
+| 2 mm | 512 | 0 | 0 | 0 |
+| 2.5 mm | 640 | 32 | 0 | 0 |
+| 3 mm | 768 | 168 | 0 | 0 |
+| 3.5 mm | 896 | 352 | 0 | 0 |
+| 4 mm | 1024 | 584 | 272 | 272 |
+
+Within ±3.5 mm the combined rule passed all 3,600 shift-phase layouts. It refined 16,640 of 172,800 export site evaluations, averaging 41.24 rays per site. These are modeled query counts from archived rasters. The rule was developed on this scene, repeated layouts share rays and the result does not establish transfer to different axle heights.
+
+Run `python -m scripts.workcell_pin_refinement` for [trigger counts and missed cases](workcell-pin-refinement-v1.json).

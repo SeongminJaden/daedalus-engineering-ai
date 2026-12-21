@@ -3644,3 +3644,5 @@ The [payload comparison](pai-4-demonstrations.md#payload-mismatch-at-detour-entr
 [Compensation at first hold entry](pai-4-demonstrations.md#compensation-at-first-hold-entry) failed in all four simulation trials. Earlier updates must use only measurements available before the switch.
 
 [Updating during outbound motion](pai-4-demonstrations.md#compensation-during-outbound-motion) restored first-hold eligibility for the 2 mm arm only. Its earlier nominal stress result cannot qualify these new trajectories.
+
+[Two-command identification](pai-4-demonstrations.md#shortest-centered-estimate) released three of four simulated first holds. The remaining speed violation is close enough to the threshold to require a convergence check.

@@ -1532,3 +1532,5 @@ The [mass identification records](embodiment-behavior-clone-detour-mass-fit-v1.j
 [Delayed mass trials](embodiment-behavior-clone-detour-delayed-mass-v1.json) share observation hashes with the outbound fits. Group these with the fixed and known-load controls. Retain the four timeouts and their measured arrival states.
 
 The [early update trials](embodiment-behavior-clone-detour-early-mass-v1.json) store a hash of the five positions and four applied torques available before command five. Keep the prefix and all timing variants of its source motion in one split.
+
+The [two-command records](embodiment-behavior-clone-detour-two-mass-v1.json) share their first three states and first two torques with the four-command trials. Keep paired timings together and retain the 3 mm, 275 g timeout.

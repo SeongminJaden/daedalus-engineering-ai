@@ -987,3 +987,5 @@ Recompute [marker edge partitions](pai-2-compression.md#continuous-marker-grid-o
 For an approved APP export, regenerate independent three-section labels before using the [sparse roller inspection](pai-2-compression.md#roller-pin-detection-under-sparse-sampling). Keep source removal controls and report every grid phase. No APP observations are included.
 
 After obtaining independent retention labels, replay the [integer crop displacement test](pai-2-compression.md#registration-limits-for-sparse-roller-inspection) on an approved APP export. Record distinct ray sets separately from repeated shift-phase combinations.
+
+For future [selective reinspection](pai-2-compression.md#selective-roller-reinspection), verify vertical registration independently and count only additional rays in the nested second pass. Keep APP results separate from the WEB-derived rule.

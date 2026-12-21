@@ -1,0 +1,823 @@
+{
+  "schema": "daedalus.pin_refinement.v1",
+  "parent_sha256": "cde32c04004652c4ab430b5fdfc1ae4c4b7b9783d262d35fa0fbd963099bf358",
+  "cases": [
+    {
+      "radius_px": 0,
+      "crown_check": false,
+      "band_mm": 1.0,
+      "layouts": 16,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 0,
+      "crown_check": false,
+      "band_mm": 5.0,
+      "layouts": 16,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 0,
+      "crown_check": false,
+      "band_mm": 10.0,
+      "layouts": 16,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 0,
+      "crown_check": true,
+      "band_mm": 1.0,
+      "layouts": 16,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 1,
+      "crown_check": false,
+      "band_mm": 1.0,
+      "layouts": 128,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 1,
+      "crown_check": false,
+      "band_mm": 5.0,
+      "layouts": 128,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 1,
+      "crown_check": false,
+      "band_mm": 10.0,
+      "layouts": 128,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 1,
+      "crown_check": true,
+      "band_mm": 1.0,
+      "layouts": 128,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 2,
+      "crown_check": false,
+      "band_mm": 1.0,
+      "layouts": 256,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 2,
+      "crown_check": false,
+      "band_mm": 5.0,
+      "layouts": 256,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 2,
+      "crown_check": false,
+      "band_mm": 10.0,
+      "layouts": 256,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 2,
+      "crown_check": true,
+      "band_mm": 1.0,
+      "layouts": 256,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 3,
+      "crown_check": false,
+      "band_mm": 1.0,
+      "layouts": 384,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 3,
+      "crown_check": false,
+      "band_mm": 5.0,
+      "layouts": 384,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 3,
+      "crown_check": false,
+      "band_mm": 10.0,
+      "layouts": 384,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 3,
+      "crown_check": true,
+      "band_mm": 1.0,
+      "layouts": 384,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        0
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 4,
+      "crown_check": false,
+      "band_mm": 1.0,
+      "layouts": 512,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        8
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 4,
+      "crown_check": false,
+      "band_mm": 5.0,
+      "layouts": 512,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        8
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 4,
+      "crown_check": false,
+      "band_mm": 10.0,
+      "layouts": 512,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        8
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 4,
+      "crown_check": true,
+      "band_mm": 1.0,
+      "layouts": 512,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        8
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 5,
+      "crown_check": false,
+      "band_mm": 1.0,
+      "layouts": 640,
+      "joint_failures": 32,
+      "errors_by_asset": [
+        1536,
+        0,
+        112
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        16
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          3,
+          12,
+          3
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 20.82802953270479
+      }
+    },
+    {
+      "radius_px": 5,
+      "crown_check": false,
+      "band_mm": 5.0,
+      "layouts": 640,
+      "joint_failures": 32,
+      "errors_by_asset": [
+        1536,
+        0,
+        112
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        16
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          3,
+          12,
+          3
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 20.82802953270479
+      }
+    },
+    {
+      "radius_px": 5,
+      "crown_check": false,
+      "band_mm": 10.0,
+      "layouts": 640,
+      "joint_failures": 32,
+      "errors_by_asset": [
+        1536,
+        0,
+        112
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        16
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          3,
+          12,
+          3
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 20.82802953270479
+      }
+    },
+    {
+      "radius_px": 5,
+      "crown_check": true,
+      "band_mm": 1.0,
+      "layouts": 640,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        1536,
+        0,
+        128
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 6,
+      "crown_check": false,
+      "band_mm": 1.0,
+      "layouts": 768,
+      "joint_failures": 168,
+      "errors_by_asset": [
+        3072,
+        4992,
+        4824
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        16
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          2,
+          12,
+          2
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 20.82802953270479
+      }
+    },
+    {
+      "radius_px": 6,
+      "crown_check": false,
+      "band_mm": 5.0,
+      "layouts": 768,
+      "joint_failures": 168,
+      "errors_by_asset": [
+        3072,
+        4992,
+        4824
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        16
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          2,
+          12,
+          2
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 20.82802953270479
+      }
+    },
+    {
+      "radius_px": 6,
+      "crown_check": false,
+      "band_mm": 10.0,
+      "layouts": 768,
+      "joint_failures": 168,
+      "errors_by_asset": [
+        3072,
+        4992,
+        4816
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        2208,
+        0,
+        194
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          2,
+          12,
+          2
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 20.82802953270479
+      }
+    },
+    {
+      "radius_px": 6,
+      "crown_check": true,
+      "band_mm": 1.0,
+      "layouts": 768,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        3072,
+        4992,
+        4840
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 7,
+      "crown_check": false,
+      "band_mm": 1.0,
+      "layouts": 896,
+      "joint_failures": 352,
+      "errors_by_asset": [
+        4608,
+        12288,
+        11648
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        16
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          1,
+          12,
+          1
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 20.116594566211617
+      }
+    },
+    {
+      "radius_px": 7,
+      "crown_check": false,
+      "band_mm": 5.0,
+      "layouts": 896,
+      "joint_failures": 352,
+      "errors_by_asset": [
+        4608,
+        12288,
+        11648
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        0,
+        0,
+        16
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          1,
+          12,
+          1
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 20.116594566211617
+      }
+    },
+    {
+      "radius_px": 7,
+      "crown_check": false,
+      "band_mm": 10.0,
+      "layouts": 896,
+      "joint_failures": 352,
+      "errors_by_asset": [
+        4608,
+        12288,
+        11632
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        4704,
+        0,
+        399
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          1,
+          12,
+          1
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 20.116594566211617
+      }
+    },
+    {
+      "radius_px": 7,
+      "crown_check": true,
+      "band_mm": 1.0,
+      "layouts": 896,
+      "joint_failures": 0,
+      "errors_by_asset": [
+        0,
+        0,
+        0
+      ],
+      "dense_failures": 0,
+      "refinements": [
+        4608,
+        12288,
+        11664
+      ],
+      "missed_trigger": null
+    },
+    {
+      "radius_px": 8,
+      "crown_check": false,
+      "band_mm": 1.0,
+      "layouts": 1024,
+      "joint_failures": 584,
+      "errors_by_asset": [
+        6144,
+        21888,
+        20584
+      ],
+      "dense_failures": 272,
+      "refinements": [
+        0,
+        0,
+        8
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          0,
+          12,
+          0
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 18.90949206218739
+      }
+    },
+    {
+      "radius_px": 8,
+      "crown_check": false,
+      "band_mm": 5.0,
+      "layouts": 1024,
+      "joint_failures": 584,
+      "errors_by_asset": [
+        6144,
+        21888,
+        20584
+      ],
+      "dense_failures": 272,
+      "refinements": [
+        0,
+        0,
+        8
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          0,
+          12,
+          0
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 18.90949206218739
+      }
+    },
+    {
+      "radius_px": 8,
+      "crown_check": false,
+      "band_mm": 10.0,
+      "layouts": 1024,
+      "joint_failures": 584,
+      "errors_by_asset": [
+        6144,
+        21888,
+        20592
+      ],
+      "dense_failures": 272,
+      "refinements": [
+        6912,
+        0,
+        563
+      ],
+      "missed_trigger": {
+        "site": "pin-00-0",
+        "asset": "source",
+        "starts": [
+          12,
+          0,
+          12,
+          0
+        ],
+        "sparse_margin_mm": -22.753388771852514,
+        "dense_margin_mm": 18.90949206218739
+      }
+    },
+    {
+      "radius_px": 8,
+      "crown_check": true,
+      "band_mm": 1.0,
+      "layouts": 1024,
+      "joint_failures": 272,
+      "errors_by_asset": [
+        0,
+        13056,
+        11984
+      ],
+      "dense_failures": 272,
+      "refinements": [
+        6144,
+        21888,
+        20592
+      ],
+      "missed_trigger": null
+    }
+  ],
+  "scope": "32 sparse rays, 96 additional rays for sites within the absolute relief band. Optional disagreement check uses any sparse hit in 770 to 790 mm. Counts ordered source, removal, export. Dense margins precomputed for offline scoring only. Shift-phase pairs can reuse identical samples. Same-scene diagnostic."
+}

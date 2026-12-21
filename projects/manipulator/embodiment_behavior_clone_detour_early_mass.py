@@ -10,7 +10,9 @@ fit=delayed.fit
 fb=fit.fb
 
 
-def run(wall):
+def run(wall, completed=4):
+    if completed not in (2,4):
+        raise ValueError("Expected two or four completed commands")
     name=f"{wall}mm"
     fixed=fb.dynamics.load(*fit.SOURCE)["cases"][name]
     controls=fb.dynamics.load(*SOURCE)["cases"][name]
@@ -19,18 +21,18 @@ def run(wall):
     for key in ("225","275"):
         receipt={}
         def update(q,tau):
-            if q.shape!=(5,6) or tau.shape!=(4,6) or receipt:
-                raise ValueError("Expected one update after four commands")
+            if q.shape!=(completed+1,6) or tau.shape!=(completed,6) or receipt:
+                raise ValueError("Unexpected update count or prefix length")
             receipt.update(fit.estimate(arm,q,tau,1/48))
             receipt["prefix_sha256"]=fb.bc._digest([q.tolist(),tau.tolist()])
             if receipt["estimate_kg"] is None:
                 raise ValueError("Unobservable prefix")
             return receipt["estimate_kg"]
         plant_mass=fixed[key]["plant_payload_kg"]
-        motion=fit.known.hold.leg.run(wall,plant_payload_kg=plant_mass,payload_update=(4,update))
+        motion=fit.known.hold.leg.run(wall,plant_payload_kg=plant_mass,payload_update=(completed,update))
         control=fixed[key]["motion"]
-        positions=control["motion"]["control_tick_q_rad"][:5]
-        applied=control["applied_commands_nm"][:4]
+        positions=control["motion"]["control_tick_q_rad"][:completed+1]
+        applied=control["applied_commands_nm"][:completed]
         if receipt["prefix_sha256"]!=fb.bc._digest([positions,applied]) or motion["initial_state"]!=control["initial_state"]:
             raise ValueError("Live prefix differs from fixed-compensation replay")
         hold=fit.known.hold.run(wall,damping=13.2,arrival=motion,plant_payload_kg=plant_mass,
