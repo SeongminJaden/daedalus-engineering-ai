@@ -1,9 +1,10 @@
 # WEB issue evidence index
 
-The [execution log](execution_log.md) records 16 manual submissions through 18 December 2026. On 21 December 2026 all 16 were still New with empty reply fields. This table groups observations by reported mechanism. Automatic attachments, local controls and additional measurements do not count as submissions.
+The [execution log](execution_log.md) records 17 manual submissions through 21 December 2026. All 17 were observed as New with empty reply fields. This table groups observations by reported mechanism. Automatic attachments, local controls and additional measurements do not count as submissions.
 
 | Job | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Preflight](pai-2-compression.md#shared-workcell-preflight) | The run control omitted the amount and the next action was unclear | Verify a visible quote or an explicit quote-only action before starting |
 | [339](execution_log.md#job-339-manual-beta-feedback--2026-12-09) | Hub keyway loses positive-Z clearance | Replay the original aligned insertion |
 | [346](helical-sleeve-web-346.json) | Sleeve clearance reverses on the shared stations | Check axial coverage before comparing shared radial gaps |
 | [348](inspection-stage-web-348.json) | Inspection checker loses 31 transitions | Recover contrast at the same probes |

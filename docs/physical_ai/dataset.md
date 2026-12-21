@@ -1244,3 +1244,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Fixed payload estimate](embodiment.md#fixed-payload-estimate) records the live simulated fit and the mass supplied to the adaptation ramp in separate fields. The intervention shares its initial observations with the 5.96 mm control. Group both with the original wall pair in all data splits and count the archived trajectories once.
 
 [Estimator geometry](embodiment.md#estimator-geometry-on-the-thicker-forearm) records the section used by each model, the common pre-update observation digest and the signed base-frame Y error. The known wall is privileged simulation information. Keep the three cases together and count only the geometry-corrected replay as new.
+
+[Velocity grid on the thicker forearm](embodiment.md#velocity-grid-on-the-thicker-forearm) retains one raw observation digest and two quantized digests. Reuse the earlier half-step case within its existing split. The zero-origin case contributes one additional simulation.

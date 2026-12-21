@@ -14032,3 +14032,11 @@ The 70 mm spacing spans whole grid steps at 20, 40 and 80 µm. The two orders ag
 All 36 bushings remained closed in the decoded shared scenes. The third calculation reproduced every world-space pass and failure across the eight conditions. The half-step control shows the risk of repeating a single unfavorable rounded profile at every site. These are local projected distances. The service encoder and physical insertion remain untested by this comparison.
 
 Run `python -m scripts.workcell_instance_grid`. The six earlier world controls are linked by archive digest.
+
+### Shared workcell preflight
+
+On 21 December 2026 the WEB Optimizer accepted [workcell-reuse-001.glb](workcell-reuse-001.glb), a 265,648-byte scene with 14 stored meshes and 167,370 expanded triangles. The input digest matched none of the 23 prior jobs. The original job 400 had separate meshes. This paired design tests whether the returned asset preserves references and placements when multiple nodes share geometry.
+
+The run used the configuration screen only. Selecting Modeled Asset, Real-time Render, automatic quality and GLB led to a ready preflight with zero advisories. The English WEB guide asks testers to check the amount in step 05. The observed footer described charging at job start and the button read “Run Optimization” without an amount. The manual report asks for the amount or a clear indication that the next step only displays a quote. A later dialog was not inspected. No optimization or billing fault was observed.
+
+Use the existing upload for any future run. Compare decoded output with the [shared reference](workcell-reuse-001.json) and original source using the same target axes and camera rays.

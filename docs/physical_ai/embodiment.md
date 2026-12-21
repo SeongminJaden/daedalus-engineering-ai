@@ -3299,3 +3299,16 @@ The [estimator experiment](embodiment-riser-bracket-wall-estimator-v1.json) supp
 All three runs met the dwell criterion at 2.25 s without clipping. Using the known wall in the fit reduced terminal position error by 87.4% relative to the original estimate. The fixed reference retained the smallest angular error and the original fit had the lowest transfer RMS. The new run reached 0.9601 µm peak modeled displacement.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_wall_estimator`. This comparison assumes exact knowledge of the simulated section on one trajectory. Real measurements would introduce uncertainty in wall thickness.
+
+### Velocity grid on the thicker forearm
+
+The [paired replay](embodiment-riser-bracket-wall-phase-v1.json) shifts the velocity quantizer origin by half of its 0.01 rad/s step. The 5.96 mm estimator and plant share the same section. The original 48 intervals reproduce the archived half-step fit exactly before the zero-origin fit is applied at tick 49.
+
+| Origin | Payload fit | Transfer RMS | Final Y error | Position norm | Angle error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Half step | 550.462 g | 8.330 mm | +17.81 µm | 55.27 µm | 3.672 mrad |
+| Zero | 549.764 g | 8.375 mm | −258.13 µm | 262.00 µm | 2.036 mrad |
+
+Both passed the sampled checks with dwell at 2.25 s and no clipping. The zero-origin fit left 45.32 µm of transfer RMS margin. It improved angular error while increasing final position error by a factor of 4.74. The earlier 55.27 µm endpoint result depends on the sensor grid. Comparing these two settings cannot establish a distribution over sensor errors.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_wall_phase`.

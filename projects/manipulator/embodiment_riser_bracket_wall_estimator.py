@@ -12,7 +12,7 @@ def check_history(fit, control):
         raise ValueError("Causal observation history or fit schedule changed")
 
 
-def study():
+def study(*, select_fit=None):
     estimator = fixed.prior.estimator
     comp = estimator.previous
     structure = comp.structure
@@ -27,7 +27,9 @@ def study():
         fitted_model=structure.beam.section_arm(model,(80,100,5.96))
         def known(arm,q,v,a):
             return dyn.increment(arm,q,v,a,bracket).sum(axis=0)
-        fit.update(estimator.fit_first(fitted_model,history,intervals=48,velocity_phase=phase,known_torque=known))
+        def fit_at(origin):
+            return estimator.fit_first(fitted_model,history,intervals=48,velocity_phase=origin,known_torque=known)
+        fit.update(fit_at(phase) if select_fit is None else select_fit(fit_at,history,phase))
         check_history(fit,parent["update_evidence"])
         return fit
     def torque(model,q,v):

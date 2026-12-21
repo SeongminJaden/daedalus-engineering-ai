@@ -17172,3 +17172,13 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Placement order](pai-2-compression.md#rounding-before-or-after-placement) changed 20 projected insertion decisions at 36 µm. The signed-in WEB check confirmed 23 completed jobs through 619, no queued work, 16 New reports without replies and changelog 2.0.16. Guide refresh through the document connector and public fetch was unavailable. No submission or spending. APP eligibility remains unverified.
 
 Next open both guides interactively and check whether the shared workcell qualifies for a distinct WEB test against job 400. Verify the source digest against submission history, inspect the quote and compare mesh reuse, registration, clearance and label depth after decoding any new result. Keep the APP comparator separate.
+
+### Shared workcell preflight — 2026-12-21 KST
+
+Both English guides opened in the browser. The WEB dashboard showed 23 completed jobs through 619 with none queued. The source lookup for `workcell-reuse-001.glb` returned no match. Uploaded once and verified the asset in Uploaded. [Preflight](pai-2-compression.md#shared-workcell-preflight) did not show an amount. No job started. Issue Reports confirmed the seventeenth manual report with all 17 New and no replies. No APP run or spending.
+
+Reuse the existing asset without uploading again. Check for a documented quote-only action or an organizer response before running. While pricing is unclear, prepare a decoded shared-mesh audit that distinguishes intact, expanded, missing and misregistered placements in a matched control.
+
+### Estimator grid robustness — 2026-12-21 KST
+
+[Zero-origin replay](embodiment.md#velocity-grid-on-the-thicker-forearm) retained dwell and structural feasibility but increased terminal position error to 262.00 µm. Next implement a two-origin design comparison using the existing 5.94 and 5.96 mm traces. Rank the worst observed endpoint position, angle, tracking and deflection jointly, with mass and actuator constraints. Label the distinct estimator geometries explicitly and preserve nondominated alternatives.

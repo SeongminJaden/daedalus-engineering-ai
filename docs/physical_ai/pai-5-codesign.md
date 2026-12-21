@@ -216,3 +216,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Fixed payload estimate](embodiment.md#fixed-payload-estimate) reduced terminal position error on the same thicker plant while consuming 85.35 µm of transfer RMS margin. The signed Y residual crossed zero. Compare both metrics before selecting a geometry correction.
 
 [Estimator geometry](embodiment.md#estimator-geometry-on-the-thicker-forearm) gave the lowest terminal position error among three simulated 5.96 mm cases. The other two led on transfer RMS and endpoint orientation respectively. Preserve all three objectives in design comparisons.
+
+[Velocity grid on the thicker forearm](embodiment.md#velocity-grid-on-the-thicker-forearm) shows a reversal of signed Y error under a half-step change in sensor origin. Compare terminal position, orientation and transfer limits jointly across sensor settings.
