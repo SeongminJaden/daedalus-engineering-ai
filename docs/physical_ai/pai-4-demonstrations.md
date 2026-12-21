@@ -1155,3 +1155,16 @@ Removing the constraint that tick 60 must appear gave 28 choices from eight arch
 For the leading choice a shared perturbation within 0.05° per joint reduced the largest channel difference to 1.927637 mN·m. Both explanations then fit the ±1 mN·m channel allowance. A larger nominal margin alone does not establish a usable settling tolerance. The directional search provides one counterexample and leaves the smallest adverse perturbation unknown.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_pose_ranking` for the [ranking and perturbed readings](embodiment-behavior-clone-pose-ranking-v1.json).
+
+### Reaching the first ranked stop
+
+We tested the first move of the 0, 36, 72 sequence with a centered 250 g load. Both arms used the same computed-torque PD controller with a 2.5 mm wall model. The reference pose index was 36. Retiming the quintic move required 51 controller updates, or 1.0625 s. The simulation advanced at 192 Hz with control at 48 Hz.
+
+| Wall | Error on arrival | Error after 1.5 s hold | Final speed | Minimum motion torque headroom |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 0.444 mm | 3.539 mm | 0.0060 mm/s | 5.293 N·m |
+| 3 mm | 4.654 mm | 3.549 mm | 0.0031 mm/s | 4.989 N·m |
+
+The 2 mm arm arrived within the 0.5 mm position tolerance, then drifted outside it. Neither arm sustained the required dwell. No torque command clipped, and sampled clearance exceeded 71 mm. Both trials stopped before the second move. This experiment holds mass and load position fixed. It does not test motion over the wider load envelope.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_ranked_stop` for the [approach and failed holds](embodiment-behavior-clone-ranked-stop-v1.json).

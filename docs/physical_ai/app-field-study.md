@@ -897,3 +897,5 @@ Freeze the [13.5 mm spherical tip](workcell-web-400-spherical-tip.json) before a
 The [sphere offset cases](workcell-web-400-sphere-offsets.json) show that six WEB lanes change outcome at −100 µm. Preserve the four YZ offsets as sensitivity probes and the −250 µm sweep as the common contact control.
 
 The [rigid support control](workcell-web-400-probe-stem.json) adds a 150 mm stem to the ball without altering its path. Preserve separate ball and stem results for any APP return.
+
+The [flange control](workcell-web-400-probe-mount.json) identifies rail contact with the short 15 mm stem on both models. Use the original 150 mm support for paired cable sweeps and keep this contact control separate.

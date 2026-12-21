@@ -17676,3 +17676,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [All 28 triples](pai-4-demonstrations.md#ranking-all-triples-from-the-shared-start) ranked 0, 36, 72 first. Next test whether these two intermediate stops are dynamically reachable under the existing common controller at the known 250 g reference load. Start with a timed first leg and hold at tick 36. Keep the full uncertain load study separate.
 
 [Stem clearance](pai-2-compression.md#spherical-probe-stem-clearance) exceeded 10 mm under the modeled tilt and translation envelope. Next extend to a bounded rigid mount, checking lane 7 and neighboring features before attributing any collision to the cable. All 17 reports remain New without replies on 2.0.16. No new cloud launch or WEB operation. WEB quote and APP eligibility and billing remain unresolved.
+
+### 2026-12-21 KST — Ranked stop and mounting clearance
+
+[First ranked stop](pai-4-demonstrations.md#reaching-the-first-ranked-stop) failed both holds at reference tick 36 despite low terminal speed. Next replay a bounded integral hold from both actual arrival states using the previous 48 s⁻³ gain. Check motion and residual windows and retain the original deadline.
+
+[Mount study](pai-2-compression.md#probe-mount-and-rail-interference) confirmed rail contact on both geometries at 15 mm. Next assess a complete inspection path with approach and retract segments at each end, preserving the original 150 mm stem and keeping all three probe parts separate. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain unresolved.

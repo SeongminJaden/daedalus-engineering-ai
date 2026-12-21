@@ -1442,3 +1442,5 @@ The [third-pose screen](embodiment-behavior-clone-load-triples-v1.json) retains 
 The [joint angle perturbation](embodiment-behavior-clone-pose-uncertainty-v1.json) shares nominal pose selection with its parent. Store the two explanations of the common readings together and retain their actual joint angles.
 
 The [28 pose triples](embodiment-behavior-clone-pose-ranking-v1.json) reuse the same nine reference poses. Preserve the 23 ambiguous cases and avoid treating reordered triples as independent trials.
+
+Both [ranked first-stop trajectories](embodiment-behavior-clone-ranked-stop-v1.json) reached the end of the commanded motion and failed the hold. Record later task phases as unobserved.

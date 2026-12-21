@@ -1,0 +1,323 @@
+{
+  "schema": "daedalus.probe_mount.v1",
+  "parent_sha256": "54e0ab9a41a58c9b657ebfcf4c186abb9166c981091daf4abf1abc41c6f55e53",
+  "cases": {
+    "source": {
+      "rows": [
+        {
+          "length_mm": 15,
+          "lanes": [
+            {
+              "lower_mm": 22.095262481452437,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 22.095262481452437,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 22.095262481452437,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 22.095262481452437,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 14.47332106968421,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 5.473321069684211,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 0.0,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 0.0,
+              "feature": "rail-0"
+            }
+          ]
+        },
+        {
+          "length_mm": 19,
+          "lanes": [
+            {
+              "lower_mm": 26.091455367779872,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 26.091455367779872,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 26.091455367779872,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 23.32439294245392,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 14.340436631078656,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 5.410077578553838,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 1.091419604993007,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 1.091419604993007,
+              "feature": "rail-0"
+            }
+          ]
+        },
+        {
+          "length_mm": 20,
+          "lanes": [
+            {
+              "lower_mm": 27.090503589361788,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 27.090503589361788,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 27.090503589361788,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 23.34899366575323,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 14.407687906529235,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 5.6557436664432625,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 2.0904678265749226,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 2.0904678265749226,
+              "feature": "rail-0"
+            }
+          ]
+        },
+        {
+          "length_mm": 150,
+          "lanes": [
+            {
+              "lower_mm": 139.29470696366653,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 136.6802499271097,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 134.61785190746667,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 133.13317161483113,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 132.2456680434846,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 131.96673663221645,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 131.96673663221645,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 131.96673663221645,
+              "feature": "rail-0"
+            }
+          ]
+        }
+      ],
+      "lane7_rail_point_mm": [
+        575.0,
+        800.000011920929,
+        25.00000037252903
+      ]
+    },
+    "export": {
+      "rows": [
+        {
+          "length_mm": 15,
+          "lanes": [
+            {
+              "lower_mm": 22.081434203864546,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 22.081434203864546,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 22.081434203864546,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 22.081434203864546,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 14.461543564405623,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 5.461543564405623,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 0.0,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 0.0,
+              "feature": "rail-0"
+            }
+          ]
+        },
+        {
+          "length_mm": 19,
+          "lanes": [
+            {
+              "lower_mm": 26.07762709019198,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 26.07762709019198,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 26.07762709019198,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 23.313059883410272,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 14.329395411477636,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 5.400405965247362,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 1.100598720288417,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 1.100598720288417,
+              "feature": "rail-0"
+            }
+          ]
+        },
+        {
+          "length_mm": 20,
+          "lanes": [
+            {
+              "lower_mm": 27.076675311773897,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 27.076675311773897,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 27.076675311773897,
+              "feature": "terminal-0"
+            },
+            {
+              "lower_mm": 23.33808750539805,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 14.397370909759724,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 5.648207664097916,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 2.0996469418703327,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 2.0996469418703327,
+              "feature": "rail-0"
+            }
+          ]
+        },
+        {
+          "length_mm": 150,
+          "lanes": [
+            {
+              "lower_mm": 139.29963421945087,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 136.68604691339667,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 134.6245250611854,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 133.14071531687142,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 132.2540638401205,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 131.97591574751186,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 131.97591574751186,
+              "feature": "rail-0"
+            },
+            {
+              "lower_mm": 131.97591574751186,
+              "feature": "rail-0"
+            }
+          ]
+        }
+      ],
+      "lane7_rail_point_mm": [
+        575.0,
+        799.9908328056335,
+        25.011777877807617
+      ]
+    }
+  },
+  "radius_mm": 25,
+  "height_mm": 20,
+  "scope": "Solid cylindrical flange above the stem. Length measured from ball center to flange base. Same offsets and 2.5 degree cone. Feature names identify limiting triangle bounds. No arm, compliance or fixtures beyond scene."
+}

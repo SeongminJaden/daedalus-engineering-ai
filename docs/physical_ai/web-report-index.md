@@ -361,3 +361,5 @@ Job 400 — [spherical tip](pai-2-compression.md#spherical-inspection-tip) isola
 Job 400 — [negative clearance controls](pai-2-compression.md#registration-changes-the-negative-control) resolved all 24 corner cases. Six lanes switched between contact and clearance as registration changed.
 
 Job 400 — [stem clearance](pai-2-compression.md#spherical-probe-stem-clearance) exceeded 10 mm across eight lanes for the modeled support within 2.5° of vertical. Ball contacts remain separate.
+
+Job 400 — [flange interference](pai-2-compression.md#probe-mount-and-rail-interference) on lanes 6 and 7 also occurs in the source with the short stem. Exclude it from export-specific failures.

@@ -15201,3 +15201,18 @@ We modeled a 3 mm radius cylindrical stem extending 150 mm upward from the ball 
 Values round down to the nearest micrometer. Lane 7 limited both scenes. With tilt, the limiting section lay 10 to 20 mm from the ball center. These bounds exclude stem interference in the modeled sweeps. They leave the ball contacts unchanged and omit the mount, arm and elastic deflection.
 
 Run `python -m scripts.workcell_probe_stem workcell_glb.low.glb` with job 400 for [segment bounds by lane](workcell-web-400-probe-stem.json).
+
+### Probe mount and rail interference
+
+We placed a cylindrical flange of radius 25 mm and height 20 mm at the upper end of the stem. The distance from the ball center to the flange base varied across four controls. Each bounding box covers the entire sweep, all eight lanes individually, the prior translation errors, tilt through 2.5° and ball clearances from −250 to +100 µm.
+
+| Distance to flange base | Source clearance bound | WEB 400 clearance bound |
+| --- | ---: | ---: |
+| 15 mm | Rail contact observed | Rail contact observed |
+| 19 mm | ≥1.091 mm | ≥1.100 mm |
+| 20 mm | ≥2.090 mm | ≥2.099 mm |
+| 150 mm | ≥131.966 mm | ≥131.975 mm |
+
+At X = 575 mm, a point on rail 0 lies inside the vertical 15 mm configuration on both lanes 6 and 7 at +100 µm ball clearance. This contact occurs in both meshes. A 20 mm stem was the shortest tested configuration with a clearance bound above 2 mm. The lower bounds concern the flange only and exclude the rest of the robot.
+
+Run `python -m scripts.workcell_probe_mount workcell_glb.low.glb` with job 400 for [the rail points and lane bounds](workcell-web-400-probe-mount.json).

@@ -3554,3 +3554,5 @@ The [release-pose selector](pai-4-demonstrations.md#selecting-a-model-at-the-obs
 [Joint perturbations within 0.025°](pai-4-demonstrations.md#joint-angle-uncertainty-at-the-three-poses) produced ambiguous readings for the nominally separating triple. Calibration pose selection needs a larger margin.
 
 [Screening every shared-start triple](pai-4-demonstrations.md#ranking-all-triples-from-the-shared-start) ranked ticks 0, 36 and 72 first by nominal margin. A perturbation within 0.05° still admitted two explanations.
+
+[The first stop at reference tick 36](pai-4-demonstrations.md#reaching-the-first-ranked-stop) missed the dwell requirement on both arms with the shared PD controller, even under a fixed centered load.
