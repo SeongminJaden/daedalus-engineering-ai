@@ -413,3 +413,5 @@ WEB 400 [finite lift rate](pai-2-compression.md#finite-lift-rate-and-probe-conta
 WEB 400 [separating planes](pai-2-compression.md#resolving-the-three-uncertain-lift-paths) resolve all three previously uncertain paths as clear. The intact quintic and omission 48 form a matched control pair for the existing cable report.
 
 WEB 400, 617 and 619 [finite lift controls](pai-2-compression.md#isolated-cable-under-finite-lift) close the offline comparison. The intact and missing-update trajectories clear both isolated exports. Await organizer feedback on the existing cable report.
+
+Shared workcell [instance label audit](pai-2-compression.md#instance-labels-on-repeated-geometry) isolates a downstream decoder assumption. The synthetic control provides no evidence of a WEB service defect.

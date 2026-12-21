@@ -1500,3 +1500,16 @@ Both simulated arms resumed integral feedback on return. Each required a fresh 2
 Counts are 48 Hz commands. The 3 mm trajectory already exceeded the first 72-command deadline by one update. Its continuation ended within the motion limits at 0.202 mm error and 0.859 mm/s speed, but the preceding dwell failed. Its elapsed time measures time to timeout. Neither design clipped torque or exceeded travel. Minimum sampled destination clearances were 66.636 and 66.617 mm respectively.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_destination` for the [destination windows and elapsed times](embodiment-behavior-clone-detour-destination-v1.json).
+
+### Time to complete the observation detour
+
+The 3 mm simulation continued with the saved integral and dwell history. The first qualifying destination window ended at command 78, six updates past the original limit. Position error was 0.103 mm and TCP speed was 0.717 mm/s. The extension retained 6.292 N·m torque headroom and passed travel and sampled clearance checks.
+
+| Wall | Moving commands | First hold | Destination hold | Total at 48 Hz | Original deadlines |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 2 mm | 50 | 60 | 55 | 3.4375 s | Both met |
+| 3 mm | 50 | 73 | 78 | 4.1875 s | Both missed |
+
+The 0.750 s difference came entirely from settling in this paired simulation. Both legs used the same fixed reference duration. The comparison covers one trajectory and a 250 g point load. It does not establish a general advantage for a thinner wall.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_destination_extension` for the [continuation archive](embodiment-behavior-clone-detour-destination-extension-v1.json).

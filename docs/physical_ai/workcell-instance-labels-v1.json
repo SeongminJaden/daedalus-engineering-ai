@@ -1,0 +1,221 @@
+{
+  "schema": "daedalus.instance_labels.v1",
+  "parent_sha256": "d0de87083d5a6c12f2a4f59db62319a699796e38a62427a4080c484fc204993a",
+  "sites": 120,
+  "cases": {
+    "flat": {
+      "rays": 1080,
+      "node": {
+        "distinct_labels": 120,
+        "best_correct_sites": 120,
+        "ambiguous_sites": 0,
+        "rms_mm": 0.0,
+        "max_mm": 0.0,
+        "groups": []
+      },
+      "mesh": {
+        "distinct_labels": 120,
+        "best_correct_sites": 120,
+        "ambiguous_sites": 0,
+        "rms_mm": 0.0,
+        "max_mm": 0.0,
+        "groups": []
+      }
+    },
+    "shared": {
+      "rays": 1080,
+      "node": {
+        "distinct_labels": 120,
+        "best_correct_sites": 120,
+        "ambiguous_sites": 0,
+        "rms_mm": 0.0,
+        "max_mm": 0.0,
+        "groups": []
+      },
+      "mesh": {
+        "distinct_labels": 6,
+        "best_correct_sites": 6,
+        "ambiguous_sites": 120,
+        "rms_mm": 347.3319737657332,
+        "max_mm": 609.6156576073159,
+        "groups": [
+          {
+            "label": "bin-0",
+            "sites": [
+              "bin-0",
+              "bin-1",
+              "bin-2",
+              "bin-3"
+            ],
+            "mean_xz_mm": [
+              465.00000000000006,
+              -620.0
+            ]
+          },
+          {
+            "label": "bushing-0-0",
+            "sites": [
+              "bushing-0-0",
+              "bushing-0-1",
+              "bushing-0-2",
+              "bushing-0-3",
+              "bushing-0-4",
+              "bushing-0-5",
+              "bushing-0-6",
+              "bushing-0-7",
+              "bushing-0-8",
+              "bushing-1-0",
+              "bushing-1-1",
+              "bushing-1-2",
+              "bushing-1-3",
+              "bushing-1-4",
+              "bushing-1-5",
+              "bushing-1-6",
+              "bushing-1-7",
+              "bushing-1-8",
+              "bushing-2-0",
+              "bushing-2-1",
+              "bushing-2-2",
+              "bushing-2-3",
+              "bushing-2-4",
+              "bushing-2-5",
+              "bushing-2-6",
+              "bushing-2-7",
+              "bushing-2-8",
+              "bushing-3-0",
+              "bushing-3-1",
+              "bushing-3-2",
+              "bushing-3-3",
+              "bushing-3-4",
+              "bushing-3-5",
+              "bushing-3-6",
+              "bushing-3-7",
+              "bushing-3-8"
+            ],
+            "mean_xz_mm": [
+              479.0,
+              -620.0
+            ]
+          },
+          {
+            "label": "cable-0",
+            "sites": [
+              "cable-0",
+              "cable-2",
+              "cable-4",
+              "cable-6"
+            ],
+            "mean_xz_mm": [
+              575.0,
+              76.0
+            ]
+          },
+          {
+            "label": "cable-1",
+            "sites": [
+              "cable-1",
+              "cable-3",
+              "cable-5",
+              "cable-7"
+            ],
+            "mean_xz_mm": [
+              575.0,
+              67.0
+            ]
+          },
+          {
+            "label": "pin-00-0",
+            "sites": [
+              "pin-00-0",
+              "pin-00-1",
+              "pin-01-0",
+              "pin-01-1",
+              "pin-02-0",
+              "pin-02-1",
+              "pin-03-0",
+              "pin-03-1",
+              "pin-04-0",
+              "pin-04-1",
+              "pin-05-0",
+              "pin-05-1",
+              "pin-06-0",
+              "pin-06-1",
+              "pin-07-0",
+              "pin-07-1",
+              "pin-08-0",
+              "pin-08-1",
+              "pin-09-0",
+              "pin-09-1",
+              "pin-10-0",
+              "pin-10-1",
+              "pin-11-0",
+              "pin-11-1",
+              "pin-12-0",
+              "pin-12-1",
+              "pin-13-0",
+              "pin-13-1",
+              "pin-14-0",
+              "pin-14-1",
+              "pin-15-0",
+              "pin-15-1",
+              "pin-16-0",
+              "pin-16-1",
+              "pin-17-0",
+              "pin-17-1",
+              "pin-18-0",
+              "pin-18-1",
+              "pin-19-0",
+              "pin-19-1",
+              "pin-20-0",
+              "pin-20-1",
+              "pin-21-0",
+              "pin-21-1",
+              "pin-22-0",
+              "pin-22-1",
+              "pin-23-0",
+              "pin-23-1"
+            ],
+            "mean_xz_mm": [
+              575.0,
+              -200.0
+            ]
+          },
+          {
+            "label": "roller-00",
+            "sites": [
+              "roller-00",
+              "roller-01",
+              "roller-02",
+              "roller-03",
+              "roller-04",
+              "roller-05",
+              "roller-06",
+              "roller-07",
+              "roller-08",
+              "roller-09",
+              "roller-10",
+              "roller-11",
+              "roller-12",
+              "roller-13",
+              "roller-14",
+              "roller-15",
+              "roller-16",
+              "roller-17",
+              "roller-18",
+              "roller-19",
+              "roller-20",
+              "roller-21",
+              "roller-22",
+              "roller-23"
+            ],
+            "mean_xz_mm": [
+              575.0,
+              -200.0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Offline first-hit labels. Equal prior over authored patch centers. One prediction per ID without pixel coordinates, depth or tracking. Mean XZ minimizes squared target error. No service inference."
+}

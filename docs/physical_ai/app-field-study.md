@@ -949,3 +949,5 @@ Future APP control for a verified export can compare the 2 and 4 mm/s [finite li
 The intact quintic control at 2 mm/s has only [4.965 µm of modeled WEB clearance](pai-2-compression.md#resolving-the-three-uncertain-lift-paths). Pair it with omission 48 on any future eligible APP export. Recompute the geometry and retain independent mesh hashes.
 
 For a future eligible APP comparison, keep the full scene and [isolated cable](pai-2-compression.md#isolated-cable-under-finite-lift) in one coordinate frame. The WEB results show that isolated clearance does not establish full-scene clearance.
+
+For a future shared-scene APP export, preserve the placement-to-mesh mapping and compare [node and mesh label controls](pai-2-compression.md#instance-labels-on-repeated-geometry) before using first-hit IDs as targets. Current results are synthetic.

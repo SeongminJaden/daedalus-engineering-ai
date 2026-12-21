@@ -17832,3 +17832,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Destination hold](pai-4-demonstrations.md#destination-dwell-and-detour-duration) released the 2 mm design after 165 total commands. The 3 mm design timed out after 195 including an extended first hold. Next continue only the destination timeout up to 24 ticks with unchanged feedback and continuous window history. Preserve both deadline failures.
 
 [Isolated controls](pai-2-compression.md#isolated-cable-under-finite-lift) completed the finite lift comparison. Close cable testing pending replies. Next audit existing shared workcell perception evidence for an untested instance-level camera failure and define a bounded offline control. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Complete detour timing and placement identity
+
+[Destination continuation](pai-4-demonstrations.md#time-to-complete-the-observation-detour) released the 3 mm arm at 78 commands. Total time was 4.1875 s versus 3.4375 s with the 2 mm wall. Both original 3 mm deadline failures remain. Next pair timing with modeled forearm stress and deflection over the achieved detour poses using the existing beam model and matched payload. Separate static screening from dynamic estimates.
+
+[Instance labels](pai-2-compression.md#instance-labels-on-repeated-geometry) collapsed 120 sites to six mesh keys in a synthetic consumer. Next quantify how much image localization restores placement identity using the shared scene and bounded overhead pixel errors. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.

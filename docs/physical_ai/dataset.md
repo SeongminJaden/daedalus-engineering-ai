@@ -1494,3 +1494,5 @@ The [achieved pose fits](embodiment-behavior-clone-detour-achieved-v1.json) dist
 The [return traces](embodiment-behavior-clone-detour-return-v1.json) inherit the release histories. Keep the 3 mm extended deadline flag and distinguish motion completion from qualification for another static reading.
 
 The [destination records](embodiment-behavior-clone-detour-destination-v1.json) separate time to release from time to timeout. The 3 mm continuation inherits the first hold failure and adds a destination timeout.
+
+The [extended destination trial](embodiment-behavior-clone-detour-destination-extension-v1.json) completes the 3 mm trajectory with six extra commands. Keep both original deadline failures when scoring the paired design task.

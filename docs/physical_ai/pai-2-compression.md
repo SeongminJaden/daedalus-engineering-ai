@@ -15592,3 +15592,17 @@ We verified that the isolated source reproduces cable 2 world triangles exactly 
 Values are rounded geometric minima except for the full-scene omission, which uses a feasible upper bound. All isolated cases retain clearance. Jobs 619 and 400 share the Real-time Render preset. Their different outcomes show why an isolated cable test cannot establish whole-scene clearance. These archived meshes do not identify which optimizer step caused the difference.
 
 Run `python -m scripts.workcell_probe_isolated job617.glb job619.glb` for the [isolated bounds](workcell-web-400-probe-isolated.json). See the [full-scene contact witness](workcell-web-400-probe-slew.json) and [intact bounds](workcell-web-400-probe-refine.json).
+
+### Instance labels on repeated geometry
+
+The earlier binding audit checked whether placements shared geometry as intended. Here we ask whether a downstream camera label can identify the target placement. Nine overhead rays at each of 120 sites hit the intended node in both synthetic workcells. We then varied the identifier retained by the consumer.
+
+| Scene and identifier | Distinct IDs | Best correct sites | RMS target error |
+| --- | ---: | ---: | ---: |
+| Flat, mesh or node | 120 | 120/120 | 0 mm |
+| Shared, node | 120 | 120/120 | 0 mm |
+| Shared, mesh | 6 | 6/120 | 347.33 mm |
+
+The decoder receives only an ID, with equal probability for each authored patch center. It can select one site per ID or minimize squared position error by predicting the mean XZ location of each group. Those are separate objectives. Pixel coordinates, depth or temporal tracking can supply additional information. The ambiguity arises from discarding placement identity in the synthetic consumer. Neither scene was submitted in this experiment.
+
+Run `python -m scripts.workcell_instance_labels` for the [ambiguous groups and target errors](workcell-instance-labels-v1.json).
