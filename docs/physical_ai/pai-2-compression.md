@@ -15063,3 +15063,18 @@ At 14 µm radial positioning error the 5 µm command grid reproduced all 567 pin
 For each source bore we maximized the minimum signed distance to its facets after subtracting the pin radius and clearance floor. The lowest continuous capacity was 15.961 µm. A nearest grid node lies within 2.5/√2 µm of the optimum and within the 20 µm command radius at every site. Unit facet normals bound the resulting loss by that distance, giving at least 14.193 µm capacity for any grid origin. A triangle sweep at each site's weakest sampled origin found no collision after displacement toward its limiting facet.
 
 This offline control isolates the source pin. Jaw alignment and travel still require a coupled check. Run `python -m scripts.workcell_pin_resolution` for the [per-site bounds and witnesses](workcell-web-400-pin-resolution.json).
+
+### Coupled command pitch
+
+With independent 14 µm endpoint errors we varied jaw and pin resolution separately. All cells use the same 36 sites, 25 shared origins, 80 µm travel limit and source bore constraints. Entries count feasible pairs out of 900.
+
+| Jaw pitch | Pin pitch | WEB targets | Seven replacements | Full layer |
+| --- | --- | ---: | ---: | ---: |
+| 5 µm | 5 µm | 201 | 269 | 333 |
+| 5 µm | 2.5 µm | 555 | 730 | 900 |
+| 2.5 µm | 5 µm | 206 | 274 | 333 |
+| 2.5 µm | 2.5 µm | 567 | 742 | 900 |
+
+Refining only the pin grid recovered every full-layer failure. Refining both grids left 158 failures outside the seven replacements, including 142 travel violations and 16 cases without a jaw command. Both fine-pin configurations failed at the same 14 uncorrected sites with WEB targets. These are candidate locations for a new overlay. The counts describe a static offline search.
+
+Run `python -m scripts.workcell_coupled_pitch` for the [failure sets by grid and site](workcell-web-400-coupled-pitch.json).

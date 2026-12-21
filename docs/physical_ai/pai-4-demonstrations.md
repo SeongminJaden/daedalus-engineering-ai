@@ -1004,3 +1004,16 @@ At the calibration release we retained joint positions and velocities, cleared t
 The shoulder had the largest change on both arms. The difference between consecutive commands includes one interval of state evolution. Selection and switching consumed zero simulated time. Sensor latency and subsequent policy performance remain open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_selected_leg` for [states and applied commands](embodiment-behavior-clone-selected-leg-v1.json).
+
+### Frozen task after model selection
+
+We replayed the same 72 updates from each simulated release, including residual joint velocities. The direct comparator knew the installed geometry from the start and used its own approach. Both routes carried 250 g. Cycle time includes approach, holds and task execution. The selection route also includes the extended calibration hold.
+
+| Wall | Selected cycle | Direct cycle | Task RMS, selected / direct | Selected task torque headroom |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 7.625 s | 4.333 s | 0.14245 / 0.14260 mm | 6.529 N·m |
+| 3 mm | 7.271 s | 4.333 s | 0.14205 / 0.14218 mm | 6.360 N·m |
+
+All four waypoints passed the 1 mm threshold on both routes for both designs. No torque command clipped. The two selected runs maintained at least 18.09 mm sampled clearance during the task. The extra 158 and 141 control intervals include the change of approach path. These differences cannot isolate sensing cost. Acquisition and switching took zero modeled time, and 48 Hz clearance samples leave gaps between observations.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_selected_task` for the [paired traces and timing breakdown](embodiment-behavior-clone-selected-task-v1.json).

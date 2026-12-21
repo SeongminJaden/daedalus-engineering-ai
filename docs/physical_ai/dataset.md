@@ -1420,3 +1420,5 @@ The [extended holds](embodiment-behavior-clone-integral-extension-v1.json) inher
 [Release-pose decisions](embodiment-behavior-clone-release-selection-v1.json) retain the simulated joint configurations and generated static torque readings separately from the applied commands. The 32 corner decisions derive from two trajectories.
 
 The [selected controller traces](embodiment-behavior-clone-selected-leg-v1.json) contain two synthetic continuations. Group each with its parent calibration trajectory when partitioning data.
+
+The [selected task archive](embodiment-behavior-clone-selected-task-v1.json) pairs task traces by plant and frozen reference. The two direct controls reuse earlier trajectories. Count each control once across comparisons.

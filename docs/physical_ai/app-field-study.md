@@ -875,3 +875,5 @@ Compare raw desktop output first. Use the [seven-site layer](workcell-jaw-overla
 Freeze the selected sites before varying endpoint error. Use the [WEB transfer study](workcell-web-400-jaw-transfer.json) to distinguish pin-grid restrictions from jaw-induced travel failures.
 
 Use the [source pin bounds](workcell-web-400-pin-resolution.json) as an offline fixture control. Record command pitch independently of mesh settings in any future APP comparison.
+
+For a future APP comparison, keep the jaw pitch at 5 µm and the pin pitch at 2.5 µm. The [offline full-layer control](workcell-web-400-coupled-pitch.json) passed all 900 pairs at these settings. Check pin feasibility separately before attributing failures to altered jaw surfaces.

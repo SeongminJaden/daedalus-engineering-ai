@@ -3532,3 +3532,5 @@ The [extended integral hold](pai-4-demonstrations.md#continuing-the-integral-hol
 The [release-pose selector](pai-4-demonstrations.md#selecting-a-model-at-the-observed-release-pose) distinguished both arms using synthetic readings after a common controller brought each to rest. Controller handoff remains a separate experiment.
 
 [Controller handoff](pai-4-demonstrations.md#switching-controllers-during-loaded-motion) preserved nonzero velocities and met both terminal gates after 41 hold updates per design.
+
+[Frozen task replay](pai-4-demonstrations.md#frozen-task-after-model-selection) met all waypoint limits after selection. The 2 mm design spent 17 more updates in calibration than the 3 mm design under the same controller.

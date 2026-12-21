@@ -9,7 +9,7 @@ PARENT = "bde374c1210c58400176a25b4571cae29a94f18ce2ec4823294e385d6cbd1d69"
 ERRORS = (5, 8, 10, 12, 14)
 
 
-def study():
+def evaluate(errors, jaw_scale=1, pin_scale=1):
     prior = json.loads(read("workcell-web-400-jaw-overlay.json", PARENT))
     full = load(read("workcell-bushing-collision-v1.glb", prior["layer_sha256"]))
     small = load(read(FILE, prior["overlay_sha256"]))
@@ -17,8 +17,11 @@ def study():
     if selected != set(prior["targets_um"]):
         raise ValueError("Overlay selection changed")
     origins = prior["origins_um"]
-    grids = [(lattice(BOUND, o), lattice(20, o)) for o in origins]
-    failures = {e:{mode:{} for mode in prior["passes"]} for e in ERRORS}
+    def grid(radius, origin, scale):
+        return lattice(radius*scale, np.array(origin)*scale)/scale
+
+    grids = [(grid(BOUND, o, jaw_scale), grid(20, o, pin_scale)) for o in origins]
+    failures = {e:{mode:{} for mode in prior["passes"]} for e in errors}
     for name, key, target, _, _, normals, room in fixtures():
         if key != "export":
             continue
@@ -28,7 +31,7 @@ def study():
             raise ValueError("Decoded overlay changed")
         for idx, (jaws, pins) in enumerate(grids):
             gaps = (room-pins@normals.T).min(axis=1)
-            for e in ERRORS:
+            for e in errors:
                 status = {mode:choose(t, gaps, e, jaws=jaws, pins=pins)["status"]
                           for mode, t in (("export", target), ("full", source))}
                 status["selective"] = status["full" if name in selected else "export"]
@@ -44,11 +47,16 @@ def study():
                 for indices in reasons.values():
                     totals[indices] -= 1
             counts[mode] = totals.tolist()
-        if error == 5 and counts != prior["passes"]:
+        if error == 5 and jaw_scale == pin_scale == 1 and counts != prior["passes"]:
             raise ValueError("Original coverage changed")
         rows.append(dict(error_um=error, passes=counts, failures=cases))
+    return origins, sorted(selected), rows
+
+
+def study():
+    origins, selected, rows = evaluate(ERRORS)
     return dict(schema="daedalus.jaw_transfer.v1", parent_sha256=PARENT, origins_um=origins,
-                selected=sorted(selected), rows=rows, scope="Fixed 5 µm grid, 80 µm travel and source pin "
+                selected=selected, rows=rows, scope="Fixed 5 µm grid, 80 µm travel and source pin "
                 "facets. Independent endpoint error disks. Same fixture, new positioning assumptions. "
                 "Each origin index refers to the common origins list.")
 

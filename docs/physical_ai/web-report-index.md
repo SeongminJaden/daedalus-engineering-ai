@@ -339,3 +339,5 @@ The [full orthogonal screen](pai-2-compression.md#orthogonal-closures-across-the
 [Fixed overlay transfer](pai-2-compression.md#transferring-the-seven-site-overlay-to-larger-errors) exposed 78 failures at 12 µm outside the original seven sites. The full source layer passed all 900 static cases at that setting.
 
 Job 400 follow-up — [source pin resolution](pai-2-compression.md#source-pin-resolution) explains 567 coarse-grid failures on the original geometry. These carry no additional service defect count.
+
+Job 400 — [coupled pitch control](pai-2-compression.md#coupled-command-pitch) isolated 14 sites with residual jaw or travel failures after refining the pin grid. No additional service run.

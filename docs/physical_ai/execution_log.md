@@ -17610,3 +17610,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Selected controllers](pai-4-demonstrations.md#switching-controllers-during-loaded-motion) reached both final release gates. Next replay the frozen 72-update clone from each actual release against matched controls, tracking total elapsed time and feasibility.
 
 [Source pin resolution](pai-2-compression.md#source-pin-resolution) recovered all 567 failures at 2.5 µm pitch. Next couple jaw and pin grids at this pitch for export, seven-site and full corrections under 14 µm error. All 17 reports remain New without replies on 2.0.16. No new WEB job or APP launch. Quote, APP eligibility and billing remain unresolved.
+
+### 2026-12-21 KST — Frozen replay and coupled grids
+
+[Selected replay](pai-4-demonstrations.md#frozen-task-after-model-selection) passed both tasks in 7.625 and 7.271 s versus 4.333 s direct. Next compare against known-wall controllers following the same two-leg route to separate detour and calibration costs. Preserve hold and task failures.
+
+[Coupled pitch](pai-2-compression.md#coupled-command-pitch) isolated 14 WEB target sites at 5 µm jaw and 2.5 µm pin pitch. Next freeze a 14-site overlay and test on distinct fractional origins with unchanged error and travel limits. All 17 reports remain New without replies, release 2.0.16. WEB quote and APP eligibility and billing remain pending. No new job or cloud launch.
