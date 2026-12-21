@@ -15025,3 +15025,17 @@ We extracted four 24 mm jaw support midpoints at bushing-2-0 and bushing-2-2 fro
 Both selected sites recovered at every origin. Five other failures remained. The two-site regression covers the omission patterns, while repairs must also address the remaining sites.
 
 Run `python -m scripts.workcell_jaw_patch` for [measured targets and residual failures](workcell-web-400-jaw-patch.json).
+
+### Selective contact geometry for the seven failed sites
+
+We extracted seven named instances from the [source collision layer](workcell-bushing-collision-v1.glb), exported a [selective GLB](workcell-jaw-overlay-v1.glb), and recomputed jaw supports after decoding. The visual asset stayed unchanged. Pin checks used the source bore throughout.
+
+| Jaw geometry | Additional bytes | Passes per origin |
+| --- | ---: | ---: |
+| WEB 400 | 0 | 29/36 |
+| Seven replacements | 57,000 | 36/36 |
+| All 36 replacements | 60,796 | 36/36 |
+
+The seven-site layer saved only 3,796 bytes because both layers store one shared mesh. The full layer covers the other 29 sites at little additional cost. The selective layer used sites identified on this same grid. Its result covers the 25 tested origins and provides no estimate for unseen scenes or physical grasp stability.
+
+Run `python -m scripts.workcell_jaw_overlay` to regenerate the GLB and [coverage comparison](workcell-web-400-jaw-overlay.json).

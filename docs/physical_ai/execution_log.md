@@ -17592,3 +17592,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Integral feedback](pai-4-demonstrations.md#bounded-integral-feedback-at-the-calibration-stop) reduced terminal position error to 0.703 and 0.759 mm. Both arms exceeded the speed and position limits. Next continue each hold for at most 72 additional ticks without resetting joint or integral states. Preserve the first timeout. Check dwell, overshoot, clearance, clipping and the additional time required.
 
 [Two-site substitution](pai-2-compression.md#replacing-two-contact-targets) raised full-direction coverage from 29 to 31 sites at each tested origin. Next evaluate a source contact overlay for all seven failing sites and compare its size and coverage with the full collision layer. Keep visual geometry unchanged. All 17 reports remain New without replies, release 2.0.16. WEB pricing and APP eligibility and billing remain unverified. No new service run or cloud launch.
+
+### 2026-12-21 KST — Integral continuation and selective contact geometry
+
+[Extended integral holds](pai-4-demonstrations.md#continuing-the-integral-hold-after-timeout) qualified both simulated arms at 2.500 and 2.146 s. Next evaluate model selection using explicitly synthetic bounded torque readings at the simulated release postures and common start. Keep the estimator blind to the wall label and test whether the final command residuals justify static assumptions.
+
+[Seven contact replacements](pai-2-compression.md#selective-contact-geometry-for-the-seven-failed-sites) restored 36 of 36 sites across the 25 origins while saving only 3,796 bytes versus all 36. Next test transfer to a previously unselected positioning error or finger depth without changing the seven sites. All 17 reports remain New without replies, release 2.0.16. No service runs or provisioning. WEB pricing and APP device eligibility and billing remain unverified.

@@ -965,3 +965,16 @@ We replayed the hold from each archived arrival state. Both arms used the same 2
 Position error fell by more than 90% in both simulations. Both arms were still moving faster than 1 mm/s and remained outside the 0.5 mm position limit at timeout. Neither reached the integral cap or clipped torque. Both passed sampled clearance checks. The failed holds provide no calibration readings.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_midwall_integral` for the [integral states, commands and dwell histories](embodiment-behavior-clone-midwall-integral-v1.json).
+
+### Continuing the integral hold after timeout
+
+We preserved the 1.5 s failures and extended each hold for up to 72 more updates. The simulation carried joint positions, velocities, accumulated integral feedback and the dwell history across the boundary. Both arms used the same 2.5 mm controller without the installed wall label.
+
+| Installed wall | Extra ticks | Total hold | Release error | Release speed | Minimum extension torque headroom |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 48 | 2.500 s | 0.315 mm | 0.706 mm/s | 6.965 N·m |
+| 3 mm | 31 | 2.146 s | 0.397 mm | 0.494 mm/s | 6.780 N·m |
+
+Both arms met the position and speed dwell within the extended budget. Neither reached the integral cap, clipped torque or violated joint limits. Minimum sampled clearances during extension were 76.307 mm and 76.350 mm respectively. No observed tool position crossed the target plane normal to the error vector at tick 72. This projection leaves lateral and intersample motion unresolved. Torque sensing and wall identification remain untested.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_integral_extension` for the [continuation states and release histories](embodiment-behavior-clone-integral-extension-v1.json).

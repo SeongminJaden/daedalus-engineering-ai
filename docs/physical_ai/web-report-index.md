@@ -333,3 +333,5 @@ The [full orthogonal screen](pai-2-compression.md#orthogonal-closures-across-the
 [Two-site regression](pai-2-compression.md#two-sites-expose-all-four-omissions) reduces the WEB 400 directional follow-up to bushing-2-0 and bushing-2-2. Keep the full workcell context when extracting contacts.
 
 [Two contact replacements](pai-2-compression.md#replacing-two-contact-targets) restored only the selected sites in offline WEB 400 replay. Five failures remained at each grid origin.
+
+[Selective contact geometry](pai-2-compression.md#selective-contact-geometry-for-the-seven-failed-sites) restored 36 of 36 sites at each tested origin in offline replay. This intervention uses source geometry and leaves the WEB 400 visual asset intact.

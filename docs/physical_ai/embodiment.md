@@ -3526,3 +3526,5 @@ The [full cycle comparison](pai-4-demonstrations.md#full-cycle-with-a-calibratio
 The [fixed 2.5 mm controller](pai-4-demonstrations.md#one-controller-for-two-unknown-wall-thicknesses) missed the intermediate pose on both arms. A controller that needs an accurate wall estimate to reach its measurement pose cannot identify the wall through that route alone.
 
 [Integral feedback at the stop](pai-4-demonstrations.md#bounded-integral-feedback-at-the-calibration-stop) reduced position error on both unknown wall designs while increasing terminal speed. Evaluate both criteria under the same hold budget.
+
+The [extended integral hold](pai-4-demonstrations.md#continuing-the-integral-hold-after-timeout) reached the calibration pose on both simulated designs without a wall label. The added time belongs in the cost of acquiring the pose.

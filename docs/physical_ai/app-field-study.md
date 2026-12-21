@@ -869,3 +869,5 @@ Use [the four omission examples](workcell-web-400-jaw-minimum.json) for a small 
 Evaluate bushing-2-0 and bushing-2-2 first within a future full workcell export. The [two-site reference](workcell-web-400-jaw-witnesses.json) covers four omissions on WEB 400. Verify the selection again before using it to summarize any desktop results.
 
 Measure the unmodified export before substituting contact targets. Compare the affected and untouched site lists against the [offline WEB substitution](workcell-web-400-jaw-patch.json).
+
+Compare raw desktop output first. Use the [seven-site layer](workcell-jaw-overlay-v1.glb) only as a separate intervention. The selected sites come from WEB 400 and may differ on the desktop export.

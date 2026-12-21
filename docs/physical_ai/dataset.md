@@ -1414,3 +1414,5 @@ The [stopped task](embodiment-behavior-clone-stopped-task-v1.json) links three c
 The [midpoint controller pair](embodiment-behavior-clone-midwall-v1.json) shares a controller hash and target. Both failures are observed outcomes in simulation. Model selection and downstream task labels remain unavailable.
 
 The [integral hold pair](embodiment-behavior-clone-midwall-integral-v1.json) branches from the unchanged midpoint controller arrivals. Both terminal states retain their timeout labels and the final integral state in the last command record.
+
+The [extended holds](embodiment-behavior-clone-integral-extension-v1.json) inherit their parent’s integral state. Preserve both time budgets and count the shared tick 72 observation once when reconstructing a trajectory.
