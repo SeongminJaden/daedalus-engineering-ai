@@ -15691,3 +15691,11 @@ We extended the local X interval inward from 11.1 to 8.1 mm. The flat reference 
 The component now ends inside the sampled rectangle at every pitch. At the finest pitch, 1,569 additional rays changed from bin to bushing and one changed in the opposite direction. These visibility transitions are excluded from the area estimate. The sampled depth map alone cannot determine whether a pin passes through the bore.
 
 Run `python -m scripts.workcell_bushing_edge workcell_glb.low.glb` with the archived WEB 400 export for the [region measurements](workcell-bushing-edge-v1.json).
+
+### Bore interception and pin entry depth
+
+At 25 µm sample spacing on bushing 3-2, 1,569 rays reaching the source bin floor first hit the exported bushing. Of these, 1,007 returned within 1 mm below the source lip. A total of 1,278 returned inside the projected 19.96 mm pin. The earliest such sampled point lay 0.64388 mm below the lip.
+
+Sweeping the complete flat-ended pin against all triangles brackets first contact between 0.54666 and 0.54667 mm below the source lip. Using the first sampled point would therefore overestimate free travel by about 97 µm. The most negative sampled radial gap was −161.70 µm. Full projection reproduced the earlier −267.84 µm gap. The optical patch covers only a sector of the bore. The export did not pass the earlier closed-solid check, so these are surface intersections.
+
+Run `python -m scripts.workcell_bore_intercepts workcell_glb.low.glb` for [depth bins and contact bounds](workcell-bore-intercepts-v1.json).

@@ -3620,3 +3620,5 @@ The [root load comparison](pai-4-demonstrations.md#forearm-root-loads-during-wri
 The [instantaneous beam calculation](pai-4-demonstrations.md#beam-response-under-inertial-loading) compares the same 400 achieved moving states under two load models. The lighter wall has higher peak stress and tip deflection but shorter settling time in this simulation.
 
 The [two-design screen](pai-4-demonstrations.md#forearm-selection-under-explicit-constraints) separates a structural constraint from a controller deadline. At an illustrative 150 kPa stress cap only the 3 mm arm passes the structural screen, and it needs longer holds.
+
+A [25% integral gain increase](pai-4-demonstrations.md#shared-integral-gain-at-the-first-hold) reduced the thin arm’s first hold by 146 ms. It did not recover the original deadline for the thick arm.

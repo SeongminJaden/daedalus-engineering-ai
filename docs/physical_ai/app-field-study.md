@@ -963,3 +963,5 @@ For a future APP export, replay the [15 unique WEB depth rays](pai-2-compression
 For an eligible APP export compare the [lip rectangles](pai-2-compression.md#local-depth-map-on-the-bushing-lip) across all 36 placements. Require a planar reference and intact first-hit labels. The current patch is clipped at its inner boundary.
 
 For a future APP export separate [chamfer depth and bore visibility](pai-2-compression.md#bushing-lip-and-chamfer-transition). Exclude background changes when estimating the projected area of the depression.
+
+For future APP geometry, compare [sampled bore interception and full pin sweep](pai-2-compression.md#bore-interception-and-pin-entry-depth) using the archived source axis. Keep surface contact separate from solid validity.

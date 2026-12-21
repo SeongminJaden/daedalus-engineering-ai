@@ -1,0 +1,63 @@
+{
+  "first_contact_mm": [
+    0.5466634551507932,
+    0.5466690579884252
+  ],
+  "schema": "daedalus.bore_intercepts.v1",
+  "parent_sha256": "b11f3cabfcb85a01888917e3d0831b236a9ac21a2e9ba8a338d3deb8c1815116",
+  "pin_sha256": "5d10e02e57d30669693b917446ef989a6dc20a35afa58bfe096c5f3d4f34cb36",
+  "site": "bushing-3-2",
+  "source_axis_xz_mm": [
+    939.9999976158142,
+    -550.000011920929
+  ],
+  "radius_mm": 9.98,
+  "projected_gap_mm": -0.26783507228988057,
+  "intercepts": {
+    "count": 1569,
+    "inside_pin": 1278,
+    "depth_bins_mm": [
+      0,
+      1007,
+      15,
+      16,
+      197,
+      333,
+      1,
+      0
+    ],
+    "first": {
+      "xz_mm": [
+        949.6625000000001,
+        -552.5625
+      ],
+      "depth_mm": 0.6254879136846512,
+      "gap_mm": 0.016514266472086092
+    },
+    "last": {
+      "xz_mm": [
+        948.2375000000001,
+        -555.6375
+      ],
+      "depth_mm": 40.181561899731946,
+      "gap_mm": 0.0018694326832573438
+    },
+    "deepest_radial_intrusion": {
+      "xz_mm": [
+        949.1875000000001,
+        -553.4625
+      ],
+      "depth_mm": 0.8642312588178811,
+      "gap_mm": -0.1616995484386088
+    },
+    "first_inside_pin": {
+      "xz_mm": [
+        949.6375000000002,
+        -552.5875
+      ],
+      "depth_mm": 0.6438830727025788,
+      "gap_mm": -0.0011951234366485153
+    }
+  },
+  "scope": "First export hits on rays previously reaching the bin. Axial depth from source lip toward negative Y. Bin edges 0, 1, 10, 20, 30, 40, 41 mm. Negative radial gap places a surface point inside the pin sweep. Sampled entry depth is an upper bound on first contact, not a full-surface minimum."
+}

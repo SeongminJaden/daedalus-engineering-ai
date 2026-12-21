@@ -17874,3 +17874,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Detour selection](pai-4-demonstrations.md#forearm-selection-under-explicit-constraints) returns neither wall under the original deadlines and a 150 kPa exploratory cap. Next evaluate a bounded controller adaptation for the 3 mm wall to recover both strict deadlines. Start by comparing one shared gain change against unchanged first-hold feedback from the same arrival. Preserve failed trials and check torque, travel and residuals before propagating any new release.
 
 [Expanded bushing patch](pai-2-compression.md#bushing-lip-and-chamfer-transition) spans both lip and chamfer. Next locate the axial depth of the material intercepting the 1,569 newly blocked bore rays and compare with existing pin passage evidence before any new report. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Shared gain trial and bore entry depth
+
+[Integral gain trial](pai-4-demonstrations.md#shared-integral-gain-at-the-first-hold) saved seven updates on the 2 mm arm but the 3 mm arm timed out. Next inspect which motion gate prevents a 3 mm dwell and test a bounded change in damping from the same arrivals. Reuse the parameterized hold routine and preserve both baseline histories.
+
+[Pin entry](pai-2-compression.md#bore-interception-and-pin-entry-depth) reproduced the earlier radial gap. Next locate the full-sweep first contact azimuth to distinguish limited field of view from finite sampling. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.

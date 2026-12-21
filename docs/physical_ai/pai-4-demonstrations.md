@@ -1596,3 +1596,16 @@ The selector minimizes forearm mass among the two simulated designs. Each must m
 All examples cap elapsed time at 4.2 s and end deflection at 0.65 µm. Under the 150 kPa cap the thin wall fails the stress screen. The thick wall requires 73 and 78 updates, so it qualifies only with extensions. These exploratory limits illustrate design selection on one trajectory. They establish no material allowable or safety factor.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_selection --deadline extended --peak-stress-pa 150000` for the second extended case. The [selection archive](embodiment-behavior-clone-detour-selection-v1.json) preserves exclusions and peak provenance for all six cases.
+
+### Shared integral gain at the first hold
+
+We increased the first-hold integral gain from 48 to 60 s⁻³ on both designs. Each trial started from the corresponding archived arrival and carried integral correction. The same 72-command deadline and 250 ms qualification window applied.
+
+| Wall | Baseline release | Updated release | Torque headroom | Minimum sampled clearance |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 60 | 53 | 6.478 N·m | 66.644 mm |
+| 3 mm | Timeout | Timeout | 6.292 N·m | 66.591 mm |
+
+The thinner arm saved seven updates (146 ms). Both command residual windows passed at update 12. Neither arm clipped torque or exceeded joint travel. The 3 mm arm ended at 0.0102 mm position error and 0.702 mm/s speed, yet failed to sustain the motion limits for the full window. This trial covers only the first hold. The archived return and structural estimates still describe the original controller.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_gain` for the [paired controller trials](embodiment-behavior-clone-detour-gain-v1.json).

@@ -12,9 +12,12 @@ SOURCE=("embodiment-behavior-clone-detour-motion-v1.json",
 hold=leg.hold
 
 
-def run(wall):
+def run(wall, *, integral_gain=None):
     parent=hold.fb.dynamics.load(*SOURCE)
     src=hold.fb.dynamics.load(*leg.extension.SOURCE)
+    gain=src["ki_s3"] if integral_gain is None else integral_gain
+    if not np.isfinite(gain) or gain<0:
+        raise ValueError("Expected finite nonnegative integral gain")
     old=parent["cases"][f"{wall}mm"]
     control=hold.fb.dynamics.load(*hold.SOURCE)["cases"][f"{wall}mm"]
     if old["status"]!="complete":
@@ -45,7 +48,7 @@ def run(wall):
     first=dict(kinematic=None,command=None,combined=None)
     failure=None
     for tick in range(72):
-        feedback=np.clip(feedback+src["ki_s3"]*(target-q)/fb.HZ,-caps,caps)
+        feedback=np.clip(feedback+gain*(target-q)/fb.HZ,-caps,caps)
         request=access.loaded.payload.torque(ctrl,q,v,fb.KP*(target-q)-fb.KD*v+feedback,
                                              None,delta=delta,payload_kg=src["payload_kg"])
         applied=np.clip(request,-10.,10.)
