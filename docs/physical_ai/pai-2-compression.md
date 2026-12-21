@@ -15334,3 +15334,16 @@ At X = 569 mm we sampled seven rows at offsets −0.5, −0.25, 0, 0.125, 0.25, 
 Coverage denotes the fraction of grid shifts producing a hit. Ignoring longitudinal curvature produced spurious intersections on three rows at +8 µm. The corrected rows agreed with source separation at all three lifts. Even 616 rays can miss contact on the export. Use nearest-surface distance for the final clearance decision.
 
 Run `python -m scripts.workcell_probe_offset workcell_glb.low.glb` to reproduce the [offset intervals](workcell-web-400-probe-offset.json).
+
+### Bounded nearest-surface queries
+
+We retained triangle boxes intersecting a 20 mm envelope around the inspection segment. At each center the face with the smallest box distance supplied an upper bound on nearest-surface distance. Only faces whose box distance did not exceed that bound plus 10⁻⁹ mm required a second evaluation. A result at or beyond 20 mm fails the envelope check.
+
+| Mesh | Total faces | Route faces | Largest candidate set | Triangle evaluations for 265 queries |
+| --- | ---: | ---: | ---: | ---: |
+| Source | 167,370 | 3,516 | 15 | 2,152 |
+| WEB 400 | 50,656 | 1,274 | 16 | 1,750 |
+
+All 530 distances agreed within 10⁻⁹ mm with the archived reference across 131 original stations, 131 corrected stations and three lift controls per mesh. Full-mesh checks at X = 510, 569, 582 and 640 mm independently reproduced the nominal results on each mesh. The fallback recovered the 14 nominal export contacts and both lifted contacts at +6 and +7 µm. The +8 µm control remained clear. Counts include the seed evaluation and exclude box tests. Elapsed time was not measured. Clearance between stations remains outside this check.
+
+Run `python -m scripts.workcell_probe_local workcell_glb.low.glb` to reproduce [candidate counts and contact indices](workcell-web-400-probe-local.json).

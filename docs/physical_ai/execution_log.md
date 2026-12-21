@@ -17730,3 +17730,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [The shared 5.3 allowance](pai-4-demonstrations.md#second-stop-with-a-higher-wrist-cap) left both arms short of combined dwell after 120 updates. Next measure settling cost through a final bounded 48-command continuation from the saved states. Preserve both deadlines and report total cycle duration for design comparison.
 
 [WEB 400 offset rows](pai-2-compression.md#longitudinal-sampling-at-the-limiting-station) recovered partial coverage at +6 and +7 µm. Next compare a local closest-point fallback against the full mesh using bounded triangle candidates across the nominal route. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Two-stop cycle and closest-point fallback
+
+[Both simulated arms](pai-4-demonstrations.md#two-stop-calibration-time) qualified after the extended second hold. The 3 mm cycle took 6.8125 s and the 2 mm cycle took 7.3125 s. Next check synthetic torque separability using actual simulated release poses at both stops under the registered uncertainty bounds. Preserve the nominal-pose comparison.
+
+[WEB 400 bounded queries](pai-2-compression.md#bounded-nearest-surface-queries) reproduced 530 distances including off-row contacts. Next extend the check to all eight lanes and compare contact clusters across source and export, preserving the existing case. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

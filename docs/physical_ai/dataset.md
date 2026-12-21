@@ -1460,3 +1460,5 @@ Store both [second-stop timeouts](embodiment-behavior-clone-ranked-second-hold-v
 Link the [tick 72 equilibrium calculation](embodiment-behavior-clone-second-compensation-v1.json) to both failed holds as a model diagnostic. Keep solved corrections separate from applied commands and sensor observations.
 
 The [5.3 rad/s² trial](embodiment-behavior-clone-second-cap-v1.json) shares the first 72 commands of the 3 mm baseline. Count that prefix once and retain both deadline failures. Command-residual success alone does not qualify a pose.
+
+Both [two-stop cycle records](embodiment-behavior-clone-second-extension-v1.json) retain the 72 and 120 command failures alongside later simulated eligibility. Keep the release poses for sensor modeling and exclude unmeasured latency from cycle labels.

@@ -3572,3 +3572,5 @@ The [second calibration dwell](pai-4-demonstrations.md#second-calibration-dwell)
 [Second-stop equilibrium](pai-4-demonstrations.md#static-compensation-at-the-second-stop) requires more than 5 rad/s² of wrist correction for both variants. The 3 mm transient never engaged this limit during the 72 commands.
 
 At the [higher wrist cap](pai-4-demonstrations.md#second-stop-with-a-higher-wrist-cap), both simulated arms met the command-residual criterion before satisfying the required motion dwell. Keep both checks in the release decision.
+
+On the [two-stop simulation](pai-4-demonstrations.md#two-stop-calibration-time), the 3 mm arm saved 0.500 s through shorter holds. Compare synthetic readings at the recorded release poses before using this cycle to select a design.

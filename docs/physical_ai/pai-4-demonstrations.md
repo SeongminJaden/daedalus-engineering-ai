@@ -1272,3 +1272,16 @@ We raised only the wrist integral cap to 5.3 rad/s² at the second stop. The 2 m
 Neither simulation sustained the 0.5 mm and 1 mm/s limits together for 250 ms. Only the 3 mm arm met both at the last sample. Neither clipped torque or violated joint travel. Minimum sampled clearance was 65.86 mm and 61.93 mm respectively. The modeled command residual passed before motion qualified in both cases, so a residual-only release would have been premature.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_second_cap` for the [paired traces](embodiment-behavior-clone-second-cap-v1.json).
+
+### Two-stop calibration time
+
+We continued each simulated second hold for at most 48 more commands, preserving joint state, integral and dwell history. Both arms failed the original 72 and 120 command deadlines. Under the extended budget each completed a 250 ms interval satisfying the motion and modeled command-residual criteria.
+
+| Wall | Second qualifying window | TCP error | TCP speed | Approach + hold + move + hold (updates) | Total at 48 Hz |
+| --- | --- | ---: | ---: | --- | ---: |
+| 2 mm | 128–140 | 0.254 mm | 0.692 mm/s | 51 + 84 + 76 + 140 | 7.3125 s |
+| 3 mm | 110–122 | 0.341 mm | 0.540 mm/s | 51 + 78 + 76 + 122 | 6.8125 s |
+
+The 3 mm arm saved six updates at the first stop and eighteen at the second. Its final window crossed update 120. The two moves had identical durations. The comparison uses one simulated route with a known 250 g load and excludes acquisition, processing and switching delays. Neither continuation clipped torque or violated travel. Minimum sampled clearances were 66.35 and 66.59 mm respectively. Whether the release poses permit reliable identification remains open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_second_extension` for the [cycle timing and final states](embodiment-behavior-clone-second-extension-v1.json).

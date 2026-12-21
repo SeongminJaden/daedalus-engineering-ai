@@ -379,3 +379,5 @@ WEB 400 · [Continuous lateral phase](pai-2-compression.md#continuous-lateral-ph
 WEB 400 · [Height sensitivity](pai-2-compression.md#height-sensitivity-at-the-limiting-station) identifies off-row contact at +6 µm. This extends the offline check without a new service report.
 
 WEB 400 · [Offset rows](pai-2-compression.md#longitudinal-sampling-at-the-limiting-station) recovered some contacts missed by the center row. Incorrect radius handling created false intersections in the local check. No additional report.
+
+WEB 400 · [Nearest-surface fallback](pai-2-compression.md#bounded-nearest-surface-queries) reproduced all 530 archived distance checks across both meshes. No new service issue.
