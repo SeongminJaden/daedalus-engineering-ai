@@ -89,3 +89,17 @@ The [development replay](embodiment-behavior-clone-starts-v1.json) initializes e
 Both controllers passed all four pairs on the diagonal sweep. Matching starts removed the approach from scoring. The clone still accumulated roughly 18.3 µm RMS error across the three subsequent moves. The subnanometre initialization residual measures solver convergence only.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_starts`. The checkpoint stayed fixed. This replay uses development paths only.
+
+### Separating prediction and inverse kinematics errors
+
+The [development traces](embodiment-behavior-clone-residuals-v1.json) record the desired goal, the commanded position after each policy action and the position achieved by inverse kinematics. For each move, the command minus the goal and the achieved position minus the command sum to the signed endpoint error. The table reports RMS Euclidean norms. The norms themselves need not add.
+
+| RMS over 12 moves per controller | Clone | Teacher |
+| --- | ---: | ---: |
+| Command minus goal | 18.3093 µm | 0 µm |
+| Achieved minus command | 0.0355 µm | 0.0355 µm |
+| Achieved minus goal | 18.3309 µm | 0.0355 µm |
+
+All 24 moves reproduced the earlier development outcomes. The clone’s error arose mainly in the predicted Cartesian displacement. The solver reached each commanded point much more closely. The archive contains eight sequences of four joint positions sampled at 0.5 s intervals. No continuous trajectory or dynamic feasibility follows from the knots alone.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_residuals`.

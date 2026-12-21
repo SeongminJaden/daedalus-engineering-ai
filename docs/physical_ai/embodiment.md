@@ -3378,3 +3378,5 @@ Run `python -m projects.manipulator.embodiment_riser_bracket_translation`.
 The [behavior cloning experiment](pai-4-demonstrations.md#cartesian-behavior-cloning) compares a fitted Cartesian controller and its synthetic teacher across the reference design and a 20 mm shorter forearm. Both passed all four held-out kinematic episodes. The teacher had lower goal RMS error in every pair. Shared initial joint angles leave design-dependent approach distances.
 
 [Matched Cartesian starts](pai-4-demonstrations.md#matched-cartesian-starts) isolate the three transitions from initial positioning on the development paths. The clone retained 18.328–18.335 µm transition RMS error at matched starts across both arm designs.
+
+[Signed error decomposition](pai-4-demonstrations.md#separating-prediction-and-inverse-kinematics-errors) attributes most of the clone’s 18.33 µm development RMS error to the predicted displacement. The archived joint samples retain each controller’s separate path for dynamic replay.

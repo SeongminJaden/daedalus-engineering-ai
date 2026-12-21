@@ -14143,3 +14143,13 @@ The [footprint study](workcell-pin-footprint-400.json) replaces each of the four
 All 36 archived job 400 sites had nonpositive projected gaps. Median and mean flagged all 36 at each width. The shared control exposed sampling sensitivity in the mean. At 100 µm it flagged 28 of 36 clear sites with 5 × 5 samples and zero with 7 × 7. At this width a 5 × 5 row falls 20 µm from the centre, the nominal radial distance from the probe to the bore edge. The exact contribution of boundary alignment requires a phase control. These reductions represent idealized depth calculations and have no physical camera calibration.
 
 Run `python -m scripts.workcell_pin_footprint result.glb`. Each grid’s centre reproduces the same point-probe result.
+
+### Subcell alignment at the bore edge
+
+The [phase comparison](workcell-pin-phase-400.json) shifts a 5 × 5 grid by −5, 0 or +5 µm along each axis inside a 100 µm pixel. All nine layouts keep the same pixel centres and use identical sample positions in each scene. Each layout casts 3,600 rays and compares 144 mean heights against a 0.5 mm threshold.
+
+At the centred layout the shared control had 12 bin-floor hits switch to rim hits and 24 rim hits switch to floor hits. Those 36 label changes occurred in 36 different pixels across 28 sites. Every failed pixel contained a label change. All eight shifted layouts had zero label changes and zero failed pixels. The centred layout is unusually sensitive to edge alignment.
+
+The archived job 400 output flagged all 36 sites in every layout, with 137 to 140 failed pixels. The persistence of these differences across the sampled shifts separates them from the shared control’s centred-grid artifact. This test measures synthetic view sensitivity only.
+
+Run `python -m scripts.workcell_pin_phase result.glb` on the candidate. The script checks the centred result against the previous mean-height archive for known inputs.

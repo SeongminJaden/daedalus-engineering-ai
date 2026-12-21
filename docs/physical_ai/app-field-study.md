@@ -717,3 +717,5 @@ The [probe layout study](pai-2-compression.md#probe-layout-under-axial-and-diago
 Use the [pin-radius evaluator](pai-2-compression.md#pin-radius-visibility-in-the-archived-workcell) with fixed source directions. Preserve missing hits independently from depth failures. The expanded WEB return and the local shared control are separate references.
 
 Record footprint width, subcell grid and height reduction with future APP depth measurements. The [shared control](pai-2-compression.md#finite-pixels-at-the-pin-radius) produced false alarms under one mean-height sampling configuration. Keep ideal point rays as a comparator.
+
+Repeat [subcell alignment](pai-2-compression.md#subcell-alignment-at-the-bore-edge) on a future APP result with the same nine layouts. Log transitions between bin-floor and rim labels separately from depth changes at constant ownership. Keep the centred result even when shifting the grid removes a discrepancy.

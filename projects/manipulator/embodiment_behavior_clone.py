@@ -86,7 +86,7 @@ def fit(dataset):
                      ridge_m2=RIDGE, training_samples=len(samples), train_sha256=dataset["content_sha256"]))
 
 
-def episode(arm, task, weights, *, initial_q=SEED, first_site=0):
+def episode(arm, task, weights, *, initial_q=SEED, first_site=0, observe=None):
     q = initial_q
     scores = []
     for i, goal in enumerate(task["xyz_m"][first_site:], start=first_site):
@@ -95,7 +95,10 @@ def episode(arm, task, weights, *, initial_q=SEED, first_site=0):
         action = error @ weights
         screen = solve_position(arm, tool+action, q, .0001, [10.]*6, 70, 2700.)
         q = screen["retarget_q_rad"]
-        miss = math.dist(goal, forward_kinematics(arm,q).tool_position())
+        achieved = forward_kinematics(arm,q).tool_position()
+        miss = math.dist(goal, achieved)
+        if observe is not None:
+            observe(i, tool, goal, action, q, achieved)
         scores.append(dict(time_s=i*DT, goal_error_m=miss, action_m=action.tolist(),
                            static_torque_pass=screen["torque_passes"], within_limits=screen["within_joint_limits"],
                            ik_status=screen["position_status"], passes=screen["success"] and miss <= .001))
