@@ -1,0 +1,130 @@
+{
+  "schema": "daedalus.workcell_heading_gauge.v1",
+  "parent_sha256": "9f1a313db48f15bf51276d5420218c13ac99b2b2f0037158b48cc4dc1bfbc8d3",
+  "common_diameter_um": 19929,
+  "diameter_step_um": 1,
+  "heading_bound_deg": 5,
+  "error_um": 1.0,
+  "rows": [
+    {
+      "name": "bushing-1-2",
+      "motion_um": 216.76,
+      "worst_deg": 5.0,
+      "individual_um": 19954,
+      "checks": [
+        {
+          "diameter_um": 19929,
+          "slack_um": 12.548757067032154,
+          "first_contact_mm": null,
+          "continuous_upper_um": 12.558757067032268
+        },
+        {
+          "diameter_um": 19930,
+          "slack_um": 12.048757067031655,
+          "first_contact_mm": null,
+          "continuous_upper_um": 12.058757067032268
+        },
+        {
+          "diameter_um": 19960,
+          "slack_um": -2.951242932967734,
+          "first_contact_mm": [
+            0.997030749691703,
+            0.9970363525293355
+          ],
+          "continuous_upper_um": -2.9412429329677328
+        }
+      ]
+    },
+    {
+      "name": "bushing-1-4",
+      "motion_um": 201.28,
+      "worst_deg": 5.0,
+      "individual_um": 19956,
+      "checks": [
+        {
+          "diameter_um": 19929,
+          "slack_um": 13.861853678077257,
+          "first_contact_mm": null,
+          "continuous_upper_um": 13.871853678077368
+        },
+        {
+          "diameter_um": 19930,
+          "slack_um": 13.361853678076756,
+          "first_contact_mm": null,
+          "continuous_upper_um": 13.371853678077368
+        },
+        {
+          "diameter_um": 19960,
+          "slack_um": -1.6381463219226329,
+          "first_contact_mm": [
+            0.9983474165352395,
+            0.9983530193728711
+          ],
+          "continuous_upper_um": -1.628146321922632
+        }
+      ]
+    },
+    {
+      "name": "bushing-3-0",
+      "motion_um": 215.96,
+      "worst_deg": -5.0,
+      "individual_um": 19954,
+      "checks": [
+        {
+          "diameter_um": 19929,
+          "slack_um": 12.567928048807827,
+          "first_contact_mm": null,
+          "continuous_upper_um": 12.577928048807939
+        },
+        {
+          "diameter_um": 19930,
+          "slack_um": 12.067928048807326,
+          "first_contact_mm": null,
+          "continuous_upper_um": 12.077928048807939
+        },
+        {
+          "diameter_um": 19960,
+          "slack_um": -2.9320719511920625,
+          "first_contact_mm": [
+            0.9970531610422322,
+            0.9970587638798634
+          ],
+          "continuous_upper_um": -2.922071951192061
+        }
+      ]
+    },
+    {
+      "name": "bushing-3-7",
+      "motion_um": 358.66,
+      "worst_deg": -5.0,
+      "individual_um": 19929,
+      "checks": [
+        {
+          "diameter_um": 19929,
+          "slack_um": 0.12453476907414096,
+          "first_contact_mm": null,
+          "continuous_upper_um": 0.13453476907424644
+        },
+        {
+          "diameter_um": 19930,
+          "slack_um": -0.375465230926359,
+          "first_contact_mm": [
+            0.999608055002454,
+            0.999613657840086
+          ],
+          "continuous_upper_um": -0.36546523092575356
+        },
+        {
+          "diameter_um": 19960,
+          "slack_um": -15.375465230925748,
+          "first_contact_mm": [
+            0.9846036558237752,
+            0.9846092586614072
+          ],
+          "continuous_upper_um": -15.365465230925754
+        }
+      ]
+    }
+  ],
+  "scope": "Offline job 400 diagnostic gauge only. Individual radial commands. Vertical pin."
+}

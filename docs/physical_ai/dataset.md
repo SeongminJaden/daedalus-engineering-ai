@@ -1316,3 +1316,7 @@ The [transfer archive](embodiment-behavior-clone-wall-transfer-v1.json) carries 
 ### Gravity-only substitution
 
 The [gravity transfer archive](embodiment-behavior-clone-gravity-transfer-v1.json) separates gravity-model identity from the mass and velocity model. All three controller conditions share one plant, two reference sequences and one development origin. Retain the unchanged-model failures as controls.
+
+### Factorial controller comparison
+
+The [controller matrix](embodiment-behavior-clone-model-matrix-v1.json) indexes each controller by the wall thickness assumed for its inertia and velocity terms, followed by its gravity term. All cells use the same 3 mm plant. The two integration rates repeat the same conditions for numerical verification. Keep signed contrasts separate from the underlying nonnegative distance metrics.

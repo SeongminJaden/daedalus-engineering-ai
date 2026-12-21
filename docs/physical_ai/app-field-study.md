@@ -771,3 +771,7 @@ The [offline recovery comparison](workcell-heading-recovery-400.json) distinguis
 ### Matched heading thresholds
 
 The [four archived thresholds](workcell-heading-limit-400.json) are offline WEB controls. Retain original site identities when comparing APP offsets. Recompute the command and continuous travel interval for each geometry and record sites with missing correspondence separately.
+
+### Gauge size control
+
+Compare the nominal 19.960 mm pin with the [19.929 and 19.930 mm diagnostic gauges](workcell-heading-gauge-400.json) at fixed ±5° heading uncertainty on a future eligible export. Keep the original pin as the primary test. No APP output was used here.

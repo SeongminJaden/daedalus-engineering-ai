@@ -235,3 +235,7 @@ The [archived job 400 analysis](pai-2-compression.md#sensitivity-to-correction-h
 ### Heading limits on job 400
 
 [Four local thresholds](pai-2-compression.md#heading-limits-for-the-four-remaining-sites) confirm that the first failing grid angle also precludes continuous inward travel with guaranteed clearance. The narrowest bracket is 2.544° to 2.545° at bushing-3-7. No new incident was submitted.
+
+### Diagnostic gauge sensitivity
+
+[Changing the gauge](pai-2-compression.md#diagnostic-gauge-under-five-degrees-of-heading-uncertainty) by 31 µm in diameter masked four modeled failures. Preserve the nominal pin for regression decisions. The smaller gauge is a local diagnostic only.

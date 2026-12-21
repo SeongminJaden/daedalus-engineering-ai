@@ -3432,3 +3432,7 @@ The [3 mm dynamic replay](pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wal
 ### Isolating gravity compensation
 
 [Changing only the controller’s gravity term](pai-4-demonstrations.md#updating-gravity-compensation-alone) restored both endpoint and tracking criteria on the initial development task. The same torque limits, reference sequences and feedback gains were used throughout. The remaining endpoint penalty relative to full matching was 42 to 46 µm.
+
+### Joint selection of controller terms
+
+In the [four controller assignments](pai-4-demonstrations.md#controller-inertia-and-gravity-interaction), only the two with updated gravity met both 1 mm criteria. Full matching minimized endpoint error. Updating gravity alone gave the lowest trajectory RMS on this task. Retain both objectives when selecting an adaptation.

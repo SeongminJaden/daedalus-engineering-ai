@@ -14332,3 +14332,18 @@ We narrowed the symmetric heading bound in 0.001° increments. At each trial the
 At every failing bound the continuous interval was empty. The limiting-direction triangle sweeps gave passage at each lower bound and contact for the best grid command at each upper bound. These brackets apply to lateral command heading with the pin held vertical. They describe the archived mesh under modeled errors.
 
 Run `python -m scripts.workcell_heading_limit` for the [brackets and witnesses](workcell-heading-limit-400.json).
+
+### Diagnostic gauge under five degrees of heading uncertainty
+
+We varied the pin diameter at the four sites that admitted contact under ±5° heading uncertainty. Each axis retained its individual correction magnitude on the 0.01 µm grid and the 1 µm lateral error disk. A diameter reduction adds half that reduction to every radial slack. It therefore preserves the command that maximizes the minimum slack. Tangency counts as contact.
+
+| Site | Largest passing diameter on a 1 µm grid (mm) |
+| --- | ---: |
+| bushing-1-2 | 19.954 |
+| bushing-1-4 | 19.956 |
+| bushing-3-0 | 19.954 |
+| bushing-3-7 | 19.929 |
+
+The common 19.929 mm gauge passed all four limiting-direction triangle sweeps. At bushing-3-7 the remaining slack was 0.1245 µm. Increasing diameter by 1 µm gave −0.3755 µm. Even the continuous travel upper bound remained negative. The nominal 19.960 mm gauge still failed at all four sites. A smaller test gauge can therefore conceal the original interference.
+
+Run `python -m scripts.workcell_heading_gauge` for the [diagnostic results](workcell-heading-gauge-400.json). This local mesh comparison supplies no manufacturing tolerance or recommendation to change the production part.

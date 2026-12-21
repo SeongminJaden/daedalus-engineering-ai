@@ -296,3 +296,20 @@ We kept the controller’s 4 mm mass matrix and velocity terms and replaced only
 At 384 Hz, the gravity substitution brought both final errors below 0.17 mm. The remaining endpoint penalties relative to full matching were 42.1 and 45.4 µm. Tracking RMS was 0.1355 mm for the teacher and 0.1354 mm for the clone. All four gravity-substitution runs passed without clipping or joint travel violations. Changing the plant rate from 192 to 384 Hz moved each endpoint distance by less than 0.4 µm.
 
 Updating gravity alone was sufficient to recover the 1 mm criterion on this simulated task. The result assumes a known plant, zero payload and perfect state feedback. Run `python -m projects.manipulator.embodiment_behavior_clone_gravity_transfer` for [the three-condition comparison](embodiment-behavior-clone-gravity-transfer-v1.json).
+
+### Controller inertia and gravity interaction
+
+We completed the four assignments of controller dynamics on the same 3 mm plant. Each row specifies the wall thickness used to compute the mass matrix and velocity terms, then the thickness used for gravity compensation. All values are simulated distances in mm at 384 Hz plant integration and 48 Hz control.
+
+| Mass and velocity | Gravity | Teacher endpoint | Clone endpoint | Teacher tracking RMS | Clone tracking RMS |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 4 mm | 4 mm | 17.2867 | 17.2912 | 13.9094 | 13.9094 |
+| 3 mm | 4 mm | 19.4196 | 19.4240 | 15.3940 | 15.3939 |
+| 4 mm | 3 mm | 0.1686 | 0.1682 | 0.1355 | 0.1354 |
+| 3 mm | 3 mm | 0.1265 | 0.1227 | 0.1400 | 0.1399 |
+
+With the original gravity model, updating the inertial and velocity terms increased both endpoint errors by about 2.133 mm. With updated gravity, the same intervention reduced endpoint errors by 0.0421 and 0.0454 mm. The differences between those effects were −2.1750 and −2.1782 mm. The corresponding tracking RMS interactions were both approximately −1.480 mm.
+
+All four new runs with the original gravity model failed the 1 mm tracking and endpoint checks without torque clipping or joint travel violations. Refining the plant from 192 to 384 Hz changed the new measurements and reported effects by less than 0.9 µm. This single development task supports checking gravity compensation whenever the forearm mass changes. It leaves generalization to other poses and payloads open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_model_matrix` for the [controller comparison and failure flags](embodiment-behavior-clone-model-matrix-v1.json).

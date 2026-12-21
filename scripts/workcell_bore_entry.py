@@ -20,10 +20,10 @@ def classify(bracket, depth_mm):
     return "unresolved"
 
 
-def approach(mesh, offset):
+def approach(mesh, offset, *, radius_mm=9.98):
     center = mesh.bounds.mean(axis=0)[[0, 2]]
     face = mesh.bounds[1, 1]
-    travel = entry_bracket(mesh.triangles, center + offset, radius_mm=9.98,
+    travel = entry_bracket(mesh.triangles, center + offset, radius_mm=radius_mm,
                            top=face + .003, bottom=mesh.bounds[0, 1] - .003, tolerance=1e-8)
     return None if travel is None else [d - 3 for d in travel]
 
