@@ -17640,3 +17640,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Initial dispatch](pai-4-demonstrations.md#direct-dispatch-from-the-initial-reading) selected both matched direct trajectories. Next bound the payload uncertainty that preserves unique selection at the shared start with calibrated offsets. Distinguish unknown payload from unknown sensor bias and keep abstentions.
 
 [Cable dwell](pai-2-compression.md#cable-contact-duration-and-sampling-phase) exposed phase dependence in the archived controls. Next compare fixed-duration and fixed-count labels under bounded clock jitter while retaining all continuous contacts. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-21 KST — Payload uncertainty and clock jitter
+
+[Static identification](pai-4-demonstrations.md#wall-identification-with-uncertain-payload-mass) remained unique for unknown mass at a known point. Next allow uncertain tool-frame load position within a bounded envelope and find the first ambiguity or a conservative separation bound. Preserve common load geometry across channels.
+
+[Clock jitter](pai-2-compression.md#clock-jitter-and-cable-inspection) changed both labels in the 60 Hz control. Next move beyond timing and check whether the archived cable path supports a spatial inspection decision under bounded probe registration error. Check existing geometry studies before computing new evidence. All 17 reports remain New without replies on 2.0.16. WEB pricing and APP eligibility and billing remain unresolved. No new job or cloud launch.

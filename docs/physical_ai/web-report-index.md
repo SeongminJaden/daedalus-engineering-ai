@@ -349,3 +349,5 @@ Job 400 — [independent grid origins](pai-2-compression.md#independent-jaw-and-
 Job 400 — [continuous origin coverage](pai-2-compression.md#continuous-command-origins) bounded static travel by 79.933 µm with the frozen overlay and source bores. The proof uses 54 phase squares across 36 sites.
 
 Jobs 400, 617 and 619 — [sampled contact duration](pai-2-compression.md#cable-contact-duration-and-sampling-phase) changes the fraction of phases producing five consecutive hits. This offline analysis reuses the existing cable report.
+
+Jobs 400, 617 and 619 — [clock jitter](pai-2-compression.md#clock-jitter-and-cable-inspection) can change sampled labels on the same trace. The continuous contact evidence remains unchanged.

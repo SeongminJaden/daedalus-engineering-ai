@@ -1,0 +1,1119 @@
+{
+  "schema": "daedalus.cable_jitter.v1",
+  "parent_sha256": "7e3370a6981b026ad483f9711b48fcd376f0fe8f1edd3b1cab0011d4a177653c",
+  "span_threshold_ms": 65.0,
+  "rows": [
+    {
+      "hz": 50,
+      "jitter_ms": 0.0,
+      "cases": {
+        "source": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 111.46056925069381,
+            "hit_bounds": [
+              5,
+              6
+            ],
+            "span_bounds_ms": [
+              80.0,
+              100.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_617": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 83.93620056829442,
+            "hit_bounds": [
+              4,
+              5
+            ],
+            "span_bounds_ms": [
+              60.0,
+              80.0
+            ],
+            "five_hits": "unresolved",
+            "span": "unresolved"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_619": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 84.45784103933774,
+            "hit_bounds": [
+              4,
+              5
+            ],
+            "span_bounds_ms": [
+              60.0,
+              80.0
+            ],
+            "five_hits": "unresolved",
+            "span": "unresolved"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_400": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 127.93999593287175,
+            "hit_bounds": [
+              6,
+              7
+            ],
+            "span_bounds_ms": [
+              100.0,
+              120.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": true,
+            "duration_ms": 63.60789276650003,
+            "hit_bounds": [
+              3,
+              4
+            ],
+            "span_bounds_ms": [
+              40.0,
+              60.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        }
+      }
+    },
+    {
+      "hz": 50,
+      "jitter_ms": 0.5,
+      "cases": {
+        "source": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 111.46056925069381,
+            "hit_bounds": [
+              5,
+              6
+            ],
+            "span_bounds_ms": [
+              79.0,
+              101.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_617": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 83.93620056829442,
+            "hit_bounds": [
+              4,
+              5
+            ],
+            "span_bounds_ms": [
+              59.0,
+              81.0
+            ],
+            "five_hits": "unresolved",
+            "span": "unresolved"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_619": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 84.45784103933774,
+            "hit_bounds": [
+              4,
+              5
+            ],
+            "span_bounds_ms": [
+              59.0,
+              81.0
+            ],
+            "five_hits": "unresolved",
+            "span": "unresolved"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_400": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 127.93999593287175,
+            "hit_bounds": [
+              6,
+              7
+            ],
+            "span_bounds_ms": [
+              99.0,
+              121.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": true,
+            "duration_ms": 63.60789276650003,
+            "hit_bounds": [
+              3,
+              4
+            ],
+            "span_bounds_ms": [
+              39.0,
+              61.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        }
+      }
+    },
+    {
+      "hz": 60,
+      "jitter_ms": 0.0,
+      "cases": {
+        "source": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 111.46056925069381,
+            "hit_bounds": [
+              6,
+              7
+            ],
+            "span_bounds_ms": [
+              83.33333333333334,
+              100.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_617": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 83.93620056829442,
+            "hit_bounds": [
+              5,
+              6
+            ],
+            "span_bounds_ms": [
+              66.66666666666667,
+              83.33333333333334
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_619": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 84.45784103933774,
+            "hit_bounds": [
+              5,
+              6
+            ],
+            "span_bounds_ms": [
+              66.66666666666667,
+              83.33333333333334
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_400": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 127.93999593287175,
+            "hit_bounds": [
+              7,
+              8
+            ],
+            "span_bounds_ms": [
+              100.0,
+              116.66666666666667
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": true,
+            "duration_ms": 63.60789276650003,
+            "hit_bounds": [
+              3,
+              4
+            ],
+            "span_bounds_ms": [
+              33.333333333333336,
+              50.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        }
+      }
+    },
+    {
+      "hz": 60,
+      "jitter_ms": 0.5,
+      "cases": {
+        "source": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 111.46056925069381,
+            "hit_bounds": [
+              6,
+              7
+            ],
+            "span_bounds_ms": [
+              82.33333333333334,
+              101.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_617": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 83.93620056829442,
+            "hit_bounds": [
+              4,
+              6
+            ],
+            "span_bounds_ms": [
+              49.0,
+              83.93620056829442
+            ],
+            "five_hits": "unresolved",
+            "span": "unresolved"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_619": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 84.45784103933774,
+            "hit_bounds": [
+              5,
+              6
+            ],
+            "span_bounds_ms": [
+              65.66666666666667,
+              84.33333333333334
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_400": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 127.93999593287175,
+            "hit_bounds": [
+              7,
+              8
+            ],
+            "span_bounds_ms": [
+              99.0,
+              117.66666666666667
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": true,
+            "duration_ms": 63.60789276650003,
+            "hit_bounds": [
+              3,
+              4
+            ],
+            "span_bounds_ms": [
+              32.333333333333336,
+              51.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        }
+      }
+    },
+    {
+      "hz": 100,
+      "jitter_ms": 0.0,
+      "cases": {
+        "source": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 111.46056925069381,
+            "hit_bounds": [
+              11,
+              12
+            ],
+            "span_bounds_ms": [
+              100.0,
+              110.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_617": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 83.93620056829442,
+            "hit_bounds": [
+              8,
+              9
+            ],
+            "span_bounds_ms": [
+              70.0,
+              80.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_619": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 84.45784103933774,
+            "hit_bounds": [
+              8,
+              9
+            ],
+            "span_bounds_ms": [
+              70.0,
+              80.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_400": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 127.93999593287175,
+            "hit_bounds": [
+              12,
+              13
+            ],
+            "span_bounds_ms": [
+              110.0,
+              120.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": true,
+            "duration_ms": 63.60789276650003,
+            "hit_bounds": [
+              6,
+              7
+            ],
+            "span_bounds_ms": [
+              50.0,
+              60.0
+            ],
+            "five_hits": "always",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        }
+      }
+    },
+    {
+      "hz": 100,
+      "jitter_ms": 0.5,
+      "cases": {
+        "source": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 111.46056925069381,
+            "hit_bounds": [
+              11,
+              12
+            ],
+            "span_bounds_ms": [
+              99.0,
+              111.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_617": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 83.93620056829442,
+            "hit_bounds": [
+              8,
+              9
+            ],
+            "span_bounds_ms": [
+              69.0,
+              81.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_619": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 84.45784103933774,
+            "hit_bounds": [
+              8,
+              9
+            ],
+            "span_bounds_ms": [
+              69.0,
+              81.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        },
+        "job_400": {
+          "-100": {
+            "contact": true,
+            "duration_ms": 127.93999593287175,
+            "hit_bounds": [
+              12,
+              13
+            ],
+            "span_bounds_ms": [
+              109.0,
+              121.0
+            ],
+            "five_hits": "always",
+            "span": "always"
+          },
+          "100": {
+            "contact": true,
+            "duration_ms": 63.60789276650003,
+            "hit_bounds": [
+              6,
+              7
+            ],
+            "span_bounds_ms": [
+              49.0,
+              61.0
+            ],
+            "five_hits": "always",
+            "span": "never"
+          },
+          "500": {
+            "contact": false,
+            "duration_ms": 0.0,
+            "hit_bounds": [
+              0,
+              0
+            ],
+            "span_bounds_ms": [
+              0.0,
+              0.0
+            ],
+            "five_hits": "never",
+            "span": "never"
+          }
+        }
+      }
+    }
+  ],
+  "witness_617_ms": {
+    "duration": 83.93620056829442,
+    "nominal": [
+      0.30143361748054787,
+      16.968100284147212,
+      33.63476695081388,
+      50.30143361748055,
+      66.96810028414721,
+      83.63476695081388
+    ],
+    "shifted": [
+      -0.19856638251945213,
+      16.968100284147212,
+      33.63476695081388,
+      50.30143361748055,
+      66.96810028414721,
+      84.13476695081388
+    ]
+  },
+  "scope": "Independent bounded timestamp displacement, no dropped ticks. Span uses actual first and last hit times. Offline label comparison only."
+}

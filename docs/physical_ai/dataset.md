@@ -1430,3 +1430,5 @@ Keep both [higher-gain timeouts](embodiment-behavior-clone-integral-gain-v1.json
 The [single-reading archive](embodiment-behavior-clone-single-reading-v1.json) reuses the initial measurement from each paired trajectory. Its eight synthetic perturbations and abstention controls add no independent hardware samples.
 
 The [initial dispatch records](embodiment-behavior-clone-start-dispatch-v1.json) reference existing direct trajectories. Count the eight perturbation decisions separately from rollout totals and leave abstention cycle times missing.
+
+The [payload ambiguity study](embodiment-behavior-clone-payload-uncertainty-v1.json) varies point mass analytically at a fixed pose. Keep its boundary examples separate from simulated motion under load.

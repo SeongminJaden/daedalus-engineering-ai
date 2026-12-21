@@ -15132,3 +15132,13 @@ At 60 Hz every −100 µm control produced at least five hits and every +100 µm
 The period must exceed one quarter of the longest +100 µm interval and stay at or below one fifth of the shortest −100 µm interval to separate these recorded heights for every phase. The resulting limits are approximately 15.902 and 16.787 ms. This retrospective comparison assumes no jitter or contact response and provides no collision clearance guarantee.
 
 Run `python -m scripts.workcell_cable_dwell` for the [phase fractions and contact flags](workcell-web-cable-dwell.json).
+
+### Clock jitter and cable inspection
+
+We compared five consecutive hits with an illustrative 65 ms minimum span between the first and last recorded hit. Each timestamp could move independently by up to 0.5 ms. We assumed no dropped samples. Shrinking the contact interval by 0.5 ms at each end bounds the number of guaranteed hits from below. Expanding it bounds possible hits from above. The first and last timestamps can change their separation by up to 1 ms for a given pair of ticks.
+
+At 60 Hz the isolated Simulation 617 trace at −100 µm admits six nominal hits. Moving the outer two timestamps outward by 0.5 ms leaves four hits spanning 50 ms. Both labels change even though the 83.936 ms geometric interval stays fixed.
+
+At 100 Hz every −100 µm interval guarantees at least 69 ms between recorded hits. The +100 µm mixed-scene contact lasts 63.608 ms and always gives at least six hits, yet cannot reach the 65 ms span. This retrospective threshold separates the recorded heights at 100 Hz. The continuous contact flag remains set regardless of the label.
+
+Run `python -m scripts.workcell_cable_jitter` for the [bounds and explicit timing example](workcell-web-cable-jitter.json).

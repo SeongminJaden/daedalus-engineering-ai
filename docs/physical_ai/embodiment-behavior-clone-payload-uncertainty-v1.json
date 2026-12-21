@@ -1,0 +1,150 @@
+{
+  "content_sha256": "47adec30fa1492ab6abe44b3182f206d0a5efe6bea1376607bcee5e0ba27159e",
+  "nominal_payload_kg": 0.25,
+  "per_channel_bound_nm": 0.001,
+  "q_rad": [
+    -0.08325366449304543,
+    2.6179938779914944,
+    0.5235987755982988,
+    -0.007866302358000819,
+    -0.2895759806784855,
+    -3.08001334538303e-19
+  ],
+  "schema": "daedalus.bc_payload_uncertainty.v1",
+  "scope": "Known load point, orientation and calibrated offsets. Each competing wall hypothesis may explain the reading with a different nonnegative mass in the same nominal +/- radius band. Within each model one mass must explain all observed channels. Interval endpoints are inclusive, so a finite threshold is the first ambiguity, not a passing radius. Empty intersection rules out overlap for every nonnegative mass in this ideal static model; hardware load capacity and sensor validity unassessed.",
+  "screens": {
+    "both": {
+      "first_ambiguous_radius_kg": null,
+      "per_channel_overlap_mass_difference_kg": [
+        [
+          0.03749309851670167,
+          0.03823818577250041
+        ],
+        [
+          0.015989913110530538,
+          0.017062569446515696
+        ]
+      ],
+      "unrestricted_mass_examples": {
+        "2": {
+          "candidates": [
+            2
+          ],
+          "selected_wall_mm": 2,
+          "status": "selected"
+        },
+        "3": {
+          "candidates": [
+            3
+          ],
+          "selected_wall_mm": 3,
+          "status": "selected"
+        }
+      },
+      "witness": null
+    },
+    "j2_shoulder": {
+      "first_ambiguous_radius_kg": 0.018746549258350835,
+      "per_channel_overlap_mass_difference_kg": [
+        [
+          0.03749309851670167,
+          0.03823818577250041
+        ]
+      ],
+      "unrestricted_mass_examples": {
+        "2": {
+          "candidates": [
+            2,
+            3
+          ],
+          "selected_wall_mm": null,
+          "status": "ambiguous"
+        },
+        "3": {
+          "candidates": [
+            2,
+            3
+          ],
+          "selected_wall_mm": null,
+          "status": "ambiguous"
+        }
+      },
+      "witness": {
+        "at_limit": {
+          "candidates": [
+            2,
+            3
+          ],
+          "selected_wall_mm": null,
+          "status": "ambiguous"
+        },
+        "mass_2mm_kg": 0.26874654925835084,
+        "mass_3mm_kg": 0.23125345074164916,
+        "one_mg_below": {
+          "candidates": [],
+          "selected_wall_mm": null,
+          "status": "inconsistent"
+        },
+        "raw_nm": [
+          -4.055652890916524
+        ]
+      }
+    },
+    "j3_elbow": {
+      "first_ambiguous_radius_kg": 0.007994956555265269,
+      "per_channel_overlap_mass_difference_kg": [
+        [
+          0.015989913110530538,
+          0.017062569446515696
+        ]
+      ],
+      "unrestricted_mass_examples": {
+        "2": {
+          "candidates": [
+            2,
+            3
+          ],
+          "selected_wall_mm": null,
+          "status": "ambiguous"
+        },
+        "3": {
+          "candidates": [
+            2,
+            3
+          ],
+          "selected_wall_mm": null,
+          "status": "ambiguous"
+        }
+      },
+      "witness": {
+        "at_limit": {
+          "candidates": [
+            2,
+            3
+          ],
+          "selected_wall_mm": null,
+          "status": "ambiguous"
+        },
+        "mass_2mm_kg": 0.2579949565552653,
+        "mass_3mm_kg": 0.24200504344473472,
+        "one_mg_below": {
+          "candidates": [],
+          "selected_wall_mm": null,
+          "status": "inconsistent"
+        },
+        "raw_nm": [
+          -2.2037766110831782
+        ]
+      }
+    }
+  },
+  "sensitivity_nm_per_kg": [
+    -5.368498748125779,
+    -3.7290601526408644
+  ],
+  "source_sha256": "721b604e160b1ec784bf9e872ea2c41d5fa1524bb0bdb4d663d68bf9d0f59d82",
+  "unknown_offsets_control": {
+    "selected_wall_mm": null,
+    "status": "unknown_offsets"
+  }
+}

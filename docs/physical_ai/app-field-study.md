@@ -885,3 +885,5 @@ The [independent-origin control](workcell-web-400-independent-origins.json) plac
 For future exports, recompute the [continuous phase cover](workcell-web-400-phase-cover.json) with measured jaw targets. Keep the source pin control separate. An unresolved phase square requires a tighter bound or a demonstrated counterexample before recording a failure.
 
 For a future cable comparison, archive continuous intersection intervals before evaluating the [five-sample label](workcell-web-cable-dwell.json). Record sample rate and phase so short contacts remain visible even when the label is absent.
+
+For future cable sweeps retain timestamps and the geometric contact interval. The [timing control](workcell-web-cable-jitter.json) shows how a 0.5 ms displacement changes the label at 60 Hz without changing the mesh.

@@ -1071,3 +1071,16 @@ One calibrated reading selected the matched direct controller for both 250 g sim
 Each direct cycle comprised 96 approach, 40 hold and 72 task intervals at 48 Hz. Both passed all four waypoint limits. Break-even time is the additional delay the direct approach can absorb before equaling stopped selection with zero measurement latency. Sensor acquisition time remains unmeasured.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_start_dispatch` for the [dispatch decisions and trajectory references](embodiment-behavior-clone-start-dispatch-v1.json).
+
+### Wall identification with uncertain payload mass
+
+At the same stationary start we allowed the two candidate forearms to explain a reading with different nonnegative payload masses. Each candidate must use one mass across both channels. The tip load point, posture and calibrated offsets stayed fixed. Each reading allowed ±1 mN·m of error.
+
+| Channel | Required mass difference between 2 mm and 3 mm hypotheses | First ambiguous radius around 250 g |
+| --- | ---: | ---: |
+| Shoulder | 37.493 to 38.238 g | 18.747 g |
+| Elbow | 15.990 to 17.063 g | 7.995 g |
+
+The two intervals are disjoint. Under the static point-load model, no pair of payload masses makes the two designs agree on both channels. Independent linear feasibility checks confirmed the boundaries. Unknown offsets still lead to abstention. Identifying the wall leaves payload capacity and closed-loop behavior under uncertain mass unverified.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_payload_uncertainty` for the [ambiguity intervals and boundary examples](embodiment-behavior-clone-payload-uncertainty-v1.json).
