@@ -1514,3 +1514,5 @@ The [first-hold adaptation](embodiment-behavior-clone-detour-gain-v1.json) uses 
 The [damping trial](embodiment-behavior-clone-detour-damping-v1.json) stores distinct release states for both arms. Downstream trials must inherit the corresponding velocity and integral correction. Keep the original timeouts as separate outcomes.
 
 The [revised return](embodiment-behavior-clone-detour-damped-return-v1.json) inherits each higher-damping release and preserves the original moving gains. Its destination states belong to this adaptation only.
+
+The [revised destination record](embodiment-behavior-clone-detour-damped-destination-v1.json) stores a null completion time for the 3 mm timeout. Exclude that censored time from completed-duration comparisons.

@@ -433,3 +433,5 @@ WEB 400 [interception depths](pai-2-compression.md#bore-interception-and-pin-ent
 WEB 400 [contact azimuth](pai-2-compression.md#contact-azimuth-and-optical-coverage) attributes 95.77 µm of a 97.22 µm entry-depth overestimate to the limited viewing region on bushing 3-2. This extends the existing clearance evidence.
 
 WEB 400 [pin rim sampling](pai-2-compression.md#angular-sampling-around-the-pin-rim) met the 50 µm depth target on all 36 isolated placements at 512 directions and eight tested rotations. This is a sampling control for existing geometry.
+
+[Continuous angular coverage](pai-2-compression.md#continuous-angular-coverage-at-the-pin-rim) confirms a 256-direction gap on WEB 400 bushing 3-5. All 36 isolated surfaces meet the 50 µm target at 512 directions under exact registration.

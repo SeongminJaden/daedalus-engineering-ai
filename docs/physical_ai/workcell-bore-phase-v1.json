@@ -1,0 +1,517 @@
+{
+  "cases": {
+    "bushing-0-0": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-0-1": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-0-2": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-0-3": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-0-4": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-0-5": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-0-6": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-0-7": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-0-8": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-1-0": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-1-1": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-1-2": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-1-3": {
+      "128": {
+        "covered": false,
+        "error_lower_mm": 0.0631033336057012,
+        "failing_phase_deg": 0.7177668081173377,
+        "uncovered_fraction": 0.3211162687503471
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-1-4": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-1-5": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-1-6": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-1-7": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-1-8": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-2-0": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-2-1": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-2-2": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-2-3": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-2-4": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-2-5": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-2-6": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-2-7": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-2-8": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-3-0": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-3-1": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-3-2": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-3-3": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-3-4": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-3-5": {
+      "128": {
+        "covered": false,
+        "error_lower_mm": 0.06988187875050622,
+        "failing_phase_deg": 0.31801265330390427,
+        "uncovered_fraction": 0.4985803439331741
+      },
+      "256": {
+        "covered": false,
+        "error_lower_mm": 0.052089493638158846,
+        "failing_phase_deg": 1.3017952727712596,
+        "uncovered_fraction": 0.07226611669584847
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-3-6": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-3-7": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    },
+    "bushing-3-8": {
+      "128": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "256": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      },
+      "512": {
+        "covered": true,
+        "uncovered_fraction": 0.0
+      }
+    }
+  },
+  "parent_sha256": "f20c89917c6031d1afd76d6770730ac09b8f2a31464a5d3a15e2b1113034e225",
+  "schema": "daedalus.bore_phase.v1",
+  "scope": "Continuous phase with a 1e-12 rad interval merge tolerance. Clip at the clear bracket end plus 50 micrometers. Test the widest uncovered interval midpoint against the opposite bracket end. Isolated surface geometry only."
+}

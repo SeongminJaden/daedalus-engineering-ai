@@ -14,6 +14,13 @@ hold=leg.hold
 
 def run(wall):
     parent=hold.fb.dynamics.load(*SOURCE)
+    first_hold=hold.fb.dynamics.load(*leg.extension.SOURCE)["cases"][f"{wall}mm"]
+    return from_arrival(wall,parent,first_hold["status"],hold.fb.KD)
+
+
+def from_arrival(wall,parent,first_hold_status,damping):
+    if not np.isfinite(damping) or damping<0:
+        raise ValueError("Expected finite nonnegative damping")
     src=hold.fb.dynamics.load(*leg.outbound.extension.SOURCE)
     old=parent["cases"][f"{wall}mm"]
     control=hold.fb.dynamics.load(*hold.SOURCE)["cases"][f"{wall}mm"]
@@ -46,7 +53,7 @@ def run(wall):
     failure=None
     for tick in range(72):
         feedback=np.clip(feedback+src["ki_s3"]*(target-q)/fb.HZ,-caps,caps)
-        request=access.loaded.payload.torque(ctrl,q,v,fb.KP*(target-q)-fb.KD*v+feedback,
+        request=access.loaded.payload.torque(ctrl,q,v,fb.KP*(target-q)-damping*v+feedback,
                                              None,delta=delta,payload_kg=src["payload_kg"])
         applied=np.clip(request,-10.,10.)
         static=joint_torques(plant,q,density,tip_force_n=src["payload_kg"]*gravity_vector())
@@ -73,11 +80,10 @@ def run(wall):
     eligible=(first["combined"] is not None and not failure and clips==0 and old["motion"]["clipped_updates"]==0
               and old["motion"]["clearance"]["observed_sampled_pass"] and clearance["observed_sampled_pass"])
     outbound=fb.dynamics.load(*leg.extension.preceding.SOURCE)
-    first_hold=fb.dynamics.load(*leg.extension.SOURCE)["cases"][f"{wall}mm"]
     elapsed=dict(outbound=outbound["leg_updates"],first_hold=old["release_tick"],
                  inbound=parent["leg_updates"],destination_hold=len(commands))
     return dict(elapsed_ticks_by_stage=elapsed,elapsed_detour_s=sum(elapsed.values())/fb.HZ,
-                first_hold_original_status=first_hold["status"],status="released" if eligible else "travel_failed" if failure else "gate_failed" if first["combined"] is not None else "budget_exhausted",
+                first_hold_original_status=first_hold_status,status="released" if eligible else "travel_failed" if failure else "gate_failed" if first["combined"] is not None else "budget_exhausted",
                 final_integral_rad_s2=feedback.tolist(),
                 initial_state=resumed,carried_integral_rad_s2=carried,poses=poses,commands=commands,
                 first_end_ticks=first,release_eligible=eligible,release_state=access.bracket.snapshot((q,v)) if eligible else None,

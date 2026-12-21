@@ -1635,3 +1635,16 @@ We carried the joint state and integral correction at updates 62 and 71 into the
 Both simulations completed without torque clipping or joint travel violations. Arrival speed exceeded the 1 mm/s dwell limit on both arms. The revised destination hold remains to be evaluated.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_damped_return` for the [return traces](embodiment-behavior-clone-detour-damped-return-v1.json).
+
+### Destination dwell with higher damping
+
+The revised controller applies 13.2 s⁻¹ damping during both holds and retains 12 s⁻¹ during motion. The integral gain remains 48 s⁻³. We resumed the saved return states and required the original 250 ms qualification window within 72 updates at each stop.
+
+| Wall | First hold | Destination | Revised elapsed time | Original elapsed time |
+| --- | ---: | ---: | --- | --- |
+| 2 mm | 62 | 57 | 3.5208 s to completion | 3.4375 s to completion |
+| 3 mm | 71 | Timeout at 72 | 4.0208 s to timeout | 4.1875 s with both extensions |
+
+The thin arm required four additional updates in total. The thicker arm missed the last destination window solely because tool speed exceeded 1 mm/s at updates 60 through 64. Its completion time remains unknown. Both command residual windows passed at update 12. Neither simulation clipped torque or violated travel limits. Sampled clearance exceeded 66.6 mm. The structural results for the original trajectories do not cover these revised trajectories.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_damped_destination` for the [matched destination records](embodiment-behavior-clone-detour-damped-destination-v1.json).

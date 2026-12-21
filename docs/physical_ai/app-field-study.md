@@ -969,3 +969,5 @@ For future APP geometry, compare [sampled bore interception and full pin sweep](
 For future APP geometry, compare the complete bore to the [clipped optical region](pai-2-compression.md#contact-azimuth-and-optical-coverage) before increasing sampling density. Record the first-contact angle independently for each export.
 
 Use the [256 and 512 direction layouts](pai-2-compression.md#angular-sampling-around-the-pin-rim) as future APP controls. Compute a fresh triangle sweep for each placement and retain every sampled rotation.
+
+Apply the [continuous phase calculation](pai-2-compression.md#continuous-angular-coverage-at-the-pin-rim) to each future registered export independently. Compare a failing rotation with direct depth queries before treating a gap as observed.

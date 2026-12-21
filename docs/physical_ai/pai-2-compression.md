@@ -15728,3 +15728,17 @@ For each of the 36 WEB 400 bushings we compared a full triangle sweep with the e
 Bushing 3-5 limited all four layouts. The smallest tested count meeting the target was 512. The finite angular lattice leaves intermediate rotations untested. The results concern first surface contact and cannot validate solid geometry.
 
 Run `python -m scripts.workcell_bore_sampling workcell_glb.low.glb` for the [placement and phase results](workcell-bore-sampling-v1.json).
+
+### Continuous angular coverage at the pin rim
+
+For each isolated WEB 400 bushing we clipped the triangles at the clear end of the first-contact bracket plus 50 µm of descent. We projected each retained polygon onto the plane of the 9.98 mm radius rim. The angular intervals where the circle intersects those polygons were folded into one sample spacing. A covered interval of phases means that at least one sampled ray detects contact by the depth limit. We merged intervals within 10⁻¹² radians and checked an interior point of each failing layout by direct ray casting.
+
+| Directions | Placements covering all rotations | Placements with a gap |
+| ---: | ---: | --- |
+| 128 | 34/36 | 1-3 and 3-5 |
+| 256 | 35/36 | 3-5 |
+| 512 | 36/36 | None |
+
+At 256 directions on bushing 3-5, 7.23% of the phase interval lacked coverage. A rotation of 1.3018° yielded an error of at least 52.08 µm. The 512-direction result covers the continuous phase model on these meshes only. It assumes exact axes and point rays.
+
+Run `python -m scripts.workcell_bore_phase workcell_glb.low.glb` for the [phase fractions and failing rotations](workcell-bore-phase-v1.json).

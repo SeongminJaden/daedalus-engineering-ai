@@ -17892,3 +17892,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Revised return](pai-4-demonstrations.md#returning-from-the-revised-first-hold) completed both 25-command motions. Next resume the destination hold from these new arrivals with 13.2 s⁻¹ damping and integral gain 48 s⁻³. Reuse the original routine, retain both deadlines and compare complete elapsed times without assuming baseline structural results transfer.
 
 [Angular sampling](pai-2-compression.md#angular-sampling-around-the-pin-rim) met the 50 µm target at 512 directions on the sampled phases. Next clip triangles at the allowable contact depth and project onto the rim to test continuous phase coverage on limiting bushing 3-5. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Revised destination and continuous phase coverage
+
+[Revised destination](pai-4-demonstrations.md#destination-dwell-with-higher-damping) completed the 2 mm arm at 169 commands. The 3 mm arm timed out with speed violations at ticks 60 through 64. Next test one destination-only proportional gain change from the same two arrivals with damping and integral fixed. Compare both deadlines, torque, residuals and elapsed time before any structural replay.
+
+[Phase coverage](pai-2-compression.md#continuous-angular-coverage-at-the-pin-rim) confirms that 512 directions suffice across all 36 placements at exact registration. Next test sensitivity to a bounded camera-axis offset on bushing 3-5, keeping the pin axis fixed and checking both early and late depth errors. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB pricing and APP eligibility and billing remain pending.
