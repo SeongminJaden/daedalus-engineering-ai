@@ -16,15 +16,15 @@ PARENT = "010b2b8042997e32a258e29dd31339307c2c4732e4b17da15b0bf2b68f462048"
 XZ = np.array(list(product((-.05,1.21),(-.30,-.10))))
 
 
-def reference(path,digest):
+def reference(path,digest,points=XZ):
     if sha256(path.read_bytes()).hexdigest()!=digest:
         raise ValueError("Incorrect scene")
     parts = []
     for mesh in trimesh.load_scene(path,process=False).dump():
         bounds = mesh.bounds[:,[0,2]]
-        if ((XZ>=bounds[0]) & (XZ<=bounds[1])).all(axis=1).any():
+        if ((points>=bounds[0]) & (points<=bounds[1])).all(axis=1).any():
             parts.append((mesh.metadata["name"],mesh))
-    depth,owner = first_hits(parts,1,1,*XZ.T)
+    depth,owner = first_hits(parts,1,1,*points.T)
     if not np.all(owner=="bench") or not np.isfinite(depth).all():
         raise ValueError("Unverified deck")
     return depth*1000

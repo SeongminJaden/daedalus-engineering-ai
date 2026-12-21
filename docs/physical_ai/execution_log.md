@@ -17964,3 +17964,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Revised first holds](pai-4-demonstrations.md#first-hold-gain-after-online-estimation) released all four trials within 69 commands. Next propagate each revised state and carried integral through the return with the fitted mass held fixed. Verify actuator, travel and clearance margins before testing destination dwell and distributed structural loads.
 
 [Planar calibration](pai-2-compression.md#planar-deck-calibration) corrected all nine injected slope pairs with a withheld fourth corner. Next stress the reference check with a corrupted corner and evaluate false acceptance before relying on calibrated predictions. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Return propagation and reference faults
+
+[All four returns](pai-4-demonstrations.md#return-with-the-online-mass-estimate) completed within 0.431 mm of the destination. Next evaluate the 72-command destination hold from each measured simulation arrival with the same fitted mass, carried integral and 39.6 s⁻² hold gain. Follow with distributed load replay.
+
+[Corner fault injection](pai-2-compression.md#reference-faults-in-planar-calibration) exposed eight false accepts corrected by an independent center ray. Next quantify the center ray’s visibility margin against neighboring rollers and lateral misregistration. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

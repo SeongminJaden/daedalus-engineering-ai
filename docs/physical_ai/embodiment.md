@@ -3650,3 +3650,5 @@ The [payload comparison](pai-4-demonstrations.md#payload-mismatch-at-detour-entr
 The [integration-rate comparison](pai-4-demonstrations.md#integration-rate-sensitivity) retained the 3 mm, 275 g timeout at 384 Hz. Keep the 48 Hz deadline and speed criterion fixed for controller comparisons.
 
 The [revised first hold](pai-4-demonstrations.md#first-hold-gain-after-online-estimation) met the deadline for both wall designs and both payloads. Compare return and structural performance from these new release states.
+
+All four [returns with online compensation](pai-4-demonstrations.md#return-with-the-online-mass-estimate) reached the position tolerance with residual tool speed above the dwell limit. Evaluate settling from the archived arrival velocities.

@@ -15905,3 +15905,18 @@ We added 5 mm plus a linear height error to each simulated overhead ray, includi
 Each cell counts failed layouts among 3,600 shift-phase combinations. The plane reproduced the zero-slope decisions and refinement counts at all nine slope pairs. The fourth corner agreed within numerical precision. This is an exact-model control for affine depth bias on fixed rays. Physical camera rotation, nonlinear distortion and noise remain untested.
 
 Run `python -m scripts.workcell_pin_tilt` for [withheld residuals and inspection results](workcell-pin-tilt-v1.json).
+
+### Reference faults in planar calibration
+
+We added either −10 or +10 mm to one or two corner observations while leaving the inspection rasters unchanged. A pair received the same signed bias. We fitted three corners, checked the fourth, and added an independent overhead ray at X = 575 mm and Z = −200 mm between rollers. Each check used a 1 mm residual limit. We scored all 3,600 layouts even when calibration was rejected.
+
+| Fault | Cases | Accepted by fourth corner | Accepted by both checks |
+|---|---:|---:|---:|
+| None | 1 | 1 | 1 |
+| Single corner | 8 | 0 | 0 |
+| Adjacent pair | 8 | 8 | 0 |
+| Diagonal pair | 4 | 0 | 0 |
+
+Equal shifts at neighboring corners mimic a slope across the bench. All eight such cases passed the corner check despite 192 to 360 failed layouts per case across source, removal and export. The independent interior ray rejected all eight. This result assumes a clean interior reference. A common bias on all five reference readings can evade both checks.
+
+Run `python -m scripts.workcell_pin_reference_fault artifacts/beta/complex-workcell-001` for the [reference residuals and counterfactual inspection errors](workcell-pin-reference-fault-v1.json).

@@ -33,8 +33,10 @@ def run(wall):
     return from_release(wall,row)
 
 
-def from_release(wall,row):
+def from_release(wall,row,*,plant_payload_kg=.25,controller_payload_kg=.25):
     """Run the original moving controller from a verified first-hold outcome."""
+    if not all(np.isfinite(m) and m>=0 for m in (plant_payload_kg,controller_payload_kg)):
+        raise ValueError("Invalid return payload")
     fb,access=hold.fb,hold.access
     control=fb.dynamics.load(*hold.SOURCE)["cases"][f"{wall}mm"]
     if not row["release_eligible"]:
@@ -51,8 +53,8 @@ def from_release(wall,row):
         if fb.bc._digest(arm.model_dump(mode="json"))!=control[key]:
             raise ValueError("Changed plant or controller")
     delta=access.loaded.model.yaw_delta(plant.link("base_column"),access.loaded.model.source.DENSITY)
-    solve=partial(access.loaded.payload.acceleration,delta=delta,payload_kg=.25)
-    expected=access.loaded.payload.torque(ctrl,q,v,fb.KP*(start-q)-fb.KD*v+feedback,None,delta=delta,payload_kg=.25)
+    solve=partial(access.loaded.payload.acceleration,delta=delta,payload_kg=plant_payload_kg)
+    expected=access.loaded.payload.torque(ctrl,q,v,fb.KP*(start-q)-fb.KD*v+feedback,None,delta=delta,payload_kg=controller_payload_kg)
     first=[]
     applied_history=[]
     evaluations=0
@@ -69,7 +71,7 @@ def from_release(wall,row):
         goal,speed,acceleration=fb.dynamics.quintic(start,target,i/n,n/fb.HZ)
         refs.append((goal,speed,acceleration+feedback))
     stand=np.array(design["policies"]["learned"]["knots"][0]["q_rad"])
-    state,motion=access.loaded.simulate(plant,(q,v),refs,delta,observe,stand,steps=4,controller_payload_kg=.25,
+    state,motion=access.loaded.simulate(plant,(q,v),refs,delta,observe,stand,steps=4,controller_payload_kg=controller_payload_kg,
                                         controller_arm=ctrl,record_poses=True)
     if not np.allclose(first,np.clip(expected,-10,10),rtol=0,atol=1e-13):
         raise ValueError("Changed integral contribution at handoff")

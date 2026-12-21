@@ -1809,3 +1809,16 @@ We reused the destination gain of 39.6 s⁻² at the first hold after estimating
 Both 3 mm trials finished three commands before the deadline. The revised controller recovered the earlier timeout and advanced the other releases by two ticks. Neither gain clipped torque. Both retained at least 6.124 N·m of torque headroom and 66.425 mm sampled clearance. The study ends at the first release. It does not establish return performance, structural feasibility or tolerance to sensor noise.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_gain` for the [paired first holds](embodiment-behavior-clone-detour-two-gain-v1.json).
+
+### Return with the online mass estimate
+
+We carried each first-hold release position, velocity and integral into the original return trajectory. The controller retained its estimate from the first two outbound commands. All four simulated returns completed 25 commands in 0.521 s without torque clipping or joint travel violations.
+
+| Wall | Load | Arrival error | Arrival speed | Torque headroom | Minimum sampled clearance |
+|---|---:|---:|---:|---:|---:|
+| 2 mm | 225 g | 0.364 mm | 2.348 mm/s | 6.593 N·m | 66.655 mm |
+| 2 mm | 275 g | 0.361 mm | 2.398 mm/s | 6.364 N·m | 66.627 mm |
+| 3 mm | 225 g | 0.406 mm | 2.276 mm/s | 6.407 N·m | 66.610 mm |
+| 3 mm | 275 g | 0.431 mm | 2.360 mm/s | 6.176 N·m | 66.637 mm |
+
+The position errors fell below 0.5 mm. All four speeds exceeded the 1 mm/s dwell criterion at arrival. Destination hold and structural loads remain unassessed. Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_return` for the [return trajectories](embodiment-behavior-clone-detour-two-return-v1.json).

@@ -993,3 +993,5 @@ For future [selective reinspection](pai-2-compression.md#selective-roller-reinsp
 For a future approved APP scene, verify all four [bench reference rays](pai-2-compression.md#vertical-reference-for-sparse-reinspection) before correcting crown heights. Record missing or obstructed references independently.
 
 For a future APP comparison fit the [deck plane](pai-2-compression.md#planar-deck-calibration) to three verified bench corners and withhold the fourth for validation. Record all four ray locations and residuals.
+
+Before using the [interior reference check](pai-2-compression.md#reference-faults-in-planar-calibration), verify that the independent ray reaches the bench between rollers. Treat an obstructed or missing hit as an unavailable check.

@@ -26,7 +26,7 @@ def calibrate(heights):
     return {"median":median,"plane":plane}
 
 
-def study():
+def inputs():
     raw = (prior.ROOT/"workcell-pin-vertical-v1.json").read_bytes()
     if sha256(raw).hexdigest()!=PARENT:
         raise ValueError("Changed deck reference")
@@ -42,6 +42,11 @@ def study():
         x,z = np.meshgrid(np.arange(48)-23.5,15.5-np.arange(32))
         pixels = design(centers[:,None,None,:]+np.stack([x,z],axis=-1)*float(data["pitch_m"]))
     refs = np.array([parent["source_mm"],parent["source_mm"],parent["export_mm"]])
+    return refs,images,pixels,truth,controls["threshold_mm"]
+
+
+def study():
+    refs,images,pixels,truth,threshold = inputs()
     cases = []
     for sx,sz in product((-20.,0.,20.),repeat=2):
         bias = np.array([sx,sz,5.])
@@ -50,7 +55,7 @@ def study():
         for mode,fit in calibrate(measured).items():
             corrected = images+np.einsum("ijkd,ad->aijk",pixels,bias-fit)/1000
             check = measured[:,3]-740-fit@design(vertical.XZ)[3]
-            row[mode] = dict(check_mm=check.tolist(),**vertical.prepare(corrected,truth,controls["threshold_mm"])(np.zeros(3)))
+            row[mode] = dict(check_mm=check.tolist(),**vertical.prepare(corrected,truth,threshold)(np.zeros(3)))
         cases.append(row)
     return dict(schema="daedalus.pin_tilt.v1",parent_sha256=PARENT,cases=cases,
                 scope="Add 5 mm plus affine height error in absolute world X and Z at every ray. "
