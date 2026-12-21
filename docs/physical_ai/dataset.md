@@ -1330,3 +1330,5 @@ The [hold archive](embodiment-behavior-clone-mass-calibration-v1.json) identifie
 The [three-hold record](embodiment-behavior-clone-payload-calibration-v1.json) separates synthetic truth from fitted parameters. Pose hashes identify three calibration and eleven validation states within the development split.
 
 The [paired sensor record](embodiment-behavior-clone-elbow-calibration-v1.json) retains signed calibration perturbations, sensor-specific offsets and torque bounds for all six joints. Each bound applies to one output at a time.
+
+The [calibration replay](embodiment-behavior-clone-calibration-replay-v1.json) keeps the clean reference and both signed perturbations linked to one plant, checkpoint and trajectory. Both failures remain in the development set.

@@ -785,3 +785,5 @@ The [mid-height ring study](pai-2-compression.md#target-selection-from-mid-heigh
 For a later APP comparison, retain the middle outer circle as the primary target and record individual changes under the [three-height median](pai-2-compression.md#ring-centres-across-three-heights). The WEB baseline shows why aggregate counts alone can conceal a displaced failure.
 
 Keep the [20 µm visual agreement rule](pai-2-compression.md#can-visual-agreement-screen-for-contact) as a negative control. For future APP exports, retain the independently registered source collision layer even when both circle fits agree.
+
+For future comparisons, preserve tray identities and coordinate frames. The [registration control](pai-2-compression.md#registration-at-the-cell-or-tray-centroid) assumes independent tray datums. Missing transforms would prevent direct reuse of the control without an external mapping.

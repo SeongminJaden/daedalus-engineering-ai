@@ -360,3 +360,19 @@ Each calibration reading could vary independently by up to 1 mN·m. We propagate
 The extra channel reduced the worst torque error by only 0.44% in these poses. The result is specific to the selected geometry and independent unknown offsets. It does not establish the value of an elbow sensor with other poses or known offsets.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_elbow_calibration` to reproduce the [fitted models and worst-case readings](embodiment-behavior-clone-elbow-calibration-v1.json).
+
+### Calibration error in closed loop
+
+Does a small torque reading error change task success? We returned to the unloaded 3 mm forearm and fixed the learned joint reference, plant, initial pose and 48 Hz feedback law. The two static shoulder readings received opposite errors of 1 mN·m. The assumed uniform tube geometry maps each estimated mass to a controller wall thickness, changing the controller's gravity and inertia estimates together. The physical dimensions in the simulated plant stay fixed.
+
+| Reading errors (mN·m) | Estimated mass (g) | Equivalent wall (mm) | Endpoint error (mm) | Tracking RMS (mm) | Torque margin (N·m) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0, 0 | 268.638 | 3.000 | 0.123 | 0.140 | 7.478 |
+| +1, −1 | 276.683 | 3.095 | 1.646 | 1.404 | 7.470 |
+| −1, +1 | 260.594 | 2.905 | 1.849 | 1.567 | 7.485 |
+
+Both perturbed runs exceeded the 1 mm endpoint and tracking limits without clipping any torque request at 10 N·m. The table uses 384 Hz midpoint integration. At 192 Hz all decisions were unchanged and endpoint errors differed by less than 0.4 µm. The clean reference comes from the matched wall replay.
+
+These two error patterns maximize the absolute mass error under the assumed reading bounds. They do not bound every possible trajectory error. This experiment covers one synthetic development task with a frozen behavior clone.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_calibration_replay` to reproduce the [signed inputs and traces](embodiment-behavior-clone-calibration-replay-v1.json).

@@ -14391,3 +14391,16 @@ For a 19.960 mm pin in a nominal 20 mm bore, the radial allowance is 20 µm. We 
 At bushing-3-5 the centres differed by only 7.87 µm, yet the simulated pin interfered by 4.54 µm. A shared translation cancels from the separation. Agreement alone cannot establish clearance. The rule also rejected ten feasible targets.
 
 Run `python -m scripts.workcell_ring_screen` to reproduce the [72 archived decisions](workcell-ring-screen-400.json).
+
+### Registration at the cell or tray centroid
+
+The visual agreement rule missed two contacts. We therefore considered a separate positioning system that registers source targets to the fixture. We assumed a translation error anywhere in a 5 µm disk and a yaw error within ±0.1 mrad, referenced either to the whole cell centroid or to each tray centroid. These are hypothetical error limits. No external sensor was measured.
+
+| Registration origin | Sites clear for all allowed errors | Smallest radial gap |
+| --- | ---: | ---: |
+| Cell centroid | 6/36 | −36.04 µm |
+| Individual tray centroid | 36/36 | +2.08 µm |
+
+For each bore facet, we maximized the projection of the rotated target displacement onto its normal and added the translation radius. Each site has its own worst case. A negative bound means that contact is possible at that site. The 30 vulnerable sites need not fail together. Moving the datum closer to the target shortens the lever arm for yaw. Separate tray registration would require each tray to meet the assumed error limits.
+
+Run `python -m scripts.workcell_datum_budget` to reproduce the [72 limiting transforms](workcell-datum-budget-400.json). A triangle sweep checked each transform against the source collision layer with the same 19.960 mm pin. This control uses the original workcell geometry independently of the compressed visuals.

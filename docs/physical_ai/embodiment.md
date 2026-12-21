@@ -3446,3 +3446,5 @@ The [two-hold experiment](pai-4-demonstrations.md#separating-mass-and-sensor-bia
 The [unknown payload study](pai-4-demonstrations.md#unknown-mass-at-the-tool-centre-point) quantifies the effect of torque uncertainty on identifying a forearm redesign while carrying a tool load.
 
 The [paired sensor comparison](pai-4-demonstrations.md#does-the-elbow-improve-loaded-calibration) holds the calibration poses fixed and propagates mass uncertainty to physical actuator demand.
+
+The [closed-loop calibration experiment](pai-4-demonstrations.md#calibration-error-in-closed-loop) tests whether a controller identified from two noisy holds still tracks the same learned motion on the unloaded arm.
