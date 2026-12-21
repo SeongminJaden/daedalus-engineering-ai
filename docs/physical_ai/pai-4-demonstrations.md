@@ -710,6 +710,20 @@ We replayed both estimates from the bounded torque observations at full precisio
 | 250 g reference | 1.502 mm | 0.072 mm | 0.319 mm/s |
 | 250.199141 g | 1.517 mm | 0.203 mm | 0.320 mm/s |
 
-All three qualified after 40 hold ticks (0.833 s). Both estimated cases passed sampled clearance checks with zero torque clipping. The release state preserves nonzero joint velocities. These trials address two specific estimates on one development case. Intermediate masses and subsequent task performance remain open.
+All three qualified after 40 hold ticks (0.833 s). Both estimated cases passed sampled clearance checks with zero torque clipping. The release state preserves nonzero joint velocities. These trials address two specific estimates on one development case. Intermediate mass estimates remain untested.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_calibrated_access` for the [release states and independent dwell checks](embodiment-behavior-clone-calibrated-access-v1.json).
+
+### Loaded tracking after calibration
+
+Each trial continued from its own joint positions and velocities at release. The simulated plant carried 250 g. The controller retained the estimate used during approach. The frozen policy, target poses, 192 Hz plant and 48 Hz controller remained fixed across the 72 updates.
+
+| Controller estimate | Four position errors (mm) | Tracking RMS (mm) | Peak orientation error (mrad) |
+| --- | --- | ---: | ---: |
+| 249.800859 g | 0.136, 0.144, 0.171, 0.175 | 0.216 | 1.268 |
+| 250 g | 0.072, 0.107, 0.126, 0.127 | 0.142 | 0.225 |
+| 250.199141 g | 0.203, 0.227, 0.227, 0.225 | 0.208 | 1.161 |
+
+Both estimates passed all four 1 mm position limits, retained at least 6.360 N·m of torque headroom and passed sampled clearance checks. The lower estimate produced smaller errors at all four targets yet larger RMS error along the commanded path. Orientation relative to the original reference remains a diagnostic. These two simulated cases do not establish an error bound over the full calibration interval.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_calibrated_task` for the [paired traces and differences from exact compensation](embodiment-behavior-clone-calibrated-task-v1.json).

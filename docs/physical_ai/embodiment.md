@@ -3492,3 +3492,5 @@ The [250 g task replay](pai-4-demonstrations.md#loaded-task-after-compensated-en
 The [two-pose calibration](pai-4-demonstrations.md#estimating-payload-before-approach) supplies trial estimates from static observations. The assumed sensor bound limits mass estimation error to 0.199141 g in this model. Tracking and release outcomes remain independent evaluation targets.
 
 [Calibrated access](pai-4-demonstrations.md#approach-with-calibrated-payload-estimates) achieved release in 0.833 s at both estimates derived from bounded synthetic readings. The higher estimate left a 0.203 mm release error, compared with 0.072 mm under exact compensation.
+
+[Loaded tracking after calibration](pai-4-demonstrations.md#loaded-tracking-after-calibration) met the four position limits at both estimated masses. The endpoint ranking reversed when comparing whole-path RMS, so a design comparison should retain both measures.

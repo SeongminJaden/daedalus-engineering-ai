@@ -297,3 +297,5 @@ Job 400 · [Frozen packet transfer](pai-2-compression.md#transferring-the-correc
 Job 400 · [Withheld observation](pai-2-compression.md#the-withheld-observation-at-75-degrees) compares two competing marker fits and the baseline. All three would admit interference under slip if used without reference screening.
 
 Job 615 · [Rotation during exposure](pai-2-compression.md#encoder-rotation-during-exposure) distinguishes signed count loss with every pulse still present from pulses lost at higher speed. This extends the existing optical width report with local simulation.
+
+Job 615 · [Speed thresholds](pai-2-compression.md#encoder-speed-thresholds) locate the first simulated count loss at 3157 rpm and first pulse extinction at 5935 rpm for a 120 µm beam and 10 µs integration window.

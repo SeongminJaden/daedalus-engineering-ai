@@ -1,0 +1,209 @@
+{
+  "schema": "daedalus.encoder_speed_limits.v1",
+  "parent_sha256": "d73d8d93d4da8d5d70100339eca078a926a955b58ce212c98af7ed68299f2ab0",
+  "results": {
+    "source": {
+      "events": [],
+      "checks": [
+        {
+          "rpm": 0,
+          "continuous_count": 2048,
+          "missing": []
+        },
+        {
+          "rpm": 3000,
+          "continuous_count": 2048,
+          "missing": []
+        },
+        {
+          "rpm": 4800,
+          "continuous_count": 2048,
+          "missing": []
+        },
+        {
+          "rpm": 5400,
+          "continuous_count": 2048,
+          "missing": []
+        },
+        {
+          "rpm": 6000,
+          "continuous_count": 2048,
+          "missing": []
+        },
+        {
+          "rpm": 6600,
+          "continuous_count": 2048,
+          "missing": []
+        }
+      ]
+    },
+    "job_615": {
+      "events": [
+        {
+          "period": 96,
+          "width_um": 89.10344801691582,
+          "short_rpm": 3339,
+          "missing_rpm": 5997
+        },
+        {
+          "period": 154,
+          "width_um": 89.72560359100885,
+          "short_rpm": 3490,
+          "missing_rpm": 6049
+        },
+        {
+          "period": 225,
+          "width_um": 88.37391325107436,
+          "short_rpm": 3157,
+          "missing_rpm": 5935
+        },
+        {
+          "period": 352,
+          "width_um": 89.10181570446457,
+          "short_rpm": 3339,
+          "missing_rpm": 5997
+        },
+        {
+          "period": 410,
+          "width_um": 89.72616109267341,
+          "short_rpm": 3490,
+          "missing_rpm": 6049
+        },
+        {
+          "period": 481,
+          "width_um": 88.37437717850862,
+          "short_rpm": 3157,
+          "missing_rpm": 5935
+        }
+      ],
+      "checks": [
+        {
+          "rpm": 0,
+          "continuous_count": 2048,
+          "missing": []
+        },
+        {
+          "rpm": 3000,
+          "continuous_count": 2048,
+          "missing": []
+        },
+        {
+          "rpm": 3156,
+          "continuous_count": 2048,
+          "missing": []
+        },
+        {
+          "rpm": 3157,
+          "continuous_count": 2040,
+          "missing": []
+        },
+        {
+          "rpm": 3338,
+          "continuous_count": 2040,
+          "missing": []
+        },
+        {
+          "rpm": 3339,
+          "continuous_count": 2032,
+          "missing": []
+        },
+        {
+          "rpm": 3489,
+          "continuous_count": 2032,
+          "missing": []
+        },
+        {
+          "rpm": 3490,
+          "continuous_count": 2024,
+          "missing": []
+        },
+        {
+          "rpm": 4800,
+          "continuous_count": 2024,
+          "missing": []
+        },
+        {
+          "rpm": 5400,
+          "continuous_count": 2024,
+          "missing": []
+        },
+        {
+          "rpm": 5934,
+          "continuous_count": 2024,
+          "missing": []
+        },
+        {
+          "rpm": 5935,
+          "continuous_count": 2024,
+          "missing": [
+            225,
+            481
+          ]
+        },
+        {
+          "rpm": 5996,
+          "continuous_count": 2024,
+          "missing": [
+            225,
+            481
+          ]
+        },
+        {
+          "rpm": 5997,
+          "continuous_count": 2024,
+          "missing": [
+            96,
+            225,
+            352,
+            481
+          ]
+        },
+        {
+          "rpm": 6000,
+          "continuous_count": 2024,
+          "missing": [
+            96,
+            225,
+            352,
+            481
+          ]
+        },
+        {
+          "rpm": 6048,
+          "continuous_count": 2024,
+          "missing": [
+            96,
+            225,
+            352,
+            481
+          ]
+        },
+        {
+          "rpm": 6049,
+          "continuous_count": 2024,
+          "missing": [
+            96,
+            154,
+            225,
+            352,
+            410,
+            481
+          ]
+        },
+        {
+          "rpm": 6600,
+          "continuous_count": 2024,
+          "missing": [
+            96,
+            154,
+            225,
+            352,
+            410,
+            481
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "First strictly sub-threshold integer rpm through 6600. Uniform 120 \u00b5m beam, 10 \u00b5s moving average. Short means width below one quarter pitch, including extinction."
+}

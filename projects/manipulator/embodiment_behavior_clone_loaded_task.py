@@ -25,14 +25,11 @@ def release(source):
     return tuple(np.array(case["release_state"][k]) for k in ("q_rad", "v_rad_s"))
 
 
-def study():
-    source = fb.dynamics.load(SOURCE, SOURCE_SHA)
-    state = release(source)
+def run_task(state, controller_mass_kg, plant_key):
     pose = fb.dynamics.load(prior.SOURCE, prior.SOURCE_SHA)
     targets = fb.dynamics.load(prior.replay.SOURCE, pose["position_archive_sha256"])
-    baseline = fb.dynamics.load(loaded.matched.SOURCE, loaded.matched.SOURCE_SHA)["rates_hz"]["192"]["settled_task"]
     _, _, pair, _, _, arm, key = model.source.matched.inputs()
-    if not pose["passes"] or key != pose["plant_sha256"] or key != source["plant_sha256"]:
+    if not pose["passes"] or key != pose["plant_sha256"] or key != plant_key:
         raise ValueError("Changed plant or unqualified task")
     original = np.array([k["q_rad"] for k in pair["policies"]["learned"]["knots"]])
     full = np.array([k["q_rad"] for k in pose["pose_knots"]])
@@ -41,7 +38,7 @@ def study():
     solve = partial(loaded.payload.acceleration, delta=delta, payload_kg=.25)
     refs = [fb.reference(full, tick) for tick in range(73)]
     end, task = loaded.simulate(arm, state, refs, delta, solve, original[0], steps=4,
-                                controller_payload_kg=.25, record_poses=True)
+                                controller_payload_kg=controller_mass_kg, record_poses=True)
     poses = task["control_tick_q_rad"]
     task.update(prior.replay.score(arm, poses, original, full, goals))
     for i, knot in enumerate(task["knot_errors"]):
@@ -55,11 +52,19 @@ def study():
                           tracking=complete and task["tracking_rms_m"]<=fb.GOAL_TOL_M,
                           endpoint=complete and task["fixed_goal_error_m"]<=fb.GOAL_TOL_M,
                           clearance=task["clearance"]["observed_sampled_pass"])
+    return dict(q_rad=end[0].tolist(), v_rad_s=end[1].tolist()), task
+
+
+def study():
+    source = fb.dynamics.load(SOURCE, SOURCE_SHA)
+    key = source["plant_sha256"]
+    last_state, task = run_task(release(source), .25, key)
+    baseline = fb.dynamics.load(loaded.matched.SOURCE, loaded.matched.SOURCE_SHA)["rates_hz"]["192"]["settled_task"]
     return fb.bc.seal(dict(schema="daedalus.bc_loaded_task.v1", source_sha256=SOURCE_SHA,
         unloaded_sha256=loaded.matched.SOURCE_SHA, pose_sha256=prior.SOURCE_SHA, plant_sha256=key,
         plant_hz=192, controller_hz=48, payload_kg=.25,
         initial_state=source["rows"]["matched_192"]["loaded"]["release_state"],
-        last_state=dict(q_rad=end[0].tolist(), v_rad_s=end[1].tolist()), task=task, unloaded=baseline,
+        last_state=last_state, task=task, unloaded=baseline,
         loaded_minus_unloaded=prior.difference(task, baseline),
         scope="Synthetic 72-update rigid task following each condition's own confirmed hold. Point mass at TCP "
               "in both controller and plant. Four 1 mm position gates. Orientation is diagnostic. "

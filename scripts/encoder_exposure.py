@@ -17,7 +17,7 @@ def transmission_cdf(x, beam, travel):
     """CDF of the sum of two centred uniform offsets, in micrometres."""
     span = (beam+travel)/2
     y = np.clip(span-abs(x),0,span)
-    narrow = min(beam,travel)
+    narrow = np.minimum(beam,travel)
     tail = (y**2-np.maximum(y-narrow,0)**2)/(2*beam*travel)
     return np.where(x<0,tail,1-tail)
 

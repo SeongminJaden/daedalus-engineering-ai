@@ -14761,3 +14761,17 @@ We convolved a uniform 120 µm tangential beam with the distance swept at a 27.5
 At 3000 rpm only 22 of 64 clock offsets recovered the continuous count. At 4800 rpm the deficit was present before sampling. A point beam with the same averaging time retained 2048 continuous counts through 6000 rpm. These are idealized simulations of archived geometry. Detector noise, hysteresis and hardware bandwidth remain unmeasured.
 
 Run `python -m scripts.encoder_exposure returned.glb` with the archived Job 615 file for the [pulse and clock distributions](encoder-web-615-exposure.json).
+
+### Encoder speed thresholds
+
+We scanned integer speeds from 1 through 6600 rpm at 120 µm beam width and 10 µs averaging time. To test whether a pulse spans a quarter pitch, evaluate the symmetric optical response one eighth of a pitch from the aperture centre. To test whether a pulse exists, evaluate the centre. A response below half power fails the corresponding test. We reconstructed the continuous quadrature sequence immediately before and at each crossing.
+
+| Export periods (zero-based) | First speed below quarter pitch | First speed without a pulse |
+| --- | ---: | ---: |
+| 225, 481 | 3157 rpm | 5935 rpm |
+| 96, 352 | 3339 rpm | 5997 rpm |
+| 154, 410 | 3490 rpm | 6049 rpm |
+
+The export dropped from 2048 to 2040 signed counts at 3157 rpm, then to 2032 and 2024. All 512 optical pulses remained present through 5934 rpm. No source slot crossed either threshold on the grid. These speeds describe an ideal continuous detector on the archived geometry. Clock sampling can change counts at lower speeds.
+
+Run `python -m scripts.encoder_speed_limits returned.glb` for the [per-slot transitions and angular checks](encoder-web-615-speed.json).

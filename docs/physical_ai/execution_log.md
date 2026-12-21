@@ -17484,3 +17484,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Calibrated estimates](pai-4-demonstrations.md#approach-with-calibrated-payload-estimates) both qualified after 40 ticks. Next continue each release through the same 72-update loaded task with its own controller mass. Compare four pose errors and actuator and clearance constraints against exact compensation.
 
 [Job 615 exposure](pai-2-compression.md#encoder-rotation-during-exposure) found six sub-quarter-pitch pulses at 4800 rpm. Next locate the onset of edge-order reversal and pulse extinction separately at fixed 120 µm beam and 10 µs averaging time. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Calibrated task and encoder transitions
+
+[Calibrated task](pai-4-demonstrations.md#loaded-tracking-after-calibration) met all four position limits for both estimated masses. Next compare the 2 mm and 3 mm wall designs at these task poses. Quantify how carrying the wrong forearm mass into the two-hold calibration changes the payload estimate and whether the two sensor channels expose the mismatch. Compare geometry-specific tare against a shared tare.
+
+[Encoder speed thresholds](pai-2-compression.md#encoder-speed-thresholds) separate first short pulse and first extinction. Next determine whether a shorter averaging interval restores edge order at 6000 rpm and how much clock sampling margin remains at 128 samples per pitch. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

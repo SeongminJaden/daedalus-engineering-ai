@@ -833,3 +833,5 @@ Freeze a single packet per asset pair across views. Record initial marker reject
 Preserve ambiguous observations separately from accepted commands. The [75° example](workcell-withheld-pose-400.json) records the cost of withholding and the consequences of accepting each competing fit on the native geometry.
 
 For an encoder comparison, log missing pulses, short surviving pulses and signed counts separately. Reuse the [Job 615 exposure controls](encoder-web-615-exposure.json) at equal track radius, beam and averaging time. A pulse count alone can miss a quadrature error.
+
+For a desktop encoder comparison, freeze the optical settings and test 3156/3157 and 5934/5935 rpm on each mesh before scanning for new crossings. Record angular transition order and missing slots separately. The [WEB thresholds](encoder-web-615-speed.json) are simulated controls.
