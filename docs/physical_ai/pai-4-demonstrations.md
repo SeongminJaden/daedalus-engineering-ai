@@ -939,3 +939,16 @@ Each completed run passed all four 1 mm waypoint checks without clipping. The st
 The stopped route assumes the correct arm model from the start. Its time advantage over reactive correction disappears if acquisition adds 0.625 s. Two hypothetical 50 ms readings would bring the cycle to 5.850 s. These costs are additive estimates without a simulated state change. The experiment leaves identification during motion unverified.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_stopped_task` for the [task trace and timing comparison](embodiment-behavior-clone-stopped-task-v1.json).
+
+### One controller for two unknown wall thicknesses
+
+We fixed the controller model at a 2.5 mm wall and varied only the simulated plant. Both runs used the same 250 g payload estimate, gains and 82-update approach to the intermediate measurement pose. The controller received no installed wall label.
+
+| Installed wall | Arrival error | Error after 1.5 s | Final speed | Final orientation error |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 9.669 mm | 9.789 mm | 0.0040 mm/s | 75.95 mrad |
+| 3 mm | 10.345 mm | 9.414 mm | 0.0057 mm/s | 54.59 mrad |
+
+Both arms slowed below the speed limit. Neither reached the 0.5 mm position tolerance during the hold. Torque stayed within limits and sampled clearance checks passed. The position gate blocked both runs before sensing or model selection. The earlier matched route therefore remains a timing control for an arm whose geometry is already known.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_midwall` for the [paired failures and simulated terminal poses](embodiment-behavior-clone-midwall-v1.json).

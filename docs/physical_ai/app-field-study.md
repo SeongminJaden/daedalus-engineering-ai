@@ -865,3 +865,5 @@ For the full fixture, compare the four-direction and orthogonal results at each 
 Compare two-direction screens with the [six-pair reference](workcell-web-400-jaw-pairs.json). Report omitted failures separately from coverage. The source control passed all pair checks.
 
 Use [the four omission examples](workcell-web-400-jaw-minimum.json) for a small directional regression screen on future exports. Preserve the complete fixture as the reference for coverage.
+
+Evaluate bushing-2-0 and bushing-2-2 first within a future full workcell export. The [two-site reference](workcell-web-400-jaw-witnesses.json) covers four omissions on WEB 400. Verify the selection again before using it to summarize any desktop results.

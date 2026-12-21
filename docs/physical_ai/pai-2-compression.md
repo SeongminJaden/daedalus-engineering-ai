@@ -14998,3 +14998,16 @@ We enumerated all 15 nonempty subsets of the four jaw directions. A site passes 
 Every reduced set admitted at least one placement that failed the full test. All source checks passed. Even the closest three-direction approximation missed bushing-2-2 at every origin. These examples establish the need for all four directions on this fixture under the stated limits. Other fixtures may require different directions.
 
 Run `python -m scripts.workcell_jaw_minimum` for the [complete subset counts and example commands](workcell-web-400-jaw-minimum.json).
+
+### Two sites expose all four omissions
+
+The same two sites suffice at each of the 25 tested grid origins. We enumerated every reachable jaw and pin pair for the sites implicated by the three-direction tests. A trial fixes one site and one grid origin. Each omission may use a different command. We minimized the number of trials whose combined examples cover all four omissions.
+
+| Site at zero origin | Best four-direction peak | Directions whose individual removal admits a command |
+| --- | ---: | --- |
+| bushing-2-0 | 110.094 µm | 0°, 135° |
+| bushing-2-2 | 100.943 µm | 45°, 90° |
+
+No single trial among 155 candidates covered all four omissions. Both sites exceed the 100 µm limit with all directions required. Removing any one direction makes at least one site pass. We checked the selected pin commands against the source triangles at the limiting error displacement. The two sites form a compact regression test for this failure mechanism. Full coverage estimates still require all 36 sites.
+
+Run `python -m scripts.workcell_jaw_witnesses` for [commands, errors and minimum sets by origin](workcell-web-400-jaw-witnesses.json).

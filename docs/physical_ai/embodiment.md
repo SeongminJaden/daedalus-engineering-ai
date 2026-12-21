@@ -3522,3 +3522,5 @@ The [250 ms hold replay](pai-4-demonstrations.md#torque-residuals-across-the-dwe
 The [two-leg simulation](pai-4-demonstrations.md#completing-the-approach-after-a-calibration-stop) added 1.417 s to matched access before acquisition. The stale controller remained blocked at the intermediate pose.
 
 The [full cycle comparison](pai-4-demonstrations.md#full-cycle-with-a-calibration-stop) establishes a 0.625 s acquisition budget relative to reactive correction when the correct controller is already installed. Selection from an unknown initial model remains open.
+
+The [fixed 2.5 mm controller](pai-4-demonstrations.md#one-controller-for-two-unknown-wall-thicknesses) missed the intermediate pose on both arms. A controller that needs an accurate wall estimate to reach its measurement pose cannot identify the wall through that route alone.

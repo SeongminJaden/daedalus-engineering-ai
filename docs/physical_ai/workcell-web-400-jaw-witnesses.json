@@ -1,0 +1,361 @@
+{
+  "schema": "daedalus.jaw_witnesses.v1",
+  "parent_sha256": "b70ddd0952701b31f6794189d34a72beb54b606d9b63ed7bb60d2740de56653a",
+  "minimum": [
+    {
+      "name": "bushing-2-0",
+      "origin_um": [
+        0,
+        0
+      ],
+      "four_peak_um": 110.094,
+      "witnesses": [
+        {
+          "omitted_deg": 0,
+          "jaw_um": [
+            -55,
+            -50
+          ],
+          "pin_um": [
+            -5,
+            -5
+          ],
+          "peak_by_axis_um": [
+            120.094,
+            44.69521202458749,
+            30.55,
+            94.12453390593272
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "omitted_deg": 135,
+          "jaw_um": [
+            -80,
+            0
+          ],
+          "pin_um": [
+            -10,
+            0
+          ],
+          "peak_by_axis_um": [
+            95.094,
+            27.017542494923802,
+            29.449999999999996,
+            147.1575424949238
+          ],
+          "worst_travel_um": 80.0
+        }
+      ],
+      "omissions_deg": [
+        0,
+        135
+      ]
+    },
+    {
+      "name": "bushing-2-2",
+      "origin_um": [
+        0,
+        0
+      ],
+      "four_peak_um": 100.9434575050762,
+      "witnesses": [
+        {
+          "omitted_deg": 45,
+          "jaw_um": [
+            75,
+            -5
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "peak_by_axis_um": [
+            13.468999999999994,
+            108.01452531694167,
+            95.265,
+            16.8935424949238
+          ],
+          "worst_travel_um": 75.19202405202648
+        },
+        {
+          "omitted_deg": 90,
+          "jaw_um": [
+            75,
+            10
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "peak_by_axis_um": [
+            13.468999999999994,
+            97.40792359914346,
+            110.265,
+            6.2869407771255865
+          ],
+          "worst_travel_um": 75.76473218982953
+        }
+      ],
+      "omissions_deg": [
+        45,
+        90
+      ]
+    }
+  ],
+  "common_origin_trials": [
+    {
+      "origin_um": [
+        0,
+        0
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        0,
+        1
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        0,
+        2
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        0,
+        3
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        0,
+        4
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        1,
+        0
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        1,
+        1
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        1,
+        2
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        1,
+        3
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        1,
+        4
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        2,
+        0
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        2,
+        1
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        2,
+        2
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        2,
+        3
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        2,
+        4
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        3,
+        0
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        3,
+        1
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        3,
+        2
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        3,
+        3
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        3,
+        4
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        4,
+        0
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        4,
+        1
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        4,
+        2
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        4,
+        3
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    },
+    {
+      "origin_um": [
+        4,
+        4
+      ],
+      "names": [
+        "bushing-2-0",
+        "bushing-2-2"
+      ]
+    }
+  ],
+  "full_coverage_origins": 25,
+  "candidate_count": 155,
+  "scope": "One trial fixes a site and grid origin. Each omitted direction permits its own command. Direct enumeration uses the original 5 \u00b5m grid and error, 80 \u00b5m travel and source pin. Minimum over the 25 archived origins only."
+}

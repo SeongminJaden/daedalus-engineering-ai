@@ -329,3 +329,5 @@ The [full orthogonal screen](pai-2-compression.md#orthogonal-closures-across-the
 [All six direction pairs](pai-2-compression.md#comparing-all-two-direction-screens) missed between 75 and 130 four-direction failures across the same 900 WEB 400 placements. Preserve the complete directional check when evaluating fixes.
 
 [Minimum direction set](pai-2-compression.md#minimum-direction-set-on-the-fixture) shows that omitting any one direction admits at least 25 additional WEB 400 cases. Three zero-origin sites supply examples for all four omissions.
+
+[Two-site regression](pai-2-compression.md#two-sites-expose-all-four-omissions) reduces the WEB 400 directional follow-up to bushing-2-0 and bushing-2-2. Keep the full workcell context when extracting contacts.
