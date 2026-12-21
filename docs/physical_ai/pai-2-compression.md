@@ -15801,3 +15801,18 @@ The first rule flagged any estimate that moved by at least 10 µm, the smallest 
 Group deletion alone cannot reveal a common translation bias. The geometry rule produced no alerts across 432 perturbations. The spread rule missed bushing 3-8 with +X hidden and raised 78 false alarms. Neither rule supports accepting a registration. The 108 site-view pairs share one scene and are statistically dependent.
 
 Run `python -m scripts.workcell_bore_stability workcell_glb.low.glb` on the archived WEB 400 export for [group differences and warnings](workcell-bore-stability-v1.json).
+
+### Independent marker registration
+
+We estimated the shared 25 µm X translation from the projected center of the rectangular tag17 mesh on WEB export 400. No bushing observations entered the fit. We assumed a fully visible, perfectly segmented marker with known identity. For each grid we took the midpoint of the first and last included pixel centers on each axis, then subtracted the source marker center. The 512-ray ring evaluated each corrected bushing over continuous angular phase.
+
+| Marker sampling | Grid origins with errors | Affected site-origin pairs | Largest residual translation |
+|---|---:|---:|---:|
+| Exact footprint | 0/1 | 0/36 | 6.64 µm |
+| 10 µm pitch | 0/9 | 0/324 | 10.14 µm |
+| 25 µm pitch | 0/9 | 0/324 | 9.32 µm |
+| 50 µm pitch | 3/9 | 9/324 | 30.05 µm |
+
+At 50 µm pitch, six site-origin pairs read early and three read late by more than 50 µm for some ring phases. Bushing 3-8 exhibited both signs at different grid origins. The three sampled offsets per axis are 1/6, 1/2 and 5/6 of a pixel relative to the source center. This sparse grid cannot establish an acceptable pitch for arbitrary alignment. Marker decoding, inter-object occlusion and perspective are outside the model.
+
+Run `python -m scripts.workcell_bore_fiducial workcell_glb.low.glb` for the [marker estimates and depth witnesses](workcell-bore-fiducial-v1.json).

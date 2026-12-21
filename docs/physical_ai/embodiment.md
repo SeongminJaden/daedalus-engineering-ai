@@ -3636,3 +3636,5 @@ The [revised structural screen](pai-4-demonstrations.md#revised-detour-structura
 The [payload comparison](pai-4-demonstrations.md#payload-mismatch-at-detour-entry) limits the earlier structural selection to the nominal load. Both walls failed the first hold under both 10% load perturbations.
 
 [Known mass compensation](pai-4-demonstrations.md#known-payload-compensation) restored all four missed first holds. A mass estimator must still demonstrate the required accuracy and timing on the same plant states.
+
+[One gram compensation errors](pai-4-demonstrations.md#one-gram-compensation-errors) exposed distinct position and speed failures under the same hold policy. Evaluate payload estimation against both criteria while keeping the physical load hidden from the estimator.

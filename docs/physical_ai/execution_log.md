@@ -17922,3 +17922,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Known mass](pai-4-demonstrations.md#known-payload-compensation) restored four first holds with one command of margin in the slowest trial. Next perturb the supplied mass by ±1 g around each actual mass to measure sensitivity before designing an estimator.
 
 [Landmark stability](pai-2-compression.md#stability-of-neighboring-landmark-estimates) missed systematic error. Next evaluate independent registration using non-bushing reference geometry. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Compensation error and independent marker
+
+[Signed mass errors](pai-4-demonstrations.md#one-gram-compensation-errors) produced five first-hold timeouts in eight trials. Next implement a model-based payload estimate using only applied commands and measured joint states from the outbound leg. Compare estimates with held-out mass labels before closing the loop.
+
+[Marker registration](pai-2-compression.md#independent-marker-registration) showed early and late readings at 50 µm pixel pitch. Next bound grid-origin dependence analytically using marker edge crossings before inferring any pitch limit. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB price and APP eligibility and billing remain pending.

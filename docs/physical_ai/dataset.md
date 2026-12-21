@@ -1524,3 +1524,5 @@ The [destination gain pairs](embodiment-behavior-clone-detour-proportional-v1.js
 The [payload trials](embodiment-behavior-clone-detour-payload-v1.json) distinguish the mass used for feedback from the simulated load. Keep all three masses per starting state together. A timeout censors the return trajectory and leaves downstream structural labels unavailable.
 
 The [known-load records](embodiment-behavior-clone-detour-known-payload-v1.json) are privileged controls. Pair them with fixed-compensation failures by starting state, wall and plant mass. Exclude true mass from estimator observations.
+
+The [signed mass perturbations](embodiment-behavior-clone-detour-payload-error-v1.json) share the exact-mass starting states. Keep all signs and controls together. Preserve position and speed violations separately when labeling a timeout.

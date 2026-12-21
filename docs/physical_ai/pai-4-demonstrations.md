@@ -1706,3 +1706,18 @@ We supplied the simulated mass to the motion and hold controllers from the first
 The 3 mm arm carrying 275 g had only one command to spare. Its qualifying window reached 0.9993 mm/s against the 1 mm/s limit. The largest change in commanded torque at entry across these cases was 0.1152 N·m rounded upward. The mass was available before motion. Online estimation, pickup dynamics, the return leg and structural qualification at these loads remain open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_known_payload` to reproduce the [known-load controls](embodiment-behavior-clone-detour-known-payload-v1.json).
+
+### One gram compensation errors
+
+We changed only the mass supplied to both controllers by one gram in each direction. Each row retains the same plant, starting pose and velocity, integral state, prior command and 72-command first-hold deadline. Entries are the first qualifying command counts.
+
+| Wall | Plant load | Underestimate by 1 g | Exact | Overestimate by 1 g |
+|---|---:|---:|---:|---:|
+| 2 mm | 225 g | Timeout | 61 | 63 |
+| 2 mm | 275 g | Timeout | 62 | 64 |
+| 3 mm | 225 g | 71 | 70 | Timeout |
+| 3 mm | 275 g | Timeout | 71 | Timeout |
+
+All eight perturbed simulations completed the outbound motion and met the command residual criterion at tick 12. Only three met the combined hold criterion. In the last window of each 2 mm timeout, all 13 poses exceeded the position limit while speed remained within limits. For the three 3 mm timeouts the final window satisfied position but exceeded the speed limit at one to six samples.
+
+These discrete comparisons do not establish an error tolerance. The supplied mass remains a controlled input. No estimator or physical sensor was used. Run `python -m projects.manipulator.embodiment_behavior_clone_detour_payload_error` to reproduce the [paired perturbations](embodiment-behavior-clone-detour-payload-error-v1.json).

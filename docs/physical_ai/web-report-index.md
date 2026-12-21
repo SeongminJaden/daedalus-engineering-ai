@@ -443,3 +443,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Upper rim masks](pai-2-compression.md#partial-visibility-of-the-upper-rim) on job 400 isolate orientation-dependent registration error in offline analysis. No new service submission.
 
 [Job 400 group deletion](pai-2-compression.md#stability-of-neighboring-landmark-estimates) failed to reliably flag optical registration errors. This is an offline diagnostic limitation. No new service issue.
+
+[Independent marker registration](pai-2-compression.md#independent-marker-registration) on archived job 400 separates pixel sampling from bushing geometry. The depth errors depend on grid origin and provide no evidence of a new service failure.

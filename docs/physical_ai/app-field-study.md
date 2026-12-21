@@ -979,3 +979,5 @@ For an approved APP comparison, preserve named bushing correspondences and repor
 For a future authorized export, compare [opposite upper rim masks](pai-2-compression.md#partial-visibility-of-the-upper-rim) at equal visible counts. Record any unbracketed edge as unavailable before fitting. The WEB result supplies no APP measurement.
 
 Do not use agreement between landmark subsets as a registration acceptance test. The [WEB group deletion study](pai-2-compression.md#stability-of-neighboring-landmark-estimates) motivates an independent reference measurement for any future APP export.
+
+For future APP output verify marker identity and rectangular footprint before the [independent registration control](pai-2-compression.md#independent-marker-registration). Keep missing or occluded markers separate from successful localizations. No APP output has been scored here.
