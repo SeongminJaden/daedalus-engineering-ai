@@ -295,3 +295,5 @@ Job 400 · [Reference sidecar](pai-2-compression.md#carrying-source-references-w
 Job 400 · [Frozen packet transfer](pai-2-compression.md#transferring-the-correction-packet) compares two widths and displacements. The 1 µm packet matched source decisions throughout. The 7 µm packet lost 457 valid placements at 2048 px.
 
 Job 400 · [Withheld observation](pai-2-compression.md#the-withheld-observation-at-75-degrees) compares two competing marker fits and the baseline. All three would admit interference under slip if used without reference screening.
+
+Job 615 · [Rotation during exposure](pai-2-compression.md#encoder-rotation-during-exposure) distinguishes signed count loss with every pulse still present from pulses lost at higher speed. This extends the existing optical width report with local simulation.

@@ -3490,3 +3490,5 @@ The [250 g task replay](pai-4-demonstrations.md#loaded-task-after-compensated-en
 [Payload estimation errors](pai-4-demonstrations.md#sensitivity-to-payload-estimation) of ±25 g prevented release for a 250 g point load. Terminal tool speed alone would have admitted both failed cases. Position and speed must remain separate eligibility checks in this experiment.
 
 The [two-pose calibration](pai-4-demonstrations.md#estimating-payload-before-approach) supplies trial estimates from static observations. The assumed sensor bound limits mass estimation error to 0.199141 g in this model. Tracking and release outcomes remain independent evaluation targets.
+
+[Calibrated access](pai-4-demonstrations.md#approach-with-calibrated-payload-estimates) achieved release in 0.833 s at both estimates derived from bounded synthetic readings. The higher estimate left a 0.203 mm release error, compared with 0.072 mm under exact compensation.

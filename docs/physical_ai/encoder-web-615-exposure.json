@@ -1,0 +1,450 @@
+{
+  "schema": "daedalus.encoder_exposure.v1",
+  "beam_archive_sha256": "327c090d69daf36c7cb3af7715723a8df3a3f484895c57216630d81c7a5422d3",
+  "rows": [
+    {
+      "scene": "source",
+      "rpm": 0,
+      "beam_um": 0,
+      "travel_um": 0.0,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "source",
+      "rpm": 0,
+      "beam_um": 120,
+      "travel_um": 0.0,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "source",
+      "rpm": 3000,
+      "beam_um": 0,
+      "travel_um": 86.39379797371932,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "source",
+      "rpm": 3000,
+      "beam_um": 120,
+      "travel_um": 86.39379797371932,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "source",
+      "rpm": 4800,
+      "beam_um": 0,
+      "travel_um": 138.2300767579509,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "source",
+      "rpm": 4800,
+      "beam_um": 120,
+      "travel_um": 138.2300767579509,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "source",
+      "rpm": 5400,
+      "beam_um": 0,
+      "travel_um": 155.50883635269474,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "source",
+      "rpm": 5400,
+      "beam_um": 120,
+      "travel_um": 155.50883635269474,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "source",
+      "rpm": 6000,
+      "beam_um": 0,
+      "travel_um": 172.78759594743863,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "source",
+      "rpm": 6000,
+      "beam_um": 120,
+      "travel_um": 172.78759594743863,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "source",
+      "rpm": 6600,
+      "beam_um": 0,
+      "travel_um": 190.0663555421825,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "source",
+      "rpm": 6600,
+      "beam_um": 120,
+      "travel_um": 190.0663555421825,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2048": 64
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 0,
+      "beam_um": 0,
+      "travel_um": 0.0,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2036": 3,
+          "2040": 36,
+          "2044": 25
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 0,
+      "beam_um": 120,
+      "travel_um": 0.0,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2036": 3,
+          "2040": 36,
+          "2044": 25
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 3000,
+      "beam_um": 0,
+      "travel_um": 86.39379797371932,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2036": 3,
+          "2040": 36,
+          "2044": 25
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 3000,
+      "beam_um": 120,
+      "travel_um": 86.39379797371932,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2036": 34,
+          "2040": 25,
+          "2044": 5
+        },
+        "128": {
+          "2040": 16,
+          "2044": 26,
+          "2048": 22
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 4800,
+      "beam_um": 0,
+      "travel_um": 138.2300767579509,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2036": 3,
+          "2040": 36,
+          "2044": 25
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 4800,
+      "beam_um": 120,
+      "travel_um": 138.2300767579509,
+      "subquarter_pulses": 6,
+      "missing_periods": [],
+      "continuous_count": 2024,
+      "signed_counts": {
+        "32": {
+          "2024": 64
+        },
+        "128": {
+          "2024": 64
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 5400,
+      "beam_um": 0,
+      "travel_um": 155.50883635269474,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2036": 3,
+          "2040": 36,
+          "2044": 25
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 5400,
+      "beam_um": 120,
+      "travel_um": 155.50883635269474,
+      "subquarter_pulses": 6,
+      "missing_periods": [],
+      "continuous_count": 2024,
+      "signed_counts": {
+        "32": {
+          "2024": 64
+        },
+        "128": {
+          "2024": 64
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 6000,
+      "beam_um": 0,
+      "travel_um": 172.78759594743863,
+      "subquarter_pulses": 0,
+      "missing_periods": [],
+      "continuous_count": 2048,
+      "signed_counts": {
+        "32": {
+          "2036": 3,
+          "2040": 36,
+          "2044": 25
+        },
+        "128": {
+          "2048": 64
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 6000,
+      "beam_um": 120,
+      "travel_um": 172.78759594743863,
+      "subquarter_pulses": 2,
+      "missing_periods": [
+        96,
+        225,
+        352,
+        481
+      ],
+      "continuous_count": 2024,
+      "signed_counts": {
+        "32": {
+          "2024": 64
+        },
+        "128": {
+          "2024": 64
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 6600,
+      "beam_um": 0,
+      "travel_um": 190.0663555421825,
+      "subquarter_pulses": 0,
+      "missing_periods": [
+        96,
+        154,
+        225,
+        352,
+        410,
+        481
+      ],
+      "continuous_count": 2024,
+      "signed_counts": {
+        "32": {
+          "2024": 64
+        },
+        "128": {
+          "2024": 64
+        }
+      }
+    },
+    {
+      "scene": "job_615",
+      "rpm": 6600,
+      "beam_um": 120,
+      "travel_um": 190.0663555421825,
+      "subquarter_pulses": 0,
+      "missing_periods": [
+        96,
+        154,
+        225,
+        352,
+        410,
+        481
+      ],
+      "continuous_count": 2024,
+      "signed_counts": {
+        "32": {
+          "2024": 64
+        },
+        "128": {
+          "2024": 64
+        }
+      }
+    }
+  ],
+  "scope": "10 \u00b5s continuous moving average, 27.5 mm track, 50% threshold, 64 clock offsets. Zero rpm denotes the instantaneous spatial control. Overlapping windows permitted."
+}

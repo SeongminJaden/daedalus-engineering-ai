@@ -14742,3 +14742,22 @@ The 2048 px replay withheld one phase at a 20 µm shift and 75°. The third mark
 The original decision withheld four valid tray placements under genuine motion. Under marker slip, accepting any candidate without the subsequent agreement check would have admitted at least 24 interfering pins. For each candidate, the source and corrected references accepted all four rigid trays and rejected every slip. This single observation cannot justify a general change to the rejection rule.
 
 Run `python -m scripts.workcell_withheld_pose` for the [phase, hypotheses and tray decisions](workcell-withheld-pose-400.json).
+
+### Encoder rotation during exposure
+
+At 4800 rpm the Job 615 disk produced all 512 optical pulses but only 2024 signed quadrature counts per revolution. Six pulses were shorter than the quarter-pitch separation of the two channels. For each such pulse the first channel switched off before the second switched on, cancelling the signed count contribution. The source retained 2048 counts.
+
+We convolved a uniform 120 µm tangential beam with the distance swept at a 27.5 mm radius during a 10 µs moving average. The threshold was half power. The continuous count uses the angular order of the transitions. The sampled decoder uses 128 samples per pitch and 64 clock offsets. Averaging windows can overlap. The zero-speed row represents the instantaneous spatial control.
+
+| Speed (rpm) | Missing pulses | Surviving pulses below quarter pitch | Continuous count | Sampled counts |
+| ---: | ---: | ---: | ---: | --- |
+| 0 | 0 | 0 | 2048 | 2048 |
+| 3000 | 0 | 0 | 2048 | 2040, 2044, 2048 |
+| 4800 | 0 | 6 | 2024 | 2024 |
+| 5400 | 0 | 6 | 2024 | 2024 |
+| 6000 | 4 | 2 | 2024 | 2024 |
+| 6600 | 6 | 0 | 2024 | 2024 |
+
+At 3000 rpm only 22 of 64 clock offsets recovered the continuous count. At 4800 rpm the deficit was present before sampling. A point beam with the same averaging time retained 2048 continuous counts through 6000 rpm. These are idealized simulations of archived geometry. Detector noise, hysteresis and hardware bandwidth remain unmeasured.
+
+Run `python -m scripts.encoder_exposure returned.glb` with the archived Job 615 file for the [pulse and clock distributions](encoder-web-615-exposure.json).

@@ -17478,3 +17478,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Calibration](pai-4-demonstrations.md#estimating-payload-before-approach) supplied two estimates independent of tracking outcomes. Next replay the archived full-precision estimates on the same 250 g plant using the 192 Hz approach and dwell protocol. Preserve release velocities or failed holds.
 
 [Ambiguous marker fits](pai-2-compression.md#the-withheld-observation-at-75-degrees) cost four valid placements on the archived Job 400 sweep. Next revisit Job 615 encoder apertures with finite exposure and rotational speed. Compare with the existing beam model and separate optical losses from sampling effects. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Calibrated approach and optical exposure
+
+[Calibrated estimates](pai-4-demonstrations.md#approach-with-calibrated-payload-estimates) both qualified after 40 ticks. Next continue each release through the same 72-update loaded task with its own controller mass. Compare four pose errors and actuator and clearance constraints against exact compensation.
+
+[Job 615 exposure](pai-2-compression.md#encoder-rotation-during-exposure) found six sub-quarter-pitch pulses at 4800 rpm. Next locate the onset of edge-order reversal and pulse extinction separately at fixed 120 µm beam and 10 µs averaging time. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

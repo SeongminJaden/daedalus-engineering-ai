@@ -1376,3 +1376,5 @@ The [loaded task record](embodiment-behavior-clone-loaded-task-v1.json) continue
 The [payload estimate comparison](embodiment-behavior-clone-payload-bracket-v1.json) varies controller mass with the same plant. The 250 g row reuses the earlier control. Both biased estimates have a final hold state and an unreached task. Retain their timeouts when counting end-to-end outcomes.
 
 The [calibration bounds](embodiment-behavior-clone-payload-bounds-v1.json) link two stationary poses and synthetic readings to proposed controller masses. Retain the perturbation matrix with each estimate. These are development inputs and do not add trajectory episodes.
+
+The [calibrated approach archive](embodiment-behavior-clone-calibrated-access-v1.json) links each estimate to the earlier static torque experiment. Use the full-precision mass and its own release state together. The matched summary reuses the prior control.

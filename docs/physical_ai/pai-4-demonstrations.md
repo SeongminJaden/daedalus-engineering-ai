@@ -699,3 +699,17 @@ For an independent error bound of 0.001 N·m per reading, each torque difference
 The two-channel feasible interval contained the true mass at all 16 corners of the reading-error range. Explicit error patterns yielded shoulder estimates of 249.800859 and 250.199141 g. We selected these inputs before measuring tracking. Both static poses were within joint travel and retained at least 5.792 N·m of holding torque headroom. The calculation assumes exact arm weights, a known tool centre and stable channel offsets. Loaded motion between the calibration poses remains unverified.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_payload_bounds` for [synthetic observations, sensitivity and error bounds](embodiment-behavior-clone-payload-bounds-v1.json).
+
+### Approach with calibrated payload estimates
+
+We replayed both estimates from the bounded torque observations at full precision on the same 250 g simulated plant. The controller ran at 48 Hz and the plant at 192 Hz. Each approach lasted 96 updates. The hold stopped at the first 13 consecutive observations satisfying the position and speed limits.
+
+| Controller estimate | Approach error | Release error | Release speed |
+| --- | ---: | ---: | ---: |
+| 249.800859 g | 1.506 mm | 0.136 mm | 0.317 mm/s |
+| 250 g reference | 1.502 mm | 0.072 mm | 0.319 mm/s |
+| 250.199141 g | 1.517 mm | 0.203 mm | 0.320 mm/s |
+
+All three qualified after 40 hold ticks (0.833 s). Both estimated cases passed sampled clearance checks with zero torque clipping. The release state preserves nonzero joint velocities. These trials address two specific estimates on one development case. Intermediate masses and subsequent task performance remain open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_calibrated_access` for the [release states and independent dwell checks](embodiment-behavior-clone-calibrated-access-v1.json).
