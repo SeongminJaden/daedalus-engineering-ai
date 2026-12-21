@@ -17286,3 +17286,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Endpoint gravity](pai-4-demonstrations.md#gravity-at-the-simulated-endpoint) preserved the shorter arm’s advantage in all four pairs. Next evaluate 2, 3 and 4 mm wall thicknesses at fixed outer dimensions on these eight joint states. Recompute section properties, mass, self-weight, stress and signed deflection. Validate the 4 mm baseline and distinguish fixed-pose screening from a new dynamic rollout.
 
 [Travel optimization](pai-2-compression.md#minimum-travel-with-eleven-magnitudes) left 0.001732 µm minimum slack. Next maximize minimum slack at 11 commands under the same 1 µm disk, then minimize travel at the resulting threshold. Verify feasibility at the selected threshold and infeasibility just above it. WEB reports remain New (17, no replies), changelog 2.0.16. No new service execution, spending or provisioning. Await WEB pricing and APP eligibility.
+
+### Wall thickness and maximum minimum slack — 2026-12-21 KST
+
+[Wall screening](pai-4-demonstrations.md#wall-thickness-at-fixed-joint-states) reproduced all eight 4 mm baselines. Next replay the short 3 mm variant on the initial development origin with the original short-arm joint references and updated mass and inertia in both controller and plant. Verify unchanged kinematics, retain the 192 and 384 Hz checks and compare with the short 4 mm baseline. Separate dynamic outcomes from the fixed-pose estimate.
+
+[Clearance optimization](pai-2-compression.md#maximum-minimum-clearance-at-fixed-command-count) reached 0.884701 µm slack with 11 magnitudes. End the command-count sweep. Next evaluate sensitivity to direction errors of ±1° and ±5° at the assigned commands, retaining the lateral disk and checking triangle witnesses. WEB reports remain New (17, no replies), changelog 2.0.16. No upload, provisioning or spend. Await verified WEB pricing and APP eligibility.

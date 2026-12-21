@@ -219,3 +219,7 @@ The [archived visual axes](pai-2-compression.md#discrete-corrections-for-the-arc
 ### Travel and clearance trade-off
 
 The [11-magnitude travel optimum](pai-2-compression.md#minimum-travel-with-eleven-magnitudes) saved 249.96 µm across the 36 archived axes, leaving only 0.001732 µm beyond the modeled error disk at the limiting site. Track both metrics for future geometry changes. This offline analysis adds no report.
+
+### Clearance under a fixed command budget
+
+The [job 400 replay](pai-2-compression.md#maximum-minimum-clearance-at-fixed-command-count) retained 0.884701 µm beyond the positioning disk with 11 magnitudes. The 12 disjoint intervals for strictly greater clearance are local evidence for the bound. No new service interaction was needed.

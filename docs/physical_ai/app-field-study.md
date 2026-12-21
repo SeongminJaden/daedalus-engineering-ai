@@ -755,3 +755,7 @@ For a future APP export, measure its own visual-axis offsets against the registe
 ### Matched travel objective
 
 For an eligible export, determine its minimum feasible command count before optimizing travel. Compare both commanded distance and minimum slack with the [offline WEB reference](workcell-command-travel-400.json). The command count may differ on an APP export.
+
+### Clearance comparison
+
+For a future authorized export, compare the minimum slack at the same magnitude count before interpreting travel savings. Record any infeasible intervals. The [archived calculation](workcell-command-slack-400.json) uses WEB visual axes and a separate collision layer.

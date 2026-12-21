@@ -14274,3 +14274,19 @@ We retained the 36 archived job 400 axes, 1 µm error disk and 11 command magnit
 The travel objective saved 249.96 µm across 36 sites. All limiting-direction sweeps cleared, but the smallest remaining slack fell to about 1.7 nm. The mesh calculation gives no evidence that a physical robot could maintain that margin. The comparison assumes exact inward directions and equal site weights.
 
 Run `python -m scripts.workcell_command_travel` for the [discrete optimum and sweep results](workcell-command-travel-400.json). The regression compares the optimizer with exhaustive enumeration on 715 small interval multisets.
+
+### Maximum minimum clearance at fixed command count
+
+We held the command count at 11 and maximized the smallest clearance remaining beyond the 1 µm positioning disk. For a group of sites, increasing the common magnitude toward the smallest upper endpoint weakly increases every member’s clearance because all commands stop before crossing the bore centre. The optimum therefore occurs among the site clearances evaluated at feasible upper endpoints.
+
+At the selected threshold, the interval cover admits 11 magnitudes. Requiring strictly greater slack leaves 12 disjoint intervals. We then minimized summed travel over the feasible intervals and verified each assignment with the limiting-direction triangle sweep.
+
+| Objective | Total travel (µm) | Minimum slack (µm) |
+| --- | ---: | ---: |
+| Minimum travel | 3,984.24 | 0.001732 |
+| Maximum minimum slack, then minimum travel | 4,015.96 | 0.884701 |
+| Earliest upper endpoint | 4,234.20 | 0.494085 |
+
+The second assignment adds 31.72 µm over the travel minimum and improves both metrics relative to the earliest-endpoint assignment. This result assumes exact inward directions on the archived visual axes. It supplies no hardware guarantee.
+
+Run `python -m scripts.workcell_command_slack` for the [disjoint intervals and 36 sweep checks](workcell-command-slack-400.json).

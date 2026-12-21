@@ -1300,3 +1300,7 @@ The [completed development comparison](embodiment-behavior-clone-origin-short-v1
 ### Quasi-static endpoint labels
 
 The [gravity archive](embodiment-behavior-clone-gravity-v1.json) records the source digests, link dimensions, material properties, signed tool shift and corner stresses for each final pose. Distinguish corrected distances from the original feedback outcomes. A missing final joint state leaves the mechanical comparison unassessed.
+
+### Fixed-pose section variants
+
+The [wall sweep](embodiment-behavior-clone-wall-v1.json) identifies six physical designs by digest and links each pose to its original dynamic arm and task. The 24 assessments reuse eight endpoint states. Group variants by source pose when comparing sections. They contribute no additional closed-loop episodes.

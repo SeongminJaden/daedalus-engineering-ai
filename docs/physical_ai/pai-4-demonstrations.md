@@ -235,3 +235,20 @@ We reconstructed the eight final poses at 384 Hz and applied a one-way gravity c
 We added the signed base-frame displacement to the rigid residual before taking the norm. Gravity happened to move the tool closer to the goal in every pose, reducing the distance by 0.511 to 0.772 µm. The shorter arm retained a 13.192 to 14.016 µm advantage across the four pairs. The submicrometre changes are smaller than the simulation refinement tolerance.
 
 This calculation holds joint angles fixed and omits inertial loads, axial extension, torsion, joint compliance and controller response to bending. It supplies no allowable-stress or hardware qualification. Run `python -m projects.manipulator.embodiment_behavior_clone_gravity` for the [signed endpoint records](embodiment-behavior-clone-gravity-v1.json).
+
+### Wall thickness at fixed joint states
+
+We swept the 50 × 70 mm hollow forearm from 4 mm to 2 mm wall thickness. Each variant uses the same four final joint configurations for its length. We recomputed area, section moments, self-weight and bending response at each thickness. The eight 4 mm controls reproduced the original gravity estimates exactly.
+
+| Length (mm) | Wall (mm) | Forearm mass (g) | Peak root normal stress (kPa) | Maximum tool shift (µm) |
+| ---: | ---: | ---: | ---: | ---: |
+| 165.46 | 4 | 400.28 | 77.280 | 1.025 |
+| 165.46 | 3 | 305.57 | 93.087 | 1.267 |
+| 165.46 | 2 | 207.29 | 125.423 | 1.758 |
+| 145.46 | 4 | 351.90 | 70.387 | 0.821 |
+| 145.46 | 3 | 268.64 | 85.397 | 1.019 |
+| 145.46 | 2 | 182.23 | 116.027 | 1.421 |
+
+Halving the wall removed 48.2% of the forearm mass at either length. The largest gravity-induced tool shift increased by about 72% on the reference arm and 73% on the shorter arm. Bending partly cancelled the rigid endpoint residual in these poses. A smaller corrected distance alone would therefore reward compliance. Keep stress, deflection and tracking as separate design criteria.
+
+The screen holds poses from the 4 mm dynamic simulation fixed. It excludes any shift in the trajectory from the altered inertia, as well as payload and strength qualification. Run `python -m projects.manipulator.embodiment_behavior_clone_wall` for the [24 fixed-pose records](embodiment-behavior-clone-wall-v1.json).
