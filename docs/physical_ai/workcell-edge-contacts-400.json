@@ -1,0 +1,2428 @@
+{
+  "schema": "daedalus.workcell_edge_contacts.v1",
+  "parent_sha256": "4b88425c0f9bf864b5dc4cf4b8c26c3e17cb9807572b1f5b6ccb0437334cb571",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "rows": [
+    {
+      "width_px": 2048,
+      "tray": 0,
+      "motion": "slip",
+      "scores": {
+        "raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "same_sites": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 2048,
+      "tray": 0,
+      "motion": "rigid",
+      "scores": {
+        "raw": {
+          "accepted": 254,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 9.851667294180515
+        },
+        "same_sites": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 8.325752050750452
+        },
+        "edge_probe": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 8.325752050750452
+        },
+        "edge_raw": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 8.325752050750452
+        },
+        "additional_edges": {
+          "accepted": 2,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 8.325752050750452
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 2048,
+      "tray": 1,
+      "motion": "slip",
+      "scores": {
+        "raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "same_sites": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 2048,
+      "tray": 1,
+      "motion": "rigid",
+      "scores": {
+        "raw": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 8.32474071487195
+        },
+        "same_sites": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 8.32474071487195
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 176,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 9.849229389492393
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 2048,
+      "tray": 2,
+      "motion": "slip",
+      "scores": {
+        "raw": {
+          "accepted": 1,
+          "contact_phases": 1,
+          "contacts": 3,
+          "by_bore": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": -0.5558672707102232
+        },
+        "same_sites": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 58,
+          "contact_phases": 58,
+          "contacts": 431,
+          "by_bore": [
+            46,
+            46,
+            48,
+            53,
+            53,
+            54,
+            45,
+            43,
+            43
+          ],
+          "minimum_gap_um": -4.6151331683504395
+        },
+        "additional_edges": {
+          "accepted": 57,
+          "contact_phases": 57,
+          "contacts": 428,
+          "by_bore": [
+            45,
+            45,
+            47,
+            53,
+            53,
+            54,
+            45,
+            43,
+            43
+          ],
+          "minimum_gap_um": -4.6151331683504395
+        }
+      },
+      "edge_slips": [
+        {
+          "phase_px": [
+            -0.46875,
+            -0.40625
+          ],
+          "contact_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.46875,
+            -0.15625
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.46875,
+            -0.09375
+          ],
+          "contact_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.46875,
+            -0.03125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.46875,
+            0.28125
+          ],
+          "contact_indices": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.40625,
+            -0.15625
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.40625,
+            -0.09375
+          ],
+          "contact_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.40625,
+            -0.03125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.40625,
+            0.03125
+          ],
+          "contact_indices": [
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.40625,
+            0.09375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.40625,
+            0.28125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.34375,
+            -0.09375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.34375,
+            0.03125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "phase_px": [
+            -0.34375,
+            0.15625
+          ],
+          "contact_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.28125,
+            -0.03125
+          ],
+          "contact_indices": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.28125,
+            0.09375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "phase_px": [
+            -0.21875,
+            -0.03125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "phase_px": [
+            -0.21875,
+            0.28125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.21875,
+            0.34375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.15625,
+            0.28125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.09375,
+            -0.46875
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "phase_px": [
+            -0.09375,
+            0.40625
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.09375,
+            0.46875
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.03125,
+            0.46875
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.03125,
+            0.40625
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "phase_px": [
+            0.15625,
+            -0.46875
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "phase_px": [
+            0.15625,
+            0.46875
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "phase_px": [
+            0.28125,
+            -0.40625
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "phase_px": [
+            0.28125,
+            -0.34375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.28125,
+            -0.21875
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.28125,
+            -0.09375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.28125,
+            0.46875
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "phase_px": [
+            0.34375,
+            -0.40625
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "phase_px": [
+            0.34375,
+            -0.34375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.34375,
+            -0.21875
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.34375,
+            -0.15625
+          ],
+          "contact_indices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.34375,
+            -0.09375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.34375,
+            -0.03125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.34375,
+            0.09375
+          ],
+          "contact_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.40625,
+            -0.34375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.40625,
+            -0.28125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "phase_px": [
+            0.40625,
+            -0.21875
+          ],
+          "contact_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.40625,
+            -0.15625
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "phase_px": [
+            0.40625,
+            -0.09375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.40625,
+            -0.03125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.40625,
+            0.28125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            -0.46875
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            -0.40625
+          ],
+          "contact_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            -0.34375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            -0.28125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            -0.21875
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            -0.15625
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            -0.09375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            -0.03125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            0.03125
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            0.09375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            0.15625
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "phase_px": [
+            0.46875,
+            0.28125
+          ],
+          "contact_indices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "width_px": 2048,
+      "tray": 2,
+      "motion": "rigid",
+      "scores": {
+        "raw": {
+          "accepted": 203,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 8.308552139324092
+        },
+        "same_sites": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 8.308552139324092
+        },
+        "edge_probe": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 8.308552139324092
+        },
+        "edge_raw": {
+          "accepted": 72,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 8.308552139324092
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 2048,
+      "tray": 3,
+      "motion": "slip",
+      "scores": {
+        "raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "same_sites": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 2048,
+      "tray": 3,
+      "motion": "rigid",
+      "scores": {
+        "raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "same_sites": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 8.330136987204241
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 4096,
+      "tray": 0,
+      "motion": "slip",
+      "scores": {
+        "raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "same_sites": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 4096,
+      "tray": 0,
+      "motion": "rigid",
+      "scores": {
+        "raw": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 13.953283661994647
+        },
+        "same_sites": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 13.953283661994647
+        },
+        "edge_probe": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 13.953283661994647
+        },
+        "edge_raw": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 13.953283661994647
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 4096,
+      "tray": 1,
+      "motion": "slip",
+      "scores": {
+        "raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "same_sites": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 4096,
+      "tray": 1,
+      "motion": "rigid",
+      "scores": {
+        "raw": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 13.947420264557877
+        },
+        "same_sites": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 13.947420264557877
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 250,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 13.947420264557877
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 4096,
+      "tray": 2,
+      "motion": "slip",
+      "scores": {
+        "raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "same_sites": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 2,
+          "contact_phases": 2,
+          "contacts": 18,
+          "by_bore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "minimum_gap_um": -2.249289048153514
+        },
+        "additional_edges": {
+          "accepted": 2,
+          "contact_phases": 2,
+          "contacts": 18,
+          "by_bore": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "minimum_gap_um": -2.249289048153514
+        }
+      },
+      "edge_slips": [
+        {
+          "phase_px": [
+            -0.40625,
+            -0.46875
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "phase_px": [
+            -0.15625,
+            -0.09375
+          ],
+          "contact_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "width_px": 4096,
+      "tray": 2,
+      "motion": "rigid",
+      "scores": {
+        "raw": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 13.941546736497912
+        },
+        "same_sites": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 13.941546736497912
+        },
+        "edge_probe": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 13.941546736497912
+        },
+        "edge_raw": {
+          "accepted": 11,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 14.374390960807432
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 4096,
+      "tray": 3,
+      "motion": "slip",
+      "scores": {
+        "raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "same_sites": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    },
+    {
+      "width_px": 4096,
+      "tray": 3,
+      "motion": "rigid",
+      "scores": {
+        "raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "same_sites": {
+          "accepted": 256,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": 13.965040741630219
+        },
+        "edge_probe": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "edge_raw": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        },
+        "additional_edges": {
+          "accepted": 0,
+          "contact_phases": 0,
+          "contacts": 0,
+          "by_bore": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimum_gap_um": null
+        }
+      },
+      "edge_slips": []
+    }
+  ],
+  "pin_diameter_um": 19960,
+  "scope": "Synthetic camera phases. All nine source bushings per accepted tray. Additional edges exclude phases accepted with the raw nine-site median."
+}

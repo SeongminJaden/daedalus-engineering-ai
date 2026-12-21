@@ -279,3 +279,5 @@ Job 400 · [Native pin limits](pai-2-compression.md#pin-diameter-limits-on-the-n
 Job 400 · [Threshold transfer between trays](pai-2-compression.md#does-a-tighter-threshold-transfer-between-trays) retained the tray-2 failure when selection excluded that tray. This is an exploratory comparison within one export.
 
 Job 400 · [Spatial calibration](pai-2-compression.md#calibration-across-bore-locations) explains tray 3 rejection and separates exact cancellation from transfer to other bore locations in a synthetic replay.
+
+Job 400 · [Edge registration and contact](pai-2-compression.md#contact-after-edge-registration) localizes every accepted simulated slip to tray 2. The two remaining phases at 4096 px each put all nine pins in contact with the source geometry.

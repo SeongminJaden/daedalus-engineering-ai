@@ -17430,3 +17430,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Equal-time access](pai-4-demonstrations.md#equal-time-before-task-entry) exposed a 1.035 mm first pose error after the 136-tick move at 384 Hz. Next evaluate an intermediate 116-tick move and 20-tick fixed pause. Check all poses, entry speed and dwell eligibility separately and compare whole-cycle torque and clearance at fixed elapsed time.
 
 [Spatial calibration](pai-2-compression.md#calibration-across-bore-locations) rejected every valid edge probe on trays 1 and 3 after correction. Next score the accepted raw edge slips on native triangles and identify whether the additional slip phases lead to contact across trays. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Entry readiness and edge-reference interference
+
+[Fixed pause](pai-4-demonstrations.md#fixed-pause-and-entry-readiness) passed position checks without meeting the speed limit. Next screen all three archived entry poses under a common static payload using existing link stress and deflection models. Compare nominal and thinned sections, disclose assumptions and distinguish a static screen from loaded dynamics.
+
+[Edge contacts](pai-2-compression.md#contact-after-edge-registration) occurred in all 58 accepted slips at 2048 px and both at 4096 px. Next isolate the two 4096 px phases by replacing measured rotation with identity and separating lateral centre error from rotation on the native tray. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

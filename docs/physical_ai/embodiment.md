@@ -3474,3 +3474,5 @@ The [access comparison](pai-4-demonstrations.md#access-from-the-calibration-hold
 The [uninterrupted approach](pai-4-demonstrations.md#entering-the-task-without-a-reset) carries the simulated terminal velocity into the task. The first task position exceeds 1 mm even though the endpoint and RMS checks pass.
 
 [Feedback before task entry](pai-4-demonstrations.md#settling-before-the-first-task-pose) reduced the first pose error from 1.536 to 0.073 mm in the 384 Hz simulation. Both integration rates needed 0.833 s of additional time. At the [same elapsed time](pai-4-demonstrations.md#equal-time-before-task-entry), a single longer move improved cycle torque headroom but exceeded the first pose limit at both rates.
+
+The [intermediate schedule](pai-4-demonstrations.md#fixed-pause-and-entry-readiness) passed all four position checks at 384 Hz while entering at 1.376 mm/s. Keep the dwell requirement separate when comparing designs under load.

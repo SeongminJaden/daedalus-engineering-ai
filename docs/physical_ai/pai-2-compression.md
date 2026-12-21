@@ -14621,3 +14621,16 @@ We subtracted the median at a known nominal placement before replaying synthetic
 The calibrated edge test accepted every rigid phase on trays 0 and 2 and none on trays 1 and 3. A single translation therefore failed to recover agreement across the fixture. These counts describe marker decisions only. Each accepted slip requires a separate collision calculation.
 
 Run `python -m scripts.workcell_tray_calibration` for [offsets and decisions by tray](workcell-tray-calibration-400.json).
+
+### Contact after edge registration
+
+How often does an accepted marker slip lead to interference? We replayed all nine insertion commands for each accepted tray phase on the native source triangles, using a 19.960 mm pin. A zero radial gap counts as contact. The four edge midpoints determine the raw registration estimate. All nine bores contribute to the collision count.
+
+| Camera width | Accepted slip phases | Phases with contact | Pin contacts | Minimum signed gap |
+| --- | ---: | ---: | ---: | ---: |
+| 2048 px | 58 | 58 | 431 of 522 | −4.615 µm |
+| 4096 px | 2 | 2 | 18 of 18 | −2.249 µm |
+
+Every accepted slip occurred on tray 2. At 2048 px one phase overlapped the nine-site reference. The other 57 phases contributed 428 contacts. Doubling the resolution left two phases in which every commanded insertion interfered. Accepted rigid translations remained clear. The calibrated edge reference rejected all slips, at the cost of rejecting half the rigid placements. These simulations share a single archived export and synthetic camera phases. The counts do not estimate hardware failure rates.
+
+Run `python -m scripts.workcell_edge_contacts` to reproduce the [phase coordinates, contact indices and signed gaps](workcell-edge-contacts-400.json).

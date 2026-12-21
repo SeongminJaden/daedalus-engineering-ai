@@ -815,3 +815,5 @@ When comparing registration methods, retain [diameter limits](pai-2-compression.
 Keep the original 10 µm threshold as a reference for future exports. Report any alternative selected using earlier incidents separately from independent validation. The [tray comparison](pai-2-compression.md#does-a-tighter-threshold-transfer-between-trays) shows how the failure can remain unseen during selection.
 
 For a future desktop export, record nominal bore centres before fitting. Reserve the four edge midpoints of each 3 × 3 tray for independent probes. Keep both raw and corrected decisions and score collisions separately. The [offline WEB control](pai-2-compression.md#calibration-across-bore-locations) quantifies the optimism of testing on the calibration sites themselves.
+
+Use the [two 4096 px slip phases](workcell-edge-contacts-400.json) as fixed stress cases for future desktop comparisons. Recompute the gate on the new export and evaluate all nine pins on the original geometry. Record rejection separately from accepted clear insertion. Keep the full phase sweep for denominators.

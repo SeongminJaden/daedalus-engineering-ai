@@ -1360,3 +1360,5 @@ The [approach replay](embodiment-behavior-clone-access-replay-v1.json) records t
 The [settling record](embodiment-behavior-clone-access-settling-v1.json) pairs immediate and delayed task entry by plant rate on one synthetic development case. The release decision uses only hold observations. Keep timeouts as failed entries with no subsequent task metrics. The paired replays share the same approach and policy and belong in the same split.
 
 The [equal-time comparison](embodiment-behavior-clone-access-matched-v1.json) shares its development case with the settling record. Use the parent digest and plant rate to pair rows. Whole-cycle clearance and torque minima include access, while tracking RMS covers the task alone.
+
+The [fixed-pause record](embodiment-behavior-clone-access-split-v1.json) preserves a forced start after 20 stationary updates. Retain the negative dwell label even though every task knot passes. Treat all three schedules as paired outcomes on one development case.

@@ -588,3 +588,17 @@ Does slowing the approach recover the benefit of settling? We held the time budg
 The long approach missed the first target by 1.034 mm at 192 Hz and 1.035 mm at 384 Hz. Both exceed the 1 mm limit despite passing the aggregate tracking and endpoint checks. The longer move improved torque headroom and minimum sampled ground clearance (18.610 versus 18.088 mm). Neither schedule clipped torque. The two schedules differ in both motion duration and time at rest. This comparison cannot isolate the effect of feedback from the effect of a fixed pause.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_access_matched` for the [paired states, checks and cycle margins](embodiment-behavior-clone-access-matched-v1.json).
+
+### Fixed pause and entry readiness
+
+At a fixed entry time of 2.833 s, a 116-tick move followed by a 20-tick pause met all four 1 mm task limits at both plant rates. None of the 21 pause observations met the position and speed limits simultaneously. The simulation proceeded on the clock to measure the consequence of early entry. A controller enforcing the dwell rule would have withheld the task.
+
+| Move + pause at 48 Hz | Entry speed (mm/s) | First error (mm) | Task RMS (mm) | Cycle torque headroom (N·m) | Dwell evidence |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 136 + 0 | 3.582 | 1.035 | 0.342 | 6.977 | No pause |
+| 116 + 20 | 1.376 | 0.329 | 0.154 | 6.901 | No qualifying sample |
+| 96 + 40 | 0.323 | 0.073 | 0.143 | 6.764 | 250 ms confirmed |
+
+At 384 Hz the remaining three errors for the intermediate schedule were 0.094, 0.124 and 0.128 mm. Torque never clipped. Minimum sampled clearance to ground was 18.220 mm. The position results describe one unloaded rigid simulation and cannot establish readiness for contact.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_access_split` for the [hold trace and paired schedules](embodiment-behavior-clone-access-split-v1.json).

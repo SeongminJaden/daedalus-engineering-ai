@@ -13,6 +13,17 @@ def choose(training):
     return next((k for k in range(10,0,-1) if all(t[k]["contacts"]==0 for t in training)),0)
 
 
+def native_gaps(source, names, arms, tray, residual, turn):
+    """Signed radial gaps in µm, one row per phase and one column per bore."""
+    gaps = []
+    for j in range(9*tray, 9*tray+9):
+        mesh = source.geometry[names[j]]
+        delta = residual*1e-6 + (turn-1)*complex(*arms[j])
+        commands = mesh.bounds.mean(axis=0)[[0,2]] + np.column_stack((delta.real, delta.imag))
+        gaps.append((limits(mesh, commands)-19960)/2)
+    return np.column_stack(gaps)
+
+
 def study():
     baseline = json.loads(read("workcell-pin-limits-400.json",PARENT))
     rings = json.loads(read("workcell-ring-center-400.json",RINGS))
@@ -33,12 +44,8 @@ def study():
             for mode,motion in (("slip",0),("rigid",20)):
                 residual = centre-CENTRE-motion
                 distance = abs(residual-complex(dx,dz))
-                contacts = np.zeros(len(phases),dtype=int)
-                for j in range(9*tray,9*tray+9):
-                    mesh = source.geometry[names[j]]
-                    delta = residual*1e-6+(turn-1)*complex(*arms[j])
-                    commands = mesh.bounds.mean(axis=0)[[0,2]]+np.column_stack((delta.real,delta.imag))
-                    contacts += limits(mesh,commands)<=19960
+                gaps = native_gaps(source, names, arms, tray, residual, turn)
+                contacts = (gaps <= 0).sum(axis=1)
                 if mode=="rigid" and contacts.any():
                     raise ValueError("Rigid control has contact")
                 if mode=="slip" and tray==2 and width==2048 and contacts.sum()!=sum(
