@@ -13,7 +13,7 @@ SOURCE_SHA = "3ecd05bce2037129f0f74b8a8122ba5874241dd39fb2fb1dd1bb59ca17d60e4a"
 STEPS = 4
 
 
-def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,controller_payload_kg=0.):
+def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,controller_payload_kg=0.,record_poses=False):
     if steps not in (4,8) or not np.isfinite(controller_payload_kg) or controller_payload_kg<0:
         raise ValueError("Unsupported integration rate or controller mass")
     torque=(partial(payload.torque,payload_kg=controller_payload_kg) if controller_payload_kg else model.torque)
@@ -58,6 +58,8 @@ def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,con
     geometric=settle.replay.clearance.compare(arm,stand_start,states,commands,failure is None)
     result=dict(termination=status,failure=failure,trace=trace,clipped_updates=clips,requested_headroom_nm=10.-peak,
         tracking_rms_m=float(np.sqrt(np.mean([s["position_norm_m"]**2 for s in trace]))),clearance=geometric)
+    if record_poses:
+        result["control_tick_q_rad"]=[pose.tolist() for pose in states]
     if hold:
         result["dwell"]=settle.rule.dwell(trace)
     return (q,v),result

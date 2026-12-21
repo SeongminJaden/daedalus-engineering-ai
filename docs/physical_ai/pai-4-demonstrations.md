@@ -661,4 +661,17 @@ We repeated the failed approach with twice as many midpoint integration steps pe
 
 No actuator saturated. The compensated approach ended with 1.502 mm tool error. After a further 0.833 s at the stationary reference, the tool met the dwell rule with 0.072 mm error and 0.319 mm/s speed. The hold retained 6.509 N·m of torque headroom. Doubling the integration rate reproduced the failure with omitted mass. The successful trial assumes exact mass knowledge. Clearance checks sample bounding boxes at controller ticks and exclude contact forces.
 
-Run `python -m projects.manipulator.embodiment_behavior_clone_compensated_access` for the [comparison and release state](embodiment-behavior-clone-compensated-access-v1.json). The subsequent loaded task remains untested.
+Run `python -m projects.manipulator.embodiment_behavior_clone_compensated_access` for the [comparison and release state](embodiment-behavior-clone-compensated-access-v1.json).
+
+### Loaded task after compensated entry
+
+The 192 Hz plant resumed from the archived joint positions and velocities after the confirmed hold. The frozen behavior clone supplied the same retargeted task in both conditions. Each controller modeled its own payload and issued 72 updates at 48 Hz. We checked the four Cartesian targets separately against a 1 mm position limit.
+
+| Payload | Four position errors (mm) | Tracking RMS (mm) | Task torque headroom (N·m) |
+| --- | --- | ---: | ---: |
+| 0 g | 0.073, 0.105, 0.126, 0.127 | 0.143 | 7.565 |
+| 250 g | 0.072, 0.107, 0.126, 0.127 | 0.142 | 6.360 |
+
+Both conditions completed the task. The load reduced available torque headroom by 1.205 N·m without clipping. Minimum sampled clearance in the loaded case was 18.088 mm to the ground, 18.951 mm to the stand and 60.725 mm between nonadjacent links. This single rigid simulation assumes exact payload knowledge. It cannot establish robustness to mass error or physical contact.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_loaded_task` for the [controller samples, release state and paired errors](embodiment-behavior-clone-loaded-task-v1.json).

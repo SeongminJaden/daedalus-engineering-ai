@@ -825,3 +825,5 @@ Include 45° alongside the four cardinal directions in the desktop comparison. F
 Include a shift close to the minimum measured radial gap and tabulate retained rigid placements by tray. A clean result for a larger shift can coexist with interference near the clearance limit, as in the [offline displacement sweep](workcell-edge-magnitude-400.json).
 
 Retain a source-derived reference alongside any desktop export and evaluate both on identical commands. Change only the reference during the comparison. The [offline source control](workcell-edge-reference-400.json) documents the decision margins at 17 µm.
+
+Generate a new correction packet for each desktop source and export pair. Verify both identifiers and the checksum before use. Record coordinate overflow as a failure and retain the raw comparison. The [Job 400 prototype](workcell-edge-sidecar-400.json) applies only to its archived pair.

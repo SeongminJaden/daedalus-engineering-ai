@@ -1,0 +1,151 @@
+{
+  "schema": "daedalus.workcell_edge_sidecar.v1",
+  "parent_sha256": "51800a833d81f688b6146315a14c04d6a1d8afdd64395485f2bb64e85449985d",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "export_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "packet_bytes": 81,
+  "minimum_decision_margin_um": 5.089974240795318,
+  "cases": [
+    {
+      "step_um": 1,
+      "packet_hex": "44454331017b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1ff040804f6fb2108661ea241",
+      "rounding_bound_um": 0.7071067811865475,
+      "below_sampled_margin": true,
+      "corrected_xz_um": [
+        [
+          0.09208831649502258,
+          -0.4636252504726137
+        ],
+        [
+          -0.0009445542761348236,
+          -0.2583354812331109
+        ],
+        [
+          -0.20383779313458916,
+          -0.4286372971234975
+        ],
+        [
+          0.20857347592969688,
+          0.38909701021471577
+        ]
+      ],
+      "max_error_um": 0.47909525727011587,
+      "rigid": 24576,
+      "slip": 0,
+      "contacts": 0
+    },
+    {
+      "step_um": 7,
+      "packet_hex": "44454331077b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b100010101ffff0501528d290b",
+      "rounding_bound_um": 4.949747468305833,
+      "below_sampled_margin": true,
+      "corrected_xz_um": [
+        [
+          1.0920883164950226,
+          2.5363747495273863
+        ],
+        [
+          -1.0009445542761348,
+          2.741664518766889
+        ],
+        [
+          2.796162206865411,
+          -2.4286372971234975
+        ],
+        [
+          2.208573475929697,
+          -0.6109029897852842
+        ]
+      ],
+      "max_error_um": 3.7044145395740036,
+      "rigid": 24576,
+      "slip": 0,
+      "contacts": 0
+    },
+    {
+      "step_um": 8,
+      "packet_hex": "44454331087b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b100010101ffff040132c67fd7",
+      "rounding_bound_um": 5.65685424949238,
+      "below_sampled_margin": false,
+      "corrected_xz_um": [
+        [
+          1.0920883164950226,
+          3.5363747495273863
+        ],
+        [
+          -0.0009445542761348236,
+          3.741664518766889
+        ],
+        [
+          1.7961622068654108,
+          -3.4286372971234975
+        ],
+        [
+          -0.7914265240703031,
+          0.38909701021471577
+        ]
+      ],
+      "max_error_um": 3.872972508545899,
+      "rigid": 24576,
+      "slip": 0,
+      "contacts": 0
+    },
+    {
+      "step_um": 16,
+      "packet_hex": "44454331107b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b100000100ff000200998ef3f3",
+      "rounding_bound_um": 11.31370849898476,
+      "below_sampled_margin": false,
+      "corrected_xz_um": [
+        [
+          1.0920883164950226,
+          -4.463625250472614
+        ],
+        [
+          7.999055445723865,
+          -4.258335481233111
+        ],
+        [
+          -6.203837793134589,
+          4.5713627028765025
+        ],
+        [
+          -0.7914265240703031,
+          -7.610902989785284
+        ]
+      ],
+      "max_error_um": 9.062070793811206,
+      "rigid": 7347,
+      "slip": 10,
+      "contacts": 2
+    },
+    {
+      "step_um": 32,
+      "packet_hex": "44454331207b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1000000000000010023bf689f",
+      "rounding_bound_um": 22.62741699796952,
+      "below_sampled_margin": false,
+      "corrected_xz_um": [
+        [
+          1.0920883164950226,
+          -4.463625250472614
+        ],
+        [
+          -8.000944554276135,
+          -4.258335481233111
+        ],
+        [
+          9.79616220686541,
+          4.5713627028765025
+        ],
+        [
+          -0.7914265240703031,
+          -7.610902989785284
+        ]
+      ],
+      "max_error_um": 10.806575974118351,
+      "rigid": 6711,
+      "slip": 470,
+      "contacts": 1722
+    }
+  ],
+  "scope": "Job 400 at 17 \u00b5m. Corrections apply only to four edge medians in tray order. The rounding bound assumes exact export registration and unchanged sampled observations."
+}

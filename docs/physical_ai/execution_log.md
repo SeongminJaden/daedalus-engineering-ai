@@ -17460,3 +17460,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Compensation](pai-4-demonstrations.md#payload-compensation-before-task-entry) completed the loaded approach at 192 Hz. The mismatch failed at 1.500 s at both rates. Next carry the archived compensated release state through the 72-tick frozen task at 192 Hz with the same plant and controller mass. Compare four pose errors, aggregate tracking, actuator headroom and sampled clearance with the unloaded control.
 
 [Source reference control](pai-2-compression.md#source-and-export-reference-centres) retained all 24,576 genuine translations and rejected all slips at 17 µm. Next evaluate a compact source-centre sidecar with bounded coordinate rounding. Test the resulting registrations against the full source and export controls. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Continuous loaded task and compact reference corrections
+
+[Loaded task continuation](pai-4-demonstrations.md#loaded-task-after-compensated-entry) met all four position limits at 192 Hz with exact compensation. Next bracket the controller mass with 225 g and 275 g estimates on the same 250 g plant. Keep the approach and hold clock fixed and preserve unreached tasks.
+
+[Reference corrections](pai-2-compression.md#carrying-source-references-with-a-compressed-scene) recovered the source decisions at 1 µm with an 81-byte packet. Next test whether the same packet transfers across the 20 and 24 µm sweeps without refitting. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

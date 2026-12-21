@@ -14695,3 +14695,21 @@ We kept all native insertion commands and collision labels fixed at 17 µm displ
 With source rings the closest valid phase lay 5.09 µm inside the limit and the closest slip lay 8.12 µm outside. An exact marker position alone did not restore the exported reference. Tray 2 retained a bias of (9.80, 4.57) µm and accounted for all 2296 contacts in that control. Its insertion commands still used the original noisy observations. These margins describe this sampled scene and require independent validation on a different export.
 
 Run `python -m scripts.workcell_edge_reference` for [per-tray offsets, margins and decisions](workcell-edge-reference-400.json).
+
+### Carrying source references with a compressed scene
+
+The four tray references can be reconstructed by adding a signed X/Z correction to each exported edge median. The [81-byte sidecar](workcell-edge-sidecar-400.json) stores a four-byte version tag, a one-byte step in micrometres, two SHA-256 asset identifiers, eight signed one-byte coordinates in tray order and a four-byte CRC32. Each correction is the source median minus the export median, rounded to the nearest step. The decoder checks both asset identifiers and the packet checksum.
+
+For step size s, rounding changes each component by at most s/2. Euclidean distance to the marker therefore changes by at most s/√2. At 7 µm the bound is 4.950 µm, below the smallest observed decision margin of 5.090 µm. The 8 µm grid also preserved the decisions on this scene, although its worst-case bound exceeds the margin.
+
+| Step | Largest observed centre error | Rigid phases retained | Slips accepted | Pin contacts |
+| --- | ---: | ---: | ---: | ---: |
+| 1 µm | 0.479 µm | 24,576 | 0 | 0 |
+| 7 µm | 3.704 µm | 24,576 | 0 | 0 |
+| 8 µm | 3.873 µm | 24,576 | 0 | 0 |
+| 16 µm | 9.062 µm | 7,347 | 10 | 2 |
+| 32 µm | 10.807 µm | 6,711 | 470 | 1,722 |
+
+All five packets have the same size. The 1 µm step provides the smallest error for these offsets. Without correction, the export admitted 470 slips and retained 6,144 rigid placements. The comparison reuses the same 17 µm simulated shifts and native collision geometry. It assumes the consumer recovers the same tray order and exported medians.
+
+Run `python -m scripts.workcell_edge_sidecar` to reproduce the encoded packets and decision counts.
