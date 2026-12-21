@@ -1,0 +1,476 @@
+{
+  "candidate_pairs": [
+    {
+      "observable": true,
+      "second_pose_sha256": "86f05d253973f5695df7853e2079b65f9fd446bcecf6a91970e3550433b26daa",
+      "sensitivity_difference_nm_per_kg": -0.24860648644112304
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "91182dd590d72b92db92a658fb7e9dce14d791d47f547a2013561d600a6e6764",
+      "sensitivity_difference_nm_per_kg": -0.20220245954134275
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "e195fdb1c15e1cee13962153e86591459ad66b419f99a759f0abab5871270fdc",
+      "sensitivity_difference_nm_per_kg": -0.15598615534880733
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "237f3694a05e17600fa99ae8d52dd1eec9d865017471ce0b072878501622773f",
+      "sensitivity_difference_nm_per_kg": -0.11012287385451747
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "15ead91e6ada83515425f453369a5dec01a1907df0b2528d36d15fef9e2e9be9",
+      "sensitivity_difference_nm_per_kg": -0.20211562995030485
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "ce753656e2bbbc957264cd9e2798c4129fc71f108ab6bd1da25a8c81ae243a81",
+      "sensitivity_difference_nm_per_kg": -0.15589952765527526
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "dc9b8f2c9f1c01eee5529d07af4c67324e060bf992f69b67087af9203afc83f6",
+      "sensitivity_difference_nm_per_kg": -0.11003677722279748
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "e7347065b55882ca379702209afbd10073713aa1225078ef7c9b7bfa407f0d91",
+      "sensitivity_difference_nm_per_kg": 0.04060968505473439
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "7f1ed4d2d9d1e17b5dd1bc4ef2ac8b001deb9f57af2255db9a600b127e1a68dd",
+      "sensitivity_difference_nm_per_kg": 0.08087921805621034
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "c88c800a70877840804ff32cca6a31f5dc365f3b9f016579c62f346ff0c25dca",
+      "sensitivity_difference_nm_per_kg": 0.120653030154934
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "1976e24cbd6cf0981c6b535e8f075d76df9a328f6b0ab2019dcf4b3675381aee",
+      "sensitivity_difference_nm_per_kg": 0.040684728849221585
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "c9ea1fbe6cf2f72f52f96792987e2b5663b8d561e73ef1b22a267cab648b0ca4",
+      "sensitivity_difference_nm_per_kg": 0.08095375179085851
+    },
+    {
+      "observable": true,
+      "second_pose_sha256": "7df5361a412f0e925e6aa0241ed356479aeb24940ae41c9aba4782f6373869c7",
+      "sensitivity_difference_nm_per_kg": 0.1207267437465438
+    }
+  ],
+  "content_sha256": "5b292cf6266962a117b599c9e8926e9cfcace0d9edfd0da9b215f37d0970e2c5",
+  "first_pose": "15bbf5a872115f6ba59fd5f6a64f0a0ac35ce5b2bfa08170f6229569ff273d4f",
+  "first_task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+  "fit_measurements": [
+    {
+      "background_nm": 1.8804817205683617,
+      "observation_nm": 2.455731012479851,
+      "pose_sha256": "15bbf5a872115f6ba59fd5f6a64f0a0ac35ce5b2bfa08170f6229569ff273d4f",
+      "sensitivity_nm_per_kg": 1.9552281135993739
+    },
+    {
+      "background_nm": 1.7042660319508098,
+      "observation_nm": 2.212730082764564,
+      "pose_sha256": "86f05d253973f5695df7853e2079b65f9fd446bcecf6a91970e3550433b26daa",
+      "sensitivity_nm_per_kg": 1.7066216271582508
+    }
+  ],
+  "joint_names": [
+    "j1_base_yaw",
+    "j2_shoulder",
+    "j3_elbow",
+    "j4_wrist_roll",
+    "j5_wrist_pitch",
+    "j6_tool_roll"
+  ],
+  "mass_truth_kg": 0.26863836923076934,
+  "nominal_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "one_hold_zero_bias": {
+    "bias_error_nm": -0.05,
+    "bias_nm": 0.0,
+    "mass_error_kg": 0.02557246372033556,
+    "mass_kg": 0.2942108329511049,
+    "status": "identified"
+  },
+  "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+  "repeated_pose_control": {
+    "bias_nm": null,
+    "mass_kg": null,
+    "status": "unobservable"
+  },
+  "schema": "daedalus.bc_two_hold.v1",
+  "scope": "Select the second development pose by maximum absolute difference in shoulder gravity sensitivity. A one-hold estimate assumes zero offset; arbitrary mass and bias cannot be separated with one scalar reading. Report signed prediction minus observation or truth. Error gains bound the two parameter errors per unit independent absolute observation error at each hold. Noiseless static model with known CoM, other links and no payload, bias drift or friction.",
+  "second_pose": "86f05d253973f5695df7853e2079b65f9fd446bcecf6a91970e3550433b26daa",
+  "second_pose_origins": [
+    {
+      "knot": 0,
+      "policy": "learned",
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100"
+    },
+    {
+      "knot": 0,
+      "policy": "teacher",
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100"
+    }
+  ],
+  "selected_joint": "j2_shoulder",
+  "sensitivity_floor_nm_per_kg": 1e-09,
+  "source_sha256": "01b6c6eda270675e8e6cb356cb541089d8d4de6c1144f311d87124a2796ad7ae",
+  "split": "development",
+  "synthetic_sensor_offset_nm": 0.05,
+  "two_hold": {
+    "bias_error_gain_nm_per_nm": 14.729502006074378,
+    "bias_error_nm": -2.400857290751901e-15,
+    "bias_nm": 0.0499999999999976,
+    "mass_error_gain_kg_per_nm": 8.044842387785629,
+    "mass_error_kg": 1.27675647831893e-15,
+    "mass_kg": 0.2686383692307706,
+    "status": "identified"
+  },
+  "validation": [
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.04482918493921639,
+            0.014756398001872117,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": -0.005170815060783429
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            2.220446049250313e-15,
+            8.881784197001252e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 0.0
+        }
+      },
+      "observed_shoulder_nm": 2.2558134772593013,
+      "pose_sha256": "91182dd590d72b92db92a658fb7e9dce14d791d47f547a2013561d600a6e6764"
+    },
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.0460110497014683,
+            0.014683581749196595,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": -0.003988950298531524
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            2.6645352591003757e-15,
+            6.661338147750939e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 4.440892098500626e-16
+        }
+      },
+      "observed_shoulder_nm": 2.2988813367506524,
+      "pose_sha256": "e195fdb1c15e1cee13962153e86591459ad66b419f99a759f0abab5871270fdc"
+    },
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.047183886803576325,
+            0.014617277317836352,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": -0.0028161131964234976
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            2.220446049250313e-15,
+            8.881784197001252e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 0.0
+        }
+      },
+      "observed_shoulder_nm": 2.341791051848288,
+      "pose_sha256": "237f3694a05e17600fa99ae8d52dd1eec9d865017471ce0b072878501622773f"
+    },
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.04483140538578301,
+            0.014756240880243965,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": -0.005168594614216815
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            2.220446049250313e-15,
+            8.881784197001252e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 0.0
+        }
+      },
+      "observed_shoulder_nm": 2.2558938121175403,
+      "pose_sha256": "15ead91e6ada83515425f453369a5dec01a1907df0b2528d36d15fef9e2e9be9"
+    },
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.04601326498501823,
+            0.014683436333499555,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": -0.0039867350149815906
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            2.6645352591003757e-15,
+            8.881784197001252e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 4.440892098500626e-16
+        }
+      },
+      "observed_shoulder_nm": 2.2989618118718855,
+      "pose_sha256": "ce753656e2bbbc957264cd9e2798c4129fc71f108ab6bd1da25a8c81ae243a81"
+    },
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.04718608850656736,
+            0.014617144987238984,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": -0.002813911493432464
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            1.7763568394002505e-15,
+            8.881784197001252e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": -4.440892098500626e-16
+        }
+      },
+      "observed_shoulder_nm": 2.3418713834480114,
+      "pose_sha256": "dc9b8f2c9f1c01eee5529d07af4c67324e060bf992f69b67087af9203afc83f6"
+    },
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.05103848969775715,
+            0.014818022720195945,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 0.0010384896977573277
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            3.1086244689504383e-15,
+            6.661338147750939e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 8.881784197001252e-16
+        }
+      },
+      "observed_shoulder_nm": 2.4939751039548983,
+      "pose_sha256": "e7347065b55882ca379702209afbd10073713aa1225078ef7c9b7bfa407f0d91"
+    },
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.052068280869471906,
+            0.014776014040615681,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 0.0020682808694720833
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            3.1086244689504383e-15,
+            6.661338147750939e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 8.881784197001252e-16
+        }
+      },
+      "observed_shoulder_nm": 2.532090477847466,
+      "pose_sha256": "7f1ed4d2d9d1e17b5dd1bc4ef2ac8b001deb9f57af2255db9a600b127e1a68dd"
+    },
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.05308539523638567,
+            0.01474209138463678,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 0.003085395236385846
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            2.220446049250313e-15,
+            6.661338147750939e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 0.0
+        }
+      },
+      "observed_shoulder_nm": 2.5699441296589067,
+      "pose_sha256": "c88c800a70877840804ff32cca6a31f5dc365f3b9f016579c62f346ff0c25dca"
+    },
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.05104040875246829,
+            0.01481792015220118,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 0.001040408752468469
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            2.220446049250313e-15,
+            4.440892098500626e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 0.0
+        }
+      },
+      "observed_shoulder_nm": 2.4940454575149125,
+      "pose_sha256": "1976e24cbd6cf0981c6b535e8f075d76df9a328f6b0ab2019dcf4b3675381aee"
+    },
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.052070186880696756,
+            0.01477592619099255,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 0.0020701868806969337
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            2.6645352591003757e-15,
+            8.881784197001252e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 4.440892098500626e-16
+        }
+      },
+      "observed_shoulder_nm": 2.532160741322868,
+      "pose_sha256": "c9ea1fbe6cf2f72f52f96792987e2b5663b8d561e73ef1b22a267cab648b0ca4"
+    },
+    {
+      "models": {
+        "one_hold_zero_bias": {
+          "physical_torque_errors_nm": [
+            0.0,
+            0.05308728027453302,
+            0.014742019768049675,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 0.0030872802745331995
+        },
+        "two_hold": {
+          "physical_torque_errors_nm": [
+            0.0,
+            3.1086244689504383e-15,
+            4.440892098500626e-16,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "shoulder_sensor_error_nm": 8.881784197001252e-16
+        }
+      },
+      "observed_shoulder_nm": 2.5700140385087122,
+      "pose_sha256": "7df5361a412f0e925e6aa0241ed356479aeb24940ae41c9aba4782f6373869c7"
+    }
+  ]
+}

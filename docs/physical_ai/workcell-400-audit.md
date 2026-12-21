@@ -40,3 +40,5 @@ With a synthetic 1 µm positioning disk and exact inward directions, [11 magnitu
 ## Reporting status
 
 Six [existing WEB report titles](web-report-index.md) reference job 400. They cover marker readability, roller spans, tray selection, inspection-face tilt, cable inspection and grasp centres. The present study adds an insertion consequence to the geometry evidence. It is a local analysis of the original export. No additional report was submitted.
+
+The [mid-height ring study](pai-2-compression.md#target-selection-from-mid-height-rings) varies the visual target while retaining this collision layer. The inner and outer circle fits disagree at 15 of 36 export sites.

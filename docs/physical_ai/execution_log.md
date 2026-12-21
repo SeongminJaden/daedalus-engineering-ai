@@ -17322,3 +17322,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Static calibration](pai-4-demonstrations.md#identifying-forearm-mass-from-a-static-hold) recovered the synthetic mass without observation noise. Next introduce a constant shoulder torque bias. Compare one hold against a two-pose mass and bias fit with the second pose selected by geometry alone. Reserve the remaining poses for validation, retain degenerate pairs and report conditioning and signed errors.
 
 [Job 400 audit](workcell-400-audit.md) verified all 72 axes against the source and original visual export. The six relevant titles were checked in the issue list. No new report. The two optional MuJoCo regressions were skipped locally. Next check transfer of the targeting assumption by comparing bounding-box and geometric ring centres with the same collision layer and nominal pin, using archived estimates where available. WEB reports remain New (17, no replies), changelog 2.0.16. No uploads, spending or provisioning. Await verified pricing and APP eligibility.
+
+### Bias identification and ring targeting — 2026-12-21 KST
+
+[Two holds](pai-4-demonstrations.md#separating-mass-and-sensor-bias) separated synthetic forearm mass and a constant shoulder offset. The single-hold estimate was 25.572 g high. Next add an unknown payload mass at a fixed tool point. Select three development holds by geometry, report rank and error amplification, and validate on the remaining poses.
+
+[Job 400 targeting](pai-2-compression.md#target-selection-from-mid-height-rings) yielded 0, 14 and 17 passes for box, inner and outer centres. Next compare a fixed multi-height median against single slices across four trays. WEB still shows 17 New reports without replies. Await a verified quote for the imported scene and confirmation of APP eligibility and billing. No new service run, report, credit use or cloud provisioning.

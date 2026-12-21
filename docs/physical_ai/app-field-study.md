@@ -779,3 +779,5 @@ Compare the nominal 19.960 mm pin with the [19.929 and 19.930 mm diagnostic gaug
 ### Baseline integrity check
 
 Run the [job 400 audit](workcell-400-audit.md) before a cross-platform comparison. Its visual input is digest-locked to the WEB baseline. Keep any APP export and its independently computed offsets in a separate record.
+
+The [mid-height ring study](pai-2-compression.md#target-selection-from-mid-height-rings) supplies a local control for a future authorized APP export. Freeze the targeting rule before comparison. The current export comes from WEB only.

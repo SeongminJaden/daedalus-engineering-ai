@@ -3440,3 +3440,5 @@ In the [four controller assignments](pai-4-demonstrations.md#controller-inertia-
 ### Static calibration before motion
 
 [A single synthetic shoulder torque](pai-4-demonstrations.md#identifying-forearm-mass-from-a-static-hold) recovered the lighter forearm mass under known geometry and background loads. Rotational inertia remains unidentified. The next test is sensitivity to biased torque observations.
+
+The [two-hold experiment](pai-4-demonstrations.md#separating-mass-and-sensor-bias) isolates a constant sensor offset before updating the arm model. A 0.050 N·m offset otherwise introduces a 25.572 g mass error in the first hold.

@@ -14351,3 +14351,17 @@ Run `python -m scripts.workcell_heading_gauge` for the [diagnostic results](work
 ### Reproducing the workcell result
 
 The [job 400 audit](workcell-400-audit.md) reconstructs source and optional export targets, checks archived contacts and repeats the insertion sweeps without a new optimizer run.
+
+### Target selection from mid-height rings
+
+How much of the insertion result depends on how the robot locates a bushing? We intersected each visual mesh at the midpoint of its vertical bounds. A 15 mm radius around the bounding-box axis separates inner and outer profiles. Each circle fit uses algebraic least squares with two Gauss points per segment weighted by segment length. Only the horizontal target changes. Every test sweeps a vertical 19.960 mm pin through the same source-derived collision layer without correction.
+
+| Visual target | Source passes | Job 400 passes | Job 400 signed radial gap (µm) |
+| --- | ---: | ---: | ---: |
+| Bounding-box centre | 36/36 | 0/36 | −342.719 to −2.922 |
+| Inner circle | 36/36 | 14/36 | −49.831 to +15.099 |
+| Outer circle | 36/36 | 17/36 | −27.244 to +14.234 |
+
+Only eight sites passed with both circles. Six passed only with the inner fit, nine only with the outer fit and thirteen with neither. The higher aggregate count for the outer fit therefore hides six regressions relative to the inner fit. These are simulated targeting decisions on one archived export. They do not establish physical insertion performance.
+
+Run `python -m scripts.workcell_ring_center path/to/workcell_glb.low.glb` with the registered export. The facet clearance sign agreed with the rigid sweep for [all 216 decisions](workcell-ring-center-400.json).

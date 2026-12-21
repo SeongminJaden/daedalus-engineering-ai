@@ -321,3 +321,13 @@ At the initial development pose, we decomposed static holding torque into the co
 Subtracting 1.880482 N·m of background torque from the synthetic 2.405731 N·m observation and dividing by 1.955228 N·m/kg recovered 0.268638 kg. The original controller assumed 0.351901 kg. Across 13 distinct development poses excluded from fitting, the maximum absolute joint torque error fell from 0.172849 N·m to below 10⁻¹⁵ N·m.
 
 This agreement tests the algebra in a noiseless simulation using the same gravity model for observation and prediction. A single hold cannot identify rotational inertia or separate mass from unknown payload and sensor bias. Run `python -m projects.manipulator.embodiment_behavior_clone_mass_calibration` for the [fit and validation poses](embodiment-behavior-clone-mass-calibration-v1.json).
+
+### Separating mass and sensor bias
+
+We added 0.050 N·m to the synthetic shoulder reading. After subtraction of known background torque, a static reading follows `y = s m + b`. One hold with the offset fixed to zero overestimated forearm mass by 25.572 g. Repeating the same pose leaves the two unknowns inseparable.
+
+Keeping the original hold, we selected the largest absolute sensitivity change among 13 alternatives before generating readings. The two sensitivities were 1.955228 and 1.706622 N·m/kg. Differencing the measurements recovered 268.638 g and an offset of 0.050000 N·m. Across the remaining 12 development poses, the maximum absolute joint torque error fell from 0.053087 N·m to below 4 × 10⁻¹⁵ N·m across all six joints.
+
+This agreement follows from using the same static model with a known centre of mass, no payload, no friction and a constant offset. Independent errors bounded by 1 mN·m per hold can shift mass by up to 8.045 g and offset by 14.730 mN·m. These bounds follow from dividing the difference of two errors by the sensitivity difference and substituting the mass estimate into the first equation.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_bias_calibration` to reproduce the [pose selection and signed errors](embodiment-behavior-clone-bias-calibration-v1.json).

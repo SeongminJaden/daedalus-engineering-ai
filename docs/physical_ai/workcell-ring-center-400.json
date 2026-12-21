@@ -1,0 +1,2616 @@
+{
+  "schema": "daedalus.workcell_ring_center.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "export_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "contacts_sha256": "573466f9e311fbc072f7e6bf3bc84fac16ab4d7ac413b00d9ac8d325eac6348d",
+  "scope": "Vertical 19.96 mm pin, source collision layer, mid-height ring fits, no corrective motion.",
+  "rows": [
+    {
+      "scene": "source",
+      "name": "bushing-0-0",
+      "method": "box",
+      "offset_xz_m": [
+        0.0,
+        0.0
+      ],
+      "gap_um": 16.966249854860962,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-0",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.9618397704979085e-10,
+        5.5012933097842165e-09
+      ],
+      "gap_um": 16.965836440518274,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-0",
+      "method": "outer",
+      "offset_xz_m": [
+        -2.4158447291255936e-10,
+        8.331410117357052e-09
+      ],
+      "gap_um": 16.9630310174404,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-1",
+      "method": "box",
+      "offset_xz_m": [
+        -1.47362921865124e-09,
+        0.0
+      ],
+      "gap_um": 16.96615712926293,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-1",
+      "method": "inner",
+      "offset_xz_m": [
+        6.551032633028697e-11,
+        5.5012945310295436e-09
+      ],
+      "gap_um": 16.965804405463107,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-1",
+      "method": "outer",
+      "offset_xz_m": [
+        3.3917209318889974e-11,
+        8.331410228379355e-09
+      ],
+      "gap_um": 16.96299944040254,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-2",
+      "method": "box",
+      "offset_xz_m": [
+        2.4481119353936265e-09,
+        0.0
+      ],
+      "gap_um": 16.965831267616235,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-2",
+      "method": "inner",
+      "offset_xz_m": [
+        -7.213913633119517e-10,
+        5.501310740285703e-09
+      ],
+      "gap_um": 16.965781100913844,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-2",
+      "method": "outer",
+      "offset_xz_m": [
+        2.7902996579953765e-10,
+        8.331403789085812e-09
+      ],
+      "gap_um": 16.96296944268816,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-3",
+      "method": "box",
+      "offset_xz_m": [
+        0.0,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.964455496922685,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-3",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.9618381572050758e-10,
+        1.0715411891126791e-08
+      ],
+      "gap_um": 16.96066153369577,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-3",
+      "method": "outer",
+      "offset_xz_m": [
+        -2.4158482679614846e-10,
+        9.233007469688914e-09
+      ],
+      "gap_um": 16.962136200310283,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-4",
+      "method": "box",
+      "offset_xz_m": [
+        -1.47362921865124e-09,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.964332108529433,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-4",
+      "method": "inner",
+      "offset_xz_m": [
+        6.551043041369553e-11,
+        1.0715415332818168e-08
+      ],
+      "gap_um": 16.960629496444447,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-4",
+      "method": "outer",
+      "offset_xz_m": [
+        3.392298941751193e-11,
+        9.233004916175958e-09
+      ],
+      "gap_um": 16.962104625277767,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-5",
+      "method": "box",
+      "offset_xz_m": [
+        2.4481119353936265e-09,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.964155825003463,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-5",
+      "method": "inner",
+      "offset_xz_m": [
+        -7.213923347570983e-10,
+        1.0715421217000198e-08
+      ],
+      "gap_um": 16.960606201888925,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-5",
+      "method": "outer",
+      "offset_xz_m": [
+        2.790376540939832e-10,
+        9.233012798759432e-09
+      ],
+      "gap_um": 16.962074613114872,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-6",
+      "method": "box",
+      "offset_xz_m": [
+        0.0,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.958909584472924,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-6",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.9618350867445233e-10,
+        9.915599230581051e-09
+      ],
+      "gap_um": 16.961455331481954,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-6",
+      "method": "outer",
+      "offset_xz_m": [
+        -2.41584825061425e-10,
+        1.0091935953582265e-08
+      ],
+      "gap_um": 16.961283731209768,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-7",
+      "method": "box",
+      "offset_xz_m": [
+        -1.47362921865124e-09,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.95878619592181,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-7",
+      "method": "inner",
+      "offset_xz_m": [
+        6.550712750019727e-11,
+        9.915594900711255e-09
+      ],
+      "gap_um": 16.961423302383828,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-7",
+      "method": "outer",
+      "offset_xz_m": [
+        3.392298941751193e-11,
+        1.0091938507095222e-08
+      ],
+      "gap_um": 16.961252151132673,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-8",
+      "method": "box",
+      "offset_xz_m": [
+        2.4481119353936265e-09,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.958609912553698,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-8",
+      "method": "inner",
+      "offset_xz_m": [
+        -7.213746544554311e-10,
+        9.915584242570219e-09
+      ],
+      "gap_um": 16.961400026030763,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-0-8",
+      "method": "outer",
+      "offset_xz_m": [
+        2.790376540939832e-10,
+        1.0091930624511747e-08
+      ],
+      "gap_um": 16.96122215461525,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-0",
+      "method": "box",
+      "offset_xz_m": [
+        -2.159994572092927e-09,
+        0.0
+      ],
+      "gap_um": 16.966039771972376,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-0",
+      "method": "inner",
+      "offset_xz_m": [
+        3.893805833321551e-10,
+        5.501255562201379e-09
+      ],
+      "gap_um": 16.96576479937387,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-0",
+      "method": "outer",
+      "offset_xz_m": [
+        -2.1476836975509173e-10,
+        8.331417444829015e-09
+      ],
+      "gap_um": 16.963029874693046,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-1",
+      "method": "box",
+      "offset_xz_m": [
+        -2.257007303274605e-09,
+        0.0
+      ],
+      "gap_um": 16.966023184376496,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-1",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.0605459843660014e-09,
+        5.5012606692272925e-09
+      ],
+      "gap_um": 16.965739634972053,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-1",
+      "method": "outer",
+      "offset_xz_m": [
+        -1.0745703216130664e-09,
+        8.331435541464316e-09
+      ],
+      "gap_um": 16.962929027100614,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-2",
+      "method": "box",
+      "offset_xz_m": [
+        -9.067303630150292e-09,
+        0.0
+      ],
+      "gap_um": 16.964858734690516,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-2",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.380559666586123e-09,
+        5.501317956735363e-09
+      ],
+      "gap_um": 16.965700405506894,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-2",
+      "method": "outer",
+      "offset_xz_m": [
+        6.756357140424996e-10,
+        8.331416112561385e-09
+      ],
+      "gap_um": 16.96292088218358,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-3",
+      "method": "box",
+      "offset_xz_m": [
+        -2.159994572092927e-09,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.964248091116616,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-3",
+      "method": "inner",
+      "offset_xz_m": [
+        3.8937963964258415e-10,
+        1.0715388909510182e-08
+      ],
+      "gap_um": 16.960589878033463,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-3",
+      "method": "outer",
+      "offset_xz_m": [
+        -2.1478069323066507e-10,
+        9.233007580711217e-09
+      ],
+      "gap_um": 16.962135066302466,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-4",
+      "method": "box",
+      "offset_xz_m": [
+        -2.257007303274605e-09,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.96423621586757,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-4",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.0605467060109675e-09,
+        1.0715391463023138e-08
+      ],
+      "gap_um": 16.960564715813934,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-4",
+      "method": "outer",
+      "offset_xz_m": [
+        -1.0745675460555049e-09,
+        9.233015130227784e-09
+      ],
+      "gap_um": 16.962034227982134,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-5",
+      "method": "box",
+      "offset_xz_m": [
+        -9.067303630150292e-09,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.96340257313633,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-5",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.3805412923950655e-09,
+        1.0715427434249136e-08
+      ],
+      "gap_um": 16.960525509840394,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-5",
+      "method": "outer",
+      "offset_xz_m": [
+        6.756448178713015e-10,
+        9.233015685339296e-09
+      ],
+      "gap_um": 16.96202606180433,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-6",
+      "method": "box",
+      "offset_xz_m": [
+        -2.159994572092927e-09,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.958702178507256,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-6",
+      "method": "inner",
+      "offset_xz_m": [
+        3.893502742435828e-10,
+        9.915610332811298e-09
+      ],
+      "gap_um": 16.961383645623314,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-6",
+      "method": "outer",
+      "offset_xz_m": [
+        -2.1478069323066507e-10,
+        1.0091935953582265e-08
+      ],
+      "gap_um": 16.961282597335522,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-7",
+      "method": "box",
+      "offset_xz_m": [
+        -2.257007303274605e-09,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.958690303259942,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-7",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.0605464284552113e-09,
+        9.915610110766693e-09
+      ],
+      "gap_um": 16.961358482621424,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-7",
+      "method": "outer",
+      "offset_xz_m": [
+        -1.0745675460555049e-09,
+        1.0091928293043395e-08
+      ],
+      "gap_um": 16.961181774086466,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-8",
+      "method": "box",
+      "offset_xz_m": [
+        -9.067303630150292e-09,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.957856660526975,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-8",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.3804965504071731e-09,
+        9.91559512275586e-09
+      ],
+      "gap_um": 16.961319332667312,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-1-8",
+      "method": "outer",
+      "offset_xz_m": [
+        6.756448178713015e-10,
+        1.0091927737931883e-08
+      ],
+      "gap_um": 16.9611736090345,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-0",
+      "method": "box",
+      "offset_xz_m": [
+        1.7011135833300273e-09,
+        0.0
+      ],
+      "gap_um": 16.96595899216072,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-0",
+      "method": "inner",
+      "offset_xz_m": [
+        3.3074631922147546e-10,
+        5.5012416844135714e-09
+      ],
+      "gap_um": 16.965771990532993,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-0",
+      "method": "outer",
+      "offset_xz_m": [
+        1.7007396602153335e-09,
+        8.331410228379355e-09
+      ],
+      "gap_um": 16.96279540566205,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-1",
+      "method": "box",
+      "offset_xz_m": [
+        -7.45689165970731e-09,
+        0.0
+      ],
+      "gap_um": 16.965134088893496,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-1",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.5014861576290173e-09,
+        5.501187394507667e-09
+      ],
+      "gap_um": 16.96568573257562,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-1",
+      "method": "outer",
+      "offset_xz_m": [
+        2.5785144019963013e-09,
+        8.331381917692227e-09
+      ],
+      "gap_um": 16.96268798587891,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-2",
+      "method": "box",
+      "offset_xz_m": [
+        1.4700824557678516e-08,
+        0.0
+      ],
+      "gap_um": 16.963736253436736,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-2",
+      "method": "inner",
+      "offset_xz_m": [
+        -7.292877413078713e-10,
+        5.501306077349e-09
+      ],
+      "gap_um": 16.965780138954166,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-2",
+      "method": "outer",
+      "offset_xz_m": [
+        3.554669558702983e-09,
+        8.331398571037596e-09
+      ],
+      "gap_um": 16.962568478781982,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-3",
+      "method": "box",
+      "offset_xz_m": [
+        1.7011135833300273e-09,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.964247264624962,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-3",
+      "method": "inner",
+      "offset_xz_m": [
+        3.307470963775927e-10,
+        1.0715364373581338e-08
+      ],
+      "gap_um": 16.960597079559296,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-3",
+      "method": "outer",
+      "offset_xz_m": [
+        1.7007396602153335e-09,
+        9.233017350673833e-09
+      ],
+      "gap_um": 16.961900578904217,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-4",
+      "method": "box",
+      "offset_xz_m": [
+        -7.45689165970731e-09,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.963599702331244,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-4",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.501431867723113e-09,
+        1.0715322296128704e-08
+      ],
+      "gap_um": 16.96051081607336,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-4",
+      "method": "outer",
+      "offset_xz_m": [
+        2.5784631096925636e-09,
+        9.232990039187428e-09
+      ],
+      "gap_um": 16.96179316440678,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-5",
+      "method": "box",
+      "offset_xz_m": [
+        1.4700824557678516e-08,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.96221794809591,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-5",
+      "method": "inner",
+      "offset_xz_m": [
+        -7.292001447112284e-10,
+        1.0715395015736817e-08
+      ],
+      "gap_um": 16.96060527214653,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-5",
+      "method": "outer",
+      "offset_xz_m": [
+        3.5546025012322957e-09,
+        9.233004916175958e-09
+      ],
+      "gap_um": 16.961673661003083,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-6",
+      "method": "box",
+      "offset_xz_m": [
+        1.7011135833300273e-09,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.958701352175197,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-6",
+      "method": "inner",
+      "offset_xz_m": [
+        3.3074687433298777e-10,
+        9.91559423457744e-09
+      ],
+      "gap_um": 16.96139083520731,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-6",
+      "method": "outer",
+      "offset_xz_m": [
+        1.7007396602153335e-09,
+        1.0091926072597346e-08
+      ],
+      "gap_um": 16.96104812944077,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-7",
+      "method": "box",
+      "offset_xz_m": [
+        -7.45689165970731e-09,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.958053789721887,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-7",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.5013739140812277e-09,
+        9.915631093981858e-09
+      ],
+      "gap_um": 16.96130450046761,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-7",
+      "method": "outer",
+      "offset_xz_m": [
+        2.5784631096925636e-09,
+        1.0091953384083752e-08
+      ],
+      "gap_um": 16.96094066073149,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-8",
+      "method": "box",
+      "offset_xz_m": [
+        1.4700824557678516e-08,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.957109396358028,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-8",
+      "method": "inner",
+      "offset_xz_m": [
+        -7.291157677613569e-10,
+        9.915597898313422e-09
+      ],
+      "gap_um": 16.961399064893342,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-2-8",
+      "method": "outer",
+      "offset_xz_m": [
+        3.5546025012322957e-09,
+        1.0091938507095222e-08
+      ],
+      "gap_um": 16.960821186857988,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-0",
+      "method": "box",
+      "offset_xz_m": [
+        1.0432262720350138e-08,
+        0.0
+      ],
+      "gap_um": 16.964466107946897,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-0",
+      "method": "inner",
+      "offset_xz_m": [
+        4.93088547770526e-09,
+        5.501377242644878e-09
+      ],
+      "gap_um": 16.96520875570963,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-0",
+      "method": "outer",
+      "offset_xz_m": [
+        2.1008866868399423e-09,
+        8.331376033510196e-09
+      ],
+      "gap_um": 16.962746457842293,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-1",
+      "method": "box",
+      "offset_xz_m": [
+        3.5637587325609843e-09,
+        0.0
+      ],
+      "gap_um": 16.965640510194223,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-1",
+      "method": "inner",
+      "offset_xz_m": [
+        -2.832452050682832e-10,
+        5.501323840917394e-09
+      ],
+      "gap_um": 16.965834721020464,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-1",
+      "method": "outer",
+      "offset_xz_m": [
+        1.1992553616835266e-09,
+        8.331460743526975e-09
+      ],
+      "gap_um": 16.962856741921037,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-2",
+      "method": "box",
+      "offset_xz_m": [
+        -2.024176715131887e-09,
+        0.0
+      ],
+      "gap_um": 16.9660629946132,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-2",
+      "method": "inner",
+      "offset_xz_m": [
+        5.167249961246512e-10,
+        5.501325062162721e-09
+      ],
+      "gap_um": 16.965749142243762,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-2",
+      "method": "outer",
+      "offset_xz_m": [
+        3.4032665574557086e-10,
+        8.331460743526975e-09
+      ],
+      "gap_um": 16.962961882870804,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-3",
+      "method": "box",
+      "offset_xz_m": [
+        1.0432262720350138e-08,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.963178489879173,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-3",
+      "method": "inner",
+      "offset_xz_m": [
+        4.930938879432745e-09,
+        1.0715507925418422e-08
+      ],
+      "gap_um": 16.96003383036028,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-3",
+      "method": "outer",
+      "offset_xz_m": [
+        2.1008019768231634e-09,
+        9.233007358666612e-09
+      ],
+      "gap_um": 16.96185161743219,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-4",
+      "method": "box",
+      "offset_xz_m": [
+        3.5637587325609843e-09,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.96401925934711,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-4",
+      "method": "inner",
+      "offset_xz_m": [
+        -2.8319269151921844e-10,
+        1.0715455411869357e-08
+      ],
+      "gap_um": 16.960659807607747,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-4",
+      "method": "outer",
+      "offset_xz_m": [
+        1.1992498105684035e-09,
+        9.233012909781735e-09
+      ],
+      "gap_um": 16.96196197038466,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-5",
+      "method": "box",
+      "offset_xz_m": [
+        -2.024176715131887e-09,
+        6.868503987789154e-09
+      ],
+      "gap_um": 16.964264716467017,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-5",
+      "method": "inner",
+      "offset_xz_m": [
+        5.166732597317036e-10,
+        1.0715456300047776e-08
+      ],
+      "gap_um": 16.960574229212682,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-5",
+      "method": "outer",
+      "offset_xz_m": [
+        3.40332206860694e-10,
+        9.233012909781735e-09
+      ],
+      "gap_um": 16.962067109974402,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-6",
+      "method": "box",
+      "offset_xz_m": [
+        1.0432262720350138e-08,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.95763257742941,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-6",
+      "method": "inner",
+      "offset_xz_m": [
+        4.9309376581874176e-09,
+        9.915537724225487e-09
+      ],
+      "gap_um": 16.96082778468791,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-6",
+      "method": "outer",
+      "offset_xz_m": [
+        2.1008019768231634e-09,
+        1.0091936064604567e-08
+      ],
+      "gap_um": 16.96099914813391,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-7",
+      "method": "box",
+      "offset_xz_m": [
+        3.5637587325609843e-09,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.958473346897346,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-7",
+      "method": "inner",
+      "offset_xz_m": [
+        -2.8319357969763814e-10,
+        9.915589460618435e-09
+      ],
+      "gap_um": 16.96145365823361,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-7",
+      "method": "outer",
+      "offset_xz_m": [
+        1.1992498105684035e-09,
+        1.0091930513489444e-08
+      ],
+      "gap_um": 16.961109512105345,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-8",
+      "method": "box",
+      "offset_xz_m": [
+        -2.024176715131887e-09,
+        1.2456439435482025e-08
+      ],
+      "gap_um": 16.958718803859394,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-8",
+      "method": "inner",
+      "offset_xz_m": [
+        5.16673814843216e-10,
+        9.915588905506922e-09
+      ],
+      "gap_um": 16.961368081290505,
+      "contact_mm": null
+    },
+    {
+      "scene": "source",
+      "name": "bushing-3-8",
+      "method": "outer",
+      "offset_xz_m": [
+        3.40332206860694e-10,
+        1.0091930513489444e-08
+      ],
+      "gap_um": 16.961214651696825,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-0",
+      "method": "box",
+      "offset_xz_m": [
+        9.888969361782074e-05,
+        -2.4437904357910156e-05
+      ],
+      "gap_um": -84.85355204692658,
+      "contact_mm": [
+        0.9151060578356005,
+        0.915111660673233
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-0",
+      "method": "inner",
+      "offset_xz_m": [
+        -3.6412956495954912e-06,
+        -1.476773167274903e-05
+      ],
+      "gap_um": 1.7610943797551766,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-0",
+      "method": "outer",
+      "offset_xz_m": [
+        2.520792983014969e-06,
+        3.362366724601884e-06
+      ],
+      "gap_um": 12.798344459752018,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-1",
+      "method": "box",
+      "offset_xz_m": [
+        0.0001152068541410145,
+        -0.00010502338409423828
+      ],
+      "gap_um": -138.86248766813853,
+      "contact_mm": [
+        0.8610778945495672,
+        0.8610834973871997
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-1",
+      "method": "inner",
+      "offset_xz_m": [
+        3.853334465814262e-07,
+        -2.8932511046964038e-06
+      ],
+      "gap_um": 14.049719440091188,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-1",
+      "method": "outer",
+      "offset_xz_m": [
+        -5.436191759362885e-06,
+        -9.880340932078013e-07
+      ],
+      "gap_um": 11.463200343403077,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-2",
+      "method": "box",
+      "offset_xz_m": [
+        0.00013152754738943173,
+        1.5854835510253906e-05
+      ],
+      "gap_um": -115.49063247413838,
+      "contact_mm": [
+        0.884458535988188,
+        0.8844641388258205
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-2",
+      "method": "inner",
+      "offset_xz_m": [
+        1.700506539423219e-05,
+        -9.795589438699182e-06
+      ],
+      "gap_um": -2.6416278938977413,
+      "contact_mm": [
+        0.9973445085990984,
+        0.9973501114367309
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-2",
+      "method": "outer",
+      "offset_xz_m": [
+        -2.441854085938333e-05,
+        8.815054454047733e-06
+      ],
+      "gap_um": -8.959541217374092,
+      "contact_mm": [
+        0.9910245077501258,
+        0.9910301105877584
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-3",
+      "method": "box",
+      "offset_xz_m": [
+        1.8319115042686462e-05,
+        3.982277121394873e-05
+      ],
+      "gap_um": -26.855571855272444,
+      "contact_mm": [
+        0.9731234415156673,
+        0.9731290443532994
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-3",
+      "method": "inner",
+      "offset_xz_m": [
+        1.7973695571899678e-06,
+        -5.593170242512713e-07
+      ],
+      "gap_um": 15.098606357309697,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-3",
+      "method": "outer",
+      "offset_xz_m": [
+        -5.298409011941438e-06,
+        4.961696388083858e-06
+      ],
+      "gap_um": 9.735328168947177,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-4",
+      "method": "box",
+      "offset_xz_m": [
+        -0.00012650488158438833,
+        -4.6996865421533585e-07
+      ],
+      "gap_um": -109.49063057427017,
+      "contact_mm": [
+        0.8904647779297656,
+        0.8904703807673977
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-4",
+      "method": "inner",
+      "offset_xz_m": [
+        -3.857330237166945e-08,
+        -5.460039939175765e-06
+      ],
+      "gap_um": 11.521956804469436,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-4",
+      "method": "outer",
+      "offset_xz_m": [
+        1.2395109849058783e-05,
+        -2.7668802780933532e-05
+      ],
+      "gap_um": -13.343645132262576,
+      "contact_mm": [
+        0.9866374858842168,
+        0.9866430887218489
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-5",
+      "method": "box",
+      "offset_xz_m": [
+        9.124225810186459e-05,
+        8.011551108211279e-05
+      ],
+      "gap_um": -104.41958192795863,
+      "contact_mm": [
+        0.8955353459867874,
+        0.8955409488244195
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-5",
+      "method": "inner",
+      "offset_xz_m": [
+        1.9984254843452565e-06,
+        -1.0257886174813713e-05
+      ],
+      "gap_um": 6.517724589070323,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-5",
+      "method": "outer",
+      "offset_xz_m": [
+        1.4420187169905674e-05,
+        1.9024544664736354e-05
+      ],
+      "gap_um": -6.869766310179867,
+      "contact_mm": [
+        0.9931143661868878,
+        0.9931199690245203
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-6",
+      "method": "box",
+      "offset_xz_m": [
+        9.888969361782074e-05,
+        2.3496686480939388e-05
+      ],
+      "gap_um": -84.6407522362945,
+      "contact_mm": [
+        0.9153189656656195,
+        0.9153245685032516
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-6",
+      "method": "inner",
+      "offset_xz_m": [
+        -2.6673454834695576e-06,
+        -6.304665011169774e-06
+      ],
+      "gap_um": 10.129843655122539,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-6",
+      "method": "outer",
+      "offset_xz_m": [
+        7.2607704596026196e-06,
+        8.70620471971062e-06
+      ],
+      "gap_um": 5.662046768278514,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-7",
+      "method": "box",
+      "offset_xz_m": [
+        3.4636275565880226e-05,
+        2.3496686480939388e-05
+      ],
+      "gap_um": -24.859289159325296,
+      "contact_mm": [
+        0.9751180517126841,
+        0.9751236545503166
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-7",
+      "method": "inner",
+      "offset_xz_m": [
+        -6.27559513242254e-06,
+        -6.021542956813342e-06
+      ],
+      "gap_um": 8.294585828393444,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-7",
+      "method": "outer",
+      "offset_xz_m": [
+        5.5684490962160105e-06,
+        1.607541759818254e-05
+      ],
+      "gap_um": -0.018224972583164023,
+      "contact_mm": [
+        0.9999666366109068,
+        0.9999722394485393
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-8",
+      "method": "box",
+      "offset_xz_m": [
+        1.0671679526730316e-05,
+        -1.6796053387224674e-05
+      ],
+      "gap_um": -2.922451425821024,
+      "contact_mm": [
+        0.9970587638798634,
+        0.9970643667174954
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-8",
+      "method": "inner",
+      "offset_xz_m": [
+        9.947231583651295e-06,
+        -4.963981380501359e-06
+      ],
+      "gap_um": 5.869808700941642,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-0-8",
+      "method": "outer",
+      "offset_xz_m": [
+        1.3018352689492252e-05,
+        4.346074239713893e-06
+      ],
+      "gap_um": 3.2687699888043347,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-0",
+      "method": "box",
+      "offset_xz_m": [
+        5.247972973015935e-05,
+        5.614757537841797e-05
+      ],
+      "gap_um": -59.85930371409445,
+      "contact_mm": [
+        0.9401059193498891,
+        0.9401115221875211
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-0",
+      "method": "inner",
+      "offset_xz_m": [
+        1.8560654662214127e-05,
+        -1.4666704829302546e-05
+      ],
+      "gap_um": -6.672992705028524,
+      "contact_mm": [
+        0.9933104655040101,
+        0.9933160683416418
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-0",
+      "method": "outer",
+      "offset_xz_m": [
+        -1.6287551813209955e-05,
+        -9.420895027756337e-06
+      ],
+      "gap_um": -1.831781176759445,
+      "contact_mm": [
+        0.9981513172181167,
+        0.9981569200557487
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-1",
+      "method": "box",
+      "offset_xz_m": [
+        -1.1759273189249075e-05,
+        -0.00010502338409423828
+      ],
+      "gap_um": -88.70169238887893,
+      "contact_mm": [
+        0.9112569083823705,
+        0.9112625112200026
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-1",
+      "method": "inner",
+      "offset_xz_m": [
+        -2.588302110639873e-06,
+        -2.8307153538520424e-05
+      ],
+      "gap_um": -11.443464612476834,
+      "contact_mm": [
+        0.9885368478414871,
+        0.9885424506791192
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-1",
+      "method": "outer",
+      "offset_xz_m": [
+        -8.319707641202267e-06,
+        1.0252398624621684e-05
+      ],
+      "gap_um": 3.7988725700641157,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-2",
+      "method": "box",
+      "offset_xz_m": [
+        4.56558918288108e-06,
+        0.00021728873252868652
+      ],
+      "gap_um": -200.35404272103312,
+      "contact_mm": [
+        0.7995699430247218,
+        0.7995755458623535
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-2",
+      "method": "inner",
+      "offset_xz_m": [
+        -3.4170858780324664e-06,
+        -2.686166032206394e-05
+      ],
+      "gap_um": -10.106606422935482,
+      "contact_mm": [
+        0.9898759260355523,
+        0.9898815288731839
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-2",
+      "method": "outer",
+      "offset_xz_m": [
+        1.5409117798459437e-05,
+        -6.68805240411352e-07
+      ],
+      "gap_um": 1.5669344697079313,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-3",
+      "method": "box",
+      "offset_xz_m": [
+        -6.836868755194514e-05,
+        -8.102564606815577e-05
+      ],
+      "gap_um": -89.0352600599175,
+      "contact_mm": [
+        0.910920738124446,
+        0.9109263409620785
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-3",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.3418003999787764e-05,
+        1.0117770792184011e-05
+      ],
+      "gap_um": 0.19303433358881794,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-3",
+      "method": "outer",
+      "offset_xz_m": [
+        -1.8418147755272507e-06,
+        1.2914066130575996e-05
+      ],
+      "gap_um": 3.9289255862797607,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-4",
+      "method": "box",
+      "offset_xz_m": [
+        -1.1759273189249075e-05,
+        -0.00020190386567264795
+      ],
+      "gap_um": -185.2443707980496,
+      "contact_mm": [
+        0.8146920017936741,
+        0.8146976046313057
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-4",
+      "method": "inner",
+      "offset_xz_m": [
+        8.223733764356478e-06,
+        8.130440737663669e-06
+      ],
+      "gap_um": 5.431356912860563,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-4",
+      "method": "outer",
+      "offset_xz_m": [
+        1.0574520580008961e-05,
+        -1.2621237518328776e-05
+      ],
+      "gap_um": 0.5104964707815934,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-5",
+      "method": "box",
+      "offset_xz_m": [
+        -3.572715068528298e-05,
+        -4.07329061999917e-05
+      ],
+      "gap_um": -37.204576749256745,
+      "contact_mm": [
+        0.9627693975716056,
+        0.9627750004092377
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-5",
+      "method": "inner",
+      "offset_xz_m": [
+        -2.0077940595164545e-05,
+        4.753133101553786e-07
+      ],
+      "gap_um": -3.095877570601091,
+      "contact_mm": [
+        0.9968850759132692,
+        0.9968906787509013
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-5",
+      "method": "outer",
+      "offset_xz_m": [
+        1.7949258563576542e-05,
+        -1.2390256879157846e-05
+      ],
+      "gap_um": -4.821047375362653,
+      "contact_mm": [
+        0.9951594019225922,
+        0.9951650047602243
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-6",
+      "method": "box",
+      "offset_xz_m": [
+        -2.8090848844974925e-05,
+        -5.705899093300104e-05
+      ],
+      "gap_um": -46.610153012594665,
+      "contact_mm": [
+        0.953362233187363,
+        0.9533678360249951
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-6",
+      "method": "inner",
+      "offset_xz_m": [
+        2.9137851445371066e-05,
+        1.1396193399515475e-05
+      ],
+      "gap_um": -14.29204671025107,
+      "contact_mm": [
+        0.9856906063243969,
+        0.9856962091620294
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-6",
+      "method": "outer",
+      "offset_xz_m": [
+        -1.429275147735165e-05,
+        -5.555864913020514e-06
+      ],
+      "gap_um": 1.6499841016086314,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-7",
+      "method": "box",
+      "offset_xz_m": [
+        0.00014938188396101948,
+        6.378942634910345e-05
+      ],
+      "gap_um": -145.42206200891113,
+      "contact_mm": [
+        0.8545169716824152,
+        0.8545225745200469
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-7",
+      "method": "inner",
+      "offset_xz_m": [
+        4.616055579054201e-06,
+        -8.97265932919833e-06
+      ],
+      "gap_um": 6.896078857905607,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-7",
+      "method": "outer",
+      "offset_xz_m": [
+        -2.0165812427641594e-05,
+        9.836644757732493e-06
+      ],
+      "gap_um": -5.447695408446543,
+      "contact_mm": [
+        0.9945374869454331,
+        0.9945430897830643
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-8",
+      "method": "box",
+      "offset_xz_m": [
+        -3.572715068528298e-05,
+        0.00014434510376304388
+      ],
+      "gap_um": -131.66913938713122,
+      "contact_mm": [
+        0.8682775409067749,
+        0.868283143744407
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-8",
+      "method": "inner",
+      "offset_xz_m": [
+        1.5719254387536186e-05,
+        1.875180867783044e-05
+      ],
+      "gap_um": -7.469420575181851,
+      "contact_mm": [
+        0.9925148625602569,
+        0.992520465397889
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-1-8",
+      "method": "outer",
+      "offset_xz_m": [
+        1.4252122148727953e-05,
+        -2.0704835983487158e-05
+      ],
+      "gap_um": -8.15412016009695,
+      "contact_mm": [
+        0.9918257135315116,
+        0.9918313163691441
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-0",
+      "method": "box",
+      "offset_xz_m": [
+        -3.421136498749089e-05,
+        -2.4437904357910156e-05
+      ],
+      "gap_um": -25.0529604383324,
+      "contact_mm": [
+        0.9749219523955621,
+        0.9749275552331942
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-0",
+      "method": "inner",
+      "offset_xz_m": [
+        2.4009540282365904e-05,
+        4.241648965730427e-06
+      ],
+      "gap_um": -7.393324832311726,
+      "contact_mm": [
+        0.9925876994494738,
+        0.9925933022871058
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-0",
+      "method": "outer",
+      "offset_xz_m": [
+        2.9631081051917363e-05,
+        -3.0597210274319053e-06
+      ],
+      "gap_um": -12.797870233050707,
+      "contact_mm": [
+        0.9871809611345279,
+        0.98718656397216
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-1",
+      "method": "box",
+      "offset_xz_m": [
+        -0.0001387372676063814,
+        9.644031524658203e-05
+      ],
+      "gap_um": -151.9713708077186,
+      "contact_mm": [
+        0.8479672544905275,
+        0.8479728573281595
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-1",
+      "method": "inner",
+      "offset_xz_m": [
+        -2.7007124809852456e-06,
+        -1.2799404923824476e-05
+      ],
+      "gap_um": 3.8876649586915697,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-1",
+      "method": "outer",
+      "offset_xz_m": [
+        9.307001730185505e-06,
+        7.0193533738827085e-06
+      ],
+      "gap_um": 5.337359599190059,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-2",
+      "method": "box",
+      "offset_xz_m": [
+        7.899085515195026e-05,
+        1.5854835510253906e-05
+      ],
+      "gap_um": -63.55110835254592,
+      "contact_mm": [
+        0.9364136493503561,
+        0.9364192521879886
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-2",
+      "method": "inner",
+      "offset_xz_m": [
+        2.347554171822086e-05,
+        5.50263369609727e-05
+      ],
+      "gap_um": -42.84442134582997,
+      "contact_mm": [
+        0.9571273400761124,
+        0.957132942913745
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-2",
+      "method": "outer",
+      "offset_xz_m": [
+        9.60175275610542e-06,
+        1.5668092218534824e-05
+      ],
+      "gap_um": -1.3725083803199645,
+      "contact_mm": [
+        0.9986107499039467,
+        0.9986163527415788
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-3",
+      "method": "box",
+      "offset_xz_m": [
+        -7.450410485565495e-05,
+        -4.6996865421533585e-07
+      ],
+      "gap_um": -57.505516978036134,
+      "contact_mm": [
+        0.9424647139929903,
+        0.9424703168306223
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-3",
+      "method": "inner",
+      "offset_xz_m": [
+        2.228728111663969e-05,
+        3.5256908008540755e-05
+      ],
+      "gap_um": -24.708313717661245,
+      "contact_mm": [
+        0.9752693283287495,
+        0.975274931166382
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-3",
+      "method": "outer",
+      "offset_xz_m": [
+        -1.1056815767185313e-05,
+        2.261213453524924e-05
+      ],
+      "gap_um": -8.182677719164449,
+      "contact_mm": [
+        0.9917976993433517,
+        0.9918033021809838
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-4",
+      "method": "box",
+      "offset_xz_m": [
+        6.266682708966353e-05,
+        8.00857087597251e-05
+      ],
+      "gap_um": -84.6899637283998,
+      "contact_mm": [
+        0.9152685401269314,
+        0.9152741429645634
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-4",
+      "method": "inner",
+      "offset_xz_m": [
+        -4.598476472139623e-05,
+        -3.7947314787345476e-05
+      ],
+      "gap_um": -42.626685590817225,
+      "contact_mm": [
+        0.9573458507437635,
+        0.9573514535813961
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-4",
+      "method": "outer",
+      "offset_xz_m": [
+        4.789210211852968e-06,
+        5.844163508794686e-06
+      ],
+      "gap_um": 9.443565788122555,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-5",
+      "method": "box",
+      "offset_xz_m": [
+        3.8698115283786194e-05,
+        -4.6996865421533585e-07
+      ],
+      "gap_um": -21.71016867548274,
+      "contact_mm": [
+        0.9782668464619069,
+        0.978272449299538
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-5",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.4208223593770164e-05,
+        2.194899883356527e-05
+      ],
+      "gap_um": -9.142662392854287,
+      "contact_mm": [
+        0.990839614108268,
+        0.9908452169459001
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-5",
+      "method": "outer",
+      "offset_xz_m": [
+        1.083662861600665e-05,
+        4.289011033375978e-05
+      ],
+      "gap_um": -27.244016222031583,
+      "contact_mm": [
+        0.9727312428814234,
+        0.972736845719055
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-6",
+      "method": "box",
+      "offset_xz_m": [
+        8.66370522946136e-05,
+        -9.73815331235528e-05
+      ],
+      "gap_um": -113.35259262155485,
+      "contact_mm": [
+        0.8865988199636385,
+        0.8866044228012706
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-6",
+      "method": "inner",
+      "offset_xz_m": [
+        7.203235095620819e-06,
+        -1.9290129177118587e-05
+      ],
+      "gap_um": -3.605895031330575,
+      "contact_mm": [
+        0.9963752176887515,
+        0.9963808205263835
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-6",
+      "method": "outer",
+      "offset_xz_m": [
+        -1.681961083999095e-05,
+        1.3219891533688966e-05
+      ],
+      "gap_um": -4.391686010291399,
+      "contact_mm": [
+        0.9955908204202624,
+        0.9955964232578944
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-7",
+      "method": "box",
+      "offset_xz_m": [
+        -5.818159019244096e-05,
+        6.378942634910345e-05
+      ],
+      "gap_um": -69.32500840934989,
+      "contact_mm": [
+        0.9306371237516937,
+        0.9306427265893258
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-7",
+      "method": "inner",
+      "offset_xz_m": [
+        3.296740366520723e-05,
+        -2.5274803654884437e-05
+      ],
+      "gap_um": -24.556910331473627,
+      "contact_mm": [
+        0.9754206049448158,
+        0.9754262077824483
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-7",
+      "method": "outer",
+      "offset_xz_m": [
+        -1.037936317105359e-05,
+        1.752361028817262e-05
+      ],
+      "gap_um": -3.3701351529469292,
+      "contact_mm": [
+        0.9966105368692975,
+        0.99661613970693
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-8",
+      "method": "box",
+      "offset_xz_m": [
+        0.00015957633488827838,
+        -5.708879325538874e-05
+      ],
+      "gap_um": -152.44579635412606,
+      "contact_mm": [
+        0.8474966161294337,
+        0.8475022189670658
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-8",
+      "method": "inner",
+      "offset_xz_m": [
+        1.2551459600551595e-06,
+        1.7620035762555553e-05
+      ],
+      "gap_um": -0.687216522897785,
+      "contact_mm": [
+        0.9992942960950586,
+        0.9992998989326907
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-2-8",
+      "method": "outer",
+      "offset_xz_m": [
+        -2.75183290165959e-06,
+        9.13651156952966e-08
+      ],
+      "gap_um": 14.234434335888558,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-0",
+      "method": "box",
+      "offset_xz_m": [
+        -0.0001611903295323236,
+        -0.00014531612396240234
+      ],
+      "gap_um": -199.99144011203714,
+      "contact_mm": [
+        0.7999397303084383,
+        0.79994533314607
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-0",
+      "method": "inner",
+      "offset_xz_m": [
+        1.0153058298656426e-05,
+        -9.58650089755153e-07
+      ],
+      "gap_um": 6.790275713864507,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-0",
+      "method": "outer",
+      "offset_xz_m": [
+        -4.028447717407957e-06,
+        4.086564995031683e-05
+      ],
+      "gap_um": -24.08011842497393,
+      "contact_mm": [
+        0.975896846143542,
+        0.9759024489811741
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-1",
+      "method": "box",
+      "offset_xz_m": [
+        -0.00010460258782207799,
+        -0.00010502338409423828
+      ],
+      "gap_um": -131.19767789422815,
+      "contact_mm": [
+        0.8687481792678686,
+        0.8687537821055011
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-1",
+      "method": "inner",
+      "offset_xz_m": [
+        -4.389906036039726e-05,
+        -4.6480235724954966e-05
+      ],
+      "gap_um": -46.94047452482794,
+      "contact_mm": [
+        0.953031665767071,
+        0.9530372686047022
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-1",
+      "method": "outer",
+      "offset_xz_m": [
+        1.0200495699219658e-06,
+        3.3797442505756337e-06
+      ],
+      "gap_um": 13.453372450246068,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-2",
+      "method": "box",
+      "offset_xz_m": [
+        -0.00012850963831245732,
+        -6.473064422607422e-05
+      ],
+      "gap_um": -126.90400493598798,
+      "contact_mm": [
+        0.873045555731665,
+        0.873051158569297
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-2",
+      "method": "inner",
+      "offset_xz_m": [
+        -2.6164467651246248e-05,
+        9.843537553955173e-06
+      ],
+      "gap_um": -10.958621812967584,
+      "contact_mm": [
+        0.9890242947154775,
+        0.98902989755311
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-2",
+      "method": "outer",
+      "offset_xz_m": [
+        -7.783540123096344e-06,
+        -1.0651188904531317e-05
+      ],
+      "gap_um": 3.790281430583742,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-3",
+      "method": "box",
+      "offset_xz_m": [
+        8.053630735427308e-05,
+        0.00016064138617366552
+      ],
+      "gap_um": -162.71273530291813,
+      "contact_mm": [
+        0.8372210119122205,
+        0.8372266147498526
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-3",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.8179624794667504e-05,
+        1.9515036881134762e-05
+      ],
+      "gap_um": -9.676414729138314,
+      "contact_mm": [
+        0.9903073445332216,
+        0.9903129473708532
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-3",
+      "method": "outer",
+      "offset_xz_m": [
+        2.9111031399020604e-05,
+        -2.855106961030529e-05
+      ],
+      "gap_um": -23.77705700441074,
+      "contact_mm": [
+        0.9761993993756728,
+        0.9762050022133049
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-4",
+      "method": "box",
+      "offset_xz_m": [
+        -0.00014486552536785435,
+        -4.6996865421533585e-07
+      ],
+      "gap_um": -127.84574395579943,
+      "contact_mm": [
+        0.8721042790094775,
+        0.8721098818471096
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-4",
+      "method": "inner",
+      "offset_xz_m": [
+        -3.350646811206559e-05,
+        3.841603791043813e-05
+      ],
+      "gap_um": -33.977188572556145,
+      "contact_mm": [
+        0.9659966320476765,
+        0.966002234885309
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-4",
+      "method": "outer",
+      "offset_xz_m": [
+        9.121784950827383e-06,
+        1.094833045089949e-05
+      ],
+      "gap_um": 2.7487269104401606,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-5",
+      "method": "box",
+      "offset_xz_m": [
+        -7.661221030352827e-06,
+        0.00012037844862788916
+      ],
+      "gap_um": -103.63842990936817,
+      "contact_mm": [
+        0.8963141404176445,
+        0.8963197432552765
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-5",
+      "method": "inner",
+      "offset_xz_m": [
+        -2.1682253105725913e-05,
+        -1.8211684025604136e-05
+      ],
+      "gap_um": -11.333783401496975,
+      "contact_mm": [
+        0.9886489045941298,
+        0.988654507431761
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-5",
+      "method": "outer",
+      "offset_xz_m": [
+        -1.4046533242106918e-05,
+        -1.6302740311169295e-05
+      ],
+      "gap_um": -4.5446769275300785,
+      "contact_mm": [
+        0.9954395438041961,
+        0.9954451466418281
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-6",
+      "method": "box",
+      "offset_xz_m": [
+        -8.060484979599547e-05,
+        2.3526488803327084e-05
+      ],
+      "gap_um": -66.96364692453798,
+      "contact_mm": [
+        0.9330015212324274,
+        0.9330071240700586
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-6",
+      "method": "inner",
+      "offset_xz_m": [
+        -3.062894233574198e-06,
+        3.1442796144531826e-06
+      ],
+      "gap_um": 12.603661293896298,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-6",
+      "method": "outer",
+      "offset_xz_m": [
+        1.6550272087134665e-05,
+        1.8501399278836317e-05
+      ],
+      "gap_um": -7.8226309978383926,
+      "contact_mm": [
+        0.9921618837894357,
+        0.9921674866270682
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-7",
+      "method": "box",
+      "offset_xz_m": [
+        -0.0003462696200638993,
+        -9.73815331235528e-05
+      ],
+      "gap_um": -342.71897944465786,
+      "contact_mm": [
+        0.657168221768075,
+        0.6571738246057071
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-7",
+      "method": "inner",
+      "offset_xz_m": [
+        -6.676521009951752e-05,
+        3.0092029894568384e-06
+      ],
+      "gap_um": -49.83127210678173,
+      "contact_mm": [
+        0.9501406015489238,
+        0.9501462043865563
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-7",
+      "method": "outer",
+      "offset_xz_m": [
+        -7.89286708380299e-06,
+        3.0639542948351917e-06
+      ],
+      "gap_um": 8.528590188395386,
+      "contact_mm": null
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-8",
+      "method": "box",
+      "offset_xz_m": [
+        -0.00012850963831245732,
+        -5.708879325538874e-05
+      ],
+      "gap_um": -123.63614299039892,
+      "contact_mm": [
+        0.8763120100711608,
+        0.8763176129087928
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-8",
+      "method": "inner",
+      "offset_xz_m": [
+        -1.8016890016903098e-05,
+        1.0177511037934295e-05
+      ],
+      "gap_um": -3.7093921265805156,
+      "contact_mm": [
+        0.9962743666113734,
+        0.9962799694490054
+      ]
+    },
+    {
+      "scene": "export",
+      "name": "bushing-3-8",
+      "method": "outer",
+      "offset_xz_m": [
+        -3.825295395498696e-05,
+        2.9451509605538106e-06
+      ],
+      "gap_um": -21.377751439307854,
+      "contact_mm": [
+        0.978603016719831,
+        0.9786086195574626
+      ]
+    }
+  ]
+}
