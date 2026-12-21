@@ -464,3 +464,18 @@ These errors compare commanded configurations with task goals. The earlier 50.03
 At 145 samples on the retargeted joint path, the minimum floor gap was 21.560 mm. The minimum separating margins were 21.669 mm to the fixed stand and 61.326 mm between nonadjacent link boxes. The monotone joint segments retained 1.743 rad of travel margin. Initial access, clearance between samples and closed-loop tracking remain open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_base_retarget` to reproduce the [IK solutions, residuals and clearance samples](embodiment-behavior-clone-base-retarget-v1.json).
+
+### Closed-loop tracking at the fixed workpiece
+
+Can the raised arm follow its original world path? We compared the original and retargeted joint sequences on the same unloaded plant with the aligned base inertia. The controller updated at 48 Hz. Each run started at rest at its own first knot. The independent task specifies positions at four knots. For the intervening motion we compared the tool position with the original unraised path at 73 control ticks.
+
+| Joint sequence | Final task error (mm) | RMS relative to original world path (mm) | RMS relative to own command (mm) | Torque headroom (N·m) |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 50.036 | 49.985 | 0.140 | 7.478 |
+| Retargeted | 0.139 | 0.148 | 0.146 | 7.570 |
+
+The original sequence tracked its own command closely while missing the workpiece. Retargeting restored position accuracy at both 192 and 384 Hz without actuator clipping. The table reports 384 Hz. Refinement changed the retargeted endpoint error by 0.40 µm.
+
+The final tool orientation differed from the original reference by 0.09829 rad. Peak orientation error against the retargeted command was only 0.000582 rad. The position-only adapter accounts for most of the orientation change. A task requiring the original orientation remains unresolved. The simulation excludes motion to the initial pose, contact and clearance checks on the tracked states.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_fixed_replay` to reproduce [fixed-frame scores and signed knot residuals](embodiment-behavior-clone-fixed-replay-v1.json).

@@ -1,0 +1,165 @@
+{
+  "schema": "daedalus.workcell_four_marks.v1",
+  "parent_sha256": "6af6afda4d87b080b756566c70d8ae9d9a3da796395fc8b0257861ba66f6015e",
+  "sites": 36,
+  "phase_count": 256,
+  "mark_order": [
+    "left",
+    "right",
+    "lower",
+    "upper"
+  ],
+  "cases": [
+    {
+      "width_px": 2048,
+      "case": "scale_only",
+      "unique": 0,
+      "ambiguous": 256,
+      "no_fit": 0,
+      "omitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "contacts": 0,
+      "worst_gap_um": null
+    },
+    {
+      "width_px": 2048,
+      "case": "symmetric",
+      "unique": 0,
+      "ambiguous": 0,
+      "no_fit": 256,
+      "omitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "contacts": 0,
+      "worst_gap_um": null
+    },
+    {
+      "width_px": 2048,
+      "case": "right_small",
+      "unique": 144,
+      "ambiguous": 112,
+      "no_fit": 0,
+      "omitted_counts": [
+        0,
+        144,
+        0,
+        0
+      ],
+      "contacts": 0,
+      "worst_gap_um": 10.042217656800606
+    },
+    {
+      "width_px": 2048,
+      "case": "right_large",
+      "unique": 256,
+      "ambiguous": 0,
+      "no_fit": 0,
+      "omitted_counts": [
+        0,
+        256,
+        0,
+        0
+      ],
+      "contacts": 0,
+      "worst_gap_um": 10.042217656800606
+    },
+    {
+      "width_px": 2048,
+      "case": "left_large",
+      "unique": 256,
+      "ambiguous": 0,
+      "no_fit": 0,
+      "omitted_counts": [
+        256,
+        0,
+        0,
+        0
+      ],
+      "contacts": 0,
+      "worst_gap_um": 9.570875615004526
+    },
+    {
+      "width_px": 4096,
+      "case": "scale_only",
+      "unique": 0,
+      "ambiguous": 256,
+      "no_fit": 0,
+      "omitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "contacts": 0,
+      "worst_gap_um": null
+    },
+    {
+      "width_px": 4096,
+      "case": "symmetric",
+      "unique": 0,
+      "ambiguous": 0,
+      "no_fit": 256,
+      "omitted_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "contacts": 0,
+      "worst_gap_um": null
+    },
+    {
+      "width_px": 4096,
+      "case": "right_small",
+      "unique": 241,
+      "ambiguous": 15,
+      "no_fit": 0,
+      "omitted_counts": [
+        0,
+        241,
+        0,
+        0
+      ],
+      "contacts": 0,
+      "worst_gap_um": 14.092563262317267
+    },
+    {
+      "width_px": 4096,
+      "case": "right_large",
+      "unique": 256,
+      "ambiguous": 0,
+      "no_fit": 0,
+      "omitted_counts": [
+        0,
+        256,
+        0,
+        0
+      ],
+      "contacts": 0,
+      "worst_gap_um": 14.092563262317267
+    },
+    {
+      "width_px": 4096,
+      "case": "left_large",
+      "unique": 256,
+      "ambiguous": 0,
+      "no_fit": 0,
+      "omitted_counts": [
+        256,
+        0,
+        0,
+        0
+      ],
+      "contacts": 0,
+      "worst_gap_um": 14.4627631663459
+    }
+  ],
+  "scope": "Synthetic isolated spots. One candidate required for recovery. Three-point RMS at most 5 micrometres. No command for zero or multiple candidates. Known optical origin."
+}

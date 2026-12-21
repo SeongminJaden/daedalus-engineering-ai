@@ -17382,3 +17382,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Fixed-world IK](pai-4-demonstrations.md#retargeting-a-fixed-workpiece) reduced the commanded endpoint error to 0.01834 mm with a 0.09880 rad change in tool orientation. Next run the retargeted knots with aligned plant and controller at both integration rates, score fixed-world tracking and task error, actuator margins and orientation change. Keep initial access separate and retain the original joint control.
 
 [Third-mark consistency](pai-2-compression.md#a-third-mark-for-checking-the-baseline) rejected all phases with simulated contact but also rejected many clear commands. Next use a fourth mark and leave-one-out fitting to isolate a single displaced endpoint, abstaining when multiple assignments remain plausible. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### Fixed-world feedback and redundant mark recovery — 2026-12-21 KST
+
+[Fixed-workpiece feedback](pai-4-demonstrations.md#closed-loop-tracking-at-the-fixed-workpiece) reduced terminal position error from 50.036 to 0.139 mm. The final tool orientation differs by 0.09829 rad. Next solve full-pose IK using the frozen world positions and original tool rotations. Keep failures and compare pose residuals, branch continuity and clearance against position-only IK before replay.
+
+[Four marks](pai-2-compression.md#isolating-a-displaced-mark) isolated either 140 µm single-endpoint shift in every sampled phase. Next combine the three-mark screen with four-mark recovery, testing false acceptance under a displaced check mark and common-mode shift. WEB reports remain New (17, no replies), release 2.0.16. No upload or provisioning pending verified pricing and APP eligibility.

@@ -799,3 +799,5 @@ Record the optical origin and physical mark spacing before interpreting an off-a
 The [mark spacing control](pai-2-compression.md#mark-spacing-as-a-calibration-error-source) separates magnification from fiducial placement. Preserve a calibrated-scale comparison before attributing any contact to a compressed export.
 
 Retain the [third-mark check](pai-2-compression.md#a-third-mark-for-checking-the-baseline) as a local control. Count rejected frames and simulated contacts separately, since small measurement discrepancies can reject clear placements.
+
+The [four-mark control](pai-2-compression.md#isolating-a-displaced-mark) separates unique recovery from ambiguous and inconsistent frames. Track all three outcomes for any future camera comparison.

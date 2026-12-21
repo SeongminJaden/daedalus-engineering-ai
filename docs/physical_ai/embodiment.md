@@ -3460,3 +3460,5 @@ The [base alignment experiment](pai-4-demonstrations.md#aligning-base-stock-and-
 The [aligned base replay](pai-4-demonstrations.md#tracking-with-aligned-base-inertia) separates controller and plant inertia on the same unloaded trajectory. Endpoint and tracking RMS rank the two controllers differently.
 
 [Fixed-world retargeting](pai-4-demonstrations.md#retargeting-a-fixed-workpiece) preserves the learned Cartesian commands after the mount changes. The new joint path trades floor clearance and orientation for position accuracy.
+
+The [fixed-workpiece simulation](pai-4-demonstrations.md#closed-loop-tracking-at-the-fixed-workpiece) distinguishes tracking a joint reference from reaching a world target. The retargeted controller meets the position criterion with an orientation change of 0.09829 rad at the endpoint.

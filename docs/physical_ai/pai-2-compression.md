@@ -14499,3 +14499,19 @@ We added a third synthetic mark 70 mm below the midpoint of the 140 mm baseline.
 The screen rejected every phase with a simulated contact. It also rejected many clear placements with the smaller shift. The residual detects inconsistent geometry without identifying a particular faulty mark. The 5 µm premise is conditional because some simulated centroid errors exceed it. Each row covers 256 translations, one seeded noise draw per mark per translation and 36 sites per translation.
 
 Run `python -m scripts.workcell_third_mark` for the [residual ranges and contact counts](workcell-third-mark-400.json).
+
+### Isolating a displaced mark
+
+A fourth spot 70 mm above the baseline midpoint completes a diamond. For each possible omission we fit a planar similarity transform to the other three marks. A candidate survives when its RMS residual is at most 5 µm. Recovery requires exactly one surviving candidate. We use that fit to infer the midpoint and angle, leaving the source tray dimensions unchanged.
+
+| Perturbation | Unique recoveries at 2048 px | Unique recoveries at 4096 px | Outcome in remaining phases |
+| --- | ---: | ---: | --- |
+| Uniform scale +0.1% | 0 | 0 | Multiple plausible omissions |
+| Symmetric 140 µm increase | 0 | 0 | No plausible omission |
+| Right mark 20 µm outward | 144 | 241 | Multiple plausible omissions |
+| Right mark 140 µm outward | 256 | 256 | All recovered |
+| Left mark 140 µm outward | 256 | 256 | All recovered |
+
+Each row uses 256 phases per resolution. All unique recoveries identified the displaced endpoint. The smallest simulated gap after recovery was 9.57 µm across 36 sites per recovered phase. A withheld command contributes no insertion evidence. The uniform-scale case illustrates why this procedure should operate as a recovery step after an inconsistency check. A healthy pattern need not identify a faulty point.
+
+Run `python -m scripts.workcell_four_marks` for [omission counts and minimum clearances](workcell-four-marks-400.json). The spots are synthetic, with the first three observations matched to the prior test and a separate noise seed for the fourth.
