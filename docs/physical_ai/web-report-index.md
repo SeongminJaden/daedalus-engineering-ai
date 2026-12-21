@@ -191,3 +191,7 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 ### Near-contact exclusion
 
 [Fine displacement controls](pai-2-compression.md#directional-failure-near-contact) invalidate the unanimous depth rule as a clearance classifier. Require an independent projected gap for each proposed interference report. No additional WEB incident follows from this local test.
+
+### Diagonal pixel control
+
+[Adding four pixels](pai-2-compression.md#four-additional-diagonal-pixels) recovered the 16 selected diagonal misses and produced 16 false alarms. This local sampling effect cannot support a WEB defect report on its own.

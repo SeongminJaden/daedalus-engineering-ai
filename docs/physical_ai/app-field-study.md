@@ -727,3 +727,7 @@ For a future authorized export, retain the original pin axes and compare [nine m
 ### Directional controls for a future APP comparison
 
 Include diagonal translations of 18 and 19 µm alongside axial translations at identical radii. In the [local control](workcell-phase-boundary-v1.json), the depth rule missed all 16 diagonal interferences at these two distances. Retain the geometric gap even when the image test passes. APP execution remains pending.
+
+### Paired image and geometry evidence
+
+Use the [32 local controls](workcell-phase-octagon-v1.json) as a negative control for the eight-pixel diagnostic. It flags all 16 geometrically clear cases. Preserve signed gaps alongside image evidence in future APP comparisons. No desktop export contributed to this calibration.

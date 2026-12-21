@@ -17244,3 +17244,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Four durations](pai-4-demonstrations.md#time-scaling-with-fixed-joint-knots) yielded 32 passing prescribed-motion evaluations. Next implement a bounded closed-loop simulation on one matched development pair at the nominal duration with fixed gains, torque saturation and a documented integration step. Check step refinement and retain tracking, saturation and endpoint failures before extending across designs.
 
 [Near-contact calibration](pai-2-compression.md#directional-failure-near-contact) missed all 22 diagonal interferences under unanimity. Keep geometric gaps authoritative. Next compare four additional diagonal pixels on the 18 and 19 µm misses and matched clear controls at 15 and 16 µm. Freeze all thresholds and report false positives. WEB reports remain New (17, no replies), changelog 2.0.16. No uploads, provisioning or spending. Await WEB quote and APP eligibility confirmation.
+
+### Feedback replay and diagonal pixels — 2026-12-21 KST
+
+[Feedback replay](pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) passed four development runs. Refine the plant to 192 and 384 Hz with the same 48 Hz controller. Compare successive endpoint changes and the paired difference against a 2 µm numerical tolerance. Preserve inconclusive results before extending across designs.
+
+[Eight pixels](pai-2-compression.md#four-additional-diagonal-pixels) recovered all 16 misses and flagged all 16 clear controls. End this pixel-count sweep. Next isolate the geometric consequence of a displaced bushing on a straight insertion by measuring first contact along the pin axis at the same four offsets, including clear controls. Keep simulated interference separate from service evidence. All 17 WEB reports remain New without replies, changelog 2.0.16. No upload, spend or provisioning. Await verified WEB pricing and APP eligibility.

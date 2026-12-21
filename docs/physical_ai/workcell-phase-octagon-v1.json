@@ -1,0 +1,309 @@
+{
+  "schema": "daedalus.workcell_phase_octagon.v1",
+  "parent_sha256": "99b8fa3b911ab5bd1a352f51c134a76b8e8292254355852c090f0a27505dabf9",
+  "scope": "Local diagonal translations only. Each phase flags any pixel above 0.5 mm. Require all nine phases.",
+  "totals": {
+    "cardinal": {
+      "clear": 16,
+      "missed": 16
+    },
+    "diagonal": {
+      "false_alarm": 16,
+      "detected": 16
+    },
+    "combined": {
+      "false_alarm": 16,
+      "detected": 16
+    }
+  },
+  "rows": [
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -15,
+      "gap_um": 1.9978621688190867,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 15,
+      "gap_um": 1.9963919269169046,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -16,
+      "gap_um": 0.9981636455314719,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 16,
+      "gap_um": 0.9966934116593246,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -18,
+      "gap_um": -1.0012334011356983,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 18,
+      "gap_um": -1.0027036189443062,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -19,
+      "gap_um": -2.000931924504845,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 19,
+      "gap_um": -2.002402134283418,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -15,
+      "gap_um": 1.9978621688190867,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 15,
+      "gap_um": 1.9963919269169046,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -16,
+      "gap_um": 0.9981636455314719,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 16,
+      "gap_um": 0.9966934116593246,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -18,
+      "gap_um": -1.0012334011356983,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 18,
+      "gap_um": -1.0027036189443062,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -19,
+      "gap_um": -2.000931924504845,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 19,
+      "gap_um": -2.002402134283418,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -15,
+      "gap_um": 1.9940766057529453,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 15,
+      "gap_um": 2.000177494574859,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -16,
+      "gap_um": 0.9943780824635956,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 16,
+      "gap_um": 1.000478979317279,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -18,
+      "gap_um": -1.005018964276433,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 18,
+      "gap_um": -0.99891805135921,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -19,
+      "gap_um": -2.0047174875640477,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 19,
+      "gap_um": -1.9986165666167899,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -15,
+      "gap_um": 2.0121198923001016,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 15,
+      "gap_um": 1.9821342024071986,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -16,
+      "gap_um": 1.012421369010752,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 16,
+      "gap_um": 0.9824356871496187,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -18,
+      "gap_um": -0.9869756777275418,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 18,
+      "gap_um": -1.0169613435251357,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -19,
+      "gap_um": -1.9866742010168914,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 19,
+      "gap_um": -2.016659858782716,
+      "cardinal": 8,
+      "diagonal": 9,
+      "combined": 9
+    }
+  ]
+}

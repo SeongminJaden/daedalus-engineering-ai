@@ -3388,3 +3388,7 @@ The [behavior cloning experiment](pai-4-demonstrations.md#cartesian-behavior-clo
 ### Timing and design ranking
 
 [Time scaling](pai-4-demonstrations.md#time-scaling-with-fixed-joint-knots) shows why the paired task identifier matters. At 62.5 ms per move, shortening the forearm improved sampled torque margin on one task and reduced it on the other for both policies. The small differences warrant a controlled feedback test before selecting a design.
+
+### Feedback in simulation
+
+The [first closed-loop comparison](pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) uses the reference arm and a shared controller. Integration step sensitivity exceeded the final error difference between references. Resolve this uncertainty before comparing arm lengths or tuning the clone.

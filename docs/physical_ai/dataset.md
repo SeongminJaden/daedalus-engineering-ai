@@ -1272,3 +1272,7 @@ The [residual archive](embodiment-behavior-clone-residuals-v1.json) adds signed 
 ### Timing variants
 
 The [duration sweep](embodiment-behavior-clone-timing-v1.json) retains each source trajectory digest across four timing conditions. Group these rows by original pair when splitting or estimating uncertainty. The 32 evaluations correspond to eight paths and four paired comparisons. The density check repeats a condition and contributes no additional trajectory.
+
+### Feedback traces
+
+The [development replay](embodiment-behavior-clone-feedback-v1.json) links one pair to its two reference trajectories and records controller gains, plant timestep, termination, clipping and tracking samples. Integration variants share one task and design. Failed trajectories retain partial traces and a null endpoint. These simulated observations have no hardware or optimizer inputs.

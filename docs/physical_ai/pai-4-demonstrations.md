@@ -132,3 +132,20 @@ Each path retains the same four positions. At a given phase, gravity remains con
 No sampled torque failure occurred. We therefore doubled the sampling density at the shortest duration. This experiment does not establish a minimum feasible cycle time. It omits payload, motor speed limits, heating, feedback and structural compliance.
 
 At 145 samples per path the peak values were unchanged. The shoulder remained limiting. At 62.5 ms the shorter forearm improved the worst teacher margin by 0.00158 N·m, yet reduced the margin on the other task by 0.00938 N·m. The clone reproduced the direction of both changes. Reproduce the [paired timing records](embodiment-behavior-clone-timing-v1.json) with `python -m projects.manipulator.embodiment_behavior_clone_timing`.
+
+### Closed-loop tracking of frozen references
+
+We selected the development pair with the smallest nominal torque margin on the reference arm. The synthetic teacher and frozen clone each supplied three 0.5 s moves. A common computed-torque controller used position and velocity gains of 36 s⁻² and 12 s⁻¹. It updated every 1/48 s and held the applied torque, clipped to ±10 N·m. Only the semi-implicit Euler integration step changed between runs. The policy supplied fixed knots throughout each replay.
+
+| Reference | Plant steps/s | Tool tracking RMS (µm) | Final goal error (µm) |
+| --- | ---: | ---: | ---: |
+| Teacher | 48 | 116.843 | 117.200 |
+| Teacher | 96 | 86.085 | 77.733 |
+| Clone | 48 | 116.724 | 135.441 |
+| Clone | 96 | 86.007 | 88.487 |
+
+Tracking compares simulated and prescribed tool positions at 73 common times. Final error compares the simulated tool to the independent Cartesian goal at 1.5 s. Each run satisfied the 1 mm endpoint and exploratory RMS limits without clipping or joint travel violations. The minimum requested torque margin was 7.269 N·m.
+
+Halving the step changed final errors by 39.5 and 47.0 µm. Both exceed the 10.8 µm difference between references on the finer grid. A policy ranking requires further convergence checks. The controller assumes perfect state and model knowledge. The simulation excludes friction, payload, contact and structural compliance.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_feedback` to reproduce the [paired traces](embodiment-behavior-clone-feedback-v1.json).

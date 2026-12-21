@@ -14180,3 +14180,15 @@ The coarse sweep skipped the contact transition. We kept the nine phases, depth 
 At 17 µm, signed gaps ranged from −0.0263 to +0.0127 µm. Removing that entire step leaves 16 diagonal misses at 18 and 19 µm, each with at least 0.98 µm of projected interference. The failure persists away from numerical contact. The centred and majority rules flag every translation in this sweep, including all 99 clear cases.
 
 Use the geometric gap for clearance decisions. Treat pixel votes as a visibility diagnostic. The translations share two sites and provide no estimate of population error rates. These are synthetic local controls with no optimizer invocation. Reproduce the [144 observations](workcell-phase-boundary-v1.json) with `python -m scripts.workcell_phase_consensus --boundary`.
+
+### Four additional diagonal pixels
+
+We translated the four square footprints to diagonal locations on the pin circle, keeping their orientation, nine phases and 0.5 mm threshold fixed. Each phase flags a change in any sampled pixel. A site requires nine positive phases. Both sites underwent signed diagonal shifts at 15 and 16 µm (clear) and 18 and 19 µm (interfering).
+
+| Layout | Detected / interference | False alarms / clear |
+| --- | ---: | ---: |
+| Cardinal | 0/16 | 0/16 |
+| Diagonal | 16/16 | 16/16 |
+| Combined | 16/16 | 16/16 |
+
+Doubling the sample count from 900 to 1,800 rays per scene and placement recovered every miss at the cost of flagging every clear control. None of these layouts separated the two classes. Keep the projected gap as the clearance criterion. Run `python -m scripts.workcell_phase_octagon` for the [32 local comparisons](workcell-phase-octagon-v1.json).

@@ -23,12 +23,13 @@ def votes(reference, observed):
                 per_pixel=mismatch.sum(axis=0).tolist())
 
 
-def measure(original, shared, node, rows):
+def measure(original, shared, node, rows, *, grid=None, score=votes):
     center = bounds(original, node).mean(axis=0)[[0, 2]]
     points = [(node, *center)]
-    grid = grids()
+    if grid is None:
+        grid = grids()
     def depths(scene):
-        return sample(scene, points=points, offsets=grid)[0].reshape(9, 4, 25)
+        return sample(scene, points=points, offsets=grid)[0].reshape(9, -1, 25)
     reference = depths(original)
     scene = load(shared)
     pose, key = scene.graph[node]
@@ -43,7 +44,7 @@ def measure(original, shared, node, rows):
         if "gap_um" in row and abs(gap - row["gap_um"]) > .15:
             raise ValueError("Reference axis discrepancy exceeds the source reuse tolerance")
         results.append(dict(node=node, direction=row["direction"], signed_distance_um=distance,
-                            gap_um=gap, **votes(reference, depths(scene))))
+                            gap_um=gap, **score(reference, depths(scene))))
     return results
 
 
