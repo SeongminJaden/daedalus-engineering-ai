@@ -1661,3 +1661,16 @@ We replayed the same simulated arrivals and carried integral states with destina
 Neither revised trial clipped torque or exceeded travel. Minimum sampled clearance was 66.636 and 66.618 mm respectively. The thicker arm retained just one tick of margin at each hold. Two selected arrivals cannot establish robustness. The revised loads require a separate structural replay.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_proportional` for the [paired traces](embodiment-behavior-clone-detour-proportional-v1.json).
+
+### Revised detour structural screen
+
+We replayed the applied torques at 192 Hz under a 250 g payload through both motions and both holds. Control boundary positions and hold velocities matched the archived simulation. The largest absolute discrepancy between projected elbow moment and applied torque was below 4 × 10⁻¹⁵ N·m.
+
+| Wall | Forearm mass | Substeps | Elapsed | Peak absolute root stress | Peak tip displacement | Stage of both peaks |
+|---|---:|---:|---:|---:|---:|---|
+| 2 mm | 182.23 g | 664 | 3.4583 s | 191.797 kPa | 0.637251 µm | Outbound |
+| 3 mm | 268.64 g | 768 | 4.0000 s | 138.073 kPa | 0.452774 µm | Return |
+
+Under the earlier exploratory limits of 300 g, 150 kPa, 0.65 µm and 4.2 s, only the 3 mm wall met every limit and both 72-update deadlines. Previously neither qualified without extending the holds. The change in outcome follows from the revised controller across both holds. The 2 mm wall reaches its maximum stress before either hold.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_revised_structure` to reproduce the [load histories](embodiment-behavior-clone-detour-revised-structure-v1.json). Each sample uses the instantaneous response of a clamped tube at the start of a plant step. The model excludes joint compliance, vibration and peaks between samples. The limits are illustrative and provide no hardware qualification.

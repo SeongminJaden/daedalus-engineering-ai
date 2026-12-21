@@ -1518,3 +1518,5 @@ The [revised return](embodiment-behavior-clone-detour-damped-return-v1.json) inh
 The [revised destination record](embodiment-behavior-clone-detour-damped-destination-v1.json) stores a null completion time for the 3 mm timeout. Exclude that censored time from completed-duration comparisons.
 
 The [destination gain pairs](embodiment-behavior-clone-detour-proportional-v1.json) share arrival states and simulation lineage. Keep each pair in the same split and preserve the 3 mm baseline timeout as censored duration.
+
+[Revised detour histories](embodiment-behavior-clone-detour-revised-structure-v1.json) index 192 Hz samples by half-open stage intervals. Keep the final state separate because the next applied torque is unknown. Preserve both walls and their archived command sources in the same split.

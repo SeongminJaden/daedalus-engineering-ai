@@ -15758,3 +15758,16 @@ On bushing 3-5 of WEB export 400 we translated the 512-ray ring in XZ while keep
 At 10 µm along 315° from +X toward +Z, 6.31% of angular phases gave late readings. At 25 µm along +X every phase did. No sampled offset produced an early reading. The test isolates registration sensitivity on one exported mesh. It gives neither a camera noise distribution nor a bound between sampled headings.
 
 Run `python -m scripts.workcell_bore_offset workcell_glb.low.glb` with the archived export for [offsets and witnesses](workcell-bore-offset-v1.json).
+
+### Registration from neighboring bushings
+
+We added a common 25 µm X translation to all 36 observed bounding box centers from WEB export 400. For each target we estimated translation from the coordinate medians of the other 35 centers relative to the source and subtracted that estimate from the optical offset. The pin stayed fixed. The 512-ray ring and the 50 µm depth criterion match the preceding study.
+
+| Registration | Sites with late readings | Sites late throughout | Mean affected angular fraction |
+|---|---:|---:|---:|
+| Uncorrected | 4/36 | 2/36 | 6.45% |
+| Leave-one-out median | 1/36 | 0/36 | 0.30% |
+
+Residual translations ranged from 7.67 to 11.77 µm. Bushing 3-5 still read late over 10.70% of phases, with a directly sampled lower error bound of 51.50 µm. Neither configuration produced early readings. The mean gives each placement equal weight. Known correspondences and full mesh bounds exclude occlusion, rotation and sensor noise. These fractions describe this synthetic translation only.
+
+Run `python -m scripts.workcell_bore_registration workcell_glb.low.glb` on the archived export to reproduce the [paired registration records](workcell-bore-registration-v1.json).

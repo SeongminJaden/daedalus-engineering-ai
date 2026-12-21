@@ -17904,3 +17904,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Destination gain](pai-4-demonstrations.md#destination-proportional-gain) brought both simulated arms within both hold deadlines. Next reconstruct the revised 192 Hz load histories and evaluate distributed stress and deflection before comparing wall designs.
 
 [Registration](pai-2-compression.md#optical-center-sensitivity) produced a late depth estimate at 10 µm offset for some phases. Next evaluate a source landmark registration correction across the 36 sites. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Structural replay and landmark correction
+
+[Structural replay](pai-4-demonstrations.md#revised-detour-structural-screen) covered 1,432 simulated substeps. The 3 mm wall now meets both original deadlines and the exploratory 150 kPa screen. Next test sensitivity to payload mismatch with the controller model held at 250 g. Preserve timeouts before ranking designs.
+
+[Registration correction](pai-2-compression.md#registration-from-neighboring-bushings) reduced affected sites from four to one. Next isolate occlusion by deriving landmarks from visible top surfaces instead of complete mesh bounds. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB pricing and APP eligibility and billing remain unresolved.

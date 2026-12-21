@@ -3630,3 +3630,5 @@ A [25% integral gain increase](pai-4-demonstrations.md#shared-integral-gain-at-t
 [Increasing damping at both stops](pai-4-demonstrations.md#destination-dwell-with-higher-damping) recovered the first deadline on the thicker arm but left five speed violations in its last destination window.
 
 The [destination gain comparison](pai-4-demonstrations.md#destination-proportional-gain) recovers the 3 mm simulation within one tick of each deadline. Recompute stress and deflection before ranking the walls.
+
+The [revised structural screen](pai-4-demonstrations.md#revised-detour-structural-screen) selects the 3 mm wall under the illustrative 150 kPa constraint. The 2 mm stress peak occurs outbound, before the controller changes at either hold.
