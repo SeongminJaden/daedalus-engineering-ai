@@ -14966,3 +14966,20 @@ We repeated the 0° and 90° screen on all 36 sites at 25 common grid origins. A
 Bushing-1-2 exceeded the travel allowance at every origin. Bushing-1-7 passed only when the Z offset was zero. All five passing placements used exactly 80 µm of worst-case travel. The X offset did not change the decision on this grid. The orthogonal screen therefore admits five or six sites per origin that fail the four-direction requirement.
 
 Run `python -m scripts.workcell_jaw_orthogonal` for [site failures and worst commands](workcell-web-400-jaw-orthogonal.json). These are static geometric comparisons using the source bore.
+
+### Comparing all two-direction screens
+
+We ranked each pair of closure directions by the minimum number of passing sites across 25 grid origins, then by total passes. Each origin uses the same 36 sites. The source passed every check. For each passing WEB case we also minimized the larger of the two omitted errors over all commands meeting the pair, pin and travel constraints.
+
+| Directions | Minimum sites | Maximum sites | Passes out of 900 | Passes missing a four-direction failure | Worst omitted peak after optimization |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0°, 90° | 34 | 35 | 855 | 130 | 303.792 µm |
+| 90°, 135° | 34 | 35 | 852 | 127 | 212.435 µm |
+| 45°, 135° | 34 | 34 | 850 | 125 | 149.077 µm |
+| 45°, 90° | 33 | 34 | 830 | 105 | 303.792 µm |
+| 0°, 45° | 33 | 33 | 825 | 100 | 194.897 µm |
+| 0°, 135° | 32 | 32 | 800 | 75 | 230.112 µm |
+
+All pairs missed at least 75 failures of the four-direction screen. The 45° and 135° pair had the smallest worst omitted peak among the three pairs with 34 guaranteed sites on this grid. That peak still exceeded 100 µm. The 900 cases reuse one fixture and represent a deterministic sweep.
+
+Run `python -m scripts.workcell_jaw_pairs` for [rankings, failed origins and worst omitted directions](workcell-web-400-jaw-pairs.json).

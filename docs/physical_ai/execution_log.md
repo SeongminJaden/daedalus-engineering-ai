@@ -17568,3 +17568,9 @@ The [ambiguity threshold](pai-4-demonstrations.md#when-two-wall-models-fit-the-s
 [Equal-duration holds](pai-4-demonstrations.md#simultaneous-motion-and-command-criteria) first satisfied both criteria at tick 30 for matched control. Stale compensation passed only the command screen at tick 31. Next carry the matched tick 30 state into the 51-update second leg and verify final dwell, clearance, clipping and total time against the direct approach. Retain the stale failure.
 
 [WEB 400 orthogonal screening](pai-2-compression.md#orthogonal-closures-across-the-full-fixture) passed 34 or 35 sites per origin. Next compare all six two-direction choices on the full fixture and rank by worst-origin coverage. Keep omitted-direction errors separate. All 17 reports remain New without replies, release 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain unresolved.
+
+### 2026-12-21 KST — Two-leg access and paired jaw coverage
+
+[Two-leg access](pai-4-demonstrations.md#completing-the-approach-after-a-calibration-stop) took 4.250 s versus 2.833 s direct before acquisition. Next run the frozen task from the final qualified state and compare total cycle time, task tracking and torque with matched direct and reactive cases. Retain the stale failure and separate assumed acquisition latency.
+
+[All six WEB 400 jaw pairs](pai-2-compression.md#comparing-all-two-direction-screens) missed four-direction failures. Next test the four possible three-direction screens and identify the smallest set that reproduces full acceptance decisions on the fixture. All 17 reports remain New without replies, release 2.0.16. WEB pricing and APP eligibility and billing remain unverified. No service job or provisioning.

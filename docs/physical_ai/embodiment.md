@@ -3518,3 +3518,5 @@ The [continuous ambiguity threshold](pai-4-demonstrations.md#when-two-wall-model
 The [250 ms hold replay](pai-4-demonstrations.md#torque-residuals-across-the-dwell-window) separates tool settling from command convergence. Compare both conditions over the same elapsed interval before selecting a calibration time.
 
 [Simultaneous dwell criteria](pai-4-demonstrations.md#simultaneous-motion-and-command-criteria) delay the matched decision by eight controller updates. Command convergence alone would admit the stale model at an incorrect pose.
+
+The [two-leg simulation](pai-4-demonstrations.md#completing-the-approach-after-a-calibration-stop) added 1.417 s to matched access before acquisition. The stale controller remained blocked at the intermediate pose.

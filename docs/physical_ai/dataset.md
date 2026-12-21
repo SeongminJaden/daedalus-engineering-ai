@@ -1406,3 +1406,5 @@ The [calibration signal replay](embodiment-behavior-clone-calibration-signal-v1.
 The [hold window](embodiment-behavior-clone-hold-window-v1.json) records 12 actuator commands between 13 observations. Keep the original tick indices because the two windows begin at different times. Sensor fields remain null.
 
 The [equal-duration holds](embodiment-behavior-clone-combined-hold-v1.json) retain the original stopping ticks alongside the first joint decision. The extended matched trajectory is a simulated continuation of the same trial.
+
+The [second calibration leg](embodiment-behavior-clone-calibration-second-v1.json) branches at the first simultaneous pass at tick 30. The remainder of the 72-tick hold is a separate continuation. Exclude that remainder from route time.

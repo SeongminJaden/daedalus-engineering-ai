@@ -325,3 +325,5 @@ The [grid-origin sweep](pai-2-compression.md#command-grid-origin-sensitivity) fo
 [Orientation subsets](pai-2-compression.md#restricting-the-required-jaw-directions) show why a two-direction acceptance test can miss the WEB 400 grasp failure. All three affected parts passed the 0° and 90° pair while retaining large diagonal errors.
 
 The [full orthogonal screen](pai-2-compression.md#orthogonal-closures-across-the-full-fixture) admits 34 or 35 returned sites per grid origin. The four-direction check admits 29. Retain both counts for WEB 400 follow-up.
+
+[All six direction pairs](pai-2-compression.md#comparing-all-two-direction-screens) missed between 75 and 130 four-direction failures across the same 900 WEB 400 placements. Preserve the complete directional check when evaluating fixes.

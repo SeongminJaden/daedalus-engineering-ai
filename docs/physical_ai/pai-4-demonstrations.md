@@ -910,3 +910,16 @@ We extended both holds to 72 updates from their original arrival states. Each 25
 The table gives the ending tick of each first qualifying window. The matched controller needed eight extra updates (0.167 s) beyond the original motion gate. At tick 30 the position error was 0.040 mm and speed was 0.198 mm/s. The stale controller met the command criterion at tick 31 while still 18.818 mm off target. It never met the motion criterion during the 1.5 s hold.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_combined_hold` for the [equal-duration traces](embodiment-behavior-clone-combined-hold-v1.json). The additional criterion is a simulation diagnostic. Sensor settling remains unmeasured.
+
+### Completing the approach after a calibration stop
+
+The matched controller resumed from the simulated tick 30 state, including nonzero joint velocities. The stale controller never qualified for the second leg. We used the same final position and speed dwell as on the direct approach.
+
+| Matched route | Motion ticks | Intermediate hold | Final hold | Time to final release |
+| --- | ---: | ---: | ---: | ---: |
+| Direct | 96 | 0 | 40 | 2.833 s |
+| Calibration stop | 82 + 51 | 30 | 41 | 4.250 s |
+
+The stop added 68 controller ticks (1.417 s) before any sensor acquisition. Final error was 0.0765 mm at 0.335 mm/s. The second leg and final hold retained at least 5.981 N·m of torque headroom without clipping. Sampled clearance checks passed. This matched run assumes the correct model from the start. It provides a timing control for a future identification experiment.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_calibration_second` for the [handoff, motion and release traces](embodiment-behavior-clone-calibration-second-v1.json).
