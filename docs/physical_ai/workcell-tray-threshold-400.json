@@ -1,0 +1,633 @@
+{
+  "schema": "daedalus.workcell_tray_threshold.v1",
+  "parent_sha256": "4c40155d32d210658eefa38d4edbe62c7d0521bc90e713c897156d0083fe2de7",
+  "ring_sha256": "4e0aa6025e0f85a17a56a7b9848025e8b8310e2c88ccc03d9001e22c8a11a221",
+  "results": [
+    {
+      "width_px": 2048,
+      "held_tray": 0,
+      "selected": {
+        "limit_um": 9,
+        "slip": 0,
+        "rigid": 248,
+        "contacts": 0
+      },
+      "grid": [
+        {
+          "limit_um": 0,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 1,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 2,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 3,
+          "slip": 0,
+          "rigid": 5,
+          "contacts": 0
+        },
+        {
+          "limit_um": 4,
+          "slip": 0,
+          "rigid": 20,
+          "contacts": 0
+        },
+        {
+          "limit_um": 5,
+          "slip": 0,
+          "rigid": 53,
+          "contacts": 0
+        },
+        {
+          "limit_um": 6,
+          "slip": 0,
+          "rigid": 115,
+          "contacts": 0
+        },
+        {
+          "limit_um": 7,
+          "slip": 0,
+          "rigid": 171,
+          "contacts": 0
+        },
+        {
+          "limit_um": 8,
+          "slip": 0,
+          "rigid": 221,
+          "contacts": 0
+        },
+        {
+          "limit_um": 9,
+          "slip": 0,
+          "rigid": 248,
+          "contacts": 0
+        },
+        {
+          "limit_um": 10,
+          "slip": 0,
+          "rigid": 254,
+          "contacts": 0
+        }
+      ]
+    },
+    {
+      "width_px": 2048,
+      "held_tray": 1,
+      "selected": {
+        "limit_um": 9,
+        "slip": 0,
+        "rigid": 255,
+        "contacts": 0
+      },
+      "grid": [
+        {
+          "limit_um": 0,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 1,
+          "slip": 0,
+          "rigid": 1,
+          "contacts": 0
+        },
+        {
+          "limit_um": 2,
+          "slip": 0,
+          "rigid": 8,
+          "contacts": 0
+        },
+        {
+          "limit_um": 3,
+          "slip": 0,
+          "rigid": 30,
+          "contacts": 0
+        },
+        {
+          "limit_um": 4,
+          "slip": 0,
+          "rigid": 72,
+          "contacts": 0
+        },
+        {
+          "limit_um": 5,
+          "slip": 0,
+          "rigid": 129,
+          "contacts": 0
+        },
+        {
+          "limit_um": 6,
+          "slip": 0,
+          "rigid": 184,
+          "contacts": 0
+        },
+        {
+          "limit_um": 7,
+          "slip": 0,
+          "rigid": 231,
+          "contacts": 0
+        },
+        {
+          "limit_um": 8,
+          "slip": 0,
+          "rigid": 254,
+          "contacts": 0
+        },
+        {
+          "limit_um": 9,
+          "slip": 0,
+          "rigid": 255,
+          "contacts": 0
+        },
+        {
+          "limit_um": 10,
+          "slip": 0,
+          "rigid": 256,
+          "contacts": 0
+        }
+      ]
+    },
+    {
+      "width_px": 2048,
+      "held_tray": 2,
+      "selected": {
+        "limit_um": 10,
+        "slip": 1,
+        "rigid": 203,
+        "contacts": 3
+      },
+      "grid": [
+        {
+          "limit_um": 0,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 1,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 2,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 3,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 4,
+          "slip": 0,
+          "rigid": 1,
+          "contacts": 0
+        },
+        {
+          "limit_um": 5,
+          "slip": 0,
+          "rigid": 7,
+          "contacts": 0
+        },
+        {
+          "limit_um": 6,
+          "slip": 0,
+          "rigid": 13,
+          "contacts": 0
+        },
+        {
+          "limit_um": 7,
+          "slip": 0,
+          "rigid": 46,
+          "contacts": 0
+        },
+        {
+          "limit_um": 8,
+          "slip": 0,
+          "rigid": 96,
+          "contacts": 0
+        },
+        {
+          "limit_um": 9,
+          "slip": 0,
+          "rigid": 157,
+          "contacts": 0
+        },
+        {
+          "limit_um": 10,
+          "slip": 1,
+          "rigid": 203,
+          "contacts": 3
+        }
+      ]
+    },
+    {
+      "width_px": 2048,
+      "held_tray": 3,
+      "selected": {
+        "limit_um": 9,
+        "slip": 0,
+        "rigid": 0,
+        "contacts": 0
+      },
+      "grid": [
+        {
+          "limit_um": 0,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 1,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 2,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 3,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 4,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 5,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 6,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 7,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 8,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 9,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 10,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        }
+      ]
+    },
+    {
+      "width_px": 4096,
+      "held_tray": 0,
+      "selected": {
+        "limit_um": 10,
+        "slip": 0,
+        "rigid": 256,
+        "contacts": 0
+      },
+      "grid": [
+        {
+          "limit_um": 0,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 1,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 2,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 3,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 4,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 5,
+          "slip": 0,
+          "rigid": 4,
+          "contacts": 0
+        },
+        {
+          "limit_um": 6,
+          "slip": 0,
+          "rigid": 106,
+          "contacts": 0
+        },
+        {
+          "limit_um": 7,
+          "slip": 0,
+          "rigid": 246,
+          "contacts": 0
+        },
+        {
+          "limit_um": 8,
+          "slip": 0,
+          "rigid": 256,
+          "contacts": 0
+        },
+        {
+          "limit_um": 9,
+          "slip": 0,
+          "rigid": 256,
+          "contacts": 0
+        },
+        {
+          "limit_um": 10,
+          "slip": 0,
+          "rigid": 256,
+          "contacts": 0
+        }
+      ]
+    },
+    {
+      "width_px": 4096,
+      "held_tray": 1,
+      "selected": {
+        "limit_um": 10,
+        "slip": 0,
+        "rigid": 256,
+        "contacts": 0
+      },
+      "grid": [
+        {
+          "limit_um": 0,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 1,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 2,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 3,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 4,
+          "slip": 0,
+          "rigid": 20,
+          "contacts": 0
+        },
+        {
+          "limit_um": 5,
+          "slip": 0,
+          "rigid": 182,
+          "contacts": 0
+        },
+        {
+          "limit_um": 6,
+          "slip": 0,
+          "rigid": 255,
+          "contacts": 0
+        },
+        {
+          "limit_um": 7,
+          "slip": 0,
+          "rigid": 256,
+          "contacts": 0
+        },
+        {
+          "limit_um": 8,
+          "slip": 0,
+          "rigid": 256,
+          "contacts": 0
+        },
+        {
+          "limit_um": 9,
+          "slip": 0,
+          "rigid": 256,
+          "contacts": 0
+        },
+        {
+          "limit_um": 10,
+          "slip": 0,
+          "rigid": 256,
+          "contacts": 0
+        }
+      ]
+    },
+    {
+      "width_px": 4096,
+      "held_tray": 2,
+      "selected": {
+        "limit_um": 10,
+        "slip": 0,
+        "rigid": 256,
+        "contacts": 0
+      },
+      "grid": [
+        {
+          "limit_um": 0,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 1,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 2,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 3,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 4,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 5,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 6,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 7,
+          "slip": 0,
+          "rigid": 3,
+          "contacts": 0
+        },
+        {
+          "limit_um": 8,
+          "slip": 0,
+          "rigid": 57,
+          "contacts": 0
+        },
+        {
+          "limit_um": 9,
+          "slip": 0,
+          "rigid": 230,
+          "contacts": 0
+        },
+        {
+          "limit_um": 10,
+          "slip": 0,
+          "rigid": 256,
+          "contacts": 0
+        }
+      ]
+    },
+    {
+      "width_px": 4096,
+      "held_tray": 3,
+      "selected": {
+        "limit_um": 10,
+        "slip": 0,
+        "rigid": 0,
+        "contacts": 0
+      },
+      "grid": [
+        {
+          "limit_um": 0,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 1,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 2,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 3,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 4,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 5,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 6,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 7,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 8,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 9,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        },
+        {
+          "limit_um": 10,
+          "slip": 0,
+          "rigid": 0,
+          "contacts": 0
+        }
+      ]
+    }
+  ],
+  "phases_per_tray": 256,
+  "scope": "Exploratory leave-one-tray-out comparison on the same archived export. Median inner rings, native source collision, 19.960 mm pin. Zero withholds all. Slip and rigid counts are accepted tray phases. Contacts count individual pins."
+}

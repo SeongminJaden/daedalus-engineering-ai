@@ -560,3 +560,18 @@ At the transition the tool was 1.536 mm from its target and the largest residual
 Neither phase clipped torque. The smallest floor clearance at the 48 Hz observations was 18.882 mm on approach and 18.888 mm during the task at the finer integration rate. Between-tick clearance remains open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_access_replay` to reproduce the [transition state and paired task metrics](embodiment-behavior-clone-access-replay-v1.json).
+
+### Settling before the first task pose
+
+The controller held the first command after the two-second approach, preserving joint position and velocity. At 48 Hz it required 13 consecutive observations with tool position error at most 0.5 mm and linear speed at most 1 mm/s. These observations span 250 ms. The controller releases at the first qualifying window and skips the task if no window closes within 1.5 s.
+
+Both 192 and 384 Hz plant simulations first met the limits at tick 28 and released at tick 40 (0.833 s). At 384 Hz the tool was moving at 0.323 mm/s on release. The table compares the same frozen behavior clone on the unloaded development task at 384 Hz. Each knot has a separate 1 mm position limit.
+
+| Entry | Added time (s) | Four pose errors (mm) | Tracking RMS (mm) | Peak orientation error (mrad) |
+| --- | ---: | --- | ---: | ---: |
+| Immediate | 0 | 1.536, 0.284, 0.107, 0.125 | 0.558 | 4.583 |
+| Settled | 0.833 | 0.073, 0.105, 0.126, 0.128 | 0.143 | 0.230 |
+
+Settling brought all four poses within tolerance. The final error increased by 0.003 mm. The settled task retained 7.565 N·m of torque headroom with zero clipping and passed sampled clearance checks. The time penalty warrants a comparison with a slower approach of equal total duration.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_access_settling` to reproduce the [hold traces and paired task results](embodiment-behavior-clone-access-settling-v1.json).

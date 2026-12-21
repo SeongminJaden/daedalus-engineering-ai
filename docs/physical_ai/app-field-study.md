@@ -811,3 +811,5 @@ Keep correct fixture motion and mark-only slip as separate controls in the [visu
 Retain individual source instances for near-contact checks. The [native triangle control](pai-2-compression.md#native-source-triangles-at-the-limiting-phase) quantifies how prototype replication changes the smallest simulated gap.
 
 When comparing registration methods, retain [diameter limits](pai-2-compression.md#pin-diameter-limits-on-the-native-tray) for all phases and report the accepted subset separately. A single limiting phase cannot establish a tolerance for the entire trajectory.
+
+Keep the original 10 µm threshold as a reference for future exports. Report any alternative selected using earlier incidents separately from independent validation. The [tray comparison](pai-2-compression.md#does-a-tighter-threshold-transfer-between-trays) shows how the failure can remain unseen during selection.

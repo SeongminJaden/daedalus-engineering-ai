@@ -3472,3 +3472,5 @@ The [tracked clearance comparison](pai-4-demonstrations.md#clearance-at-the-obse
 The [access comparison](pai-4-demonstrations.md#access-from-the-calibration-hold) connects calibration to the full-pose start and tests the cost of an intermediate stop at fixed duration.
 
 The [uninterrupted approach](pai-4-demonstrations.md#entering-the-task-without-a-reset) carries the simulated terminal velocity into the task. The first task position exceeds 1 mm even though the endpoint and RMS checks pass.
+
+[Feedback before task entry](pai-4-demonstrations.md#settling-before-the-first-task-pose) reduced the first pose error from 1.536 to 0.073 mm in the 384 Hz simulation. Both integration rates needed 0.833 s of additional time. A time-matched approach remains untested.

@@ -1356,3 +1356,5 @@ The [clearance record](embodiment-behavior-clone-fixed-clearance-v1.json) retain
 The [access record](embodiment-behavior-clone-fixed-access-v1.json) links both motion alternatives to the mirrored calibration hold, full-pose start and aligned arm. Analytic motion extrema and sampled inverse dynamics are separate fields.
 
 The [approach replay](embodiment-behavior-clone-access-replay-v1.json) records the boundary joint positions and velocities. The last approach observation and first task observation correspond to the same instant.
+
+The [settling record](embodiment-behavior-clone-access-settling-v1.json) pairs immediate and delayed task entry by plant rate on one synthetic development case. The release decision uses only hold observations. Keep timeouts as failed entries with no subsequent task metrics. The paired replays share the same approach and policy and belong in the same split.

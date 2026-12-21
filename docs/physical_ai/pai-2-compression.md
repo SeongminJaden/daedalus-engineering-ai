@@ -14587,3 +14587,20 @@ For each of the nine native bores in tray 2 we computed twice the smallest perpe
 A pin sized just below the limit at the accepted phase can still contact the bore at another phase. The full sweep includes phases rejected by the registration check. Its counts describe sensitivity before screening. They are not observed failure rates. For each site's limiting phase, triangle sweeps confirmed passage 0.04 µm below the calculated diameter and contact 0.04 µm above it.
 
 Run `python -m scripts.workcell_pin_limits` for the [individual limits, phases and pin commands](workcell-pin-limits-400.json). This rigid calculation excludes manufacturing variability, compliance and actuator error.
+
+### Does a tighter threshold transfer between trays?
+
+We varied the allowed distance between the marker estimate and the median of nine exported bore offsets from 1 to 10 µm in 1 µm steps. Each fold selected the largest threshold with zero accepted pin contacts on three trays, then applied it to the remaining tray. Native source triangles supplied collision labels for the 19.960 mm pin. All trays came from the same archived scene and reused the same image phases.
+
+| Width | Rule | Accepted rigid motions out of 1024 | Accepted slipped patterns | Accepted contacts |
+| --- | --- | ---: | ---: | ---: |
+| 2048 px | Fixed 10 µm | 713 | 1 | 3 |
+| 2048 px | Fixed 9 µm | 660 | 0 | 0 |
+| 2048 px | Three-tray selection | 706 | 1 | 3 |
+| 4096 px | Fixed 10 µm | 768 | 0 | 0 |
+| 4096 px | Fixed 9 µm | 742 | 0 | 0 |
+| 4096 px | Three-tray selection | 768 | 0 | 0 |
+
+At 2048 px the only accepted contact case occurred on tray 2. With that tray excluded from selection, the other three trays supported 10 µm. The resulting rule retained the failure on tray 2 and rejected seven additional valid motions elsewhere. The fixed 9 µm comparison uses prior knowledge of the incident. It cannot establish transfer to a new export. Tray 3 rejected every genuine motion at both resolutions.
+
+Run `python -m scripts.workcell_tray_threshold` for the [selection grid and individual tray results](workcell-tray-threshold-400.json).

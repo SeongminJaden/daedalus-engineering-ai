@@ -275,3 +275,5 @@ Job 400 · [Visual bore registration](pai-2-compression.md#using-visual-bores-as
 Job 400 · [Native source replay](pai-2-compression.md#native-source-triangles-at-the-limiting-phase) preserved all nine simulated decisions from the limiting phase. The smallest positive source gap was 0.094 µm. No new service report.
 
 Job 400 · [Native pin limits](pai-2-compression.md#pin-diameter-limits-on-the-native-tray) distinguish the single accepted slip phase from the complete phase sweep. Both motion controls reuse the original geometry and the archived registration case.
+
+Job 400 · [Threshold transfer between trays](pai-2-compression.md#does-a-tighter-threshold-transfer-between-trays) retained the tray-2 failure when selection excluded that tray. This is an exploratory comparison within one export.

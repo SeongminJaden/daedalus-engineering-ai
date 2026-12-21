@@ -17418,3 +17418,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Uninterrupted tracking](pai-4-demonstrations.md#entering-the-task-without-a-reset) entered the task with a 1.536 mm miss despite a final 0.125 mm error. Next compare a short hold at the first pose with immediate entry. Keep the full handoff state, use a bounded settling trace to select a dwell before task replay and check all four knot errors separately from the inherited endpoint and RMS checks.
 
 [Native diameter limits](pai-2-compression.md#pin-diameter-limits-on-the-native-tray) show 2192/2304 contacts under marker slip before screening versus zero under genuine motion. Next quantify whether a tighter agreement threshold using the same archived visual offsets trades fewer accepted contacts for rejected valid placements on other trays. Separate threshold selection from evaluation by tray. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Feedback at task entry and threshold transfer
+
+[Settling](pai-4-demonstrations.md#settling-before-the-first-task-pose) cost 40 controller ticks at both plant rates and brought all four poses within 1 mm at 384 Hz. Next compare a direct approach extended by the same 40 ticks. Preserve the initial state and compare entry speed, knot errors, tracking RMS, clearance and torque margins.
+
+[Tray transfer](pai-2-compression.md#does-a-tighter-threshold-transfer-between-trays) retained three simulated contacts at 2048 px on archived Job 400. Investigate tray 3 rejection using individual bore offsets and a calibration control with known source placement. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
