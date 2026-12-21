@@ -15347,3 +15347,22 @@ We retained triangle boxes intersecting a 20 mm envelope around the inspection s
 All 530 distances agreed within 10⁻⁹ mm with the archived reference across 131 original stations, 131 corrected stations and three lift controls per mesh. Full-mesh checks at X = 510, 569, 582 and 640 mm independently reproduced the nominal results on each mesh. The fallback recovered the 14 nominal export contacts and both lifted contacts at +6 and +7 µm. The +8 µm control remained clear. Counts include the seed evaluation and exclude box tests. Elapsed time was not measured. Clearance between stations remains outside this check.
 
 Run `python -m scripts.workcell_probe_local workcell_glb.low.glb` to reproduce [candidate counts and contact indices](workcell-web-400-probe-local.json).
+
+### Eight-lane contact map
+
+We evaluated the nominal 13.5 mm sphere along eight alternating scan legs at 1 mm spacing. Each leg contains 1,101 centers from X = 25 to 1,125 mm or the reverse. A 20 mm search envelope was insufficient for the full scan. We used 50 mm around each of 22 blocks per leg and required every nearest distance to fall inside that bound.
+
+| Lane | Z (mm) | Minimum source gap (µm) | Minimum WEB 400 gap (µm) | Export X at minimum (mm) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 103 | 100.019 | 105.985 | 576 |
+| 1 | 94 | 100.019 | 132.069 | 573 |
+| 2 | 85 | 100.019 | −139.605 | 577 |
+| 3 | 76 | 100.019 | 94.786 | 567 |
+| 4 | 67 | 100.019 | 82.228 | 573 |
+| 5 | 58 | 100.019 | 162.247 | 566 |
+| 6 | 49 | 100.019 | 162.221 | 566 |
+| 7 | 40 | 100.019 | 162.192 | 584 |
+
+Only lane 2 on the export produced contact, at 14 consecutive stations from X = 569 through 582 mm. All 8,808 source stations remained clear. We checked the 16 sampled minima against all triangles at their recorded positions. The bounded queries used 504,947 source and 118,443 export face evaluations including seeds, excluding box tests. These discrete checks omit transfers and cannot exclude contact between stations.
+
+Run `python -m scripts.workcell_probe_lanes workcell_glb.low.glb` for the [lane summaries](workcell-web-400-probe-lanes.json).

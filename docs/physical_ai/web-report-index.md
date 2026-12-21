@@ -381,3 +381,5 @@ WEB 400 · [Height sensitivity](pai-2-compression.md#height-sensitivity-at-the-l
 WEB 400 · [Offset rows](pai-2-compression.md#longitudinal-sampling-at-the-limiting-station) recovered some contacts missed by the center row. Incorrect radius handling created false intersections in the local check. No additional report.
 
 WEB 400 · [Nearest-surface fallback](pai-2-compression.md#bounded-nearest-surface-queries) reproduced all 530 archived distance checks across both meshes. No new service issue.
+
+WEB 400 · [Eight-lane contact map](pai-2-compression.md#eight-lane-contact-map) localized the existing 14 contacts to lane 2 among 8,808 nominal stations. No duplicate report.

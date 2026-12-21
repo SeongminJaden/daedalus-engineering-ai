@@ -1285,3 +1285,17 @@ We continued each simulated second hold for at most 48 more commands, preserving
 The 3 mm arm saved six updates at the first stop and eighteen at the second. Its final window crossed update 120. The two moves had identical durations. The comparison uses one simulated route with a known 250 g load and excludes acquisition, processing and switching delays. Neither continuation clipped torque or violated travel. Minimum sampled clearances were 66.35 and 66.59 mm respectively. Whether the release poses permit reliable identification remains open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_second_extension` for the [cycle timing and final states](embodiment-behavior-clone-second-extension-v1.json).
+
+### Torque separation at simulated release poses
+
+For each trajectory we evaluated both wall hypotheses at the same three joint configurations, comprising the start and two simulated releases. Each hypothesis fits one constant load of 200–300 g and one fixed center within ±100 mm per tool axis across all six shoulder and elbow readings. Independent errors of ±1 mN·m per reading permit overlap up to a 2 mN·m maximum channel difference.
+
+| Pose triple | Minimum maximum channel difference | Margin above overlap |
+| --- | ---: | ---: |
+| Planned | 2.402 mN·m | 0.402 mN·m |
+| Released with 2 mm wall | 2.461 mN·m | 0.461 mN·m |
+| Released with 3 mm wall | 2.719 mN·m | 0.719 mN·m |
+
+Both achieved triples preserved separation. Independent Jacobian calculations reproduced the closest competing torque vectors. The test assumes exact joint angles and calibrated offsets. Static predictions at the achieved poses exclude residual motion effects and sensor acquisition. The simulated movements used a centered 250 g load.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_release_envelope` for the [observed poses and competing loads](embodiment-behavior-clone-release-envelope-v1.json).

@@ -917,3 +917,5 @@ For a future authorized APP mesh, compare the nearest surface point with a fixed
 Use [curvature-corrected offset rows](pai-2-compression.md#longitudinal-sampling-at-the-limiting-station) and a separated control on future APP meshes. Record false intersections from the uncorrected disk separately.
 
 For future APP comparisons, record [bounded nearest-surface queries](pai-2-compression.md#bounded-nearest-surface-queries) and full-mesh spot checks per export. Report box tests separately from face evaluations.
+
+For future authorized APP exports, preserve all eight lane minima and contact runs in scan order. The [WEB map](pai-2-compression.md#eight-lane-contact-map) supplies an offline comparison with seven clear lanes.

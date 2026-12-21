@@ -1462,3 +1462,5 @@ Link the [tick 72 equilibrium calculation](embodiment-behavior-clone-second-comp
 The [5.3 rad/s² trial](embodiment-behavior-clone-second-cap-v1.json) shares the first 72 commands of the 3 mm baseline. Count that prefix once and retain both deadline failures. Command-residual success alone does not qualify a pose.
 
 Both [two-stop cycle records](embodiment-behavior-clone-second-extension-v1.json) retain the 72 and 120 command failures alongside later simulated eligibility. Keep the release poses for sensor modeling and exclude unmeasured latency from cycle labels.
+
+The [release-pose torque envelopes](embodiment-behavior-clone-release-envelope-v1.json) use each trajectory as a shared input for both wall hypotheses. Keep synthetic static predictions and competing loads separate from recorded controller commands.

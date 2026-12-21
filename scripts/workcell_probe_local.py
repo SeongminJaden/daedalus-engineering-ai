@@ -12,7 +12,7 @@ from scripts.workcell_probe_rays import PARENT as PROFILE
 PARENT = "1e5680e234f63d6974cfa4698fea8ea4066121949078943489c2dbb5557f8443"
 
 
-def nearest(tri, low, high, center):
+def nearest(tri, low, high, center, *, envelope=20):
     delta = np.maximum(0.,np.maximum(low-center,center-high))
     bound = np.linalg.norm(delta,axis=1)
     i = bound.argmin()
@@ -24,7 +24,7 @@ def nearest(tri, low, high, center):
     points = closest_point(tri[keep],np.broadcast_to(center,(len(keep),3)))
     distances = np.linalg.norm(points-center,axis=1)
     best = distances.min()
-    if not np.isfinite(best) or best>=20:
+    if not np.isfinite(best) or best>=envelope:
         raise ValueError("Route envelope cannot certify result")
     return float(best-RADIUS),len(keep)
 

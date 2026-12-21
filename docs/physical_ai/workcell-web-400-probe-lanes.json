@@ -1,0 +1,224 @@
+{
+  "schema": "daedalus.probe_lanes.v1",
+  "parent_sha256": "87d49a176517f8e70df4b7674950c2906cab3b2f0cb06703894a7a8e93927249",
+  "cases": {
+    "source": [
+      {
+        "lane": 0,
+        "z_mm": 103,
+        "first_x_mm": 25,
+        "last_x_mm": 1125,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.10001907349157513,
+        "min_x_mm": 575,
+        "stations": 1101,
+        "max_candidates": 22,
+        "face_evaluations": 15407
+      },
+      {
+        "lane": 1,
+        "z_mm": 94,
+        "first_x_mm": 1125,
+        "last_x_mm": 25,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.10001907349195527,
+        "min_x_mm": 575,
+        "stations": 1101,
+        "max_candidates": 22,
+        "face_evaluations": 15854
+      },
+      {
+        "lane": 2,
+        "z_mm": 85,
+        "first_x_mm": 25,
+        "last_x_mm": 1125,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.10001907349160355,
+        "min_x_mm": 575,
+        "stations": 1101,
+        "max_candidates": 22,
+        "face_evaluations": 15407
+      },
+      {
+        "lane": 3,
+        "z_mm": 76,
+        "first_x_mm": 1125,
+        "last_x_mm": 25,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.10001907349179362,
+        "min_x_mm": 575,
+        "stations": 1101,
+        "max_candidates": 22,
+        "face_evaluations": 15854
+      },
+      {
+        "lane": 4,
+        "z_mm": 67,
+        "first_x_mm": 25,
+        "last_x_mm": 1125,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.10001907349167816,
+        "min_x_mm": 575,
+        "stations": 1101,
+        "max_candidates": 22,
+        "face_evaluations": 15407
+      },
+      {
+        "lane": 5,
+        "z_mm": 58,
+        "first_x_mm": 1125,
+        "last_x_mm": 25,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.10001907349167816,
+        "min_x_mm": 575,
+        "stations": 1101,
+        "max_candidates": 22,
+        "face_evaluations": 15854
+      },
+      {
+        "lane": 6,
+        "z_mm": 49,
+        "first_x_mm": 25,
+        "last_x_mm": 1125,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.10001907349163552,
+        "min_x_mm": 575,
+        "stations": 1101,
+        "max_candidates": 1611,
+        "face_evaluations": 185413
+      },
+      {
+        "lane": 7,
+        "z_mm": 40,
+        "first_x_mm": 1125,
+        "last_x_mm": 25,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.10001907349160355,
+        "min_x_mm": 575,
+        "stations": 1101,
+        "max_candidates": 1868,
+        "face_evaluations": 225751
+      }
+    ],
+    "export": [
+      {
+        "lane": 0,
+        "z_mm": 103,
+        "first_x_mm": 25,
+        "last_x_mm": 1125,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.10598471606278714,
+        "min_x_mm": 576,
+        "stations": 1101,
+        "max_candidates": 63,
+        "face_evaluations": 13740
+      },
+      {
+        "lane": 1,
+        "z_mm": 94,
+        "first_x_mm": 1125,
+        "last_x_mm": 25,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.13206873489348858,
+        "min_x_mm": 573,
+        "stations": 1101,
+        "max_candidates": 102,
+        "face_evaluations": 17378
+      },
+      {
+        "lane": 2,
+        "z_mm": 85,
+        "first_x_mm": 25,
+        "last_x_mm": 1125,
+        "contacts": 14,
+        "runs_x_mm": [
+          [
+            569,
+            582
+          ]
+        ],
+        "min_gap_mm": -0.13960499730459475,
+        "min_x_mm": 577,
+        "stations": 1101,
+        "max_candidates": 157,
+        "face_evaluations": 17204
+      },
+      {
+        "lane": 3,
+        "z_mm": 76,
+        "first_x_mm": 1125,
+        "last_x_mm": 25,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.09478629401271377,
+        "min_x_mm": 567,
+        "stations": 1101,
+        "max_candidates": 167,
+        "face_evaluations": 16670
+      },
+      {
+        "lane": 4,
+        "z_mm": 67,
+        "first_x_mm": 25,
+        "last_x_mm": 1125,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.08222766347961752,
+        "min_x_mm": 573,
+        "stations": 1101,
+        "max_candidates": 70,
+        "face_evaluations": 15951
+      },
+      {
+        "lane": 5,
+        "z_mm": 58,
+        "first_x_mm": 1125,
+        "last_x_mm": 25,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.16224726944612122,
+        "min_x_mm": 566,
+        "stations": 1101,
+        "max_candidates": 76,
+        "face_evaluations": 14872
+      },
+      {
+        "lane": 6,
+        "z_mm": 49,
+        "first_x_mm": 25,
+        "last_x_mm": 1125,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.16222109880811786,
+        "min_x_mm": 566,
+        "stations": 1101,
+        "max_candidates": 87,
+        "face_evaluations": 11230
+      },
+      {
+        "lane": 7,
+        "z_mm": 40,
+        "first_x_mm": 1125,
+        "last_x_mm": 25,
+        "contacts": 0,
+        "runs_x_mm": [],
+        "min_gap_mm": 0.16219151664585674,
+        "min_x_mm": 584,
+        "stations": 1101,
+        "max_candidates": 236,
+        "face_evaluations": 11398
+      }
+    ]
+  },
+  "scope": "Nominal ball centers at 1 mm intervals. Runs are inclusive in scan order. No interpolation, registration perturbation, supports or transfers."
+}
