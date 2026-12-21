@@ -17664,3 +17664,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Third-pose screening](pai-4-demonstrations.md#selecting-a-third-static-pose) identified tick 36 as the sole separating choice. Next bound how much joint pose uncertainty the small margin tolerates or find a perturbed pose counterexample, keeping all load parameters fixed across postures.
 
 [Ball probe](pai-2-compression.md#spherical-inspection-tip) preserved the +100 µm distinction. Next resolve the six inconclusive −100 µm lanes by checking explicit offset extremes for both clearance and contact. Retain mixed outcomes. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain unresolved.
+
+### 2026-12-21 KST — Joint angle sensitivity and offset controls
+
+[A shared perturbation](pai-4-demonstrations.md#joint-angle-uncertainty-at-the-three-poses) defeated the three-pose selection within 0.025°. Next compare all archived triples containing the start without requiring tick 60. Rank by nominal separation, test the leading alternative under perturbation and keep ambiguity cases.
+
+[Offset extremes](pai-2-compression.md#registration-changes-the-negative-control) changed the contact decision on each of six lanes. Next verify whether a vertical probe stem can clear the full workcell over the sweep, keeping ball and stem contacts separate. All 17 reports remain New without replies on 2.0.16. WEB quote and APP eligibility and billing remain pending. No cloud or service execution.

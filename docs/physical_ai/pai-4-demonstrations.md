@@ -1125,3 +1125,17 @@ Only tick 36 separated the models. The minimum gap was 2.219492 mN·m. Allowing 
 These are nominal stationary postures. Tick numbers index reference poses and do not specify the order or duration of a physical calibration sequence.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_load_triples` for the [seven comparisons and load examples](embodiment-behavior-clone-load-triples-v1.json).
+
+### Joint angle uncertainty at the three poses
+
+The nominal separation at ticks 0, 60 and 36 disappears for one perturbation of at most 0.025° per joint. Each joint stayed within its travel limits. Both candidate arms shared the same actual postures. A 300 g load on the 2 mm arm and a 213.596 g load on the 3 mm arm each retained a fixed center in tool coordinates throughout the experiment.
+
+| Maximum change along the search direction | Smallest maximum difference across six torques |
+| --- | ---: |
+| Nominal | 2.219492 mN·m |
+| 0.010° | 2.104531 mN·m |
+| 0.025° | 1.932265 mN·m |
+
+We chose a direction from local sensitivities and recomputed the nonlinear kinematics at each trial. At 0.025° both models reproduced the same readings with at most 0.966133 mN·m error per channel. This example bounds the perturbation needed to lose separation from above. The smaller trial covers only one direction. No global joint tolerance follows from it.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_pose_uncertainty` for the [perturbed angles and load pair](embodiment-behavior-clone-pose-uncertainty-v1.json).

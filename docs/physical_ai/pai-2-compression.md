@@ -15174,3 +15174,17 @@ A 13.5 mm radius sphere removes orientation dependence about its center. We chos
 At +100 µm the source retained at least 50 µm clearance. On exported cable 2 a vertex lay at least 4.7 µm inside the sphere across all translations at one commanded X. For clearance we measured the distance between the swept center box and triangle bounding boxes, subdividing overlapping candidates once. For contact we checked the largest distance to a fixed vertex over all center offsets. Inconclusive bounds remain unresolved. The model omits the probe stem, compliance and force response.
 
 Run `python -m scripts.workcell_spherical_tip workcell_glb.low.glb` with job 400 for the [lane bounds and contact vertices](workcell-web-400-spherical-tip.json).
+
+### Registration changes the negative control
+
+At −100 µm nominal clearance the six unresolved export lanes each admitted both contact and clearance. We kept the spherical radius at 13.5 mm. For each fixed YZ offset we bounded all constant X offsets within ±0.5 mm.
+
+| Exported lane | Y −50 µm, Z −1 mm | Y −50 µm, Z +1 mm | Y +50 µm, Z −1 mm | Y +50 µm, Z +1 mm |
+| --- | --- | --- | --- | --- |
+| 0 and 3 | Contact | Contact | Clear | Contact |
+| 1 | Contact | Contact | Contact | Clear |
+| 5, 6 and 7 | Contact | Contact | Clear | Clear |
+
+We subdivided candidate triangles until their boxes cleared the entire swept center region or a surface point lay inside the sphere along every shifted path. All 24 cases resolved within four subdivision levels. The smallest clearance lower bound was 0.445 µm to rounding on lane 0. The four corners establish sensitivity to registration. They do not classify intermediate YZ offsets. The −250 µm control remains the common contact check.
+
+Run `python -m scripts.workcell_sphere_offsets workcell_glb.low.glb` with job 400 for the [offset cases and geometric bounds](workcell-web-400-sphere-offsets.json).

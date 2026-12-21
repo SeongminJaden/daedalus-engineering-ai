@@ -357,3 +357,5 @@ Job 400 — [probe registration](pai-2-compression.md#probe-registration-and-cab
 Job 400 — [tip rotation](pai-2-compression.md#inspection-tip-rotation) preserves the source and export distinction through 1.25° under the stated translation bounds. The 2.5° source counterexample limits that claim.
 
 Job 400 — [spherical tip](pai-2-compression.md#spherical-inspection-tip) isolates the cable 2 difference without orientation dependence. Six exported lanes remain unresolved at −100 µm.
+
+Job 400 — [negative clearance controls](pai-2-compression.md#registration-changes-the-negative-control) resolved all 24 corner cases. Six lanes switched between contact and clearance as registration changed.

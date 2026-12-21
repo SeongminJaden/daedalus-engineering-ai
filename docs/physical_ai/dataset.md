@@ -1438,3 +1438,5 @@ Retain the two [ambiguous load explanations](embodiment-behavior-clone-load-enve
 The [paired pose example](embodiment-behavior-clone-load-pair-v1.json) holds one mass and tool-frame center per candidate across both poses. Keep both explanations in the same split to preserve the ambiguity.
 
 The [third-pose screen](embodiment-behavior-clone-load-triples-v1.json) retains six ambiguous choices alongside the separating one. Treat these as pose selection data on the same two models.
+
+The [joint angle perturbation](embodiment-behavior-clone-pose-uncertainty-v1.json) shares nominal pose selection with its parent. Store the two explanations of the common readings together and retain their actual joint angles.

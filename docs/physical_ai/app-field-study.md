@@ -893,3 +893,5 @@ Use the [translation envelope](workcell-web-400-cable-registration.json) to brac
 For a future inspection replay, retain the [1.25° orientation control](workcell-web-400-cable-tilt.json). At 2.5° the source can already intersect the tip, so an export contact alone cannot isolate a change.
 
 Freeze the [13.5 mm spherical tip](workcell-web-400-spherical-tip.json) before any APP comparison. Retain the unresolved −100 µm controls and the deeper −250 µm control. The radius was chosen on WEB data.
+
+The [sphere offset cases](workcell-web-400-sphere-offsets.json) show that six WEB lanes change outcome at −100 µm. Preserve the four YZ offsets as sensitivity probes and the −250 µm sweep as the common contact control.
