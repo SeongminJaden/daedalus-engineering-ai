@@ -183,3 +183,7 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Finite pixel replay](pai-2-compression.md#finite-pixels-at-the-pin-radius) shows that nearest-height aggregation at 500 µm can miss 31 of 36 projected interferences in the archived workcell. This dependence on the evaluator is separate from service behavior.
 
 [Subcell phase comparison](pai-2-compression.md#subcell-alignment-at-the-bore-edge) retained 36 flagged job 400 sites across all nine layouts. Only the centred layout flagged the shared control. This adds evidence to the existing replay.
+
+### Offline calibration of the workcell probes
+
+[Phase consensus](pai-2-compression.md#phase-consensus-at-the-pin-radius) suppressed all 16 false alarms on the coarse translation grid. These synthetic controls provide no additional service failure or report. The existing reuse asset awaits verified pricing.

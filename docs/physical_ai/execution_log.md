@@ -17232,3 +17232,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Signed errors](pai-4-demonstrations.md#separating-prediction-and-inverse-kinematics-errors) reproduced 24 development moves. Next interpolate the eight archived joint sequences with a fixed rest-to-rest quintic law for each 0.5 s interval. Evaluate inverse dynamics on a bounded time grid, record actuator margins, travel, peak speed and acceleration, and compare teacher and clone on the same designs. Keep this prescribed motion separate from closed-loop rollout.
 
 [Subcell shifts](pai-2-compression.md#subcell-alignment-at-the-bore-edge) removed the centred control discrepancy at all eight nonzero offsets. Next compare a phase-consensus rule with the projected clearance labels on the known axial and diagonal translations, keeping all phases fixed before scoring. No WEB replies across 17 New reports, changelog 2.0.16. No uploads, service runs or spending. Await verified pricing for the existing asset. APP eligibility remains unverified.
+
+### Prescribed torque and grid consensus — 2026-12-21 KST
+
+[Inverse dynamics](pai-4-demonstrations.md#prescribed-motion-inverse-dynamics) found positive sampled torque margins on eight paths. Next fix the same joint knots and compare 0.5, 0.25, 0.125 and 0.0625 s per move. Double the sampling density to check stability at the first failure. Record design and policy differences before attempting feedback simulation.
+
+[Offline phase consensus](pai-2-compression.md#phase-consensus-at-the-pin-radius) detected 64 projected interferences with zero false alarms among 16 clear translations under unanimity. Next freeze the rule and probe 11 through 19 µm in 1 µm steps at both sites to locate misses near contact. All 17 WEB reports remain New without replies. Latest changelog entry 2.0.16. Await verified pricing before running the existing asset. APP device and billing checks remain open. No uploads, provisioning or spending.

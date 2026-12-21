@@ -103,3 +103,17 @@ The [development traces](embodiment-behavior-clone-residuals-v1.json) record the
 All 24 moves reproduced the earlier development outcomes. The clone’s error arose mainly in the predicted Cartesian displacement. The solver reached each commanded point much more closely. The archive contains eight sequences of four joint positions sampled at 0.5 s intervals. No continuous trajectory or dynamic feasibility follows from the knots alone.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_residuals`.
+
+### Prescribed motion inverse dynamics
+
+Does the frozen clone change actuator feasibility on the development sweep? For each of four matched pairs, we joined successive joint configurations with three 0.5 s quintics. Each move starts and ends with zero velocity and acceleration. The interpolation is monotone per joint, so endpoint positions bound travel. We evaluated peak speed and acceleration analytically and sampled torque at 48 Hz, counting each shared knot once.
+
+| Extreme across four paths | Synthetic teacher | Frozen clone |
+| --- | ---: | ---: |
+| Minimum sampled torque margin (N·m) | 7.266535 | 7.266619 |
+| Peak joint speed (rad/s) | 0.130458 | 0.130452 |
+| Peak joint acceleration (rad/s²) | 0.803416 | 0.803378 |
+
+All eight paths satisfied travel limits and the ±10 N·m output torque bound at all 584 sampled configurations. The shoulder had the smallest margin on every path. This screen assumed rigid links at 2700 kg/m³, zero payload, zero friction and no rotor inertia. Speed and acceleration are descriptive. Peaks between torque samples, feedback tracking, collision clearance and hardware performance remain open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_dynamics` to reproduce the [per-joint results](embodiment-behavior-clone-dynamics-v1.json).

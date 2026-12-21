@@ -3380,3 +3380,7 @@ The [behavior cloning experiment](pai-4-demonstrations.md#cartesian-behavior-clo
 [Matched Cartesian starts](pai-4-demonstrations.md#matched-cartesian-starts) isolate the three transitions from initial positioning on the development paths. The clone retained 18.328–18.335 µm transition RMS error at matched starts across both arm designs.
 
 [Signed error decomposition](pai-4-demonstrations.md#separating-prediction-and-inverse-kinematics-errors) attributes most of the clone’s 18.33 µm development RMS error to the predicted displacement. The archived joint samples retain each controller’s separate path for dynamic replay.
+
+### Actuator screening after retargeting
+
+[Prescribed motion inverse dynamics](pai-4-demonstrations.md#prescribed-motion-inverse-dynamics) identified the shoulder as the limiting joint in all eight development paths. Both policies passed at the registered cadence. A shorter move duration can test where the designs diverge under the same torque bound.

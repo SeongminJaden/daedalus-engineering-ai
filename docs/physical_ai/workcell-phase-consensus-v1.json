@@ -1,0 +1,1225 @@
+{
+  "schema": "daedalus.workcell_phase_consensus.v1",
+  "layout_sha256": "97c253d55a38da1405ad83940583460db95a3e2eca6e96f646d1347411ebff2e",
+  "phase_sha256": "f2d01c1d8b61c0c3aa5b493341c12af9f096936e44c30d3665cc56860cadb6f7",
+  "phases_xz_um": [
+    [
+      -5,
+      -5
+    ],
+    [
+      -5,
+      0
+    ],
+    [
+      -5,
+      5
+    ],
+    [
+      0,
+      -5
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      5,
+      -5
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      5
+    ]
+  ],
+  "depth_limit_mm": 0.5,
+  "totals": {
+    "axial": {
+      "center": {
+        "detected": 32,
+        "false_alarm": 8
+      },
+      "majority": {
+        "detected": 32,
+        "false_alarm": 8
+      },
+      "unanimous": {
+        "detected": 32,
+        "clear": 8
+      }
+    },
+    "diagonal": {
+      "center": {
+        "detected": 32,
+        "false_alarm": 8
+      },
+      "majority": {
+        "detected": 32,
+        "false_alarm": 8
+      },
+      "unanimous": {
+        "detected": 32,
+        "clear": 8
+      }
+    }
+  },
+  "rows": [
+    {
+      "node": "bushing-0-1",
+      "direction": "X",
+      "signed_distance_um": 0,
+      "gap_um": 16.96615712926293,
+      "center": false,
+      "count": 0,
+      "per_pixel": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X",
+      "signed_distance_um": -100,
+      "gap_um": -82.98058250071593,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X",
+      "signed_distance_um": -60,
+      "gap_um": -42.99263030773347,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X",
+      "signed_distance_um": -40,
+      "gap_um": -22.998654211233564,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X",
+      "signed_distance_um": -20,
+      "gap_um": -3.0046781147475414,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X",
+      "signed_distance_um": -10,
+      "gap_um": 6.9923099335102155,
+      "center": true,
+      "count": 6,
+      "per_pixel": [
+        4,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X",
+      "signed_distance_um": 10,
+      "gap_um": 6.989219587073131,
+      "center": true,
+      "count": 6,
+      "per_pixel": [
+        6,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X",
+      "signed_distance_um": 20,
+      "gap_um": -3.0077683170637997,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X",
+      "signed_distance_um": 40,
+      "gap_um": -23.001744125309905,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X",
+      "signed_distance_um": 60,
+      "gap_um": -42.99571993356989,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X",
+      "signed_distance_um": 100,
+      "gap_um": -82.98367155007251,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "Z",
+      "signed_distance_um": -100,
+      "gap_um": -82.98864453984423,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        1,
+        9,
+        0,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "Z",
+      "signed_distance_um": -60,
+      "gap_um": -43.000681204522984,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        1,
+        9,
+        0,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "Z",
+      "signed_distance_um": -40,
+      "gap_um": -23.006699536972512,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        0,
+        9,
+        0,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "Z",
+      "signed_distance_um": -20,
+      "gap_um": -3.012717869312759,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        0,
+        9,
+        0,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "Z",
+      "signed_distance_um": -10,
+      "gap_um": 6.984272964574364,
+      "center": true,
+      "count": 6,
+      "per_pixel": [
+        1,
+        3,
+        0,
+        6
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "Z",
+      "signed_distance_um": 10,
+      "gap_um": 6.984272964574364,
+      "center": true,
+      "count": 6,
+      "per_pixel": [
+        1,
+        6,
+        0,
+        3
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "Z",
+      "signed_distance_um": 20,
+      "gap_um": -3.012717869312759,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        0,
+        9,
+        0,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "Z",
+      "signed_distance_um": 40,
+      "gap_um": -23.006699536972512,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        0,
+        9,
+        0,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "Z",
+      "signed_distance_um": 60,
+      "gap_um": -43.000681204522984,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        1,
+        9,
+        0,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "Z",
+      "signed_distance_um": 100,
+      "gap_um": -82.98864453984423,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        1,
+        9,
+        0,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -100,
+      "gap_um": -82.97651231451049,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -60,
+      "gap_um": -42.9885713811879,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -40,
+      "gap_um": -22.99460091449018,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -20,
+      "gap_um": -3.0006304478739922,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        7,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -10,
+      "gap_um": 6.9963547855139,
+      "center": true,
+      "count": 8,
+      "per_pixel": [
+        4,
+        3,
+        6,
+        6
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 10,
+      "gap_um": 6.994884503454604,
+      "center": true,
+      "count": 8,
+      "per_pixel": [
+        6,
+        6,
+        3,
+        3
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 20,
+      "gap_um": -3.0021006496207954,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 40,
+      "gap_um": -22.996070955611998,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 60,
+      "gap_um": -42.99004126168127,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 100,
+      "gap_um": -82.97798187375388,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -100,
+      "gap_um": -82.97651231451049,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -60,
+      "gap_um": -42.9885713811879,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -40,
+      "gap_um": -22.99460091449018,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -20,
+      "gap_um": -3.0006304478739922,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        7,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -10,
+      "gap_um": 6.9963547855139,
+      "center": true,
+      "count": 8,
+      "per_pixel": [
+        4,
+        6,
+        6,
+        3
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 10,
+      "gap_um": 6.994884503454604,
+      "center": true,
+      "count": 8,
+      "per_pixel": [
+        6,
+        3,
+        3,
+        6
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 20,
+      "gap_um": -3.0021006496207954,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 40,
+      "gap_um": -22.996070955611998,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 60,
+      "gap_um": -42.99004126168127,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 100,
+      "gap_um": -82.97798187375388,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X",
+      "signed_distance_um": 0,
+      "gap_um": 16.957856660525238,
+      "center": true,
+      "count": 1,
+      "per_pixel": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X",
+      "signed_distance_um": -100,
+      "gap_um": -82.97329681682814,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X",
+      "signed_distance_um": -60,
+      "gap_um": -42.98534462385782,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X",
+      "signed_distance_um": -40,
+      "gap_um": -22.99136852734404,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        1
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X",
+      "signed_distance_um": -20,
+      "gap_um": -2.9973924308875075,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        1
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X",
+      "signed_distance_um": -10,
+      "gap_um": 6.999595617368515,
+      "center": true,
+      "count": 6,
+      "per_pixel": [
+        4,
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X",
+      "signed_distance_um": 10,
+      "gap_um": 6.98132248925544,
+      "center": true,
+      "count": 6,
+      "per_pixel": [
+        6,
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X",
+      "signed_distance_um": 20,
+      "gap_um": -3.015665414879756,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        1
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X",
+      "signed_distance_um": 40,
+      "gap_um": -23.009641223098107,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        1
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X",
+      "signed_distance_um": 60,
+      "gap_um": -43.00361703137197,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X",
+      "signed_distance_um": 100,
+      "gap_um": -82.99156864786245,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "Z",
+      "signed_distance_um": -100,
+      "gap_um": -83.00128350713538,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        1,
+        9,
+        1,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "Z",
+      "signed_distance_um": -60,
+      "gap_um": -43.013320171814144,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        1,
+        9,
+        1,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "Z",
+      "signed_distance_um": -40,
+      "gap_um": -23.019338504263672,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        0,
+        9,
+        1,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "Z",
+      "signed_distance_um": -20,
+      "gap_um": -3.0253568366021835,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        0,
+        9,
+        1,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "Z",
+      "signed_distance_um": -10,
+      "gap_um": 6.971633997172183,
+      "center": true,
+      "count": 6,
+      "per_pixel": [
+        1,
+        3,
+        1,
+        6
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "Z",
+      "signed_distance_um": 10,
+      "gap_um": 6.99653937934544,
+      "center": true,
+      "count": 6,
+      "per_pixel": [
+        1,
+        6,
+        1,
+        3
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "Z",
+      "signed_distance_um": 20,
+      "gap_um": -3.000451454430661,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        0,
+        9,
+        1,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "Z",
+      "signed_distance_um": 40,
+      "gap_um": -22.994433122090417,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        0,
+        9,
+        1,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "Z",
+      "signed_distance_um": 60,
+      "gap_um": -42.98841478964262,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        1,
+        9,
+        1,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "Z",
+      "signed_distance_um": 100,
+      "gap_um": -82.97637812496386,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        1,
+        9,
+        1,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -100,
+      "gap_um": -82.98029787747775,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -60,
+      "gap_um": -42.99235694424537,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -40,
+      "gap_um": -22.998386477549385,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -20,
+      "gap_um": -3.0044160108533973,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        7,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -10,
+      "gap_um": 6.99256922243735,
+      "center": true,
+      "count": 8,
+      "per_pixel": [
+        4,
+        3,
+        6,
+        6
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 10,
+      "gap_um": 6.998670071102151,
+      "center": true,
+      "count": 8,
+      "per_pixel": [
+        6,
+        6,
+        4,
+        3
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 20,
+      "gap_um": -2.99831508187437,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        6,
+        6,
+        7,
+        6
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 40,
+      "gap_um": -22.992285387943635,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 60,
+      "gap_um": -42.98625569401637,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 100,
+      "gap_um": -82.97419630599704,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -100,
+      "gap_um": -82.9622545909306,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -60,
+      "gap_um": -42.97431365769822,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -40,
+      "gap_um": -22.980343191000493,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -20,
+      "gap_um": -2.9863727243045064,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        7,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -10,
+      "gap_um": 7.010612508984507,
+      "center": true,
+      "count": 8,
+      "per_pixel": [
+        4,
+        6,
+        6,
+        3
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 10,
+      "gap_um": 6.980626778936225,
+      "center": true,
+      "count": 8,
+      "per_pixel": [
+        6,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 20,
+      "gap_um": -3.0163583740402955,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        6,
+        6,
+        7,
+        6
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 40,
+      "gap_um": -23.010328680111297,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 60,
+      "gap_um": -43.0042989861823,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 100,
+      "gap_um": -82.99223959816297,
+      "center": true,
+      "count": 9,
+      "per_pixel": [
+        9,
+        9,
+        9,
+        9
+      ]
+    }
+  ],
+  "scope": "Local displacements. Original expanded axes and translated shared mesh. Zero controls excluded."
+}

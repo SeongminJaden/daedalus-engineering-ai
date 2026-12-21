@@ -719,3 +719,7 @@ Use the [pin-radius evaluator](pai-2-compression.md#pin-radius-visibility-in-the
 Record footprint width, subcell grid and height reduction with future APP depth measurements. The [shared control](pai-2-compression.md#finite-pixels-at-the-pin-radius) produced false alarms under one mean-height sampling configuration. Keep ideal point rays as a comparator.
 
 Repeat [subcell alignment](pai-2-compression.md#subcell-alignment-at-the-bore-edge) on a future APP result with the same nine layouts. Log transitions between bin-floor and rim labels separately from depth changes at constant ownership. Keep the centred result even when shifting the grid removes a discrepancy.
+
+### Offline comparison protocol
+
+For a future authorized export, retain the original pin axes and compare [nine matched grid phases](pai-2-compression.md#phase-consensus-at-the-pin-radius) with independent projected gaps. Preserve individual votes and disagreement cases. The current calibration uses local synthetic translations only. APP access, device compatibility and billing still require verification.

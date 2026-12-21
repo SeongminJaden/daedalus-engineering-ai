@@ -14153,3 +14153,17 @@ At the centred layout the shared control had 12 bin-floor hits switch to rim hit
 The archived job 400 output flagged all 36 sites in every layout, with 137 to 140 failed pixels. The persistence of these differences across the sampled shifts separates them from the shared control’s centred-grid artifact. This test measures synthetic view sensitivity only.
 
 Run `python -m scripts.workcell_pin_phase result.glb` on the candidate. The script checks the centred result against the previous mean-height archive for known inputs.
+
+### Phase consensus at the pin radius
+
+We evaluated two shared bushings at five translation magnitudes (10, 20, 40, 60 and 100 µm), both signs and four directions. At each of four cardinal locations, a 5 × 5 grid sampled a 100 µm pixel. We displaced both reference and test grids by every combination of −5, 0 and +5 µm along X and Z. A phase voted for interference if any pixel changed mean depth by more than 0.5 mm. Independently, a nonpositive projected gap at the original pin axis defined interference.
+
+| Rule | Detected / interference | False alarms / clear |
+| --- | ---: | ---: |
+| Centred grid | 64/64 | 16/16 |
+| At least five votes | 64/64 | 16/16 |
+| All nine votes | 64/64 | 0/16 |
+
+The axial and diagonal subsets contributed identical counts. The two unshifted controls received zero and one vote respectively and were excluded from the table. These repeated measurements share two sites and leave the clearance boundary between 10 and 20 µm unresolved. The unanimous rule needs a finer displacement sweep before use as a screening criterion.
+
+Run `python -m scripts.workcell_phase_consensus` to reproduce the [offline translation records](workcell-phase-consensus-v1.json).

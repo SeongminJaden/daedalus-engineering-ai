@@ -1,0 +1,731 @@
+{
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "content_sha256": "f66215a855a8ceff87f66df5bb9a3b2737d219b8898f88055de2c98a93b733c2",
+  "density_kg_m3": 2700.0,
+  "pairs": [
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "learned_minus_teacher": {
+        "minimum_torque_margin_nm": 9.554716325688162e-05,
+        "peak_acceleration_rad_s2": -2.3398223219062153e-05,
+        "peak_speed_rad_s": -3.7993979458417204e-06
+      },
+      "pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+      "policies": {
+        "learned": {
+          "joints": [
+            {
+              "joint": "j1_base_yaw",
+              "max_q_rad": -0.010751670840350122,
+              "min_q_rad": -0.04386375831806522,
+              "peak_acceleration_rad_s2": 0.25871756269634616,
+              "peak_speed_rad_s": 0.04201049656879293,
+              "peak_torque_time_s": 1.3958333333333333,
+              "signed_peak_torque_nm": -0.018897583131891976,
+              "torque_margin_nm": 9.981102416868108,
+              "total_travel_rad": 0.0331120874777151,
+              "travel_margin_rad": 3.096136241681935
+            },
+            {
+              "joint": "j2_shoulder",
+              "max_q_rad": -0.9300761216557447,
+              "min_q_rad": -1.0287312677163258,
+              "peak_acceleration_rad_s2": 0.7704306441878286,
+              "peak_speed_rad_s": 0.1251023455726255,
+              "peak_torque_time_s": 1.5,
+              "signed_peak_torque_nm": 2.4631515334023795,
+              "torque_margin_nm": 7.53684846659762,
+              "total_travel_rad": 0.09865514606058112,
+              "travel_margin_rad": 2.1112687322836745
+            },
+            {
+              "joint": "j3_elbow",
+              "max_q_rad": 1.6682349655062148,
+              "min_q_rad": 1.5909455438418125,
+              "peak_acceleration_rad_s2": 0.6191370806959644,
+              "peak_speed_rad_s": 0.10053533255768271,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 1.2382395710460705,
+              "torque_margin_nm": 8.761760428953929,
+              "total_travel_rad": 0.07728942166440222,
+              "travel_margin_rad": 1.4717650344937854
+            },
+            {
+              "joint": "j4_wrist_roll",
+              "max_q_rad": -0.0008449934841585155,
+              "min_q_rad": -0.004719782318237037,
+              "peak_acceleration_rad_s2": 0.03060765349283798,
+              "peak_speed_rad_s": 0.004970063526567974,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -0.0009386677432221916,
+              "torque_margin_nm": 9.999061332256778,
+              "total_travel_rad": 0.0038747888340785216,
+              "travel_margin_rad": 3.135280217681763
+            },
+            {
+              "joint": "j5_wrist_pitch",
+              "max_q_rad": -0.3330147170813666,
+              "min_q_rad": -0.3335110324387313,
+              "peak_acceleration_rad_s2": 0.005720946386500354,
+              "peak_speed_rad_s": 0.0009289659195746425,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 0.19695066474302889,
+              "torque_margin_nm": 9.80304933525697,
+              "total_travel_rad": 0.0004963153573647183,
+              "travel_margin_rad": 2.8064889675612688
+            },
+            {
+              "joint": "j6_tool_roll",
+              "max_q_rad": -8.907130277329766e-19,
+              "min_q_rad": -1.1798352147417844e-18,
+              "peak_acceleration_rad_s2": 6.676990899929142e-18,
+              "peak_speed_rad_s": 1.0842082012830295e-18,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -5.9522067402369e-06,
+              "torque_margin_nm": 9.99999404779326,
+              "total_travel_rad": 5.500756191824846e-19,
+              "travel_margin_rad": 3.14
+            }
+          ],
+          "limiting_joint": "j2_shoulder",
+          "minimum_torque_margin_nm": 7.53684846659762,
+          "peak_acceleration_rad_s2": 0.7704306441878286,
+          "peak_speed_rad_s": 0.1251023455726255,
+          "samples": 73,
+          "status": "pass",
+          "trajectory_sha256": "43e75a2664cccf07f854f937715a5ace9e755eac173b80ae2e323a8cd6789703"
+        },
+        "teacher": {
+          "joints": [
+            {
+              "joint": "j1_base_yaw",
+              "max_q_rad": -0.010726053700388422,
+              "min_q_rad": -0.04386375831806522,
+              "peak_acceleration_rad_s2": 0.25932541114444757,
+              "peak_speed_rad_s": 0.04210919885586296,
+              "peak_torque_time_s": 1.3958333333333333,
+              "signed_peak_torque_nm": -0.01889791556785309,
+              "torque_margin_nm": 9.981102084432147,
+              "total_travel_rad": 0.0331377046176768,
+              "travel_margin_rad": 3.096136241681935
+            },
+            {
+              "joint": "j2_shoulder",
+              "max_q_rad": -0.9300123923453122,
+              "min_q_rad": -1.0287312677163258,
+              "peak_acceleration_rad_s2": 0.7704540424110476,
+              "peak_speed_rad_s": 0.12510614497057135,
+              "peak_torque_time_s": 1.5,
+              "signed_peak_torque_nm": 2.4632470805656363,
+              "torque_margin_nm": 7.536752919434363,
+              "total_travel_rad": 0.09871887537101365,
+              "travel_margin_rad": 2.1112687322836745
+            },
+            {
+              "joint": "j3_elbow",
+              "max_q_rad": 1.6682349655062148,
+              "min_q_rad": 1.5908948110705166,
+              "peak_acceleration_rad_s2": 0.6191872345679186,
+              "peak_speed_rad_s": 0.10054347653153467,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 1.2382507635418587,
+              "torque_margin_nm": 8.761749236458142,
+              "total_travel_rad": 0.0773401544356982,
+              "travel_margin_rad": 1.4717650344937854
+            },
+            {
+              "joint": "j4_wrist_roll",
+              "max_q_rad": -0.0008420279754422779,
+              "min_q_rad": -0.004719782318237037,
+              "peak_acceleration_rad_s2": 0.030679385271362335,
+              "peak_speed_rad_s": 0.004981711315779361,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -0.0009402906437229422,
+              "torque_margin_nm": 9.999059709356278,
+              "total_travel_rad": 0.0038777543427947593,
+              "travel_margin_rad": 3.135280217681763
+            },
+            {
+              "joint": "j5_wrist_pitch",
+              "max_q_rad": -0.3330147170813666,
+              "min_q_rad": -0.33351137887084703,
+              "peak_acceleration_rad_s2": 0.0057246938306145835,
+              "peak_speed_rad_s": 0.0009295744286625524,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 0.19695452763155796,
+              "torque_margin_nm": 9.803045472368442,
+              "total_travel_rad": 0.0004966617894804348,
+              "travel_margin_rad": 2.8064886211291533
+            },
+            {
+              "joint": "j6_tool_roll",
+              "max_q_rad": -8.907130277329766e-19,
+              "min_q_rad": -1.359295974879013e-18,
+              "peak_acceleration_rad_s2": 6.7635959814869965e-18,
+              "peak_speed_rad_s": 1.0982711139191405e-18,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -5.966338403370658e-06,
+              "torque_margin_nm": 9.999994033661597,
+              "total_travel_rad": 6.410350413670804e-19,
+              "travel_margin_rad": 3.14
+            }
+          ],
+          "limiting_joint": "j2_shoulder",
+          "minimum_torque_margin_nm": 7.536752919434363,
+          "peak_acceleration_rad_s2": 0.7704540424110476,
+          "peak_speed_rad_s": 0.12510614497057135,
+          "samples": 73,
+          "status": "pass",
+          "trajectory_sha256": "acaaca7894323a6f78219d11faea211a98cde46d2f37458f4acfaaa794f4486c"
+        }
+      },
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "learned_minus_teacher": {
+        "minimum_torque_margin_nm": 8.750019336822845e-05,
+        "peak_acceleration_rad_s2": -2.7708576237683857e-05,
+        "peak_speed_rad_s": -4.499312048350523e-06
+      },
+      "pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc",
+      "policies": {
+        "learned": {
+          "joints": [
+            {
+              "joint": "j1_base_yaw",
+              "max_q_rad": -0.01074639247821551,
+              "min_q_rad": -0.0439838527393618,
+              "peak_acceleration_rad_s2": 0.2597806370473583,
+              "peak_speed_rad_s": 0.04218311833018447,
+              "peak_torque_time_s": 1.3958333333333333,
+              "signed_peak_torque_nm": -0.018946629211740847,
+              "torque_margin_nm": 9.98105337078826,
+              "total_travel_rad": 0.03323746026114629,
+              "travel_margin_rad": 3.0960161472606385
+            },
+            {
+              "joint": "j2_shoulder",
+              "max_q_rad": -0.8329151385982931,
+              "min_q_rad": -0.9334433898358608,
+              "peak_acceleration_rad_s2": 0.7869015903859061,
+              "peak_speed_rad_s": 0.1277768939161071,
+              "peak_torque_time_s": 1.5,
+              "signed_peak_torque_nm": 2.445418544954738,
+              "torque_margin_nm": 7.554581455045263,
+              "total_travel_rad": 0.1005282512375677,
+              "travel_margin_rad": 2.206556610164139
+            },
+            {
+              "joint": "j3_elbow",
+              "max_q_rad": 1.5543528836763956,
+              "min_q_rad": 1.474061621517748,
+              "peak_acceleration_rad_s2": 0.6459636125762099,
+              "peak_speed_rad_s": 0.10489141845213129,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 1.122822132440331,
+              "torque_margin_nm": 8.87717786755967,
+              "total_travel_rad": 0.08029126215864757,
+              "travel_margin_rad": 1.5856471163236046
+            },
+            {
+              "joint": "j4_wrist_roll",
+              "max_q_rad": -0.0010268593763001564,
+              "min_q_rad": -0.004352251119601212,
+              "peak_acceleration_rad_s2": 0.026070588263974348,
+              "peak_speed_rad_s": 0.004233335949038668,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -0.0008021178985147459,
+              "torque_margin_nm": 9.999197882101486,
+              "total_travel_rad": 0.0033253917433010557,
+              "travel_margin_rad": 3.135647748880399
+            },
+            {
+              "joint": "j5_wrist_pitch",
+              "max_q_rad": -0.28097949188213983,
+              "min_q_rad": -0.2881097066368808,
+              "peak_acceleration_rad_s2": 0.05671732910296372,
+              "peak_speed_rad_s": 0.009209746469619196,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 0.19476054862743677,
+              "torque_margin_nm": 9.805239451372563,
+              "total_travel_rad": 0.00713021475474096,
+              "travel_margin_rad": 2.851890293363119
+            },
+            {
+              "joint": "j6_tool_roll",
+              "max_q_rad": 2.4003525996835787e-19,
+              "min_q_rad": -3.595570755646647e-19,
+              "peak_acceleration_rad_s2": 7.779977061158032e-18,
+              "peak_speed_rad_s": 1.2633108329668227e-18,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -6.176827634839276e-06,
+              "torque_margin_nm": 9.999993823172366,
+              "total_travel_rad": 6.429114403884234e-19,
+              "travel_margin_rad": 3.14
+            }
+          ],
+          "limiting_joint": "j2_shoulder",
+          "minimum_torque_margin_nm": 7.554581455045263,
+          "peak_acceleration_rad_s2": 0.7869015903859061,
+          "peak_speed_rad_s": 0.1277768939161071,
+          "samples": 73,
+          "status": "pass",
+          "trajectory_sha256": "ba6ef3536a87b0b6572cad3a703c2cea4790005ab588f0d076a8c213aef102ff"
+        },
+        "teacher": {
+          "joints": [
+            {
+              "joint": "j1_base_yaw",
+              "max_q_rad": -0.010720688698786836,
+              "min_q_rad": -0.0439838527393618,
+              "peak_acceleration_rad_s2": 0.2603908789836403,
+              "peak_speed_rad_s": 0.04228220927129849,
+              "peak_torque_time_s": 1.3958333333333333,
+              "signed_peak_torque_nm": -0.01894690951886071,
+              "torque_margin_nm": 9.98105309048114,
+              "total_travel_rad": 0.03326316404057496,
+              "travel_margin_rad": 3.0960161472606385
+            },
+            {
+              "joint": "j2_shoulder",
+              "max_q_rad": -0.8328499738930849,
+              "min_q_rad": -0.9334433898358608,
+              "peak_acceleration_rad_s2": 0.7869292989621438,
+              "peak_speed_rad_s": 0.12778139322815546,
+              "peak_torque_time_s": 1.5,
+              "signed_peak_torque_nm": 2.445506045148106,
+              "torque_margin_nm": 7.554493954851894,
+              "total_travel_rad": 0.10059341594277593,
+              "travel_margin_rad": 2.206556610164139
+            },
+            {
+              "joint": "j3_elbow",
+              "max_q_rad": 1.5543528836763956,
+              "min_q_rad": 1.474008586814889,
+              "peak_acceleration_rad_s2": 0.6460215643920891,
+              "peak_speed_rad_s": 0.1049008286542713,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 1.1228347869925184,
+              "torque_margin_nm": 8.877165213007482,
+              "total_travel_rad": 0.08034429686150646,
+              "travel_margin_rad": 1.5856471163236046
+            },
+            {
+              "joint": "j4_wrist_roll",
+              "max_q_rad": -0.0010243038826599732,
+              "min_q_rad": -0.004352251119601212,
+              "peak_acceleration_rad_s2": 0.026131671138421988,
+              "peak_speed_rad_s": 0.004243254571727637,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -0.0008035479456839027,
+              "torque_margin_nm": 9.999196452054315,
+              "total_travel_rad": 0.003327947236941239,
+              "travel_margin_rad": 3.135647748880399
+            },
+            {
+              "joint": "j5_wrist_pitch",
+              "max_q_rad": -0.28097949188213983,
+              "min_q_rad": -0.28811424351570947,
+              "peak_acceleration_rad_s2": 0.056721009439835074,
+              "peak_speed_rad_s": 0.009210344081848898,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 0.19476437726723084,
+              "torque_margin_nm": 9.80523562273277,
+              "total_travel_rad": 0.007134751633569636,
+              "travel_margin_rad": 2.8518857564842905
+            },
+            {
+              "joint": "j6_tool_roll",
+              "max_q_rad": -1.7245214441308497e-19,
+              "min_q_rad": -3.627044332109929e-19,
+              "peak_acceleration_rad_s2": 3.827468467359274e-18,
+              "peak_speed_rad_s": 6.215034234219415e-19,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -6.191434252784842e-06,
+              "torque_margin_nm": 9.999993808565748,
+              "total_travel_rad": 2.36718751299637e-19,
+              "travel_margin_rad": 3.14
+            }
+          ],
+          "limiting_joint": "j2_shoulder",
+          "minimum_torque_margin_nm": 7.554493954851894,
+          "peak_acceleration_rad_s2": 0.7869292989621438,
+          "peak_speed_rad_s": 0.12778139322815546,
+          "samples": 73,
+          "status": "pass",
+          "trajectory_sha256": "484f4c880274fc23e0f9f2fb11363084d35a58ebe927f803ea9c579033880f69"
+        }
+      },
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "learned_minus_teacher": {
+        "minimum_torque_margin_nm": 8.41892518863574e-05,
+        "peak_acceleration_rad_s2": -2.968577637385561e-05,
+        "peak_speed_rad_s": -4.820369338270902e-06
+      },
+      "pair_id": "c5a3ce0dad431b0a1437f4fab0670458d1643520a314e4dcc02cd31e07d93248",
+      "policies": {
+        "learned": {
+          "joints": [
+            {
+              "joint": "j1_base_yaw",
+              "max_q_rad": -0.05079988408273026,
+              "min_q_rad": -0.08309180215867147,
+              "peak_acceleration_rad_s2": 0.2518898179754253,
+              "peak_speed_rad_s": 0.040901808997754335,
+              "peak_torque_time_s": 1.3958333333333333,
+              "signed_peak_torque_nm": -0.021568152826766263,
+              "torque_margin_nm": 9.978431847173233,
+              "total_travel_rad": 0.032291918075941214,
+              "travel_margin_rad": 3.0569081978413286
+            },
+            {
+              "joint": "j2_shoulder",
+              "max_q_rad": -0.7602114142919995,
+              "min_q_rad": -0.858618929226624,
+              "peak_acceleration_rad_s2": 0.7715747491687154,
+              "peak_speed_rad_s": 0.1252881250685088,
+              "peak_torque_time_s": 1.5,
+              "signed_peak_torque_nm": 2.7333806547124224,
+              "torque_margin_nm": 7.266619345287578,
+              "total_travel_rad": 0.09840751493462452,
+              "travel_margin_rad": 2.281381070773376
+            },
+            {
+              "joint": "j3_elbow",
+              "max_q_rad": 1.4990807048377297,
+              "min_q_rad": 1.4148277594034206,
+              "peak_acceleration_rad_s2": 0.6772747649556184,
+              "peak_speed_rad_s": 0.10997571596131878,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 1.2389626715227717,
+              "torque_margin_nm": 8.761037328477228,
+              "total_travel_rad": 0.08425294543430906,
+              "travel_margin_rad": 1.6409192951622704
+            },
+            {
+              "joint": "j4_wrist_roll",
+              "max_q_rad": -0.004804398850761348,
+              "min_q_rad": -0.0084033171027198,
+              "peak_acceleration_rad_s2": 0.028339801566962065,
+              "peak_speed_rad_s": 0.004601810267849848,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -0.0011543850522648348,
+              "torque_margin_nm": 9.998845614947735,
+              "total_travel_rad": 0.003598918251958452,
+              "travel_margin_rad": 3.13159668289728
+            },
+            {
+              "joint": "j5_wrist_pitch",
+              "max_q_rad": -0.330301528581138,
+              "min_q_rad": -0.3306516685330803,
+              "peak_acceleration_rad_s2": 0.003036550694613584,
+              "peak_speed_rad_s": 0.0004930743827652462,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 0.19681858422814918,
+              "torque_margin_nm": 9.803181415771851,
+              "total_travel_rad": 0.00035013995194232983,
+              "travel_margin_rad": 2.8093483314669196
+            },
+            {
+              "joint": "j6_tool_roll",
+              "max_q_rad": 5.522603792365426e-19,
+              "min_q_rad": 9.396270363733537e-20,
+              "peak_acceleration_rad_s2": 5.85206955344154e-18,
+              "peak_speed_rad_s": 9.50257668373843e-19,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -5.748790179023768e-06,
+              "torque_margin_nm": 9.99999425120982,
+              "total_travel_rad": 4.582976755992072e-19,
+              "travel_margin_rad": 3.14
+            }
+          ],
+          "limiting_joint": "j2_shoulder",
+          "minimum_torque_margin_nm": 7.266619345287578,
+          "peak_acceleration_rad_s2": 0.7715747491687154,
+          "peak_speed_rad_s": 0.1252881250685088,
+          "samples": 73,
+          "status": "pass",
+          "trajectory_sha256": "b28684ec9197e332a3f9a2d6c4f35a8d949eb21dc1a43e2139f248ec5272d88d"
+        },
+        "teacher": {
+          "joints": [
+            {
+              "joint": "j1_base_yaw",
+              "max_q_rad": -0.05077501005192637,
+              "min_q_rad": -0.08309180215867147,
+              "peak_acceleration_rad_s2": 0.25247820995463327,
+              "peak_speed_rad_s": 0.04099735194801253,
+              "peak_torque_time_s": 1.3958333333333333,
+              "signed_peak_torque_nm": -0.021568445141729318,
+              "torque_margin_nm": 9.97843155485827,
+              "total_travel_rad": 0.0323167921067451,
+              "travel_margin_rad": 3.0569081978413286
+            },
+            {
+              "joint": "j2_shoulder",
+              "max_q_rad": -0.7601479152561976,
+              "min_q_rad": -0.858618929226624,
+              "peak_acceleration_rad_s2": 0.7716044349450892,
+              "peak_speed_rad_s": 0.12529294543784708,
+              "peak_torque_time_s": 1.5,
+              "signed_peak_torque_nm": 2.7334648439643088,
+              "torque_margin_nm": 7.266535156035691,
+              "total_travel_rad": 0.09847101397042635,
+              "travel_margin_rad": 2.281381070773376
+            },
+            {
+              "joint": "j3_elbow",
+              "max_q_rad": 1.4990807048377297,
+              "min_q_rad": 1.4147726998493297,
+              "peak_acceleration_rad_s2": 0.6773343044072891,
+              "peak_speed_rad_s": 0.1099853839633827,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 1.2389771910324316,
+              "torque_margin_nm": 8.761022808967569,
+              "total_travel_rad": 0.08430800498839996,
+              "travel_margin_rad": 1.6409192951622704
+            },
+            {
+              "joint": "j4_wrist_roll",
+              "max_q_rad": -0.004801662783118893,
+              "min_q_rad": -0.0084033171027198,
+              "peak_acceleration_rad_s2": 0.028405642320527537,
+              "peak_speed_rad_s": 0.004612501473823349,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -0.0011560490113536142,
+              "torque_margin_nm": 9.998843950988647,
+              "total_travel_rad": 0.0036016543196009075,
+              "travel_margin_rad": 3.13159668289728
+            },
+            {
+              "joint": "j5_wrist_pitch",
+              "max_q_rad": -0.330301528581138,
+              "min_q_rad": -0.33065174254212043,
+              "peak_acceleration_rad_s2": 0.003037127474937482,
+              "peak_speed_rad_s": 0.0004931680402176647,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 0.19682265299133964,
+              "torque_margin_nm": 9.80317734700866,
+              "total_travel_rad": 0.0003502139609824484,
+              "travel_margin_rad": 2.80934825745788
+            },
+            {
+              "joint": "j6_tool_roll",
+              "max_q_rad": 3.634172016165877e-19,
+              "min_q_rad": 9.396270363733537e-20,
+              "peak_acceleration_rad_s2": 5.266683588471288e-18,
+              "peak_speed_rad_s": 8.552028339957605e-19,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -5.762308503416981e-06,
+              "torque_margin_nm": 9.999994237691496,
+              "total_travel_rad": 2.6945449797925234e-19,
+              "travel_margin_rad": 3.14
+            }
+          ],
+          "limiting_joint": "j2_shoulder",
+          "minimum_torque_margin_nm": 7.266535156035691,
+          "peak_acceleration_rad_s2": 0.7716044349450892,
+          "peak_speed_rad_s": 0.12529294543784708,
+          "samples": 73,
+          "status": "pass",
+          "trajectory_sha256": "6e2baac17b07ab2b7b8f4eefa6035c87b7c6959cf0b0248061e3db34eeedc1bc"
+        }
+      },
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "learned_minus_teacher": {
+        "minimum_torque_margin_nm": 7.784487790818417e-05,
+        "peak_acceleration_rad_s2": -3.734541976596617e-05,
+        "peak_speed_rad_s": -6.064140418565733e-06
+      },
+      "pair_id": "ee0efd1db0b8462d5e12de48cd386fdb198b6a4b2aaf200d65030ec4b4c3be67",
+      "policies": {
+        "learned": {
+          "joints": [
+            {
+              "joint": "j1_base_yaw",
+              "max_q_rad": -0.05086633130747717,
+              "min_q_rad": -0.08325366449304543,
+              "peak_acceleration_rad_s2": 0.25269613894479703,
+              "peak_speed_rad_s": 0.041032739205831836,
+              "peak_torque_time_s": 1.3958333333333333,
+              "signed_peak_torque_nm": -0.02145474581250233,
+              "torque_margin_nm": 9.978545254187498,
+              "total_travel_rad": 0.03238733318556826,
+              "travel_margin_rad": 3.0567463355069546
+            },
+            {
+              "joint": "j2_shoulder",
+              "max_q_rad": -0.6566369459054657,
+              "min_q_rad": -0.7587051692492058,
+              "peak_acceleration_rad_s2": 0.8033781694203893,
+              "peak_speed_rad_s": 0.13045235691823046,
+              "peak_torque_time_s": 1.125,
+              "signed_peak_torque_nm": 2.6931823371268235,
+              "torque_margin_nm": 7.3068176628731765,
+              "total_travel_rad": 0.1020682233437401,
+              "travel_margin_rad": 2.3812948307507944
+            },
+            {
+              "joint": "j3_elbow",
+              "max_q_rad": 1.3765612013418929,
+              "min_q_rad": 1.2862530072077798,
+              "peak_acceleration_rad_s2": 0.7302760788547846,
+              "peak_speed_rad_s": 0.11858205676206213,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 1.1272662059525842,
+              "torque_margin_nm": 8.872733794047416,
+              "total_travel_rad": 0.09030819413411306,
+              "travel_margin_rad": 1.7634387986581073
+            },
+            {
+              "joint": "j4_wrist_roll",
+              "max_q_rad": -0.0046628276473677285,
+              "min_q_rad": -0.007866302358000819,
+              "peak_acceleration_rad_s2": 0.025065055147959897,
+              "peak_speed_rad_s": 0.004070057719760848,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -0.001013288317173004,
+              "torque_margin_nm": 9.998986711682827,
+              "total_travel_rad": 0.00320347471063309,
+              "travel_margin_rad": 3.1321336976419993
+            },
+            {
+              "joint": "j5_wrist_pitch",
+              "max_q_rad": -0.2895759806784855,
+              "min_q_rad": -0.29564450086882066,
+              "peak_acceleration_rad_s2": 0.04696818869950712,
+              "peak_speed_rad_s": 0.007626683359408942,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 0.19568420569226463,
+              "torque_margin_nm": 9.804315794307735,
+              "total_travel_rad": 0.006068520190335158,
+              "travel_margin_rad": 2.8443554991311792
+            },
+            {
+              "joint": "j6_tool_roll",
+              "max_q_rad": -2.2896726377774306e-19,
+              "min_q_rad": -4.01417845754793e-19,
+              "peak_acceleration_rad_s2": 2.157361915903848e-18,
+              "peak_speed_rad_s": 3.503119170618375e-19,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -5.814551978595908e-06,
+              "torque_margin_nm": 9.99999418544802,
+              "total_travel_rad": 2.6586709319353995e-19,
+              "travel_margin_rad": 3.14
+            }
+          ],
+          "limiting_joint": "j2_shoulder",
+          "minimum_torque_margin_nm": 7.3068176628731765,
+          "peak_acceleration_rad_s2": 0.8033781694203893,
+          "peak_speed_rad_s": 0.13045235691823046,
+          "samples": 73,
+          "status": "pass",
+          "trajectory_sha256": "63303a65fd61fb38ecc96e98865dd0ce43280b088f2c1f0f522a3fdf20ff9b72"
+        },
+        "teacher": {
+          "joints": [
+            {
+              "joint": "j1_base_yaw",
+              "max_q_rad": -0.05084139287274807,
+              "min_q_rad": -0.08325366449304543,
+              "peak_acceleration_rad_s2": 0.2532863025991519,
+              "peak_speed_rad_s": 0.041128569840280876,
+              "peak_torque_time_s": 1.3958333333333333,
+              "signed_peak_torque_nm": -0.021454975723766218,
+              "torque_margin_nm": 9.978545024276233,
+              "total_travel_rad": 0.03241227162029736,
+              "travel_margin_rad": 3.0567463355069546
+            },
+            {
+              "joint": "j2_shoulder",
+              "max_q_rad": -0.6565707332564439,
+              "min_q_rad": -0.7587051692492058,
+              "peak_acceleration_rad_s2": 0.8034155148401553,
+              "peak_speed_rad_s": 0.13045842105864902,
+              "peak_torque_time_s": 1.125,
+              "signed_peak_torque_nm": 2.6932601820047313,
+              "torque_margin_nm": 7.306739817995268,
+              "total_travel_rad": 0.10213443599276195,
+              "travel_margin_rad": 2.3812948307507944
+            },
+            {
+              "joint": "j3_elbow",
+              "max_q_rad": 1.3765612013418929,
+              "min_q_rad": 1.2861934627334617,
+              "peak_acceleration_rad_s2": 0.730349154752178,
+              "peak_speed_rad_s": 0.11859392280897718,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 1.127282081364617,
+              "torque_margin_nm": 8.872717918635383,
+              "total_travel_rad": 0.09036773860843117,
+              "travel_margin_rad": 1.7634387986581073
+            },
+            {
+              "joint": "j4_wrist_roll",
+              "max_q_rad": -0.004660384650784099,
+              "min_q_rad": -0.007866302358000819,
+              "peak_acceleration_rad_s2": 0.02512325898704873,
+              "peak_speed_rad_s": 0.004079508845369981,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -0.001014796005098826,
+              "torque_margin_nm": 9.9989852039949,
+              "total_travel_rad": 0.003205917707216719,
+              "travel_margin_rad": 3.1321336976419993
+            },
+            {
+              "joint": "j5_wrist_pitch",
+              "max_q_rad": -0.2895759806784855,
+              "min_q_rad": -0.2956481123082763,
+              "peak_acceleration_rad_s2": 0.04696921584198166,
+              "peak_speed_rad_s": 0.00762685014656074,
+              "peak_torque_time_s": 0.10416666666666667,
+              "signed_peak_torque_nm": 0.19568832678179798,
+              "torque_margin_nm": 9.804311673218201,
+              "total_travel_rad": 0.006072131629790811,
+              "travel_margin_rad": 2.8443518876917238
+            },
+            {
+              "joint": "j6_tool_roll",
+              "max_q_rad": -3.08001334538303e-19,
+              "min_q_rad": -9.136061279289227e-19,
+              "peak_acceleration_rad_s2": 9.068058023783418e-18,
+              "peak_speed_rad_s": 1.4724691146727036e-18,
+              "peak_torque_time_s": 0.3958333333333333,
+              "signed_peak_torque_nm": -5.828171533636035e-06,
+              "torque_margin_nm": 9.999994171828467,
+              "total_travel_rad": 6.056047933906197e-19,
+              "travel_margin_rad": 3.14
+            }
+          ],
+          "limiting_joint": "j2_shoulder",
+          "minimum_torque_margin_nm": 7.306739817995268,
+          "peak_acceleration_rad_s2": 0.8034155148401553,
+          "peak_speed_rad_s": 0.13045842105864902,
+          "samples": 73,
+          "status": "pass",
+          "trajectory_sha256": "4b89b3b186f6745107c056d97077b40903fedee79c460e0e3e362441398b7c24"
+        }
+      },
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907"
+    }
+  ],
+  "payload_kg": 0.0,
+  "samples_per_s": 48.0,
+  "schema": "daedalus.bc_prescribed_dynamics.v1",
+  "scope": "Three 0.5 s rest-to-rest quintic joint moves, zero speed and acceleration at each knot. Pass requires joint travel and sampled output torque within inclusive limits. Travel, speed and acceleration extrema are analytic. No speed or acceleration limits registered here. Rigid-link inverse dynamics uses zero friction and no rotor inertia. Inter-sample torque peaks, closed-loop tracking, collisions and hardware remain unassessed.",
+  "source_sha256": "ee4ae2373a8ed3048374031f7a9cbf4e4ced56debf6081ffe324399f897aa419",
+  "split": "development",
+  "teacher_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+  "torque_limit_per_joint_nm": 10.0
+}

@@ -1264,3 +1264,7 @@ The research page embeds the three design records from the [selector archive](em
 [Matched starts](embodiment-behavior-clone-starts-v1.json) reuse the development pair IDs. The setup records the solved joint vector and position residual. Subsequent samples retain the original time indices. Keep failed setups with null transition results and keep each pair with its original split.
 
 The [residual archive](embodiment-behavior-clone-residuals-v1.json) adds signed base-frame vectors in metres and six joint positions in radians at each knot. Use the recorded joint order and pair ID. All eight sequences derive from the matched development rows and add no independent tasks. Choose interpolation and boundary conditions explicitly before estimating accelerations or torques.
+
+### Development dynamics records
+
+[Paired actuator results](embodiment-behavior-clone-dynamics-v1.json) join the residual archive by pair, policy and trajectory digest. Each record retains the design hash, travel range, signed peak torque and sample time per joint. These derived labels assume prescribed motion. Keep them separate from measured tracking and training examples.
