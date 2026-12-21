@@ -1,0 +1,141 @@
+{
+  "schema": "daedalus.workcell_heading_limit.v1",
+  "parent_sha256": "ea2d4049680eef811847eb3e3330771d959ce193c663babae4decf6f35d8f98e",
+  "step_um": 0.01,
+  "error_um": 1.0,
+  "scope": "Offline job 400 offsets. Symmetric heading uncertainty. No centre crossing.",
+  "sites": {
+    "bushing-1-2": {
+      "clear": {
+        "bound_deg": 4.219,
+        "worst_deg": 4.219,
+        "command_um": 216.74,
+        "slack_um": 0.002677300360138135,
+        "interval_um": [
+          216.61249063478658,
+          216.86762200895194
+        ],
+        "normal_xz": [
+          0.997290878517515,
+          0.07355884464674155
+        ],
+        "contact_mm": null
+      },
+      "grid_failure": {
+        "bound_deg": 4.22,
+        "worst_deg": 4.22,
+        "command_um": 216.74,
+        "slack_um": -0.0011046929952643891,
+        "interval_um": null,
+        "normal_xz": [
+          0.997290878517515,
+          0.07355884464674155
+        ],
+        "contact_mm": [
+          0.9999834451238034,
+          0.999989047961436
+        ]
+      },
+      "continuous_failure_deg": 4.22
+    },
+    "bushing-1-4": {
+      "clear": {
+        "bound_deg": 4.533,
+        "worst_deg": -4.533,
+        "command_um": 201.55,
+        "slack_um": 0.003375127230363484,
+        "interval_um": [
+          201.2293516879814,
+          201.78153988173926
+        ],
+        "normal_xz": [
+          0.9924800065461286,
+          -0.1224068486899196
+        ],
+        "contact_mm": null
+      },
+      "grid_failure": {
+        "bound_deg": 4.534,
+        "worst_deg": -4.534,
+        "command_um": 201.55,
+        "slack_um": -0.00014220967874423174,
+        "interval_um": null,
+        "normal_xz": [
+          0.9924800065461286,
+          -0.1224068486899196
+        ],
+        "contact_mm": [
+          0.9999834451238034,
+          0.999989047961436
+        ]
+      },
+      "continuous_failure_deg": 4.534
+    },
+    "bushing-3-0": {
+      "clear": {
+        "bound_deg": 4.222,
+        "worst_deg": -4.222,
+        "command_um": 216.01,
+        "slack_um": 0.00015466922754958645,
+        "interval_um": [
+          216.0020265609779,
+          216.06547866130728
+        ],
+        "normal_xz": [
+          0.6152899508357338,
+          -0.7883008793605145
+        ],
+        "contact_mm": null
+      },
+      "grid_failure": {
+        "bound_deg": 4.223,
+        "worst_deg": -4.223,
+        "command_um": 216.01,
+        "slack_um": -0.003615401746405844,
+        "interval_um": null,
+        "normal_xz": [
+          0.6152899508357338,
+          -0.7883008793605145
+        ],
+        "contact_mm": [
+          0.9999834451238034,
+          0.999989047961436
+        ]
+      },
+      "continuous_failure_deg": 4.223
+    },
+    "bushing-3-7": {
+      "clear": {
+        "bound_deg": 2.544,
+        "worst_deg": -2.544,
+        "command_um": 359.7,
+        "slack_um": 0.005447439212128424,
+        "interval_um": [
+          359.0866589771699,
+          359.7023947274896
+        ],
+        "normal_xz": [
+          0.21907504237107103,
+          -0.9757080125786164
+        ],
+        "contact_mm": null
+      },
+      "grid_failure": {
+        "bound_deg": 2.545,
+        "worst_deg": -2.545,
+        "command_um": 359.7,
+        "slack_um": -0.000830262978451568,
+        "interval_um": null,
+        "normal_xz": [
+          0.21907504237107103,
+          -0.9757080125786164
+        ],
+        "contact_mm": [
+          0.9999834451238034,
+          0.999989047961436
+        ]
+      },
+      "continuous_failure_deg": 2.545
+    }
+  }
+}

@@ -282,3 +282,17 @@ All four unchanged-model runs completed but failed both 1 mm tests. No joint exc
 The same frozen references passed with the matched controller. On this task, updating the controller model restored tracking without retraining the clone. This comparison changes gravity and inertia together. It cannot establish which term dominates. The simulated plant is rigid, with perfect state feedback, zero payload and no contact.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_wall_transfer` for the [four failed replays and paired differences](embodiment-behavior-clone-wall-transfer-v1.json).
+
+### Updating gravity compensation alone
+
+We kept the controller’s 4 mm mass matrix and velocity terms and replaced only the gravity torque with that of the 3 mm forearm. The 3 mm plant, frozen references, initial development origin, 48 Hz feedback and gains were unchanged. We checked the torque decomposition at rest and at nonzero joint velocities and accelerations.
+
+| Controller on the 3 mm plant | Teacher endpoint (mm) | Clone endpoint (mm) |
+| --- | ---: | ---: |
+| Original 4 mm model | 17.2867 | 17.2912 |
+| Updated gravity only | 0.1686 | 0.1682 |
+| Matched 3 mm model | 0.1265 | 0.1227 |
+
+At 384 Hz, the gravity substitution brought both final errors below 0.17 mm. The remaining endpoint penalties relative to full matching were 42.1 and 45.4 µm. Tracking RMS was 0.1355 mm for the teacher and 0.1354 mm for the clone. All four gravity-substitution runs passed without clipping or joint travel violations. Changing the plant rate from 192 to 384 Hz moved each endpoint distance by less than 0.4 µm.
+
+Updating gravity alone was sufficient to recover the 1 mm criterion on this simulated task. The result assumes a known plant, zero payload and perfect state feedback. Run `python -m projects.manipulator.embodiment_behavior_clone_gravity_transfer` for [the three-condition comparison](embodiment-behavior-clone-gravity-transfer-v1.json).

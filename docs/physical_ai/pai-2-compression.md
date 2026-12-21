@@ -14317,3 +14317,18 @@ We revisited the 17 site and angle combinations that admitted contact under shar
 The four remaining sites were `bushing-1-2`, `bushing-1-4`, `bushing-3-0` and `bushing-3-7`. Unit facet normals limit slack improvement between adjacent commands to at most one step. Adding 0.01 µm to each discrete optimum still left negative slack at these four sites. Even continuous inward travel cannot guarantee clearance there under the same direction uncertainty and 1 µm disk.
 
 The limiting-direction triangle sweep confirmed all 17 classifications. Run `python -m scripts.workcell_heading_recovery` for [the selected commands and witnesses](workcell-heading-recovery-400.json). The heading perturbations are simulated on archived offsets.
+
+### Heading limits for the four remaining sites
+
+We narrowed the symmetric heading bound in 0.001° increments. At each trial the site selected the inward magnitude that maximized its worst-case clearance on the 0.01 µm grid. To check whether finer commands could change the result, we intersected the continuous travel intervals allowed by all 128 facets over the same angular arc. The 1 µm positioning disk remained fixed.
+
+| Site | Largest passing bound | Command at that bound (µm) | First failing bound |
+| --- | ---: | ---: | ---: |
+| bushing-1-2 | ±4.219° | 216.74 | ±4.220° |
+| bushing-1-4 | ±4.533° | 201.55 | ±4.534° |
+| bushing-3-0 | ±4.222° | 216.01 | ±4.223° |
+| bushing-3-7 | ±2.544° | 359.70 | ±2.545° |
+
+At every failing bound the continuous interval was empty. The limiting-direction triangle sweeps gave passage at each lower bound and contact for the best grid command at each upper bound. These brackets apply to lateral command heading with the pin held vertical. They describe the archived mesh under modeled errors.
+
+Run `python -m scripts.workcell_heading_limit` for the [brackets and witnesses](workcell-heading-limit-400.json).

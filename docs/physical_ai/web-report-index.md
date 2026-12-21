@@ -231,3 +231,7 @@ The [archived job 400 analysis](pai-2-compression.md#sensitivity-to-correction-h
 ### Recovery at individual sites
 
 [Individual commands](pai-2-compression.md#site-specific-recovery-under-heading-errors) recovered 12 of 16 failures at ±5°. The remaining four geometric limits apply to the assumed error model. This local calculation adds no service incident.
+
+### Heading limits on job 400
+
+[Four local thresholds](pai-2-compression.md#heading-limits-for-the-four-remaining-sites) confirm that the first failing grid angle also precludes continuous inward travel with guaranteed clearance. The narrowest bracket is 2.544° to 2.545° at bushing-3-7. No new incident was submitted.

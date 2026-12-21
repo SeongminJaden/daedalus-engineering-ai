@@ -17304,3 +17304,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Unchanged inverse dynamics](pai-4-demonstrations.md#transfer-with-an-unchanged-controller-model) failed tracking and endpoint checks in all four runs despite available torque. Next isolate gravity compensation by substituting the 3 mm gravity term alone into the 4 mm controller. Retain its inertial and velocity terms, same references, 48 Hz control, 192/384 Hz midpoint integration and matched and unchanged baselines. Test the decomposition directly.
 
 [Individual recovery](pai-2-compression.md#site-specific-recovery-under-heading-errors) left four sites infeasible at ±5°. Next establish a heading tolerance bracket for each of those sites under independently chosen commands, checking both ends by triangle sweep. All 17 WEB reports remain New without replies, changelog 2.0.16. No upload, spending or provisioning. Await verified WEB pricing and APP eligibility.
+
+### Gravity substitution and angular limits — 2026-12-21 KST
+
+[Gravity-only substitution](pai-4-demonstrations.md#updating-gravity-compensation-alone) restored all four runs. Next complete the two-by-two comparison with the 3 mm inertial and velocity terms and the original 4 mm gravity model. Preserve 192/384 Hz refinement, compare endpoint and tracking effects for both references and report interaction with model assignment.
+
+[Four heading brackets](pai-2-compression.md#heading-limits-for-the-four-remaining-sites) resolved the transitions to 0.001°. Next test an independent mitigation by varying pin diameter on these four archived sites at ±5°, holding the 1 µm disk and centre limit fixed. Identify the largest common passing diameter under the original 19.96 mm cap. Treat this as a diagnostic gauge only. No new service execution. WEB reports remain New (17, no replies), changelog 2.0.16. No upload, provisioning or spending. Await pricing and APP eligibility.

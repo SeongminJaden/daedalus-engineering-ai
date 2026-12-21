@@ -767,3 +767,7 @@ The [archived WEB heading study](workcell-command-heading-400.json) holds the pi
 ### Individual command control
 
 The [offline recovery comparison](workcell-heading-recovery-400.json) distinguishes failures caused by sharing magnitudes from failures persisting with independent commands. Keep the 1 µm disk, direction bounds and centre-distance limit fixed for any future APP comparison.
+
+### Matched heading thresholds
+
+The [four archived thresholds](workcell-heading-limit-400.json) are offline WEB controls. Retain original site identities when comparing APP offsets. Recompute the command and continuous travel interval for each geometry and record sites with missing correspondence separately.

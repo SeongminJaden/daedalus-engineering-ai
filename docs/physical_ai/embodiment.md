@@ -3428,3 +3428,7 @@ The [3 mm dynamic replay](pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wal
 ### Reusing the original controller
 
 [Controller transfer](pai-4-demonstrations.md#transfer-with-an-unchanged-controller-model) exposed a failure on the lighter forearm. Both references missed the target by about 17.29 mm when inverse dynamics retained the 4 mm model. Matching the 3 mm plant reduced both errors below 0.13 mm. This separates a controller-model dependency from a need to change the learned reference on this development task.
+
+### Isolating gravity compensation
+
+[Changing only the controller’s gravity term](pai-4-demonstrations.md#updating-gravity-compensation-alone) restored both endpoint and tracking criteria on the initial development task. The same torque limits, reference sequences and feedback gains were used throughout. The remaining endpoint penalty relative to full matching was 42 to 46 µm.

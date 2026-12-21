@@ -1312,3 +1312,7 @@ The [3 mm feedback records](embodiment-behavior-clone-wall-feedback-v1.json) ret
 ### Controller model transfer
 
 The [transfer archive](embodiment-behavior-clone-wall-transfer-v1.json) carries separate plant and controller design digests. Compare records only at matched task, reference, plant and integration rate. Keep failures in the paired data, including completed runs that exceed tracking or endpoint limits.
+
+### Gravity-only substitution
+
+The [gravity transfer archive](embodiment-behavior-clone-gravity-transfer-v1.json) separates gravity-model identity from the mass and velocity model. All three controller conditions share one plant, two reference sequences and one development origin. Retain the unchanged-model failures as controls.

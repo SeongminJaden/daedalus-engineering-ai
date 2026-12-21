@@ -5,6 +5,7 @@ import math
 import numpy as np
 from core.assembly import forward_kinematics
 from physics.dynamics.forward import forward_dynamics
+from physics.dynamics.equations import gravity_torques
 from . import embodiment_behavior_clone_timing as timing
 
 dynamics = timing.dynamics
@@ -28,7 +29,15 @@ def midpoint_step(arm, q, v, applied, dt):
     return q + dt*v_mid, v + dt*a_mid
 
 
-def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM, integrator="semi_implicit_euler", controller_arm=None):
+def requested_torque(model, q, v, acceleration, gravity_model=None):
+    torque = dynamics.inverse_dynamics(model,q,v,acceleration,2700.)
+    if gravity_model is not None:
+        torque = torque + (gravity_torques(gravity_model,q,2700.) - gravity_torques(model,q,2700.))
+    return torque
+
+
+def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM, integrator="semi_implicit_euler",
+             controller_arm=None, gravity_model=None):
     if integrator not in ("semi_implicit_euler", "explicit_midpoint"):
         raise ValueError("Unknown plant integrator")
     if substeps not in (1,2,4,8) or not math.isfinite(limit_nm) or limit_nm <= 0:
@@ -48,7 +57,7 @@ def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM, integrat
         samples.append(dict(time_s=tick/HZ, tracking_error_m=miss))
         if tick==72:
             break
-        request = dynamics.inverse_dynamics(model,q,v,accel+KP*(target-q)+KD*(speed-v),2700.)
+        request = requested_torque(model,q,v,accel+KP*(target-q)+KD*(speed-v),gravity_model)
         if not np.isfinite(request).all():
             termination="nonfinite_request"
             break

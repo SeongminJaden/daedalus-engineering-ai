@@ -30,7 +30,7 @@ def inputs():
     return baseline,screen,pair,goal,arm,variant,key
 
 
-def run(name, retain_original_controller=False):
+def run(name, retain_original_controller=False, use_plant_gravity=False):
     base,screen,pair,goal,arm,variant,key=inputs()
     policy=pair["policies"][name]
     knots=policy["knots"]
@@ -43,7 +43,8 @@ def run(name, retain_original_controller=False):
     if gap!=0:
         raise ValueError("Changed knot kinematics")
     runs=[fb.simulate(variant,q,goal,n,integrator="explicit_midpoint",
-                      controller_arm=arm if retain_original_controller else variant) for n in (4,8)]
+                      controller_arm=arm if retain_original_controller else variant,
+                      gravity_model=variant if use_plant_gravity else None) for n in (4,8)]
     old,=[r for r in screen["rows"] if r["variant_sha256"]==key and r["task_id"]==pair["task_id"] and r["policy"]==name]
     gravity=wall.prior.endpoint(variant,runs[-1],goal)
     return dict(status="replayed",max_knot_tool_transform_difference=gap,runs=runs,
