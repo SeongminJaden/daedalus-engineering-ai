@@ -15508,3 +15508,18 @@ We kept the scan speed, lift and plateau fixed. The required duration ratio is t
 At 250 mm/s the 35 mm ramp matches the 30 mm quintic peak Y speed of 3.90625 mm/s. Peak acceleration falls from 100.23 to 95.83 mm/s² and peak jerk from 8,680.56 to 4,783.16 mm/s³. Jerk is zero at both joins. Extending the ramps into the level sections preserves total scan time. Continuous sphere clearance lower bounds remain above 0.223 mm on the source and 0.0399 mm on WEB 400. The extra lift area may affect inspection quality, which remains unmeasured.
 
 Run `python -m scripts.workcell_probe_retime workcell_glb.low.glb` for [retimed commands and clearance bounds](workcell-web-400-probe-retime.json).
+
+### Linear interpolation of the lift command
+
+We linearly interpolated Y at constant X speed with the clock starting at X = 25 mm. Within each polynomial segment, extrema of the error occur at endpoints or where the profile derivative equals the interpolant slope. For any clock alignment, the maximum error is bounded by peak Y acceleration divided by eight times the squared update frequency. Subtracting this displacement from the registered sphere clearance gives a conservative bound.
+
+| Ramp at 250 mm/s | Rate | Aligned peak error (µm) | Any-phase upper bound (µm) | WEB 400 clearance lower bound (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| 30 mm quintic | 48 Hz | 5.308 | 5.439 | 34.466 |
+| 35 mm seventh degree | 48 Hz | 4.807 | 5.200 | 34.705 |
+| 30 mm quintic | 192 Hz | 0.339 | 0.340 | 39.564 |
+| 35 mm seventh degree | 192 Hz | 0.324 | 0.325 | 39.579 |
+
+All twelve combinations retained positive bounds on both meshes. The lowest export bound was 18.152 µm at 500 mm/s with the 48 Hz quintic. The calculation assumes both endpoints are present and no commands are lost. Piecewise linear interpolation introduces slope changes at the knots, so the smooth reference jerk limits do not carry over.
+
+Run `python -m scripts.workcell_probe_interpolation` for [the interpolation extrema and clearance bounds](workcell-web-400-probe-interpolation.json).

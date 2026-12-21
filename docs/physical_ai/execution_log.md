@@ -17796,3 +17796,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [The +5° roll](pai-4-demonstrations.md#local-angle-bounds-for-the-five-degree-roll) separates the wall models at reduced encoder budgets. The earlier budgets remain unresolved. Next simulate the 25-update outbound quintic from both actual second release states to the nominal +5° target with the existing 250 g load, shared controller and carried integral. Measure torque, travel, sampled clearance and arrival error before a separate dwell.
 
 [Retimed seventh-degree ramps](pai-2-compression.md#matching-quintic-limits-with-a-longer-ramp) need seven sixths of the original length to match peak speed. Next compare the 30 mm quintic and 35 mm seventh-degree commands after discrete interpolation at 48 and 192 Hz, including maximum deviation and clearance under registration error. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Outbound wrist motion and command interpolation
+
+[Both +5° moves](pai-4-demonstrations.md#outbound-wrist-roll-simulation) completed in 25 updates but exceeded static limits. Next resume integral feedback from each recorded arrival with the 5.3 rad/s² wrist pitch cap. Check the first combined 250 ms dwell within 72 commands, preserving failure states, torque, travel and sampled clearance.
+
+[Linear lift interpolation](pai-2-compression.md#linear-interpolation-of-the-lift-command) preserved clearance without missed commands. Next locate the worst single missing update at 500 mm/s and 48 Hz and compare direct segment enclosures against the acceleration bound. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.

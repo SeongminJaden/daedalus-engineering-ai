@@ -1427,3 +1427,16 @@ We evaluated holding torques and joint derivatives at all 16 mass and first-mome
 All four earlier budgets remain unresolved for the +5° target. The radii are conservative and do not locate the first ambiguity. Nonlinear replay checked selected load vertices and feasible angle perturbations. The fourth pose remains nominal and requires a dynamic approach and settling test.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_local` for [projection weights and nonlinear checks](embodiment-behavior-clone-detour-local-v1.json).
+
+### Outbound wrist roll simulation
+
+We initialized each arm at its simulated second release with nonzero joint velocity. The shared 2.5 mm controller held the final integral correction constant during a 25-update quintic move toward the +5° roll target. Both arms completed the outbound leg in 0.521 s under a centered 250 g load.
+
+| Wall | TCP error | TCP speed | Roll error | Torque headroom | Minimum sampled clearance |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 0.598 mm | 2.349 mm/s | −0.857° | 6.478 N·m | 66.57 mm |
+| 3 mm | 0.518 mm | 2.187 mm/s | −0.218° | 6.292 N·m | 66.60 mm |
+
+Neither arm clipped torque or exceeded joint travel. Both exceeded the 0.5 mm and 1 mm/s static limits at arrival. Roll tracking error describes the difference from the commanded target. Encoder uncertainty concerns the difference between reported and true angles. A new static comparison requires settled poses. Neither a hold nor a return leg was simulated here.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_motion` for the [outbound traces](embodiment-behavior-clone-detour-motion-v1.json).

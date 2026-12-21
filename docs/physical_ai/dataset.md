@@ -1482,3 +1482,5 @@ Retain the full [detour screen](embodiment-behavior-clone-offroute-v1.json) with
 The [four-pose refits](embodiment-behavior-clone-detour-refit-v1.json) combine three achieved configurations with one proposed target. Keep all twelve uncertain-angle outcomes unresolved and separate from exact-angle margins.
 
 The [local angle bounds](embodiment-behavior-clone-detour-local-v1.json) retain each unresolved test budget alongside a smaller sufficient radius. Keep the proposed fourth pose separate from the three simulated configurations.
+
+The [outbound roll records](embodiment-behavior-clone-detour-motion-v1.json) retain velocity and controller state from the second release. Both endpoints are moving arrivals. Keep them separate from static observations.

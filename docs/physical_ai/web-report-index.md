@@ -401,3 +401,5 @@ WEB 400 · [Ramp comparison](pai-2-compression.md#motion-cost-of-the-lane-2-corr
 WEB 400 · [Seventh-degree lift](pai-2-compression.md#seventh-degree-lift-profile) preserved the geometric bounds while changing acceleration and jerk. This is a local motion study without a new service report.
 
 WEB 400 · [Retimed lift](pai-2-compression.md#matching-quintic-limits-with-a-longer-ramp) matched the original speed bound and reduced acceleration and jerk without a new service run.
+
+WEB 400 · [Linear interpolation](pai-2-compression.md#linear-interpolation-of-the-lift-command) preserved the registered geometric bounds at 48 and 192 Hz. No additional report.

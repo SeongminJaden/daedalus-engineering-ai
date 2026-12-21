@@ -1,0 +1,151 @@
+{
+  "schema": "daedalus.probe_interpolation.v1",
+  "parent_sha256": "6c38b31de180dd84a66839fdcfdb86de3050b948a035c93cb00109b07f07a76e",
+  "cases": [
+    {
+      "ramp_mm": 30,
+      "hz": 48,
+      "speed_mm_s": 125,
+      "aligned_max_mm": 0.0013457427789218927,
+      "aligned_x_mm": 515.890819624453,
+      "any_phase_bound_mm": 0.0013595163538182252,
+      "clearance_lower_mm": {
+        "source": 0.22210907342896483,
+        "export": 0.03854488733277343
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "hz": 192,
+      "speed_mm_s": 125,
+      "aligned_max_mm": 8.491098461141725e-05,
+      "aligned_x_mm": 516.2110296331512,
+      "any_phase_bound_mm": 8.496977211363908e-05,
+      "clearance_lower_mm": {
+        "source": 0.22338362001066941,
+        "export": 0.03981943391447801
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "hz": 48,
+      "speed_mm_s": 250,
+      "aligned_max_mm": 0.005308352643694836,
+      "aligned_x_mm": 616.1564763442008,
+      "any_phase_bound_mm": 0.005438065415272901,
+      "clearance_lower_mm": {
+        "source": 0.21803052436751016,
+        "export": 0.03446633827131875
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "hz": 192,
+      "speed_mm_s": 250,
+      "aligned_max_mm": 0.00033936773206772256,
+      "aligned_x_mm": 633.7237707318525,
+      "any_phase_bound_mm": 0.0003398790884545563,
+      "clearance_lower_mm": {
+        "source": 0.2231287106943285,
+        "export": 0.03956452459813709
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "hz": 48,
+      "speed_mm_s": 500,
+      "aligned_max_mm": 0.019416150941761683,
+      "aligned_x_mm": 634.2107298747205,
+      "any_phase_bound_mm": 0.021752261661091604,
+      "clearance_lower_mm": {
+        "source": 0.20171632812169146,
+        "export": 0.018152142025500046
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "hz": 192,
+      "speed_mm_s": 500,
+      "aligned_max_mm": 0.0013457427789218927,
+      "aligned_x_mm": 515.890819624453,
+      "any_phase_bound_mm": 0.0013595163538182252,
+      "clearance_lower_mm": {
+        "source": 0.22210907342896483,
+        "export": 0.03854488733277343
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "hz": 48,
+      "speed_mm_s": 125,
+      "aligned_max_mm": 0.0012890956121813443,
+      "aligned_x_mm": 635.6730483874435,
+      "any_phase_bound_mm": 0.0012997976989744904,
+      "clearance_lower_mm": {
+        "source": 0.22216879208380858,
+        "export": 0.03860460598761716
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "hz": 192,
+      "speed_mm_s": 125,
+      "aligned_max_mm": 8.120701905484431e-05,
+      "aligned_x_mm": 635.3515442496365,
+      "any_phase_bound_mm": 8.123735618590565e-05,
+      "clearance_lower_mm": {
+        "source": 0.22338735242659716,
+        "export": 0.039823166330405745
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "hz": 48,
+      "speed_mm_s": 250,
+      "aligned_max_mm": 0.0048072506974482995,
+      "aligned_x_mm": 636.9020608086005,
+      "any_phase_bound_mm": 0.0051991907958979615,
+      "clearance_lower_mm": {
+        "source": 0.2182693989868851,
+        "export": 0.034705212890693685
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "hz": 192,
+      "speed_mm_s": 250,
+      "aligned_max_mm": 0.0003239895366191903,
+      "aligned_x_mm": 619.4018278939441,
+      "any_phase_bound_mm": 0.0003249494247436226,
+      "clearance_lower_mm": {
+        "source": 0.22314364035803944,
+        "export": 0.03957945426184803
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "hz": 48,
+      "speed_mm_s": 500,
+      "aligned_max_mm": 0.01895669429476024,
+      "aligned_x_mm": 530.2296706777142,
+      "any_phase_bound_mm": 0.020796763183591846,
+      "clearance_lower_mm": {
+        "source": 0.2026718265991912,
+        "export": 0.019107640502999804
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "hz": 192,
+      "speed_mm_s": 500,
+      "aligned_max_mm": 0.0012890956121813443,
+      "aligned_x_mm": 635.6730483874435,
+      "any_phase_bound_mm": 0.0012997976989744904,
+      "clearance_lower_mm": {
+        "source": 0.22216879208380858,
+        "export": 0.03860460598761716
+      }
+    }
+  ],
+  "scope": "Linear interpolation of Y at constant X speed. Aligned clock starts at X=25 mm. Any phase assumes endpoints included, no missed ticks or tracking error. Subtract the interpolation bound from registered sphere clearance."
+}
