@@ -1,0 +1,629 @@
+{
+  "content_sha256": "fe65230f98fa0f80bd54c1efd04b5e55607c2e717dbc52fb507bd2e3dc0726fd",
+  "density_kg_m3": 2700.0,
+  "pair_sha256": "f79ccde4cc784dcc31aa2e36a9bb2b4db64bc91f1a6d13f0033b1e790b71a7bb",
+  "pose_sha256": {
+    "2mm_225": "289c844b6a3c602bcf8164d455e9a97b46986513f4d493c904bd2564a8d6ac19",
+    "2mm_275": "11c1f4e3e15640eede398407d18798d01d81dc3847a2d90166345852fe96f781",
+    "3mm_225": "f6353c24fd78d927614ce794a023aba81618af8ef195e16d0533d6e6d5b3f944",
+    "3mm_275": "33a388a8a5acc5d88bbb9255a1001a47caa14b1519d9a3476843cddf345f71c3"
+  },
+  "rib_axial_mm": 3.0,
+  "rib_width_mm": 12.0,
+  "rows": [
+    {
+      "axis_check": {
+        "axes": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "joints": [
+          "j3_elbow",
+          "j4_wrist_roll"
+        ],
+        "max_axis_vector_error": 4.918782512748138e-16,
+        "max_origin_error_m": 8.60084254216327e-17,
+        "origins_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14546153846153848,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "cases": {
+        "nominal": {
+          "assembled_mass_g": 188.75070355384614,
+          "nearest_end_material_to_elbow_axis_mm": 30.4,
+          "nearest_end_material_to_wrist_axis_mm": 40.32877384696936,
+          "pair_rib_mass_g": 9.11736,
+          "passes_mass": true,
+          "residual_mass_g": 11.24929644615384,
+          "rib_span_each_mm": 46.9,
+          "wrist_nearest_component": "side_tip"
+        },
+        "thick": {
+          "assembled_mass_g": 197.60809675384616,
+          "nearest_end_material_to_elbow_axis_mm": 30.299999999999997,
+          "nearest_end_material_to_wrist_axis_mm": 40.253447057363914,
+          "pair_rib_mass_g": 9.09792,
+          "passes_mass": true,
+          "residual_mass_g": 2.3919032461538468,
+          "rib_span_each_mm": 46.8,
+          "wrist_nearest_component": "side_tip"
+        },
+        "thin": {
+          "assembled_mass_g": 179.87016346153843,
+          "nearest_end_material_to_elbow_axis_mm": 30.5,
+          "nearest_end_material_to_wrist_axis_mm": 40.40420770167385,
+          "pair_rib_mass_g": 9.1368,
+          "passes_mass": true,
+          "residual_mass_g": 20.129836538461554,
+          "rib_span_each_mm": 47.0,
+          "wrist_nearest_component": "side_tip"
+        }
+      },
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "passes_all_mass_cases": true,
+      "previous_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "axis_check": {
+        "axes": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "joints": [
+          "j3_elbow",
+          "j4_wrist_roll"
+        ],
+        "max_axis_vector_error": 4.918782512748138e-16,
+        "max_origin_error_m": 8.60084254216327e-17,
+        "origins_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14546153846153848,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "cases": null,
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "passes_all_mass_cases": null,
+      "previous_failed": {
+        "nominal": [
+          "side_clearance_mm"
+        ],
+        "thick": [
+          "mass_g",
+          "side_clearance_mm"
+        ],
+        "thin": [
+          "side_clearance_mm"
+        ]
+      }
+    },
+    {
+      "axis_check": {
+        "axes": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "joints": [
+          "j3_elbow",
+          "j4_wrist_roll"
+        ],
+        "max_axis_vector_error": 4.918782512748138e-16,
+        "max_origin_error_m": 8.60084254216327e-17,
+        "origins_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14546153846153848,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "cases": null,
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "passes_all_mass_cases": null,
+      "previous_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    },
+    {
+      "axis_check": {
+        "axes": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "joints": [
+          "j3_elbow",
+          "j4_wrist_roll"
+        ],
+        "max_axis_vector_error": 4.918782512748138e-16,
+        "max_origin_error_m": 8.60084254216327e-17,
+        "origins_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14546153846153848,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "cases": {
+        "nominal": {
+          "assembled_mass_g": 187.77870355384616,
+          "nearest_end_material_to_elbow_axis_mm": 25.4,
+          "nearest_end_material_to_wrist_axis_mm": 36.70708378501348,
+          "pair_rib_mass_g": 8.145359999999998,
+          "passes_mass": true,
+          "residual_mass_g": 12.221296446153842,
+          "rib_span_each_mm": 41.9,
+          "wrist_nearest_component": "side_tip"
+        },
+        "thick": {
+          "assembled_mass_g": 196.63609675384618,
+          "nearest_end_material_to_elbow_axis_mm": 25.299999999999997,
+          "nearest_end_material_to_wrist_axis_mm": 36.63795845840759,
+          "pair_rib_mass_g": 8.125919999999999,
+          "passes_mass": true,
+          "residual_mass_g": 3.363903246153848,
+          "rib_span_each_mm": 41.8,
+          "wrist_nearest_component": "side_tip"
+        },
+        "thin": {
+          "assembled_mass_g": 178.89816346153845,
+          "nearest_end_material_to_elbow_axis_mm": 25.5,
+          "nearest_end_material_to_wrist_axis_mm": 36.776351096866584,
+          "pair_rib_mass_g": 8.1648,
+          "passes_mass": true,
+          "residual_mass_g": 21.101836538461555,
+          "rib_span_each_mm": 42.0,
+          "wrist_nearest_component": "side_tip"
+        }
+      },
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "passes_all_mass_cases": true,
+      "previous_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "axis_check": {
+        "axes": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "joints": [
+          "j3_elbow",
+          "j4_wrist_roll"
+        ],
+        "max_axis_vector_error": 4.918782512748138e-16,
+        "max_origin_error_m": 8.60084254216327e-17,
+        "origins_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14546153846153848,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "cases": null,
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "passes_all_mass_cases": null,
+      "previous_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    },
+    {
+      "axis_check": {
+        "axes": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "joints": [
+          "j3_elbow",
+          "j4_wrist_roll"
+        ],
+        "max_axis_vector_error": 4.918782512748138e-16,
+        "max_origin_error_m": 8.60084254216327e-17,
+        "origins_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14546153846153848,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "cases": null,
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "passes_all_mass_cases": null,
+      "previous_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    },
+    {
+      "axis_check": {
+        "axes": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "joints": [
+          "j3_elbow",
+          "j4_wrist_roll"
+        ],
+        "max_axis_vector_error": 4.918782512748138e-16,
+        "max_origin_error_m": 8.60084254216327e-17,
+        "origins_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14546153846153848,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "cases": {
+        "nominal": {
+          "assembled_mass_g": 179.06788878461535,
+          "nearest_end_material_to_elbow_axis_mm": 30.6,
+          "nearest_end_material_to_wrist_axis_mm": 40.47974802293117,
+          "pair_rib_mass_g": 9.15624,
+          "passes_mass": true,
+          "residual_mass_g": 20.932111215384662,
+          "rib_span_each_mm": 47.1,
+          "wrist_nearest_component": "side_tip"
+        },
+        "thick": {
+          "assembled_mass_g": 188.55024807692308,
+          "nearest_end_material_to_elbow_axis_mm": 30.5,
+          "nearest_end_material_to_wrist_axis_mm": 40.40420770167385,
+          "pair_rib_mass_g": 9.1368,
+          "passes_mass": true,
+          "residual_mass_g": 11.449751923076926,
+          "rib_span_each_mm": 47.0,
+          "wrist_nearest_component": "side_tip"
+        },
+        "thin": {
+          "assembled_mass_g": 169.56238259999998,
+          "nearest_end_material_to_elbow_axis_mm": 30.700000000000003,
+          "nearest_end_material_to_wrist_axis_mm": 40.555394215813024,
+          "pair_rib_mass_g": 9.17568,
+          "passes_mass": true,
+          "residual_mass_g": 30.437617400000022,
+          "rib_span_each_mm": 47.2,
+          "wrist_nearest_component": "side_tip"
+        }
+      },
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "passes_all_mass_cases": true,
+      "previous_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "axis_check": {
+        "axes": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "joints": [
+          "j3_elbow",
+          "j4_wrist_roll"
+        ],
+        "max_axis_vector_error": 4.918782512748138e-16,
+        "max_origin_error_m": 8.60084254216327e-17,
+        "origins_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14546153846153848,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "cases": {
+        "nominal": {
+          "assembled_mass_g": 194.13873798461532,
+          "nearest_end_material_to_elbow_axis_mm": 30.6,
+          "nearest_end_material_to_wrist_axis_mm": 43.34570336261716,
+          "pair_rib_mass_g": 9.000720000000001,
+          "passes_mass": true,
+          "residual_mass_g": 5.861262015384668,
+          "rib_span_each_mm": 46.300000000000004,
+          "wrist_nearest_component": "side_tip"
+        },
+        "thick": {
+          "assembled_mass_g": 203.62109727692305,
+          "nearest_end_material_to_elbow_axis_mm": 30.5,
+          "nearest_end_material_to_wrist_axis_mm": 43.2751660886472,
+          "pair_rib_mass_g": 8.98128,
+          "passes_mass": false,
+          "residual_mass_g": -3.6210972769230683,
+          "rib_span_each_mm": 46.2,
+          "wrist_nearest_component": "side_tip"
+        },
+        "thin": {
+          "assembled_mass_g": 184.63323179999998,
+          "nearest_end_material_to_elbow_axis_mm": 30.700000000000003,
+          "nearest_end_material_to_wrist_axis_mm": 43.41635636485402,
+          "pair_rib_mass_g": 9.020159999999999,
+          "passes_mass": true,
+          "residual_mass_g": 15.36676820000003,
+          "rib_span_each_mm": 46.400000000000006,
+          "wrist_nearest_component": "side_tip"
+        }
+      },
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "passes_all_mass_cases": false,
+      "previous_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "axis_check": {
+        "axes": [
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "joints": [
+          "j3_elbow",
+          "j4_wrist_roll"
+        ],
+        "max_axis_vector_error": 4.918782512748138e-16,
+        "max_origin_error_m": 8.60084254216327e-17,
+        "origins_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.14546153846153848,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "cases": null,
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "passes_all_mass_cases": null,
+      "previous_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    }
+  ],
+  "schema": "daedalus.bc_detour_bridge.v1",
+  "scope": "Exact distances from each ideal channel end section to its infinite revolute axis are geometric lower bounds for a bridge reaching that axis. Illustrative solid ribs instead rise from the top center of each web to the joint origin, centered axially on its end plane. Includes prior hardware allowance only. No bosses, bearing engagement, hole pattern, added hardware, rib collision sweep, attachment strength, load path, dynamics or physical fit verified. Reaching an axis does not establish a functioning joint.",
+  "source_sha256": "04d42f904c524b999325f85dcd387c7c501a8988e2af17db33d4798d42975bbe"
+}

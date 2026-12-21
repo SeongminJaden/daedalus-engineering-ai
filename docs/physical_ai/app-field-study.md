@@ -1011,3 +1011,5 @@ Future APP control only · Check bench ownership at the [staggered sites](pai-2-
 Future APP control only · Evaluate the [2 mm staggered footprint](pai-2-compression.md#finite-staggered-reference-windows) at nominal placement against the APP mesh before any recentering.
 
 Future APP control only · Replay the [±0.25° source corner witnesses](pai-2-compression.md#yaw-sensitivity-of-staggered-references) at identical translations on the APP export.
+
+Future APP control only · Compare [area estimates](pai-2-compression.md#area-sampling-under-yaw) at identical source shifts with a separate APP bench datum.

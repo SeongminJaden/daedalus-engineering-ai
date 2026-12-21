@@ -3668,3 +3668,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Paired channel inserts](pai-4-demonstrations.md#paired-channel-inserts) supply four candidates for joint-region clearance replay.
 
 [Insert clearance](pai-4-demonstrations.md#insert-clearance-at-the-joints) leaves a joint interface to design at both ends.
+
+[Joint-axis reach](pai-4-demonstrations.md#reaching-the-joint-axes) constrains the rib mass before checking neighboring envelopes.

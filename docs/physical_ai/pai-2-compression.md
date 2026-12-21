@@ -16014,3 +16014,20 @@ Rotate the three 2 mm squares and their centers about the middle site in XZ, the
 At both signs of 0.20° all sites cleared both meshes. At ±0.25° the first source footprint could hit roller 04 or 05 while the export retained at least 0.007 mm clearance. At ±0.40° and ±0.45° both assets had first-site roller hits. The other two sites stayed clear at every tested angle. This is a local discrepancy in geometric visibility. A corner hit alone does not establish a change in the inspection decision.
 
 The initial ±0.50° probes exceeded the two-roller neighborhood assumption at the first site and were excluded. The [nine-angle archive](workcell-pin-yaw-v1.json) contains discrete samples only. Run `python -m scripts.workcell_pin_yaw artifacts/beta/complex-workcell-001` to reproduce it.
+
+### Area sampling under yaw
+
+We integrated the first rotated footprint at each source corner witness, using the same translation on the export. The 512 × 512 midpoint grid gave the following mean height errors relative to each bench.
+
+| Yaw | Source (mm) | Export (mm) |
+| ---: | ---: | ---: |
+| −0.45° | 8.987 | 8.329 |
+| −0.40° | 6.792 | 6.136 |
+| −0.25° | 0.404 | 0.000 |
+| +0.25° | 0.540 | 0.000 |
+| +0.40° | 7.151 | 6.630 |
+| +0.45° | 9.455 | 8.994 |
+
+At −0.25° and +0.25°, rollers covered an estimated 1.009% and 1.348% of the source footprint respectively. Both means stayed within the 1 mm reference limit. At larger tested angles both assets exceeded it. Median errors were zero at all four resolutions. The 256 and 512 grid means differed by less than 0.01 mm in every pair. This isolated sample comparison leaves the full inspection decision untested.
+
+Run `python -m scripts.workcell_pin_yaw_area artifacts/beta/complex-workcell-001` for the [grid estimates](workcell-pin-yaw-area-v1.json).

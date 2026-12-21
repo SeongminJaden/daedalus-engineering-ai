@@ -475,3 +475,5 @@ WEB 400 · [Staggered references](pai-2-compression.md#staggered-deck-observatio
 WEB 400 · [Finite staggered windows](pai-2-compression.md#finite-staggered-reference-windows) support a nominal 2 mm footprint in local replay. No new service issue.
 
 WEB 400 · [Yaw sensitivity](pai-2-compression.md#yaw-sensitivity-of-staggered-references) exposed a source-only roller hit at ±0.25° in offline replay. Inspection impact remains open.
+
+WEB 400 · [Area sampling](pai-2-compression.md#area-sampling-under-yaw) found matching 1 mm mean-error decisions at all six archived yaw witnesses. No new service issue.

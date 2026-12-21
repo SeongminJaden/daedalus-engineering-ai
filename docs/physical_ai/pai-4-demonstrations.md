@@ -1927,3 +1927,18 @@ We decomposed each U-channel into a web and two side walls, seated the web again
 These positive gaps also expose a missing connection. Neither channel blank reaches its neighboring stock box in the sampled poses. A joint interface must span the gap within the remaining mass allowance. Fastener clearance, continuous motion and load transfer remain unverified.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_insert_clearance` for [component witnesses](embodiment-behavior-clone-detour-insert-clearance-v1.json).
+
+### Reaching the joint axes
+
+Forward kinematics across 711 poses placed the elbow axis along local Z at the forearm origin and the wrist axis along local X through the distal end. Each idealized 3 × 12 mm solid rib rises from the web center to the associated joint origin. A shorter distance to an infinite axis is a geometric lower bound. The mass calculation uses the full web-to-origin span.
+
+| Tube (mm) | Channel width (mm) | Span per rib (mm) | Pair mass (g) | Residual under 200 g (g) |
+| --- | ---: | ---: | ---: | ---: |
+| 60 × 100 × 1.6 | 56 | 46.8 | 9.098 | 2.392 |
+| 70 × 90 × 1.6 | 56 | 41.8 | 8.126 | 3.364 |
+| 70 × 100 × 1.4 | 56 | 47.0 | 9.137 | 11.450 |
+| 70 × 100 × 1.4 | 66 | 46.2 | 8.981 | −3.621 |
+
+Values use the thickest modeled tube wall. All three 56 mm pairings meet the mass cap at every wall case. The ribs straddle the joint planes and may overlap neighboring bodies. Bearings, bosses, fasteners beyond the previous allowance and load transfer require separate checks.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_bridge` for the [axis checks and mass estimates](embodiment-behavior-clone-detour-bridge-v1.json).

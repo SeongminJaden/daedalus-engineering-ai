@@ -1556,3 +1556,5 @@ The [adapter allowance table](embodiment-behavior-clone-detour-adapter-budget-v1
 The [channel insert screen](embodiment-behavior-clone-detour-adapter-pair-v1.json) retains all nine pairings and three wall cases per pairing, with separate clearance and mass failures.
 
 [Insert clearance witnesses](embodiment-behavior-clone-detour-insert-clearance-v1.json) preserve pose hashes and component minima for four pairings alongside the five earlier exclusions.
+
+The [bridge screen](embodiment-behavior-clone-detour-bridge-v1.json) retains five exclusions, one mass failure and three passing rib estimates with frozen trajectory hashes.

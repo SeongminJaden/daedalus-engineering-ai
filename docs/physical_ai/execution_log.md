@@ -18018,3 +18018,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Insert walls](pai-4-demonstrations.md#insert-clearance-at-the-joints) separated in all 51,192 sampled checks. Next bound bridge geometry from channel end sections to the actual joint axes and evaluate added mass against residual allowances.
 
 [Yaw replay](pai-2-compression.md#yaw-sensitivity-of-staggered-references) found source-only roller hits at ±0.25°. Next measure finite area contamination and mean versus median deck bias at the same shifts before judging inspection impact. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Joint reach and area estimates
+
+[Joint ribs](pai-4-demonstrations.md#reaching-the-joint-axes) retained three mass-feasible combinations. Next replay rib solids against adjacent stock and distinguish intended joint-region intersection from clearance outside a defined hub envelope.
+
+[Area sampling](pai-2-compression.md#area-sampling-under-yaw) found matching 1 mm decisions at six angles. Next isolate any source/export disagreement between 0.25° and 0.40° using shared translations and resolution checks, then evaluate the two-site vote. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
