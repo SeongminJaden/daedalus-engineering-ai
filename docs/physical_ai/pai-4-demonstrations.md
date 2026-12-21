@@ -1852,3 +1852,19 @@ Only the 3 mm wall met the exploratory limits at both loads. We replayed the fou
 Both walls met the 300 g forearm mass and 4.2 s timing limits. At 275 g the thinner wall exceeded both 200 kPa and 0.65 µm despite meeting both hold deadlines. The thicker wall retained 3.821 kPa of margin under the tighter 150 kPa criterion. Neither wall met that criterion together with a 200 g mass limit.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_structure` for the [peak witnesses, trace hashes and selection results](embodiment-behavior-clone-detour-two-structure-v1.json). The comparison covers two simulated geometries and two point loads. The illustrative caps do not constitute material allowables. The beam model excludes vibration and cannot bound peaks between samples.
+
+### Rectangular forearm section search
+
+We screened 180 unrotated rectangular tubes against a 200 g forearm mass limit, 150 kPa root stress limit and 0.65 µm tip deflection limit. Widths ranged from 40 to 70 mm and heights from 60 to 100 mm in 10 mm increments. Wall thickness ranged from 1.4 to 3.0 mm in 0.2 mm increments. We retained the AlSi10Mg material model, 145.46 mm length, centerline, elbow clamp and end transforms.
+
+None of the 36 sections within the original 50 × 70 mm envelope passed. Three passed the preliminary screen when the envelope expanded to 70 × 100 mm.
+
+| Outer width × height × wall | Tube mass | Largest root stress | Largest tip deflection |
+|---|---:|---:|---:|
+| 70 × 100 × 1.4 mm | 183.87 g | 146.115 kPa | 0.328 µm |
+| 60 × 100 × 1.6 mm | 197.06 g | 142.246 kPa | 0.320 µm |
+| 70 × 90 × 1.6 mm | 197.06 g | 147.236 kPa | 0.370 µm |
+
+The screen reuses eight distributed loads at the stress and deflection peaks of the four prior detours. These loads include the old tubes’ self-weight and inertia. The new mass and stiffness enter the screen, but a different trajectory or time sample may govern after dynamic replay. Mount compatibility, clearance, adapter mass, buckling and manufacturing feasibility remain open. The lightest candidate has 16.13 g remaining for any added mass.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_section_grid` for [all dimensions, governing loads and failures](embodiment-behavior-clone-detour-section-grid-v1.json).

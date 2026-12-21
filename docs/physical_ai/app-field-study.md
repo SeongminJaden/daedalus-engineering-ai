@@ -999,3 +999,5 @@ Before using the [interior reference check](pai-2-compression.md#reference-fault
 For future APP geometry, verify [interior ray clearance](pai-2-compression.md#visibility-of-the-interior-bench-reference) on both sides of the roller gap before using the center reference. Reject ambiguous surface identity.
 
 For a future approved APP export, apply the [finite footprint check](pai-2-compression.md#finite-footprints-at-the-bench-reference) to the local geometry. Require positive projected clearance before using a reference with an apparently clean median.
+
+Use the [shared opening calculation](pai-2-compression.md#common-center-for-the-bench-reference) on each future source and APP export pair. Recompute both edges before choosing a footprint.

@@ -463,3 +463,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Interior bench visibility](pai-2-compression.md#visibility-of-the-interior-bench-reference) on job 400 retained the point-ray reference within the tested lateral range. No new service defect.
 
 [Finite reference footprints](pai-2-compression.md#finite-footprints-at-the-bench-reference) on job 400 showed that a clean median can mask projected contact. This offline sampling result adds no separate service report.
+
+[Common reference centering](pai-2-compression.md#common-center-for-the-bench-reference) found no placement for a 3 mm square under ±3.5 mm translation across both job 400 geometries. No separate service report.

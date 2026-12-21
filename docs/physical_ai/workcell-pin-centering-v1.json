@@ -1,0 +1,67 @@
+{
+  "schema": "daedalus.pin_centering.v1",
+  "parent_sha256": "c9b3a02ae03bb16a2a762b838cc62e431943a15a319f8c877e0911f04ac974d4",
+  "bounds_mm": {
+    "source": [
+      -5.000007152557329,
+      4.999983310699507
+    ],
+    "export": [
+      -5.030643939971879,
+      4.960167407989546
+    ]
+  },
+  "common_gap_mm": [
+    -5.000007152557329,
+    4.960167407989546
+  ],
+  "width_supremum_mm": 2.960174560546875,
+  "cases": [
+    {
+      "width_mm": 2.0,
+      "center_shift_mm": -0.019919872283891138,
+      "margin_mm": 0.4800872802734375,
+      "nominal_margin_mm": 0.46016740798954636,
+      "open_interval_mm": [
+        -0.5000071525573286,
+        0.46016740798954636
+      ],
+      "source_margin_mm": 0.48008728027343783,
+      "export_margin_mm": 0.48008728027343783
+    },
+    {
+      "width_mm": 2.95,
+      "center_shift_mm": -0.019919872283891138,
+      "margin_mm": 0.005087280273437855,
+      "nominal_margin_mm": -0.014832592010453283,
+      "open_interval_mm": [
+        -0.025007152557328993,
+        -0.014832592010453283
+      ],
+      "source_margin_mm": 0.005087280273438112,
+      "export_margin_mm": 0.005087280273438112
+    },
+    {
+      "width_mm": 2.96,
+      "center_shift_mm": -0.019919872283891138,
+      "margin_mm": 8.728027343707367e-05,
+      "nominal_margin_mm": -0.019832592010454064,
+      "open_interval_mm": [
+        -0.02000715255732821,
+        -0.019832592010454064
+      ],
+      "source_margin_mm": 8.728027343744837e-05,
+      "export_margin_mm": 8.728027343744837e-05
+    },
+    {
+      "width_mm": 3.0,
+      "center_shift_mm": -0.019919872283891138,
+      "margin_mm": -0.0199127197265625,
+      "nominal_margin_mm": -0.03983259201045364,
+      "open_interval_mm": null,
+      "source_margin_mm": -0.019912719726562604,
+      "export_margin_mm": -0.019912719726562604
+    }
+  ],
+  "scope": "One X adjustment in the original connected roller gap. Fixed nominal Z. Independent X and Z translations up to 3.5 mm. Axis-aligned squares up to 3 mm. Strict separation from both meshes. No manufacturing or camera calibration uncertainty."
+}

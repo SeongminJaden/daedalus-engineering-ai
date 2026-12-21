@@ -15947,3 +15947,18 @@ We replaced the point ray with a square footprint at X offsets of ±3.5 mm and Z
 At +3.5 mm X, the 3 mm footprint crossed the roller edge by 39.83 µm. The coarse grid missed the overlap at all three Z positions. Two of 128 columns hit the roller on the finer grid. The median stayed at the bench height even for mixed footprints. At 3 mm width the source edge was within 0.02 µm of contact, too close to treat as a robust clearance. These sampling summaries assume ideal parallel rays and do not model a specific depth sensor.
 
 Run `python -m scripts.workcell_pin_aperture artifacts/beta/complex-workcell-001` for the [footprint margins and height summaries](workcell-pin-aperture-v1.json).
+
+### Common center for the bench reference
+
+We sought one X adjustment for both the source and WEB 400 export, keeping the nominal Z coordinate and allowing independent ±3.5 mm translations on each axis. At square footprint widths up to 3 mm the swept Z half-span ranges from 3.5 to 5 mm. The nearest X edges at both endpoints were identical on each mesh. The strips are nested, so the same extrema govern every intermediate width.
+
+The source sets the left boundary at −5.000007 mm and the export sets the right boundary at +4.960167 mm relative to nominal. Their midpoint shifts the ray by −19.920 µm and maximizes the smaller edge clearance. Subtracting the 7 mm lateral travel span from the common opening gives a limiting square width of 2.960175 mm, rounded. Strict clearance requires a smaller width.
+
+| Square width | Worst margin at the common center |
+|---|---:|
+| 2 mm | 480.087 µm |
+| 2.95 mm | 5.087 µm |
+| 2.96 mm | 0.087 µm |
+| 3 mm | −19.913 µm |
+
+Moving the ray cannot clear a 3 mm footprint in this gap. The geometric margin at 2.96 mm leaves little allowance for calibration uncertainty. Direct clipping of each enlarged footprint reproduced the calculated margins. Run `python -m scripts.workcell_pin_centering artifacts/beta/complex-workcell-001` for [the shared bounds and placement intervals](workcell-pin-centering-v1.json).

@@ -17982,3 +17982,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Structural replay](pai-4-demonstrations.md#structural-selection-under-two-loads) selected the 3 mm wall at both loads with the 300 g cap. Neither design met 200 g and 150 kPa together. Next screen alternate rectangular forearm sections against the archived peak loads under both limits. Preserve mounting and envelope assumptions explicitly. Treat frozen loads as a preliminary filter before rerunning dynamics with new inertia.
 
 [Pixel footprint checks](pai-2-compression.md#finite-footprints-at-the-bench-reference) found mixed returns at 3 mm width even when the median was unchanged. Next check whether shifting the reference within the gap can improve worst-case clearance across the source and export, with an explicit feasibility bound. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB price and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Section candidates and common reference placement
+
+[Section search](pai-4-demonstrations.md#rectangular-forearm-section-search) found three preliminary candidates in the larger envelope and none within 50 × 70 mm. Next check swept packaging and clearances for all three along the four archived joint histories. Distinguish adjacent mount conflicts from nonadjacent, stand and ground clearance. Defer qualification until new inertia and control responses are replayed.
+
+[Reference centering](pai-2-compression.md#common-center-for-the-bench-reference) established a common limiting footprint below 3 mm. Next compare neighboring gaps for independent backup rays under the same shift and footprint requirements. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB price and APP eligibility and billing remain pending.
