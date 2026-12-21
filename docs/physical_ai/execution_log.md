@@ -17700,3 +17700,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [The 5 rad/s² wrist cap](pai-4-demonstrations.md#raising-the-wrist-pitch-cap) met both final motion limits but missed sustained dwell. Next continue the recorded holds without state or integral reset for up to 48 more commands. Reconstruct windows crossing tick 72. Preserve the original timeouts.
 
 [Axial sampling](pai-2-compression.md#axial-standoff-can-miss-ball-contact) missed 14 sphere contacts. Next assess a finite-width geometric probe using lateral rays with sphere curvature correction, comparing missed contacts against the archived closest-point profile. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-21 KST — Dwell across the deadline and lateral spacing
+
+[Continued holds](pai-4-demonstrations.md#dwell-across-the-deadline) qualified at 84 and 78 updates while retaining both 72-update failures. Next simulate the second leg from reference tick 36 to 72 from both actual release states. Specify how integral compensation transfers and check torque, tracking and clearance.
+
+[WEB 400 lateral sampling](pai-2-compression.md#lateral-ray-spacing) recovered all 14 contacts at 65 rays per row. Next shift the lateral grid by half a pitch to test alignment sensitivity. All 17 reports remain New without replies on 2.0.16. No new service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

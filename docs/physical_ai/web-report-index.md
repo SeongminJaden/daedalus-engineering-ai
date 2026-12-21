@@ -369,3 +369,5 @@ Job 400 — [complete inspection path](pai-2-compression.md#complete-inspection-
 Job 400 — [local correction](pai-2-compression.md#local-height-correction-on-cable-2) cleared the returned scene in a separate offline replay. The original collision is a local calculation on the returned geometry.
 
 Job 400 — [axial standoff](pai-2-compression.md#axial-standoff-can-miss-ball-contact) stayed positive at all 14 stations with off-axis sphere contact. This is a geometric replay of the archived return.
+
+WEB 400 · [Lateral sampling](pai-2-compression.md#lateral-ray-spacing) recovered 14 contacts on the archived export at 0.0625 mm pitch. This refines the existing case. No additional report.

@@ -1207,3 +1207,16 @@ We changed the wrist pitch integral limit from 3 to 5 rad/s². All other limits,
 Both arms met the motion limits at the last sample. Neither sustained them for 250 ms within the original hold budget. Neither reached the new integral cap or clipped actuator torque. The command windows use modeled static torques and cannot establish sensor accuracy.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_wrist_cap` for the [paired command and motion traces](embodiment-behavior-clone-wrist-cap-v1.json).
+
+### Dwell across the deadline
+
+We resumed each simulated arm at update 72 with its recorded joint positions, velocities and integral terms. The extension allowed at most 48 additional commands at 48 Hz. Each qualifying interval required 13 consecutive poses within 0.5 mm and 1 mm/s, and 12 shoulder and elbow commands within 1 mN·m of modeled static torque.
+
+| Wall | First qualifying interval | Additional time | Final TCP error | Final TCP speed | Minimum sampled clearance in extension |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2 mm | 72–84 | 250 ms | 0.163 mm | 0.372 mm/s | 74.43 mm |
+| 3 mm | 66–78 | 125 ms | 0.401 mm | 0.373 mm/s | 74.21 mm |
+
+The 3 mm arm accumulated six qualifying intervals before the deadline. Resetting the window at 72 would overestimate its additional dwell by 125 ms. Both original trials remain timeouts. Neither extension clipped torque, reached the integral cap or exceeded joint travel. These results concern the first calibration stop only. Hardware release and the second move remain untested.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_wrist_extension` for the [continuation traces](embodiment-behavior-clone-wrist-extension-v1.json).

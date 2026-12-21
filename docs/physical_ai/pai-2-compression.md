@@ -15255,3 +15255,20 @@ We sampled lane 2 every millimeter from X = 510 to 640 mm at nominal registratio
 Every axial sample was positive, including all 14 intersecting stations from 569 to 582 mm. At X = 577 mm the original axial gap was 90.7 µm while an off-axis point intersected the sphere by 139.6 µm. The corrected path increased axial standoff there by 250 µm. These sampled distances describe geometry only. The preceding continuous bounds include registration uncertainty.
 
 Run `python -m scripts.workcell_probe_standoff workcell_glb.low.glb` for [the profiles and closest points](workcell-web-400-probe-standoff.json).
+
+### Lateral ray spacing
+
+We sampled the lower surface of a 13.5 mm radius sphere along the same 131 stations. Each downward ray measures surface height at an offset from the center. The local sphere height increases by R − √(R² − Δx² − Δz²). A nonpositive vertical gap witnesses contact. The reference uses closest points on cable 2.
+
+| Z pitch across ±2 mm | Rays per X row | Misses among 14 contacts, one row | Misses, five rows at 1 mm X pitch |
+| --- | ---: | ---: | ---: |
+| Center only | 1 | 14 | 14 |
+| 1 mm | 5 | 14 | 14 |
+| 0.5 mm | 9 | 5 | 4 |
+| 0.25 mm | 17 | 3 | 2 |
+| 0.125 mm | 33 | 1 | 1 |
+| 0.0625 mm | 65 | 0 | 0 |
+
+For the original route on the archived WEB 400 export, 65 rays in one row detected all sampled contacts. Five rows of 33 rays still missed one. No configuration reported contact on the source or either corrected route. Results depend on grid alignment and cannot certify continuous clearance or predict camera performance.
+
+Run `python -m scripts.workcell_probe_rays workcell_glb.low.glb` with job 400 for the [ray screens](workcell-web-400-probe-rays.json).

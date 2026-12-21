@@ -1450,3 +1450,5 @@ The [ranked integral holds](embodiment-behavior-clone-ranked-hold-v1.json) share
 The [static compensation archive](embodiment-behavior-clone-static-compensation-v1.json) provides target equilibrium values for both plants. Keep these model-derived diagnostics separate from recorded commands and sensor observations.
 
 [Wrist cap trials](embodiment-behavior-clone-wrist-cap-v1.json) remain failed holds. Retain the passing final samples separately from sustained release decisions.
+
+The [extended wrist holds](embodiment-behavior-clone-wrist-extension-v1.json) inherit the parent trial and split. Preserve tick 72 as a timeout and store later qualifying windows as conditional observations of the same trajectory.
