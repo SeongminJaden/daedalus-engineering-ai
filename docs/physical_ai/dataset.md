@@ -1478,3 +1478,5 @@ The [matched fit archive](embodiment-behavior-clone-matched-bias-v1.json) retain
 Preserve all six [fourth-observation candidates](embodiment-behavior-clone-extra-pose-v1.json), including the overlapping nonlinear replays. Added motion uses the planned endpoint at tick 96 and excludes acquisition.
 
 Retain the full [detour screen](embodiment-behavior-clone-offroute-v1.json) with all 18 proposals. Separate sampled geometry, gravity torque, witness rejection and prescribed motion cost from executed rollouts.
+
+The [four-pose refits](embodiment-behavior-clone-detour-refit-v1.json) combine three achieved configurations with one proposed target. Keep all twelve uncertain-angle outcomes unresolved and separate from exact-angle margins.

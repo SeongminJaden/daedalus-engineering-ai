@@ -933,3 +933,5 @@ Before applying the [three-way timing check](pai-2-compression.md#abstention-und
 For future APP contact traces, distinguish scheduled timestamps from actual acquisition times. Use the [hidden-break control](pai-2-compression.md#hidden-breaks-under-acquisition-jitter) to test the reported timing uncertainty.
 
 For a future APP export, compare the original and longer [quintic ramps](pai-2-compression.md#motion-cost-of-the-lane-2-correction) using the same registration box. Treat jerk as a command property and recompute geometric margins on the new mesh.
+
+For a future APP export, compare the [matched lift profiles](pai-2-compression.md#seventh-degree-lift-profile) at equal duration. Reuse the enclosure only after checking the new mesh bounds. Track RMS and peak jerk separately.

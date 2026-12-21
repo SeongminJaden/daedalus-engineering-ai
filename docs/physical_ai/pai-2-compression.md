@@ -15477,3 +15477,19 @@ We held the 0.25 mm lift constant from X = 540 to 610 mm and extended both quint
 At a constant X speed of 250 mm/s, doubling ramp length reduces peak jerk by a factor of eight while increasing the distance over which the probe departs from the original scan. The quintic joins have continuous acceleration and discontinuous jerk. These are prescribed kinematics. The clearance calculation does not include additional tracking error or inspection response.
 
 Run `python -m scripts.workcell_probe_ramps workcell_glb.low.glb` for [motion peaks and per-piece clearance bounds](workcell-web-400-probe-ramps.json) at 125, 250 and 500 mm/s.
+
+### Seventh-degree lift profile
+
+We replaced the normalized quintic rise with 35t⁴ − 84t⁵ + 70t⁶ − 20t⁷ on the unit interval. Its derivative 140t³(1 − t)³ is nonnegative, so the existing piecewise height enclosures apply to both profiles. Recomputing the mesh bounds at four ramp lengths gave the same lower limits of 0.223 mm on the source and 0.0399 mm on WEB 400.
+
+| Y motion at 250 mm/s on a 30 mm ramp | Quintic | Seventh degree |
+| --- | ---: | ---: |
+| Peak speed (mm/s) | 3.906 | 4.557 |
+| Peak acceleration (mm/s²) | 100.234 | 130.437 |
+| Peak jerk (mm/s³) | 8,680.56 | 7,595.49 |
+| One-sided jerk at the join (mm/s³) | 8,680.56 | 0 |
+| Ramp RMS jerk (mm/s³) | 3,882.06 | 4,841.78 |
+
+At equal duration and lift, the seventh-degree profile removes endpoint jerk and reduces peak jerk by 12.5%. Peak acceleration increases by 30.1% and RMS jerk by 24.7%. The ratios hold across the twelve tested speed and length combinations. The RMS calculation excludes the plateau. No actuator response was measured.
+
+Run `python -m scripts.workcell_probe_septic workcell_glb.low.glb` for [the matched profile calculations](workcell-web-400-probe-septic.json).

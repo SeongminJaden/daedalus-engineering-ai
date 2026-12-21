@@ -397,3 +397,5 @@ WEB 400 · [Abstention under hidden interruptions](pai-2-compression.md#abstenti
 WEB 400 · [Acquisition jitter](pai-2-compression.md#hidden-breaks-under-acquisition-jitter) produced identical synthetic observations with and without an interruption. No new service issue.
 
 WEB 400 · [Ramp comparison](pai-2-compression.md#motion-cost-of-the-lane-2-correction) preserved a positive clearance bound while reducing prescribed jerk. This offline route study adds no service report.
+
+WEB 400 · [Seventh-degree lift](pai-2-compression.md#seventh-degree-lift-profile) preserved the geometric bounds while changing acceleration and jerk. This is a local motion study without a new service report.

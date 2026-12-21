@@ -17784,3 +17784,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Three wrist roll detours](pai-4-demonstrations.md#calibration-detours-from-tick-72) form the cost and margin frontier. Next refit admissible loads and encoder offsets over all four poses for +5°, +15° and +30° on both release triples. Compare exact-angle separation and nonlinear ambiguity under the earlier error budgets. Retain unresolved cases.
 
 [WEB 400 ramp lengths](pai-2-compression.md#motion-cost-of-the-lane-2-correction) reduced peak jerk at the expense of integrated lift. Next compare a seventh-degree profile with zero endpoint jerk at matched lift, ramp length and speed. Recheck clearance and acceleration tradeoffs. All 17 reports remain New without replies on 2.0.16. No cloud launch or service job. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Four-pose load refits and smooth joins
+
+[Four-pose refitting](pai-4-demonstrations.md#refitting-loads-across-four-poses) found nearly identical exact-angle margins across detours. All twelve bounded comparisons remain unresolved. Next tighten the +5° case using pose-local derivative bounds over the load envelope and nonlinear checks, distinguishing fixed and independent angle errors.
+
+[Seventh-degree ramps](pai-2-compression.md#seventh-degree-lift-profile) removed endpoint jerk but increased acceleration and RMS jerk. Next determine the minimum ramp extension matching the original quintic velocity, acceleration and jerk limits, then verify clearance and integrated lift. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

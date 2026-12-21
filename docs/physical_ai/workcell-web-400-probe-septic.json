@@ -1,0 +1,271 @@
+{
+  "schema": "daedalus.probe_septic.v1",
+  "parent_sha256": "85e90b4adcb1f44d98b8ad27c0dfdef042ad1a2d3ba454b7a254fb868f4ee738",
+  "cases": [
+    {
+      "ramp_mm": 30,
+      "axial_mm_s": 125,
+      "quintic": {
+        "velocity_mm_s": 1.953125,
+        "acceleration_mm_s2": 25.058605433577526,
+        "jerk_mm_s3": 1085.0694444444446,
+        "join_jerk_mm_s3": 1085.0694444444446,
+        "rms_jerk_mm_s3": 485.25780761714196
+      },
+      "septic": {
+        "velocity_mm_s": 2.278645833333335,
+        "acceleration_mm_s2": 32.609324671872024,
+        "jerk_mm_s3": 949.4357638888879,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 605.2228201201358
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "axial_mm_s": 250,
+      "quintic": {
+        "velocity_mm_s": 3.90625,
+        "acceleration_mm_s2": 100.2344217343101,
+        "jerk_mm_s3": 8680.555555555557,
+        "join_jerk_mm_s3": 8680.555555555557,
+        "rms_jerk_mm_s3": 3882.0624609371357
+      },
+      "septic": {
+        "velocity_mm_s": 4.55729166666667,
+        "acceleration_mm_s2": 130.4372986874881,
+        "jerk_mm_s3": 7595.486111111103,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 4841.782560961086
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "axial_mm_s": 500,
+      "quintic": {
+        "velocity_mm_s": 7.8125,
+        "acceleration_mm_s2": 400.9376869372404,
+        "jerk_mm_s3": 69444.44444444445,
+        "join_jerk_mm_s3": 69444.44444444445,
+        "rms_jerk_mm_s3": 31056.499687497086
+      },
+      "septic": {
+        "velocity_mm_s": 9.11458333333334,
+        "acceleration_mm_s2": 521.7491947499524,
+        "jerk_mm_s3": 60763.888888888825,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 38734.26048768869
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    },
+    {
+      "ramp_mm": 60,
+      "axial_mm_s": 125,
+      "quintic": {
+        "velocity_mm_s": 0.9765625,
+        "acceleration_mm_s2": 6.2646513583943815,
+        "jerk_mm_s3": 135.63368055555557,
+        "join_jerk_mm_s3": 135.63368055555557,
+        "rms_jerk_mm_s3": 60.657225952142745
+      },
+      "septic": {
+        "velocity_mm_s": 1.1393229166666674,
+        "acceleration_mm_s2": 8.152331167968006,
+        "jerk_mm_s3": 118.67947048611099,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 75.65285251501697
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    },
+    {
+      "ramp_mm": 60,
+      "axial_mm_s": 250,
+      "quintic": {
+        "velocity_mm_s": 1.953125,
+        "acceleration_mm_s2": 25.058605433577526,
+        "jerk_mm_s3": 1085.0694444444446,
+        "join_jerk_mm_s3": 1085.0694444444446,
+        "rms_jerk_mm_s3": 485.25780761714196
+      },
+      "septic": {
+        "velocity_mm_s": 2.278645833333335,
+        "acceleration_mm_s2": 32.609324671872024,
+        "jerk_mm_s3": 949.4357638888879,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 605.2228201201358
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    },
+    {
+      "ramp_mm": 60,
+      "axial_mm_s": 500,
+      "quintic": {
+        "velocity_mm_s": 3.90625,
+        "acceleration_mm_s2": 100.2344217343101,
+        "jerk_mm_s3": 8680.555555555557,
+        "join_jerk_mm_s3": 8680.555555555557,
+        "rms_jerk_mm_s3": 3882.0624609371357
+      },
+      "septic": {
+        "velocity_mm_s": 4.55729166666667,
+        "acceleration_mm_s2": 130.4372986874881,
+        "jerk_mm_s3": 7595.486111111103,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 4841.782560961086
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    },
+    {
+      "ramp_mm": 120,
+      "axial_mm_s": 125,
+      "quintic": {
+        "velocity_mm_s": 0.48828125,
+        "acceleration_mm_s2": 1.5661628395985954,
+        "jerk_mm_s3": 16.954210069444446,
+        "join_jerk_mm_s3": 16.954210069444446,
+        "rms_jerk_mm_s3": 7.582153244017843
+      },
+      "septic": {
+        "velocity_mm_s": 0.5696614583333337,
+        "acceleration_mm_s2": 2.0380827919920015,
+        "jerk_mm_s3": 14.834933810763873,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 9.456606564377122
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    },
+    {
+      "ramp_mm": 120,
+      "axial_mm_s": 250,
+      "quintic": {
+        "velocity_mm_s": 0.9765625,
+        "acceleration_mm_s2": 6.2646513583943815,
+        "jerk_mm_s3": 135.63368055555557,
+        "join_jerk_mm_s3": 135.63368055555557,
+        "rms_jerk_mm_s3": 60.657225952142745
+      },
+      "septic": {
+        "velocity_mm_s": 1.1393229166666674,
+        "acceleration_mm_s2": 8.152331167968006,
+        "jerk_mm_s3": 118.67947048611099,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 75.65285251501697
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    },
+    {
+      "ramp_mm": 120,
+      "axial_mm_s": 500,
+      "quintic": {
+        "velocity_mm_s": 1.953125,
+        "acceleration_mm_s2": 25.058605433577526,
+        "jerk_mm_s3": 1085.0694444444446,
+        "join_jerk_mm_s3": 1085.0694444444446,
+        "rms_jerk_mm_s3": 485.25780761714196
+      },
+      "septic": {
+        "velocity_mm_s": 2.278645833333335,
+        "acceleration_mm_s2": 32.609324671872024,
+        "jerk_mm_s3": 949.4357638888879,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 605.2228201201358
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    },
+    {
+      "ramp_mm": 240,
+      "axial_mm_s": 125,
+      "quintic": {
+        "velocity_mm_s": 0.244140625,
+        "acceleration_mm_s2": 0.39154070989964884,
+        "jerk_mm_s3": 2.119276258680556,
+        "join_jerk_mm_s3": 2.119276258680556,
+        "rms_jerk_mm_s3": 0.9477691555022304
+      },
+      "septic": {
+        "velocity_mm_s": 0.28483072916666685,
+        "acceleration_mm_s2": 0.5095206979980004,
+        "jerk_mm_s3": 1.8543667263454842,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 1.1820758205471402
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    },
+    {
+      "ramp_mm": 240,
+      "axial_mm_s": 250,
+      "quintic": {
+        "velocity_mm_s": 0.48828125,
+        "acceleration_mm_s2": 1.5661628395985954,
+        "jerk_mm_s3": 16.954210069444446,
+        "join_jerk_mm_s3": 16.954210069444446,
+        "rms_jerk_mm_s3": 7.582153244017843
+      },
+      "septic": {
+        "velocity_mm_s": 0.5696614583333337,
+        "acceleration_mm_s2": 2.0380827919920015,
+        "jerk_mm_s3": 14.834933810763873,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 9.456606564377122
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    },
+    {
+      "ramp_mm": 240,
+      "axial_mm_s": 500,
+      "quintic": {
+        "velocity_mm_s": 0.9765625,
+        "acceleration_mm_s2": 6.2646513583943815,
+        "jerk_mm_s3": 135.63368055555557,
+        "join_jerk_mm_s3": 135.63368055555557,
+        "rms_jerk_mm_s3": 60.657225952142745
+      },
+      "septic": {
+        "velocity_mm_s": 1.1393229166666674,
+        "acceleration_mm_s2": 8.152331167968006,
+        "jerk_mm_s3": 118.67947048611099,
+        "join_jerk_mm_s3": 0.0,
+        "rms_jerk_mm_s3": 75.65285251501697
+      },
+      "lower_mm": {
+        "source": 0.22346858978278306,
+        "export": 0.03990440368659165
+      }
+    }
+  ],
+  "scope": "Prescribed Y kinematics on one ramp. Same monotone lift enclosure for both profiles. RMS excludes the plateau. No actuator or tracking model."
+}

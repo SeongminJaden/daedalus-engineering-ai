@@ -12,13 +12,18 @@ SEARCH_DEG=1.
 MAX_STEPS=5
 
 
-def search(arms,density,channels,row,threshold,*,pose_dependent=False):
+def search(arms,density,channels,row,threshold,*,pose_dependent=False,bound_deg=None,proposal_fraction=.95):
     reported=np.array(row["q_rad"])
     joints=arms[0].actuated_joints()
     shape=reported.shape if pose_dependent else (len(joints),)
     n=math.prod(shape)
     indices=[next(i for i,j in enumerate(joints) if j.name==name) for name in channels]
-    max_bias=math.radians(SEARCH_DEG)
+    limit=SEARCH_DEG if bound_deg is None else bound_deg
+    if not math.isfinite(limit) or limit<0:
+        raise ValueError("Expected a finite nonnegative search bound")
+    if not 0<proposal_fraction<=1:
+        raise ValueError("Expected a proposal fraction in (0,1]")
+    max_bias=math.radians(limit)
     low=np.maximum(-max_bias,np.array([j.lower_limit for j in joints])-reported)
     high=np.minimum(max_bias,np.array([j.upper_limit for j in joints])-reported)
     low=low.ravel() if pose_dependent else low.max(axis=0)
@@ -89,7 +94,7 @@ def search(arms,density,channels,row,threshold,*,pose_dependent=False):
                     r[2*n+4*w+1+j]=sign
                     physical.append(r)
         sol=linprog([0]*(2*n+8)+[1],A_ub=np.vstack((rows,-rows,mag,physical)),
-                    b_ub=np.r_[.95*threshold-residual,.95*threshold+residual,np.zeros(4*n+12)],
+                    b_ub=np.r_[proposal_fraction*threshold-residual,proposal_fraction*threshold+residual,np.zeros(4*n+12)],
                     bounds=list(zip(low,high))*2+([(.2,.3)]+[(None,None)]*3)*2+[(0,max_bias)])
         if not sol.success:
             break

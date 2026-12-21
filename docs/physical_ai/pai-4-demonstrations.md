@@ -1395,3 +1395,20 @@ We varied the elbow, wrist roll and wrist pitch individually by ±5°, ±15° an
 The +5° roll gives the largest lower margin among the shortest detours. Times assume quintic motion limited to 1 rad/s and 2 rad/s², with each leg rounded up to a 48 Hz update. They exclude settling and acquisition. Rejecting these four fitted pairs leaves open whether other loads can explain the extended sequence. Dynamic tracking and clearance between samples remain unverified.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_offroute` for [the 18 candidates and their limiting margins](embodiment-behavior-clone-offroute-v1.json).
+
+### Refitting loads across four poses
+
+We added each nominal wrist roll target to the three achieved configurations and refit both wall hypotheses across all eight static readings. Each load remains fixed over the four poses. Its mass may range from 200 to 300 g and its tool-frame center may vary within ±100 mm per axis.
+
+| Wrist roll | Added motion | Exact-angle margin on 2 mm trajectory | Exact-angle margin on 3 mm trajectory |
+| --- | ---: | ---: | ---: |
+| No detour | 0 s | 0.4614 mN·m | 0.7189 mN·m |
+| +5° | 1.042 s | 0.5125 mN·m | 0.8006 mN·m |
+| +15° | 1.750 s | 0.5125 mN·m | 0.8012 mN·m |
+| +30° | 2.500 s | 0.5124 mN·m | 0.8012 mN·m |
+
+The +5° detour produced nearly the same exact-angle margin as the longer alternatives. Its 28.518 mN·m margin against the four archived pairs substantially overstates separation when other admissible loads are considered.
+
+All twelve comparisons under the earlier fixed and pose-dependent encoder budgets remain unresolved. Two linear proposal settings failed to find a nonlinear overlap, and the conservative derivative bounds did not certify separation. The fourth pose remains a planned target. No dynamic arrival or hardware readings enter these results.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_refit` for [the refits and unsuccessful searches](embodiment-behavior-clone-detour-refit-v1.json).
