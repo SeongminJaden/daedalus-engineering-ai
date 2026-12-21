@@ -1466,3 +1466,5 @@ Both [two-stop cycle records](embodiment-behavior-clone-second-extension-v1.json
 The [release-pose torque envelopes](embodiment-behavior-clone-release-envelope-v1.json) use each trajectory as a shared input for both wall hypotheses. Keep synthetic static predictions and competing loads separate from recorded controller commands.
 
 The [angle perturbations](embodiment-behavior-clone-release-uncertainty-v1.json) are paired counterexamples attached to each release trajectory. Preserve both competing loads and the identical synthetic readings. Label the observation ambiguous.
+
+Keep [sufficient angular radii](embodiment-behavior-clone-release-guarantee-v1.json) separate from the observed ambiguity examples. Intermediate radii have no guaranteed classification from this study.

@@ -921,3 +921,5 @@ For future APP comparisons, record [bounded nearest-surface queries](pai-2-compr
 For future authorized APP exports, preserve all eight lane minima and contact runs in scan order. The [WEB map](pai-2-compression.md#eight-lane-contact-map) supplies an offline comparison with seven clear lanes.
 
 For any future APP mesh, recompute [continuous scan bounds](pai-2-compression.md#continuous-bounds-on-the-seven-clear-lanes) using its own sampled witnesses. Retain unresolved intervals when the depth budget expires.
+
+On a future APP export, record both the guaranteed contact length and the unresolved boundary intervals using the [lane 2 protocol](pai-2-compression.md#lane-2-contact-boundaries). Recompute face candidates from the new mesh.

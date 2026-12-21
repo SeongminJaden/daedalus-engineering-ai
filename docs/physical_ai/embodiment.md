@@ -3578,3 +3578,5 @@ On the [two-stop simulation](pai-4-demonstrations.md#two-stop-calibration-time),
 [Static separation at the simulated releases](pai-4-demonstrations.md#torque-separation-at-simulated-release-poses) survives the achieved pose changes when angles are known exactly. The smaller margin is 0.461 mN·m. Evaluate angle uncertainty before using this discriminator.
 
 The [release uncertainty study](pai-4-demonstrations.md#angle-uncertainty-at-release) admits both wall hypotheses within the tested joint-angle bounds. Require a conservative separation bound before assigning a wall from uncertain readings.
+
+The [sufficient release bounds](pai-4-demonstrations.md#sufficient-angle-bounds-at-release) assume both wall models share one true pose at each stop. Independent fits to the same uncertain encoder readings need a separate bound.

@@ -1,0 +1,39 @@
+{
+  "cases": {
+    "2mm": {
+      "ambiguity_witness_per_joint_deg": 0.05,
+      "certified_inclusive_per_joint_deg": 0.003333,
+      "nominal_margin_nm": 0.00046140366861022923,
+      "projection_lipschitz_nm_per_rad": 7.930307182954934,
+      "remaining_margin_nm": 8.323414350851557e-08,
+      "witness_max_required_noise_nm": 0.0009935090783577127
+    },
+    "3mm": {
+      "ambiguity_witness_per_joint_deg": 0.1,
+      "certified_inclusive_per_joint_deg": 0.005192,
+      "nominal_margin_nm": 0.0007188767801993364,
+      "projection_lipschitz_nm_per_rad": 7.932457979389504,
+      "remaining_margin_nm": 5.7309789962592915e-08,
+      "witness_max_required_noise_nm": 0.000883810752496661
+    }
+  },
+  "center_half_width_m": 0.1,
+  "channels": [
+    "j2_shoulder",
+    "j3_elbow"
+  ],
+  "content_sha256": "5e5a0d7fe1afbd3b988e4d18d50722232c1e3963d99022bebd3979f938b6f78f",
+  "exact_release_sha256": "1d459e07b8ed4a61f1680a5e2d376fe87a3c41175a655d4ee28a8ddd2fd6962d",
+  "mass_limits_kg": [
+    0.2,
+    0.3
+  ],
+  "per_channel_lipschitz_nm_per_rad": {
+    "j2_shoulder": 8.617552657965167,
+    "j3_elbow": 7.911803928565392
+  },
+  "per_reading_error_nm": 0.001,
+  "schema": "daedalus.bc_release_guarantee.v1",
+  "scope": "All per-joint directions independently at all three poses, with the same actual angles under both wall hypotheses. Bounds cover the entire angle box including the joint-travel subset. The nominal projection applies to all admissible fixed masses and centers. Derivative norm bounds apply globally to the modeled gravitational potential; each segment contributes only through its rotation ancestors. Positive remaining margin includes numerical padding. These sufficient radii and prior existence witnesses bracket the unknown ambiguity threshold.",
+  "uncertainty_sha256": "c385a3e8f70a0d641fe20d03332a6c3cac34173c9adc27099a207dc0582e52c0"
+}

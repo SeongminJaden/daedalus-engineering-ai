@@ -15384,3 +15384,18 @@ We bounded the minimum nominal sphere gap over each 1,100 mm scan, excluding the
 All seven source minima lay between 100.019 and 100.020 µm. No intervals remained unresolved on either mesh. The smallest export lower bound was 81.601 µm on lane 4. These floating-point bounds apply to nominal sphere translations and exclude mounting error, support geometry and transfers.
 
 Run `python -m scripts.workcell_probe_continuous workcell_glb.low.glb` for the [bounds and witness positions](workcell-web-400-probe-continuous.json).
+
+### Lane 2 contact boundaries
+
+We subdivided the nominal X scan from 25 to 1,125 mm. A separating projection between a center segment and a triangle excludes that face when the projected distance exceeds the sphere radius. If both endpoints are within radius of the same triangle, convexity gives contact throughout the segment. Other segments were split to depth 21.
+
+The source remained clear. Nine export faces survived the initial box test. After 46 bisections the WEB 400 mesh showed continuous contact over at least 14.230 mm. Two boundary intervals remained unresolved.
+
+| Boundary | Lower X (mm) | Upper X (mm) |
+| --- | ---: | ---: |
+| Entry | 568.563079 | 568.563605 |
+| Exit | 582.793855 | 582.794381 |
+
+The table rounds outward. Full-mesh distance checks at the four unrounded endpoints confirmed the sign changes. Each unresolved interval spans less than 0.525 µm. Multiple crossings inside either interval remain possible. The bounds concern nominal mesh geometry and exclude physical positioning error.
+
+Run `python -m scripts.workcell_probe_entry workcell_glb.low.glb` for the [continuous partition](workcell-web-400-probe-entry.json).

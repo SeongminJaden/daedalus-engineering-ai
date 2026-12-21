@@ -1312,3 +1312,16 @@ Each competing wall model used the same perturbed joint configurations at the st
 Both hypotheses can explain identical synthetic readings within ±1 mN·m at the indicated perturbations. An independent Jacobian calculation reproduced the competing torque vectors. Each example establishes an upper bound on the smallest error that can cause ambiguity. Smaller perturbations in other directions remain possible. A selector must abstain when both explanations fit.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_release_uncertainty` for the [joint perturbations and common readings](embodiment-behavior-clone-release-uncertainty-v1.json).
+
+### Sufficient angle bounds at release
+
+At each release triple we retained the linear projection separating the two wall models at exact angles. Static torque is a derivative of gravitational potential. For a unit-axis revolute joint, both first and second rotation derivatives have operator norm at most one. Each segment contributes a bound on mixed potential derivatives equal to gravity magnitude times its mass-weighted length when both joints precede that segment. Summing the contributions over joint errors and weighting by absolute projection coefficients gives a worst-case loss per radian of uniform joint error.
+
+| Trajectory | Projected loss bound (N·m/rad) | Sufficient per-joint bound | Known ambiguous example within |
+| --- | ---: | ---: | ---: |
+| 2 mm | 7.93031 | ±0.003333° | ±0.05° |
+| 3 mm | 7.93246 | ±0.005192° | ±0.10° |
+
+We rounded the sufficient radii down to whole microdegrees after reserving a numerical margin. They cover arbitrary error directions at all three poses, with the same true poses for both hypotheses, calibrated offsets, ±1 mN·m reading errors and the registered fixed-load bounds. They do not establish separation if each hypothesis can fit different true joint poses. The gap between each sufficient bound and its ambiguity example remains unresolved.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_release_guarantee` for the [projection bounds and residual margins](embodiment-behavior-clone-release-guarantee-v1.json).

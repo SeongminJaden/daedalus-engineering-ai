@@ -1,0 +1,50 @@
+{
+  "schema": "daedalus.probe_entry.v1",
+  "parent_sha256": "000539b79774a312c43ff44027b38c3aaf46b189d755649c141aa8d88038005f",
+  "cases": {
+    "source": {
+      "candidate_faces": 0,
+      "splits": 0,
+      "runs": [
+        {
+          "start_mm": 25,
+          "end_mm": 1125,
+          "status": "clear"
+        }
+      ]
+    },
+    "export": {
+      "candidate_faces": 9,
+      "splits": 46,
+      "runs": [
+        {
+          "start_mm": 25,
+          "end_mm": 568.5630798339844,
+          "status": "clear"
+        },
+        {
+          "start_mm": 568.5630798339844,
+          "end_mm": 568.5636043548584,
+          "status": "unresolved"
+        },
+        {
+          "start_mm": 568.5636043548584,
+          "end_mm": 582.7938556671143,
+          "status": "contact"
+        },
+        {
+          "start_mm": 582.7938556671143,
+          "end_mm": 582.7943801879883,
+          "status": "unresolved"
+        },
+        {
+          "start_mm": 582.7943801879883,
+          "end_mm": 1125,
+          "status": "clear"
+        }
+      ]
+    }
+  },
+  "depth_limit": 21,
+  "scope": "Nominal lane 2 ball sweep, floating point. Unresolved boundary intervals do not establish the number of crossings inside them."
+}
