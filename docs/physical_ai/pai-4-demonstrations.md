@@ -1691,3 +1691,18 @@ The controller assumed a 250 g point load throughout the outbound motion and fir
 The 3 mm arm at 225 g passed the command residual window at tick 53 while missing the motion criterion. The residual uses the actual simulated load for diagnostic scoring only. The failed trials have no downstream structural verdict. These two perturbations do not establish a maximum admissible mismatch. Pickup dynamics remain outside this model.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_payload` for the [six paired trials](embodiment-behavior-clone-detour-payload-v1.json).
+
+### Known payload compensation
+
+We supplied the simulated mass to the motion and hold controllers from the first outbound command. Each pair shares the same plant, entry state, carried integral, control gains and 72-command deadline. All four fixed 250 g controls had timed out. Supplying the mass restored the first hold in all four simulations.
+
+| Wall | Load | Arrival error with fixed mass (mm) | Arrival error with known mass (mm) | Release tick |
+|---|---:|---:|---:|---:|
+| 2 mm | 225 g | 14.82 | 0.65 | 61 |
+| 2 mm | 275 g | 16.21 | 0.60 | 62 |
+| 3 mm | 225 g | 14.15 | 0.59 | 70 |
+| 3 mm | 275 g | 15.10 | 0.50 | 71 |
+
+The 3 mm arm carrying 275 g had only one command to spare. Its qualifying window reached 0.9993 mm/s against the 1 mm/s limit. The largest change in commanded torque at entry across these cases was 0.1152 N·m rounded upward. The mass was available before motion. Online estimation, pickup dynamics, the return leg and structural qualification at these loads remain open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_known_payload` to reproduce the [known-load controls](embodiment-behavior-clone-detour-known-payload-v1.json).

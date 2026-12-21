@@ -977,3 +977,5 @@ For a future approved APP export, compare centered and shifted 512-ray rings aga
 For an approved APP comparison, preserve named bushing correspondences and report missing or merged instances before applying the [35-neighbor registration control](pai-2-compression.md#registration-from-neighboring-bushings). Reject incomplete layouts rather than fitting against the test site.
 
 For a future authorized export, compare [opposite upper rim masks](pai-2-compression.md#partial-visibility-of-the-upper-rim) at equal visible counts. Record any unbracketed edge as unavailable before fitting. The WEB result supplies no APP measurement.
+
+Do not use agreement between landmark subsets as a registration acceptance test. The [WEB group deletion study](pai-2-compression.md#stability-of-neighboring-landmark-estimates) motivates an independent reference measurement for any future APP export.

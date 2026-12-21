@@ -17916,3 +17916,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Load perturbations](pai-4-demonstrations.md#payload-mismatch-at-detour-entry) caused four first-hold timeouts under fixed 250 g compensation. Next compare matched mass compensation on the same 225 g and 275 g plants before attempting online estimation. Retain the same starts and deadlines.
 
 [Upper rim fitting](pai-2-compression.md#partial-visibility-of-the-upper-rim) showed different errors for opposing masks. Next check whether a fit uncertainty indicator can flag unreliable estimates without using the known shift. Reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain unresolved.
+
+### 2026-12-22 KST — Known mass and registration stability
+
+[Known mass](pai-4-demonstrations.md#known-payload-compensation) restored four first holds with one command of margin in the slowest trial. Next perturb the supplied mass by ±1 g around each actual mass to measure sensitivity before designing an estimator.
+
+[Landmark stability](pai-2-compression.md#stability-of-neighboring-landmark-estimates) missed systematic error. Next evaluate independent registration using non-bushing reference geometry. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

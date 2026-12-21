@@ -441,3 +441,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Job 400 landmark correction](pai-2-compression.md#registration-from-neighboring-bushings) reduced affected sites from four to one under a synthetic shift. This offline measurement control does not warrant a new report.
 
 [Upper rim masks](pai-2-compression.md#partial-visibility-of-the-upper-rim) on job 400 isolate orientation-dependent registration error in offline analysis. No new service submission.
+
+[Job 400 group deletion](pai-2-compression.md#stability-of-neighboring-landmark-estimates) failed to reliably flag optical registration errors. This is an offline diagnostic limitation. No new service issue.

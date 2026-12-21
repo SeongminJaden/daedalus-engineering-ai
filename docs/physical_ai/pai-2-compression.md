@@ -15785,3 +15785,19 @@ On WEB export 400 we replaced bounding box centers with algebraic circle fits to
 Neither mask produced early readings. Equal visible counts gave different errors. The lower fractions under masking apply to this mesh and sampling orientation only. We assume known identities, isolated components and ideal rays. The masks simulate missing observations without modeling other parts in front of the rim.
 
 Run `python -m scripts.workcell_bore_occlusion workcell_glb.low.glb` on the archived export for the [per-site estimates](workcell-bore-occlusion-v1.json).
+
+### Stability of neighboring landmark estimates
+
+Can agreement among neighboring bushings identify an unreliable registration? For each held-out target, we removed each of four first-index groups in turn from the remaining 35 observations and recomputed the translation. We used only observed landmark coordinates to form the differences. The synthetic camera shift and observed failures were withheld from the warning rules.
+
+The first rule flagged any estimate that moved by at least 10 µm, the smallest nonzero translation in the earlier offset study. The second treated the central estimate as exact and propagated each alternative through the 512-ray rim check, flagging any angular interval with more than 50 µm of depth error.
+
+| View | Actual affected sites | Spread detections | Spread false alarms | Geometry detections |
+|---|---:|---:|---:|---:|
+| Full | 3 | 3 | 26 | 0 |
+| +X hidden | 2 | 1 | 22 | 0 |
+| −X hidden | 1 | 1 | 30 | 0 |
+
+Group deletion alone cannot reveal a common translation bias. The geometry rule produced no alerts across 432 perturbations. The spread rule missed bushing 3-8 with +X hidden and raised 78 false alarms. Neither rule supports accepting a registration. The 108 site-view pairs share one scene and are statistically dependent.
+
+Run `python -m scripts.workcell_bore_stability workcell_glb.low.glb` on the archived WEB 400 export for [group differences and warnings](workcell-bore-stability-v1.json).

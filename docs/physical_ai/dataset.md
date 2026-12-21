@@ -1522,3 +1522,5 @@ The [destination gain pairs](embodiment-behavior-clone-detour-proportional-v1.js
 [Revised detour histories](embodiment-behavior-clone-detour-revised-structure-v1.json) index 192 Hz samples by half-open stage intervals. Keep the final state separate because the next applied torque is unknown. Preserve both walls and their archived command sources in the same split.
 
 The [payload trials](embodiment-behavior-clone-detour-payload-v1.json) distinguish the mass used for feedback from the simulated load. Keep all three masses per starting state together. A timeout censors the return trajectory and leaves downstream structural labels unavailable.
+
+The [known-load records](embodiment-behavior-clone-detour-known-payload-v1.json) are privileged controls. Pair them with fixed-compensation failures by starting state, wall and plant mass. Exclude true mass from estimator observations.

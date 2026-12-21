@@ -12,7 +12,9 @@ SOURCE=("embodiment-behavior-clone-detour-motion-v1.json",
 hold=leg.hold
 
 
-def run(wall, *, integral_gain=None, damping=hold.fb.KD, arrival=None, plant_payload_kg=.25):
+def run(wall, *, integral_gain=None, damping=hold.fb.KD, arrival=None, plant_payload_kg=.25, controller_payload_kg=.25):
+    if not np.isfinite(controller_payload_kg) or controller_payload_kg<0:
+        raise ValueError("Invalid controller payload")
     if not np.isfinite(plant_payload_kg) or plant_payload_kg<0:
         raise ValueError("Invalid plant payload")
     if not np.isfinite(damping) or damping < 0:
@@ -54,7 +56,7 @@ def run(wall, *, integral_gain=None, damping=hold.fb.KD, arrival=None, plant_pay
     for tick in range(72):
         feedback=np.clip(feedback+gain*(target-q)/fb.HZ,-caps,caps)
         request=access.loaded.payload.torque(ctrl,q,v,fb.KP*(target-q)-damping*v+feedback,
-                                             None,delta=delta,payload_kg=src["payload_kg"])
+                                             None,delta=delta,payload_kg=controller_payload_kg)
         applied=np.clip(request,-10.,10.)
         static=joint_torques(plant,q,density,tip_force_n=plant_payload_kg*gravity_vector())
         commands.append(dict(tick=tick,integral_rad_s2=feedback.tolist(),requested_nm=request.tolist(),
