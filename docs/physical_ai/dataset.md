@@ -1256,3 +1256,7 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 The research page embeds the three design records from the [selector archive](embodiment-riser-bracket-selector-v1.json) after checking its digest. Browser queries do not add new samples.
 
 [Common endpoint translations](embodiment.md#common-translation-bound) are fitted on both observations in each pair. Keep the signed residuals and parent pose hashes together. These fitted values provide no independent validation episodes.
+
+### Behavior cloning split
+
+[Training](embodiment-behavior-clone-train-v1.json) uses two synthetic path families with two translated instances each. The [checkpoint](embodiment-behavior-clone-checkpoint-v1.json) links to the training content hash. Each [evaluation row](embodiment-behavior-clone-evaluation-v1.json) joins the two controllers by task, design and joint seed. The eight paired rows cover four paths on two designs. Count families separately from translated instances. Initial approaches appear in evaluation scores while training labels cover transitions between waypoints. The earlier static-only demonstration and service assets are excluded from training.

@@ -713,3 +713,5 @@ Keep the [four registered bore rays](pai-2-compression.md#bore-ray-coverage-acro
 The [translation controls](pai-2-compression.md#translation-sensitivity-of-the-four-bore-rays) missed all 16 Z-direction interferences with X-only probes. Retain independent projected clearance measurements on each registered APP axis even when sampled depths match.
 
 The [probe layout study](pai-2-compression.md#probe-layout-under-axial-and-diagonal-motion) provides a dense reference using the source facet normals. Keep those directions fixed across decoded assets. Score any missing depth hits and measure the projected gap independently.
+
+Use the [pin-radius evaluator](pai-2-compression.md#pin-radius-visibility-in-the-archived-workcell) with fixed source directions. Preserve missing hits independently from depth failures. The expanded WEB return and the local shared control are separate references.

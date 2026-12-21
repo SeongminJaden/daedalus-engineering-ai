@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-21",
   "phases": [
     {
       "id": "PAI-0",
@@ -26,7 +26,7 @@
       "title": "Compression & fidelity",
       "title_en": "Compression & fidelity",
       "path": "pai-2-compression.md",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAI-1"
       ],
@@ -49,7 +49,7 @@
       "title": "Demonstrations & learning",
       "title_en": "Demonstrations & learning",
       "path": "pai-4-demonstrations.md",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAI-3"
       ],
@@ -60,7 +60,7 @@
       "title": "Design–control co-design",
       "title_en": "Design–control co-design",
       "path": "pai-5-codesign.md",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAI-3",
         "PAI-4"

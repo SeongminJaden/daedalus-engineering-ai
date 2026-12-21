@@ -1,6 +1,6 @@
 # PAI-5 · Design–control co-design
 
-Status: **PLANNED** · As of: 2026-12-18 · Depends on: PAI-3, PAI-4
+Status: **IN PROGRESS** · As of: 2026-12-21 · Depends on: PAI-3, PAI-4
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 

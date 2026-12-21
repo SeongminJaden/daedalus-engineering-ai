@@ -1,0 +1,1227 @@
+{
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "content_sha256": "bb515f35a4cc18bb2e4bf53c7efb99d29e9730414385d22023a71ec13754f3c6",
+  "density_kg_m3": 2700.0,
+  "dt_s": 0.5,
+  "family_splits": {
+    "development": [
+      "diagonal_sweep"
+    ],
+    "held_out": [
+      "arch"
+    ],
+    "train": [
+      "terrace",
+      "dogleg"
+    ]
+  },
+  "goal_tolerance_m": 0.001,
+  "ik_tolerance_m": 0.0001,
+  "initial_joint_rad": [
+    0.0,
+    -0.25,
+    0.5,
+    0.0,
+    -0.25,
+    0.0
+  ],
+  "output_limits_nm": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "payload_kg": 0.0,
+  "rows": [
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "learned": {
+        "goal_rms_m": 8.629898199291907e-05,
+        "samples": [
+          {
+            "action_m": [
+              -0.13618936223462905,
+              0.016930241111144134,
+              0.0199504702181682
+            ],
+            "goal_error_m": 0.00016967932977228912,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.0038345107659827284,
+              0.005958122339974956,
+              -0.004935254295880765
+            ],
+            "goal_error_m": 1.8059972181374996e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.003999799980838145,
+              0.005999868903593117,
+              -0.0049998508870178916
+            ],
+            "goal_error_m": 1.834059450987059e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004000025274816288,
+              0.006000004877065497,
+              -0.005000007803858611
+            ],
+            "goal_error_m": 1.8342361296079326e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      },
+      "pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+      "task": {
+        "family": "diagonal_sweep",
+        "split": "development",
+        "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100",
+        "xyz_m": [
+          [
+            0.45,
+            0.18,
+            0.02
+          ],
+          [
+            0.454,
+            0.186,
+            0.015
+          ],
+          [
+            0.458,
+            0.192,
+            0.01
+          ],
+          [
+            0.462,
+            0.198,
+            0.005
+          ]
+        ]
+      },
+      "teacher": {
+        "goal_rms_m": 5.189913175904879e-06,
+        "samples": [
+          {
+            "action_m": [
+              -0.136352553130973,
+              0.016906621233299085,
+              0.02
+            ],
+            "goal_error_m": 1.0379717460210755e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004005686404674413,
+              0.005992290759416458,
+              -0.00499600363339299
+            ],
+            "goal_error_m": 2.614336002916399e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004000024535515845,
+              0.006000004500432865,
+              -0.005000007824949845
+            ],
+            "goal_error_m": 2.7388799844931717e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004000025616467007,
+              0.006000005200943737,
+              -0.0050000081788238475
+            ],
+            "goal_error_m": 2.8756186981112737e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "learned": {
+        "goal_rms_m": 7.459370783604948e-05,
+        "samples": [
+          {
+            "action_m": [
+              -0.11683669578677686,
+              0.021863570133327744,
+              0.0199524918691897
+            ],
+            "goal_error_m": 0.00014579330830981422,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.0038552602134676105,
+              0.005979416425791801,
+              -0.004940732719514039
+            ],
+            "goal_error_m": 1.8114157682073866e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.003999838957923993,
+              0.0059999115368139,
+              -0.004999867793569517
+            ],
+            "goal_error_m": 1.8343887103116304e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004000031689353049,
+              0.0060000052072982,
+              -0.005000008549308877
+            ],
+            "goal_error_m": 1.8345989872889997e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      },
+      "pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc",
+      "task": {
+        "family": "diagonal_sweep",
+        "split": "development",
+        "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100",
+        "xyz_m": [
+          [
+            0.45,
+            0.18,
+            0.02
+          ],
+          [
+            0.454,
+            0.186,
+            0.015
+          ],
+          [
+            0.458,
+            0.192,
+            0.01
+          ],
+          [
+            0.462,
+            0.198,
+            0.005
+          ]
+        ]
+      },
+      "teacher": {
+        "goal_rms_m": 4.1670180413221185e-08,
+        "samples": [
+          {
+            "action_m": [
+              -0.11697430469676012,
+              0.02185470041838955,
+              0.02
+            ],
+            "goal_error_m": 5.936928020984361e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004000057447527072,
+              0.005999999459786798,
+              -0.005000014973350862
+            ],
+            "goal_error_m": 3.172540809226705e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004000030222786777,
+              0.006000004711092827,
+              -0.005000008419636732
+            ],
+            "goal_error_m": 3.363131546640729e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.00400003197650084,
+              0.006000005449085355,
+              -0.005000008881229821
+            ],
+            "goal_error_m": 3.582369901929156e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "learned": {
+        "goal_rms_m": 7.635833387467644e-05,
+        "samples": [
+          {
+            "action_m": [
+              -0.11122580980931908,
+              0.03689228097903415,
+              0.0399121518201682
+            ],
+            "goal_error_m": 0.00014940587849879527,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.0038714085898629174,
+              0.006000492153641604,
+              -0.004902057337996691
+            ],
+            "goal_error_m": 1.8092867859811097e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.003999863369367742,
+              0.005999944967245275,
+              -0.0049997866225419815
+            ],
+            "goal_error_m": 1.8341641198933544e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004000031544779965,
+              0.006000004559220534,
+              -0.005000005833194168
+            ],
+            "goal_error_m": 1.8343838453455303e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      },
+      "pair_id": "c5a3ce0dad431b0a1437f4fab0670458d1643520a314e4dcc02cd31e07d93248",
+      "task": {
+        "family": "diagonal_sweep",
+        "split": "development",
+        "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+        "xyz_m": [
+          [
+            0.475,
+            0.2,
+            0.04
+          ],
+          [
+            0.479,
+            0.206,
+            0.035
+          ],
+          [
+            0.483,
+            0.212,
+            0.03
+          ],
+          [
+            0.487,
+            0.218,
+            0.025
+          ]
+        ]
+      },
+      "teacher": {
+        "goal_rms_m": 3.047529111263978e-06,
+        "samples": [
+          {
+            "action_m": [
+              -0.11135255313097303,
+              0.0369066212332991,
+              0.04
+            ],
+            "goal_error_m": 6.094790931341022e-06,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004005466961330084,
+              0.005997857749851815,
+              -0.005001633883292909
+            ],
+            "goal_error_m": 3.068963798064358e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.00400002982345532,
+              0.006000004113059038,
+              -0.005000005958031371
+            ],
+            "goal_error_m": 3.2764453379614435e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004000031795157621,
+              0.006000004748646537,
+              -0.005000006326745878
+            ],
+            "goal_error_m": 3.5254446020843776e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "learned": {
+        "goal_rms_m": 6.896874572868413e-05,
+        "samples": [
+          {
+            "action_m": [
+              -0.09187314336146689,
+              0.04182561000121776,
+              0.039914173471189696
+            ],
+            "goal_error_m": 0.0001342561044844571,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.00393635123262008,
+              0.006022835299900111,
+              -0.004871533577787675
+            ],
+            "goal_error_m": 1.813017668749846e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.0039999600666650505,
+              0.005999999573664514,
+              -0.004999728953083319
+            ],
+            "goal_error_m": 1.8347036922061317e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004000044246938294,
+              0.0060000048523669155,
+              -0.005000005931807384
+            ],
+            "goal_error_m": 1.8350283040615253e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      },
+      "pair_id": "ee0efd1db0b8462d5e12de48cd386fdb198b6a4b2aaf200d65030ec4b4c3be67",
+      "task": {
+        "family": "diagonal_sweep",
+        "split": "development",
+        "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+        "xyz_m": [
+          [
+            0.475,
+            0.2,
+            0.04
+          ],
+          [
+            0.479,
+            0.206,
+            0.035
+          ],
+          [
+            0.483,
+            0.212,
+            0.03
+          ],
+          [
+            0.487,
+            0.218,
+            0.025
+          ]
+        ]
+      },
+      "teacher": {
+        "goal_rms_m": 2.8706031184926717e-05,
+        "samples": [
+          {
+            "action_m": [
+              -0.09197430469676016,
+              0.04185470041838957,
+              0.04
+            ],
+            "goal_error_m": 5.741200768118986e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004047002601512528,
+              0.006005667697753819,
+              -0.0049675227575183625
+            ],
+            "goal_error_m": 4.1780315989599404e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004000041085898576,
+              0.0060000044379544815,
+              -0.005000006152097433
+            ],
+            "goal_error_m": 4.513159794593223e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004000044382480361,
+              0.006000004933047504,
+              -0.005000006536177232
+            ],
+            "goal_error_m": 4.9971181697688247e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "learned": {
+        "goal_rms_m": 8.623912497099102e-05,
+        "samples": [
+          {
+            "action_m": [
+              -0.13618936223462905,
+              0.016930241111144134,
+              0.0199504702181682
+            ],
+            "goal_error_m": 0.00016967932977228912,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.00483421338670873,
+              0.005959836907804956,
+              0.009034757603047236
+            ],
+            "goal_error_m": 2.212875061168695e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005001821952259187,
+              9.223956000036805e-06,
+              0.007003541752901442
+            ],
+            "goal_error_m": 1.5837372989345635e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005002001992056386,
+              -0.0059906404984035565,
+              0.005003432050128253
+            ],
+            "goal_error_m": 1.473661305177317e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      },
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "task": {
+        "family": "arch",
+        "split": "held_out",
+        "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+        "xyz_m": [
+          [
+            0.45,
+            0.18,
+            0.02
+          ],
+          [
+            0.455,
+            0.186,
+            0.029
+          ],
+          [
+            0.46,
+            0.186,
+            0.036
+          ],
+          [
+            0.465,
+            0.18,
+            0.041
+          ]
+        ]
+      },
+      "teacher": {
+        "goal_rms_m": 5.1900918871815585e-06,
+        "samples": [
+          {
+            "action_m": [
+              -0.136352553130973,
+              0.016906621233299085,
+              0.02
+            ],
+            "goal_error_m": 1.0379717460210755e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005005686404674414,
+              0.005992290759416458,
+              0.009003996366607012
+            ],
+            "goal_error_m": 8.607478081434782e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005000073859867504,
+              6.636958121974956e-09,
+              0.007000043698268291
+            ],
+            "goal_error_m": 3.0643760307736654e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005000024998963737,
+              -0.006000002305335289,
+              0.005000017572059853
+            ],
+            "goal_error_m": 3.650654474575198e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "learned": {
+        "goal_rms_m": 7.452340536954908e-05,
+        "samples": [
+          {
+            "action_m": [
+              -0.11683669578677686,
+              0.021863570133327744,
+              0.0199524918691897
+            ],
+            "goal_error_m": 0.00014579330830981422,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004854962834193611,
+              0.005981130993621801,
+              0.009029279179413962
+            ],
+            "goal_error_m": 2.2156091653681924e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005001873929598866,
+              9.2661788308768e-06,
+              0.0070035303034293
+            ],
+            "goal_error_m": 1.5843218008407294e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005002010737461165,
+              -0.005990642076023816,
+              0.005003435000094637
+            ],
+            "goal_error_m": 1.4743238767235671e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      },
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "task": {
+        "family": "arch",
+        "split": "held_out",
+        "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+        "xyz_m": [
+          [
+            0.45,
+            0.18,
+            0.02
+          ],
+          [
+            0.455,
+            0.186,
+            0.029
+          ],
+          [
+            0.46,
+            0.186,
+            0.036
+          ],
+          [
+            0.465,
+            0.18,
+            0.041
+          ]
+        ]
+      },
+      "teacher": {
+        "goal_rms_m": 6.762749142539336e-08,
+        "samples": [
+          {
+            "action_m": [
+              -0.11697430469676012,
+              0.02185470041838955,
+              0.02
+            ],
+            "goal_error_m": 5.936928020984361e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005000057447527073,
+              0.005999999459786798,
+              0.00899998502664914
+            ],
+            "goal_error_m": 1.0461512237897263e-07,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.0050000925012348985,
+              6.2339516326836986e-09,
+              0.0070000484663101555
+            ],
+            "goal_error_m": 3.9642915853992186e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005000033662644066,
+              -0.006000003971233209,
+              0.005000020557637978
+            ],
+            "goal_error_m": 4.746908831605632e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "learned": {
+        "goal_rms_m": 7.629813668187618e-05,
+        "samples": [
+          {
+            "action_m": [
+              -0.11122580980931908,
+              0.03689228097903415,
+              0.0399121518201682
+            ],
+            "goal_error_m": 0.00014940587849879527,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004871111210588918,
+              0.006002206721471604,
+              0.009067954560931306
+            ],
+            "goal_error_m": 2.2251216178376396e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005001905212551581,
+              9.304005261929187e-06,
+              0.007003611801474156
+            ],
+            "goal_error_m": 1.5844857034995787e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.0050020134725095415,
+              -0.005990641628772639,
+              0.0050034356726751245
+            ],
+            "goal_error_m": 1.4742116490923741e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      },
+      "pair_id": "73e40e0180931ac060803736faf1eb43bf4754fd903c19cad4f3b0c7f7b1fdd5",
+      "task": {
+        "family": "arch",
+        "split": "held_out",
+        "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+        "xyz_m": [
+          [
+            0.475,
+            0.2,
+            0.04
+          ],
+          [
+            0.48,
+            0.206,
+            0.049
+          ],
+          [
+            0.485,
+            0.206,
+            0.056
+          ],
+          [
+            0.49,
+            0.2,
+            0.061
+          ]
+        ]
+      },
+      "teacher": {
+        "goal_rms_m": 3.04806510455493e-06,
+        "samples": [
+          {
+            "action_m": [
+              -0.11135255313097303,
+              0.0369066212332991,
+              0.04
+            ],
+            "goal_error_m": 6.094790931341022e-06,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005005466961330085,
+              0.005997857749851815,
+              0.00899836611670709
+            ],
+            "goal_error_m": 1.1071742393874815e-07,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005000098022866828,
+              1.01141982011832e-08,
+              0.007000050473443889
+            ],
+            "goal_error_m": 4.216273849210678e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005000036349670889,
+              -0.006000003582427554,
+              0.005000021060962853
+            ],
+            "goal_error_m": 4.786423700709618e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      }
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "learned": {
+        "goal_rms_m": 6.891039710543872e-05,
+        "samples": [
+          {
+            "action_m": [
+              -0.09187314336146689,
+              0.04182561000121776,
+              0.039914173471189696
+            ],
+            "goal_error_m": 0.0001342561044844571,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.004936053853346081,
+              0.0060245498677301106,
+              0.009098478321140323
+            ],
+            "goal_error_m": 2.2376293599059006e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005002034317555445,
+              9.357141432133099e-06,
+              0.007003680421068391
+            ],
+            "goal_error_m": 1.585807928128669e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005002035214706534,
+              -0.005990644347047391,
+              0.005003441524952773
+            ],
+            "goal_error_m": 1.4754407200992536e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      },
+      "pair_id": "7ead792fe6c35280c66394661334c4982145c56e3d25e0a74f1f36ec631dcc24",
+      "task": {
+        "family": "arch",
+        "split": "held_out",
+        "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+        "xyz_m": [
+          [
+            0.475,
+            0.2,
+            0.04
+          ],
+          [
+            0.48,
+            0.206,
+            0.049
+          ],
+          [
+            0.485,
+            0.206,
+            0.056
+          ],
+          [
+            0.49,
+            0.2,
+            0.061
+          ]
+        ]
+      },
+      "teacher": {
+        "goal_rms_m": 2.8706147730982855e-05,
+        "samples": [
+          {
+            "action_m": [
+              -0.09197430469676016,
+              0.04185470041838957,
+              0.04
+            ],
+            "goal_error_m": 5.741200768118986e-05,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005047002601512529,
+              0.006005667697753819,
+              0.009032477242481636
+            ],
+            "goal_error_m": 1.5456505166385718e-07,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 0.5,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.00500014167635765,
+              8.774971499425632e-09,
+              0.007000061165061557
+            ],
+            "goal_error_m": 6.412511711619868e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.0,
+            "within_limits": true
+          },
+          {
+            "action_m": [
+              0.005000057909252509,
+              -0.0060000064181486845,
+              0.005000026783511469
+            ],
+            "goal_error_m": 7.100592372739283e-08,
+            "ik_status": "reached",
+            "passes": true,
+            "static_torque_pass": true,
+            "time_s": 1.5,
+            "within_limits": true
+          }
+        ],
+        "success": true
+      }
+    }
+  ],
+  "schema": "daedalus.bc_evaluation.v1",
+  "scope": "Each policy starts from the same joint seed and follows its own warm-started IK states through four goal sites. All sites must pass static torque, joint travel, IK and goal bounds. Times index discrete kinematic targets. Contact, dynamics and hardware performance are unassessed. Training imitates a linear synthetic teacher.",
+  "teacher_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+  "train_sha256": "15b3c1224266850ba6ff0c93a5b7099259cb773426b272ce95bf480baff0e9d2"
+}

@@ -1,6 +1,6 @@
 # Physical AI research and development roadmap
 
-**Research plan updated 18 December 2026.** The paired kinematic baseline is in progress. The historical P0–P9 numerical tracks have separate completion criteria.
+**Research plan updated 21 December 2026.** The [behavior cloning baseline](pai-4-demonstrations.md#cartesian-behavior-cloning) compares a frozen linear policy with its synthetic teacher on two arm designs. The historical P0–P9 numerical tracks have separate completion criteria.
 
 ## Research objective
 

@@ -1,0 +1,51 @@
+{
+  "action": {
+    "axes": [
+      "x",
+      "y",
+      "z"
+    ],
+    "field": "tool_delta_xyz",
+    "frame": "arm_base",
+    "unit": "m",
+    "version": "cartesian_action.v1"
+  },
+  "content_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "fit": "fixed ridge regression without intercept; coefficients rounded to 12 decimals",
+  "mapping": "(goal_xyz - tool_xyz) @ weights",
+  "observation": {
+    "axes": [
+      "x",
+      "y",
+      "z"
+    ],
+    "fields": [
+      "tool_xyz",
+      "goal_xyz"
+    ],
+    "frame": "arm_base",
+    "unit": "m",
+    "version": "cartesian_observation.v1"
+  },
+  "ridge_m2": 1e-06,
+  "schema": "daedalus.bc_checkpoint.v1",
+  "train_sha256": "15b3c1224266850ba6ff0c93a5b7099259cb773426b272ce95bf480baff0e9d2",
+  "training_samples": 12,
+  "weights": [
+    [
+      0.998769445014,
+      -0.00035084041,
+      6.6655408e-05
+    ],
+    [
+      -0.00035084041,
+      0.998393014747,
+      0.00014752916
+    ],
+    [
+      6.6655408e-05,
+      0.00014752916,
+      0.99785323168
+    ]
+  ]
+}

@@ -1,6 +1,6 @@
 # PAI-4 · Demonstrations & learning
 
-Status: **PLANNED** · As of: 2026-12-18 · Depends on: PAI-3
+Status: **IN PROGRESS** · As of: 2026-12-21 · Depends on: PAI-3
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
@@ -47,9 +47,31 @@ Extend asset collections into trainable episodes with observations, actions and 
 
 SimScale, HandsOn and PhyVisGen results apply to their papers' evaluated
 conditions. Do not present their numbers as reproduced Daedalus results.
-Synthetic-only policy training and sim-to-real transfer remain future
-hypotheses requiring separate hardware evidence.
+The current model uses synthetic training data. Physical transfer requires separate hardware evidence.
 
-## Verification log
+## Cartesian behavior cloning
 
-No implementation or execution results exist for this phase yet. On completion, record the commit, environment, commands, input hashes, results/failures and artifact locations. Check items only when supported by execution evidence.
+The [training set](embodiment-behavior-clone-train-v1.json) contains four original synthetic trajectories from two path families, terrace and dogleg. Each family uses two starting sites. Three steps per path give 12 labels but only six distinct commanded displacements by construction. The [synthetic teacher](embodiment-policy-v1.json) maps tool-to-goal error in metres to a Cartesian displacement. Ridge regression fits a 3 × 3 matrix without an intercept. The penalty is 10⁻⁶ m². The [frozen checkpoint](embodiment-behavior-clone-checkpoint-v1.json) includes the training digest and coefficients rounded to 12 decimal places.
+
+The [paired evaluation](embodiment-behavior-clone-evaluation-v1.json) uses a diagonal sweep for development and an arch for held-out evaluation. Paths are disjoint by family, with shared starting coordinates. Each controller starts at the same joint seed and advances from its own inverse kinematics solution. The 0.5 s interval labels consecutive targets. Each episode requires all four targets to meet a 1 mm position limit, a 0.1 mm inverse kinematics tolerance, joint limits and 10 N·m static torque limits at zero payload.
+
+| Held-out arch | Teacher RMS error | Clone RMS error |
+| --- | ---: | ---: |
+| Reference arm, site 1 | 5.190 µm | 86.239 µm |
+| Shortened arm, site 1 | 0.068 µm | 74.523 µm |
+| Reference arm, site 2 | 3.048 µm | 76.298 µm |
+| Shortened arm, site 2 | 28.706 µm | 68.910 µm |
+
+Both controllers passed all four task/design pairs in each evaluation split. The teacher tracked more accurately in every held-out pair. The initial approach accounted for 94.9% to 96.8% of the clone’s squared error. The common joint seed puts each design at a different starting tool position. A comparison at matched Cartesian starts is needed before attributing the difference to forearm length.
+
+### Reproduction
+
+Run the following commands from the repository root. Each prints JSON and leaves the versioned archives unchanged. The [implementation](../../projects/manipulator/embodiment_behavior_clone.py) checks the synthetic controller, training set and checkpoint before evaluation.
+
+```sh
+python -m projects.manipulator.embodiment_behavior_clone demonstrations
+python -m projects.manipulator.embodiment_behavior_clone fit
+python -m projects.manipulator.embodiment_behavior_clone evaluate
+```
+
+This experiment measures kinematic transfer of a linear imitation policy within a small synthetic task set. Contact, dynamic tracking, pretrained-policy transfer and physical validation remain open.

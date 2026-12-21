@@ -1,6 +1,6 @@
 # PAI-2 · Compression & fidelity
 
-Status: **PLANNED** · As of: 2026-12-18 · Depends on: PAI-1
+Status: **IN PROGRESS** · As of: 2026-12-21 · Depends on: PAI-1
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
@@ -14114,3 +14114,17 @@ The [layout comparison](workcell-bore-probe-layout-v1.json) preserves the two si
 No layout raised a false alarm on the 16 clear translations or the two zero controls. The octagon missed all eight diagonal 20 µm interferences. The dense layout uses the known normals of the 128-sided source bore and ideal vertical rays at 9.98 mm radius. Its observed agreement with the projected surface test is limited to this synthetic mesh and displacement set.
 
 Run `python -m scripts.workcell_bore_probe_layout`. The original X rays and gap values are checked against the previous archive before aggregation.
+
+### Pin-radius visibility in the archived workcell
+
+The [pin-radius replay](workcell-pin-visibility-400.json) freezes viewing directions from the shared source and locates all 36 axes from the original expanded mesh. All reference rays first hit their bin floors. The shared control matched every owner and depth within 0.5 mm. Each returned bore had a nonpositive projected gap. None passed the solid screen.
+
+| Directions per site | Depth mismatches | Missing hits | Sites flagged |
+| --- | ---: | ---: | ---: |
+| Four cardinal | 114 / 144 | 0 | 36 / 36 |
+| Eight uniform | 227 / 288 | 0 | 36 / 36 |
+| 128 facet normals | 3,582 / 4,608 | 0 | 36 / 36 |
+
+All layouts flagged every site on this export. The [diagonal controls](#probe-layout-under-axial-and-diagonal-motion) show why this result alone cannot establish sensitivity near contact. Missing hits are recorded separately. A site with missing rays and no measured mismatch remains unresolved.
+
+Run `python -m scripts.workcell_pin_visibility result.glb`. The comparison derives probe positions and directions solely from the two source meshes.

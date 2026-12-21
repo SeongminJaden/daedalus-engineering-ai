@@ -3372,3 +3372,7 @@ The [offline endpoint calculation](embodiment-riser-bracket-translation-v1.json)
 Only the first pair meets both geometric limits after adding (+4.988, +67.146, +0.168) µm in base coordinates. Both points were used to fit the offset. The controller has yet to execute a changed command, and the interactive selector continues to score the original trajectories.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_translation`.
+
+### Frozen linear imitation policy
+
+The [behavior cloning experiment](pai-4-demonstrations.md#cartesian-behavior-cloning) compares a fitted Cartesian controller and its synthetic teacher across the reference design and a 20 mm shorter forearm. Both passed all four held-out kinematic episodes. The teacher had lower goal RMS error in every pair. Shared initial joint angles leave design-dependent approach distances.

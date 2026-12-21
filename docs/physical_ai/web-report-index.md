@@ -177,3 +177,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Local translation sensitivity](pai-2-compression.md#translation-sensitivity-of-the-four-bore-rays) documents a limitation of the four-ray evaluator. No product report was filed for this local result.
 
 [Probe layout controls](pai-2-compression.md#probe-layout-under-axial-and-diagonal-motion) show eight missed diagonal interferences with eight evenly spaced pin-radius rays. This is an offline evaluator study.
+
+[Pin-radius replay](pai-2-compression.md#pin-radius-visibility-in-the-archived-workcell) flagged all 36 sites in the existing job 400 return with each layout. This is a local measurement of the archived file.
