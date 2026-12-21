@@ -28,11 +28,12 @@ def midpoint_step(arm, q, v, applied, dt):
     return q + dt*v_mid, v + dt*a_mid
 
 
-def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM, integrator="semi_implicit_euler"):
+def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM, integrator="semi_implicit_euler", controller_arm=None):
     if integrator not in ("semi_implicit_euler", "explicit_midpoint"):
         raise ValueError("Unknown plant integrator")
     if substeps not in (1,2,4,8) or not math.isfinite(limit_nm) or limit_nm <= 0:
         raise ValueError("Invalid integration settings")
+    model = arm if controller_arm is None else controller_arm
     dt = 1/(HZ*substeps)
     q, v = knots[0].copy(), np.zeros(arm.dof)
     clipped=0
@@ -47,7 +48,7 @@ def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM, integrat
         samples.append(dict(time_s=tick/HZ, tracking_error_m=miss))
         if tick==72:
             break
-        request = dynamics.inverse_dynamics(arm,q,v,accel+KP*(target-q)+KD*(speed-v),2700.)
+        request = dynamics.inverse_dynamics(model,q,v,accel+KP*(target-q)+KD*(speed-v),2700.)
         if not np.isfinite(request).all():
             termination="nonfinite_request"
             break

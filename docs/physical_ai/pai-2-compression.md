@@ -14304,3 +14304,16 @@ We held the eleven assigned magnitudes fixed and allowed each lateral correction
 At 1°, the only failing site was `bushing-3-7`, with a 344.61 µm correction. It also had the lowest slack at 5°. These counts describe worst-case geometric possibilities under synthetic direction errors. They provide no estimate of how frequently a robot would encounter them.
 
 Run `python -m scripts.workcell_command_heading` for the [108 cases and contact brackets](workcell-command-heading-400.json). All inputs derive from the existing job 400 archive.
+
+### Site-specific recovery under heading errors
+
+We revisited the 17 site and angle combinations that admitted contact under shared commands. Each site could choose its own 0.01 µm magnitude up to the centre distance. For a given facet, the worst direction over the angular arc is independent of the nonnegative command magnitude. Its slack is therefore affine in that magnitude. The minimum across facets is concave, allowing a discrete search for the best worst-case slack.
+
+| Heading uncertainty | Failures with shared magnitudes | Recovered individually | Remaining |
+| --- | ---: | ---: | ---: |
+| ±1° | 1 | 1 | 0 |
+| ±5° | 16 | 12 | 4 |
+
+The four remaining sites were `bushing-1-2`, `bushing-1-4`, `bushing-3-0` and `bushing-3-7`. Unit facet normals limit slack improvement between adjacent commands to at most one step. Adding 0.01 µm to each discrete optimum still left negative slack at these four sites. Even continuous inward travel cannot guarantee clearance there under the same direction uncertainty and 1 µm disk.
+
+The limiting-direction triangle sweep confirmed all 17 classifications. Run `python -m scripts.workcell_heading_recovery` for [the selected commands and witnesses](workcell-heading-recovery-400.json). The heading perturbations are simulated on archived offsets.

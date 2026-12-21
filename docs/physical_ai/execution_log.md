@@ -17298,3 +17298,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Updated inertia](pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall) retained the endpoint criterion in four simulations. Next test transfer to the 3 mm plant with a controller that retains the 4 mm model. Preserve the initial origin, references, 48 Hz update rate and 192/384 Hz checks. Compare endpoint error, saturation and tracking against matched inertia and preserve all failures.
 
 [Correction heading](pai-2-compression.md#sensitivity-to-correction-heading) admitted contact at one site at ±1° and 16 sites at ±5°. Next determine whether those failures persist with individually chosen radial magnitudes. Separate unavoidable geometric failures from limitations of the shared commands. No new service execution. All 17 WEB reports remain New without replies, changelog 2.0.16. Await pricing and APP eligibility. No upload, provisioning or spending.
+
+### Controller mismatch and site-specific recovery — 2026-12-21 KST
+
+[Unchanged inverse dynamics](pai-4-demonstrations.md#transfer-with-an-unchanged-controller-model) failed tracking and endpoint checks in all four runs despite available torque. Next isolate gravity compensation by substituting the 3 mm gravity term alone into the 4 mm controller. Retain its inertial and velocity terms, same references, 48 Hz control, 192/384 Hz midpoint integration and matched and unchanged baselines. Test the decomposition directly.
+
+[Individual recovery](pai-2-compression.md#site-specific-recovery-under-heading-errors) left four sites infeasible at ±5°. Next establish a heading tolerance bracket for each of those sites under independently chosen commands, checking both ends by triangle sweep. All 17 WEB reports remain New without replies, changelog 2.0.16. No upload, spending or provisioning. Await verified WEB pricing and APP eligibility.

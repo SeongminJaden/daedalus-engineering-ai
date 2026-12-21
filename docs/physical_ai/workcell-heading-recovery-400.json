@@ -1,0 +1,293 @@
+{
+  "schema": "daedalus.workcell_heading_recovery.v1",
+  "parent_sha256": "7f031fed906807d8fe331c1cc0ac15c678c711a9710608e323e3b1206e03b503",
+  "step_um": 0.01,
+  "error_um": 1.0,
+  "rows": [
+    {
+      "name": "bushing-0-2",
+      "bound_deg": 5,
+      "shared_um": 117.38,
+      "shared_slack_um": -2.623515079872808,
+      "best_um": 132.07,
+      "slack_um": 4.423646318907442,
+      "continuous_upper_um": 4.433646318907442,
+      "worst_deg": 5.0,
+      "normal_xz": [
+        0.21907504237107103,
+        -0.9757080125786164
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-1-1",
+      "bound_deg": 5,
+      "shared_um": 90.93,
+      "shared_slack_um": -1.0662357455463303,
+      "best_um": 105.18,
+      "slack_um": 6.777121363836021,
+      "continuous_upper_um": 6.787121363836021,
+      "worst_deg": 5.0,
+      "normal_xz": [
+        -0.9996987904126633,
+        0.0245423806395723
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-1-2",
+      "bound_deg": 5,
+      "shared_um": 202.24,
+      "shared_slack_um": -7.7210142164020645,
+      "best_um": 216.76,
+      "slack_um": -2.9512429329677325,
+      "continuous_upper_um": -2.9412429329677328,
+      "worst_deg": 5.0,
+      "normal_xz": [
+        0.997290878517515,
+        0.07355884464674155
+      ],
+      "first_contact_mm": [
+        0.997030749691703,
+        0.9970363525293355
+      ],
+      "status": "infeasible"
+    },
+    {
+      "name": "bushing-1-3",
+      "bound_deg": 5,
+      "shared_um": 90.93,
+      "shared_slack_um": -1.3801157462475744,
+      "best_um": 105.84,
+      "slack_um": 6.749360349613977,
+      "continuous_upper_um": 6.759360349613977,
+      "worst_deg": 5.0,
+      "normal_xz": [
+        -0.8176030981411164,
+        0.5757822278518572
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-1-4",
+      "bound_deg": 5,
+      "shared_um": 202.24,
+      "shared_slack_um": -1.6548089755408095,
+      "best_um": 201.28,
+      "slack_um": -1.638146321922632,
+      "continuous_upper_um": -1.628146321922632,
+      "worst_deg": 5.0,
+      "normal_xz": [
+        -0.9996987904126633,
+        -0.0245423806395723
+      ],
+      "first_contact_mm": [
+        0.9983474165352395,
+        0.9983530193728711
+      ],
+      "status": "infeasible"
+    },
+    {
+      "name": "bushing-1-7",
+      "bound_deg": 5,
+      "shared_um": 154.38,
+      "shared_slack_um": -0.0027197334084280156,
+      "best_um": 161.71,
+      "slack_um": 1.8360660008505465,
+      "continuous_upper_um": 1.8460660008505465,
+      "worst_deg": 5.0,
+      "normal_xz": [
+        0.4495725367877577,
+        -0.8932438268279385
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-1-8",
+      "bound_deg": 5,
+      "shared_um": 133.6,
+      "shared_slack_um": -3.495893642801738,
+      "best_um": 148.1,
+      "slack_um": 3.03046512968287,
+      "continuous_upper_um": 3.04046512968287,
+      "worst_deg": -5.0,
+      "normal_xz": [
+        -0.9852796889154868,
+        -0.17095009391808402
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-2-1",
+      "bound_deg": 5,
+      "shared_um": 154.38,
+      "shared_slack_um": -4.293128293903825,
+      "best_um": 168.46,
+      "slack_um": 1.2530414697556496,
+      "continuous_upper_um": 1.2630414697556496,
+      "worst_deg": -5.0,
+      "normal_xz": [
+        -0.6531260864061494,
+        -0.7572491764642514
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-2-6",
+      "bound_deg": 5,
+      "shared_um": 117.38,
+      "shared_slack_um": -0.8885968862052924,
+      "best_um": 129.99,
+      "slack_um": 4.632276129892702,
+      "continuous_upper_um": 4.642276129892702,
+      "worst_deg": 5.0,
+      "normal_xz": [
+        -0.6895315933268202,
+        -0.7242556052970364
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-2-7",
+      "bound_deg": 5,
+      "shared_um": 71.23,
+      "shared_slack_um": -0.59913836426499,
+      "best_um": 85.78,
+      "slack_um": 8.460950811291339,
+      "continuous_upper_um": 8.470950811291338,
+      "worst_deg": -5.0,
+      "normal_xz": [
+        -0.7883096774450159,
+        -0.6152786786867681
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-2-8",
+      "bound_deg": 5,
+      "shared_um": 154.38,
+      "shared_slack_um": -4.674996214027943,
+      "best_um": 168.81,
+      "slack_um": 1.2049363773478627,
+      "continuous_upper_um": 1.2149363773478628,
+      "worst_deg": 5.0,
+      "normal_xz": [
+        -0.21907524516715723,
+        -0.9757079670449299
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-3-0",
+      "bound_deg": 5,
+      "shared_um": 202.24,
+      "shared_slack_um": -7.523468617074573,
+      "best_um": 215.96,
+      "slack_um": -2.9320719511920608,
+      "continuous_upper_um": -2.922071951192061,
+      "worst_deg": -5.0,
+      "normal_xz": [
+        0.5757599315804802,
+        -0.8176187994331103
+      ],
+      "first_contact_mm": [
+        0.9970531610422322,
+        0.9970587638798634
+      ],
+      "status": "infeasible"
+    },
+    {
+      "name": "bushing-3-1",
+      "bound_deg": 5,
+      "shared_um": 133.6,
+      "shared_slack_um": -3.1255708879340744,
+      "best_um": 147.46,
+      "slack_um": 3.058696536327097,
+      "continuous_upper_um": 3.0686965363270966,
+      "worst_deg": -5.0,
+      "normal_xz": [
+        0.6531265556540071,
+        -0.7572487717385438
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-3-3",
+      "bound_deg": 5,
+      "shared_um": 164.6,
+      "shared_slack_um": -5.302822641115025,
+      "best_um": 179.21,
+      "slack_um": 0.3247280842471263,
+      "continuous_upper_um": 0.3347280842471263,
+      "worst_deg": 5.0,
+      "normal_xz": [
+        0.9329788188739359,
+        -0.3599312761244787
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-3-4",
+      "bound_deg": 5,
+      "shared_um": 133.6,
+      "shared_slack_um": -0.5637430811877859,
+      "best_um": 144.32,
+      "slack_um": 3.3521077871258953,
+      "continuous_upper_um": 3.362107787125895,
+      "worst_deg": -5.0,
+      "normal_xz": [
+        -0.07359113273803453,
+        -0.9972884964654575
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-3-7",
+      "bound_deg": 1,
+      "shared_um": 344.61,
+      "shared_slack_um": -0.3115177900538688,
+      "best_um": 359.7,
+      "slack_um": 9.69588587466185,
+      "continuous_upper_um": 9.705885874661849,
+      "worst_deg": -1.0,
+      "normal_xz": [
+        0.21907504237107103,
+        -0.9757080125786164
+      ],
+      "first_contact_mm": null,
+      "status": "recovered"
+    },
+    {
+      "name": "bushing-3-7",
+      "bound_deg": 5,
+      "shared_um": 344.61,
+      "shared_slack_um": -18.25412455082871,
+      "best_um": 358.66,
+      "slack_um": -15.375465230925753,
+      "continuous_upper_um": -15.365465230925754,
+      "worst_deg": -5.0,
+      "normal_xz": [
+        0.21907504237107103,
+        -0.9757080125786164
+      ],
+      "first_contact_mm": [
+        0.9846036558237752,
+        0.9846092586614072
+      ],
+      "status": "infeasible"
+    }
+  ],
+  "scope": "Archived job 400 failures only. Site-specific inward magnitude limited by centre distance."
+}

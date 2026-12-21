@@ -267,3 +267,18 @@ We reduced the wall of the 145.46 mm forearm from 4 to 3 mm at the initial devel
 The rigid endpoint changes were +1.453 and +1.380 µm. Both are smaller than the 2 µm refinement tolerance. Doubling the plant rate from 192 to 384 Hz changed either contrast by less than 0.004 µm. All four replays passed the 1 mm tracking and endpoint checks with at least 7.477 N·m of torque margin.
 
 The last two rows apply the same quasi-static gravity calculation to different final joint states. Feedback used rigid dynamics throughout. No external payload or contact was applied. Run `python -m projects.manipulator.embodiment_behavior_clone_wall_feedback` to reproduce the [section replay](embodiment-behavior-clone-wall-feedback-v1.json).
+
+### Transfer with an unchanged controller model
+
+Does a controller calibrated for the original forearm still track the motion after an 83.26 g reduction in link mass? We kept the 3 mm simulated plant, starting pose, reference knots, feedback gains and 48 Hz control clock fixed. Only the controller’s inverse dynamics changed. It used the original 4 mm forearm model for gravity and inertial terms.
+
+| Reference at 384 Hz | Matched endpoint error (mm) | Unchanged model endpoint error (mm) | Unchanged model tracking RMS (mm) |
+| --- | ---: | ---: | ---: |
+| Teacher | 0.1265 | 17.2867 | 13.9094 |
+| Frozen clone | 0.1227 | 17.2912 | 13.9094 |
+
+All four unchanged-model runs completed but failed both 1 mm tests. No joint exceeded its travel limits and no torque request was clipped. At least 7.396 N·m of torque margin remained. Doubling the plant rate from 192 to 384 Hz changed each endpoint distance by less than 0.5 µm and each transfer penalty by less than 0.85 µm.
+
+The same frozen references passed with the matched controller. On this task, updating the controller model restored tracking without retraining the clone. This comparison changes gravity and inertia together. It cannot establish which term dominates. The simulated plant is rigid, with perfect state feedback, zero payload and no contact.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_wall_transfer` for the [four failed replays and paired differences](embodiment-behavior-clone-wall-transfer-v1.json).

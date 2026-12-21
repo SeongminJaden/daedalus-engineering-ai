@@ -3424,3 +3424,7 @@ Across [two development origins](pai-4-demonstrations.md#forearm-length-at-two-o
 ### Matched inertia on the short arm
 
 The [3 mm dynamic replay](pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall) removed 83.26 g of forearm mass and retained the 1 mm goal at one origin with a matching controller model. A controller that still assumes the original 4 mm section remains a separate transfer condition.
+
+### Reusing the original controller
+
+[Controller transfer](pai-4-demonstrations.md#transfer-with-an-unchanged-controller-model) exposed a failure on the lighter forearm. Both references missed the target by about 17.29 mm when inverse dynamics retained the 4 mm model. Matching the 3 mm plant reduced both errors below 0.13 mm. This separates a controller-model dependency from a need to change the learned reference on this development task.

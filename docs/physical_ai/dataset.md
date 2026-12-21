@@ -1308,3 +1308,7 @@ The [wall sweep](embodiment-behavior-clone-wall-v1.json) identifies six physical
 ### Replaying a changed section
 
 The [3 mm feedback records](embodiment-behavior-clone-wall-feedback-v1.json) retain the original short-arm joint-reference digests and identify the changed design separately. The 3 mm gravity estimate at the old pose and the estimate at the replayed pose have different conditioning states. Keep these fields distinct when measuring the effect of changed inertia.
+
+### Controller model transfer
+
+The [transfer archive](embodiment-behavior-clone-wall-transfer-v1.json) carries separate plant and controller design digests. Compare records only at matched task, reference, plant and integration rate. Keep failures in the paired data, including completed runs that exceed tracking or endpoint limits.

@@ -763,3 +763,7 @@ For a future authorized export, compare the minimum slack at the same magnitude 
 ### Direction perturbation control
 
 The [archived WEB heading study](workcell-command-heading-400.json) holds the pin vertical while varying lateral command direction. Retain zero, ±1° and ±5° conditions in a matched APP comparison. Keep heading errors separate from pin tilt.
+
+### Individual command control
+
+The [offline recovery comparison](workcell-heading-recovery-400.json) distinguishes failures caused by sharing magnitudes from failures persisting with independent commands. Keep the 1 µm disk, direction bounds and centre-distance limit fixed for any future APP comparison.

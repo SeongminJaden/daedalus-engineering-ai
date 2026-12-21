@@ -227,3 +227,7 @@ The [job 400 replay](pai-2-compression.md#maximum-minimum-clearance-at-fixed-com
 ### Heading sensitivity
 
 The [archived job 400 analysis](pai-2-compression.md#sensitivity-to-correction-heading) isolates one site that can contact at 1° of correction error. Preserve the original visual offsets and use the same correction vectors when comparing future exports. The heading perturbation is local and adds no service report.
+
+### Recovery at individual sites
+
+[Individual commands](pai-2-compression.md#site-specific-recovery-under-heading-errors) recovered 12 of 16 failures at ±5°. The remaining four geometric limits apply to the assumed error model. This local calculation adds no service incident.
