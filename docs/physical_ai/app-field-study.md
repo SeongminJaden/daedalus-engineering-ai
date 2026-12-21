@@ -731,3 +731,7 @@ Include diagonal translations of 18 and 19 µm alongside axial translations at i
 ### Paired image and geometry evidence
 
 Use the [32 local controls](workcell-phase-octagon-v1.json) as a negative control for the eight-pixel diagnostic. It flags all 16 geometrically clear cases. Preserve signed gaps alongside image evidence in future APP comparisons. No desktop export contributed to this calibration.
+
+### Local insertion checkpoints
+
+The [32-placement fixture](workcell-diagonal-entry-v1.json) separates shallow entry at 0.9 mm from contact at 1 mm. Preserve the original world axes and upper-face datum for a future APP comparison. These data come from local translations and contain no desktop service measurements.

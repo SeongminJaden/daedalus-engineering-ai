@@ -1276,3 +1276,7 @@ The [duration sweep](embodiment-behavior-clone-timing-v1.json) retains each sour
 ### Feedback traces
 
 The [development replay](embodiment-behavior-clone-feedback-v1.json) links one pair to its two reference trajectories and records controller gains, plant timestep, termination, clipping and tracking samples. Integration variants share one task and design. Failed trajectories retain partial traces and a null endpoint. These simulated observations have no hardware or optimizer inputs.
+
+### Integration refinement
+
+The [refinement archive](embodiment-behavior-clone-refinement-v1.json) joins the original feedback pair by file digest and pair ID. Its 192 and 384 Hz runs share the 73 control timestamps. Retain the inconclusive comparison when exporting results. A null endpoint leaves the corresponding change unassessed.

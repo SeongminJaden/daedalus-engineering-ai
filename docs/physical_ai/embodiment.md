@@ -3392,3 +3392,7 @@ The [behavior cloning experiment](pai-4-demonstrations.md#cartesian-behavior-clo
 ### Feedback in simulation
 
 The [first closed-loop comparison](pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) uses the reference arm and a shared controller. Integration step sensitivity exceeded the final error difference between references. Resolve this uncertainty before comparing arm lengths or tuning the clone.
+
+### Numerical stability of policy comparisons
+
+The [192 and 384 Hz simulations](pai-4-demonstrations.md#endpoint-sensitivity-to-integration-step) reversed the order of endpoint errors. Keep the controller clock fixed and verify the signed difference with a higher-order integrator before interpreting a policy advantage.

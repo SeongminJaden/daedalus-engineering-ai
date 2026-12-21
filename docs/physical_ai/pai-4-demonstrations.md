@@ -149,3 +149,17 @@ Tracking compares simulated and prescribed tool positions at 73 common times. Fi
 Halving the step changed final errors by 39.5 and 47.0 µm. Both exceed the 10.8 µm difference between references on the finer grid. A policy ranking requires further convergence checks. The controller assumes perfect state and model knowledge. The simulation excludes friction, payload, contact and structural compliance.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_feedback` to reproduce the [paired traces](embodiment-behavior-clone-feedback-v1.json).
+
+### Endpoint sensitivity to integration step
+
+We held the computed-torque controller at 48 Hz and integrated the plant with four and eight substeps per update on the same development pair. We required successive changes in both endpoint errors and their signed difference to remain within 2 µm. This criterion measures numerical stability between grids.
+
+| Final distance to goal | 192 Hz | 384 Hz | Signed change |
+| --- | ---: | ---: | ---: |
+| Teacher | 99.796 µm | 118.159 µm | +18.363 µm |
+| Frozen clone | 101.679 µm | 116.778 µm | +15.099 µm |
+| Clone minus teacher | +1.883 µm | −1.380 µm | −3.263 µm |
+
+All four simulations passed the 1 mm tracking and endpoint checks without torque clipping or travel violations. The ordering reversed and every change exceeded the tolerance. Only the millimetre-scale pass decision was stable across all four tested integration rates. A policy ranking remains inconclusive.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_refinement` to reproduce the [refinement traces](embodiment-behavior-clone-refinement-v1.json). These results describe a single simulated arm and task.

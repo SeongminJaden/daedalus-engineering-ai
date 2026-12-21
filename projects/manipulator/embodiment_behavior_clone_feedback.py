@@ -22,7 +22,7 @@ def reference(knots, tick):
 
 
 def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM):
-    if substeps not in (1,2) or not math.isfinite(limit_nm) or limit_nm <= 0:
+    if substeps not in (1,2,4,8) or not math.isfinite(limit_nm) or limit_nm <= 0:
         raise ValueError("Invalid integration settings")
     dt = 1/(HZ*substeps)
     q, v = knots[0].copy(), np.zeros(arm.dof)

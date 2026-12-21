@@ -195,3 +195,7 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 ### Diagonal pixel control
 
 [Adding four pixels](pai-2-compression.md#four-additional-diagonal-pixels) recovered the 16 selected diagonal misses and produced 16 false alarms. This local sampling effect cannot support a WEB defect report on its own.
+
+### Insertion depth control
+
+[Diagonal insertion](pai-2-compression.md#insertion-depth-at-diagonal-offsets) shows that stopping at 0.9 mm conceals 16 later contacts in the synthetic sweep. Record first contact and full passage when reviewing a changed export. This control adds no WEB report.

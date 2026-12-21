@@ -17250,3 +17250,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Feedback replay](pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) passed four development runs. Refine the plant to 192 and 384 Hz with the same 48 Hz controller. Compare successive endpoint changes and the paired difference against a 2 µm numerical tolerance. Preserve inconclusive results before extending across designs.
 
 [Eight pixels](pai-2-compression.md#four-additional-diagonal-pixels) recovered all 16 misses and flagged all 16 clear controls. End this pixel-count sweep. Next isolate the geometric consequence of a displaced bushing on a straight insertion by measuring first contact along the pin axis at the same four offsets, including clear controls. Keep simulated interference separate from service evidence. All 17 WEB reports remain New without replies, changelog 2.0.16. No upload, spend or provisioning. Await verified WEB pricing and APP eligibility.
+
+### Feedback convergence and first contact — 2026-12-21 KST
+
+[Plant refinement](pai-4-demonstrations.md#endpoint-sensitivity-to-integration-step) changed the paired endpoint difference by −3.263 µm and reversed its sign. Keep the ranking unresolved. Next compare a second-order explicit midpoint integrator at two bounded step sizes with the same 48 Hz held torques, initial conditions and 2 µm criterion. Preserve failures. One optional MuJoCo export regression was skipped in the local environment.
+
+[Diagonal entry](pai-2-compression.md#insertion-depth-at-diagonal-offsets) found 16 late contacts after a clear 0.9 mm descent. Next quantify the smallest lateral correction toward the translated bore centre that restores full passage, and check the result against the signed gap. Use the same 32 controls. All 17 WEB reports remain New without replies, changelog 2.0.16. No upload, spending or provisioning. WEB pricing and APP eligibility remain open.

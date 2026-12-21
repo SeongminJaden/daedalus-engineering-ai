@@ -14192,3 +14192,17 @@ We translated the four square footprints to diagonal locations on the pin circle
 | Combined | 16/16 | 16/16 |
 
 Doubling the sample count from 900 to 1,800 rays per scene and placement recovered every miss at the cost of flagging every clear control. None of these layouts separated the two classes. Keep the projected gap as the clearance criterion. Run `python -m scripts.workcell_phase_octagon` for the [32 local comparisons](workcell-phase-octagon-v1.json).
+
+### Insertion depth at diagonal offsets
+
+We swept a flat-ended 19.96 mm pin down the original axis through each isolated translated bushing. A bisection on the clipped triangle surfaces brackets first contact to 0.00001 mm of travel. Depth starts at the upper face. All 32 placements allowed 0.9 mm of entry.
+
+| Diagonal displacement | Placements | First contact below upper face |
+| --- | ---: | --- |
+| 15 or 16 µm | 16 | Clear through the bushing |
+| 18 µm | 8 | 0.99896 to 0.99901 mm |
+| 19 µm | 8 | 0.99796 to 0.99801 mm |
+
+The 1 mm probe separated all 16 blocked placements from all 16 clear controls. The projected gap agreed with the continuous sweep in every case. These numerical intervals describe the stored triangulation. Manufacturing variation, compliance, contact forces and the rest of the scene are outside this test.
+
+Run `python -m scripts.workcell_diagonal_entry` for the [per-placement brackets](workcell-diagonal-entry-v1.json).

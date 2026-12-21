@@ -1,0 +1,344 @@
+{
+  "schema": "daedalus.workcell_diagonal_entry.v1",
+  "parent_sha256": "af029369cfe10a81c42c955625c2de35230ba35d3c6b1f45da5631b11ef37994",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "shared_sha256": "ea5627500f0730ccdfc96921884e799edd52396a2098e110090acc2851062e75",
+  "diameter_mm": 19.96,
+  "scope": "Local flat-ended pin descent from the upper face. Isolated rigid bushing only.",
+  "depths": [
+    {
+      "depth_mm": 0.5,
+      "clear": 32,
+      "contact": 0,
+      "unresolved": 0,
+      "clear_then_blocked": 16
+    },
+    {
+      "depth_mm": 0.75,
+      "clear": 32,
+      "contact": 0,
+      "unresolved": 0,
+      "clear_then_blocked": 16
+    },
+    {
+      "depth_mm": 0.9,
+      "clear": 32,
+      "contact": 0,
+      "unresolved": 0,
+      "clear_then_blocked": 16
+    },
+    {
+      "depth_mm": 1.0,
+      "clear": 16,
+      "contact": 16,
+      "unresolved": 0,
+      "clear_then_blocked": 0
+    }
+  ],
+  "rows": [
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -15,
+      "gap_um": 1.9978621688190867,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 15,
+      "gap_um": 1.9963919269169046,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -16,
+      "gap_um": 0.9981636455314719,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 16,
+      "gap_um": 0.9966934116593246,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -18,
+      "gap_um": -1.0012334011356983,
+      "first_contact_mm": [
+        0.9989805371876632,
+        0.9989861400252948
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 18,
+      "gap_um": -1.0027036189443062,
+      "first_contact_mm": [
+        0.9989805371876632,
+        0.9989861400252948
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -19,
+      "gap_um": -2.000931924504845,
+      "first_contact_mm": [
+        0.9979832320891551,
+        0.9979888349267876
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 19,
+      "gap_um": -2.002402134283418,
+      "first_contact_mm": [
+        0.9979832320891551,
+        0.9979888349267876
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -15,
+      "gap_um": 1.9978621688190867,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 15,
+      "gap_um": 1.9963919269169046,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -16,
+      "gap_um": 0.9981636455314719,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 16,
+      "gap_um": 0.9966934116593246,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -18,
+      "gap_um": -1.0012334011356983,
+      "first_contact_mm": [
+        0.9989805371876632,
+        0.9989861400252948
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 18,
+      "gap_um": -1.0027036189443062,
+      "first_contact_mm": [
+        0.9989805371876632,
+        0.9989861400252948
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -19,
+      "gap_um": -2.000931924504845,
+      "first_contact_mm": [
+        0.9979832320891551,
+        0.9979888349267876
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 19,
+      "gap_um": -2.002402134283418,
+      "first_contact_mm": [
+        0.9979832320891551,
+        0.9979888349267876
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -15,
+      "gap_um": 1.9940766057529453,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 15,
+      "gap_um": 2.000177494574859,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -16,
+      "gap_um": 0.9943780824635956,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 16,
+      "gap_um": 1.000478979317279,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -18,
+      "gap_um": -1.005018964276433,
+      "first_contact_mm": [
+        0.9989805371876632,
+        0.9989861400252948
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 18,
+      "gap_um": -0.99891805135921,
+      "first_contact_mm": [
+        0.9989861400252948,
+        0.9989917428629269
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -19,
+      "gap_um": -2.0047174875640477,
+      "first_contact_mm": [
+        0.997977629251523,
+        0.9979832320891551
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 19,
+      "gap_um": -1.9986165666167899,
+      "first_contact_mm": [
+        0.9979832320891551,
+        0.9979888349267876
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -15,
+      "gap_um": 2.0121198923001016,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 15,
+      "gap_um": 1.9821342024071986,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -16,
+      "gap_um": 1.012421369010752,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 16,
+      "gap_um": 0.9824356871496187,
+      "first_contact_mm": null,
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -18,
+      "gap_um": -0.9869756777275418,
+      "first_contact_mm": [
+        0.998997345700559,
+        0.9990029485381906
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 18,
+      "gap_um": -1.0169613435251357,
+      "first_contact_mm": [
+        0.9989693315123991,
+        0.9989749343500312
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -19,
+      "gap_um": -1.9866742010168914,
+      "first_contact_mm": [
+        0.9979944377644197,
+        0.9980000406020508
+      ],
+      "agrees_with_projection": true
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 19,
+      "gap_um": -2.016659858782716,
+      "first_contact_mm": [
+        0.9979664235762584,
+        0.9979720264138909
+      ],
+      "agrees_with_projection": true
+    }
+  ]
+}
