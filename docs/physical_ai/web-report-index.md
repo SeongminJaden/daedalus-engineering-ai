@@ -419,3 +419,5 @@ Shared workcell [instance label audit](pai-2-compression.md#instance-labels-on-r
 The offline [placement recovery control](pai-2-compression.md#placement-recovery-with-overhead-coordinates) combines overhead coordinates and shared geometry IDs. The 401 px threshold assumes correct labels. No service attribution.
 
 Shared workcell [pixel ownership](pai-2-compression.md#pixel-ownership-near-the-placement-threshold) failed at 24 pin sites at 401 px despite the conditional coordinate bound. These synthetic first hits do not establish a WEB defect.
+
+WEB 400 [paired first hits](pai-2-compression.md#matched-first-hits-on-web-400) distinguish a simultaneous pin depth and owner change from isolated depth differences. This is an offline extension of the existing workcell evidence.

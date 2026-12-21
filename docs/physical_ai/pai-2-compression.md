@@ -15636,3 +15636,18 @@ The 401 px coordinate bound assumes the correct mesh key. To test that assumptio
 At 400 px the rays hit the rail instead of one row of pins. At 401 px they hit rollers instead of the opposite row of pins. The matching totals conceal a change in which placements fail. Localization error was applied only in the downstream coordinate bound. The first-hit test uses ideal point sampling without optical blur. No inference about untested grid shifts follows from these counts.
 
 Run `python -m scripts.workcell_instance_pixels` for the [per-site first-hit counts](workcell-instance-pixels-v1.json).
+
+### Matched first hits on WEB 400
+
+We compared identical pixel queries across the flat input, the synthetic shared scene and the archived WEB 400 export. A query entered the comparison only if the flat scene first hit its authored placement. The shared scene matched every retained label and depth within 0.5 mm. Export mesh names were compared after stripping numeric suffixes.
+
+| Width | Retained queries | Both checks passed | Depth alone failed | Owner and depth failed |
+| --- | ---: | ---: | ---: | ---: |
+| 400 px | 68,544 | 43,674 | 6 | 24,864 |
+| 401 px | 68,544 | 43,672 | 8 | 24,864 |
+| 480 px | 69,120 | 43,773 | 3 | 25,344 |
+| 640 or 960 px | 69,120 | 43,776 | 0 | 25,344 |
+
+Every retained export query hit a surface. Every owner disagreement also exceeded the depth tolerance and occurred at a pin site. A name change alone cannot account for those differences. At 401 px six additional depth discrepancies occurred on bushing 3-2 and two on pin 12-1 despite matching labels. Counts include repeated pixel centers. The shared scene serves as an offline control and has no service result.
+
+Run `python -m scripts.workcell_instance_transfer workcell_glb.low.glb` on the archived export for [family counts and depth witnesses](workcell-instance-transfer-v1.json).

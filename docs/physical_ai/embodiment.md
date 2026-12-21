@@ -3612,3 +3612,5 @@ The [complete detour](pai-4-demonstrations.md#time-to-complete-the-observation-d
 The [matched forearm comparison](pai-4-demonstrations.md#forearm-response-over-the-completed-detour) pairs simulated elapsed time with a static gravity calculation on 368 poses. The lighter design finished earlier but had greater peak elastic displacement.
 
 [Static tool displacement](pai-4-demonstrations.md#does-gravity-bending-change-the-release-decision) changed the distance to target by less than 0.782 µm at every sampled hold pose. All four simulated release decisions were unchanged with the original speed signal.
+
+The [192 Hz replay](pai-4-demonstrations.md#acceleration-during-the-two-moving-legs) reproduced all controller boundaries on both moving legs. Its 400 simulated acceleration samples are separate from the static beam estimates.

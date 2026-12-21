@@ -1541,3 +1541,16 @@ For each of 270 hold samples we added the signed static tool displacement to the
 No sample changed sides of the 0.5 mm position limit. Both 3 mm holds still exceeded the original deadline. The change in distance to the target depends on the direction of deformation relative to the tracking residual. This replay omits elastic velocity, inertia and feedback from the deformed tool.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_elastic` for the [signed residuals and qualification windows](embodiment-behavior-clone-detour-elastic-v1.json).
+
+### Acceleration during the two moving legs
+
+We replayed the archived applied torques for each arm and direction. Each 48 Hz command spans four 192 Hz plant substeps. The archive stores acceleration at the start of each substep under the current command. All 104 control boundary positions and tool speeds and all four terminal joint velocity vectors reproduced the original simulation exactly.
+
+| Forearm wall | Outbound peak (rad/s²) | Return peak (rad/s²) |
+| --- | ---: | ---: |
+| 2 mm | +2.07464 | −2.07699 |
+| 3 mm | +2.13935 | −2.14687 |
+
+Wrist roll produced the largest absolute sampled joint acceleration in each leg at 0.125 s. These 400 simulated samples exclude stationary holds. They supply motion inputs for structural calculations. They do not establish peak stress.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_acceleration` for [substep states and applied torque histories](embodiment-behavior-clone-detour-acceleration-v1.json).

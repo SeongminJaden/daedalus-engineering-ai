@@ -1,0 +1,428 @@
+{
+  "schema": "daedalus.instance_transfer.v1",
+  "parent_sha256": "71b81e33d5df50c5157a6faf1354e52174e89c9e39ecf07b22585643ce3d263d",
+  "export_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "cases": [
+    {
+      "width_px": 400,
+      "queries": 69120,
+      "shared": {
+        "excluded": 576,
+        "miss": 0,
+        "both_pass": 68544,
+        "owner_only_failure": 0,
+        "depth_only_failure": 0,
+        "both_fail": 0
+      },
+      "export": {
+        "excluded": 576,
+        "miss": 0,
+        "both_pass": 43674,
+        "owner_only_failure": 0,
+        "depth_only_failure": 6,
+        "both_fail": 24864
+      },
+      "depth_witnesses": [
+        {
+          "site": "bushing-3-2",
+          "phase": 8,
+          "patch": 0,
+          "signed_mm": -0.5368090668280701
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 9,
+          "patch": 0,
+          "signed_mm": -0.5053886454614576
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 9,
+          "patch": 1,
+          "signed_mm": -0.5053886454614576
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 14,
+          "patch": 0,
+          "signed_mm": -0.5298196420976398
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 15,
+          "patch": 0,
+          "signed_mm": -0.538207553361647
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 23,
+          "patch": 0,
+          "signed_mm": -0.5030019740828173
+        }
+      ],
+      "export_by_family": {
+        "bin": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 2304,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "bushing": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 20730,
+          "owner_only_failure": 0,
+          "depth_only_failure": 6,
+          "both_fail": 0
+        },
+        "cable": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 4608,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "pin": {
+          "excluded": 576,
+          "miss": 0,
+          "both_pass": 2208,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 24864
+        },
+        "roller": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 13824,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        }
+      }
+    },
+    {
+      "width_px": 401,
+      "queries": 69120,
+      "shared": {
+        "excluded": 576,
+        "miss": 0,
+        "both_pass": 68544,
+        "owner_only_failure": 0,
+        "depth_only_failure": 0,
+        "both_fail": 0
+      },
+      "export": {
+        "excluded": 576,
+        "miss": 0,
+        "both_pass": 43672,
+        "owner_only_failure": 0,
+        "depth_only_failure": 8,
+        "both_fail": 24864
+      },
+      "depth_witnesses": [
+        {
+          "site": "pin-12-1",
+          "phase": 34,
+          "patch": 0,
+          "signed_mm": 0.5239914235698473
+        },
+        {
+          "site": "pin-12-1",
+          "phase": 34,
+          "patch": 3,
+          "signed_mm": 0.5239914235698473
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 0,
+          "patch": 0,
+          "signed_mm": -0.5111613877428756
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 1,
+          "patch": 0,
+          "signed_mm": -0.5190908586875098
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 2,
+          "patch": 0,
+          "signed_mm": -0.5069670605496457
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 56,
+          "patch": 0,
+          "signed_mm": -0.5462791725596716
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 57,
+          "patch": 0,
+          "signed_mm": -0.5542086435043059
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 58,
+          "patch": 0,
+          "signed_mm": -0.5441700798560767
+        }
+      ],
+      "export_by_family": {
+        "bin": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 2304,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "bushing": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 20730,
+          "owner_only_failure": 0,
+          "depth_only_failure": 6,
+          "both_fail": 0
+        },
+        "cable": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 4608,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "pin": {
+          "excluded": 576,
+          "miss": 0,
+          "both_pass": 2206,
+          "owner_only_failure": 0,
+          "depth_only_failure": 2,
+          "both_fail": 24864
+        },
+        "roller": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 13824,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        }
+      }
+    },
+    {
+      "width_px": 480,
+      "queries": 69120,
+      "shared": {
+        "excluded": 0,
+        "miss": 0,
+        "both_pass": 69120,
+        "owner_only_failure": 0,
+        "depth_only_failure": 0,
+        "both_fail": 0
+      },
+      "export": {
+        "excluded": 0,
+        "miss": 0,
+        "both_pass": 43773,
+        "owner_only_failure": 0,
+        "depth_only_failure": 3,
+        "both_fail": 25344
+      },
+      "depth_witnesses": [
+        {
+          "site": "bushing-3-2",
+          "phase": 51,
+          "patch": 0,
+          "signed_mm": -0.5183334066675149
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 52,
+          "patch": 0,
+          "signed_mm": -0.5161327269175287
+        },
+        {
+          "site": "bushing-3-2",
+          "phase": 53,
+          "patch": 0,
+          "signed_mm": -0.5053359693701909
+        }
+      ],
+      "export_by_family": {
+        "bin": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 2304,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "bushing": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 20733,
+          "owner_only_failure": 0,
+          "depth_only_failure": 3,
+          "both_fail": 0
+        },
+        "cable": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 4608,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "pin": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 2304,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 25344
+        },
+        "roller": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 13824,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        }
+      }
+    },
+    {
+      "width_px": 640,
+      "queries": 69120,
+      "shared": {
+        "excluded": 0,
+        "miss": 0,
+        "both_pass": 69120,
+        "owner_only_failure": 0,
+        "depth_only_failure": 0,
+        "both_fail": 0
+      },
+      "export": {
+        "excluded": 0,
+        "miss": 0,
+        "both_pass": 43776,
+        "owner_only_failure": 0,
+        "depth_only_failure": 0,
+        "both_fail": 25344
+      },
+      "depth_witnesses": [],
+      "export_by_family": {
+        "bin": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 2304,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "bushing": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 20736,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "cable": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 4608,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "pin": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 2304,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 25344
+        },
+        "roller": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 13824,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        }
+      }
+    },
+    {
+      "width_px": 960,
+      "queries": 69120,
+      "shared": {
+        "excluded": 0,
+        "miss": 0,
+        "both_pass": 69120,
+        "owner_only_failure": 0,
+        "depth_only_failure": 0,
+        "both_fail": 0
+      },
+      "export": {
+        "excluded": 0,
+        "miss": 0,
+        "both_pass": 43776,
+        "owner_only_failure": 0,
+        "depth_only_failure": 0,
+        "both_fail": 25344
+      },
+      "depth_witnesses": [],
+      "export_by_family": {
+        "bin": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 2304,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "bushing": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 20736,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "cable": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 4608,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        },
+        "pin": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 2304,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 25344
+        },
+        "roller": {
+          "excluded": 0,
+          "miss": 0,
+          "both_pass": 13824,
+          "owner_only_failure": 0,
+          "depth_only_failure": 0,
+          "both_fail": 0
+        }
+      }
+    }
+  ],
+  "scope": "Archived WEB 400 versus flat input. Shared input is an offline control. Exclude wrong or missing flat owners. Strip numeric mesh suffixes. Depth agreement within 0.5 mm does not prove identity."
+}

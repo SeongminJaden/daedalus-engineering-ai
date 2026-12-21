@@ -1500,3 +1500,5 @@ The [extended destination trial](embodiment-behavior-clone-detour-destination-ex
 The [detour beam record](embodiment-behavior-clone-detour-structure-v1.json) links each simulated trajectory to its pose sequence hash and individual peak witnesses. Keep gravitational deformation separate from the rigid-body tracking error and preserve both extended deadlines.
 
 The [static displacement replay](embodiment-behavior-clone-detour-elastic-v1.json) is a derived view of 270 existing hold samples. Its speeds and command residuals belong to the original rigid trajectory.
+
+The [moving-leg archive](embodiment-behavior-clone-detour-acceleration-v1.json) records 100 substep starts per arm and direction. Join each to its applied torque by command index. The final state has no successor torque.

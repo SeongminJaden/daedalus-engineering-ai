@@ -955,3 +955,5 @@ For a future shared-scene APP export, preserve the placement-to-mesh mapping and
 For a future APP export, compare node and mesh assignments at the [400 and 401 pixel boundary](pai-2-compression.md#placement-recovery-with-overhead-coordinates). Verify first-hit ownership before applying the synthetic localization bound.
 
 Use the [401 and 480 px first-hit controls](pai-2-compression.md#pixel-ownership-near-the-placement-threshold) to compare actual hit owners on a future APP export. Retain which row of pins failed even if the overall count matches.
+
+Use the [matched first-hit categories](pai-2-compression.md#matched-first-hits-on-web-400) on future APP exports. Exclude failed source queries and retain depth evidence even when a mesh label changes.
