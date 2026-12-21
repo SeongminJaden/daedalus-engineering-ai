@@ -1348,3 +1348,5 @@ The [fixed-world IK record](embodiment-behavior-clone-base-retarget-v1.json) dis
 The [fixed-frame replay](embodiment-behavior-clone-fixed-replay-v1.json) separates RMS relative to each command from RMS relative to the original world path. Independent task residuals exist at the four prescribed knots only.
 
 The [full-pose record](embodiment-behavior-clone-fixed-pose-v1.json) links the target rotation at each knot to original forward kinematics. Position commands come from the frozen clone. Each solver record identifies its preceding successful seed.
+
+The [full-pose feedback record](embodiment-behavior-clone-fixed-pose-replay-v1.json) preserves the 73 observed joint states at each integration rate, sampled on the controller clock. Each knot includes a signed task residual and a rotation error.

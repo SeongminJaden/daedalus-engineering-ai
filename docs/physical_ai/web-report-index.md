@@ -267,3 +267,5 @@ Job 400 · [Third-mark consistency](pai-2-compression.md#a-third-mark-for-checki
 Job 400 · [Four-mark recovery](pai-2-compression.md#isolating-a-displaced-mark) evaluates a synthetic registration alternative on the source fixture. Ambiguous frames are excluded from contact scoring.
 
 Job 400 · The [combined registration check](pai-2-compression.md#shared-translation-defeats-relative-checks) exposes an undetected common displacement of synthetic marks with fixed source bores. No service defect is inferred.
+
+Job 400 · The [independent fixture reference](pai-2-compression.md#distinguishing-mark-slip-from-fixture-motion) compares identical marker images with different bore motion. These are simulated controls.

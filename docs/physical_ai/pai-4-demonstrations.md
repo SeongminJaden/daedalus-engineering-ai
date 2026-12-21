@@ -496,3 +496,20 @@ We paired each frozen Cartesian command with the original tool rotation from for
 The reference for the sampled deviations is the original unraised joint interpolation evaluated by forward kinematics. The 145 samples describe prescribed motion. They exclude controller tracking and the approach to the first knot. Maintaining orientation cost 3.51 mm of sampled floor clearance. Static torque headroom at the four knots remained above 7.56 N·m.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_fixed_pose` to reproduce the [target rotations, joint solutions and limiting samples](embodiment-behavior-clone-fixed-pose-v1.json).
+
+### Closed-loop tracking with orientation constraints
+
+We replayed the four full-pose solutions with the same 48 Hz controller, aligned base, 50 mm lift and fixed world goals. Each simulation starts at rest at its own first knot. The comparison uses the archived position-only run. Rotations are measured against the original unraised tool frames.
+
+| Metric at 384 Hz | Position only | Position and orientation |
+| --- | ---: | ---: |
+| Terminal position error (mm) | 0.13934 | 0.12788 |
+| Terminal rotation error (mrad) | 98.286 | 0.167 |
+| Peak rotation error at control ticks (mrad) | 107.141 | 0.229 |
+| RMS error against original world path (mm) | 0.148118 | 0.148120 |
+| RMS error against own command (mm) | 0.146241 | 0.146865 |
+| Torque headroom (N·m) | 7.570 | 7.565 |
+
+The orientation constraint reduced terminal angular error by a factor of about 590 while the world path RMS remained nearly unchanged. Both paths met the 1 mm position and tracking limits without actuator clipping. No angular pass threshold was specified. Changing the integration rate from 192 to 384 Hz shifted the full-pose endpoint error by 0.437 µm.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_fixed_pose_replay` to reproduce the [paired metrics and full-pose joint states](embodiment-behavior-clone-fixed-pose-replay-v1.json). The 73 control ticks per run exclude initial access. This unloaded simulation does not establish swept clearance, contact performance or hardware accuracy.

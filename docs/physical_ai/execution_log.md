@@ -17394,3 +17394,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Full-pose IK](pai-4-demonstrations.md#preserving-tool-orientation-after-the-lift) reduced sampled reference rotation deviation to 4.30 µrad while retaining 18.05 mm of minimum sampled floor clearance. Next run aligned dynamic feedback for the full-pose path at both rates. Compare position, rotation and torque against position-only feedback, retaining the original world reference and the independent position goals.
 
 [Combined registration](pai-2-compression.md#shared-translation-defeats-relative-checks) accepted every shared 20 µm shift. Next use an independent bore-referenced observation to separate a shifted mark pattern from a genuinely moved fixture. Include a matched true-motion control and localization uncertainty. WEB remains at 17 New reports without replies and release 2.0.16. No upload or provisioning pending verified pricing and APP eligibility.
+
+### Full-pose feedback and bore reference — 2026-12-21 KST
+
+[Full-pose feedback](pai-4-demonstrations.md#closed-loop-tracking-with-orientation-constraints) reduced terminal rotation error to 0.167 mrad at 384 Hz while retaining 0.128 mm endpoint accuracy. Next check floor, stand and nonadjacent clearances on the observed control ticks at both rates. Compare with prescribed poses on the same clock and retain the limiting pairs. Assess the approach from the calibration start separately.
+
+[Independent bore reference](pai-2-compression.md#distinguishing-mark-slip-from-fixture-motion) rejected all marker slip phases under 5 µm bounded uncertainty. Next replace the hypothetical sensor with a bore-centre measurement on the registered source and returned WEB geometry. Evaluate common translation under the same 10 µm rule without submitting another job. WEB remains at 17 New reports without replies and release 2.0.16. No upload or provisioning pending verified pricing and APP eligibility.

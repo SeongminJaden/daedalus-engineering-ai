@@ -803,3 +803,5 @@ Retain the [third-mark check](pai-2-compression.md#a-third-mark-for-checking-the
 The [four-mark control](pai-2-compression.md#isolating-a-displaced-mark) separates unique recovery from ambiguous and inconsistent frames. Track all three outcomes for any future camera comparison.
 
 The [common shift control](pai-2-compression.md#shared-translation-defeats-relative-checks) requires an independent reference attached to the fixture. Relative mark geometry alone cannot validate registration to the bores.
+
+Preserve a matched true-motion control when testing shared mark shifts. The [bore-reference experiment](pai-2-compression.md#distinguishing-mark-slip-from-fixture-motion) assumes a separate measurement with bounded radial error.

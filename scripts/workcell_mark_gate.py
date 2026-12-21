@@ -25,6 +25,16 @@ def select(points):
     return direct, recovered, centre, turn
 
 
+def observe(width, shift):
+    actual = NOMINAL+shift
+    blocks = []
+    for seed, subset in enumerate((actual[:2],actual[2:3],actual[3:])):
+        phases, error = mark_errors(width,2,np.stack([subset.real,subset.imag],axis=1),SEED+seed)
+        blocks.append(error[:,:,0]+1j*error[:,:,1])
+    observed = CENTRE+actual+np.concatenate(blocks,axis=1)
+    return phases, observed
+
+
 def study():
     ref = json.loads(read("workcell-four-marks-400.json",PARENT))
     _, names, arms, offsets, normals, support = fixture()
@@ -33,12 +43,7 @@ def study():
         for label,shift in (("nominal",[0]*4),("right",[0,140,0,0]),
                             ("lower",[0,0,140,0]),("upper",[0,0,0,140]),
                             ("both",[-70,70,0,0]),("common",[20]*4)):
-            actual = NOMINAL+shift
-            blocks = []
-            for seed, subset in enumerate((actual[:2],actual[2:3],actual[3:])):
-                phases, error = mark_errors(width,2,np.stack([subset.real,subset.imag],axis=1),SEED+seed)
-                blocks.append(error[:,:,0]+1j*error[:,:,1])
-            observed = CENTRE+actual+np.concatenate(blocks,axis=1)
+            phases, observed = observe(width,shift)
             direct, recovered, centre, turn = select(observed)
             valid = direct|recovered
             delta = (centre[:,None]-CENTRE)*1e-6+(turn[:,None]-1)*(arms[:,0]+1j*arms[:,1])

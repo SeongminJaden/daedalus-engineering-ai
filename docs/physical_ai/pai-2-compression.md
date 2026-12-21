@@ -14532,3 +14532,20 @@ We combined the three-point screen with four-point recovery. If the lower mark a
 The upper check participates only in recovery. A common shift preserves the relative geometry of every mark while moving the estimated tray origin. At 4096 px all 9,216 accepted placements contacted the source bore in this case. Relative consistency cannot distinguish fixture motion from motion of the entire mark pattern relative to the fixture.
 
 Run `python -m scripts.workcell_mark_gate` to reproduce the [direct, recovered and withheld decisions](workcell-mark-gate-400.json). These synthetic shifts model registration faults independently of the mesh optimizer.
+
+### Distinguishing mark slip from fixture motion
+
+The image observations are identical in two experiments. The four marks move 20 µm along X in both. In the first experiment the bores stay fixed. In the second the entire fixture moves with the marks. An independent measurement of fixture translation at the bore pattern centre supplies a second reference. We accept the estimated marker translation if its distance from that measurement is at most 10 µm, half the imposed displacement.
+
+For each image phase let d be the distance between the marker estimate and the true fixture translation. A reference measurement with radial error bounded by r gives distances between max(0, d − r) and d + r. We used these bounds to score all possible measurement errors. The true translation is available only to the simulation.
+
+| Image width | Reference error radius | Slip phases always rejected | Rigid motion phases always accepted | Slip contacts that could pass |
+| --- | ---: | ---: | ---: | ---: |
+| 2048 px | 5 µm | 256 | 255 | 0 |
+| 2048 px | 8 µm | 230 | 130 | 681 |
+| 4096 px | 5 µm | 256 | 256 | 0 |
+| 4096 px | 8 µm | 256 | 256 | 0 |
+
+Before screening, marker slip produced 8,773 and 9,216 contacts respectively. Rigid motion produced none. The reference can separate these cases if its uncertainty is sufficiently small. The 681 contacts are possible under the assumed error disks. They are neither a frequency estimate nor a hardware measurement.
+
+Run `python -m scripts.workcell_bore_reference` for [distance intervals and sensitivity to the error radius](workcell-bore-reference-400.json).

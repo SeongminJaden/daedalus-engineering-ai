@@ -1,0 +1,174 @@
+{
+  "schema": "daedalus.workcell_bore_reference.v1",
+  "parent_sha256": "17d8675c1cb6043c0abafccb82152cc660653d6f5a1691d382dfc9079c3c0e7f",
+  "threshold_um": 10.0,
+  "phase_count": 256,
+  "sites": 36,
+  "cases": [
+    {
+      "width_px": 2048,
+      "case": "mark_slip",
+      "translation_um": 0.0,
+      "contacts": 8773,
+      "min_gap_um": -9.887094209092007,
+      "distance_um": [
+        15.568521350123062,
+        23.98253503201396
+      ],
+      "bounds": [
+        {
+          "radius_um": 0,
+          "always_accept": 0,
+          "always_reject": 256,
+          "uncertain": 0,
+          "possibly_accepted_contacts": 0
+        },
+        {
+          "radius_um": 5,
+          "always_accept": 0,
+          "always_reject": 256,
+          "uncertain": 0,
+          "possibly_accepted_contacts": 0
+        },
+        {
+          "radius_um": 8,
+          "always_accept": 0,
+          "always_reject": 230,
+          "uncertain": 26,
+          "possibly_accepted_contacts": 681
+        },
+        {
+          "radius_um": 10,
+          "always_accept": 0,
+          "always_reject": 130,
+          "uncertain": 126,
+          "possibly_accepted_contacts": 4093
+        }
+      ]
+    },
+    {
+      "width_px": 2048,
+      "case": "rigid_motion",
+      "translation_um": 20.0,
+      "contacts": 0,
+      "min_gap_um": 8.318196658320051,
+      "distance_um": [
+        0.08409286557526964,
+        5.182013027104285
+      ],
+      "bounds": [
+        {
+          "radius_um": 0,
+          "always_accept": 256,
+          "always_reject": 0,
+          "uncertain": 0,
+          "possibly_accepted_contacts": 0
+        },
+        {
+          "radius_um": 5,
+          "always_accept": 255,
+          "always_reject": 0,
+          "uncertain": 1,
+          "possibly_accepted_contacts": 0
+        },
+        {
+          "radius_um": 8,
+          "always_accept": 130,
+          "always_reject": 0,
+          "uncertain": 126,
+          "possibly_accepted_contacts": 0
+        },
+        {
+          "radius_um": 10,
+          "always_accept": 0,
+          "always_reject": 0,
+          "uncertain": 256,
+          "possibly_accepted_contacts": 0
+        }
+      ]
+    },
+    {
+      "width_px": 4096,
+      "case": "mark_slip",
+      "translation_um": 0.0,
+      "contacts": 9216,
+      "min_gap_um": -5.176022505161762,
+      "distance_um": [
+        18.12907799459105,
+        21.31527339386127
+      ],
+      "bounds": [
+        {
+          "radius_um": 0,
+          "always_accept": 0,
+          "always_reject": 256,
+          "uncertain": 0,
+          "possibly_accepted_contacts": 0
+        },
+        {
+          "radius_um": 5,
+          "always_accept": 0,
+          "always_reject": 256,
+          "uncertain": 0,
+          "possibly_accepted_contacts": 0
+        },
+        {
+          "radius_um": 8,
+          "always_accept": 0,
+          "always_reject": 256,
+          "uncertain": 0,
+          "possibly_accepted_contacts": 0
+        },
+        {
+          "radius_um": 10,
+          "always_accept": 0,
+          "always_reject": 131,
+          "uncertain": 125,
+          "possibly_accepted_contacts": 4500
+        }
+      ]
+    },
+    {
+      "width_px": 4096,
+      "case": "rigid_motion",
+      "translation_um": 20.0,
+      "contacts": 0,
+      "min_gap_um": 13.95158094417287,
+      "distance_um": [
+        0.06344240296922828,
+        1.9256757262425397
+      ],
+      "bounds": [
+        {
+          "radius_um": 0,
+          "always_accept": 256,
+          "always_reject": 0,
+          "uncertain": 0,
+          "possibly_accepted_contacts": 0
+        },
+        {
+          "radius_um": 5,
+          "always_accept": 256,
+          "always_reject": 0,
+          "uncertain": 0,
+          "possibly_accepted_contacts": 0
+        },
+        {
+          "radius_um": 8,
+          "always_accept": 256,
+          "always_reject": 0,
+          "uncertain": 0,
+          "possibly_accepted_contacts": 0
+        },
+        {
+          "radius_um": 10,
+          "always_accept": 0,
+          "always_reject": 0,
+          "uncertain": 256,
+          "possibly_accepted_contacts": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Same +20 micrometre marker observations in both scenarios. An independent translation measurement at the fixture centre is compared with the marker estimate. Error disk bounds apply per phase. No physical sensor, yaw correction or service output."
+}
