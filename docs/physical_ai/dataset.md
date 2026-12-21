@@ -1502,3 +1502,5 @@ The [detour beam record](embodiment-behavior-clone-detour-structure-v1.json) lin
 The [static displacement replay](embodiment-behavior-clone-detour-elastic-v1.json) is a derived view of 270 existing hold samples. Its speeds and command residuals belong to the original rigid trajectory.
 
 The [moving-leg archive](embodiment-behavior-clone-detour-acceleration-v1.json) records 100 substep starts per arm and direction. Join each to its applied torque by command index. The final state has no successor torque.
+
+The [inertial load archive](embodiment-behavior-clone-detour-inertia-v1.json) uses the same 400 motion samples as the acceleration record. Join by plant hash, motion trace hash and substep. Do not add another episode for these derived loads.

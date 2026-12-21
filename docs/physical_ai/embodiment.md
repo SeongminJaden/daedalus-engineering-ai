@@ -3614,3 +3614,5 @@ The [matched forearm comparison](pai-4-demonstrations.md#forearm-response-over-t
 [Static tool displacement](pai-4-demonstrations.md#does-gravity-bending-change-the-release-decision) changed the distance to target by less than 0.782 µm at every sampled hold pose. All four simulated release decisions were unchanged with the original speed signal.
 
 The [192 Hz replay](pai-4-demonstrations.md#acceleration-during-the-two-moving-legs) reproduced all controller boundaries on both moving legs. Its 400 simulated acceleration samples are separate from the static beam estimates.
+
+The [root load comparison](pai-4-demonstrations.md#forearm-root-loads-during-wrist-motion) measures the change in bending magnitude at matched poses before estimating deflection. Gravity dominates the two sampled wrist motions under the centered load.

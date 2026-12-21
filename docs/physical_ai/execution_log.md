@@ -17856,3 +17856,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Motion reconstruction](pai-4-demonstrations.md#acceleration-during-the-two-moving-legs) matched 104 controller boundaries across both arms. Next compute inertial forearm root loads from the archived 192 Hz states and compare to gravity at the same poses. Verify the force and moment balance with the 250 g tool load before estimating dynamic deflection.
 
 [Matched pixel queries](pai-2-compression.md#matched-first-hits-on-web-400) paired all owner changes with pin depth failures. Next deduplicate the 17 depth-only discrepancies by world ray and inspect local surface differences on bushing 3-2 and pin 12-1 before attributing a mechanism. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Inertial loads and unique depth rays
+
+[Root loads](pai-4-demonstrations.md#forearm-root-loads-during-wrist-motion) agree with integrated forces, moments and elbow commands across 400 samples. Next apply the existing distributed beam model to these matched states. Compare peak root stress and tip displacement with gravity at identical poses, separating instantaneous inertial loading from vibration.
+
+[Unique depth rays](pai-2-compression.md#distinct-rays-behind-the-depth-discrepancies) confirmed 14 bushing hits over 0.5 mm from the original surface. Next map the contiguous discrepancy around bushing 3-2 and compare other placements using identical local coordinates. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.

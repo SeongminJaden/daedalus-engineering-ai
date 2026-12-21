@@ -1554,3 +1554,18 @@ We replayed the archived applied torques for each arm and direction. Each 48 Hz 
 Wrist roll produced the largest absolute sampled joint acceleration in each leg at 0.125 s. These 400 simulated samples exclude stationary holds. They supply motion inputs for structural calculations. They do not establish peak stress.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_acceleration` for [substep states and applied torque histories](embodiment-behavior-clone-detour-acceleration-v1.json).
+
+### Forearm root loads during wrist motion
+
+We evaluated gravity and inertia at each of 400 simulated substep starts with the same 250 g TCP load. The bending magnitude uses the two transverse components of the forearm root moment. The distributed loads reproduced the rigid free-body forces and moments within 2.67 × 10⁻¹⁵ N and 8.89 × 10⁻¹⁶ N·m. Projection onto the elbow axis reproduced the applied torque within 3.34 × 10⁻¹⁵ N·m.
+
+| Wall | Leg | Peak gravity bending (N·m) | Peak combined bending (N·m) |
+| --- | --- | ---: | ---: |
+| 2 mm | Outbound | 1.668019 | 1.667941 |
+| 2 mm | Return | 1.667280 | 1.667618 |
+| 3 mm | Outbound | 1.712965 | 1.713392 |
+| 3 mm | Return | 1.713323 | 1.713583 |
+
+Comparing each sample with gravity at its own pose, the largest absolute change in bending magnitude was 0.4275 mN·m on the 3 mm outbound leg. The table reports separate maxima. The calculation checks rigid-body loads and excludes elastic vibration and between-sample peaks.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_inertia` for the [force and moment histories](embodiment-behavior-clone-detour-inertia-v1.json).

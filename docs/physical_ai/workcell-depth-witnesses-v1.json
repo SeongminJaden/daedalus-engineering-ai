@@ -1,0 +1,458 @@
+{
+  "schema": "daedalus.depth_witnesses.v1",
+  "parent_sha256": "3b4cca45337691877fb2ccd33c7765c502693a69955a7fd279de372861be0d15",
+  "rays": [
+    {
+      "xz_mm": [
+        951.6,
+        -551.8
+      ],
+      "queries": [
+        {
+          "width_px": 400,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 8,
+          "patch": 0,
+          "signed_mm": -0.5368090668280701
+        }
+      ],
+      "signed_mm": -0.5368090668281411,
+      "source": {
+        "face": 68062,
+        "y_mm": 787.0000004768373,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.5342129989140523
+      },
+      "export": {
+        "face": 6923,
+        "y_mm": 786.4631914100091,
+        "abs_normal_y": 0.9951638895940463,
+        "nearest_other_mm": 0.5368090668280274
+      }
+    },
+    {
+      "xz_mm": [
+        951.6,
+        -551.4
+      ],
+      "queries": [
+        {
+          "width_px": 400,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 9,
+          "patch": 0,
+          "signed_mm": -0.5053886454614576
+        },
+        {
+          "width_px": 400,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 9,
+          "patch": 1,
+          "signed_mm": -0.5053886454614576
+        }
+      ],
+      "signed_mm": -0.505388645461494,
+      "source": {
+        "face": 68039,
+        "y_mm": 787.0000004768372,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.48545870594913443
+      },
+      "export": {
+        "face": 6853,
+        "y_mm": 786.4946118313757,
+        "abs_normal_y": 0.9605651221268443,
+        "nearest_other_mm": 0.505388645461494
+      }
+    },
+    {
+      "xz_mm": [
+        951.6,
+        -552.6
+      ],
+      "queries": [
+        {
+          "width_px": 400,
+          "grid_boundary": true,
+          "site": "bushing-3-2",
+          "phase": 14,
+          "patch": 0,
+          "signed_mm": -0.5298196420976398
+        }
+      ],
+      "signed_mm": -0.5298196420976637,
+      "source": {
+        "face": 68087,
+        "y_mm": 787.0000004768372,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.49966573379349516
+      },
+      "export": {
+        "face": 6921,
+        "y_mm": 786.4701808347395,
+        "abs_normal_y": 0.9430864658305687,
+        "nearest_other_mm": 0.5298196420976637
+      }
+    },
+    {
+      "xz_mm": [
+        951.6,
+        -552.2
+      ],
+      "queries": [
+        {
+          "width_px": 400,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 15,
+          "patch": 0,
+          "signed_mm": -0.538207553361647
+        }
+      ],
+      "signed_mm": -0.5382075533616444,
+      "source": {
+        "face": 68063,
+        "y_mm": 787.0000004768372,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.5360299592256167
+      },
+      "export": {
+        "face": 6922,
+        "y_mm": 786.4617929234755,
+        "abs_normal_y": 0.9959539881549416,
+        "nearest_other_mm": 0.5382075533616444
+      }
+    },
+    {
+      "xz_mm": [
+        952.0,
+        -552.2
+      ],
+      "queries": [
+        {
+          "width_px": 400,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 23,
+          "patch": 0,
+          "signed_mm": -0.5030019740828173
+        }
+      ],
+      "signed_mm": -0.5030019740827356,
+      "source": {
+        "face": 68063,
+        "y_mm": 787.0000004768372,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.5009668221375116
+      },
+      "export": {
+        "face": 6922,
+        "y_mm": 786.4969985027544,
+        "abs_normal_y": 0.9959539881549416,
+        "nearest_other_mm": 0.5030019740827356
+      }
+    },
+    {
+      "xz_mm": [
+        599.1396508728179,
+        -404.788029925187
+      ],
+      "queries": [
+        {
+          "width_px": 401,
+          "grid_boundary": false,
+          "site": "pin-12-1",
+          "phase": 34,
+          "patch": 0,
+          "signed_mm": 0.5239914235698473
+        },
+        {
+          "width_px": 401,
+          "grid_boundary": false,
+          "site": "pin-12-1",
+          "phase": 34,
+          "patch": 3,
+          "signed_mm": 0.5239914235698473
+        }
+      ],
+      "signed_mm": 0.5239914235698961,
+      "source": {
+        "face": 163588,
+        "y_mm": 785.8867455505728,
+        "abs_normal_y": 0.991445226629305,
+        "nearest_other_mm": 0.20836518589698017
+      },
+      "export": {
+        "face": 47511,
+        "y_mm": 786.4107369741427,
+        "abs_normal_y": 0.991897123303051,
+        "nearest_other_mm": 0.2119712669058913
+      }
+    },
+    {
+      "xz_mm": [
+        951.857855361596,
+        -552.4189526184539
+      ],
+      "queries": [
+        {
+          "width_px": 401,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 0,
+          "patch": 0,
+          "signed_mm": -0.5111613877428756
+        }
+      ],
+      "signed_mm": -0.5111613877428454,
+      "source": {
+        "face": 68086,
+        "y_mm": 787.0000004768372,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.5090932227133349
+      },
+      "export": {
+        "face": 6922,
+        "y_mm": 786.4888390890943,
+        "abs_normal_y": 0.9959539881549416,
+        "nearest_other_mm": 0.5111613877428454
+      }
+    },
+    {
+      "xz_mm": [
+        951.857855361596,
+        -552.0199501246883
+      ],
+      "queries": [
+        {
+          "width_px": 401,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 1,
+          "patch": 0,
+          "signed_mm": -0.5190908586875098
+        }
+      ],
+      "signed_mm": -0.5190908586874912,
+      "source": {
+        "face": 68063,
+        "y_mm": 787.0000004768372,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.516990610924591
+      },
+      "export": {
+        "face": 6922,
+        "y_mm": 786.4809096181497,
+        "abs_normal_y": 0.9959539881549416,
+        "nearest_other_mm": 0.5190908586874912
+      }
+    },
+    {
+      "xz_mm": [
+        951.857855361596,
+        -551.6209476309227
+      ],
+      "queries": [
+        {
+          "width_px": 401,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 2,
+          "patch": 0,
+          "signed_mm": -0.5069670605496457
+        }
+      ],
+      "signed_mm": -0.5069670605496412,
+      "source": {
+        "face": 68039,
+        "y_mm": 787.0000004768373,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.5045153118726974
+      },
+      "export": {
+        "face": 6923,
+        "y_mm": 786.4930334162876,
+        "abs_normal_y": 0.9951638895940463,
+        "nearest_other_mm": 0.5069670605495276
+      }
+    },
+    {
+      "xz_mm": [
+        951.4588528678304,
+        -552.4189526184539
+      ],
+      "queries": [
+        {
+          "width_px": 401,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 56,
+          "patch": 0,
+          "signed_mm": -0.5462791725596716
+        }
+      ],
+      "signed_mm": -0.5462791725595935,
+      "source": {
+        "face": 68087,
+        "y_mm": 787.0000004768372,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.544068920556812
+      },
+      "export": {
+        "face": 6922,
+        "y_mm": 786.4537213042776,
+        "abs_normal_y": 0.9959539881549416,
+        "nearest_other_mm": 0.5462791725595935
+      }
+    },
+    {
+      "xz_mm": [
+        951.4588528678304,
+        -552.0199501246883
+      ],
+      "queries": [
+        {
+          "width_px": 401,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 57,
+          "patch": 0,
+          "signed_mm": -0.5542086435043059
+        }
+      ],
+      "signed_mm": -0.554208643504353,
+      "source": {
+        "face": 68063,
+        "y_mm": 787.0000004768372,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.5519663087680582
+      },
+      "export": {
+        "face": 6922,
+        "y_mm": 786.4457918333328,
+        "abs_normal_y": 0.9959539881549416,
+        "nearest_other_mm": 0.554208643504353
+      }
+    },
+    {
+      "xz_mm": [
+        951.4588528678304,
+        -551.6209476309227
+      ],
+      "queries": [
+        {
+          "width_px": 401,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 58,
+          "patch": 0,
+          "signed_mm": -0.5441700798560767
+        }
+      ],
+      "signed_mm": -0.5441700798561442,
+      "source": {
+        "face": 68039,
+        "y_mm": 787.0000004768372,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.5415384132702313
+      },
+      "export": {
+        "face": 6923,
+        "y_mm": 786.455830396981,
+        "abs_normal_y": 0.9951638895940463,
+        "nearest_other_mm": 0.5441700798561442
+      }
+    },
+    {
+      "xz_mm": [
+        951.8333333333334,
+        -552.1666666666666
+      ],
+      "queries": [
+        {
+          "width_px": 480,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 51,
+          "patch": 0,
+          "signed_mm": -0.5183334066675149
+        }
+      ],
+      "signed_mm": -0.5183334066674661,
+      "source": {
+        "face": 68063,
+        "y_mm": 787.0000004768372,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.5162362235644452
+      },
+      "export": {
+        "face": 6922,
+        "y_mm": 786.4816670701697,
+        "abs_normal_y": 0.9959539881549416,
+        "nearest_other_mm": 0.5183334066674661
+      }
+    },
+    {
+      "xz_mm": [
+        951.8333333333334,
+        -551.8333333333334
+      ],
+      "queries": [
+        {
+          "width_px": 480,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 52,
+          "patch": 0,
+          "signed_mm": -0.5161327269175287
+        }
+      ],
+      "signed_mm": -0.5161327269174762,
+      "source": {
+        "face": 68062,
+        "y_mm": 787.000000476837,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.5136366520660101
+      },
+      "export": {
+        "face": 6923,
+        "y_mm": 786.4838677499196,
+        "abs_normal_y": 0.9951638895940463,
+        "nearest_other_mm": 0.5161327269175899
+      }
+    },
+    {
+      "xz_mm": [
+        951.8333333333334,
+        -551.5
+      ],
+      "queries": [
+        {
+          "width_px": 480,
+          "grid_boundary": false,
+          "site": "bushing-3-2",
+          "phase": 53,
+          "patch": 0,
+          "signed_mm": -0.5053359693701909
+        }
+      ],
+      "signed_mm": -0.5053359693700941,
+      "source": {
+        "face": 68039,
+        "y_mm": 787.000000476837,
+        "abs_normal_y": 1.0,
+        "nearest_other_mm": 0.5020868848889048
+      },
+      "export": {
+        "face": 6923,
+        "y_mm": 786.494664507467,
+        "abs_normal_y": 0.9951638895940463,
+        "nearest_other_mm": 0.5053359693702077
+      }
+    }
+  ],
+  "scope": "World XZ pixel centers deduplicated by rational coordinates. Depth is export minus source Y. Distances to opposite triangle surfaces are local, not global maxima."
+}

@@ -15651,3 +15651,16 @@ We compared identical pixel queries across the flat input, the synthetic shared 
 Every retained export query hit a surface. Every owner disagreement also exceeded the depth tolerance and occurred at a pin site. A name change alone cannot account for those differences. At 401 px six additional depth discrepancies occurred on bushing 3-2 and two on pin 12-1 despite matching labels. Counts include repeated pixel centers. The shared scene serves as an offline control and has no service result.
 
 Run `python -m scripts.workcell_instance_transfer workcell_glb.low.glb` on the archived export for [family counts and depth witnesses](workcell-instance-transfer-v1.json).
+
+### Distinct rays behind the depth discrepancies
+
+The 17 depth-only queries correspond to 15 distinct world-space rays. We preserved the original pixel rounding, flagged one query on a grid boundary and grouped the resulting centers by exact rational XZ coordinates. Independent triangle intersections reproduced every signed depth difference within 10⁻⁸ mm.
+
+| Site | Rays | Export minus source Y | Export hit to nearest source surface |
+| --- | ---: | ---: | ---: |
+| Bushing 3-2 | 14 | −0.5542 to −0.5030 mm | 0.5030 to 0.5542 mm |
+| Pin 12-1 | 1 | +0.5240 mm | 0.2120 mm |
+
+At the bushing, all 14 export hits were over 0.5 mm from the nearest source triangle. The pin discrepancy exceeds the same threshold along the viewing direction, yet a closer surface exists laterally. These are local observations at selected rays. They do not establish a whole-part distance or identify the optimizer operation responsible.
+
+Run `python -m scripts.workcell_depth_witnesses workcell_glb.low.glb` with the archived WEB 400 export for [world rays and triangle witnesses](workcell-depth-witnesses-v1.json).
