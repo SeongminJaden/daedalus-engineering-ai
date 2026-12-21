@@ -881,3 +881,5 @@ For a future APP comparison, keep the jaw pitch at 5 µm and the pin pitch at 2.
 Keep the [14-site overlay](workcell-jaw-overlay-14-v1.glb) offline as a paired control. Its site selection comes from WEB 400. For any future APP export, score the unmodified export first and retain the fixed site list even when new locations fail.
 
 The [independent-origin control](workcell-web-400-independent-origins.json) places the tightest corrected travel at bushing-3-4, jaw index 23 and pin index 9. Retain this pair alongside equal-origin probes for a future comparison.
+
+For future exports, recompute the [continuous phase cover](workcell-web-400-phase-cover.json) with measured jaw targets. Keep the source pin control separate. An unresolved phase square requires a tighter bound or a demonstrated counterexample before recording a failure.

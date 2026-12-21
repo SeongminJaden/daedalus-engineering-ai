@@ -1,0 +1,227 @@
+{
+  "calibrated_offsets_nm": [
+    0.05,
+    -0.03
+  ],
+  "cases": {
+    "2": {
+      "corners": [
+        {
+          "candidates": [
+            2
+          ],
+          "selected_wall_mm": 2,
+          "status": "selected"
+        },
+        {
+          "candidates": [
+            2
+          ],
+          "selected_wall_mm": 2,
+          "status": "selected"
+        },
+        {
+          "candidates": [
+            2
+          ],
+          "selected_wall_mm": 2,
+          "status": "selected"
+        },
+        {
+          "candidates": [
+            2
+          ],
+          "selected_wall_mm": 2,
+          "status": "selected"
+        }
+      ],
+      "decision": {
+        "candidates": [
+          2
+        ],
+        "selected_wall_mm": 2,
+        "status": "selected"
+      },
+      "raw_synthetic_nm": [
+        -3.9540120646913897,
+        -2.1729629371708437
+      ],
+      "start_gravity_correction_nm": [
+        0.0,
+        0.10256483373627212,
+        0.03109379822062852,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unknown_offset_control": {
+        "candidates": [
+          2,
+          3
+        ],
+        "selected_wall_mm": null,
+        "status": "unknown_offsets"
+      }
+    },
+    "3": {
+      "corners": [
+        {
+          "candidates": [
+            3
+          ],
+          "selected_wall_mm": 3,
+          "status": "selected"
+        },
+        {
+          "candidates": [
+            3
+          ],
+          "selected_wall_mm": 3,
+          "status": "selected"
+        },
+        {
+          "candidates": [
+            3
+          ],
+          "selected_wall_mm": 3,
+          "status": "selected"
+        },
+        {
+          "candidates": [
+            3
+          ],
+          "selected_wall_mm": 3,
+          "status": "selected"
+        }
+      ],
+      "decision": {
+        "candidates": [
+          3
+        ],
+        "selected_wall_mm": 3,
+        "status": "selected"
+      },
+      "raw_synthetic_nm": [
+        -4.157293717141659,
+        -2.234590284995513
+      ],
+      "start_gravity_correction_nm": [
+        0.0,
+        -0.10071681871399729,
+        -0.030533549604040644,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unknown_offset_control": {
+        "candidates": [
+          2,
+          3
+        ],
+        "selected_wall_mm": null,
+        "status": "unknown_offsets"
+      }
+    }
+  },
+  "channels": [
+    "j2_shoulder",
+    "j3_elbow"
+  ],
+  "common_midpoint_controls": {
+    "at_registered_bound": {
+      "candidates": [],
+      "selected_wall_mm": null,
+      "status": "inconsistent"
+    },
+    "at_threshold": {
+      "candidates": [
+        2,
+        3
+      ],
+      "selected_wall_mm": null,
+      "status": "ambiguous"
+    }
+  },
+  "content_sha256": "b9bc0d3534eb95559acbf634cc06062355e042caf014d95e44ade1f3365297bc",
+  "error_nm": 0.001,
+  "first_ambiguous_total_channel_bound_nm": 0.1016408262251347,
+  "geometry_sha256": "82f40825789cd85264591a5e69465040fc302bff6f58f86818342e709137ac74",
+  "holding_torque_nm_by_wall": {
+    "2": [
+      -0.0,
+      -4.0040120646913895,
+      -2.142962937170844,
+      0.0013460055622968121,
+      -0.5742781817517923,
+      -1.223960050568407e-17
+    ],
+    "2.5": [
+      -0.0,
+      -4.106576898427662,
+      -2.1740567353914724,
+      0.0013460055622968121,
+      -0.5742781817517923,
+      -1.223960050568407e-17
+    ],
+    "3": [
+      -0.0,
+      -4.207293717141659,
+      -2.204590284995513,
+      0.0013460055622968121,
+      -0.5742781817517923,
+      -1.223960050568407e-17
+    ]
+  },
+  "largest_gap_channel": "j2_shoulder",
+  "midpoint_sha256": "1e018e6b0327e2a16aca777942bdda03866e465d343751f1bcbcfc434872f631",
+  "model_difference_channels_nm": [
+    -0.2032816524502694,
+    -0.061627347824669165
+  ],
+  "payload_kg": 0.25,
+  "q_rad": [
+    -0.08325366449304543,
+    2.6179938779914944,
+    0.5235987755982988,
+    -0.007866302358000819,
+    -0.2895759806784855,
+    -3.08001334538303e-19
+  ],
+  "schema": "daedalus.bc_single_reading.v1",
+  "scope": "Synthetic stationary point load at the common initial pose. Unique selection requires known channel offsets or a total error bound including residual bias. Unknown independent offsets force abstention. Equal inclusive boxes of radius e first touch at half the largest channel separation. Correction is selected model gravity minus 2.5 mm model gravity at this pose only; recompute at later configurations. No dynamic compensation, sensor accuracy, physical settling or shorter route verified.",
+  "source_sha256": "9c0a2e440d8cf35e678f9e63224885c36805cfb6b05b033e53632605b533eaac",
+  "tool_transform_base": [
+    [
+      -0.9552324454865124,
+      -0.28392997245414814,
+      -0.08315495073682655,
+      -0.545568507741732
+    ],
+    [
+      0.2855370509326927,
+      -0.9583353875904762,
+      -0.007866221232141101,
+      0.29249069596939425
+    ],
+    [
+      -0.07745687596668357,
+      -0.03125788914816286,
+      0.9965055828902731,
+      -0.04516291874518594
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "v_rad_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

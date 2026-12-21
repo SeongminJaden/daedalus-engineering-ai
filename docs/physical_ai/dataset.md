@@ -1426,3 +1426,5 @@ The [selected task archive](embodiment-behavior-clone-selected-task-v1.json) pai
 The [route comparison](embodiment-behavior-clone-route-cost-v1.json) adds one simulated 3 mm known-wall trajectory. The 2 mm stopped control and both direct and selected pairs retain their original lineage.
 
 Keep both [higher-gain timeouts](embodiment-behavior-clone-integral-gain-v1.json) paired with their baseline arrival states. Downstream task scores are missing because the calibration gate never opened.
+
+The [single-reading archive](embodiment-behavior-clone-single-reading-v1.json) reuses the initial measurement from each paired trajectory. Its eight synthetic perturbations and abstention controls add no independent hardware samples.

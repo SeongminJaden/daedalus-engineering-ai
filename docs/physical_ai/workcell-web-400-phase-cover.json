@@ -1,0 +1,1069 @@
+{
+  "schema": "daedalus.phase_cover.v1",
+  "parent_sha256": "601058a0f8d183baa28a0676a2eeacb5796764bfeecb8b1e8fe71a10bd81d1b9",
+  "sites": {
+    "bushing-0-0": {
+      "pin_center_um": [
+        -0.00024214386880625649,
+        -0.009421695142451975
+      ],
+      "pin_gap_um": 1.2133363598285314,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -27.5,
+            37.5
+          ],
+          "peak_um": 98.07959312880715,
+          "travel_um": 79.7579679342652
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-0-1": {
+      "pin_center_um": [
+        0.0005215406447424307,
+        -0.009410258289989497
+      ],
+      "pin_gap_um": 1.2136491559084348,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            -2.5
+          ],
+          "peak_um": 84.264,
+          "travel_um": 36.83181415895294
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-0-2": {
+      "pin_center_um": [
+        -0.004768371580174053,
+        -0.00952568206394581
+      ],
+      "pin_gap_um": 1.2123452092171974,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            -2.5
+          ],
+          "peak_um": 21.084067811865474,
+          "travel_um": 36.828727983431975
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-0-3": {
+      "pin_center_um": [
+        -0.0002421438688108143,
+        -0.0022691377694103393
+      ],
+      "pin_gap_um": 1.2179160633441093,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            -2.5
+          ],
+          "peak_um": 62.17706781186547,
+          "travel_um": 36.83705913679105
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-0-4": {
+      "pin_center_um": [
+        0.0005215406447456213,
+        -0.0022577009169428438
+      ],
+      "pin_gap_um": 1.2175737543326903,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -7.5,
+            -12.5
+          ],
+          "peak_um": 96.79339828220178,
+          "travel_um": 47.76267605244604
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-0-5": {
+      "pin_center_um": [
+        -0.004768371580186145,
+        -0.0023731246908985973
+      ],
+      "pin_gap_um": 1.213262985567356,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            37.5
+          ],
+          "peak_um": 99.397,
+          "travel_um": 69.72243049621312
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-0-6": {
+      "pin_center_um": [
+        -0.0002421438687842858,
+        -0.00011504802161114793
+      ],
+      "pin_gap_um": 1.2179160633441342,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            -2.5
+          ],
+          "peak_um": 97.07000000000001,
+          "travel_um": 36.83892463877588
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-0-7": {
+      "pin_center_um": [
+        0.0005215406447128438,
+        -0.00012648487407784816
+      ],
+      "pin_gap_um": 1.2175737543327223,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -22.5,
+            -2.5
+          ],
+          "peak_um": 95.415,
+          "travel_um": 54.984269493742545
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-0-8": {
+      "pin_center_um": [
+        -0.004768371580180366,
+        -1.106110011279311e-05
+      ],
+      "pin_gap_um": 1.213262985567356,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            -2.5
+          ],
+          "peak_um": 21.085067811865475,
+          "travel_um": 36.835455835947926
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-1-0": {
+      "pin_center_um": [
+        0.004736122952022866,
+        -0.009893666319173728
+      ],
+      "pin_gap_um": 1.2051723231051952,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -12.5,
+            -2.5
+          ],
+          "peak_um": 97.46300000000001,
+          "travel_um": 45.41135760021156
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-1-1": {
+      "pin_center_um": [
+        -0.0017881393485893351,
+        -0.009064535830055034
+      ],
+      "pin_gap_um": 1.2151379067909538,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            -2.5
+          ],
+          "peak_um": 87.827,
+          "travel_um": 36.831162263457685
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-1-2": {
+      "pin_center_um": [
+        -0.0054172656811077935,
+        -0.00946419037153736
+      ],
+      "pin_gap_um": 1.2073884132741455,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            -2.5
+          ],
+          "peak_um": 21.084067811865474,
+          "travel_um": 36.82831245012368
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-1-3": {
+      "pin_center_um": [
+        0.005364418027926055,
+        -0.0028343127290017503
+      ],
+      "pin_gap_um": 1.2157906414096509,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -7.5,
+            -12.5
+          ],
+          "peak_um": 98.29739828220178,
+          "travel_um": 47.76495942450288
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-1-4": {
+      "pin_center_um": [
+        -0.0017881393485902556,
+        -0.001911978457010376
+      ],
+      "pin_gap_um": 1.2163930715793967,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            -2.5
+          ],
+          "peak_um": 21.084067811865474,
+          "travel_um": 36.836218386874215
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-1-5": {
+      "pin_center_um": [
+        -0.00541726568109309,
+        -0.0023116329984871906
+      ],
+      "pin_gap_um": 1.2075030128167263,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            7.5,
+            -2.5
+          ],
+          "peak_um": 98.602,
+          "travel_um": 40.873151430623274
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-1-6": {
+      "pin_center_um": [
+        0.005364418027944596,
+        0.00045012693890634413
+      ],
+      "pin_gap_um": 1.2157906414090291,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            2.5
+          ],
+          "peak_um": 21.057067811865476,
+          "travel_um": 36.834723944046544
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-1-7": {
+      "pin_center_um": [
+        -0.0017881393379640662,
+        -0.00047220733335519977
+      ],
+      "pin_gap_um": 1.2163930715870173,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            -2.5
+          ],
+          "peak_um": 21.085067811865475,
+          "travel_um": 36.8372365073608
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-1-8": {
+      "pin_center_um": [
+        -0.00541726568084677,
+        -7.255279165265832e-05
+      ],
+      "pin_gap_um": 1.207503012816339,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            -22.5
+          ],
+          "peak_um": 95.79199999999999,
+          "travel_um": 54.98246661277391
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-2-0": {
+      "pin_center_um": [
+        0.0011920928955080937,
+        -0.011029086269676358
+      ],
+      "pin_gap_um": 1.2038264298521426,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            -2.5
+          ],
+          "peak_um": 21.084067811865474,
+          "travel_um": 36.83019582581636
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-2-1": {
+      "pin_center_um": [
+        -0.0009175977599944196,
+        -0.00957422114020242
+      ],
+      "pin_gap_um": 1.201725543790559,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            -2.5
+          ],
+          "peak_um": 21.085067811865475,
+          "travel_um": 36.83141804986287
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-2-2": {
+      "pin_center_um": [
+        0.0013793765331864085,
+        -0.007511972479055351
+      ],
+      "pin_gap_um": 1.2112646416879063,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            -2.5
+          ],
+          "peak_um": 21.082067811865475,
+          "travel_um": 36.832548696144116
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-2-3": {
+      "pin_center_um": [
+        -0.003700520137819434,
+        -0.0019668274222955457
+      ],
+      "pin_gap_um": 1.2013689752429073,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            12.5
+          ],
+          "peak_um": 99.614,
+          "travel_um": 45.410993163853725
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-2-4": {
+      "pin_center_um": [
+        -0.00037390937371723876,
+        -0.004067475246961547
+      ],
+      "pin_gap_um": 1.2058793713824603,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            7.5,
+            -12.5
+          ],
+          "peak_um": 98.0653982822018,
+          "travel_um": 47.7611041366505
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-2-5": {
+      "pin_center_um": [
+        0.002389037810170315,
+        -0.0015298748245960653
+      ],
+      "pin_gap_um": 1.2161399756745208,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            -2.5
+          ],
+          "peak_um": 92.44506781186548,
+          "travel_um": 36.83606369601782
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-2-6": {
+      "pin_center_um": [
+        -0.003700520137811255,
+        -0.00041735836871847047
+      ],
+      "pin_gap_um": 1.2013689752429109,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            -2.5
+          ],
+          "peak_um": 21.085067811865475,
+          "travel_um": 36.83592328999667
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-2-7": {
+      "pin_center_um": [
+        -0.0003739093737117237,
+        0.0016832894559510312
+      ],
+      "pin_gap_um": 1.2058793713824567,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            2.5
+          ],
+          "peak_um": 21.058067811865477,
+          "travel_um": 36.83738015408983
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-2-8": {
+      "pin_center_um": [
+        0.009576572943528629,
+        -0.0006461935115476739
+      ],
+      "pin_gap_um": 1.210561068789465,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            -2.5
+          ],
+          "peak_um": 21.083067811865476,
+          "travel_um": 36.83160843491303
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-3-0": {
+      "pin_center_um": [
+        0.010733832120795154,
+        -0.010733832120791698
+      ],
+      "pin_gap_um": 1.2048698712626287,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            -2.5
+          ],
+          "peak_um": 94.538,
+          "travel_um": 36.82365483387038
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-3-1": {
+      "pin_center_um": [
+        0.0035812747477403564,
+        -0.010733832120795251
+      ],
+      "pin_gap_um": 1.2048698712626287,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            -2.5
+          ],
+          "peak_um": 70.57,
+          "travel_um": 36.828713904347794
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-3-2": {
+      "pin_center_um": [
+        -0.00119708895674276,
+        -0.01073383212079889
+      ],
+      "pin_gap_um": 1.2048698712626145,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -2.5,
+            -2.5
+          ],
+          "peak_um": 21.083067811865476,
+          "travel_um": 36.830400904528894
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-3-3": {
+      "pin_center_um": [
+        0.010733832120787034,
+        -0.0035812747477433154
+      ],
+      "pin_gap_um": 1.2048698712626322,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            -2.5
+          ],
+          "peak_um": 68.131,
+          "travel_um": 36.8287139043478
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-3-4": {
+      "pin_center_um": [
+        0.0035812747477464543,
+        -0.0035812747477469544
+      ],
+      "pin_gap_um": 1.2256873413566503,
+      "leaves": [
+        {
+          "phase_center_um": [
+            1.25,
+            1.25
+          ],
+          "half_width_um": 1.25,
+          "jaw_center_um": [
+            -13.75,
+            46.25
+          ],
+          "peak_um": 99.54279656440357,
+          "travel_um": 79.39154202170104
+        },
+        {
+          "phase_center_um": [
+            0.625,
+            3.125
+          ],
+          "half_width_um": 0.625,
+          "jaw_center_um": [
+            -9.375,
+            48.125
+          ],
+          "peak_um": 98.47124355825669,
+          "travel_um": 79.25428013159151
+        },
+        {
+          "phase_center_um": [
+            0.3125,
+            4.0625
+          ],
+          "half_width_um": 0.3125,
+          "jaw_center_um": [
+            -9.6875,
+            49.0625
+          ],
+          "peak_um": 97.14541834353192,
+          "travel_um": 79.86421052518867
+        },
+        {
+          "phase_center_um": [
+            0.3125,
+            4.6875
+          ],
+          "half_width_um": 0.3125,
+          "jaw_center_um": [
+            -14.6875,
+            44.6875
+          ],
+          "peak_um": 99.98473830264517,
+          "travel_um": 77.02624485920298
+        },
+        {
+          "phase_center_um": [
+            0.9375,
+            4.0625
+          ],
+          "half_width_um": 0.3125,
+          "jaw_center_um": [
+            -14.0625,
+            44.0625
+          ],
+          "peak_um": 99.98473830264517,
+          "travel_um": 76.2309027679107
+        },
+        {
+          "phase_center_um": [
+            0.9375,
+            4.6875
+          ],
+          "half_width_um": 0.3125,
+          "jaw_center_um": [
+            -14.0625,
+            44.6875
+          ],
+          "peak_um": 99.54279656440359,
+          "travel_um": 76.82260064151735
+        },
+        {
+          "phase_center_um": [
+            1.875,
+            3.125
+          ],
+          "half_width_um": 0.625,
+          "jaw_center_um": [
+            -8.125,
+            48.125
+          ],
+          "peak_um": 99.35512703473988,
+          "travel_um": 78.99440928788945
+        },
+        {
+          "phase_center_um": [
+            1.875,
+            4.375
+          ],
+          "half_width_um": 0.625,
+          "jaw_center_um": [
+            -13.125,
+            44.375
+          ],
+          "peak_um": 99.54279656440357,
+          "travel_um": 76.62613733176487
+        },
+        {
+          "phase_center_um": [
+            3.75,
+            1.25
+          ],
+          "half_width_um": 1.25,
+          "jaw_center_um": [
+            -11.25,
+            46.25
+          ],
+          "peak_um": 99.35512703473988,
+          "travel_um": 78.65641800398569
+        },
+        {
+          "phase_center_um": [
+            3.125,
+            3.125
+          ],
+          "half_width_um": 0.625,
+          "jaw_center_um": [
+            -11.875,
+            48.125
+          ],
+          "peak_um": 96.70347660529032,
+          "travel_um": 79.86057402479648
+        },
+        {
+          "phase_center_um": [
+            3.125,
+            4.375
+          ],
+          "half_width_um": 0.625,
+          "jaw_center_um": [
+            -11.875,
+            44.375
+          ],
+          "peak_um": 99.35512703473988,
+          "travel_um": 76.25510106321182
+        },
+        {
+          "phase_center_um": [
+            4.375,
+            3.125
+          ],
+          "half_width_um": 0.625,
+          "jaw_center_um": [
+            -10.625,
+            48.125
+          ],
+          "peak_um": 97.5873600817735,
+          "travel_um": 79.5431633196346
+        },
+        {
+          "phase_center_um": [
+            4.0625,
+            4.0625
+          ],
+          "half_width_um": 0.3125,
+          "jaw_center_um": [
+            -10.9375,
+            44.0625
+          ],
+          "peak_um": 99.79706877298148,
+          "travel_um": 75.31074903064295
+        },
+        {
+          "phase_center_um": [
+            4.0625,
+            4.6875
+          ],
+          "half_width_um": 0.3125,
+          "jaw_center_um": [
+            -10.9375,
+            44.6875
+          ],
+          "peak_um": 99.35512703473988,
+          "travel_um": 75.91381142670573
+        },
+        {
+          "phase_center_um": [
+            4.53125,
+            3.90625
+          ],
+          "half_width_um": 0.15625,
+          "jaw_center_um": [
+            -10.46875,
+            48.90625
+          ],
+          "peak_um": 96.48250573616953,
+          "travel_um": 79.69921399738887
+        },
+        {
+          "phase_center_um": [
+            4.53125,
+            4.21875
+          ],
+          "half_width_um": 0.15625,
+          "jaw_center_um": [
+            -10.46875,
+            44.21875
+          ],
+          "peak_um": 99.79706877298146,
+          "travel_um": 75.14942335010099
+        },
+        {
+          "phase_center_um": [
+            4.84375,
+            3.90625
+          ],
+          "half_width_um": 0.15625,
+          "jaw_center_um": [
+            -10.15625,
+            48.90625
+          ],
+          "peak_um": 96.70347660529032,
+          "travel_um": 79.62830881310263
+        },
+        {
+          "phase_center_um": [
+            4.84375,
+            4.21875
+          ],
+          "half_width_um": 0.15625,
+          "jaw_center_um": [
+            -10.15625,
+            49.21875
+          ],
+          "peak_um": 96.48250573616953,
+          "travel_um": 79.93291324341249
+        },
+        {
+          "phase_center_um": [
+            4.6875,
+            4.6875
+          ],
+          "half_width_um": 0.3125,
+          "jaw_center_um": [
+            -10.3125,
+            44.6875
+          ],
+          "peak_um": 99.79706877298148,
+          "travel_um": 75.75452307206598
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-3-5": {
+      "pin_center_um": [
+        -0.0011970889567261794,
+        -0.0035812747477433154
+      ],
+      "pin_gap_um": 1.2256873413566503,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -7.5,
+            -7.5
+          ],
+          "peak_um": 98.16593218813452,
+          "travel_um": 43.9065238526587
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-3-6": {
+      "pin_center_um": [
+        0.010733832121852376,
+        0.001197088957806475
+      ],
+      "pin_gap_um": 1.2048698712611223,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            2.5
+          ],
+          "peak_um": 21.056067811865475,
+          "travel_um": 36.830400904527394
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-3-7": {
+      "pin_center_um": [
+        0.0035812747488151724,
+        0.0011970889578101138
+      ],
+      "pin_gap_um": 1.2256873413567568,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            2.5,
+            2.5
+          ],
+          "peak_um": 78.20753390593273,
+          "travel_um": 36.83545611229086
+        }
+      ],
+      "unresolved": []
+    },
+    "bushing-3-8": {
+      "pin_center_um": [
+        0.00010764106448077603,
+        -0.00010764106446597007
+      ],
+      "pin_gap_um": 1.2255515668279813,
+      "leaves": [
+        {
+          "phase_center_um": [
+            2.5,
+            2.5
+          ],
+          "half_width_um": 2.5,
+          "jaw_center_um": [
+            -7.5,
+            7.5
+          ],
+          "peak_um": 98.15493218813452,
+          "travel_um": 43.91005480415057
+        }
+      ],
+      "unresolved": []
+    }
+  },
+  "scope": "Independent continuous origins for 5 \u00b5m jaws and 2.5 \u00b5m pins. Fixed source pin facets, frozen jaw overlay and 14 \u00b5m endpoint disks. Conservative floating-point bounds. Unresolved cells do not imply failure."
+}

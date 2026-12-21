@@ -15105,3 +15105,13 @@ We crossed 25 held-out jaw origins with 25 held-out pin origins at each of 36 si
 At bushing-3-4 the overlay required 77.912 µm with jaw origin 23 and pin origin 9, leaving 2.088 µm of travel. The previous shared-origin maximum was 76.541 µm. These are enumerated grid phases on one fixture. The counts do not estimate a field failure rate.
 
 Run `python -m scripts.workcell_independent_origins` for the [failed index pairs and limiting commands](workcell-web-400-independent-origins.json).
+
+### Continuous command origins
+
+We constructed a command for every independent jaw and pin grid origin under the same static assumptions. The nearest pin node to the center of maximum clearance differs by at most 1.25 µm per axis. Checking that entire square against the bore facets left at least 1.201 µm of clearance after the 14 µm positioning allowance.
+
+For each jaw phase square we fixed an integer lattice index and translated its command with the phase. At the square corners we checked jaw supports, command radius and distance to every pin rounding corner. Convexity bounds each quantity throughout the box. We added 28 µm to the travel bound for independent endpoint errors. When one index could not cover a square, we split it into four.
+
+A single square covered each of 35 sites. Bushing-3-4 required 19 squares in this construction. All 54 squares together gave a maximum travel bound of 79.933 µm against 80 µm. This conservative upper bound exceeds the sampled maximum of 77.912 µm. The calculation uses floating-point geometry, a fixed overlay and source bores. It does not cover part deformation or motion between commands.
+
+Run `python -m scripts.workcell_phase_cover` for the [phase squares and command bounds](workcell-web-400-phase-cover.json).

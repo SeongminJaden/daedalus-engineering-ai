@@ -17628,3 +17628,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Higher integral gain](pai-4-demonstrations.md#integral-gain-and-the-calibration-deadline) missed both 72-update deadlines. Next evaluate a feedforward gravity correction from a synthetic static reading at the common start. Check whether one pose can identify both wall models under known 250 g load and bounded channel error before simulating a shorter route. Retain ambiguity cases.
 
 [Independent origins](pai-2-compression.md#independent-jaw-and-pin-origins) left 2.088 µm travel margin after correction. Next test whether continuous phase coverage can be certified or falsified for the frozen layer, starting with the tightest site. All 17 reports remain New without replies, release 2.0.16. No service run or cloud launch. WEB quote, APP eligibility and billing remain pending.
+
+### 2026-12-21 KST — Initial torque and continuous phase coverage
+
+[Single-pose identification](pai-4-demonstrations.md#one-stationary-torque-reading) passed eight synthetic corners with calibrated offsets. Next route the single-reading choice into direct matched approach and task replay. Reuse identical trajectories only after validating the dispatch, plant and initial state. Preserve abstentions and quantify acquisition time break-even.
+
+[Phase coverage](pai-2-compression.md#continuous-command-origins) closed all 36 sites under the static assumptions. Next leave the grid study and audit existing job 400 and 619 cable controls for a distinct inspection or routing consequence before adding any new case. All 17 reports remain New without replies, release 2.0.16. No new WEB job or APP launch. Pricing and APP eligibility remain pending.

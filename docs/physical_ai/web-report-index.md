@@ -345,3 +345,5 @@ Job 400 — [coupled pitch control](pai-2-compression.md#coupled-command-pitch) 
 Job 400 — [held-out origins](pai-2-compression.md#held-out-command-origins) produced 554 of 900 feasible pairs with WEB targets and 900 with the frozen overlay. Only the command phases changed. This is an offline control.
 
 Job 400 — [independent grid origins](pai-2-compression.md#independent-jaw-and-pin-origins) left 2.088 µm travel margin in the tightest corrected pair. This offline comparison uses the frozen 14-site correction.
+
+Job 400 — [continuous origin coverage](pai-2-compression.md#continuous-command-origins) bounded static travel by 79.933 µm with the frozen overlay and source bores. The proof uses 54 phase squares across 36 sites.

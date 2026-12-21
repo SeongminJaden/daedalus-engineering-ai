@@ -1043,3 +1043,18 @@ Would a higher integral gain shorten the hold? We replayed the same arrival stat
 The higher gain reduced final speed on both arms but increased position error. Neither reached the required 13 consecutive poses within 0.5 mm and 1 mm/s. Neither achieved 12 consecutive commands within 1 mN·m of static gravity torque at the shoulder and elbow. Neither clipped torque or failed sampled clearance. Both stopped at the deadline without a downstream task. These two simulations test one gain change.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_integral_gain` for the [failed holds and command histories](embodiment-behavior-clone-integral-gain-v1.json).
+
+### One stationary torque reading
+
+We tested whether the common starting pose alone distinguishes the two forearms. The selector received simultaneous synthetic shoulder and elbow readings, calibrated offsets and a known 250 g point load. We checked the initial joint pose against the archived approach and evaluated gravity with both static equilibrium and inverse dynamics.
+
+The models differed by 203.282 mN·m at the shoulder and 61.627 mN·m at the elbow. All eight error corners at ±1 mN·m identified the installed wall. With equal independent error bounds the prediction boxes first touch at half the larger separation, ±101.641 mN·m per channel. The selector abstained at the common midpoint at that bound. Unknown independent offsets also led to abstention.
+
+| Wall | Shoulder correction | Elbow correction |
+| --- | ---: | ---: |
+| 2 mm | +0.102565 N·m | +0.031094 N·m |
+| 3 mm | −0.100717 N·m | −0.030534 N·m |
+
+The corrections apply to the 2.5 mm model at the initial pose only. A moving controller must recompute gravity with the selected geometry. Physical bias stability and the time required to obtain a stationary reading remain unmeasured.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_single_reading` for the [decision boundaries and initial corrections](embodiment-behavior-clone-single-reading-v1.json).
