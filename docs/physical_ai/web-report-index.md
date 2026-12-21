@@ -343,3 +343,5 @@ Job 400 follow-up — [source pin resolution](pai-2-compression.md#source-pin-re
 Job 400 — [coupled pitch control](pai-2-compression.md#coupled-command-pitch) isolated 14 sites with residual jaw or travel failures after refining the pin grid. No additional service run.
 
 Job 400 — [held-out origins](pai-2-compression.md#held-out-command-origins) produced 554 of 900 feasible pairs with WEB targets and 900 with the frozen overlay. Only the command phases changed. This is an offline control.
+
+Job 400 — [independent grid origins](pai-2-compression.md#independent-jaw-and-pin-origins) left 2.088 µm travel margin in the tightest corrected pair. This offline comparison uses the frozen 14-site correction.

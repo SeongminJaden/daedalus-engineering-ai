@@ -3536,3 +3536,5 @@ The [release-pose selector](pai-4-demonstrations.md#selecting-a-model-at-the-obs
 [Frozen task replay](pai-4-demonstrations.md#frozen-task-after-model-selection) met all waypoint limits after selection. The 2 mm design spent 17 more updates in calibration than the 3 mm design under the same controller.
 
 [Matched route controls](pai-4-demonstrations.md#separating-route-and-controller-costs) assign 68 additional updates to the stop on each arm. The common controller added another 90 updates on the 2 mm arm and 73 on the 3 mm arm.
+
+[Raising integral gain](pai-4-demonstrations.md#integral-gain-and-the-calibration-deadline) reduced terminal speed but increased terminal error for both wall thicknesses. Both missed the original 1.5 s deadline.

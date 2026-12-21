@@ -15092,3 +15092,16 @@ We froze the 14 sites that failed with the original WEB jaw targets at 5 µm jaw
 All 346 failures occurred at the 14 selected sites. The largest required shift after correction was 76.541 µm at bushing-3-4, including endpoint errors. The [overlay](workcell-jaw-overlay-14-v1.glb) saved only 2,856 bytes because the full layer already shares a single mesh across instances. This experiment tests new grid phases on one fixture. Transfer to other fixtures remains open.
 
 Run `python -m scripts.workcell_overlay_holdout` for the [site selection, failures and largest shift](workcell-web-400-overlay-holdout.json).
+
+### Independent jaw and pin origins
+
+We crossed 25 held-out jaw origins with 25 held-out pin origins at each of 36 sites. Each pair used the shortest feasible nominal move plus 28 µm for independent endpoint errors. The 900 equal-origin cases reproduced the previous failure indices.
+
+| Jaw targets | Feasible | No jaw command | Travel above 80 µm |
+| --- | ---: | ---: | ---: |
+| WEB export | 13,839 | 3,675 | 4,986 |
+| Frozen 14-site overlay | 22,500 | 0 | 0 |
+
+At bushing-3-4 the overlay required 77.912 µm with jaw origin 23 and pin origin 9, leaving 2.088 µm of travel. The previous shared-origin maximum was 76.541 µm. These are enumerated grid phases on one fixture. The counts do not estimate a field failure rate.
+
+Run `python -m scripts.workcell_independent_origins` for the [failed index pairs and limiting commands](workcell-web-400-independent-origins.json).

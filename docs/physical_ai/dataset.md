@@ -1424,3 +1424,5 @@ The [selected controller traces](embodiment-behavior-clone-selected-leg-v1.json)
 The [selected task archive](embodiment-behavior-clone-selected-task-v1.json) pairs task traces by plant and frozen reference. The two direct controls reuse earlier trajectories. Count each control once across comparisons.
 
 The [route comparison](embodiment-behavior-clone-route-cost-v1.json) adds one simulated 3 mm known-wall trajectory. The 2 mm stopped control and both direct and selected pairs retain their original lineage.
+
+Keep both [higher-gain timeouts](embodiment-behavior-clone-integral-gain-v1.json) paired with their baseline arrival states. Downstream task scores are missing because the calibration gate never opened.

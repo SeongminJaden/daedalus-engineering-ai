@@ -17622,3 +17622,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Matched controls](pai-4-demonstrations.md#separating-route-and-controller-costs) took 5.750 s on both stopped routes. Next test whether one bounded change to the integral gain qualifies both walls within the original 72 updates. Preserve torque, clearance, command residual and motion gates and any failures.
 
 [The 14-site overlay](pai-2-compression.md#held-out-command-origins) restored all 346 failures on 25 new phases. Next test independent pin and jaw origins using separable feasible sets and worst paired travel, retaining the frozen sites. All 17 reports remain New without replies on 2.0.16. WEB pricing and APP eligibility and billing remain unresolved. No service run or cloud launch.
+
+### 2026-12-21 KST — Integral gain and independent origins
+
+[Higher integral gain](pai-4-demonstrations.md#integral-gain-and-the-calibration-deadline) missed both 72-update deadlines. Next evaluate a feedforward gravity correction from a synthetic static reading at the common start. Check whether one pose can identify both wall models under known 250 g load and bounded channel error before simulating a shorter route. Retain ambiguity cases.
+
+[Independent origins](pai-2-compression.md#independent-jaw-and-pin-origins) left 2.088 µm travel margin after correction. Next test whether continuous phase coverage can be certified or falsified for the frozen layer, starting with the tightest site. All 17 reports remain New without replies, release 2.0.16. No service run or cloud launch. WEB quote, APP eligibility and billing remain pending.

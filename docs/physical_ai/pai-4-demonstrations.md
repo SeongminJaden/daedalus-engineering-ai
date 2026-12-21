@@ -1030,3 +1030,16 @@ We compared three simulated routes for each arm with a 250 g payload and the sam
 The known-wall stop added 68 control intervals on each arm. The common controller required 90 and 73 additional intervals respectively. Both exceeded the original 72-update intermediate hold budget before the extension. All completed routes passed the four waypoint checks. The timing difference includes settling under different feedback laws. Sensor acquisition, identification compute and switching latency remain unmeasured.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_route_cost` for the [paired comparisons and 3 mm control trace](embodiment-behavior-clone-route-cost-v1.json).
+
+### Integral gain and the calibration deadline
+
+Would a higher integral gain shorten the hold? We replayed the same arrival states with a gain of 64 s⁻³ instead of 48 s⁻³. Each hold lasted 72 updates at 48 Hz. Both simulations retained the 2.5 mm controller model, 250 g load and 3 rad/s² integral cap.
+
+| Installed wall | Final error at 48 / 64 s⁻³ | Final speed at 48 / 64 s⁻³ | Peak command residual at 64 s⁻³, last 12 updates |
+| --- | ---: | ---: | ---: |
+| 2 mm | 0.703 / 1.335 mm | 2.483 / 1.063 mm/s | 2.683 mN·m |
+| 3 mm | 0.759 / 0.797 mm | 2.135 / 0.620 mm/s | 3.769 mN·m |
+
+The higher gain reduced final speed on both arms but increased position error. Neither reached the required 13 consecutive poses within 0.5 mm and 1 mm/s. Neither achieved 12 consecutive commands within 1 mN·m of static gravity torque at the shoulder and elbow. Neither clipped torque or failed sampled clearance. Both stopped at the deadline without a downstream task. These two simulations test one gain change.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_integral_gain` for the [failed holds and command histories](embodiment-behavior-clone-integral-gain-v1.json).
