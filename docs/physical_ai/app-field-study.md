@@ -851,3 +851,5 @@ Use the [36-site control](workcell-web-400-jaw-pin.json) to compare jaw-only and
 On sites where a shared command fails despite feasible jaws, compare the required planar shift with the [WEB 400 reference pairs](workcell-web-400-jaw-separation.json). Report jaw-only failures separately.
 
 For a future workcell export, reuse the [bounded grid](workcell-web-400-jaw-grid.json) and separate jaw feasibility, pin clearance and travel failures. The reference contains source and WEB data only.
+
+For future grid comparisons retain the same origin across both commands. Record site identities alongside aggregate pass counts as in the [WEB phase sweep](workcell-web-400-jaw-origins.json).

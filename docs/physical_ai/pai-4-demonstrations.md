@@ -839,3 +839,20 @@ Differencing two poses cancels each offset. If each reading can move by ε, the 
 The selector abstained on both boundary examples. An independent linear program over the four readings found no ambiguous input after reducing the bound by 0.000001 N·m. Pose errors, changing offsets and hardware noise remain unmeasured.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_ambiguity` to reproduce the [boundary readings and exact ratios](embodiment-behavior-clone-ambiguity-v1.json).
+
+### Choosing two calibration poses along the approach
+
+We sampled nine reference poses at 12-tick intervals on the original 96-tick approach. For each pair we predicted shoulder and elbow torques at rest with a 250 g payload. At the assumed ±0.001 N·m bound, 33 of 36 pairs distinguished both walls. All pairs retained positive static torque headroom.
+
+Four pairs offered a trade-off between added time and the smallest error bound that admits both walls. Each began at tick 0. The second pose is indexed on the original path, before retiming.
+
+| Second pose | Ambiguity threshold | Added motion ticks | Added time including acquisition |
+| --- | ---: | ---: | ---: |
+| 60 | 0.023464 N·m | 37 | 0.871 s |
+| 72 | 0.023119 N·m | 26 | 0.642 s |
+| 84 | 0.021200 N·m | 13 | 0.371 s |
+| 96 | 0.020730 N·m | 0 | 0.100 s |
+
+The endpoint pair needs no interior stop. The tick 60 pair gives the greatest separation. For each segment of fractional joint distance d, a rest-to-rest quintic takes the ceiling of 96√d ticks to respect the original peak speed and acceleration. Timing includes 50 ms per simultaneous reading pair. Selection becomes available only after the second measurement. Earlier motion still depends on the initial controller. Loaded settling, clearance and dynamic torque on the revised paths remain unverified.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_pose_pairs` to reproduce the [pose rankings and static signals](embodiment-behavior-clone-pose-pairs-v1.json).

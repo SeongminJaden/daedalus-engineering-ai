@@ -315,3 +315,5 @@ The [free-running clock comparison](pai-2-compression.md#free-running-encoder-cl
 The [separate command study](pai-2-compression.md#separating-jaw-and-pin-commands) bounds the lateral shift required by the 13 additional failures in WEB 400. The largest minimum was 77.548 µm.
 
 The [grid command comparison](pai-2-compression.md#grid-commands-under-positioning-error) distinguishes sites without a feasible jaw position from those exceeding the travel budget. With 5 µm errors, the WEB 400 targets passed at 29 of 36 sites.
+
+The [grid-origin sweep](pai-2-compression.md#command-grid-origin-sensitivity) found two phase-sensitive sites at smaller errors. At 5 µm error, all 25 tested origins retained the same seven WEB 400 failures.

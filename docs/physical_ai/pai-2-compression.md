@@ -14893,3 +14893,17 @@ We enumerated a 5 µm square grid within command radii of 150 µm for the jaws a
 At bushing-3-6, the continuous 77.548 µm shift increased to 87.321 µm on the grid even with zero positioning error. Every selected pin command passed a triangle sweep after displacement toward its closest bore facet. The pin uses the source geometry throughout. The travel test bounds the separation of endpoints and leaves the intermediate path untested.
 
 Run `python -m scripts.workcell_jaw_grid` for the [grid commands and failure categories](workcell-web-400-jaw-grid.json).
+
+### Command grid origin sensitivity
+
+We shifted the 5 µm command grid in 1 µm increments on each axis. Each of the 25 origins applied to both operations and all sites. Commands were selected again at each origin while the fixture remained fixed. Every zero-origin result reproduced the preceding study.
+
+| Position error radius | Source passes per origin | WEB 400 passes per origin | Site sensitive to origin |
+| --- | ---: | ---: | --- |
+| 0 µm | 36 | 31 or 32 | bushing-2-0 passed 23 of 25 |
+| 2 µm | 36 | 30 or 31 | bushing-1-2 passed 10 of 25 |
+| 5 µm | 36 | 29 | None |
+
+At 5 µm error the same three sites lacked a feasible jaw command and the same four exceeded the travel limit at every tested origin. These counts describe a discrete sweep. The analysis uses the source bore facets and does not model motion between commands.
+
+Run `python -m scripts.workcell_jaw_origins` for the [worst cases and failed origins](workcell-web-400-jaw-origins.json).

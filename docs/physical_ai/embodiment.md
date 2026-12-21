@@ -3508,3 +3508,5 @@ The [recovery comparison](pai-4-demonstrations.md#recovery-from-the-failed-hold)
 [Preflight selection](pai-4-demonstrations.md#selecting-the-forearm-model-before-approach) compares the cost of identifying a wall before approach with recovery after failure. The estimated time advantage depends on whether the two measurement poses are already on the route.
 
 The [continuous ambiguity threshold](pai-4-demonstrations.md#when-two-wall-models-fit-the-same-readings) quantifies how well the two static poses distinguish forearm geometry under unknown payload and channel offsets. The threshold depends on the pose pair.
+
+[Calibration pose selection](pai-4-demonstrations.md#choosing-two-calibration-poses-along-the-approach) treats measurement location as a design variable. Compare separation with retiming cost and the point at which the controller can use the new estimate.

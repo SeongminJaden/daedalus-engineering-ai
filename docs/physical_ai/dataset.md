@@ -1396,3 +1396,5 @@ The [recovered task](embodiment-behavior-clone-recovered-task-v1.json) belongs t
 The [preflight records](embodiment-behavior-clone-preflight-v1.json) summarize synthetic sensor perturbations in the existing development lineage. Keep ambiguous and inconsistent readings as blocked decisions. Acquisition costs are scenario assumptions.
 
 Keep the [boundary readings](embodiment-behavior-clone-ambiguity-v1.json) with their preflight parents in the development split. Both constructed examples require abstention. Their alternate payloads describe competing fits to the same observations.
+
+The [36 calibration pairs](embodiment-behavior-clone-pose-pairs-v1.json) share nine reference poses from a single development approach. Keep the rankings together. Static torque predictions at these poses do not constitute independent dynamic episodes.

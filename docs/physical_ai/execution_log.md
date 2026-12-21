@@ -17538,3 +17538,9 @@ The [recovered task](pai-4-demonstrations.md#task-completion-after-model-correct
 The [ambiguity threshold](pai-4-demonstrations.md#when-two-wall-models-fit-the-same-readings) was 0.02186532 N·m per reading for both arms. Next rank candidate calibration pose pairs along the verified approach by model separation and incremental stop cost. Distinguish hypothetical static holds from measured dynamic readings.
 
 [WEB 400 grid commands](pai-2-compression.md#grid-commands-under-positioning-error) passed at 29 of 36 returned sites with 5 µm errors. Next separate resolution from grid origin by testing paired lateral offsets of the quantization grid, retaining worst cases. All 17 reports remain New with no replies, changelog 2.0.16. No service run or cloud launch. WEB pricing and APP device eligibility and billing remain unverified.
+
+### 2026-12-21 KST — Calibration pose pairs and grid offsets
+
+[Pose selection](pai-4-demonstrations.md#choosing-two-calibration-poses-along-the-approach) found four trade-offs among 36 static pairs. Next simulate the first leg to the strongest second pose (original tick 60, retimed to 82 ticks) with the stale and matched controllers on the loaded 2 mm plant. Check actual pose, speed and settling before treating any reading as static.
+
+[Grid offsets](pai-2-compression.md#command-grid-origin-sensitivity) left the same 29 WEB 400 sites passing at 5 µm error. Next quantify whether a finer grid can recover the four travel failures under the same endpoint errors using continuous lower bounds. All 17 reports remain New without replies, release 2.0.16. WEB pricing and APP eligibility and billing remain unverified. No new service run or cloud launch.
