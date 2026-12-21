@@ -283,3 +283,5 @@ Job 400 · [Spatial calibration](pai-2-compression.md#calibration-across-bore-lo
 Job 400 · [Edge registration and contact](pai-2-compression.md#contact-after-edge-registration) localizes every accepted simulated slip to tray 2. The two remaining phases at 4096 px each put all nine pins in contact with the source geometry.
 
 Job 400 · [Motion components](pai-2-compression.md#separating-translation-and-rotation) isolate X translation as sufficient for both 4096 px incidents. At 2048 px the phase and pin counts move in opposite directions when yaw is removed.
+
+Job 400 · [Direction sweep](pai-2-compression.md#directional-transfer-of-the-edge-check) reproduces a 45° failure missed by cardinal directions under an X-only secondary limit. All motion and camera observations are synthetic.

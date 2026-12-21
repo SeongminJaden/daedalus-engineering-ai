@@ -1364,3 +1364,5 @@ The [equal-time comparison](embodiment-behavior-clone-access-matched-v1.json) sh
 The [fixed-pause record](embodiment-behavior-clone-access-split-v1.json) preserves a forced start after 20 stationary updates. Retain the negative dwell label even though every task knot passes. Treat all three schedules as paired outcomes on one development case.
 
 The [static entry archive](embodiment-behavior-clone-entry-load-v1.json) contains six posture hashes paired across three section choices and two gravity cases. Join on schedule, source plant rate and posture hash. The plant rate describes the source of the angles. Only the 3 mm section generated those trajectories. Keep static estimates separate from loaded episodes.
+
+The [point mass archive](embodiment-behavior-clone-payload-terms-v1.json) hashes position and velocity together. Join on schedule and source rate within the 3 mm development arm. These rows verify model terms at unloaded states and do not count as loaded episodes.

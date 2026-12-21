@@ -14651,3 +14651,19 @@ We froze the accepted edge-reference slip phases before changing the commanded t
 At 4096 px the X estimates of 18.981 and 18.124 µm each sufficed to cause contact in every bore. At 2048 px removing rotation cleared 14 pin contacts and introduced 63 others. This reduced the number of affected phases while increasing the total number of interfering insertions. Subtracting the simulated slip preserves estimation error and rotation but requires knowledge of the imposed displacement.
 
 Run `python -m scripts.workcell_edge_motion` for [per-phase counts and minimum radial gaps](workcell-edge-motion-400.json).
+
+### Directional transfer of the edge check
+
+We selected two limits on the 2048 px positive X case. Both retain the original 10 µm radial agreement requirement on the raw edge median. Each uses the largest integer limit from 1 to 10 µm that admitted zero pin contacts. The radial limit was 7 µm and the absolute X limit was 5 µm.
+
+We froze both limits and rotated the imposed 20 µm displacement through 24 directions in 15° steps at 4096 px. Each direction uses four trays and 256 synthetic camera phases. Each motion class therefore has 24,576 tray phases. The earlier positive X incident informed the experiment. The view change reuses the same export.
+
+| Rule | Rigid phases retained | Slip phases accepted | Pin contacts |
+| --- | ---: | ---: | ---: |
+| Original 10 µm | 12,380 | 501 | 4,509 |
+| Additional X limit | 6,144 | 38 | 342 |
+| Tighter radial limit | 6,144 | 0 | 0 |
+
+Both fitted rules rejected every positive X slip at 4096 px. Only the diagonal at 45° defeated the X limit, with all nine pins interfering in each of 38 accepted phases. The tighter radial limit rejected 75% of genuine translations. This loss of useful placements limits its practical value even on this fixture.
+
+Run `python -m scripts.workcell_edge_direction` for the [training grid and frozen decisions by angle](workcell-edge-direction-400.json).

@@ -618,3 +618,19 @@ The 136-tick direct approach at 384 Hz supplied the limiting posture for every l
 Holding torque uses a 10 N·m limit. The comparison excludes joint compliance, torsion, dynamic payload forces and manufacturing defects. No material strength allowable was applied. Each section needs a loaded trajectory evaluation before comparing controller performance.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_entry_load` for [paired load cases and signed joint torques](embodiment-behavior-clone-entry-load-v1.json).
+
+### Point payload dynamics at task entry
+
+We evaluated a 0.250 kg point mass at the tool centre on the six archived position and velocity pairs of the 3 mm arm. For the translational Jacobian J, the added inertia is m JᵀJ. Holding torque opposes the payload weight. The velocity term projects the point acceleration at zero joint acceleration back onto the joint axes. The model assumes rigid attachment and zero intrinsic rotational inertia.
+
+The added yaw inertia ranged from 0.05682 to 0.05704 kg·m². The largest additional holding torque was 1.171 N·m. The largest velocity contribution was 2.425 µN·m at these low entry speeds. We checked the implementation using finite differences of tool position, Cartesian kinetic energy and direct moments about the joint axes.
+
+| Independent check | Maximum absolute discrepancy |
+| --- | ---: |
+| Inertia matrix entry | 3.73 × 10⁻¹² kg·m² or less |
+| Kinetic energy | 2.14 × 10⁻¹⁴ J or less |
+| Gravity moment | 2.23 × 10⁻¹⁶ N·m or less |
+| Archived static torque increment | 5.56 × 10⁻¹⁶ N·m or less |
+| Velocity contribution | 8.44 × 10⁻¹⁴ N·m or less |
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_payload_terms` for [matrices and residuals by state](embodiment-behavior-clone-payload-terms-v1.json). These checks use unloaded trajectories. Loaded tracking performance remains open.

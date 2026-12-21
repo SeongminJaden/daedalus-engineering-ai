@@ -1,0 +1,847 @@
+{
+  "schema": "daedalus.workcell_edge_direction.v1",
+  "calibration_sha256": "4b88425c0f9bf864b5dc4cf4b8c26c3e17cb9807572b1f5b6ccb0437334cb571",
+  "motion_sha256": "4308f62db6e9a9b22bf83cf79c84c0edf70fdf19698cea5282427e9478419948",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "training": {
+    "radial": [
+      {
+        "limit_um": 0,
+        "rigid": 0,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 1,
+        "rigid": 2,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 2,
+        "rigid": 7,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 3,
+        "rigid": 34,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 4,
+        "rigid": 72,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 5,
+        "rigid": 136,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 6,
+        "rigid": 194,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 7,
+        "rigid": 258,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 8,
+        "rigid": 329,
+        "slip": 3,
+        "contacts": 15
+      },
+      {
+        "limit_um": 9,
+        "rigid": 400,
+        "slip": 19,
+        "contacts": 115
+      },
+      {
+        "limit_um": 10,
+        "rigid": 504,
+        "slip": 58,
+        "contacts": 431
+      }
+    ],
+    "x": [
+      {
+        "limit_um": 0,
+        "rigid": 0,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 1,
+        "rigid": 95,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 2,
+        "rigid": 166,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 3,
+        "rigid": 223,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 4,
+        "rigid": 250,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 5,
+        "rigid": 261,
+        "slip": 0,
+        "contacts": 0
+      },
+      {
+        "limit_um": 6,
+        "rigid": 284,
+        "slip": 1,
+        "contacts": 3
+      },
+      {
+        "limit_um": 7,
+        "rigid": 346,
+        "slip": 3,
+        "contacts": 9
+      },
+      {
+        "limit_um": 8,
+        "rigid": 414,
+        "slip": 22,
+        "contacts": 140
+      },
+      {
+        "limit_um": 9,
+        "rigid": 481,
+        "slip": 47,
+        "contacts": 332
+      },
+      {
+        "limit_um": 10,
+        "rigid": 504,
+        "slip": 58,
+        "contacts": 431
+      }
+    ]
+  },
+  "rows": [
+    {
+      "width_px": 2048,
+      "angle_deg": 0,
+      "shift_xz_um": [
+        20.0,
+        0.0
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 504,
+        "slip": 58,
+        "contacts": 431
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 258,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 261,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 0,
+      "shift_xz_um": [
+        20.0,
+        0.0
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 517,
+        "slip": 2,
+        "contacts": 18
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 15,
+      "shift_xz_um": [
+        19.318516525781398,
+        5.176380902050401
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 517,
+        "slip": 211,
+        "contacts": 1899
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 30,
+      "shift_xz_um": [
+        17.3205080756888,
+        10.0
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 513,
+        "slip": 245,
+        "contacts": 2205
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 45,
+      "shift_xz_um": [
+        14.142135623731,
+        14.142135623731
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 517,
+        "slip": 38,
+        "contacts": 342
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 38,
+          "contacts": 342
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 60,
+      "shift_xz_um": [
+        10.0,
+        17.3205080756888
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 515,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 75,
+      "shift_xz_um": [
+        5.176380902050401,
+        19.318516525781398
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 518,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 90,
+      "shift_xz_um": [
+        0.0,
+        20.0
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 517,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 105,
+      "shift_xz_um": [
+        -5.176380902050401,
+        19.318516525781398
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 514,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 120,
+      "shift_xz_um": [
+        -10.0,
+        17.3205080756888
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 517,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 135,
+      "shift_xz_um": [
+        -14.142135623731,
+        14.142135623731
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 517,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 150,
+      "shift_xz_um": [
+        -17.3205080756888,
+        10.0
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 516,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 165,
+      "shift_xz_um": [
+        -19.318516525781398,
+        5.176380902050401
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 515,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 180,
+      "shift_xz_um": [
+        -20.0,
+        0.0
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 514,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 195,
+      "shift_xz_um": [
+        -19.318516525781398,
+        -5.176380902050401
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 521,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 210,
+      "shift_xz_um": [
+        -17.3205080756888,
+        -10.0
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 518,
+        "slip": 5,
+        "contacts": 45
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 225,
+      "shift_xz_um": [
+        -14.142135623731,
+        -14.142135623731
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 513,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 240,
+      "shift_xz_um": [
+        -10.0,
+        -17.3205080756888
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 516,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 255,
+      "shift_xz_um": [
+        -5.176380902050401,
+        -19.318516525781398
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 517,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 270,
+      "shift_xz_um": [
+        0.0,
+        -20.0
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 514,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 285,
+      "shift_xz_um": [
+        5.176380902050401,
+        -19.318516525781398
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 513,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 300,
+      "shift_xz_um": [
+        10.0,
+        -17.3205080756888
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 517,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 315,
+      "shift_xz_um": [
+        14.142135623731,
+        -14.142135623731
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 516,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 330,
+      "shift_xz_um": [
+        17.3205080756888,
+        -10.0
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 514,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "angle_deg": 345,
+      "shift_xz_um": [
+        19.318516525781398,
+        -5.176380902050401
+      ],
+      "baseline": {
+        "limit_um": 10,
+        "rigid": 514,
+        "slip": 0,
+        "contacts": 0
+      },
+      "selected": {
+        "radial": {
+          "limit_um": 7,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        },
+        "x": {
+          "limit_um": 5,
+          "rigid": 256,
+          "slip": 0,
+          "contacts": 0
+        }
+      }
+    }
+  ],
+  "scope": "Raw edge median, 10 \u00b5m radial prerequisite. Zero withholds all. Four trays, 256 synthetic phases each. Same archived export throughout. Contacts count pins."
+}

@@ -17442,3 +17442,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Entry load cases](pai-4-demonstrations.md#forearm-wall-thickness-under-static-load) show a 39% increase in peak normal stress with a 1 mm wall reduction from 3 mm. Next verify the point payload contribution to joint inertia and gravity against independent energy and moment calculations before rerunning the frozen controller under load.
 
 [Motion decomposition](pai-2-compression.md#separating-translation-and-rotation) reproduces both 4096 px interference cases with X alone. Next test whether a directional gate fitted on 2048 px observations transfers to 4096 px, scoring contacts and retained rigid translations on all trays. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Point mass dynamics and diagonal slip
+
+[Payload increments](pai-4-demonstrations.md#point-payload-dynamics-at-task-entry) agree with independent force moments, energy and finite differences at six states. Next replay the 96-tick approach with a 0.250 kg plant and an unchanged unloaded controller at 192 Hz. Bound the settling window, retain timeouts and compare against the unloaded trace before extending to compensated control.
+
+[Directional transfer](pai-2-compression.md#directional-transfer-of-the-edge-check) found 342 accepted contacts at 45° despite clean cardinal directions. Next check a distinct marker displacement magnitude with the limits frozen and compare how many rigid phases each tray retained. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

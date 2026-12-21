@@ -819,3 +819,5 @@ For a future desktop export, record nominal bore centres before fitting. Reserve
 Use the [two 4096 px slip phases](workcell-edge-contacts-400.json) as fixed stress cases for future desktop comparisons. Recompute the gate on the new export and evaluate all nine pins on the original geometry. Record rejection separately from accepted clear insertion. Keep the full phase sweep for denominators.
 
 After identifying accepted slip phases, freeze their indices and compare full commands with translation alone. Count affected phases and affected pins separately. The [archived motion controls](workcell-edge-motion-400.json) include an ideal correction that requires the true marker displacement.
+
+Include 45° alongside the four cardinal directions in the desktop comparison. Freeze limits before scoring, and report retained rigid phases alongside pin contacts. The [WEB replay](workcell-edge-direction-400.json) shows why a clean cardinal sweep alone is insufficient.
