@@ -58,6 +58,15 @@ def gaps(intervals,count):
     return missing
 
 
+def rim_arcs(mesh,axis,radius,floor):
+    intervals = []
+    for tri in mesh.triangles[mesh.triangles[:,:,1].max(axis=1)>=floor]:
+        poly = clip(tri,1,floor,1)
+        if len(poly)>=3:
+            intervals.extend(arcs((poly[:,[0,2]]-axis)/radius))
+    return intervals
+
+
 def study(export):
     archive = prior.pixels.archive("workcell-bore-sampling-v1.json",PARENT)
     pin = prior.pixels.archive("workcell-pin-visibility-400.json",archive["pin_sha256"])
@@ -76,11 +85,7 @@ def study(export):
         axis = box.mean(axis=0)[[0,2]]
         lo,hi = archive["cases"][name]["contact"]["depth_mm"]
         floor = box[1,1]-(lo+archive["target_mm"])/1000
-        intervals = []
-        for tri in mesh.triangles[mesh.triangles[:,:,1].max(axis=1)>=floor]:
-            poly = clip(tri,1,floor,1)
-            if len(poly)>=3:
-                intervals.extend(arcs((poly[:,[0,2]]-axis)/radius))
+        intervals = rim_arcs(mesh,axis,radius,floor)
         layouts = {}
         for count in (128,256,512):
             missing = gaps(intervals,count)

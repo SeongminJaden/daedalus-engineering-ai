@@ -1,0 +1,379 @@
+{
+  "schema": "daedalus.bore_offset.v1",
+  "parent_sha256": "4a134eef299735eef42f3b5d54179365bb98bf2e49fdcd02ed7840221aec8e6c",
+  "site": "bushing-3-5",
+  "rays": 512,
+  "contact_mm": [
+    0.0744051736266873,
+    0.07440587398139131
+  ],
+  "cases": [
+    {
+      "offset_um": 0,
+      "heading_deg": 0,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 10,
+      "heading_deg": 0,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 10,
+      "heading_deg": 45,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 10,
+      "heading_deg": 90,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 10,
+      "heading_deg": 135,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 10,
+      "heading_deg": 180,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 10,
+      "heading_deg": 225,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 10,
+      "heading_deg": 270,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 10,
+      "heading_deg": 315,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.06314209965613214,
+        "phase_deg": 0.22967650807118056,
+        "depth_mm": 0.1252863938789872,
+        "error_lower_mm": 0.0508805198975959
+      }
+    },
+    {
+      "offset_um": 25,
+      "heading_deg": 0,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 1.0,
+        "phase_deg": 0.3515625,
+        "depth_mm": 0.14363754039237175,
+        "error_lower_mm": 0.06923166641098044
+      }
+    },
+    {
+      "offset_um": 25,
+      "heading_deg": 45,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 25,
+      "heading_deg": 90,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 25,
+      "heading_deg": 135,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 25,
+      "heading_deg": 180,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 25,
+      "heading_deg": 225,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 25,
+      "heading_deg": 270,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.30799681736669576,
+        "phase_deg": 0.12202948384724713,
+        "depth_mm": 0.12863323971357143,
+        "error_lower_mm": 0.05422736573218012
+      }
+    },
+    {
+      "offset_um": 25,
+      "heading_deg": 315,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 1.0,
+        "phase_deg": 0.3515625,
+        "depth_mm": 0.15074747367049834,
+        "error_lower_mm": 0.07634159968910703
+      }
+    },
+    {
+      "offset_um": 50,
+      "heading_deg": 0,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 1.0,
+        "phase_deg": 0.3515625,
+        "depth_mm": 0.20014569224235945,
+        "error_lower_mm": 0.12573981826096814
+      }
+    },
+    {
+      "offset_um": 50,
+      "heading_deg": 45,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.4881118305042884,
+        "phase_deg": 0.5146101029609932,
+        "depth_mm": 0.1313621476540794,
+        "error_lower_mm": 0.056956273672688074
+      }
+    },
+    {
+      "offset_um": 50,
+      "heading_deg": 90,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 50,
+      "heading_deg": 135,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 50,
+      "heading_deg": 180,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 50,
+      "heading_deg": 225,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 50,
+      "heading_deg": 270,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 1.0,
+        "phase_deg": 0.3515625,
+        "depth_mm": 0.15907954348415299,
+        "error_lower_mm": 0.08467366950276167
+      }
+    },
+    {
+      "offset_um": 50,
+      "heading_deg": 315,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 1.0,
+        "phase_deg": 0.3515625,
+        "depth_mm": 0.21436555879861263,
+        "error_lower_mm": 0.13995968481722132
+      }
+    },
+    {
+      "offset_um": 100,
+      "heading_deg": 0,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 1.0,
+        "phase_deg": 0.3515625,
+        "depth_mm": 0.35471163054601185,
+        "error_lower_mm": 0.28030575656462053
+      }
+    },
+    {
+      "offset_um": 100,
+      "heading_deg": 45,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 1.0,
+        "phase_deg": 0.3515625,
+        "depth_mm": 0.1623701090354146,
+        "error_lower_mm": 0.08796423505402329
+      }
+    },
+    {
+      "offset_um": 100,
+      "heading_deg": 90,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 100,
+      "heading_deg": 135,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 100,
+      "heading_deg": 180,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 100,
+      "heading_deg": 225,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 0.0
+      }
+    },
+    {
+      "offset_um": 100,
+      "heading_deg": 270,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 1.0,
+        "phase_deg": 0.3515625,
+        "depth_mm": 0.23102969842625498,
+        "error_lower_mm": 0.15662382444486367
+      }
+    },
+    {
+      "offset_um": 100,
+      "heading_deg": 315,
+      "early": {
+        "phase_fraction": 0.0
+      },
+      "late": {
+        "phase_fraction": 1.0,
+        "phase_deg": 0.3515625,
+        "depth_mm": 0.3831513636588513,
+        "error_lower_mm": 0.30874548967745996
+      }
+    }
+  ],
+  "scope": "Optical XZ offsets from +X toward +Z. Physical pin fixed. Phase fractions use opposite outer limits of the contact bracket for 50 micrometer errors. Only sampled offsets are tested. Each adverse interval set has one direct witness."
+}

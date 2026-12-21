@@ -18,7 +18,9 @@ def run(wall):
     return from_arrival(wall,parent,first_hold["status"],hold.fb.KD)
 
 
-def from_arrival(wall,parent,first_hold_status,damping):
+def from_arrival(wall,parent,first_hold_status,damping,*,proportional=hold.fb.KP):
+    if not np.isfinite(proportional) or proportional<0:
+        raise ValueError("Expected finite nonnegative proportional gain")
     if not np.isfinite(damping) or damping<0:
         raise ValueError("Expected finite nonnegative damping")
     src=hold.fb.dynamics.load(*leg.outbound.extension.SOURCE)
@@ -53,7 +55,7 @@ def from_arrival(wall,parent,first_hold_status,damping):
     failure=None
     for tick in range(72):
         feedback=np.clip(feedback+src["ki_s3"]*(target-q)/fb.HZ,-caps,caps)
-        request=access.loaded.payload.torque(ctrl,q,v,fb.KP*(target-q)-damping*v+feedback,
+        request=access.loaded.payload.torque(ctrl,q,v,proportional*(target-q)-damping*v+feedback,
                                              None,delta=delta,payload_kg=src["payload_kg"])
         applied=np.clip(request,-10.,10.)
         static=joint_torques(plant,q,density,tip_force_n=src["payload_kg"]*gravity_vector())

@@ -1516,3 +1516,5 @@ The [damping trial](embodiment-behavior-clone-detour-damping-v1.json) stores dis
 The [revised return](embodiment-behavior-clone-detour-damped-return-v1.json) inherits each higher-damping release and preserves the original moving gains. Its destination states belong to this adaptation only.
 
 The [revised destination record](embodiment-behavior-clone-detour-damped-destination-v1.json) stores a null completion time for the 3 mm timeout. Exclude that censored time from completed-duration comparisons.
+
+The [destination gain pairs](embodiment-behavior-clone-detour-proportional-v1.json) share arrival states and simulation lineage. Keep each pair in the same split and preserve the 3 mm baseline timeout as censored duration.

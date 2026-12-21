@@ -971,3 +971,5 @@ For future APP geometry, compare the complete bore to the [clipped optical regio
 Use the [256 and 512 direction layouts](pai-2-compression.md#angular-sampling-around-the-pin-rim) as future APP controls. Compute a fresh triangle sweep for each placement and retain every sampled rotation.
 
 Apply the [continuous phase calculation](pai-2-compression.md#continuous-angular-coverage-at-the-pin-rim) to each future registered export independently. Compare a failing rotation with direct depth queries before treating a gap as observed.
+
+For a future approved APP export, compare centered and shifted 512-ray rings against that export’s own contact bracket. The [WEB offsets](pai-2-compression.md#optical-center-sensitivity) define a control protocol only.

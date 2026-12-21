@@ -1648,3 +1648,16 @@ The revised controller applies 13.2 s⁻¹ damping during both holds and retains
 The thin arm required four additional updates in total. The thicker arm missed the last destination window solely because tool speed exceeded 1 mm/s at updates 60 through 64. Its completion time remains unknown. Both command residual windows passed at update 12. Neither simulation clipped torque or violated travel limits. Sampled clearance exceeded 66.6 mm. The structural results for the original trajectories do not cover these revised trajectories.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_damped_destination` for the [matched destination records](embodiment-behavior-clone-detour-damped-destination-v1.json).
+
+### Destination proportional gain
+
+We replayed the same simulated arrivals and carried integral states with destination proportional gain increased from 36 to 39.6 s⁻². Damping remained 13.2 s⁻¹ and integral gain remained 48 s⁻³. Each hold required a continuous 250 ms window satisfying both motion and command criteria within 72 updates at 48 Hz.
+
+| Wall | First hold ticks | Destination at 36 | Destination at 39.6 | Revised total |
+|---|---:|---:|---:|---:|
+| 2 mm | 62 | 57 | 54 | 3.4583 s |
+| 3 mm | 71 | Timeout | 71 | 4.0000 s |
+
+Neither revised trial clipped torque or exceeded travel. Minimum sampled clearance was 66.636 and 66.618 mm respectively. The thicker arm retained just one tick of margin at each hold. Two selected arrivals cannot establish robustness. The revised loads require a separate structural replay.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_proportional` for the [paired traces](embodiment-behavior-clone-detour-proportional-v1.json).

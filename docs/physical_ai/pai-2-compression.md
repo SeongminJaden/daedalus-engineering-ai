@@ -15742,3 +15742,19 @@ For each isolated WEB 400 bushing we clipped the triangles at the clear end of t
 At 256 directions on bushing 3-5, 7.23% of the phase interval lacked coverage. A rotation of 1.3018° yielded an error of at least 52.08 µm. The 512-direction result covers the continuous phase model on these meshes only. It assumes exact axes and point rays.
 
 Run `python -m scripts.workcell_bore_phase workcell_glb.low.glb` for the [phase fractions and failing rotations](workcell-bore-phase-v1.json).
+
+### Optical center sensitivity
+
+On bushing 3-5 of WEB export 400 we translated the 512-ray ring in XZ while keeping the physical pin and contact bracket fixed. We integrated over one angular sampling period and checked the midpoint of the widest adverse interval by direct rays for each affected case. A late reading exceeds the upper contact bound by more than 50 µm. An early reading precedes the lower bound by more than 50 µm.
+
+| Offset (µm) | Headings with late readings | Headings late throughout |
+|---:|---:|---:|
+| 0 | 0/1 | 0 |
+| 10 | 1/8 | 0 |
+| 25 | 3/8 | 2 |
+| 50 | 4/8 | 3 |
+| 100 | 4/8 | 4 |
+
+At 10 µm along 315° from +X toward +Z, 6.31% of angular phases gave late readings. At 25 µm along +X every phase did. No sampled offset produced an early reading. The test isolates registration sensitivity on one exported mesh. It gives neither a camera noise distribution nor a bound between sampled headings.
+
+Run `python -m scripts.workcell_bore_offset workcell_glb.low.glb` with the archived export for [offsets and witnesses](workcell-bore-offset-v1.json).

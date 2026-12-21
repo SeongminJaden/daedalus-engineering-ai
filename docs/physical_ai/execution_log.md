@@ -17898,3 +17898,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Revised destination](pai-4-demonstrations.md#destination-dwell-with-higher-damping) completed the 2 mm arm at 169 commands. The 3 mm arm timed out with speed violations at ticks 60 through 64. Next test one destination-only proportional gain change from the same two arrivals with damping and integral fixed. Compare both deadlines, torque, residuals and elapsed time before any structural replay.
 
 [Phase coverage](pai-2-compression.md#continuous-angular-coverage-at-the-pin-rim) confirms that 512 directions suffice across all 36 placements at exact registration. Next test sensitivity to a bounded camera-axis offset on bushing 3-5, keeping the pin axis fixed and checking both early and late depth errors. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Destination gain and optical registration
+
+[Destination gain](pai-4-demonstrations.md#destination-proportional-gain) brought both simulated arms within both hold deadlines. Next reconstruct the revised 192 Hz load histories and evaluate distributed stress and deflection before comparing wall designs.
+
+[Registration](pai-2-compression.md#optical-center-sensitivity) produced a late depth estimate at 10 µm offset for some phases. Next evaluate a source landmark registration correction across the 36 sites. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
