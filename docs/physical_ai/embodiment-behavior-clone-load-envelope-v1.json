@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "certified_half_width_m": 0.1,
+      "decision": "separated",
+      "differential_torque_separation_margin_nm": 0.13765430462560016,
+      "first_ambiguous_box_half_width_m": null,
+      "mass_limits_kg": [
+        0.25,
+        0.25
+      ]
+    },
+    {
+      "certified_half_width_m": 0.1,
+      "decision": "separated",
+      "differential_torque_separation_margin_nm": 0.055682374851354396,
+      "first_ambiguous_box_half_width_m": null,
+      "mass_limits_kg": [
+        0.225,
+        0.275
+      ]
+    },
+    {
+      "common_raw_nm": [
+        -4.078400203305989,
+        -2.213379146011197
+      ],
+      "decision": "ambiguous",
+      "first_ambiguous_box_half_width_m": 0.0396320916387071,
+      "mass_limits_kg": [
+        0.2,
+        0.3
+      ],
+      "witness_by_wall": {
+        "2mm": {
+          "load_center_tool_m": [
+            -0.0396320916387071,
+            -0.0396320916387071,
+            0.0396320916387071
+          ],
+          "mass_kg": 0.3,
+          "physical_torque_nm": [
+            -4.127400203305989,
+            -2.1843791460111976
+          ],
+          "sensor_error_nm": [
+            -0.001000000000000334,
+            0.001000000000000334
+          ]
+        },
+        "3mm": {
+          "load_center_tool_m": [
+            0.0396320916387071,
+            0.0396320916387071,
+            -0.0396320916387071
+          ],
+          "mass_kg": 0.2160357057564057,
+          "physical_torque_nm": [
+            -4.129400203305989,
+            -2.1823791460111974
+          ],
+          "sensor_error_nm": [
+            0.001000000000000334,
+            -0.0009999999999998899
+          ]
+        }
+      }
+    }
+  ],
+  "channels": [
+    "j2_shoulder",
+    "j3_elbow"
+  ],
+  "content_sha256": "5c209c8b5d055996bd3f945996ff8631ef9cb58802c70cdfec249d4f80d23645",
+  "per_reading_error_nm": 0.001,
+  "q_rad": [
+    -0.08325366449304543,
+    2.6179938779914944,
+    0.5235987755982988,
+    -0.007866302358000819,
+    -0.2895759806784855,
+    -3.08001334538303e-19
+  ],
+  "schema": "daedalus.bc_load_envelope.v1",
+  "scope": "Tool-frame center lies in a closed axis-aligned cube about TCP. Competing wall models may posit different masses and centers; one physical mass and center per wall must explain both channels. The normalized LP minimizes cube half-width using calibrated offsets. Known 250 g, 225 to 275 g and 200 to 300 g bands. Search capped at 100 mm per axis. Direct gravity-moment replay checks each boundary witness; numerical optimization accuracy only. No hardware fit, contact, strength or sensor validation.",
+  "source_sha256": "dec456660bcd0136ac0721bb226c5dbe0e0a05b2dde60e3156869da74679f323",
+  "unknown_offsets_decision": "abstain"
+}

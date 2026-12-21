@@ -351,3 +351,5 @@ Job 400 — [continuous origin coverage](pai-2-compression.md#continuous-command
 Jobs 400, 617 and 619 — [sampled contact duration](pai-2-compression.md#cable-contact-duration-and-sampling-phase) changes the fraction of phases producing five consecutive hits. This offline analysis reuses the existing cable report.
 
 Jobs 400, 617 and 619 — [clock jitter](pai-2-compression.md#clock-jitter-and-cable-inspection) can change sampled labels on the same trace. The continuous contact evidence remains unchanged.
+
+Job 400 — [probe registration](pai-2-compression.md#probe-registration-and-cable-clearance) leaves at least 10.560 mm of contact on exported cable 2 while all eight source lanes clear. This extends the existing cable report.

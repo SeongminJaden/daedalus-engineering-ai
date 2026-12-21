@@ -14,19 +14,23 @@ SPEED = .25
 HALF_X = .001
 
 
-def contacts(triangles, z, bottom):
+def contacts(triangles, z, bottom, *, margins=(0., 0., 0.)):
     """Clip each triangle to the tip's YZ slab, then expand by the axial half-length."""
-    bounds = ((1,bottom,bottom+.010),(2,z-.002,z+.002))
+    dx, dy, dz = margins
+    half = HALF_X+dx
+    if not np.isfinite(margins).all() or min(half, .005+dy, .002+dz) <= 0:
+        raise ValueError("Invalid tip envelope")
+    bounds = ((1,bottom-dy,bottom+.010+dy),(2,z-.002-dz,z+.002+dz))
     keep = np.ones(len(triangles),bool)
-    for axis,lo,hi in ((0,START-HALF_X,END+HALF_X),*bounds):
+    for axis,lo,hi in ((0,START-half,END+half),*bounds):
         keep &= (triangles[:,:,axis].min(axis=1)<=hi)&(triangles[:,:,axis].max(axis=1)>=lo)
     spans=[]
     for poly in triangles[keep]:
         for axis,lo,hi in bounds:
             poly=clip(clip(poly,axis,lo,1),axis,hi,-1)
         if len(poly):
-            a=max(START,poly[:,0].min()-HALF_X)
-            b=min(END,poly[:,0].max()+HALF_X)
+            a=max(START,poly[:,0].min()-half)
+            b=min(END,poly[:,0].max()+half)
             if a<=b:
                 spans.append((a,b))
     merged=[]

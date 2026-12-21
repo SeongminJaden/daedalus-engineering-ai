@@ -1084,3 +1084,19 @@ At the same stationary start we allowed the two candidate forearms to explain a 
 The two intervals are disjoint. Under the static point-load model, no pair of payload masses makes the two designs agree on both channels. Independent linear feasibility checks confirmed the boundaries. Unknown offsets still lead to abstention. Identifying the wall leaves payload capacity and closed-loop behavior under uncertain mass unverified.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_payload_uncertainty` for the [ambiguity intervals and boundary examples](embodiment-behavior-clone-payload-uncertainty-v1.json).
+
+### Uncertain load position and mass
+
+We allowed the payload center to move inside a cube centered at the tool point. Each candidate wall must explain the shoulder and elbow with one mass and one three-dimensional position. The competing explanations may use different loads. The common starting posture, calibrated offsets and ±1 mN·m channel error stayed fixed.
+
+| Permitted mass | Result at the initial pose |
+| --- | --- |
+| 250 g | Distinct through ±100 mm on each tool axis |
+| 225 to 275 g | Distinct through ±100 mm on each tool axis |
+| 200 to 300 g | First numerical overlap at ±39.632 mm on each tool axis |
+
+We minimized the cube half-width by scaling both mass and first moment differences by the sum of the two candidate masses. For the narrower bands the shoulder-minus-elbow torque separated the models throughout the search region. In the widest band, a 300 g load on the 2 mm arm and a 216.036 g load on the 3 mm arm at opposite cube corners produced compatible readings. Direct moments about the joint axes reproduced the boundary example.
+
+At overlap the selector must abstain. These are static model calculations. The cube describes uncertainty in load position and gives no mechanical load rating.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_load_envelope` for the [load coordinates, torques and channel errors](embodiment-behavior-clone-load-envelope-v1.json).

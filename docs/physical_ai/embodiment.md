@@ -3544,3 +3544,5 @@ The [release-pose selector](pai-4-demonstrations.md#selecting-a-model-at-the-obs
 [Direct dispatch](pai-4-demonstrations.md#direct-dispatch-from-the-initial-reading) reused both verified model-matched trajectories. The smaller time advantage was 2.938 s before sensor acquisition.
 
 [Combining two torque channels](pai-4-demonstrations.md#wall-identification-with-uncertain-payload-mass) removed the single-channel mass ambiguity at the shared start for a known load point. Load position remains a separate uncertainty.
+
+[Load position uncertainty](pai-4-demonstrations.md#uncertain-load-position-and-mass) introduces a shared-start ambiguity when both the payload mass and its position can differ between designs. A second pose can test the competing load explanations.

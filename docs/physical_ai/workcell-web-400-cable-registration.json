@@ -1,0 +1,144 @@
+{
+  "schema": "daedalus.cable_registration.v1",
+  "parent_sha256": "90e7e7bdade3148a814b0a7982c7a0858435a0499dc2204d21ceebf3ad29d392",
+  "xyz_error_um": [
+    500,
+    50,
+    1000
+  ],
+  "nominal_clearance_um": 100,
+  "cases": {
+    "source": [
+      {
+        "cable": 0,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 1,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 2,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 3,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 4,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 5,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 6,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 7,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      }
+    ],
+    "export": [
+      {
+        "cable": 0,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 1,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 2,
+        "certain_s": [
+          [
+            2.183802590440781,
+            2.226043393153906
+          ]
+        ],
+        "nominal_s": [
+          [
+            2.1707351675061335,
+            2.2343430602726335
+          ]
+        ],
+        "possible_s": [
+          [
+            2.1576677445714862,
+            2.24264272739136
+          ]
+        ],
+        "certain_length_mm": 10.560200678281229
+      },
+      {
+        "cable": 3,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 4,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 5,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 6,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      },
+      {
+        "cable": 7,
+        "certain_s": [],
+        "nominal_s": [],
+        "possible_s": [],
+        "certain_length_mm": 0.0
+      }
+    ]
+  },
+  "scope": "Axis-aligned tip under translation only. Inner contact holds for every offset. Outer contact permits some offset at that time. No contact response."
+}

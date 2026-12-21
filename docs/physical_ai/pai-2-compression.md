@@ -15142,3 +15142,11 @@ At 60 Hz the isolated Simulation 617 trace at −100 µm admits six nominal hits
 At 100 Hz every −100 µm interval guarantees at least 69 ms between recorded hits. The +100 µm mixed-scene contact lasts 63.608 ms and always gives at least six hits, yet cannot reach the 65 ms span. This retrospective threshold separates the recorded heights at 100 Hz. The continuous contact flag remains set regardless of the label.
 
 Run `python -m scripts.workcell_cable_jitter` for the [bounds and explicit timing example](workcell-web-cable-jitter.json).
+
+### Probe registration and cable clearance
+
+We allowed the tip to translate by ±0.5 mm along X, ±0.05 mm along Y and ±1 mm along Z during the +100 µm sweep. A smaller box common to every translated tip provides a sufficient test for contact. An expanded box containing all translated tips rules out contact where it clears the scene.
+
+All eight source lanes and seven of the eight job 400 lanes cleared the expanded box throughout the sweep. On exported cable 2 the common box intersected the surface from 2.183803 to 2.226043 s. Every allowed translation therefore intersects the jacket for at least 42.240 ms, equivalent to 10.560 mm of travel at 250 mm/s. We also checked the eight extreme translations directly. The outer interval of 2.157668 to 2.242643 s bounds possible contact times across translations.
+
+This local replay holds tip orientation fixed and excludes deformation. Run `python -m scripts.workcell_cable_registration workcell_glb.low.glb` with the original job 400 export for the [lane intervals](workcell-web-400-cable-registration.json).

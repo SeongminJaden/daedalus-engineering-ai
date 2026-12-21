@@ -17646,3 +17646,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Static identification](pai-4-demonstrations.md#wall-identification-with-uncertain-payload-mass) remained unique for unknown mass at a known point. Next allow uncertain tool-frame load position within a bounded envelope and find the first ambiguity or a conservative separation bound. Preserve common load geometry across channels.
 
 [Clock jitter](pai-2-compression.md#clock-jitter-and-cable-inspection) changed both labels in the 60 Hz control. Next move beyond timing and check whether the archived cable path supports a spatial inspection decision under bounded probe registration error. Check existing geometry studies before computing new evidence. All 17 reports remain New without replies on 2.0.16. WEB pricing and APP eligibility and billing remain unresolved. No new job or cloud launch.
+
+### 2026-12-21 KST — Load envelope and probe registration
+
+[Load ambiguity](pai-4-demonstrations.md#uncertain-load-position-and-mass) begins at a numerical cube half-width of 39.632 mm for 200 to 300 g. Next test an existing second pose while keeping each candidate mass and tool-frame center fixed across poses. Separate rejection of the archived example from separation of the full envelope.
+
+[Probe registration](pai-2-compression.md#probe-registration-and-cable-clearance) retained 42.240 ms of common contact on cable 2 across bounded translations. Next bound orientation sensitivity about the tip center, keeping the translation envelope and source controls. All 17 reports remain New without replies on 2.0.16. WEB quote and APP eligibility and billing remain pending. No new service job or cloud allocation.
