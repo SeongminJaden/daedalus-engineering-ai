@@ -3384,3 +3384,7 @@ The [behavior cloning experiment](pai-4-demonstrations.md#cartesian-behavior-clo
 ### Actuator screening after retargeting
 
 [Prescribed motion inverse dynamics](pai-4-demonstrations.md#prescribed-motion-inverse-dynamics) identified the shoulder as the limiting joint in all eight development paths. Both policies passed at the registered cadence. A shorter move duration can test where the designs diverge under the same torque bound.
+
+### Timing and design ranking
+
+[Time scaling](pai-4-demonstrations.md#time-scaling-with-fixed-joint-knots) shows why the paired task identifier matters. At 62.5 ms per move, shortening the forearm improved sampled torque margin on one task and reduced it on the other for both policies. The small differences warrant a controlled feedback test before selecting a design.

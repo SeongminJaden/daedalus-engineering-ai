@@ -117,3 +117,18 @@ Does the frozen clone change actuator feasibility on the development sweep? For 
 All eight paths satisfied travel limits and the ±10 N·m output torque bound at all 584 sampled configurations. The shoulder had the smallest margin on every path. This screen assumed rigid links at 2700 kg/m³, zero payload, zero friction and no rotor inertia. Speed and acceleration are descriptive. Peaks between torque samples, feedback tracking, collision clearance and hardware performance remain open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_dynamics` to reproduce the [per-joint results](embodiment-behavior-clone-dynamics-v1.json).
+
+### Time scaling with fixed joint knots
+
+Each path retains the same four positions. At a given phase, gravity remains constant and the frictionless velocity and acceleration terms scale with the inverse square of move duration. We checked the predicted peak sample by direct inverse dynamics for each path and duration. The original grid has 24 intervals per move and 73 unique times per path.
+
+| Duration per move (ms) | Paths within travel and sampled torque limits | Minimum torque margin (N·m) |
+| ---: | ---: | ---: |
+| 500 | 8/8 | 7.266535 |
+| 250 | 8/8 | 7.158767 |
+| 125 | 8/8 | 6.708050 |
+| 62.5 | 8/8 | 4.905183 |
+
+No sampled torque failure occurred. We therefore doubled the sampling density at the shortest duration. This experiment does not establish a minimum feasible cycle time. It omits payload, motor speed limits, heating, feedback and structural compliance.
+
+At 145 samples per path the peak values were unchanged. The shoulder remained limiting. At 62.5 ms the shorter forearm improved the worst teacher margin by 0.00158 N·m, yet reduced the margin on the other task by 0.00938 N·m. The clone reproduced the direction of both changes. Reproduce the [paired timing records](embodiment-behavior-clone-timing-v1.json) with `python -m projects.manipulator.embodiment_behavior_clone_timing`.

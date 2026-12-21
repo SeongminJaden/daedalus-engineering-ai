@@ -723,3 +723,7 @@ Repeat [subcell alignment](pai-2-compression.md#subcell-alignment-at-the-bore-ed
 ### Offline comparison protocol
 
 For a future authorized export, retain the original pin axes and compare [nine matched grid phases](pai-2-compression.md#phase-consensus-at-the-pin-radius) with independent projected gaps. Preserve individual votes and disagreement cases. The current calibration uses local synthetic translations only. APP access, device compatibility and billing still require verification.
+
+### Directional controls for a future APP comparison
+
+Include diagonal translations of 18 and 19 µm alongside axial translations at identical radii. In the [local control](workcell-phase-boundary-v1.json), the depth rule missed all 16 diagonal interferences at these two distances. Retain the geometric gap even when the image test passes. APP execution remains pending.

@@ -1268,3 +1268,7 @@ The [residual archive](embodiment-behavior-clone-residuals-v1.json) adds signed 
 ### Development dynamics records
 
 [Paired actuator results](embodiment-behavior-clone-dynamics-v1.json) join the residual archive by pair, policy and trajectory digest. Each record retains the design hash, travel range, signed peak torque and sample time per joint. These derived labels assume prescribed motion. Keep them separate from measured tracking and training examples.
+
+### Timing variants
+
+The [duration sweep](embodiment-behavior-clone-timing-v1.json) retains each source trajectory digest across four timing conditions. Group these rows by original pair when splitting or estimating uncertainty. The 32 evaluations correspond to eight paths and four paired comparisons. The density check repeats a condition and contributes no additional trajectory.

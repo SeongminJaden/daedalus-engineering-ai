@@ -187,3 +187,7 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 ### Offline calibration of the workcell probes
 
 [Phase consensus](pai-2-compression.md#phase-consensus-at-the-pin-radius) suppressed all 16 false alarms on the coarse translation grid. These synthetic controls provide no additional service failure or report. The existing reuse asset awaits verified pricing.
+
+### Near-contact exclusion
+
+[Fine displacement controls](pai-2-compression.md#directional-failure-near-contact) invalidate the unanimous depth rule as a clearance classifier. Require an independent projected gap for each proposed interference report. No additional WEB incident follows from this local test.

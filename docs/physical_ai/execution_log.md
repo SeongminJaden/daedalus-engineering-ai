@@ -17238,3 +17238,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Inverse dynamics](pai-4-demonstrations.md#prescribed-motion-inverse-dynamics) found positive sampled torque margins on eight paths. Next fix the same joint knots and compare 0.5, 0.25, 0.125 and 0.0625 s per move. Double the sampling density to check stability at the first failure. Record design and policy differences before attempting feedback simulation.
 
 [Offline phase consensus](pai-2-compression.md#phase-consensus-at-the-pin-radius) detected 64 projected interferences with zero false alarms among 16 clear translations under unanimity. Next freeze the rule and probe 11 through 19 µm in 1 µm steps at both sites to locate misses near contact. All 17 WEB reports remain New without replies. Latest changelog entry 2.0.16. Await verified pricing before running the existing asset. APP device and billing checks remain open. No uploads, provisioning or spending.
+
+### Time scaling and near-contact failure — 2026-12-21 KST
+
+[Four durations](pai-4-demonstrations.md#time-scaling-with-fixed-joint-knots) yielded 32 passing prescribed-motion evaluations. Next implement a bounded closed-loop simulation on one matched development pair at the nominal duration with fixed gains, torque saturation and a documented integration step. Check step refinement and retain tracking, saturation and endpoint failures before extending across designs.
+
+[Near-contact calibration](pai-2-compression.md#directional-failure-near-contact) missed all 22 diagonal interferences under unanimity. Keep geometric gaps authoritative. Next compare four additional diagonal pixels on the 18 and 19 µm misses and matched clear controls at 15 and 16 µm. Freeze all thresholds and report false positives. WEB reports remain New (17, no replies), changelog 2.0.16. No uploads, provisioning or spending. Await WEB quote and APP eligibility confirmation.

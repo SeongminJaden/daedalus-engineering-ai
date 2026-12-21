@@ -1,6 +1,7 @@
 """Compare fixed phase votes with independent surface gaps at two registered bores."""
 from collections import Counter
 from hashlib import sha256
+import argparse
 import json
 
 import numpy as np
@@ -39,14 +40,14 @@ def measure(original, shared, node, rows):
         target[[0, 2], 3] += np.array(direction)*distance*1e-6 / np.linalg.norm(direction)
         scene.graph.update(frame_to=node, matrix=target, geometry=key)
         gap = pin_gap(original, scene, node)
-        if abs(gap - row["gap_um"]) > .15:
+        if "gap_um" in row and abs(gap - row["gap_um"]) > .15:
             raise ValueError("Reference axis discrepancy exceeds the source reuse tolerance")
         results.append(dict(node=node, direction=row["direction"], signed_distance_um=distance,
                             gap_um=gap, **votes(reference, depths(scene))))
     return results
 
 
-def study():
+def study(*, boundary=False):
     layout = (ROOT / "workcell-bore-probe-layout-v1.json").read_bytes()
     phase = (ROOT / "workcell-pin-phase-400.json").read_bytes()
     if sha256(layout).hexdigest() != LAYOUT_SHA or sha256(phase).hexdigest() != PHASE_SHA:
@@ -56,17 +57,31 @@ def study():
     if sha256(source).hexdigest() != json.loads(phase)["source_sha256"] or sha256(shared).hexdigest() != json.loads(layout)["source_sha256"]:
         raise ValueError("Unexpected scene digest")
     original = load(source)
-    rows = [r for k, cases in json.loads(layout)["cases"].items() for r in measure(original, shared, k, cases)]
+    cases = json.loads(layout)["cases"]
+    if boundary:
+        parent = (ROOT / "workcell-phase-consensus-v1.json").read_bytes()
+        if sha256(parent).hexdigest() != "7e0b6abcdf02480b11e53baa0a46c0de8f50459611b9e5c5e56a25e18178e117":
+            raise ValueError("Changed coarse calibration")
+        steps = [dict(direction=d, signed_distance_um=sign*magnitude)
+                 for d in DIRECTIONS for magnitude in range(11, 20) for sign in (-1, 1)]
+        cases = dict.fromkeys(cases, steps)
+    rows = [r for node, shifts in cases.items() for r in measure(original, shared, node, shifts)]
     rules = dict(center=lambda r:r["center"], majority=lambda r:r["count"] >= 5, unanimous=lambda r:r["count"] == 9)
     totals = {}
     for group, directions in (("axial", ("X", "Z")), ("diagonal", ("XZ", "X-Z"))):
         subset = [r for r in rows if r["signed_distance_um"] and r["direction"] in directions]
         totals[group] = {key: dict(Counter(verdict(r["gap_um"], flag(r)) for r in subset))
                          for key, flag in rules.items()}
-    return dict(schema="daedalus.workcell_phase_consensus.v1", layout_sha256=LAYOUT_SHA, phase_sha256=PHASE_SHA,
+    result = dict(schema="daedalus.workcell_phase_consensus.v1", layout_sha256=LAYOUT_SHA, phase_sha256=PHASE_SHA,
                 phases_xz_um=PHASES, depth_limit_mm=.5, totals=totals, rows=rows,
                 scope="Local displacements. Original expanded axes and translated shared mesh. Zero controls excluded.")
+    if boundary:
+        result.update(schema="daedalus.workcell_phase_boundary.v1", parent_sha256=sha256(parent).hexdigest(),
+                      scope="Local translations at 11 through 19 micrometres. Fixed nine-phase unanimity rule.")
+    return result
 
 
 if __name__ == "__main__":
-    print(json.dumps(study(), indent=2, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--boundary", action="store_true")
+    print(json.dumps(study(boundary=parser.parse_args().boundary), indent=2, allow_nan=False))

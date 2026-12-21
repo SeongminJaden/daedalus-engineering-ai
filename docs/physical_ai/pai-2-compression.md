@@ -14167,3 +14167,16 @@ We evaluated two shared bushings at five translation magnitudes (10, 20, 40, 60 
 The axial and diagonal subsets contributed identical counts. The two unshifted controls received zero and one vote respectively and were excluded from the table. These repeated measurements share two sites and leave the clearance boundary between 10 and 20 µm unresolved. The unanimous rule needs a finer displacement sweep before use as a screening criterion.
 
 Run `python -m scripts.workcell_phase_consensus` to reproduce the [offline translation records](workcell-phase-consensus-v1.json).
+
+### Directional failure near contact
+
+The coarse sweep skipped the contact transition. We kept the nine phases, depth threshold, pixel locations and unanimity rule fixed and translated each bushing by 11 through 19 µm in 1 µm steps. Both translation signs and both sites enter the counts. The projected gap remains the reference.
+
+| Direction | Detected | Missed | False alarm | Correctly clear |
+| --- | ---: | ---: | ---: | ---: |
+| Axial | 23 | 0 | 18 | 31 |
+| Diagonal | 0 | 22 | 0 | 50 |
+
+At 17 µm, signed gaps ranged from −0.0263 to +0.0127 µm. Removing that entire step leaves 16 diagonal misses at 18 and 19 µm, each with at least 0.98 µm of projected interference. The failure persists away from numerical contact. The centred and majority rules flag every translation in this sweep, including all 99 clear cases.
+
+Use the geometric gap for clearance decisions. Treat pixel votes as a visibility diagnostic. The translations share two sites and provide no estimate of population error rates. These are synthetic local controls with no optimizer invocation. Reproduce the [144 observations](workcell-phase-boundary-v1.json) with `python -m scripts.workcell_phase_consensus --boundary`.
