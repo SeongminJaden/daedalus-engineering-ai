@@ -303,3 +303,5 @@ Job 615 · [Speed thresholds](pai-2-compression.md#encoder-speed-thresholds) loc
 Job 615 · [Clock margin](pai-2-compression.md#clock-margin-at-6000-rpm) identifies a 4.39 µs exposure where a targeted sampling phase loses four counts despite all 64 regular offsets passing in simulation.
 
 Job 615 · [Clock phase fractions](pai-2-compression.md#fraction-of-clock-phases-with-count-loss) quantify both an overlooked deficit at 4.39 µs and an overlooked full-count interval at 5.26 µs in the archived geometry simulation.
+
+The [100-turn control](pai-2-compression.md#repeated-turns-under-phase-drift) reuses WEB 615 offline. Preserve the fraction of affected starts and the maximum deficit alongside the mean when comparing fixes.

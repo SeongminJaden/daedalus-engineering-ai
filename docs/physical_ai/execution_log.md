@@ -17502,3 +17502,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Thin access](pai-4-demonstrations.md#dynamic-approach-with-a-thinner-forearm) met the release criterion at the same tick as the 3 mm control. Next continue the 2 mm release through all 72 loaded task updates with matched dynamics. Compare four pose checks, RMS, headroom and clearance against the exact 3 mm reference. Preserve the changed section hash.
 
 [Phase integration](pai-2-compression.md#fraction-of-clock-phases-with-count-loss) measured a 0.6685% deficit interval at 4.39 µs. Next quantify accumulated angle error over repeated revolutions for a fixed phase versus a small imposed phase drift, separating deterministic timing cases from measured hardware. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Thin loaded task and cumulative encoder error
+
+The matched 2 mm arm completed all 72 loaded updates and passed four waypoints. Relative to the 3 mm control, torque headroom increased by 0.1685 N·m and tracking RMS increased by 0.0004 mm in rigid simulation. Next isolate controller mismatch by retaining the 3 mm compensation on the 2 mm plant during approach and hold. Record clipping and release eligibility.
+
+Offline WEB 615 integration at 4.39 µs gave the same 0.3978° mean deficit across three phase schedules over 100 turns. Next carry decoder state across turn boundaries at selected offsets and compare with the independent-turn prediction. All 17 reports remain New. No reply or change beyond 2.0.16 was observed. The optimization quote remains unverified. APP access, device eligibility and billing remain open. No service run or cloud launch.

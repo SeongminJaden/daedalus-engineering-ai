@@ -839,3 +839,5 @@ For a desktop encoder comparison, freeze the optical settings and test 3156/3157
 At 6000 rpm evaluate the closest edge pair in addition to the regular phase grid. Recompute that phase on each export. Compare 4.38 and 4.39 µs against the [archived WEB clock control](encoder-web-615-clock.json).
 
 For future encoder exports, report the phase fraction with a count deficit alongside regular clock samples. The [WEB phase intervals](encoder-web-615-phase.json) illustrate how fixed offsets can miss both rare successes and rare failures.
+
+For a future encoder comparison, retain the phase schedule and unwrapped count deficits over 100 turns. The [WEB-derived reference](pai-2-compression.md#repeated-turns-under-phase-drift) provides a synthetic control only. APP measurements remain pending.

@@ -757,3 +757,16 @@ We reduced the wall of the 50 × 70 mm forearm tube from 3 mm to 2 mm. Restoring
 Both arms qualified at hold tick 40 (0.833 s). The lighter design gained 0.222 N·m of approach torque headroom without changing release time. Its sampled clearance checks passed and torque never clipped. This rigid model excludes the larger elastic displacement predicted by the static screen.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_thin_access` for [section identifiers, approach traces and release state](embodiment-behavior-clone-thin-access-v1.json).
+
+### Loaded task with a thinner forearm
+
+Each arm carried 250 g from its own qualified release state. The controller used the installed section geometry. The same frozen clone and full-pose targets drove 72 updates at 48 Hz with four rigid dynamics steps per update.
+
+| Forearm wall | Tracking RMS | Peak orientation error | Minimum torque headroom | Minimum sampled floor clearance |
+| --- | ---: | ---: | ---: | ---: |
+| 3 mm | 0.1422 mm | 0.2251 mrad | 6.3605 N·m | 18.0875 mm |
+| 2 mm | 0.1426 mm | 0.2201 mrad | 6.5290 N·m | 18.0877 mm |
+
+The thinner section gained 0.1685 N·m of torque headroom. No command clipped. Its four waypoint errors were 0.0724, 0.1076, 0.1268 and 0.1280 mm against a 1 mm limit. The 48 Hz clearance samples leave intersample motion unresolved. Elastic deformation remains a separate static calculation, so the small RMS difference cannot establish physical accuracy.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_thin_task` for the [2 mm trace](embodiment-behavior-clone-thin-task-v1.json) paired with the [3 mm control](embodiment-behavior-clone-loaded-task-v1.json).

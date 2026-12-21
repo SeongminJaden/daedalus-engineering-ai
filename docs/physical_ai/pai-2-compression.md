@@ -14808,3 +14808,20 @@ We partitioned one clock period using the fractional sample positions of edges t
 At 4.39 µs the deficit interval extends from approximately 0.653663 to 0.660348 of a sample period. At 5.26 µs the regular grid missed a small region with the full 2048 counts. The source produced the full count across all tested exposure settings. The fractions describe a fixed initial phase over one turn with no jitter. They are conditional on the synthetic detector model.
 
 Run `python -m scripts.encoder_phase_fraction returned.glb` for the [interval endpoints and count distributions](encoder-web-615-phase.json).
+
+### Repeated turns under phase drift
+
+At 6000 rpm, 100 turns span one second. For each turn we translate the archived single-turn phase intervals by a fixed fraction of a sampling period and sum missing counts without index correction. The initial phase is uniform. Each turn uses a constant offset and an independent decoder. Angles are unwrapped at 2048 counts per turn.
+
+| Exposure on returned mesh | Step per turn | Initial phases losing counts | Mean deficit | Maximum deficit |
+| --- | ---: | ---: | ---: | ---: |
+| 4.39 µs | 0 | 0.6685% | 0.3978° | 70.3125° |
+| 4.39 µs | 1/1024 | 10.3364% | 0.3978° | 4.21875° |
+| 4.39 µs | 1/100 | 66.8467% | 0.3978° | 0.703125° |
+| 5 µs | 0 | 65.9031% | 64.3212° | 140.625° |
+| 5 µs | 1/1024 | 75.5711% | 64.3212° | 140.625° |
+| 5 µs | 1/100 | 100% | 64.3212° | 64.6875° |
+
+Translation preserves the mean over all starting phases. At 4.39 µs, a fixed phase concentrates the losses into a small subset of starts. The returned mesh lost no counts at 4 µs and lost 24 per turn at 10 µs (421.875° cumulative). The source retained every count at both settings. The model excludes within-turn jitter and sampling transients at turn boundaries.
+
+Run `python -m scripts.encoder_phase_drift` to regenerate the [phase distributions](encoder-web-615-drift.json) from the frozen single-turn archive.

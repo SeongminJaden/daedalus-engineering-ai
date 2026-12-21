@@ -1384,3 +1384,5 @@ The [calibrated task archive](embodiment-behavior-clone-calibrated-task-v1.json)
 The [wall and tare comparison](embodiment-behavior-clone-wall-tare-v1.json) separates the physical wall from the wall assumed by calibration. Keep inconsistent cases as failed estimates. The eight fixed postures per section derive from the original 3 mm trajectories.
 
 The [thin forearm archive](embodiment-behavior-clone-thin-access-v1.json) pairs two arm identifiers on the same route and references the prior 3 mm control. Use the 2 mm release state only with its own plant and controller geometry. The design pair remains in the development split.
+
+The [2 mm loaded task](embodiment-behavior-clone-thin-task-v1.json) continues the thinner arm’s qualified approach. Pair it with the [3 mm control](embodiment-behavior-clone-loaded-task-v1.json) for rigid simulation comparisons. Keep each approach and continuation together when assigning splits.

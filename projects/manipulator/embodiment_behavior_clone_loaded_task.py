@@ -25,11 +25,13 @@ def release(source):
     return tuple(np.array(case["release_state"][k]) for k in ("q_rad", "v_rad_s"))
 
 
-def run_task(state, controller_mass_kg, plant_key):
+def run_task(state, controller_mass_kg, plant_key, *, installed_arm=None):
     pose = fb.dynamics.load(prior.SOURCE, prior.SOURCE_SHA)
     targets = fb.dynamics.load(prior.replay.SOURCE, pose["position_archive_sha256"])
     _, _, pair, _, _, arm, key = model.source.matched.inputs()
-    if not pose["passes"] or key != pose["plant_sha256"] or key != plant_key:
+    if installed_arm is not None:
+        arm = installed_arm
+    if not pose["passes"] or key != pose["plant_sha256"] or fb.bc._digest(arm.model_dump(mode="json")) != plant_key:
         raise ValueError("Changed plant or unqualified task")
     original = np.array([k["q_rad"] for k in pair["policies"]["learned"]["knots"]])
     full = np.array([k["q_rad"] for k in pose["pose_knots"]])
