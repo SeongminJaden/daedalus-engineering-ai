@@ -16006,3 +16006,11 @@ A rigid three-site layout permits only one X correction across the source and WE
 Use the nominal 2 mm footprint for the next control. At 2.95 mm a −19.917 µm shift leaves only 5.084 µm of clearance. Even with a known omission and a new correction, no pair provides strict separation at 3 mm in these meshes. These geometric margins exclude rotation and optical blur.
 
 Run `python -m scripts.workcell_pin_stagger_window artifacts/beta/complex-workcell-001` for the [mesh edges and shared intervals](workcell-pin-stagger-window-v1.json).
+
+### Yaw sensitivity of staggered references
+
+Rotate the three 2 mm squares and their centers about the middle site in XZ, then allow ±3.5 mm translation along each world axis. A positive enclosing-square margin certifies clearance for that angle. For nonpositive bounds we tested the actual rotated corners at all four extreme translations.
+
+At both signs of 0.20° all sites cleared both meshes. At ±0.25° the first source footprint could hit roller 04 or 05 while the export retained at least 0.007 mm clearance. At ±0.40° and ±0.45° both assets had first-site roller hits. The other two sites stayed clear at every tested angle. This is a local discrepancy in geometric visibility. A corner hit alone does not establish a change in the inspection decision.
+
+The initial ±0.50° probes exceeded the two-roller neighborhood assumption at the first site and were excluded. The [nine-angle archive](workcell-pin-yaw-v1.json) contains discrete samples only. Run `python -m scripts.workcell_pin_yaw artifacts/beta/complex-workcell-001` to reproduce it.

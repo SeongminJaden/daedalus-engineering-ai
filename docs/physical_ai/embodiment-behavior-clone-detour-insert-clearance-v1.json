@@ -1,0 +1,1193 @@
+{
+  "content_sha256": "d2e5ed10685fb1d7e6af9b1fa6512a5672b11c0d2f51ed1ca0782b0d35792282",
+  "pose_sha256": {
+    "2mm_225": "289c844b6a3c602bcf8164d455e9a97b46986513f4d493c904bd2564a8d6ac19",
+    "2mm_275": "11c1f4e3e15640eede398407d18798d01d81dc3847a2d90166345852fe96f781",
+    "3mm_225": "f6353c24fd78d927614ce794a023aba81618af8ef195e16d0533d6e6d5b3f944",
+    "3mm_275": "33a388a8a5acc5d88bbb9255a1001a47caa14b1519d9a3476843cddf345f71c3"
+  },
+  "rows": [
+    {
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "samples_by_case": {
+        "nominal": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.028894608603939036,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.028894608603939064,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.04457753761596861,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.004681528340471305,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 157
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.003650926078784133,
+                  "history": "3mm_225",
+                  "status": "separated",
+                  "tick": 34
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0199367558238623,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        },
+        "thick": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.028799560549320685,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.028799560549320657,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.044482489561350314,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.004581528340471303,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 157
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0035869114052601157,
+                  "history": "3mm_225",
+                  "status": "separated",
+                  "tick": 99
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.019836755823862285,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        },
+        "thin": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.028989656658557416,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.028989656658557388,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.04467258567058702,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.004781528340471314,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 157
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0037035535063503684,
+                  "history": "3mm_225",
+                  "status": "separated",
+                  "tick": 97
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0200367558238623,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        }
+      }
+    },
+    {
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "prior_failed": {
+        "nominal": [
+          "side_clearance_mm"
+        ],
+        "thick": [
+          "mass_g",
+          "side_clearance_mm"
+        ],
+        "thin": [
+          "side_clearance_mm"
+        ]
+      },
+      "samples_by_case": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "prior_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "samples_by_case": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "samples_by_case": {
+        "nominal": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.024142205873020847,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.02414220587302082,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.03982513488505048,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0009729489221742959,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 100
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0009674232706510427,
+                  "history": "3mm_225",
+                  "status": "separated",
+                  "tick": 132
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.014936755823862334,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        },
+        "thick": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.02404715781840247,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.02404715781840247,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.03973008683043205,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0009282969348380725,
+                  "history": "2mm_275",
+                  "status": "separated",
+                  "tick": 13
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0009189547121662781,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 190
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.014836755823862366,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        },
+        "thin": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.02423725392763917,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0242372539276392,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.039920182939668834,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0010216404357772815,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 109
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0010156779332167675,
+                  "history": "3mm_225",
+                  "status": "separated",
+                  "tick": 129
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.01503675582386237,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        }
+      }
+    },
+    {
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "samples_by_case": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "prior_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "samples_by_case": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "samples_by_case": {
+        "nominal": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.029084704713175737,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.029084704713175764,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0447676337252054,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.004881528340471309,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 157
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.003762337325601426,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 93
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.020136755823862304,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        },
+        "thick": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.028989656658557416,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.028989656658557388,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.04467258567058702,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.004781528340471314,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 157
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0037035535063503684,
+                  "history": "3mm_225",
+                  "status": "separated",
+                  "tick": 97
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0200367558238623,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        },
+        "thin": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.029179752767794144,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.029179752767794116,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.04486268177982375,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.004981528340471304,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 157
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0038216179577363982,
+                  "history": "3mm_225",
+                  "status": "separated",
+                  "tick": 44
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.020236755823862303,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        }
+      }
+    },
+    {
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "samples_by_case": {
+        "nominal": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.029084704713175726,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.029084704713175754,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0440072492882583,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.005660053465045108,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 9
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.005669033232278583,
+                  "history": "2mm_275",
+                  "status": "separated",
+                  "tick": 116
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.01933675582386217,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        },
+        "thick": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.028989656658557402,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.028989656658557402,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.043912201233639946,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.005619124524140811,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 112
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.005610564348084386,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 8
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.01923675582386214,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        },
+        "thin": {
+          "elbow": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.02917975276779413,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.029179752767794102,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0441022973428767,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 10
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          },
+          "wrist": {
+            "components": {
+              "negative_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.0057004087976755885,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 105
+                }
+              },
+              "positive_z_side": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.005700408797675623,
+                  "history": "2mm_225",
+                  "status": "separated",
+                  "tick": 105
+                }
+              },
+              "web": {
+                "counts": {
+                  "separated": 711
+                },
+                "minimum": {
+                  "guarded_axis_margin_m": 0.019436755823862135,
+                  "history": "3mm_275",
+                  "status": "separated",
+                  "tick": 60
+                }
+              }
+            },
+            "pose_counts": {
+              "separated": 711
+            }
+          }
+        }
+      }
+    },
+    {
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "samples_by_case": null
+    }
+  ],
+  "sample_hz": 48,
+  "schema": "daedalus.bc_detour_insert_clearance.v1",
+  "scope": "Web lies on the local negative-Y inner flat, channel opens toward +Y, centered in Z. Nominal and both bounding tube-wall cases sampled separately. Each insert is three solids from original end plane into bore. Own adjacent full upper-arm or wrist-roll-body box only. Overlap counts use the guarded SAT status; contact or uncertain axes retained separately. Negative axis margins are not machining depths. No fastener solids, cutouts, joint geometry, alternate mounting flat, continuous sweep or physical fit qualification.",
+  "source_sha256": "f79ccde4cc784dcc31aa2e36a9bb2b4db64bc91f1a6d13f0033b1e790b71a7bb"
+}

@@ -1,0 +1,401 @@
+{
+  "schema": "daedalus.pin_yaw.v1",
+  "parent_sha256": "772f2481d08be28f5ede8ba9289f5eb325c61bf51e1d73006cdab54ba88f1a78",
+  "cases": [
+    {
+      "asset": "source",
+      "degrees": -0.45,
+      "sites": [
+        {
+          "bound_mm": -0.43949514876237117,
+          "witness": {
+            "roller": "roller-04",
+            "shift_mm": [
+              -3.5,
+              -3.5
+            ],
+            "corner": 0
+          }
+        },
+        {
+          "bound_mm": 0.4921602521660061,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.0070829017853922885,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "source",
+      "degrees": -0.4,
+      "sites": [
+        {
+          "bound_mm": -0.3361776815540519,
+          "witness": {
+            "roller": "roller-04",
+            "shift_mm": [
+              -3.5,
+              -3.5
+            ],
+            "corner": 0
+          }
+        },
+        {
+          "bound_mm": 0.4930264196961508,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.06322038203285685,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "source",
+      "degrees": -0.25,
+      "sites": [
+        {
+          "bound_mm": -0.024617964339294397,
+          "witness": {
+            "roller": "roller-04",
+            "shift_mm": [
+              -3.5,
+              -3.5
+            ],
+            "corner": 0
+          }
+        },
+        {
+          "bound_mm": 0.4956295206940261,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.229583050726497,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "source",
+      "degrees": -0.2,
+      "sites": [
+        {
+          "bound_mm": 0.07977078296639122,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.49649875162649343,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.28435387550551466,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "source",
+      "degrees": 0.0,
+      "sites": [
+        {
+          "bound_mm": 0.5000011920928727,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.49998331069950674,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.4999713897705961,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "source",
+      "degrees": 0.2,
+      "sites": [
+        {
+          "bound_mm": 0.07550912365194944,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.49649875162649343,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.28978929977840734,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "source",
+      "degrees": 0.25,
+      "sites": [
+        {
+          "bound_mm": -0.03127847959284811,
+          "witness": {
+            "roller": "roller-05",
+            "shift_mm": [
+              3.5,
+              -3.5
+            ],
+            "corner": 2
+          }
+        },
+        {
+          "bound_mm": 0.4956295206940261,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.23810271834988264,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "source",
+      "degrees": 0.4,
+      "sites": [
+        {
+          "bound_mm": -0.35323320754545706,
+          "witness": {
+            "roller": "roller-05",
+            "shift_mm": [
+              3.5,
+              -3.5
+            ],
+            "corner": 2
+          }
+        },
+        {
+          "bound_mm": 0.4930264196961508,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.08510506346190871,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "source",
+      "degrees": 0.45,
+      "sites": [
+        {
+          "bound_mm": -0.46108181717726804,
+          "witness": {
+            "roller": "roller-05",
+            "shift_mm": [
+              3.5,
+              -3.5
+            ],
+            "corner": 2
+          }
+        },
+        {
+          "bound_mm": 0.4921602521660061,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.03479333775899696,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "export",
+      "degrees": -0.45,
+      "sites": [
+        {
+          "bound_mm": -0.4078301812254449,
+          "witness": {
+            "roller": "roller-04",
+            "shift_mm": [
+              -3.5,
+              -3.5
+            ],
+            "corner": 0
+          }
+        },
+        {
+          "bound_mm": 0.4523443494560452,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.04745013935867227,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "export",
+      "degrees": -0.4,
+      "sites": [
+        {
+          "bound_mm": -0.30451271401712565,
+          "witness": {
+            "roller": "roller-04",
+            "shift_mm": [
+              -3.5,
+              -3.5
+            ],
+            "corner": 0
+          }
+        },
+        {
+          "bound_mm": 0.45321051698618986,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.10342994604393019,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "export",
+      "degrees": -0.25,
+      "sites": [
+        {
+          "bound_mm": 0.007047003197631872,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.45581361798406517,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.2693194801724882,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "export",
+      "degrees": -0.2,
+      "sites": [
+        {
+          "bound_mm": 0.11143575050331748,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.4566828489165325,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.32393255587059683,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "export",
+      "degrees": 0.0,
+      "sites": [
+        {
+          "bound_mm": 0.531666159629799,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.4601674079895458,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.5306081771851469,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "export",
+      "degrees": 0.2,
+      "sites": [
+        {
+          "bound_mm": 0.11523561939474729,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.4566828489165325,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.3204260871929581,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "export",
+      "degrees": 0.25,
+      "sites": [
+        {
+          "bound_mm": 0.008448016149949743,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.45581361798406517,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.2687395057644334,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "export",
+      "degrees": 0.4,
+      "sites": [
+        {
+          "bound_mm": -0.3135067118026592,
+          "witness": {
+            "roller": "roller-05",
+            "shift_mm": [
+              3.5,
+              -3.5
+            ],
+            "corner": 2
+          }
+        },
+        {
+          "bound_mm": 0.45321051698618986,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.1157418508764595,
+          "witness": null
+        }
+      ]
+    },
+    {
+      "asset": "export",
+      "degrees": 0.45,
+      "sites": [
+        {
+          "bound_mm": -0.4213553214344702,
+          "witness": {
+            "roller": "roller-05",
+            "shift_mm": [
+              3.5,
+              -3.5
+            ],
+            "corner": 2
+          }
+        },
+        {
+          "bound_mm": 0.4523443494560452,
+          "witness": null
+        },
+        {
+          "bound_mm": 0.06543012517354774,
+          "witness": null
+        }
+      ]
+    }
+  ],
+  "scope": "Rotate 2 mm squares and centers together in XZ about site 1, positive X toward Z. Independent world XZ shifts up to 3.5 mm. Positive enclosing-square bound certifies clearance. Witness corners ordered (--,-+,+-,++). No witness with nonpositive bound is inconclusive. Discrete angles only. Witnesses at different sites may use different shifts."
+}

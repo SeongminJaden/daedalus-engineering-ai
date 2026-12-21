@@ -3666,3 +3666,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Combined adapter mass allowance](pai-4-demonstrations.md#combined-adapter-mass-allowance) constrains mounting geometry before coupled replay.
 
 [Paired channel inserts](pai-4-demonstrations.md#paired-channel-inserts) supply four candidates for joint-region clearance replay.
+
+[Insert clearance](pai-4-demonstrations.md#insert-clearance-at-the-joints) leaves a joint interface to design at both ends.

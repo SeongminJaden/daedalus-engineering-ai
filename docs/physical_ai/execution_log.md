@@ -18012,3 +18012,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Channel pairs](pai-4-demonstrations.md#paired-channel-inserts) passed mass and bore checks in four of nine combinations. Next replay the three rectangular walls of each surviving insert against neighboring joint boxes on frozen poses, retaining unresolved contacts separately from hardware claims.
 
 [Finite references](pai-2-compression.md#finite-staggered-reference-windows) retained 0.460 mm nominal margin at 2 mm width. Next quantify rigid in-plane rotation about the central reference with translation retained. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Insert clearance and reference yaw
+
+[Insert walls](pai-4-demonstrations.md#insert-clearance-at-the-joints) separated in all 51,192 sampled checks. Next bound bridge geometry from channel end sections to the actual joint axes and evaluate added mass against residual allowances.
+
+[Yaw replay](pai-2-compression.md#yaw-sensitivity-of-staggered-references) found source-only roller hits at ±0.25°. Next measure finite area contamination and mean versus median deck bias at the same shifts before judging inspection impact. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

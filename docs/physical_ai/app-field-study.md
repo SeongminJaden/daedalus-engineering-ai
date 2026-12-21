@@ -1009,3 +1009,5 @@ Future APP control only · Replay [one missing deck ray and common offsets](pai-
 Future APP control only · Check bench ownership at the [staggered sites](pai-2-compression.md#staggered-deck-observations) before comparing common-offset intervals. Preserve any non-bench first hit as a failure.
 
 Future APP control only · Evaluate the [2 mm staggered footprint](pai-2-compression.md#finite-staggered-reference-windows) at nominal placement against the APP mesh before any recentering.
+
+Future APP control only · Replay the [±0.25° source corner witnesses](pai-2-compression.md#yaw-sensitivity-of-staggered-references) at identical translations on the APP export.

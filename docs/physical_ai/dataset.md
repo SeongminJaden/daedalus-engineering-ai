@@ -1554,3 +1554,5 @@ The [forearm setback archive](embodiment-behavior-clone-detour-setback-v1.json) 
 The [adapter allowance table](embodiment-behavior-clone-detour-adapter-budget-v1.json) joins each surviving section to its cut length by design hash. Wall variants are analytical sensitivity cases.
 
 The [channel insert screen](embodiment-behavior-clone-detour-adapter-pair-v1.json) retains all nine pairings and three wall cases per pairing, with separate clearance and mass failures.
+
+[Insert clearance witnesses](embodiment-behavior-clone-detour-insert-clearance-v1.json) preserve pose hashes and component minima for four pairings alongside the five earlier exclusions.

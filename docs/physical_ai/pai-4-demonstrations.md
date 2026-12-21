@@ -1919,3 +1919,11 @@ Four of nine tube and channel pairings satisfied the 200 g cap and the bore chec
 These blanks extend back into the joint regions cleared by the stock cuts. The earlier tube clearances cannot qualify the assembly. Joint engagement, protruding hardware, hole placement, corner radii and load transfer remain unresolved.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_adapter_pair` for the [nine combinations](embodiment-behavior-clone-detour-adapter-pair-v1.json).
+
+### Insert clearance at the joints
+
+We decomposed each U-channel into a web and two side walls, seated the web against the negative Y inner flat, and replayed 711 archived poses at 48 Hz. Each wall was checked against the neighboring upper arm or wrist body box. Four surviving pairings × three tube wall cases × two ends × three walls × 711 poses yielded 51,192 separated box pairs. Minimum guarded axis margins were 24.047 mm at the elbow and 0.919 mm at the wrist. The archive retains the five excluded combinations.
+
+These positive gaps also expose a missing connection. Neither channel blank reaches its neighboring stock box in the sampled poses. A joint interface must span the gap within the remaining mass allowance. Fastener clearance, continuous motion and load transfer remain unverified.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_insert_clearance` for [component witnesses](embodiment-behavior-clone-detour-insert-clearance-v1.json).
