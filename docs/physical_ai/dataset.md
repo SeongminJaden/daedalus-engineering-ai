@@ -1296,3 +1296,7 @@ The [second-origin archive](embodiment-behavior-clone-origin-v1.json) links the 
 ### Two-origin contrasts
 
 The [completed development comparison](embodiment-behavior-clone-origin-short-v1.json) links the original length comparison and translated reference-arm archive by digest. Its 384 Hz summary covers two origins, two designs and two policy references. Keep the paired differences grouped by task family. The 192 Hz records provide numerical checks on the same trajectories.
+
+### Quasi-static endpoint labels
+
+The [gravity archive](embodiment-behavior-clone-gravity-v1.json) records the source digests, link dimensions, material properties, signed tool shift and corner stresses for each final pose. Distinguish corrected distances from the original feedback outcomes. A missing final joint state leaves the mechanical comparison unassessed.

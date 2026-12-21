@@ -1,0 +1,450 @@
+{
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "comparisons": [
+    {
+      "assessed": true,
+      "policy": "teacher",
+      "short_minus_reference_m": {
+        "corrected_error_m": -1.4016042190879475e-05,
+        "gravity_shift_norm_m": -2.0670548528577881e-07,
+        "rigid_error_m": -1.4234377404755789e-05
+      },
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100"
+    },
+    {
+      "assessed": true,
+      "policy": "learned",
+      "short_minus_reference_m": {
+        "corrected_error_m": -1.319220743309989e-05,
+        "gravity_shift_norm_m": -2.067080706666539e-07,
+        "rigid_error_m": -1.3410195671809968e-05
+      },
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100"
+    },
+    {
+      "assessed": true,
+      "policy": "teacher",
+      "short_minus_reference_m": {
+        "corrected_error_m": -1.3834485094316146e-05,
+        "gravity_shift_norm_m": -2.0480550628424456e-07,
+        "rigid_error_m": -1.4037871783694579e-05
+      },
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907"
+    },
+    {
+      "assessed": true,
+      "policy": "learned",
+      "short_minus_reference_m": {
+        "corrected_error_m": -1.3722453033262097e-05,
+        "gravity_shift_norm_m": -2.04807845452771e-07,
+        "rigid_error_m": -1.3925412254688353e-05
+      },
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907"
+    }
+  ],
+  "content_sha256": "d26c806a466fe9514e87c694f68fbc181ccf8471133cab0a46692d036b5f7744",
+  "density_kg_m3": 2700.0,
+  "designs": {
+    "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e": {
+      "forearm_change_m": -0.02,
+      "forearm_mass_kg": 0.35190055384615393,
+      "length_m": 0.14546153846153848,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.004
+      }
+    },
+    "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd": {
+      "forearm_change_m": 0.0,
+      "forearm_mass_kg": 0.4002845538461539,
+      "length_m": 0.16546153846153847,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.004
+      }
+    }
+  },
+  "gravity_base_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "payload_kg": 0.0,
+  "rows": [
+    {
+      "corrected_error_m": 0.00013455365077401672,
+      "corrected_residual_base_m": [
+        -0.00011444574870600466,
+        4.652276517644327e-05,
+        -5.331498719943206e-05
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "distance_change_m": -7.393651097204596e-07,
+      "extreme_root_normal_stress_pa": 77280.10866007756,
+      "final_q_rad": [
+        -0.050666085093567896,
+        -0.7606504894714115,
+        1.4154064024707618,
+        -0.004916655763115631,
+        -0.3301792569236866,
+        0.00011792288775859858
+      ],
+      "finite_vs_linear_tool_error_m": 1.1241315762206075e-12,
+      "goal_base_m": [
+        0.487,
+        0.218,
+        0.025
+      ],
+      "gravity_shift_base_m": [
+        4.890571263516108e-07,
+        -9.009842528995282e-07,
+        2.5227885048356713e-08
+      ],
+      "gravity_shift_norm_m": 1.0254686455432118e-06,
+      "policy": "learned",
+      "rigid_error_m": 0.00013529301588373718,
+      "rigid_passes": true,
+      "rigid_residual_base_m": [
+        -0.00011493480583235627,
+        4.74237494293428e-05,
+        -5.334021508448042e-05
+      ],
+      "root_normal_max_pa": 66242.34241923926,
+      "root_normal_min_pa": -77280.10866007756,
+      "source": "embodiment-behavior-clone-midpoint-v1.json",
+      "status": "assessed",
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+      "wrench_check_error_nm": 2.220446049250313e-16
+    },
+    {
+      "corrected_error_m": 0.00013827528161283807,
+      "corrected_residual_base_m": [
+        -0.00010707175348423359,
+        5.832426414337233e-05,
+        -6.522249092955068e-05
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "distance_change_m": -7.722690293481276e-07,
+      "extreme_root_normal_stress_pa": 77279.73834841492,
+      "final_q_rad": [
+        -0.05064121874971615,
+        -0.7605869994998282,
+        1.4153513550111758,
+        -0.00491392344442584,
+        -0.3301793334954665,
+        0.0001179251994742705
+      ],
+      "finite_vs_linear_tool_error_m": 1.124228264529769e-12,
+      "goal_base_m": [
+        0.487,
+        0.218,
+        0.025
+      ],
+      "gravity_shift_base_m": [
+        4.890625801001747e-07,
+        -9.009750888411272e-07,
+        2.521573553432299e-08
+      ],
+      "gravity_shift_norm_m": 1.0254628961035371e-06,
+      "policy": "teacher",
+      "rigid_error_m": 0.0001390475506421862,
+      "rigid_passes": true,
+      "rigid_residual_base_m": [
+        -0.00010756081606433376,
+        5.9225239232213456e-05,
+        -6.5247706665085e-05
+      ],
+      "root_normal_max_pa": 66241.85072970626,
+      "root_normal_min_pa": -77279.73834841492,
+      "source": "embodiment-behavior-clone-midpoint-v1.json",
+      "status": "assessed",
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+      "wrench_check_error_nm": 2.220446049250313e-16
+    },
+    {
+      "corrected_error_m": 0.00012083119774075462,
+      "corrected_residual_base_m": [
+        -0.00010294742123362344,
+        3.347267570236179e-05,
+        -5.3680413468384924e-05
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "distance_change_m": -5.364058882942032e-07,
+      "extreme_root_normal_stress_pa": 70387.47483497174,
+      "final_q_rad": [
+        -0.05073319283668361,
+        -0.6570240674648422,
+        1.2868838996187826,
+        -0.004755855724835529,
+        -0.2954894501733297,
+        9.940222276816779e-05
+      ],
+      "finite_vs_linear_tool_error_m": 7.755826524770753e-13,
+      "goal_base_m": [
+        0.487,
+        0.218,
+        0.025
+      ],
+      "gravity_shift_base_m": [
+        3.8125767537477984e-07,
+        -7.264571176279766e-07,
+        1.9666977921217743e-08
+      ],
+      "gravity_shift_norm_m": 8.206608000904408e-07,
+      "policy": "learned",
+      "rigid_error_m": 0.00012136760362904882,
+      "rigid_passes": true,
+      "rigid_residual_base_m": [
+        -0.00010332867890899822,
+        3.4199132819989764e-05,
+        -5.370008044630614e-05
+      ],
+      "root_normal_max_pa": 60334.877850052995,
+      "root_normal_min_pa": -70387.47483497174,
+      "source": "embodiment-behavior-clone-short-v1.json",
+      "status": "assessed",
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+      "wrench_check_error_nm": 2.220446049250313e-16
+    },
+    {
+      "corrected_error_m": 0.00012444079651852192,
+      "corrected_residual_base_m": [
+        -9.557117597519538e-05,
+        4.527548178237528e-05,
+        -6.558805463082601e-05
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "distance_change_m": -5.688823399696953e-07,
+      "extreme_root_normal_stress_pa": 70387.2405659154,
+      "final_q_rad": [
+        -0.050708262114235035,
+        -0.6569578564952768,
+        1.2868243530506258,
+        -0.004753419222197665,
+        -0.2954930526004557,
+        9.940740421750184e-05
+      ],
+      "finite_vs_linear_tool_error_m": 7.755168972865715e-13,
+      "goal_base_m": [
+        0.487,
+        0.218,
+        0.025
+      ],
+      "gravity_shift_base_m": [
+        3.812601280239747e-07,
+        -7.2645223658796e-07,
+        1.9657421003460573e-08
+      ],
+      "gravity_shift_norm_m": 8.206573898192926e-07,
+      "policy": "teacher",
+      "rigid_error_m": 0.00012500967885849162,
+      "rigid_passes": true,
+      "rigid_residual_base_m": [
+        -9.595243610321935e-05,
+        4.600193401896324e-05,
+        -6.560771205182947e-05
+      ],
+      "root_normal_max_pa": 60334.55166938677,
+      "root_normal_min_pa": -70387.2405659154,
+      "source": "embodiment-behavior-clone-short-v1.json",
+      "status": "assessed",
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+      "wrench_check_error_nm": 4.0657581468206416e-17
+    },
+    {
+      "corrected_error_m": 0.0001541674515785274,
+      "corrected_residual_base_m": [
+        -0.00013852371770001204,
+        4.880046217231593e-05,
+        -4.687534162599056e-05
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "distance_change_m": -7.286699765747854e-07,
+      "extreme_root_normal_stress_pa": 77012.46031988616,
+      "final_q_rad": [
+        -0.010613498188164585,
+        -0.9306270789360792,
+        1.5915487616450237,
+        -0.0009690687866121049,
+        -0.3328094514505638,
+        0.0001298767145372196
+      ],
+      "finite_vs_linear_tool_error_m": 1.115287286007092e-12,
+      "goal_base_m": [
+        0.462,
+        0.198,
+        0.005
+      ],
+      "gravity_shift_base_m": [
+        4.920621797799285e-07,
+        -8.948704482703018e-07,
+        5.308251709718048e-09
+      ],
+      "gravity_shift_norm_m": 1.021247514314468e-06,
+      "policy": "learned",
+      "rigid_error_m": 0.00015489612155510218,
+      "rigid_passes": true,
+      "rigid_residual_base_m": [
+        -0.00013901577987979197,
+        4.969533262058623e-05,
+        -4.688064987770028e-05
+      ],
+      "root_normal_max_pa": 65886.25898249334,
+      "root_normal_min_pa": -77012.46031988616,
+      "source": "embodiment-behavior-clone-origin-v1.json",
+      "status": "assessed",
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100",
+      "wrench_check_error_nm": 2.220446049250313e-16
+    },
+    {
+      "corrected_error_m": 0.00015597642397319105,
+      "corrected_residual_base_m": [
+        -0.00013115227287757714,
+        6.0600243316805136e-05,
+        -5.8782111772666054e-05
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "distance_change_m": -7.648896818943942e-07,
+      "extreme_root_normal_stress_pa": 77011.88825724463,
+      "final_q_rad": [
+        -0.010587889446845956,
+        -0.930563367453879,
+        1.5914980555016065,
+        -0.0009661061555442563,
+        -0.3328098072894536,
+        0.00012987789090677403
+      ],
+      "finite_vs_linear_tool_error_m": 1.1152826751508456e-12,
+      "goal_base_m": [
+        0.462,
+        0.198,
+        0.005
+      ],
+      "gravity_shift_base_m": [
+        4.920694925969471e-07,
+        -8.948563118282848e-07,
+        5.295466560910345e-09
+      ],
+      "gravity_shift_norm_m": 1.0212385844305118e-06,
+      "policy": "teacher",
+      "rigid_error_m": 0.00015674131365508545,
+      "rigid_passes": true,
+      "rigid_residual_base_m": [
+        -0.00013164434237017408,
+        6.149509962863342e-05,
+        -5.8787407239226964e-05
+      ],
+      "root_normal_max_pa": 65885.50083126721,
+      "root_normal_min_pa": -77011.88825724463,
+      "source": "embodiment-behavior-clone-origin-v1.json",
+      "status": "assessed",
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100",
+      "wrench_check_error_nm": 2.220446049250313e-16
+    },
+    {
+      "corrected_error_m": 0.0001409752441454275,
+      "corrected_residual_base_m": [
+        -0.00012912843892370907,
+        2.9710734460203225e-05,
+        -4.8136659427344165e-05
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "distance_change_m": -5.106817378647082e-07,
+      "extreme_root_normal_stress_pa": 69924.49269983565,
+      "final_q_rad": [
+        -0.010609348240941785,
+        -0.8334116592016557,
+        1.4747404726512818,
+        -0.001127532270595474,
+        -0.2878042751938693,
+        0.00010750204403956819
+      ],
+      "finite_vs_linear_tool_error_m": 7.635392554505297e-13,
+      "goal_base_m": [
+        0.462,
+        0.198,
+        0.005
+      ],
+      "gravity_shift_base_m": [
+        3.8985437178507e-07,
+        -7.151715614717169e-07,
+        4.20852946589334e-09
+      ],
+      "gravity_shift_norm_m": 8.145394436478141e-07,
+      "policy": "learned",
+      "rigid_error_m": 0.00014148592588329221,
+      "rigid_passes": true,
+      "rigid_residual_base_m": [
+        -0.00012951829329549414,
+        3.0425906021674942e-05,
+        -4.814086795681006e-05
+      ],
+      "root_normal_max_pa": 59714.386312183255,
+      "root_normal_min_pa": -69924.49269983565,
+      "source": "embodiment-behavior-clone-origin-short-v1.json",
+      "status": "assessed",
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100",
+      "wrench_check_error_nm": 4.440892098500626e-16
+    },
+    {
+      "corrected_error_m": 0.00014196038178231158,
+      "corrected_residual_base_m": [
+        -0.00012175517862461627,
+        4.1511328113197354e-05,
+        -6.004361841316624e-05
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "distance_change_m": -5.465544680180803e-07,
+      "extreme_root_normal_stress_pa": 69924.05269925189,
+      "final_q_rad": [
+        -0.010583652883489555,
+        -0.833346508744277,
+        1.474687458963931,
+        -0.0011249830824433082,
+        -0.28780881825282967,
+        0.00010750685393537879
+      ],
+      "finite_vs_linear_tool_error_m": 7.635352872789291e-13,
+      "goal_base_m": [
+        0.462,
+        0.198,
+        0.005
+      ],
+      "gravity_shift_base_m": [
+        3.8985851280592954e-07,
+        -7.151621376211281e-07,
+        4.198393532134359e-09
+      ],
+      "gravity_shift_norm_m": 8.145330991447329e-07,
+      "policy": "teacher",
+      "rigid_error_m": 0.00014250693625032966,
+      "rigid_passes": true,
+      "rigid_residual_base_m": [
+        -0.0001221450371374222,
+        4.222649025081848e-05,
+        -6.004781680669837e-05
+      ],
+      "root_normal_max_pa": 59713.78033882212,
+      "root_normal_min_pa": -69924.05269925189,
+      "source": "embodiment-behavior-clone-origin-short-v1.json",
+      "status": "assessed",
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100",
+      "wrench_check_error_nm": 2.220446049250313e-16
+    }
+  ],
+  "schema": "daedalus.bc_endpoint_gravity.v1",
+  "scope": "Gravity only at final rigid joint coordinates. Clamped hollow forearm with uniform self-weight and distal rigid-link weights at their centers. Local X is axial. Linear elastic beam bending translates and rotates the distal frame; the rigid tool lever follows it. Root normal stress includes axial load and biaxial bending. No axial extension, torsion, joint compliance, inertial loading, feedback response to bending, stress allowable or hardware validation.",
+  "source_sha256": {
+    "embodiment-behavior-clone-midpoint-v1.json": "5d8e2b880c272b155b9b091be9f5283f165fdc90cfcd1e417a6b84b9f79c6b7b",
+    "embodiment-behavior-clone-origin-short-v1.json": "0025e1246ccb1e533d4ceed92caa43ed8d827999ed22b1a9aad940bfdf97116e",
+    "embodiment-behavior-clone-origin-v1.json": "a228fe858ceeb9c598159f2159ad28f135fa663a1278565adcdfc629429dac77",
+    "embodiment-behavior-clone-short-v1.json": "c68b9adf825289b9e9b2667208d514e733be36e9c597d20e56fe493d34d843b4"
+  },
+  "split": "development"
+}

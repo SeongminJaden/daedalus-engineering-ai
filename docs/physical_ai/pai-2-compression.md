@@ -14261,3 +14261,16 @@ The largest lower endpoint was 343.73 µm. The smallest upper endpoint was 19.89
 For every assigned magnitude, the limiting-direction triangle sweep cleared the bore. Moving one step below each site's individual lower endpoint produced contact. The sum of assigned travel was 4,234.20 µm versus 3,838.37 µm for individual minima. The selection minimizes the number of magnitudes. Total travel remains a separate objective.
 
 Run `python -m scripts.workcell_command_intervals` for the [intervals and witnesses](workcell-command-intervals-400.json). This offline calculation assumes known directions and rigid geometry. It measures neither robot repeatability nor a new service outcome.
+
+### Minimum travel with eleven magnitudes
+
+We retained the 36 archived job 400 axes, 1 µm error disk and 11 command magnitudes. For a fixed set of magnitudes, each site takes the smallest command reaching its lower endpoint. If that command exceeds the upper endpoint, no larger command can help. Sorting sites by lower endpoint therefore groups the assignments into contiguous blocks. Within a block the least feasible magnitude is its largest lower endpoint, provided it fits every upper bound. A dynamic program enumerates the block boundaries and minimizes the sum of the 36 commands.
+
+| Assignment | Total travel (µm) | Minimum slack beyond disk (µm) |
+| --- | ---: | ---: |
+| Earliest upper endpoint | 4,234.20 | 0.494085 |
+| Minimum travel | 3,984.24 | 0.001732 |
+
+The travel objective saved 249.96 µm across 36 sites. All limiting-direction sweeps cleared, but the smallest remaining slack fell to about 1.7 nm. The mesh calculation gives no evidence that a physical robot could maintain that margin. The comparison assumes exact inward directions and equal site weights.
+
+Run `python -m scripts.workcell_command_travel` for the [discrete optimum and sweep results](workcell-command-travel-400.json). The regression compares the optimizer with exhaustive enumeration on 715 small interval multisets.

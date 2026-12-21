@@ -222,3 +222,16 @@ The four new runs met the travel, torque, tracking and endpoint criteria. The sm
 Shortening reduced simulated error in all four comparisons. The experiment covers two translations of one motion family with an ideal rigid plant. It leaves load-dependent deformation, workspace loss and transfer to independent task families open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_origin_short` to reproduce the [matched comparison](embodiment-behavior-clone-origin-short-v1.json).
+
+### Gravity at the simulated endpoint
+
+We reconstructed the eight final poses at 384 Hz and applied a one-way gravity correction. Each forearm is a clamped hollow AlSi10Mg beam with a 50 × 70 mm outer section, 4 mm walls, 70 GPa modulus and 2,700 kg/m³ density. Loads comprise distributed self-weight and distal link weights at their centres of mass. Payload is zero. Axial force and biaxial bending contribute to root normal stress. The distal tool follows the translated and rotated beam tip.
+
+| Forearm length | Link mass | Extreme root normal stress | Tool shift magnitude |
+| --- | ---: | ---: | ---: |
+| 165.46 mm | 400.28 g | 77.012 to 77.280 kPa | 1.021 to 1.025 µm |
+| 145.46 mm | 351.90 g | 69.924 to 70.387 kPa | 0.815 to 0.821 µm |
+
+We added the signed base-frame displacement to the rigid residual before taking the norm. Gravity happened to move the tool closer to the goal in every pose, reducing the distance by 0.511 to 0.772 µm. The shorter arm retained a 13.192 to 14.016 µm advantage across the four pairs. The submicrometre changes are smaller than the simulation refinement tolerance.
+
+This calculation holds joint angles fixed and omits inertial loads, axial extension, torsion, joint compliance and controller response to bending. It supplies no allowable-stress or hardware qualification. Run `python -m projects.manipulator.embodiment_behavior_clone_gravity` for the [signed endpoint records](embodiment-behavior-clone-gravity-v1.json).

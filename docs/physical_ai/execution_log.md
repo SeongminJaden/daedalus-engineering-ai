@@ -17280,3 +17280,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Shortening at both origins](pai-4-demonstrations.md#forearm-length-at-two-origins) reduced simulated endpoint error across both references. Next quantify gravity-induced forearm stress and signed tool deflection at the archived 384 Hz final joint states for all eight combinations. Reuse the existing structural model, document section and material assumptions, compare the corrected goal distances and separate quasi-static estimates from the rigid simulation. Keep held-out inputs sealed.
 
 [Job 400 interval coverage](pai-2-compression.md#discrete-corrections-for-the-archived-visual-axes) required 11 inward magnitudes for 36 archived sites. Next minimize summed travel at that fixed count, verify coverage and compare minimum clearance slack with the existing assignment. No new service execution. All 17 WEB reports remain New without replies, changelog 2.0.16. Await WEB pricing and APP eligibility. No uploads, provisioning or spending.
+
+### Gravity correction and minimum travel — 2026-12-21 KST
+
+[Endpoint gravity](pai-4-demonstrations.md#gravity-at-the-simulated-endpoint) preserved the shorter arm’s advantage in all four pairs. Next evaluate 2, 3 and 4 mm wall thicknesses at fixed outer dimensions on these eight joint states. Recompute section properties, mass, self-weight, stress and signed deflection. Validate the 4 mm baseline and distinguish fixed-pose screening from a new dynamic rollout.
+
+[Travel optimization](pai-2-compression.md#minimum-travel-with-eleven-magnitudes) left 0.001732 µm minimum slack. Next maximize minimum slack at 11 commands under the same 1 µm disk, then minimize travel at the resulting threshold. Verify feasibility at the selected threshold and infeasibility just above it. WEB reports remain New (17, no replies), changelog 2.0.16. No new service execution, spending or provisioning. Await WEB pricing and APP eligibility.

@@ -1,0 +1,458 @@
+{
+  "schema": "daedalus.workcell_command_travel.v1",
+  "parent_sha256": "865c76aa4c62bb158b3dc08d963bc732bd29bced6eda7f8d1205341c53d5b7fb",
+  "step_um": 0.01,
+  "error_um": 1.0,
+  "command_steps": [
+    393,
+    2786,
+    4762,
+    7035,
+    9005,
+    11650,
+    13272,
+    15350,
+    16372,
+    20136,
+    34373
+  ],
+  "total_um": 3984.2400000000002,
+  "previous_total_um": 4234.2,
+  "min_slack_um": 0.001732058783139756,
+  "previous_min_slack_um": 0.4940846980693754,
+  "scope": "Offline job 400 axes. Known inward directions and equal site weights.",
+  "rows": [
+    {
+      "name": "bushing-0-0",
+      "step": 9005,
+      "previous_um": 101.64,
+      "command_um": 90.05,
+      "slack_um": 4.170054969678611,
+      "normal_xz": [
+        0.9637728026571956,
+        -0.2667245486607754
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-0-1",
+      "step": 15350,
+      "previous_um": 140.61,
+      "command_um": 153.5,
+      "slack_um": 13.587909277717308,
+      "normal_xz": [
+        0.7572419038117661,
+        -0.6531345183892305
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-0-2",
+      "step": 11650,
+      "previous_um": 120.62,
+      "command_um": 116.5,
+      "slack_um": 0.008922364687246942,
+      "normal_xz": [
+        0.9924781867186422,
+        0.12242160302690112
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-0-3",
+      "step": 2786,
+      "previous_um": 38.7,
+      "command_um": 27.86,
+      "slack_um": 0.001732058783139756,
+      "normal_xz": [
+        0.4052386342473752,
+        0.9142109435536866
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-0-4",
+      "step": 11650,
+      "previous_um": 120.62,
+      "command_um": 116.5,
+      "slack_um": 5.984096703514182,
+      "normal_xz": [
+        -0.9996987904126633,
+        -0.0245423806395723
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-0-5",
+      "step": 11650,
+      "previous_um": 120.62,
+      "command_um": 116.5,
+      "slack_um": 11.074224413824933,
+      "normal_xz": [
+        0.7242506856374388,
+        0.6895367606978613
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-0-6",
+      "step": 9005,
+      "previous_um": 101.64,
+      "command_um": 90.05,
+      "slack_um": 4.402328138815277,
+      "normal_xz": [
+        0.9757045511857065,
+        0.21909045802019583
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-0-7",
+      "step": 2786,
+      "previous_um": 38.7,
+      "command_um": 27.86,
+      "slack_um": 1.9953700689268214,
+      "normal_xz": [
+        0.8448504017570843,
+        0.5350026155551888
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-0-8",
+      "step": 393,
+      "previous_um": 19.89,
+      "command_um": 3.93,
+      "slack_um": 0.0075443459789426015,
+      "normal_xz": [
+        0.5350386969426201,
+        -0.8448275520921077
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-1-0",
+      "step": 7035,
+      "previous_um": 63.59,
+      "command_um": 70.35000000000001,
+      "slack_um": 9.487721124778222,
+      "normal_xz": [
+        0.6895318302267502,
+        0.7242553797550612
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-1-1",
+      "step": 9005,
+      "previous_um": 101.64,
+      "command_um": 90.05,
+      "slack_um": 0.3426463859149722,
+      "normal_xz": [
+        -0.12240917167416103,
+        -0.9924797200396821
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-1-2",
+      "step": 20136,
+      "previous_um": 202.24,
+      "command_um": 201.36,
+      "slack_um": 0.004706714026687875,
+      "normal_xz": [
+        0.024530444045786696,
+        0.9996990833820528
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-1-3",
+      "step": 9005,
+      "previous_um": 101.64,
+      "command_um": 90.05,
+      "slack_um": 0.009461838047829518,
+      "normal_xz": [
+        -0.6531260864061494,
+        -0.7572491764642514
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-1-4",
+      "step": 20136,
+      "previous_um": 202.24,
+      "command_um": 201.36,
+      "slack_um": 15.086107943794502,
+      "normal_xz": [
+        -0.17098370334240726,
+        -0.9852738569511097
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-1-5",
+      "step": 4762,
+      "previous_um": 38.7,
+      "command_um": 47.62,
+      "slack_um": 9.413776173783708,
+      "normal_xz": [
+        -0.6531260864061494,
+        -0.7572491764642514
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-1-6",
+      "step": 4762,
+      "previous_um": 63.59,
+      "command_um": 47.62,
+      "slack_um": 0.007999760568110359,
+      "normal_xz": [
+        -0.4495725367877577,
+        -0.8932438268279385
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-1-7",
+      "step": 15350,
+      "previous_um": 162.43,
+      "command_um": 153.5,
+      "slack_um": 7.063594162393194,
+      "normal_xz": [
+        0.9142054626411829,
+        0.40525099885999183
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-1-8",
+      "step": 13272,
+      "previous_um": 140.61,
+      "command_um": 132.72,
+      "slack_um": 0.007995447474228756,
+      "normal_xz": [
+        -0.26667996036767344,
+        0.9637851413765913
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-2-0",
+      "step": 2786,
+      "previous_um": 38.7,
+      "command_um": 27.86,
+      "slack_um": 1.806411921263241,
+      "normal_xz": [
+        -0.8176030981411164,
+        -0.5757822278518572
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-2-1",
+      "step": 15350,
+      "previous_um": 162.43,
+      "command_um": 153.5,
+      "slack_um": 0.5257629069984491,
+      "normal_xz": [
+        -0.8176030981411164,
+        0.5757822278518572
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-2-2",
+      "step": 7035,
+      "previous_um": 80.56,
+      "command_um": 70.35000000000001,
+      "slack_um": 5.7751141756864905,
+      "normal_xz": [
+        0.9852796414784684,
+        0.17095036732356264
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-2-3",
+      "step": 7035,
+      "previous_um": 63.59,
+      "command_um": 70.35000000000001,
+      "slack_um": 11.832784593007183,
+      "normal_xz": [
+        -0.9996987904126633,
+        -0.0245423806395723
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-2-4",
+      "step": 9005,
+      "previous_um": 101.64,
+      "command_um": 90.05,
+      "slack_um": 4.359957951784558,
+      "normal_xz": [
+        0.6152144830491665,
+        0.7883597781765295
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-2-5",
+      "step": 2786,
+      "previous_um": 38.7,
+      "command_um": 27.86,
+      "slack_um": 5.147689347160799,
+      "normal_xz": [
+        0.9996988048246489,
+        -0.02454179358092141
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-2-6",
+      "step": 11650,
+      "previous_um": 120.62,
+      "command_um": 116.5,
+      "slack_um": 2.1336461316682365,
+      "normal_xz": [
+        0.6531265556540071,
+        -0.7572487717385438
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-2-7",
+      "step": 7035,
+      "previous_um": 80.56,
+      "command_um": 70.35000000000001,
+      "slack_um": 0.008900941921155647,
+      "normal_xz": [
+        -0.6895315933268202,
+        0.7242556052970364
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-2-8",
+      "step": 15350,
+      "previous_um": 162.43,
+      "command_um": 153.5,
+      "slack_um": 0.008014655212296828,
+      "normal_xz": [
+        0.9495395224706852,
+        -0.31364740596112584
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-3-0",
+      "step": 20136,
+      "previous_um": 202.24,
+      "command_um": 201.36,
+      "slack_um": 0.32010914707692306,
+      "normal_xz": [
+        -0.7572421384106203,
+        -0.6531342463960308
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-3-1",
+      "step": 13272,
+      "previous_um": 140.61,
+      "command_um": 132.72,
+      "slack_um": 0.4885832366014877,
+      "normal_xz": [
+        -0.6895315933268202,
+        -0.7242556052970364
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-3-2",
+      "step": 13272,
+      "previous_um": 140.61,
+      "command_um": 132.72,
+      "slack_um": 4.815990838062102,
+      "normal_xz": [
+        -0.8932140408942232,
+        -0.4496317127932736
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-3-3",
+      "step": 16372,
+      "previous_um": 179.69,
+      "command_um": 163.72,
+      "slack_um": 0.007063965087901414,
+      "normal_xz": [
+        0.4495725367877577,
+        0.8932438268279385
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-3-4",
+      "step": 13272,
+      "previous_um": 140.61,
+      "command_um": 132.72,
+      "slack_um": 3.844148378739332,
+      "normal_xz": [
+        -0.9996987904126633,
+        -0.0245423806395723
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-3-5",
+      "step": 11650,
+      "previous_um": 120.62,
+      "command_um": 116.5,
+      "slack_um": 11.855627303836675,
+      "normal_xz": [
+        -0.07359113273803453,
+        0.9972884964654575
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-3-6",
+      "step": 7035,
+      "previous_um": 80.56,
+      "command_um": 70.35000000000001,
+      "slack_um": 2.379468539795428,
+      "normal_xz": [
+        -0.9637721471902451,
+        0.2667269170899414
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-3-7",
+      "step": 34373,
+      "previous_um": 359.7,
+      "command_um": 343.73,
+      "slack_um": 0.008054979083363278,
+      "normal_xz": [
+        -0.9637721471902451,
+        -0.2667269170899414
+      ],
+      "contact_mm": null
+    },
+    {
+      "name": "bushing-3-8",
+      "step": 13272,
+      "previous_um": 140.61,
+      "command_um": 132.72,
+      "slack_um": 8.083809405094938,
+      "normal_xz": [
+        -0.9142252715408464,
+        -0.4052063090279639
+      ],
+      "contact_mm": null
+    }
+  ]
+}

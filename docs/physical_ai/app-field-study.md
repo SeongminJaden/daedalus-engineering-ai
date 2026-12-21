@@ -751,3 +751,7 @@ The [four grouped magnitudes](workcell-shared-command-v1.json) define an offline
 ### Future comparison of correction intervals
 
 For a future APP export, measure its own visual-axis offsets against the registered collision layer. Preserve the no-centre-crossing constraint and report disjoint witness intervals alongside command count. The [11-magnitude result](workcell-command-intervals-400.json) uses archived WEB axes only.
+
+### Matched travel objective
+
+For an eligible export, determine its minimum feasible command count before optimizing travel. Compare both commanded distance and minimum slack with the [offline WEB reference](workcell-command-travel-400.json). The command count may differ on an APP export.

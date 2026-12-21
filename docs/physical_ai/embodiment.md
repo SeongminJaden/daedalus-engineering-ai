@@ -3412,3 +3412,7 @@ The [first matched length comparison](pai-4-demonstrations.md#forearm-length-and
 ### Repeated length intervention
 
 Across [two development origins](pai-4-demonstrations.md#forearm-length-at-two-origins), shortening reduced endpoint error by 13.410 to 14.234 µm for both references. The observed effect is common to the two policies within the numerical tolerance. Check bending and deflection against these changes before drawing a design conclusion.
+
+### Forearm bending under gravity
+
+[Eight endpoint estimates](pai-4-demonstrations.md#gravity-at-the-simulated-endpoint) preserve the direction of the shortening effect. The shorter arm also reduces the estimated peak root stress and tool displacement at both origins. The calculation assumes a rigid wrist and no payload.

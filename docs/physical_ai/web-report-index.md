@@ -215,3 +215,7 @@ The [local grouped-command comparison](pai-2-compression.md#shared-radial-comman
 ### Job 400 correction intervals
 
 The [archived visual axes](pai-2-compression.md#discrete-corrections-for-the-archived-visual-axes) require at least 11 inward magnitudes for 36 sites under the specified positioning disk and no-centre-crossing constraint. This is a local consequence of existing observations. No additional incident was submitted.
+
+### Travel and clearance trade-off
+
+The [11-magnitude travel optimum](pai-2-compression.md#minimum-travel-with-eleven-magnitudes) saved 249.96 µm across the 36 archived axes, leaving only 0.001732 µm beyond the modeled error disk at the limiting site. Track both metrics for future geometry changes. This offline analysis adds no report.
