@@ -1486,3 +1486,5 @@ The [local angle bounds](embodiment-behavior-clone-detour-local-v1.json) retain 
 The [outbound roll records](embodiment-behavior-clone-detour-motion-v1.json) retain velocity and controller state from the second release. Both endpoints are moving arrivals. Keep them separate from static observations.
 
 The [wrist roll hold](embodiment-behavior-clone-detour-hold-v1.json) pairs a simulated release with a timeout. Preserve the timeout integral and final state for continuation. Exclude the timeout from static pose fitting.
+
+The [3 mm continuation](embodiment-behavior-clone-detour-extension-v1.json) shares its first 72 commands with the timeout. Count it as a paired deadline sensitivity test, never as an independent episode or a second held-out sample.

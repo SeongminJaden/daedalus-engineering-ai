@@ -405,3 +405,5 @@ WEB 400 · [Retimed lift](pai-2-compression.md#matching-quintic-limits-with-a-lo
 WEB 400 · [Linear interpolation](pai-2-compression.md#linear-interpolation-of-the-lift-command) preserved the registered geometric bounds at 48 and 192 Hz. No additional report.
 
 WEB 400 offline [single omissions](pai-2-compression.md#one-missing-buffered-waypoint) preserved aligned clearance for both ramps. Inconclusive arbitrary-phase bounds provide no evidence of a new service defect.
+
+WEB 400 offline [held lift commands](pai-2-compression.md#causal-lift-commands) increased tracking error while preserving positive aligned clearance. The command model changed independently of the mesh. No new service issue was filed.

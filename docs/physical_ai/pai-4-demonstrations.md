@@ -1453,3 +1453,11 @@ The simulated 250 g load remained centered. Each hold resumed from its own +5° 
 The last 3 mm sample passed both motion limits. The preceding window still failed. Neither simulation clipped torque or violated joint travel. Only the 2 mm pose qualifies for a static comparison under this deadline. Command residuals are computed from the model. No sensor measurements enter the test.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_hold` for the [hold traces](embodiment-behavior-clone-detour-hold-v1.json).
+
+### Deadline sensitivity after wrist roll
+
+We extended the 3 mm simulation by at most 24 commands, carrying the final state, integral and dwell history across the deadline. The first qualifying interval spanned updates 61–73. One additional command at 48 Hz moved the endpoint to 1.521 s, with 0.176 mm TCP error and 0.778 mm/s speed. The continuation retained 6.292 N·m torque headroom and 66.64 mm minimum sampled clearance without a travel violation.
+
+The original 1.50 s trial remains a timeout. Under the extended deadline the 3 mm arm required 13 more commands than the archived 2 mm release at update 60. A controller that discards its window at the deadline would answer a different question. The comparison uses simulated signals from one load and trajectory.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_extension` for the [continuation and paired release states](embodiment-behavior-clone-detour-extension-v1.json).

@@ -1,0 +1,311 @@
+{
+  "additional_budget": 24,
+  "content_sha256": "dc4b14f46e397397f58c26bd2b800ff16a00928f4bc4a5b6de0f59e5c6de4acd",
+  "controller_hz": 48,
+  "extended_3mm": {
+    "carried_integral_rad_s2": [
+      -0.06757979240404259,
+      1.7727210317271078,
+      -0.19146658853498555,
+      -0.49985650749220917,
+      -5.09423191816758,
+      0.5507890715053194
+    ],
+    "clearance": {
+      "complete": true,
+      "failed": [],
+      "minima": {
+        "observed": {
+          "ground": {
+            "margin_m": 0.06786054135661244,
+            "observed_margin_m": 0.06786054135661244,
+            "pair": [
+              "floor",
+              "upper_arm"
+            ],
+            "prescribed_margin_m": 0.06786891013298053,
+            "tick": 0,
+            "time_s": 0.0
+          },
+          "nonadjacent": {
+            "margin_m": 0.07700740578363358,
+            "observed_margin_m": 0.07700740578363358,
+            "pair": [
+              "wrist_roll_body",
+              "tool_flange"
+            ],
+            "prescribed_margin_m": 0.07700498181496271,
+            "tick": 0,
+            "time_s": 0.0
+          },
+          "stand": {
+            "margin_m": 0.06663841631817545,
+            "observed_margin_m": 0.06663841631817545,
+            "pair": [
+              "stand",
+              "upper_arm"
+            ],
+            "prescribed_margin_m": 0.0666474302190902,
+            "tick": 0,
+            "time_s": 0.0
+          }
+        },
+        "observed_minus_prescribed": {
+          "ground": {
+            "margin_m": -9.883023316803463e-05,
+            "observed_margin_m": 0.17936615301058634,
+            "pair": [
+              "floor",
+              "wrist_roll_body"
+            ],
+            "prescribed_margin_m": 0.17946498324375437,
+            "tick": 0,
+            "time_s": 0.0
+          },
+          "nonadjacent": {
+            "margin_m": -8.616379703896282e-05,
+            "observed_margin_m": 0.21207063496550616,
+            "pair": [
+              "base_column",
+              "wrist_roll_body"
+            ],
+            "prescribed_margin_m": 0.21215679876254512,
+            "tick": 0,
+            "time_s": 0.0
+          },
+          "stand": {
+            "margin_m": -2.9063920183369785e-05,
+            "observed_margin_m": 0.35362982371681995,
+            "pair": [
+              "stand",
+              "wrist_pitch_body"
+            ],
+            "prescribed_margin_m": 0.3536588876370033,
+            "tick": 0,
+            "time_s": 0.0
+          }
+        },
+        "prescribed": {
+          "ground": {
+            "margin_m": 0.06786891013298053,
+            "observed_margin_m": 0.06786054135661244,
+            "pair": [
+              "floor",
+              "upper_arm"
+            ],
+            "prescribed_margin_m": 0.06786891013298053,
+            "tick": 0,
+            "time_s": 0.0
+          },
+          "nonadjacent": {
+            "margin_m": 0.07700498181496271,
+            "observed_margin_m": 0.07700740578363358,
+            "pair": [
+              "wrist_roll_body",
+              "tool_flange"
+            ],
+            "prescribed_margin_m": 0.07700498181496271,
+            "tick": 0,
+            "time_s": 0.0
+          },
+          "stand": {
+            "margin_m": 0.0666474302190902,
+            "observed_margin_m": 0.06663841631817545,
+            "pair": [
+              "stand",
+              "upper_arm"
+            ],
+            "prescribed_margin_m": 0.0666474302190902,
+            "tick": 0,
+            "time_s": 0.0
+          }
+        }
+      },
+      "observed_sampled_pass": true,
+      "sample_count": 2
+    },
+    "clipped_updates": 0,
+    "commands": [
+      {
+        "applied_nm": [
+          0.00027493410199040414,
+          3.707968843757798,
+          1.7130244233006124,
+          0.0046922754606523905,
+          0.4968215779218312,
+          -2.9770075531510056e-08
+        ],
+        "channel_residual_nm": [
+          2.44014209300758e-05,
+          2.2890671607989077e-05
+        ],
+        "integral_rad_s2": [
+          -0.06774148005609261,
+          1.7727782340026308,
+          -0.19152681510048386,
+          -0.5050612742490445,
+          -5.094329837849035,
+          0.556070683281147
+        ],
+        "requested_nm": [
+          0.00027493410199040414,
+          3.707968843757798,
+          1.7130244233006124,
+          0.0046922754606523905,
+          0.4968215779218312,
+          -2.9770075531510056e-08
+        ],
+        "tick": 72
+      }
+    ],
+    "failure": null,
+    "final_state": {
+      "q_rad": [
+        -0.08311440020366367,
+        -0.530269772969409,
+        1.260044729079757,
+        0.07498475142605239,
+        -0.1401597895923149,
+        0.0045241368097078795
+      ],
+      "v_rad_s": [
+        -0.0010608895925889375,
+        0.000105735544520016,
+        -0.00028337399287364,
+        -0.01234113203760429,
+        0.00011673974775569254,
+        0.013095364603009904
+      ]
+    },
+    "first_end_ticks": {
+      "combined": 73,
+      "command": 12,
+      "kinematic": 73
+    },
+    "initial_state": {
+      "q_rad": [
+        -0.08309197684096266,
+        -0.5302719967451703,
+        1.2600507072741203,
+        0.075246015500389,
+        -0.14016224323381263,
+        0.004246904108092668
+      ],
+      "v_rad_s": [
+        -0.001099767251003827,
+        0.00010781714825785422,
+        -0.0002867875742929094,
+        -0.012479004955784412,
+        0.00010310395100741867,
+        0.0132648208636983
+      ]
+    },
+    "integral_cap_updates": 0,
+    "min_joint_travel_margin_rad": 1.8799492927258799,
+    "original_end_ticks": {
+      "combined": null,
+      "command": 12,
+      "kinematic": null
+    },
+    "original_status": "budget_exhausted",
+    "poses": [
+      {
+        "actual_base_tool_transform": [
+          [
+            0.8288935906729139,
+            -0.5585750182885747,
+            -0.030485476628755562,
+            0.467238917533057
+          ],
+          [
+            0.5563337971719352,
+            0.8288197792532928,
+            -0.05958590137590598,
+            0.2925864262338124
+          ],
+          [
+            0.058550161960664496,
+            0.03243027077348496,
+            0.9977575637758597,
+            0.03723314528490639
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position_error_m": 0.0001764493612972458,
+        "q_rad": [
+          -0.08311440020366367,
+          -0.530269772969409,
+          1.260044729079757,
+          0.07498475142605239,
+          -0.1401597895923149,
+          0.0045241368097078795
+        ],
+        "rotation_error_rad": 0.0008121635433904825,
+        "tcp_speed_m_s": 0.0007784625500259357,
+        "tick": 73,
+        "v_rad_s": [
+          -0.0010608895925889375,
+          0.000105735544520016,
+          -0.00028337399287364,
+          -0.01234113203760429,
+          0.00011673974775569254,
+          0.013095364603009904
+        ]
+      }
+    ],
+    "release_eligible": true,
+    "release_state": {
+      "q_rad": [
+        -0.08311440020366367,
+        -0.530269772969409,
+        1.260044729079757,
+        0.07498475142605239,
+        -0.1401597895923149,
+        0.0045241368097078795
+      ],
+      "v_rad_s": [
+        -0.0010608895925889375,
+        0.000105735544520016,
+        -0.00028337399287364,
+        -0.01234113203760429,
+        0.00011673974775569254,
+        0.013095364603009904
+      ]
+    },
+    "status": "released",
+    "torque_headroom_nm": 6.292031156242202
+  },
+  "original_deadline": 72,
+  "plant_hz": 192,
+  "reference_tick": 72,
+  "reused_2mm": {
+    "release_state": {
+      "q_rad": [
+        -0.08382863555142904,
+        -0.5301664774702061,
+        1.2598134834186254,
+        0.06731895355635861,
+        -0.14004958339933626,
+        0.01271142798784472
+      ],
+      "v_rad_s": [
+        0.0008854554225387177,
+        -9.840248808557941e-05,
+        0.00038374890002826806,
+        0.006300009270922267,
+        -0.00037821091482790736,
+        -0.006921285741957406
+      ]
+    },
+    "release_tick": 60
+  },
+  "schema": "daedalus.bc_detour_extension.v1",
+  "scope": "Only the timed-out 3 mm hold was continued with its saved joint state, integral, and window history. Release requires a combined 250 ms sampled motion and command residual window, travel and clearance checks and unclipped commands. No pose-dependent torque fitting or sensor readings.",
+  "source_sha256": "947c5816717b1d861cc1b9bba2c249bafb5f91e7a23c91508582c4dfeb27dfa0",
+  "wrist_roll_offset_deg": 5
+}

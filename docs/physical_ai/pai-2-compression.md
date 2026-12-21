@@ -15536,3 +15536,16 @@ At 500 mm/s and 48 Hz we removed each of 105 interior waypoints individually. Bu
 Direct segment enclosures with registration uncertainty preserved at least 223.46 µm on the source and 39.90 µm on the export across all aligned omissions. The global bound allows the worst interpolation error to coincide with the closest obstacle. The aligned geometry places those extrema separately. This calculation assumes lookahead and an initial waypoint at X = 25 mm. A controller holding its last command requires a separate model.
 
 Run `python -m scripts.workcell_probe_omission workcell_glb.low.glb` with the archived WEB 400 export for [all omissions](workcell-web-400-probe-omission.json).
+
+### Causal lift commands
+
+For the same 500 mm/s scan at 48 Hz, X advances while Y retains its most recent value. We enclosed the horizontal segment and the vertical jump at the next received command. Each interval intersects at most one monotone ramp, so the largest absolute error occurs in the limit just before an update.
+
+| Ramp | No loss | Worst omitted tick | Held error | Buffered error at same omission |
+| --- | ---: | ---: | ---: | ---: |
+| Quintic 30 mm | 148.77 µm | 48 | 236.01 µm | 19.42 µm |
+| Septic 35 mm | 139.62 µm | 58 | 228.98 µm | 28.75 µm |
+
+Both baselines and all 210 omission cases retained at least 39.90 µm export clearance at the aligned clock phase. The largest command errors occur on the ramps. Clearance alone therefore misses large changes in lift tracking. The jumps describe command envelopes. A physical actuator has finite slew and may lag the command.
+
+Run `python -m scripts.workcell_probe_hold workcell_glb.low.glb` with the archived WEB 400 export for the [held command results](workcell-web-400-probe-hold.json).

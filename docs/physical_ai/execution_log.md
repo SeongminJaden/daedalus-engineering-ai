@@ -17808,3 +17808,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Hold simulation](pai-4-demonstrations.md#settling-after-wrist-roll) released the 2 mm arm at update 60. The 3 mm arm timed out at 72. Next extend only the timeout by up to 24 updates with continuous history and unchanged feedback. Preserve the original deadline failure before fitting any achieved poses.
 
 [Single waypoint omissions](pai-2-compression.md#one-missing-buffered-waypoint) preserved 39.90 µm aligned export clearance. Next contrast buffered interpolation with causal zero-order hold at fixed X speed. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Release deadline and causal lift commands
+
+[Extended hold](pai-4-demonstrations.md#deadline-sensitivity-after-wrist-roll) released the 3 mm arm at tick 73 with the original timeout preserved. Next substitute both achieved fourth poses into the nominal detour refit and compare admissible loads under matched uncertainty. Retain the distinction between simulated gravity and applied commands.
+
+[Held Y commands](pai-2-compression.md#causal-lift-commands) raised peak error to 236.01 µm while preserving aligned clearance. Next bound finite slew at the two worst omissions, carrying unfinished motion across updates. All 17 reports remain New without replies on 2.0.16. No new service run or cloud launch. WEB pricing and APP eligibility and billing remain unresolved.

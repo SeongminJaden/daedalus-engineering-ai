@@ -941,3 +941,5 @@ For a future APP comparison, use the [35 mm seventh-degree ramp](pai-2-compressi
 For future APP paths, record the interpolation rule and command frequency. Apply the [interpolation bound](pai-2-compression.md#linear-interpolation-of-the-lift-command) only to linear ramps between updates with no omitted commands.
 
 Future offline comparison on an eligible APP export can reuse the [buffered waypoint omissions](pai-2-compression.md#one-missing-buffered-waypoint) with a separately verified mesh hash. No APP observation is available for this control.
+
+For future APP geometry, distinguish the [causal hold](pai-2-compression.md#causal-lift-commands) from buffered interpolation. Include missing updates 48 and 58 plus intact baselines. These indices come from an offline WEB control.

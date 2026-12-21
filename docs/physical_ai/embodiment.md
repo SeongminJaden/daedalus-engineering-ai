@@ -3598,3 +3598,5 @@ The [five-degree wrist roll](pai-4-demonstrations.md#local-angle-bounds-for-the-
 [Both outbound rolls](pai-4-demonstrations.md#outbound-wrist-roll-simulation) completed without clipping, but the arms exceeded both static limits. Measure settling before evaluating the achieved fourth pose.
 
 At a common 1.50 s deadline, only the 2 mm arm sustained the [wrist roll dwell](pai-4-demonstrations.md#settling-after-wrist-roll). Scoring the final sample alone would classify both designs as successful.
+
+One additional 48 Hz command changed the 3 mm [release decision](pai-4-demonstrations.md#deadline-sensitivity-after-wrist-roll). Compare the two achieved poses under the extended deadline and retain the original timeout in fixed-budget scoring.
