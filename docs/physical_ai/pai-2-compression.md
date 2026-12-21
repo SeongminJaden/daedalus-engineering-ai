@@ -14378,3 +14378,16 @@ For each profile we fitted circles at 25%, 50% and 75% of visual height and took
 Compared with the middle section, the inner median recovered only bushing-0-2. The outer median recovered bushing-2-2 and lost bushing-3-4. Aggregation left the outer pass count unchanged while moving a failure between trays. A single section therefore remains a useful baseline.
 
 Reproduce the [648 simulated decisions](workcell-ring-heights-400.json) with `python -m scripts.workcell_ring_center --multi path/to/workcell_glb.low.glb`. The archive includes the box control for each scene.
+
+### Can visual agreement screen for contact?
+
+For a 19.960 mm pin in a nominal 20 mm bore, the radial allowance is 20 µm. We used that distance as a fixed threshold on the separation of the mid-height inner and outer circle centres. The robot targets the outer centre when the two estimates agree within this allowance. The source collision layer supplies the evaluation labels only.
+
+| Visual input | Accepted and clear | Accepted with contact | Rejected but clear | Rejected with contact |
+| --- | ---: | ---: | ---: | ---: |
+| Source | 36 | 0 | 0 | 0 |
+| Job 400 | 7 | 2 | 10 | 17 |
+
+At bushing-3-5 the centres differed by only 7.87 µm, yet the simulated pin interfered by 4.54 µm. A shared translation cancels from the separation. Agreement alone cannot establish clearance. The rule also rejected ten feasible targets.
+
+Run `python -m scripts.workcell_ring_screen` to reproduce the [72 archived decisions](workcell-ring-screen-400.json).

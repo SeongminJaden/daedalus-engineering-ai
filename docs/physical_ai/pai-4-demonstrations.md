@@ -345,3 +345,18 @@ Can the same shoulder sensor distinguish a lighter forearm from a load at the to
 The three-parameter fit reproduced six-axis holding torques within 4.5 × 10⁻¹⁴ N·m on 11 unused poses. The numerical condition number was 1,420 in kg, kg and N·m coordinates. For each parameter, the absolute row sum of the inverse times the reading error bound gives the last column. Even a small reading error can obscure a change in link mass. The calculation assumes known load locations and static equilibrium. Hardware accuracy remains unmeasured.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_payload_calibration` to reproduce the [selected poses, error gains and validation residuals](embodiment-behavior-clone-payload-calibration-v1.json).
+
+### Does the elbow improve loaded calibration?
+
+We kept the three shoulder-selected poses and the same 250 g tool load. A second sensor doubled the reading count from three to six. We fitted the two masses and a separate constant offset for each sensor by least squares. Synthetic offsets were +50 mN·m at the shoulder and −30 mN·m at the elbow.
+
+| Observations | Worst forearm mass error | Worst payload error | Largest physical torque error |
+| --- | ---: | ---: | ---: |
+| Shoulder | 84.88 g | 85.94 g | 235.78 mN·m |
+| Shoulder and elbow | 84.51 g | 85.56 g | 234.73 mN·m |
+
+Each calibration reading could vary independently by up to 1 mN·m. We propagated the fitted mass errors to the six physical joint torques at 11 unused development poses, excluding the sensor offsets from actuator demand. The absolute row sum of the linear map from readings to each torque gives the amplification factor. Signed perturbations attained both maxima at the shoulder.
+
+The extra channel reduced the worst torque error by only 0.44% in these poses. The result is specific to the selected geometry and independent unknown offsets. It does not establish the value of an elbow sensor with other poses or known offsets.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_elbow_calibration` to reproduce the [fitted models and worst-case readings](embodiment-behavior-clone-elbow-calibration-v1.json).

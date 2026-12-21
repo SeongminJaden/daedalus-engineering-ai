@@ -247,3 +247,5 @@ The [insertion audit](workcell-400-audit.md) links the source scene, collision l
 Job 400 · The [mid-height ring study](pai-2-compression.md#target-selection-from-mid-height-rings) is an offline sensitivity analysis of the existing report. No additional service submission.
 
 Job 400 · [Three-height comparison](pai-2-compression.md#ring-centres-across-three-heights) records paired changes by site on the same archived export. No new issue filed.
+
+Job 400 · The [visual agreement screen](pai-2-compression.md#can-visual-agreement-screen-for-contact) missed two simulated contacts. This analysis reuses the original export and adds no service report.

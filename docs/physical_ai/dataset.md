@@ -1328,3 +1328,5 @@ The [hold archive](embodiment-behavior-clone-mass-calibration-v1.json) identifie
 [Two-hold calibration](embodiment-behavior-clone-bias-calibration-v1.json) records pose hashes, candidate sensitivity differences, the repeated-pose control and signed torque errors on 12 unused development poses. All readings are synthetic. The held-out family remains sealed.
 
 The [three-hold record](embodiment-behavior-clone-payload-calibration-v1.json) separates synthetic truth from fitted parameters. Pose hashes identify three calibration and eleven validation states within the development split.
+
+The [paired sensor record](embodiment-behavior-clone-elbow-calibration-v1.json) retains signed calibration perturbations, sensor-specific offsets and torque bounds for all six joints. Each bound applies to one output at a time.

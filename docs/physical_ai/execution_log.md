@@ -17334,3 +17334,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Three holds](pai-4-demonstrations.md#unknown-mass-at-the-tool-centre-point) recovered both synthetic masses and shoulder offset in the noiseless case. A 1 mN·m reading error bound permits 85.94 g payload error. Next compare shoulder-only calibration with an added elbow observation at the same poses, explicitly accounting for independent sensor offsets. Evaluate worst-case physical torque prediction errors on the remaining poses.
 
 [Three heights](pai-2-compression.md#ring-centres-across-three-heights) changed two outer decisions while retaining 17 passes. Next quantify whether disagreement between independent visual targets can flag unsafe sites before insertion. Keep the collision layer for evaluation only. WEB reports remain New (17, no replies), changelog 2.0.16. No chargeable action, upload or APP launch. Await verified pricing and APP eligibility.
+
+### Paired torque sensors and visual screening — 2026-12-21 KST
+
+[Elbow sensing](pai-4-demonstrations.md#does-the-elbow-improve-loaded-calibration) reduced the worst static torque error by only 0.44% at the same three holds. Next evaluate how the measured calibration sensitivity affects a frozen reference in closed loop. Use physically consistent plant and controller load models or isolate the unloaded two-hold case, keep a matched clean baseline and report task success and actuator margins under signed perturbations.
+
+[Visual agreement](pai-2-compression.md#can-visual-agreement-screen-for-contact) accepted two contacts among nine selected targets. Next compare an independently registered CAD axis with visual-only screening under bounded registration error. No new service submission. All 17 WEB reports remain New without replies, changelog 2.0.16. Await a verified WEB quote and APP eligibility. No spending or provisioning.

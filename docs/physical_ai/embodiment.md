@@ -3444,3 +3444,5 @@ In the [four controller assignments](pai-4-demonstrations.md#controller-inertia-
 The [two-hold experiment](pai-4-demonstrations.md#separating-mass-and-sensor-bias) isolates a constant sensor offset before updating the arm model. A 0.050 N·m offset otherwise introduces a 25.572 g mass error in the first hold.
 
 The [unknown payload study](pai-4-demonstrations.md#unknown-mass-at-the-tool-centre-point) quantifies the effect of torque uncertainty on identifying a forearm redesign while carrying a tool load.
+
+The [paired sensor comparison](pai-4-demonstrations.md#does-the-elbow-improve-loaded-calibration) holds the calibration poses fixed and propagates mass uncertainty to physical actuator demand.
