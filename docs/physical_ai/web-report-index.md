@@ -449,3 +449,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Continuous marker grid origins](pai-2-compression.md#continuous-marker-grid-origins) quantify translation missed by sparse sampling on job 400. No additional service issue.
 
 [Roller pin sampling](pai-2-compression.md#roller-pin-detection-under-sparse-sampling) on job 400 isolated four phase-dependent misses at pin-17-1. This offline inspection limitation does not warrant duplicating the roller report.
+
+[Job 400 sparse crop shifts](pai-2-compression.md#registration-limits-for-sparse-roller-inspection) isolated two ray sets that missed pin-17-1 while both controls passed. This result concerns the inspection method and adds no separate service report.

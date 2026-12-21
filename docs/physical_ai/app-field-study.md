@@ -985,3 +985,5 @@ For future APP output verify marker identity and rectangular footprint before th
 Recompute [marker edge partitions](pai-2-compression.md#continuous-marker-grid-origins) from the future APP export itself. Preserve exact projected edge coordinates and test near-corner origins separately from the nine sampled origins.
 
 For an approved APP export, regenerate independent three-section labels before using the [sparse roller inspection](pai-2-compression.md#roller-pin-detection-under-sparse-sampling). Keep source removal controls and report every grid phase. No APP observations are included.
+
+After obtaining independent retention labels, replay the [integer crop displacement test](pai-2-compression.md#registration-limits-for-sparse-roller-inspection) on an approved APP export. Record distinct ray sets separately from repeated shift-phase combinations.

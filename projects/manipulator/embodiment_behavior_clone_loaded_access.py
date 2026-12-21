@@ -13,12 +13,13 @@ SOURCE_SHA = "3ecd05bce2037129f0f74b8a8122ba5874241dd39fb2fb1dd1bb59ca17d60e4a"
 STEPS = 4
 
 
-def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,controller_payload_kg=0.,record_poses=False,controller_arm=None):
+def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,controller_payload_kg=0.,record_poses=False,controller_arm=None,payload_update=None):
     if steps not in (4,8) or not np.isfinite(controller_payload_kg) or controller_payload_kg<0:
         raise ValueError("Unsupported integration rate or controller mass")
     torque=(partial(payload.torque,payload_kg=controller_payload_kg) if controller_payload_kg else model.torque)
     command_arm = arm if controller_arm is None else controller_arm
     command_delta = delta if controller_arm is None else model.yaw_delta(command_arm.link("base_column"),model.source.DENSITY)
+    applied_prefix=[]
     q,v=state
     states,commands,trace=[],[],[]
     peak=0.
@@ -36,6 +37,11 @@ def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,con
             break
         if i==len(refs)-1:
             break
+        if payload_update is not None and i==payload_update[0]:
+            updated=payload_update[1](np.array(states),np.array(applied_prefix))
+            if not np.isfinite(updated) or updated<0:
+                raise ValueError("Invalid updated controller payload")
+            torque=partial(payload.torque,payload_kg=updated)
         request=torque(command_arm,q,v,accel+fb.KP*(goal-q)+fb.KD*(speed-v),None,delta=command_delta)
         if not np.isfinite(request).all():
             status="nonfinite_request"
@@ -43,6 +49,8 @@ def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,con
             break
         peak=max(peak,float(np.max(abs(request))))
         applied=np.clip(request,-10.,10.)
+        if payload_update is not None and i<payload_update[0]:
+            applied_prefix.append(applied.copy())
         clips+=int(np.any(request!=applied))
         for substep in range(1,steps+1):
             q,v=fb.midpoint_step(arm,q,v,applied,1/(fb.HZ*steps),plant_acceleration=solve)

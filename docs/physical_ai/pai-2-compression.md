@@ -15844,3 +15844,16 @@ We subsampled the 48 archived overhead height images from WEB 400 at every integ
 At 2 mm pitch the middle crop used 32 rays per site, compared with 1,536 in the original image. At 4 mm pitch all middle-crop controls still passed, yet four phases missed pin-17-1 on the export. All four shared column offset 3. The smallest crop failed even at native pitch. These results cover point sampling on one aligned scene. Retention at three sections does not establish a mechanical fit.
 
 Run `python -m scripts.workcell_pin_stride` for the [phase records](workcell-pin-stride-v1.json).
+
+### Registration limits for sparse roller inspection
+
+We shifted the 16 × 32 crop by every integer displacement up to eight native pixels along each image axis. Each pixel corresponds to 0.5 mm. Each shift was combined with every integer sampling phase at the chosen stride. A layout passes only if all 48 sites agree with their source, removal and exported retention labels at the original relief threshold.
+
+| Rays per site | Pitch | Largest passing square, per axis | Layouts passing on the next square boundary |
+|---|---:|---:|---:|
+| 32 | 2 mm | ±1.5 mm | 504/512 |
+| 128 | 1 mm | ±3.5 mm | 188/256 |
+
+Both layouts tolerated a one-pixel shift in either direction on both axes. At the 2 mm boundary, all eight sparse failures occurred with a +2 mm Z displacement and missed pin-17-1. The source and removal controls still passed. These eight shift-phase combinations correspond to only two distinct ray sets. Their relief fell 0.3125 mm below threshold. The study covers discrete translations on this scene and excludes sensor noise and changes in viewpoint.
+
+Run `python -m scripts.workcell_pin_registration` to reproduce the [displacement rings and per-grid margins](workcell-pin-registration-v1.json).

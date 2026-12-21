@@ -17940,3 +17940,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Delayed compensation](pai-4-demonstrations.md#compensation-at-first-hold-entry) recovered zero of four first holds. Next estimate mass using only the first four completed outbound commands and five positions, switch before the fifth command and propagate the remaining motion and hold without resetting the trajectory.
 
 [Roller inspection](pai-2-compression.md#roller-pin-detection-under-sparse-sampling) retained all labels with 32 rays per site on aligned images. Next test one native pixel of crop displacement along each axis with the same phases and threshold. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — In-motion adaptation and sparse inspection limits
+
+[Compensation before command five](pai-4-demonstrations.md#compensation-during-outbound-motion) recovered both 2 mm holds and neither 3 mm hold. Next test a single early estimate after two completed commands, the shortest observable prefix for centered differences. Preserve both timeouts and compare arrival errors, torque and clearance before selecting an update time.
+
+[Registration limits](pai-2-compression.md#registration-limits-for-sparse-roller-inspection) at 32 and 128 rays were ±1.5 and ±3.5 mm per axis on the integer grid. Next evaluate a selective second pass using only measured relief margins to decide when to increase sampling. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

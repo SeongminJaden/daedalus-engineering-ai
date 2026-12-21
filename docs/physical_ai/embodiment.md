@@ -3642,3 +3642,5 @@ The [payload comparison](pai-4-demonstrations.md#payload-mismatch-at-detour-entr
 [Outbound identification](pai-4-demonstrations.md#payload-identification-from-outbound-motion) estimates a tool load after 25 commands under exact simulated geometry. Test the estimate from the actual mismatched arrival before comparing with a controller that knew the load from the start.
 
 [Compensation at first hold entry](pai-4-demonstrations.md#compensation-at-first-hold-entry) failed in all four simulation trials. Earlier updates must use only measurements available before the switch.
+
+[Updating during outbound motion](pai-4-demonstrations.md#compensation-during-outbound-motion) restored first-hold eligibility for the 2 mm arm only. Its earlier nominal stress result cannot qualify these new trajectories.

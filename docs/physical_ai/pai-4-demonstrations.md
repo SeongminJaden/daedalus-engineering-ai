@@ -1751,3 +1751,18 @@ The outbound controller assumed 250 g for 25 commands. At arrival we estimated t
 Despite estimation errors below 0.390 mg in these noise-free simulations, all four delayed trials exhausted the 72-command budget. The known-load controls reached the hold from different states. The comparison leaves open whether an update during the outbound motion can recover the dwell.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_delayed_mass` for [hold histories and paired controls](embodiment-behavior-clone-detour-delayed-mass-v1.json).
+
+### Compensation during outbound motion
+
+The controller started with a 250 g load setting. At 83.3 ms we fitted mass from the first five observed joint positions and four applied torque vectors and changed the controller setting before command five. The initial observations and commands matched the fixed-controller archive exactly. Motion continued without resetting the reference, state or integral.
+
+| Wall | Load | Signed estimation error | Arrival error | First hold |
+|---|---:|---:|---:|---|
+| 2 mm | 225 g | −3.26 mg | 1.576 mm | Released at tick 68 |
+| 2 mm | 275 g | +1.33 mg | 1.516 mm | Released at tick 66 |
+| 3 mm | 225 g | −3.06 mg | 1.590 mm | Timeout at 72 |
+| 3 mm | 275 g | +1.15 mg | 1.201 mm | Timeout at 72 |
+
+The early update recovered two of four releases. Fixed compensation and updates at arrival each recovered none. Supplying the known mass from the start released all four. Both 3 mm trials passed the command residual window but missed the sustained motion requirement. The earlier, less accurate estimate therefore improved first-hold outcomes for one design. Neither design has a full structural or return assessment under this protocol.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_early_mass` for the [paired histories](embodiment-behavior-clone-detour-early-mass-v1.json). These simulations assume noise-free measurements and no computation latency.
