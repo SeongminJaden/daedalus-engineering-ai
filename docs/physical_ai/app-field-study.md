@@ -967,3 +967,5 @@ For a future APP export separate [chamfer depth and bore visibility](pai-2-compr
 For future APP geometry, compare [sampled bore interception and full pin sweep](pai-2-compression.md#bore-interception-and-pin-entry-depth) using the archived source axis. Keep surface contact separate from solid validity.
 
 For future APP geometry, compare the complete bore to the [clipped optical region](pai-2-compression.md#contact-azimuth-and-optical-coverage) before increasing sampling density. Record the first-contact angle independently for each export.
+
+Use the [256 and 512 direction layouts](pai-2-compression.md#angular-sampling-around-the-pin-rim) as future APP controls. Compute a fresh triangle sweep for each placement and retain every sampled rotation.

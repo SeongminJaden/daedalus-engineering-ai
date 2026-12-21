@@ -3624,3 +3624,5 @@ The [two-design screen](pai-4-demonstrations.md#forearm-selection-under-explicit
 A [25% integral gain increase](pai-4-demonstrations.md#shared-integral-gain-at-the-first-hold) reduced the thin arm’s first hold by 146 ms. It did not recover the original deadline for the thick arm.
 
 [Increasing damping by 10%](pai-4-demonstrations.md#first-hold-with-higher-damping) recovered the first 3 mm deadline and delayed the thin arm by two updates. This comparison covers the first hold only.
+
+[Returning from the revised holds](pai-4-demonstrations.md#returning-from-the-revised-first-hold) produced torque changes below 0.19 mN·m at the controller handoff. Both simulated arms still needed a destination hold.

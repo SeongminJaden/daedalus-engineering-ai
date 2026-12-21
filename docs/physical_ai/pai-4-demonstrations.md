@@ -1622,3 +1622,16 @@ The last 250 ms window of the baseline 3 mm hold failed one test. At update 60 t
 Both arms now satisfy the first 72-command deadline. The thin arm takes two extra updates. No trial clipped torque or exceeded joint travel. A new return trajectory and destination hold must start from these releases before evaluating the complete detour.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_damping` for the [matched windows and release states](embodiment-behavior-clone-detour-damping-v1.json).
+
+### Returning from the revised first hold
+
+We carried the joint state and integral correction at updates 62 and 71 into the same 25-command return. Damping reverted from 13.2 s⁻¹ in the hold to 12 s⁻¹ during motion. The moving controller kept the integral correction fixed for 0.521 s.
+
+| Wall | Largest torque step at handoff | Minimum sampled clearance | Arrival error | Arrival speed |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 0.080 mN·m | 66.644 mm | 0.394 mm | 2.401 mm/s |
+| 3 mm | 0.187 mN·m | 66.624 mm | 0.512 mm | 2.385 mm/s |
+
+Both simulations completed without torque clipping or joint travel violations. Arrival speed exceeded the 1 mm/s dwell limit on both arms. The revised destination hold remains to be evaluated.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_damped_return` for the [return traces](embodiment-behavior-clone-detour-damped-return-v1.json).

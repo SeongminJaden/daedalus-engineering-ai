@@ -17886,3 +17886,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Higher first-hold damping](pai-4-demonstrations.md#first-hold-with-higher-damping) qualified both walls at ticks 62 and 71. Next replay the matched 25-command return from both updated releases with original moving gains and inherited integral. Check handoff torque and arrival before testing the destination with 13.2 s⁻¹ damping.
 
 [Contact azimuth](pai-2-compression.md#contact-azimuth-and-optical-coverage) places the limiting point outside the optical rectangle. Next compare full-circle pin-rim sampling with exact entry brackets across all 36 placements and quantify angular coverage needed for a 0.05 mm depth error target. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Revised return and angular coverage
+
+[Revised return](pai-4-demonstrations.md#returning-from-the-revised-first-hold) completed both 25-command motions. Next resume the destination hold from these new arrivals with 13.2 s⁻¹ damping and integral gain 48 s⁻³. Reuse the original routine, retain both deadlines and compare complete elapsed times without assuming baseline structural results transfer.
+
+[Angular sampling](pai-2-compression.md#angular-sampling-around-the-pin-rim) met the 50 µm target at 512 directions on the sampled phases. Next clip triangles at the allowable contact depth and project onto the rim to test continuous phase coverage on limiting bushing 3-5. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

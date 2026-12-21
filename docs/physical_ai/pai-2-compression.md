@@ -15713,3 +15713,18 @@ We repeated the continuous 19.96 mm pin sweep after clipping each exported bushi
 Restricting the surface to the rectangle accounts for about 95.77 µm of the 97.22 µm overestimate. Sampling within that rectangle adds about 1.45 µm. The first contact lies outside the view. Finer sampling of this same patch cannot recover it. The witnesses describe triangle intersections at the contacting ends of the numerical brackets.
 
 Run `python -m scripts.workcell_bore_azimuth workcell_glb.low.glb` for the [clipped and full sweeps](workcell-bore-azimuth-v1.json).
+
+### Angular sampling around the pin rim
+
+For each of the 36 WEB 400 bushings we compared a full triangle sweep with the earliest rim hit on the same source axis. We sampled 4,096 equally spaced directions at a radius of 9.98 mm and partitioned them into interleaved layouts. Every trial uses an isolated exported bushing. A placement passes when every tested rotation of its layout overestimates first contact by at most 50 µm, measured against the clear end of the numerical bracket.
+
+| Directions per layout | Rotations tested | Passing placements | Worst error bound |
+| ---: | ---: | ---: | ---: |
+| 64 | 64 | 20/36 | 263.73 µm |
+| 128 | 32 | 34/36 | 114.95 µm |
+| 256 | 16 | 35/36 | 52.78 µm |
+| 512 | 8 | 36/36 | 24.76 µm |
+
+Bushing 3-5 limited all four layouts. The smallest tested count meeting the target was 512. The finite angular lattice leaves intermediate rotations untested. The results concern first surface contact and cannot validate solid geometry.
+
+Run `python -m scripts.workcell_bore_sampling workcell_glb.low.glb` for the [placement and phase results](workcell-bore-sampling-v1.json).

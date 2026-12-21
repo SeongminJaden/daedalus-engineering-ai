@@ -1,0 +1,3193 @@
+{
+  "cases": {
+    "bushing-0-0": {
+      "contact": {
+        "azimuth_deg": -12.92589226760462,
+        "depth_mm": [
+          0.8242070208023335,
+          0.8242077211570376
+        ],
+        "radius_mm": 9.979999393697032,
+        "xyz_mm": [
+          -0.27289150408357377,
+          786.1757927556802,
+          -552.2324439031447
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 3.587166773932893e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 29,
+          "worst_upper_mm": 0.0024252266629307684
+        },
+        "16": {
+          "misses": 0,
+          "passes": 256,
+          "phases": 256,
+          "worst_phase_index": 219,
+          "worst_upper_mm": 0.03249503890811223
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 8.507240237598523e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 5,
+          "worst_upper_mm": 0.0006013256594803451
+        },
+        "32": {
+          "misses": 0,
+          "passes": 128,
+          "phases": 128,
+          "worst_phase_index": 55,
+          "worst_upper_mm": 0.024418083888303244
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 2.511071270916432e-07
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0001479251030476192
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 13,
+          "worst_upper_mm": 0.009740225220037146
+        },
+        "8": {
+          "misses": 0,
+          "passes": 411,
+          "phases": 512,
+          "worst_phase_index": 274,
+          "worst_upper_mm": 0.07488364743767661
+        }
+      }
+    },
+    "bushing-0-1": {
+      "contact": {
+        "azimuth_deg": -142.86906413712424,
+        "depth_mm": [
+          0.7678473767066549,
+          0.7678480770613589
+        ],
+        "radius_mm": 9.979999289481814,
+        "xyz_mm": [
+          52.043363178914895,
+          786.2321523997758,
+          -556.0243241353458
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 2.1744326116568402e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 22,
+          "worst_upper_mm": 0.0022190804696000654
+        },
+        "16": {
+          "misses": 0,
+          "passes": 256,
+          "phases": 256,
+          "worst_phase_index": 252,
+          "worst_upper_mm": 0.04971820426047291
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 2.751521676280788e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 14,
+          "worst_upper_mm": 0.0005220037574407144
+        },
+        "32": {
+          "misses": 0,
+          "passes": 128,
+          "phases": 128,
+          "worst_phase_index": 119,
+          "worst_upper_mm": 0.02071520872626209
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 2.154342925386743e-06
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.0001149165896876525
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 62,
+          "worst_upper_mm": 0.004802151282622624
+        },
+        "8": {
+          "misses": 0,
+          "passes": 372,
+          "phases": 512,
+          "worst_phase_index": 320,
+          "worst_upper_mm": 0.09493808086313749
+        }
+      }
+    },
+    "bushing-0-2": {
+      "contact": {
+        "azimuth_deg": 113.02061313451816,
+        "depth_mm": [
+          0.5565734742125144,
+          0.5565741745672184
+        ],
+        "radius_mm": 9.979999586837353,
+        "xyz_mm": [
+          126.09720138392855,
+          786.4434263022699,
+          -540.8147773687025
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 3.587462654008888e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 22,
+          "worst_upper_mm": 0.002434126614540677
+        },
+        "16": {
+          "misses": 0,
+          "passes": 120,
+          "phases": 256,
+          "worst_phase_index": 54,
+          "worst_upper_mm": 0.19738228853521234
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 8.54773900949013e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 14,
+          "worst_upper_mm": 0.0006029879459563681
+        },
+        "32": {
+          "misses": 0,
+          "passes": 120,
+          "phases": 128,
+          "worst_phase_index": 54,
+          "worst_upper_mm": 0.06123982865052069
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 4.188876396860053e-07
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.00014812220743687377
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 38,
+          "worst_upper_mm": 0.00978082475405051
+        },
+        "8": {
+          "misses": 0,
+          "passes": 120,
+          "phases": 512,
+          "worst_phase_index": 370,
+          "worst_upper_mm": 0.3509391964879245
+        }
+      }
+    },
+    "bushing-0-3": {
+      "contact": {
+        "azimuth_deg": 61.750429360390044,
+        "depth_mm": [
+          0.7829792404414633,
+          0.7829799407961673
+        ],
+        "radius_mm": 9.979999411318571,
+        "xyz_mm": [
+          -5.276335656489122,
+          786.217020536041,
+          -611.2086803214293
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 2.2298262456921236e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 15,
+          "worst_upper_mm": 0.0021366388783787826
+        },
+        "16": {
+          "misses": 0,
+          "passes": 256,
+          "phases": 256,
+          "worst_phase_index": 32,
+          "worst_upper_mm": 0.03365699995438831
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 3.2463409720406844e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 7,
+          "worst_upper_mm": 0.0005061472184690885
+        },
+        "32": {
+          "misses": 0,
+          "passes": 128,
+          "phases": 128,
+          "worst_phase_index": 14,
+          "worst_upper_mm": 0.02046108273967384
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 1.7916974552889542e-06
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.0001131937183966869
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 31,
+          "worst_upper_mm": 0.008774878875959402
+        },
+        "8": {
+          "misses": 0,
+          "passes": 293,
+          "phases": 512,
+          "worst_phase_index": 490,
+          "worst_upper_mm": 0.08959354126614016
+        }
+      }
+    },
+    "bushing-0-4": {
+      "contact": {
+        "azimuth_deg": 148.7674156387296,
+        "depth_mm": [
+          0.6217407790658034,
+          0.621741479420507
+        ],
+        "radius_mm": 9.979999920138777,
+        "xyz_mm": [
+          51.46640494133806,
+          786.3782589974167,
+          -614.8252413274369
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 3.466796199136368e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 13,
+          "worst_upper_mm": 0.0030887529507874767
+        },
+        "16": {
+          "misses": 0,
+          "passes": 126,
+          "phases": 256,
+          "worst_phase_index": 87,
+          "worst_upper_mm": 0.2233694220789464
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 5.826167483125033e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 5,
+          "worst_upper_mm": 0.0007377999651683176
+        },
+        "32": {
+          "misses": 0,
+          "passes": 126,
+          "phases": 128,
+          "worst_phase_index": 93,
+          "worst_upper_mm": 0.05108059969276679
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 2.2267156354338624e-06
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.00016807824792097747
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 61,
+          "worst_upper_mm": 0.012635138735107798
+        },
+        "8": {
+          "misses": 0,
+          "passes": 126,
+          "phases": 512,
+          "worst_phase_index": 87,
+          "worst_upper_mm": 0.2783897411617233
+        }
+      }
+    },
+    "bushing-0-5": {
+      "contact": {
+        "azimuth_deg": 117.18011267237499,
+        "depth_mm": [
+          0.62999726067136,
+          0.6299979610260635
+        ],
+        "radius_mm": 9.979999973483928,
+        "xyz_mm": [
+          125.4412466411164,
+          786.3700025158112,
+          -611.1220465104983
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.0022461894929670656
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 22,
+          "worst_upper_mm": 0.02849420250562007
+        },
+        "16": {
+          "misses": 0,
+          "passes": 81,
+          "phases": 256,
+          "worst_phase_index": 198,
+          "worst_upper_mm": 0.17061854503742202
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0008443127576041043
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 6,
+          "worst_upper_mm": 0.01198271115433025
+        },
+        "32": {
+          "misses": 0,
+          "passes": 81,
+          "phases": 128,
+          "worst_phase_index": 58,
+          "worst_upper_mm": 0.15593052106700034
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.00016705290551533025
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 6,
+          "worst_upper_mm": 0.005239324126222744
+        },
+        "64": {
+          "misses": 0,
+          "passes": 51,
+          "phases": 64,
+          "worst_phase_index": 57,
+          "worst_upper_mm": 0.0686703622429019
+        },
+        "8": {
+          "misses": 0,
+          "passes": 81,
+          "phases": 512,
+          "worst_phase_index": 322,
+          "worst_upper_mm": 0.2363620394945154
+        }
+      }
+    },
+    "bushing-0-6": {
+      "contact": {
+        "azimuth_deg": -51.07290227960666,
+        "depth_mm": [
+          0.8214672332002517,
+          0.8214679335549557
+        ],
+        "radius_mm": 9.979999913630719,
+        "xyz_mm": [
+          -3.729255920055457,
+          786.1785325432821,
+          -697.7638993258535
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 3.416679512069365e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 11,
+          "worst_upper_mm": 0.0023405608587432347
+        },
+        "16": {
+          "misses": 0,
+          "passes": 256,
+          "phases": 256,
+          "worst_phase_index": 246,
+          "worst_upper_mm": 0.03172624316389294
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 8.190670980123826e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.0005785854284066083
+        },
+        "32": {
+          "misses": 0,
+          "passes": 128,
+          "phases": 128,
+          "worst_phase_index": 112,
+          "worst_upper_mm": 0.022527733554328133
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 7.178019898468335e-07
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 7,
+          "worst_upper_mm": 0.0001416285209718815
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 29,
+          "worst_upper_mm": 0.008237341798727815
+        },
+        "8": {
+          "misses": 0,
+          "passes": 491,
+          "phases": 512,
+          "worst_phase_index": 212,
+          "worst_upper_mm": 0.05802615224998453
+        }
+      }
+    },
+    "bushing-0-7": {
+      "contact": {
+        "azimuth_deg": -149.75192561645014,
+        "depth_mm": [
+          0.7333177887349227,
+          0.7333184890896267
+        ],
+        "radius_mm": 9.979999539300952,
+        "xyz_mm": [
+          51.378751748313476,
+          786.2666819877475,
+          -695.0273719316203
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 2.9294440483607076e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 8,
+          "worst_upper_mm": 0.002135612220232286
+        },
+        "16": {
+          "misses": 0,
+          "passes": 182,
+          "phases": 256,
+          "worst_phase_index": 183,
+          "worst_upper_mm": 0.07638167124407369
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 6.427727960112151e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0005237462586396013
+        },
+        "32": {
+          "misses": 0,
+          "passes": 128,
+          "phases": 128,
+          "worst_phase_index": 24,
+          "worst_upper_mm": 0.034644296888763026
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 5.732704857486226e-07
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.00012606437577078466
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 56,
+          "worst_upper_mm": 0.008624288182656148
+        },
+        "8": {
+          "misses": 0,
+          "passes": 182,
+          "phases": 512,
+          "worst_phase_index": 63,
+          "worst_upper_mm": 0.14878787453681452
+        }
+      }
+    },
+    "bushing-0-8": {
+      "contact": {
+        "azimuth_deg": 31.24096337876355,
+        "depth_mm": [
+          0.6061410783887169,
+          0.6061417787434205
+        ],
+        "radius_mm": 9.979999472024174,
+        "xyz_mm": [
+          138.53283916050734,
+          786.3938586980937,
+          -684.8239864975665
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0023139561464988745
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.028252396553490655
+        },
+        "16": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 256,
+          "worst_phase_index": 100,
+          "worst_upper_mm": 0.24972086045163522
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0009500875391141861
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.0118669231075339
+        },
+        "32": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 128,
+          "worst_phase_index": 100,
+          "worst_upper_mm": 0.2134082340198571
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.00029262597803203505
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.005237429567844565
+        },
+        "64": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 64,
+          "worst_phase_index": 36,
+          "worst_upper_mm": 0.0734914535122364
+        },
+        "8": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 512,
+          "worst_phase_index": 48,
+          "worst_upper_mm": 0.290901668076021
+        }
+      }
+    },
+    "bushing-1-0": {
+      "contact": {
+        "azimuth_deg": -178.55873511724798,
+        "depth_mm": [
+          0.5472524534568639,
+          0.5472531538115679
+        ],
+        "radius_mm": 9.979999442335332,
+        "xyz_mm": [
+          250.0231558014264,
+          786.4527473230256,
+          -550.2510305119451
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.00301316909047733
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 17,
+          "worst_upper_mm": 0.035018189546893286
+        },
+        "16": {
+          "misses": 0,
+          "passes": 80,
+          "phases": 256,
+          "worst_phase_index": 169,
+          "worst_upper_mm": 0.16462130334750702
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.001279860419107326
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.014624101773792031
+        },
+        "32": {
+          "misses": 0,
+          "passes": 80,
+          "phases": 128,
+          "worst_phase_index": 19,
+          "worst_upper_mm": 0.13606654819588515
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0003622315321201164
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0064735891976037685
+        },
+        "64": {
+          "misses": 0,
+          "passes": 61,
+          "phases": 64,
+          "worst_phase_index": 17,
+          "worst_upper_mm": 0.08419240642578218
+        },
+        "8": {
+          "misses": 0,
+          "passes": 80,
+          "phases": 512,
+          "worst_phase_index": 180,
+          "worst_upper_mm": 0.35270778109243794
+        }
+      }
+    },
+    "bushing-1-1": {
+      "contact": {
+        "azimuth_deg": -124.4113738377067,
+        "depth_mm": [
+          0.7539264262550778,
+          0.7539271266097822
+        ],
+        "radius_mm": 9.979999571314542,
+        "xyz_mm": [
+          324.3599932065609,
+          786.2460733502273,
+          -558.2335248397038
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 2.371352167118701e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 8,
+          "worst_upper_mm": 0.0024234257518211955
+        },
+        "16": {
+          "misses": 0,
+          "passes": 143,
+          "phases": 256,
+          "worst_phase_index": 218,
+          "worst_upper_mm": 0.07277718627548824
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 3.1040009145222314e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.000569623060689306
+        },
+        "32": {
+          "misses": 0,
+          "passes": 128,
+          "phases": 128,
+          "worst_phase_index": 56,
+          "worst_upper_mm": 0.0405394656370599
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 2.6020247871905156e-06
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.00012525495670923092
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 24,
+          "worst_upper_mm": 0.009990065653911362
+        },
+        "8": {
+          "misses": 0,
+          "passes": 143,
+          "phases": 512,
+          "worst_phase_index": 406,
+          "worst_upper_mm": 0.12154938265881698
+        }
+      }
+    },
+    "bushing-1-2": {
+      "contact": {
+        "azimuth_deg": 117.34164043208331,
+        "depth_mm": [
+          0.6078884633752182,
+          0.6078891637299222
+        ],
+        "radius_mm": 9.979999824954216,
+        "xyz_mm": [
+          395.4162245735495,
+          786.3921113131073,
+          -541.1349410633347
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.00973048185072134
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 11,
+          "worst_upper_mm": 0.04525818080304145
+        },
+        "16": {
+          "misses": 0,
+          "passes": 83,
+          "phases": 256,
+          "worst_phase_index": 204,
+          "worst_upper_mm": 0.19612123513047397
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.00471851411255475
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.017996554507969442
+        },
+        "32": {
+          "misses": 0,
+          "passes": 79,
+          "phases": 128,
+          "worst_phase_index": 43,
+          "worst_upper_mm": 0.1695387220975828
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.002242872360179504
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 5,
+          "worst_upper_mm": 0.014823322508027204
+        },
+        "64": {
+          "misses": 0,
+          "passes": 60,
+          "phases": 64,
+          "worst_phase_index": 12,
+          "worst_upper_mm": 0.05559248852516774
+        },
+        "8": {
+          "misses": 0,
+          "passes": 83,
+          "phases": 512,
+          "worst_phase_index": 197,
+          "worst_upper_mm": 25.70867841660952
+        }
+      }
+    },
+    "bushing-1-3": {
+      "contact": {
+        "azimuth_deg": 135.26618480015313,
+        "depth_mm": [
+          0.5054097616658746,
+          0.5054104620205786
+        ],
+        "radius_mm": 9.979999696911966,
+        "xyz_mm": [
+          252.91036365352642,
+          786.4945900148166,
+          -612.9759404174856
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.006445040393300516
+        },
+        "128": {
+          "misses": 0,
+          "passes": 22,
+          "phases": 32,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.0740889413815351
+        },
+        "16": {
+          "misses": 0,
+          "passes": 22,
+          "phases": 256,
+          "worst_phase_index": 174,
+          "worst_upper_mm": 0.24513911722804504
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0021700685690975163
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.03365618934395709
+        },
+        "32": {
+          "misses": 0,
+          "passes": 22,
+          "phases": 128,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.18761523698643945
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 6.050196114237849e-05
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.015218196722489807
+        },
+        "64": {
+          "misses": 0,
+          "passes": 22,
+          "phases": 64,
+          "worst_phase_index": 5,
+          "worst_upper_mm": 0.16440641001528444
+        },
+        "8": {
+          "misses": 0,
+          "passes": 22,
+          "phases": 512,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.3409824097642469
+        }
+      }
+    },
+    "bushing-1-4": {
+      "contact": {
+        "azimuth_deg": 139.75174133003364,
+        "depth_mm": [
+          0.659844277092092,
+          0.659844977446796
+        ],
+        "radius_mm": 9.979999973584833,
+        "xyz_mm": [
+          322.3827422102215,
+          786.3401554993904,
+          -613.5519189688304
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.000820494960085405
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 23,
+          "worst_upper_mm": 0.01554638769174499
+        },
+        "16": {
+          "misses": 0,
+          "passes": 65,
+          "phases": 256,
+          "worst_phase_index": 148,
+          "worst_upper_mm": 0.19656041336402197
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0002676995027872664
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 7,
+          "worst_upper_mm": 0.005535094516839756
+        },
+        "32": {
+          "misses": 0,
+          "passes": 65,
+          "phases": 128,
+          "worst_phase_index": 61,
+          "worst_upper_mm": 0.11754497198346314
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 1.626865264725552e-05
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 7,
+          "worst_upper_mm": 0.0021258018712000393
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 55,
+          "worst_upper_mm": 0.04831533683591349
+        },
+        "8": {
+          "misses": 0,
+          "passes": 65,
+          "phases": 512,
+          "worst_phase_index": 124,
+          "worst_upper_mm": 0.2562466550770637
+        }
+      }
+    },
+    "bushing-1-5": {
+      "contact": {
+        "azimuth_deg": 2.1350250776565365,
+        "depth_mm": [
+          0.6912313735069384,
+          0.6912320738616424
+        ],
+        "radius_mm": 9.97999985970234,
+        "xyz_mm": [
+          409.97306286950555,
+          786.3087684029755,
+          -619.628203923554
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0026725628932924295
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 26,
+          "worst_upper_mm": 0.012460419899852582
+        },
+        "16": {
+          "misses": 0,
+          "passes": 173,
+          "phases": 256,
+          "worst_phase_index": 53,
+          "worst_upper_mm": 0.11481805546883628
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0010166105585920349
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 13,
+          "worst_upper_mm": 0.010259596811858174
+        },
+        "32": {
+          "misses": 0,
+          "passes": 128,
+          "phases": 128,
+          "worst_phase_index": 106,
+          "worst_upper_mm": 0.047167021083950544
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.00022641354377039846
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.006286644986332135
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 6,
+          "worst_upper_mm": 0.01734181853071526
+        },
+        "8": {
+          "misses": 0,
+          "passes": 173,
+          "phases": 512,
+          "worst_phase_index": 335,
+          "worst_upper_mm": 0.161780184066175
+        }
+      }
+    },
+    "bushing-1-6": {
+      "contact": {
+        "azimuth_deg": 136.0628337597872,
+        "depth_mm": [
+          0.6255149905657054,
+          0.6255156909204094
+        ],
+        "radius_mm": 9.979999420483406,
+        "xyz_mm": [
+          252.81338866562402,
+          786.3744847859167,
+          -683.0751845536195
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.002534106422287241
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 13,
+          "worst_upper_mm": 0.03226478501564101
+        },
+        "16": {
+          "misses": 0,
+          "passes": 57,
+          "phases": 256,
+          "worst_phase_index": 16,
+          "worst_upper_mm": 0.18133196522221562
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0008784663164962403
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 13,
+          "worst_upper_mm": 0.013779335907100343
+        },
+        "32": {
+          "misses": 0,
+          "passes": 57,
+          "phases": 128,
+          "worst_phase_index": 30,
+          "worst_upper_mm": 0.16641004491604994
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 7.407928895419857e-05
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 5,
+          "worst_upper_mm": 0.006032795523609469
+        },
+        "64": {
+          "misses": 0,
+          "passes": 57,
+          "phases": 64,
+          "worst_phase_index": 29,
+          "worst_upper_mm": 0.05473052919682919
+        },
+        "8": {
+          "misses": 0,
+          "passes": 57,
+          "phases": 512,
+          "worst_phase_index": 17,
+          "worst_upper_mm": 0.24876036748980423
+        }
+      }
+    },
+    "bushing-1-7": {
+      "contact": {
+        "azimuth_deg": -173.55807597145247,
+        "depth_mm": [
+          0.5593889001226278,
+          0.5593896004773313
+        ],
+        "radius_mm": 9.979999115440938,
+        "xyz_mm": [
+          320.08301191321135,
+          786.4406108763599,
+          -691.1197141409241
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 2.362912955122809e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 25,
+          "worst_upper_mm": 0.001996672489577467
+        },
+        "16": {
+          "misses": 0,
+          "passes": 160,
+          "phases": 256,
+          "worst_phase_index": 191,
+          "worst_upper_mm": 0.11184889804184239
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 4.116485717187146e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0004806920332982578
+        },
+        "32": {
+          "misses": 0,
+          "passes": 123,
+          "phases": 128,
+          "worst_phase_index": 28,
+          "worst_upper_mm": 0.05529731706389418
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 7.939504702569877e-07
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 5,
+          "worst_upper_mm": 0.00011122452104705971
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 41,
+          "worst_upper_mm": 0.008135811322649733
+        },
+        "8": {
+          "misses": 0,
+          "passes": 160,
+          "phases": 512,
+          "worst_phase_index": 352,
+          "worst_upper_mm": 0.3717349941144792
+        }
+      }
+    },
+    "bushing-1-8": {
+      "contact": {
+        "azimuth_deg": 144.55658946603862,
+        "depth_mm": [
+          0.5986542866028652,
+          0.5986549869575697
+        ],
+        "radius_mm": 9.979999447382482,
+        "xyz_mm": [
+          391.8693986276047,
+          786.4013454898796,
+          -684.2126099772194
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0022470278752320105
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 12,
+          "worst_upper_mm": 0.028892865123994138
+        },
+        "16": {
+          "misses": 0,
+          "passes": 47,
+          "phases": 256,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.23117026167120658
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0008503040645115867
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 12,
+          "worst_upper_mm": 0.01204663469558076
+        },
+        "32": {
+          "misses": 0,
+          "passes": 47,
+          "phases": 128,
+          "worst_phase_index": 89,
+          "worst_upper_mm": 0.16589022565895695
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.00017729930336907174
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.0052432858025555085
+        },
+        "64": {
+          "misses": 0,
+          "passes": 47,
+          "phases": 64,
+          "worst_phase_index": 44,
+          "worst_upper_mm": 0.07550453073725505
+        },
+        "8": {
+          "misses": 0,
+          "passes": 47,
+          "phases": 512,
+          "worst_phase_index": 108,
+          "worst_upper_mm": 20.234564371565476
+        }
+      }
+    },
+    "bushing-2-0": {
+      "contact": {
+        "azimuth_deg": 124.76937423974283,
+        "depth_mm": [
+          0.5455113716626991,
+          0.5455120720174031
+        ],
+        "radius_mm": 9.97999960115391,
+        "xyz_mm": [
+          524.3086612587407,
+          786.4544884048198,
+          -541.8018998332552
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 2.8212771452373886e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 28,
+          "worst_upper_mm": 0.0026561728763141446
+        },
+        "16": {
+          "misses": 0,
+          "passes": 114,
+          "phases": 256,
+          "worst_phase_index": 184,
+          "worst_upper_mm": 0.08793097841930386
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 4.2360388530227056e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.0006305485997781801
+        },
+        "32": {
+          "misses": 0,
+          "passes": 105,
+          "phases": 128,
+          "worst_phase_index": 51,
+          "worst_upper_mm": 0.08535036736512236
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 2.0917914067553056e-06
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.00014166341510968294
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 44,
+          "worst_upper_mm": 0.010897493264883096
+        },
+        "8": {
+          "misses": 0,
+          "passes": 114,
+          "phases": 512,
+          "worst_phase_index": 433,
+          "worst_upper_mm": 0.18266647624143317
+        }
+      }
+    },
+    "bushing-2-1": {
+      "contact": {
+        "azimuth_deg": 175.53758952149113,
+        "depth_mm": [
+          0.5310826640507149,
+          0.5310833644054189
+        ],
+        "radius_mm": 9.97999990886289,
+        "xyz_mm": [
+          590.0502475709493,
+          786.4689171124318,
+          -549.2235176249045
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.0026223177466744296
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 14,
+          "worst_upper_mm": 0.03464556530447416
+        },
+        "16": {
+          "misses": 0,
+          "passes": 41,
+          "phases": 256,
+          "worst_phase_index": 253,
+          "worst_upper_mm": 0.31912894177904993
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0009717220688698625
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 14,
+          "worst_upper_mm": 0.014309978481901187
+        },
+        "32": {
+          "misses": 0,
+          "passes": 41,
+          "phases": 128,
+          "worst_phase_index": 78,
+          "worst_upper_mm": 0.20698764782984158
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.00017829851634454386
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 6,
+          "worst_upper_mm": 0.006178447968523404
+        },
+        "64": {
+          "misses": 0,
+          "passes": 41,
+          "phases": 64,
+          "worst_phase_index": 14,
+          "worst_upper_mm": 0.09155968287117178
+        },
+        "8": {
+          "misses": 0,
+          "passes": 41,
+          "phases": 512,
+          "worst_phase_index": 498,
+          "worst_upper_mm": 0.5307335688989379
+        }
+      }
+    },
+    "bushing-2-2": {
+      "contact": {
+        "azimuth_deg": -174.10192445519172,
+        "depth_mm": [
+          0.5712206924921488,
+          0.5712213928468524
+        ],
+        "radius_mm": 9.979999219047189,
+        "xyz_mm": [
+          660.0728488999027,
+          786.4287790839903,
+          -551.0255479238682
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.001193858651391988
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.015088039381448315
+        },
+        "16": {
+          "misses": 0,
+          "passes": 91,
+          "phases": 256,
+          "worst_phase_index": 67,
+          "worst_upper_mm": 0.15790710429986854
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0005581514220902584
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.006007424668284411
+        },
+        "32": {
+          "misses": 0,
+          "passes": 71,
+          "phases": 128,
+          "worst_phase_index": 67,
+          "worst_upper_mm": 0.13304561396100079
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0002581490413748888
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.002608061453255761
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.0423552751149896
+        },
+        "8": {
+          "misses": 0,
+          "passes": 91,
+          "phases": 512,
+          "worst_phase_index": 275,
+          "worst_upper_mm": 0.3127695835466553
+        }
+      }
+    },
+    "bushing-2-3": {
+      "contact": {
+        "azimuth_deg": -105.08050138599576,
+        "depth_mm": [
+          0.7604355228741331,
+          0.7604362232288371
+        ],
+        "radius_mm": 9.979999232130833,
+        "xyz_mm": [
+          527.4034456231279,
+          786.2395642536083,
+          -629.6363050880279
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 2.2612194176208078e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.002181281349936892
+        },
+        "16": {
+          "misses": 0,
+          "passes": 150,
+          "phases": 256,
+          "worst_phase_index": 225,
+          "worst_upper_mm": 0.11745074376906883
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 3.1619262244042545e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 12,
+          "worst_upper_mm": 0.0005166018747817525
+        },
+        "32": {
+          "misses": 0,
+          "passes": 128,
+          "phases": 128,
+          "worst_phase_index": 20,
+          "worst_upper_mm": 0.03628807384998067
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 1.6780200042809668e-06
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.00011541158978856103
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 52,
+          "worst_upper_mm": 0.008958731271883291
+        },
+        "8": {
+          "misses": 0,
+          "passes": 150,
+          "phases": 512,
+          "worst_phase_index": 507,
+          "worst_upper_mm": 0.1261048436170289
+        }
+      }
+    },
+    "bushing-2-4": {
+      "contact": {
+        "azimuth_deg": -47.91862716641408,
+        "depth_mm": [
+          0.5288513339637442,
+          0.5288520343184482
+        ],
+        "radius_mm": 9.979998872477765,
+        "xyz_mm": [
+          606.6884432085458,
+          786.4711484425187,
+          -627.4070976669535
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 2.0574022483899057e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 15,
+          "worst_upper_mm": 0.0015901493050067828
+        },
+        "16": {
+          "misses": 0,
+          "passes": 123,
+          "phases": 256,
+          "worst_phase_index": 140,
+          "worst_upper_mm": 0.18990363569748414
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 4.092551740164652e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 7,
+          "worst_upper_mm": 0.00038724077866358897
+        },
+        "32": {
+          "misses": 0,
+          "passes": 123,
+          "phases": 128,
+          "worst_phase_index": 60,
+          "worst_upper_mm": 0.0552961862863004
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 3.6261438118856404e-07
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 9.179137938453152e-05
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 63,
+          "worst_upper_mm": 0.0064432099648996655
+        },
+        "8": {
+          "misses": 0,
+          "passes": 123,
+          "phases": 512,
+          "worst_phase_index": 213,
+          "worst_upper_mm": 0.3817166637757312
+        }
+      }
+    },
+    "bushing-2-5": {
+      "contact": {
+        "azimuth_deg": 141.8815222773308,
+        "depth_mm": [
+          0.6090146337392639,
+          0.6090153340939679
+        ],
+        "radius_mm": 9.979999720675176,
+        "xyz_mm": [
+          662.1483917412024,
+          786.3909851427431,
+          -613.8394544602352
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0012218073769769688
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.01837582715062336
+        },
+        "16": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 256,
+          "worst_phase_index": 219,
+          "worst_upper_mm": 0.14411653319971673
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.000650012086527596
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 10,
+          "worst_upper_mm": 0.0084565689199394
+        },
+        "32": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 128,
+          "worst_phase_index": 21,
+          "worst_upper_mm": 0.12150200805231481
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0002756313609957317
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.003092151509769714
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 50,
+          "worst_upper_mm": 0.049697839428802126
+        },
+        "8": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 512,
+          "worst_phase_index": 148,
+          "worst_upper_mm": 0.42580104323034984
+        }
+      }
+    },
+    "bushing-2-6": {
+      "contact": {
+        "azimuth_deg": 77.32583835033697,
+        "depth_mm": [
+          0.6454968106257728,
+          0.6454975109804768
+        ],
+        "radius_mm": 9.979999328209043,
+        "xyz_mm": [
+          532.1896754274132,
+          786.3545029658567,
+          -680.2631750676609
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 2.8354969356048088e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.002177463140557112
+        },
+        "16": {
+          "misses": 0,
+          "passes": 116,
+          "phases": 256,
+          "worst_phase_index": 239,
+          "worst_upper_mm": 0.14075011305645946
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 5.7330290350599e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 8,
+          "worst_upper_mm": 0.0005305818667591389
+        },
+        "32": {
+          "misses": 0,
+          "passes": 103,
+          "phases": 128,
+          "worst_phase_index": 83,
+          "worst_upper_mm": 0.0851423936113318
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 5.635225455158377e-07
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.0001259558974733288
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 20,
+          "worst_upper_mm": 0.011434853795716737
+        },
+        "8": {
+          "misses": 0,
+          "passes": 116,
+          "phases": 512,
+          "worst_phase_index": 340,
+          "worst_upper_mm": 0.32212653850226003
+        }
+      }
+    },
+    "bushing-2-7": {
+      "contact": {
+        "azimuth_deg": 123.07382689145221,
+        "depth_mm": [
+          0.43347352859834176,
+          0.4334742289530453
+        ],
+        "radius_mm": 9.97999900872869,
+        "xyz_mm": [
+          594.553716681628,
+          786.5665262478841,
+          -681.6370768846958
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.004127203735334373
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 15,
+          "worst_upper_mm": 0.02917456796403739
+        },
+        "16": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 256,
+          "worst_phase_index": 44,
+          "worst_upper_mm": 0.40647810294759035
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0011822118211122223
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.01752639815789303
+        },
+        "32": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 128,
+          "worst_phase_index": 82,
+          "worst_upper_mm": 0.24345123189418372
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0009690884599309335
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 5,
+          "worst_upper_mm": 0.008218239991871545
+        },
+        "64": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 64,
+          "worst_phase_index": 31,
+          "worst_upper_mm": 0.08272736336679332
+        },
+        "8": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 512,
+          "worst_phase_index": 85,
+          "worst_upper_mm": 0.5277595089804374
+        }
+      }
+    },
+    "bushing-2-8": {
+      "contact": {
+        "azimuth_deg": 158.7493808474379,
+        "depth_mm": [
+          0.22483786227419955,
+          0.22483856262890356
+        ],
+        "radius_mm": 9.97999980662498,
+        "xyz_mm": [
+          660.698617422259,
+          786.7751619142083,
+          -686.3827655503651
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0001204601925177684
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.014791280120415529
+        },
+        "16": {
+          "misses": 0,
+          "passes": 79,
+          "phases": 256,
+          "worst_phase_index": 166,
+          "worst_upper_mm": 0.7662460820914454
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 2.3354373798412098e-05
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 6,
+          "worst_upper_mm": 0.002290232335696807
+        },
+        "32": {
+          "misses": 0,
+          "passes": 79,
+          "phases": 128,
+          "worst_phase_index": 127,
+          "worst_upper_mm": 0.6160649070836879
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 1.82772044965418e-06
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.0005414082348300653
+        },
+        "64": {
+          "misses": 0,
+          "passes": 59,
+          "phases": 64,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.10128600138695454
+        },
+        "8": {
+          "misses": 0,
+          "passes": 79,
+          "phases": 512,
+          "worst_phase_index": 121,
+          "worst_upper_mm": 0.7823792592690806
+        }
+      }
+    },
+    "bushing-3-0": {
+      "contact": {
+        "azimuth_deg": 91.86821634505367,
+        "depth_mm": [
+          0.5275941972700484,
+          0.5275948976247524
+        ],
+        "radius_mm": 9.979999678773753,
+        "xyz_mm": [
+          799.6746564576797,
+          786.4724055792124,
+          -540.0253170679092
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.003758029810846164
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 21,
+          "worst_upper_mm": 0.03557648209779307
+        },
+        "16": {
+          "misses": 0,
+          "passes": 63,
+          "phases": 256,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.3061974271288457
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0017361392858403768
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 5,
+          "worst_upper_mm": 0.016592928320185774
+        },
+        "32": {
+          "misses": 0,
+          "passes": 63,
+          "phases": 128,
+          "worst_phase_index": 8,
+          "worst_upper_mm": 0.16788189366640482
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0007377757599900114
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 5,
+          "worst_upper_mm": 0.00790239773191237
+        },
+        "64": {
+          "misses": 0,
+          "passes": 50,
+          "phases": 64,
+          "worst_phase_index": 7,
+          "worst_upper_mm": 0.05906200272260387
+        },
+        "8": {
+          "misses": 0,
+          "passes": 63,
+          "phases": 512,
+          "worst_phase_index": 355,
+          "worst_upper_mm": 0.3899019960880765
+        }
+      }
+    },
+    "bushing-3-1": {
+      "contact": {
+        "azimuth_deg": 167.4608457068262,
+        "depth_mm": [
+          0.5433381710161607,
+          0.5433388713708642
+        ],
+        "radius_mm": 9.97999895804835,
+        "xyz_mm": [
+          860.2580500374734,
+          786.4566616054664,
+          -547.8332869213557
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 1.8301936067111058e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.001604779273345791
+        },
+        "16": {
+          "misses": 0,
+          "passes": 153,
+          "phases": 256,
+          "worst_phase_index": 33,
+          "worst_upper_mm": 0.22975085776909587
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 3.0347964035115638e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 9,
+          "worst_upper_mm": 0.00038446330662456063
+        },
+        "32": {
+          "misses": 0,
+          "passes": 128,
+          "phases": 128,
+          "worst_phase_index": 49,
+          "worst_upper_mm": 0.026478157885357234
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 8.420711798962088e-07
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 5,
+          "worst_upper_mm": 8.805928341004687e-05
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 17,
+          "worst_upper_mm": 0.006554634324740682
+        },
+        "8": {
+          "misses": 0,
+          "passes": 153,
+          "phases": 512,
+          "worst_phase_index": 303,
+          "worst_upper_mm": 0.25987709130636016
+        }
+      }
+    },
+    "bushing-3-2": {
+      "contact": {
+        "azimuth_deg": 70.33201547903634,
+        "depth_mm": [
+          0.5466634551507932,
+          0.5466641555054972
+        ],
+        "radius_mm": 9.979999798316241,
+        "xyz_mm": [
+          943.3589575165395,
+          786.4533363213317,
+          -540.6022577019833
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.0035070309310647474
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.041184860671465984
+        },
+        "16": {
+          "misses": 0,
+          "passes": 37,
+          "phases": 256,
+          "worst_phase_index": 193,
+          "worst_upper_mm": 0.17548916681171978
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.001310297411198924
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.01807348459910596
+        },
+        "32": {
+          "misses": 0,
+          "passes": 37,
+          "phases": 128,
+          "worst_phase_index": 65,
+          "worst_upper_mm": 0.10238148372306188
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.00023670177491830202
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.008098593776444396
+        },
+        "64": {
+          "misses": 0,
+          "passes": 37,
+          "phases": 64,
+          "worst_phase_index": 33,
+          "worst_upper_mm": 0.08513683065532351
+        },
+        "8": {
+          "misses": 0,
+          "passes": 37,
+          "phases": 512,
+          "worst_phase_index": 476,
+          "worst_upper_mm": 0.22641272234964926
+        }
+      }
+    },
+    "bushing-3-3": {
+      "contact": {
+        "azimuth_deg": 148.94149218202946,
+        "depth_mm": [
+          0.5105937871849449,
+          0.5105944875396489
+        ],
+        "radius_mm": 9.97999969995765,
+        "xyz_mm": [
+          791.4507357897368,
+          786.4894059892976,
+          -614.851192124297
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.0029779166639691823
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 30,
+          "worst_upper_mm": 0.033219720801878516
+        },
+        "16": {
+          "misses": 0,
+          "passes": 44,
+          "phases": 256,
+          "worst_phase_index": 69,
+          "worst_upper_mm": 0.3257896779518692
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0011970464696569039
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 14,
+          "worst_upper_mm": 0.014726140815144895
+        },
+        "32": {
+          "misses": 0,
+          "passes": 44,
+          "phases": 128,
+          "worst_phase_index": 30,
+          "worst_upper_mm": 0.21134183790187766
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0003256098977537647
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 6,
+          "worst_upper_mm": 0.006691585959937463
+        },
+        "64": {
+          "misses": 0,
+          "passes": 44,
+          "phases": 64,
+          "worst_phase_index": 30,
+          "worst_upper_mm": 0.0798632226863143
+        },
+        "8": {
+          "misses": 0,
+          "passes": 44,
+          "phases": 512,
+          "worst_phase_index": 22,
+          "worst_upper_mm": 0.41621257975092796
+        }
+      }
+    },
+    "bushing-3-4": {
+      "contact": {
+        "azimuth_deg": -78.91353331861569,
+        "depth_mm": [
+          0.7552017721710778,
+          0.7552024725257818
+        ],
+        "radius_mm": 9.979999949243522,
+        "xyz_mm": [
+          871.9190607438329,
+          786.2447980043114,
+          -629.7937590612843
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 2.425056251276203e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 14,
+          "worst_upper_mm": 0.0017139596106376942
+        },
+        "16": {
+          "misses": 0,
+          "passes": 171,
+          "phases": 256,
+          "worst_phase_index": 254,
+          "worst_upper_mm": 0.11099258333142537
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 5.7158884949615185e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 6,
+          "worst_upper_mm": 0.00042151519492517053
+        },
+        "32": {
+          "misses": 0,
+          "passes": 128,
+          "phases": 128,
+          "worst_phase_index": 62,
+          "worst_upper_mm": 0.027754922604271925
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 8.031799216823288e-07
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 2,
+          "worst_upper_mm": 0.00010218560038044444
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 30,
+          "worst_upper_mm": 0.006913135844842877
+        },
+        "8": {
+          "misses": 0,
+          "passes": 171,
+          "phases": 512,
+          "worst_phase_index": 335,
+          "worst_upper_mm": 0.2567352859651031
+        }
+      }
+    },
+    "bushing-3-5": {
+      "contact": {
+        "azimuth_deg": 150.41511593958032,
+        "depth_mm": [
+          0.0744051736266873,
+          0.07440587398139131
+        ],
+        "radius_mm": 9.979999739159384,
+        "xyz_mm": [
+          931.3211382226226,
+          786.9255946028558,
+          -615.0727545791857
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.011510893683433832
+        },
+        "128": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 32,
+          "worst_phase_index": 15,
+          "worst_upper_mm": 0.11495416884808352
+        },
+        "16": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 256,
+          "worst_phase_index": 95,
+          "worst_upper_mm": 0.7711183122181917
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.00508258431184716
+        },
+        "256": {
+          "misses": 0,
+          "passes": 15,
+          "phases": 16,
+          "worst_phase_index": 15,
+          "worst_upper_mm": 0.0527738817051957
+        },
+        "32": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 128,
+          "worst_phase_index": 44,
+          "worst_upper_mm": 0.6362769903684815
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0019165795457163348
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 7,
+          "worst_upper_mm": 0.02475249843068328
+        },
+        "64": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 64,
+          "worst_phase_index": 47,
+          "worst_upper_mm": 0.26372728294297465
+        },
+        "8": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 512,
+          "worst_phase_index": 399,
+          "worst_upper_mm": 0.9420355393677613
+        }
+      }
+    },
+    "bushing-3-6": {
+      "contact": {
+        "azimuth_deg": 83.86657250615895,
+        "depth_mm": [
+          0.3798340621730323,
+          0.3798347625277363
+        ],
+        "radius_mm": 9.979999229413677,
+        "xyz_mm": [
+          801.0663166521111,
+          786.6201657143093,
+          -680.0771261141089
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.0026491605565692744
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 27,
+          "worst_upper_mm": 0.02994117469244051
+        },
+        "16": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 256,
+          "worst_phase_index": 187,
+          "worst_upper_mm": 0.5071109800844709
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.000989739221892716
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 11,
+          "worst_upper_mm": 0.013418693404079196
+        },
+        "32": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 128,
+          "worst_phase_index": 67,
+          "worst_upper_mm": 0.16449816872330603
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.00017456161103490686
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 0.00608421253154523
+        },
+        "64": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 64,
+          "worst_phase_index": 59,
+          "worst_upper_mm": 0.07036343306630277
+        },
+        "8": {
+          "misses": 0,
+          "passes": 48,
+          "phases": 512,
+          "worst_phase_index": 454,
+          "worst_upper_mm": 0.560571729608752
+        }
+      }
+    },
+    "bushing-3-7": {
+      "contact": {
+        "azimuth_deg": 95.36082530059358,
+        "depth_mm": [
+          0.7893314576068211,
+          0.7893321579615251
+        ],
+        "radius_mm": 9.979999257924122,
+        "xyz_mm": [
+          869.0675974067359,
+          786.2106683188756,
+          -680.0636501128263
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 3,
+          "worst_upper_mm": 3.618109536640546e-05
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 17,
+          "worst_upper_mm": 0.0036280005261368764
+        },
+        "16": {
+          "misses": 0,
+          "passes": 86,
+          "phases": 256,
+          "worst_phase_index": 49,
+          "worst_upper_mm": 0.13666779474199808
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 9.089223509395339e-06
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 5,
+          "worst_upper_mm": 0.0005794639700540394
+        },
+        "32": {
+          "misses": 0,
+          "passes": 86,
+          "phases": 128,
+          "worst_phase_index": 39,
+          "worst_upper_mm": 0.10146917861933114
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 1.2774228563827705e-07
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 1,
+          "worst_upper_mm": 0.00014475571277428045
+        },
+        "64": {
+          "misses": 0,
+          "passes": 64,
+          "phases": 64,
+          "worst_phase_index": 49,
+          "worst_upper_mm": 0.02450484252139118
+        },
+        "8": {
+          "misses": 0,
+          "passes": 86,
+          "phases": 512,
+          "worst_phase_index": 403,
+          "worst_upper_mm": 0.24173826421882927
+        }
+      }
+    },
+    "bushing-3-8": {
+      "contact": {
+        "azimuth_deg": 158.59012094932461,
+        "depth_mm": [
+          0.6913644409006996,
+          0.691365141255404
+        ],
+        "radius_mm": 9.979999869864535,
+        "xyz_mm": [
+          930.7086887022322,
+          786.3086353355817,
+          -686.3569252757576
+        ]
+      },
+      "layouts": {
+        "1024": {
+          "misses": 0,
+          "passes": 4,
+          "phases": 4,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.006883335813978153
+        },
+        "128": {
+          "misses": 0,
+          "passes": 32,
+          "phases": 32,
+          "worst_phase_index": 12,
+          "worst_upper_mm": 0.036667590680416584
+        },
+        "16": {
+          "misses": 0,
+          "passes": 49,
+          "phases": 256,
+          "worst_phase_index": 216,
+          "worst_upper_mm": 0.2875544123030811
+        },
+        "2048": {
+          "misses": 0,
+          "passes": 2,
+          "phases": 2,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.003024606993617507
+        },
+        "256": {
+          "misses": 0,
+          "passes": 16,
+          "phases": 16,
+          "worst_phase_index": 10,
+          "worst_upper_mm": 0.02736413310653285
+        },
+        "32": {
+          "misses": 0,
+          "passes": 49,
+          "phases": 128,
+          "worst_phase_index": 89,
+          "worst_upper_mm": 0.20157310655364258
+        },
+        "4096": {
+          "misses": 0,
+          "passes": 1,
+          "phases": 1,
+          "worst_phase_index": 0,
+          "worst_upper_mm": 0.0011249516040696683
+        },
+        "512": {
+          "misses": 0,
+          "passes": 8,
+          "phases": 8,
+          "worst_phase_index": 4,
+          "worst_upper_mm": 0.013925665843994128
+        },
+        "64": {
+          "misses": 0,
+          "passes": 39,
+          "phases": 64,
+          "worst_phase_index": 12,
+          "worst_upper_mm": 0.09888060191174342
+        },
+        "8": {
+          "misses": 0,
+          "passes": 49,
+          "phases": 512,
+          "worst_phase_index": 217,
+          "worst_upper_mm": 0.3218881440240957
+        }
+      }
+    }
+  },
+  "parent_sha256": "7c377c60f676cfbb5a9b1134baafbbd3df1a8e54ab9f8b3a57276cea1318e780",
+  "pin_sha256": "5d10e02e57d30669693b917446ef989a6dc20a35afa58bfe096c5f3d4f34cb36",
+  "schema": "daedalus.bore_sampling.v1",
+  "scope": "Isolated export surfaces at original axes. Every distinct phase on a 4096-angle lattice. A pass requires an upper error bound of at most 0.05 mm. No guarantee between phases or for other assets.",
+  "summary": {
+    "1024": {
+      "all_phases_pass": 36,
+      "missed_phases": 0,
+      "worst_site": "bushing-3-5"
+    },
+    "128": {
+      "all_phases_pass": 34,
+      "missed_phases": 0,
+      "worst_site": "bushing-3-5"
+    },
+    "16": {
+      "all_phases_pass": 4,
+      "missed_phases": 0,
+      "worst_site": "bushing-3-5"
+    },
+    "2048": {
+      "all_phases_pass": 36,
+      "missed_phases": 0,
+      "worst_site": "bushing-3-5"
+    },
+    "256": {
+      "all_phases_pass": 35,
+      "missed_phases": 0,
+      "worst_site": "bushing-3-5"
+    },
+    "32": {
+      "all_phases_pass": 10,
+      "missed_phases": 0,
+      "worst_site": "bushing-3-5"
+    },
+    "4096": {
+      "all_phases_pass": 36,
+      "missed_phases": 0,
+      "worst_site": "bushing-1-2"
+    },
+    "512": {
+      "all_phases_pass": 36,
+      "missed_phases": 0,
+      "worst_site": "bushing-3-5"
+    },
+    "64": {
+      "all_phases_pass": 20,
+      "missed_phases": 0,
+      "worst_site": "bushing-3-5"
+    },
+    "8": {
+      "all_phases_pass": 0,
+      "missed_phases": 0,
+      "worst_site": "bushing-1-2"
+    }
+  },
+  "target_mm": 0.05
+}

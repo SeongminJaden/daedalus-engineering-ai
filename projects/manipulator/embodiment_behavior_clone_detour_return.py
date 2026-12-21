@@ -20,9 +20,8 @@ def protocol():
 
 
 def run(wall):
-    fb,access=hold.fb,hold.access
+    fb=hold.fb
     archive=fb.dynamics.load(*SOURCE)
-    control=fb.dynamics.load(*hold.SOURCE)["cases"][f"{wall}mm"]
     if archive["source_sha256"]!=extension.SOURCE[1]:
         raise ValueError("Detour release lineage changed")
     if wall==2:
@@ -31,6 +30,13 @@ def run(wall):
             raise ValueError("Archived 2 mm release mismatch")
     else:
         row=archive["extended_3mm"]
+    return from_release(wall,row)
+
+
+def from_release(wall,row):
+    """Run the original moving controller from a verified first-hold outcome."""
+    fb,access=hold.fb,hold.access
+    control=fb.dynamics.load(*hold.SOURCE)["cases"][f"{wall}mm"]
     if not row["release_eligible"]:
         return dict(status="unreached",release_tick=None)
     start,target,n=protocol()

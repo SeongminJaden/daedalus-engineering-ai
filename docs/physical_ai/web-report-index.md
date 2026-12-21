@@ -431,3 +431,5 @@ WEB 400 [chamfer transition](pai-2-compression.md#bushing-lip-and-chamfer-transi
 WEB 400 [interception depths](pai-2-compression.md#bore-interception-and-pin-entry-depth) reproduce the archived pin interference at bushing 3-2. The local optical patch overestimates entry travel by about 97 µm. No duplicate report.
 
 WEB 400 [contact azimuth](pai-2-compression.md#contact-azimuth-and-optical-coverage) attributes 95.77 µm of a 97.22 µm entry-depth overestimate to the limited viewing region on bushing 3-2. This extends the existing clearance evidence.
+
+WEB 400 [pin rim sampling](pai-2-compression.md#angular-sampling-around-the-pin-rim) met the 50 µm depth target on all 36 isolated placements at 512 directions and eight tested rotations. This is a sampling control for existing geometry.
