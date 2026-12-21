@@ -1536,3 +1536,5 @@ The [early update trials](embodiment-behavior-clone-detour-early-mass-v1.json) s
 The [two-command records](embodiment-behavior-clone-detour-two-mass-v1.json) share their first three states and first two torques with the four-command trials. Keep paired timings together and retain the 3 mm, 275 g timeout.
 
 [Integration-rate pairs](embodiment-behavior-clone-detour-two-rate-v1.json) share the same initial condition. Group both resolutions together and preserve distinct observation hashes because simulated positions change with the integration step.
+
+The [first-hold gain pairs](embodiment-behavior-clone-detour-two-gain-v1.json) share outbound motion hashes. Retain the 3 mm, 275 g baseline timeout with its successful revision in the same split.

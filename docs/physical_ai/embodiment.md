@@ -3648,3 +3648,5 @@ The [payload comparison](pai-4-demonstrations.md#payload-mismatch-at-detour-entr
 [Two-command identification](pai-4-demonstrations.md#shortest-centered-estimate) released three of four simulated first holds. The remaining speed violation is close enough to the threshold to require a convergence check.
 
 The [integration-rate comparison](pai-4-demonstrations.md#integration-rate-sensitivity) retained the 3 mm, 275 g timeout at 384 Hz. Keep the 48 Hz deadline and speed criterion fixed for controller comparisons.
+
+The [revised first hold](pai-4-demonstrations.md#first-hold-gain-after-online-estimation) met the deadline for both wall designs and both payloads. Compare return and structural performance from these new release states.

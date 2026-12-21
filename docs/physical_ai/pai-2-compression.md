@@ -15891,3 +15891,17 @@ We added a common vertical translation in 1 mm increments from −15 to +15 mm t
 At every tested bias, correction restored all 3,600 shift-phase layouts within the ±3.5 mm lateral range and retained 16,640 export refinements. The four reference rays are shared across all sites. These simulated offsets do not model tilt, nonuniform depth errors or reference occlusion.
 
 Run `python -m scripts.workcell_pin_vertical artifacts/beta/complex-workcell-001` for the [reference heights and bias sweep](workcell-pin-vertical-v1.json).
+
+### Planar deck calibration
+
+We added 5 mm plus a linear height error to each simulated overhead ray, including the four bench references. The X and Z slopes independently took values of −20, 0 and 20 mm/m. We fitted a plane and a constant median to the same three corners. The fourth corner at X = 1.21 m and Z = −0.10 m was withheld. Both methods corrected individual pixel heights before the relief and crown tests.
+
+| X slope (mm/m) | Median failures at Z slope −20 | At Z slope 0 | At Z slope +20 | Plane failures at each Z slope |
+|---|---:|---:|---:|---:|
+| −20 | 360 | 360 | 360 | 0 |
+| 0 | 0 | 0 | 96 | 0 |
+| +20 | 216 | 216 | 216 | 0 |
+
+Each cell counts failed layouts among 3,600 shift-phase combinations. The plane reproduced the zero-slope decisions and refinement counts at all nine slope pairs. The fourth corner agreed within numerical precision. This is an exact-model control for affine depth bias on fixed rays. Physical camera rotation, nonlinear distortion and noise remain untested.
+
+Run `python -m scripts.workcell_pin_tilt` for [withheld residuals and inspection results](workcell-pin-tilt-v1.json).

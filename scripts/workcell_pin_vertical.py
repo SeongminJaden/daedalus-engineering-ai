@@ -30,7 +30,7 @@ def reference(path,digest):
     return depth*1000
 
 
-def score(images,truth,threshold,reference_mm):
+def prepare(images,truth,threshold):
     low,high = [adaptive.margins(images,threshold,s) for s in (4,2)]
     target = np.stack([np.ones_like(truth),np.zeros_like(truth),truth])
     indices = np.array([(8-dz+r,8+dx+c,8-dz+r%2,8+dx+c%2)
@@ -45,6 +45,11 @@ def score(images,truth,threshold,reference_mm):
         wrong = decision!=target
         return dict(failed_layouts=int(wrong.any(axis=(1,2)).sum()),
                     errors=wrong.sum(axis=(0,2)).tolist(),extra_sites=refine.sum(axis=(0,2)).tolist())
+    return measure
+
+
+def score(images,truth,threshold,reference_mm):
+    measure = prepare(images,truth,threshold)
     rows = []
     for bias in range(-15,16):
         correction = np.median(reference_mm+bias,axis=1)-740

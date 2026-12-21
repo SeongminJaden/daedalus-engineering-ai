@@ -1794,3 +1794,18 @@ We repeated the 3 mm, 275 g timeout with four and eight midpoint steps per 48 Hz
 Both speeds exceeded 1 mm/s at the beginning of the last possible 250 ms window. Both runs passed the command residual criterion at tick 17, retained at least 66.44 mm sampled clearance and had no torque clipping. The decision persisted under this change in integration rate. Two rates do not establish a continuous-time error bound.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_rate` for the [paired trajectories](embodiment-behavior-clone-detour-two-rate-v1.json).
+
+### First hold gain after online estimation
+
+We reused the destination gain of 39.6 s⁻² at the first hold after estimating mass from two completed motion commands. The baseline used 36 s⁻². Each pair shared the same arrival state, integral and mass estimate. The plant ran at 192 Hz and the controller at 48 Hz. Damping and integral gain remained 13.2 s⁻¹ and 48 s⁻³.
+
+| Wall | Load | Baseline release tick | Revised release tick |
+|---|---:|---:|---:|
+| 2 mm | 225 g | 63 | 61 |
+| 2 mm | 275 g | 65 | 63 |
+| 3 mm | 225 g | 71 | 69 |
+| 3 mm | 275 g | Timeout | 69 |
+
+Both 3 mm trials finished three commands before the deadline. The revised controller recovered the earlier timeout and advanced the other releases by two ticks. Neither gain clipped torque. Both retained at least 6.124 N·m of torque headroom and 66.425 mm sampled clearance. The study ends at the first release. It does not establish return performance, structural feasibility or tolerance to sensor noise.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_gain` for the [paired first holds](embodiment-behavior-clone-detour-two-gain-v1.json).

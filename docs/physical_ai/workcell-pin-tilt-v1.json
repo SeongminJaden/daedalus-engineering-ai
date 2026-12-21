@@ -1,0 +1,385 @@
+{
+  "schema": "daedalus.pin_tilt.v1",
+  "parent_sha256": "3869b093f38d08581aa4a8f4d3e891c584715b4ca3d34d95241eaae1875b670d",
+  "cases": [
+    {
+      "slope_mm_per_m": [
+        -20.0,
+        -20.0
+      ],
+      "median": {
+        "check_mm": [
+          -25.200000000000045,
+          -25.200000000000045,
+          -25.200000000000045
+        ],
+        "failed_layouts": 360,
+        "errors": [
+          0,
+          9944,
+          9053
+        ],
+        "extra_sites": [
+          9216,
+          97616,
+          89700
+        ]
+      },
+      "plane": {
+        "check_mm": [
+          0.0,
+          0.0,
+          3.552713678800501e-15
+        ],
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "slope_mm_per_m": [
+        -20.0,
+        0.0
+      ],
+      "median": {
+        "check_mm": [
+          -25.200000000000045,
+          -25.200000000000045,
+          -25.200000000000045
+        ],
+        "failed_layouts": 360,
+        "errors": [
+          0,
+          11430,
+          9978
+        ],
+        "extra_sites": [
+          9216,
+          109560,
+          97288
+        ]
+      },
+      "plane": {
+        "check_mm": [
+          3.552713678800501e-15,
+          3.552713678800501e-15,
+          0.0
+        ],
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "slope_mm_per_m": [
+        -20.0,
+        20.0
+      ],
+      "median": {
+        "check_mm": [
+          -21.200000000000045,
+          -21.200000000000045,
+          -21.200000000000045
+        ],
+        "failed_layouts": 360,
+        "errors": [
+          0,
+          9944,
+          8486
+        ],
+        "extra_sites": [
+          9216,
+          97616,
+          85256
+        ]
+      },
+      "plane": {
+        "check_mm": [
+          3.552713678800501e-15,
+          3.552713678800501e-15,
+          3.552713678800501e-15
+        ],
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "slope_mm_per_m": [
+        0.0,
+        -20.0
+      ],
+      "median": {
+        "check_mm": [
+          -4.0,
+          -4.0,
+          -4.0
+        ],
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "plane": {
+        "check_mm": [
+          8.881784197001252e-16,
+          8.881784197001252e-16,
+          0.0
+        ],
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "slope_mm_per_m": [
+        0.0,
+        0.0
+      ],
+      "median": {
+        "check_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "plane": {
+        "check_mm": [
+          8.881784197001252e-16,
+          8.881784197001252e-16,
+          0.0
+        ],
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "slope_mm_per_m": [
+        0.0,
+        20.0
+      ],
+      "median": {
+        "check_mm": [
+          4.0,
+          4.0,
+          4.0
+        ],
+        "failed_layouts": 96,
+        "errors": [
+          2304,
+          0,
+          0
+        ],
+        "extra_sites": [
+          13248,
+          17280,
+          16640
+        ]
+      },
+      "plane": {
+        "check_mm": [
+          8.881784197001252e-16,
+          8.881784197001252e-16,
+          8.881784197001252e-16
+        ],
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "slope_mm_per_m": [
+        20.0,
+        -20.0
+      ],
+      "median": {
+        "check_mm": [
+          21.200000000000045,
+          21.200000000000045,
+          21.200000000000045
+        ],
+        "failed_layouts": 216,
+        "errors": [
+          6272,
+          0,
+          744
+        ],
+        "extra_sites": [
+          104024,
+          17280,
+          29496
+        ]
+      },
+      "plane": {
+        "check_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "slope_mm_per_m": [
+        20.0,
+        0.0
+      ],
+      "median": {
+        "check_mm": [
+          25.200000000000045,
+          25.200000000000045,
+          25.200000000000045
+        ],
+        "failed_layouts": 216,
+        "errors": [
+          7040,
+          0,
+          744
+        ],
+        "extra_sites": [
+          116576,
+          17280,
+          29496
+        ]
+      },
+      "plane": {
+        "check_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "slope_mm_per_m": [
+        20.0,
+        20.0
+      ],
+      "median": {
+        "check_mm": [
+          25.200000000000045,
+          25.200000000000045,
+          25.200000000000045
+        ],
+        "failed_layouts": 216,
+        "errors": [
+          6272,
+          0,
+          712
+        ],
+        "extra_sites": [
+          104024,
+          17280,
+          25133
+        ]
+      },
+      "plane": {
+        "check_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    }
+  ],
+  "scope": "Add 5 mm plus affine height error in absolute world X and Z at every ray. Three deck rays for both estimates, fourth held out. Same 3600 layouts. Source, removal, export order. No camera rotation, pixel displacement or noise."
+}

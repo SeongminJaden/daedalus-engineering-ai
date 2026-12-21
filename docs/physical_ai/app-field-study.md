@@ -991,3 +991,5 @@ After obtaining independent retention labels, replay the [integer crop displacem
 For future [selective reinspection](pai-2-compression.md#selective-roller-reinspection), verify vertical registration independently and count only additional rays in the nested second pass. Keep APP results separate from the WEB-derived rule.
 
 For a future approved APP scene, verify all four [bench reference rays](pai-2-compression.md#vertical-reference-for-sparse-reinspection) before correcting crown heights. Record missing or obstructed references independently.
+
+For a future APP comparison fit the [deck plane](pai-2-compression.md#planar-deck-calibration) to three verified bench corners and withhold the fourth for validation. Record all four ray locations and residuals.

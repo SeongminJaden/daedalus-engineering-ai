@@ -17958,3 +17958,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Plant integration](pai-4-demonstrations.md#integration-rate-sensitivity) preserved the 3 mm, 275 g timeout at 192 and 384 Hz. Next evaluate the previous destination proportional gain of 39.6 s⁻² at the first hold for all four two-command arrivals with the original limits. Preserve the 36 s⁻² baseline and check for regressions.
 
 [Deck referencing](pai-2-compression.md#vertical-reference-for-sparse-reinspection) corrected the common height offsets in the sparse inspection sweep. Next compare a planar reference to the median under tilt with a withheld validation point. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Online first hold and planar calibration
+
+[Revised first holds](pai-4-demonstrations.md#first-hold-gain-after-online-estimation) released all four trials within 69 commands. Next propagate each revised state and carried integral through the return with the fitted mass held fixed. Verify actuator, travel and clearance margins before testing destination dwell and distributed structural loads.
+
+[Planar calibration](pai-2-compression.md#planar-deck-calibration) corrected all nine injected slope pairs with a withheld fourth corner. Next stress the reference check with a corrupted corner and evaluate false acceptance before relying on calibrated predictions. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

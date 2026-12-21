@@ -455,3 +455,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Selective roller reinspection](pai-2-compression.md#selective-roller-reinspection) on job 400 recovered the dense inspection range using a scene-specific height check. No new product issue.
 
 [Deck-referenced sparse inspection](pai-2-compression.md#vertical-reference-for-sparse-reinspection) on job 400 isolated common vertical bias in the simulated camera. No new service issue.
+
+[Planar calibration](pai-2-compression.md#planar-deck-calibration) on job 400 separated affine depth bias from inspection failures. The injected bias is an offline control and requires no product report.
