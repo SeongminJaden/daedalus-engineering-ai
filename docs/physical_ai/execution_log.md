@@ -17844,3 +17844,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Static screening](pai-4-demonstrations.md#forearm-response-over-the-completed-detour) gives peak tool displacements of 2.538 and 1.797 µm on the 2 and 3 mm designs. Next apply the signed gravity displacement at each hold pose to the original TCP targets and check whether any qualifying motion windows change. Preserve the rigid trajectories and report any speed approximation separately.
 
 [Placement recovery](pai-2-compression.md#placement-recovery-with-overhead-coordinates) requires at least 401 px with correct mesh keys or 915 px without them under the specified error model. Next test pixel-center first hits near the 401 px boundary over multiple subpixel alignments. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Signed gravity correction and first-hit labels
+
+[Gravity correction](pai-4-demonstrations.md#does-gravity-bending-change-the-release-decision) preserved all four release ticks. Next reconstruct matched outbound and return acceleration traces at plant substeps using archived motion controls. Verify boundary agreement before applying the existing inertial beam calculation. Preserve gravity-only results separately.
+
+[Pixel ownership](pai-2-compression.md#pixel-ownership-near-the-placement-threshold) failed on opposite pin rows at 400 and 401 px. Next compare flat and shared sources with the archived WEB 400 geometry at these same grid phases, distinguishing label loss from visibility changes. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.

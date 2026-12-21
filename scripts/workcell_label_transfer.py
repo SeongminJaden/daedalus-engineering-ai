@@ -35,8 +35,13 @@ def sample(scene, *, points=None, offsets=None, omit=()):
     xy = np.asarray([p[1:] for p in points])
     if offsets is None:
         offsets = .001*np.array(list(product((-1, 0, 1), repeat=2)))
-    extent = np.max(np.abs(offsets), axis=0) + 1e-9
-    depths = np.full((len(points), len(offsets)), -np.inf)
+    offsets = np.asarray(offsets)
+    if offsets.ndim == 2:
+        offsets = np.broadcast_to(offsets, (len(points), *offsets.shape))
+    if offsets.ndim != 3 or offsets.shape[0] != len(points) or offsets.shape[2] != 2:
+        raise ValueError("Expected shared or per-site XZ offsets")
+    extent = np.max(np.abs(offsets), axis=(0,1)) + 1e-9
+    depths = np.full(offsets.shape[:2], -np.inf)
     owners = np.full(depths.shape, "", dtype=object)
     references = Counter(scene.graph[node][1] for node in scene.graph.nodes_geometry)
     for mesh in scene.dump():
@@ -54,7 +59,7 @@ def sample(scene, *, points=None, offsets=None, omit=()):
             if not keep.any():
                 continue
             part = mesh.submesh([keep], append=True, repair=False)
-            z, labels = first_hits([(name, part)], 1, 1, *(xy[i]+offsets).T)
+            z, labels = first_hits([(name, part)], 1, 1, *(xy[i]+offsets[i]).T)
             nearer = z > depths[i]
             depths[i, nearer], owners[i, nearer] = z[nearer], labels[nearer]
     return depths, owners

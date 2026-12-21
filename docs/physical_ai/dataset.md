@@ -1498,3 +1498,5 @@ The [destination records](embodiment-behavior-clone-detour-destination-v1.json) 
 The [extended destination trial](embodiment-behavior-clone-detour-destination-extension-v1.json) completes the 3 mm trajectory with six extra commands. Keep both original deadline failures when scoring the paired design task.
 
 The [detour beam record](embodiment-behavior-clone-detour-structure-v1.json) links each simulated trajectory to its pose sequence hash and individual peak witnesses. Keep gravitational deformation separate from the rigid-body tracking error and preserve both extended deadlines.
+
+The [static displacement replay](embodiment-behavior-clone-detour-elastic-v1.json) is a derived view of 270 existing hold samples. Its speeds and command residuals belong to the original rigid trajectory.

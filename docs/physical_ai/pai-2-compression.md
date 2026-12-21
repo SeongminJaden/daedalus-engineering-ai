@@ -15622,3 +15622,17 @@ For the same 120 authored sites, we supplied an XZ position to a nearest-site de
 Counts measure guaranteed unique assignments. For displacement d to a competing site, the nearest decision boundary lies at a per-axis box radius of ‖d‖₂² / (2‖d‖₁). Ties remain uncertified. The limiting radius grows from 4.5 to 9 mm with a correct mesh key. Solving 1 + 3200 / width strictly below those radii gives minimum integer widths of 915 and 401 pixels respectively. These are coordinate error bounds conditional on visibility, correct calibration and the specified label. They do not measure detection rates or account for sampling different objects in the same pixel.
 
 Run `python -m scripts.workcell_instance_localization` for the [site-level results](workcell-instance-localization-v1.json).
+
+### Pixel ownership near the placement threshold
+
+The 401 px coordinate bound assumes the correct mesh key. To test that assumption, we snapped nine query positions per site to the centers of their containing pixels. Each trial used one shared grid shift for all 120 sites. Eight shifts per axis gave 64 alignments and 69,120 queries per width. Queries can share a pixel.
+
+| Width | Wrong first hits | Sites with every hit correct | Sites also meeting the coordinate bound |
+| --- | ---: | ---: | ---: |
+| 400 px | 576 | 96 | 88 |
+| 401 px | 576 | 96 | 96 |
+| 480, 640 or 960 px | 0 each | 120 each | 120 each |
+
+At 400 px the rays hit the rail instead of one row of pins. At 401 px they hit rollers instead of the opposite row of pins. The matching totals conceal a change in which placements fail. Localization error was applied only in the downstream coordinate bound. The first-hit test uses ideal point sampling without optical blur. No inference about untested grid shifts follows from these counts.
+
+Run `python -m scripts.workcell_instance_pixels` for the [per-site first-hit counts](workcell-instance-pixels-v1.json).

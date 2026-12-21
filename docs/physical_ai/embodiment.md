@@ -3610,3 +3610,5 @@ Including both holds, the [simulated detour](pai-4-demonstrations.md#destination
 The [complete detour](pai-4-demonstrations.md#time-to-complete-the-observation-detour) required 36 more settling commands on the 3 mm arm than on the 2 mm arm. The two motion durations were fixed by protocol.
 
 The [matched forearm comparison](pai-4-demonstrations.md#forearm-response-over-the-completed-detour) pairs simulated elapsed time with a static gravity calculation on 368 poses. The lighter design finished earlier but had greater peak elastic displacement.
+
+[Static tool displacement](pai-4-demonstrations.md#does-gravity-bending-change-the-release-decision) changed the distance to target by less than 0.782 µm at every sampled hold pose. All four simulated release decisions were unchanged with the original speed signal.

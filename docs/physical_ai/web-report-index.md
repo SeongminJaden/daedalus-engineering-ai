@@ -417,3 +417,5 @@ WEB 400, 617 and 619 [finite lift controls](pai-2-compression.md#isolated-cable-
 Shared workcell [instance label audit](pai-2-compression.md#instance-labels-on-repeated-geometry) isolates a downstream decoder assumption. The synthetic control provides no evidence of a WEB service defect.
 
 The offline [placement recovery control](pai-2-compression.md#placement-recovery-with-overhead-coordinates) combines overhead coordinates and shared geometry IDs. The 401 px threshold assumes correct labels. No service attribution.
+
+Shared workcell [pixel ownership](pai-2-compression.md#pixel-ownership-near-the-placement-threshold) failed at 24 pin sites at 401 px despite the conditional coordinate bound. These synthetic first hits do not establish a WEB defect.

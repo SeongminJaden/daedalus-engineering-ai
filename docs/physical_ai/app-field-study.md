@@ -953,3 +953,5 @@ For a future eligible APP comparison, keep the full scene and [isolated cable](p
 For a future shared-scene APP export, preserve the placement-to-mesh mapping and compare [node and mesh label controls](pai-2-compression.md#instance-labels-on-repeated-geometry) before using first-hit IDs as targets. Current results are synthetic.
 
 For a future APP export, compare node and mesh assignments at the [400 and 401 pixel boundary](pai-2-compression.md#placement-recovery-with-overhead-coordinates). Verify first-hit ownership before applying the synthetic localization bound.
+
+Use the [401 and 480 px first-hit controls](pai-2-compression.md#pixel-ownership-near-the-placement-threshold) to compare actual hit owners on a future APP export. Retain which row of pins failed even if the overall count matches.

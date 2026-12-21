@@ -1526,3 +1526,18 @@ We evaluated each distinct control instant in the completed simulated detours as
 The thinner forearm saved 86.40 g and settled 0.75 s sooner in this simulation. Its peak modeled tool displacement increased by 0.741 µm. Stress and tool displacement peaked at different ticks on each path. The 3 mm path required both deadline extensions. The beam evaluation excludes inertia, torsion, joint compliance and peaks between samples. It supplies no material allowable or hardware safety verdict.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_structure` for [peak configurations and trace hashes](embodiment-behavior-clone-detour-structure-v1.json).
+
+### Does gravity bending change the release decision?
+
+For each of 270 hold samples we added the signed static tool displacement to the rigid position residual before taking its norm. The target, instantaneous rigid speed and shoulder and elbow command residuals stayed fixed. This isolates the position contribution to the 250 ms qualification window.
+
+| Wall | Hold | Largest absolute change in position error | First qualifying update, rigid and corrected |
+| --- | --- | ---: | ---: |
+| 2 mm | First | 0.526 µm | 60 |
+| 2 mm | Destination | 0.194 µm | 55 |
+| 3 mm | First | 0.781 µm | 73 |
+| 3 mm | Destination | 0.039 µm | 78 |
+
+No sample changed sides of the 0.5 mm position limit. Both 3 mm holds still exceeded the original deadline. The change in distance to the target depends on the direction of deformation relative to the tracking residual. This replay omits elastic velocity, inertia and feedback from the deformed tool.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_elastic` for the [signed residuals and qualification windows](embodiment-behavior-clone-detour-elastic-v1.json).

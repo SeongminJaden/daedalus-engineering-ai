@@ -1,0 +1,199 @@
+{
+  "schema": "daedalus.instance_pixels.v1",
+  "parent_sha256": "fd23141b8cfa9cc6ee9034f006f892dd16f58bbd353953f2bf5b8e6fd0962c27",
+  "manifest_sha256": "d0de87083d5a6c12f2a4f59db62319a699796e38a62427a4080c484fc204993a",
+  "cases": [
+    {
+      "width_px": 400,
+      "queries": 69120,
+      "wrong_hits": 576,
+      "wrong_by_site": {
+        "pin-00-0": {
+          "rail-0": 24
+        },
+        "pin-01-0": {
+          "rail-0": 24
+        },
+        "pin-02-0": {
+          "rail-0": 24
+        },
+        "pin-03-0": {
+          "rail-0": 24
+        },
+        "pin-04-0": {
+          "rail-0": 24
+        },
+        "pin-05-0": {
+          "rail-0": 24
+        },
+        "pin-06-0": {
+          "rail-0": 24
+        },
+        "pin-07-0": {
+          "rail-0": 24
+        },
+        "pin-08-0": {
+          "rail-0": 24
+        },
+        "pin-09-0": {
+          "rail-0": 24
+        },
+        "pin-10-0": {
+          "rail-0": 24
+        },
+        "pin-11-0": {
+          "rail-0": 24
+        },
+        "pin-12-0": {
+          "rail-0": 24
+        },
+        "pin-13-0": {
+          "rail-0": 24
+        },
+        "pin-14-0": {
+          "rail-0": 24
+        },
+        "pin-15-0": {
+          "rail-0": 24
+        },
+        "pin-16-0": {
+          "rail-0": 24
+        },
+        "pin-17-0": {
+          "rail-0": 24
+        },
+        "pin-18-0": {
+          "rail-0": 24
+        },
+        "pin-19-0": {
+          "rail-0": 24
+        },
+        "pin-20-0": {
+          "rail-0": 24
+        },
+        "pin-21-0": {
+          "rail-0": 24
+        },
+        "pin-22-0": {
+          "rail-0": 24
+        },
+        "pin-23-0": {
+          "rail-0": 24
+        }
+      },
+      "all_hits_correct": 96,
+      "worst_phase_sites": 96,
+      "conditional_bound_and_all_hits": 88
+    },
+    {
+      "width_px": 401,
+      "queries": 69120,
+      "wrong_hits": 576,
+      "wrong_by_site": {
+        "pin-00-1": {
+          "roller-00": 24
+        },
+        "pin-01-1": {
+          "roller-01": 24
+        },
+        "pin-02-1": {
+          "roller-02": 24
+        },
+        "pin-03-1": {
+          "roller-03": 24
+        },
+        "pin-04-1": {
+          "roller-04": 24
+        },
+        "pin-05-1": {
+          "roller-05": 24
+        },
+        "pin-06-1": {
+          "roller-06": 24
+        },
+        "pin-07-1": {
+          "roller-07": 24
+        },
+        "pin-08-1": {
+          "roller-08": 24
+        },
+        "pin-09-1": {
+          "roller-09": 24
+        },
+        "pin-10-1": {
+          "roller-10": 24
+        },
+        "pin-11-1": {
+          "roller-11": 24
+        },
+        "pin-12-1": {
+          "roller-12": 24
+        },
+        "pin-13-1": {
+          "roller-13": 24
+        },
+        "pin-14-1": {
+          "roller-14": 24
+        },
+        "pin-15-1": {
+          "roller-15": 24
+        },
+        "pin-16-1": {
+          "roller-16": 24
+        },
+        "pin-17-1": {
+          "roller-17": 24
+        },
+        "pin-18-1": {
+          "roller-18": 24
+        },
+        "pin-19-1": {
+          "roller-19": 24
+        },
+        "pin-20-1": {
+          "roller-20": 24
+        },
+        "pin-21-1": {
+          "roller-21": 24
+        },
+        "pin-22-1": {
+          "roller-22": 24
+        },
+        "pin-23-1": {
+          "roller-23": 24
+        }
+      },
+      "all_hits_correct": 96,
+      "worst_phase_sites": 96,
+      "conditional_bound_and_all_hits": 96
+    },
+    {
+      "width_px": 480,
+      "queries": 69120,
+      "wrong_hits": 0,
+      "wrong_by_site": {},
+      "all_hits_correct": 120,
+      "worst_phase_sites": 120,
+      "conditional_bound_and_all_hits": 120
+    },
+    {
+      "width_px": 640,
+      "queries": 69120,
+      "wrong_hits": 0,
+      "wrong_by_site": {},
+      "all_hits_correct": 120,
+      "worst_phase_sites": 120,
+      "conditional_bound_and_all_hits": 120
+    },
+    {
+      "width_px": 960,
+      "queries": 69120,
+      "wrong_hits": 0,
+      "wrong_by_site": {},
+      "all_hits_correct": 120,
+      "worst_phase_sites": 120,
+      "conditional_bound_and_all_hits": 120
+    }
+  ],
+  "scope": "Shared synthetic workcell, 1280 mm overhead span. Nine queries per site at 64 common grid phases. Repeated pixels count per query. Two pixels of localization error apply after label sampling only. No area filtering or sensor noise."
+}
