@@ -14206,3 +14206,17 @@ We swept a flat-ended 19.96 mm pin down the original axis through each isolated 
 The 1 mm probe separated all 16 blocked placements from all 16 clear controls. The projected gap agreed with the continuous sweep in every case. These numerical intervals describe the stored triangulation. Manufacturing variation, compliance, contact forces and the rest of the scene are outside this test.
 
 Run `python -m scripts.workcell_diagonal_entry` for the [per-placement brackets](workcell-diagonal-entry-v1.json).
+
+### Radial correction for full passage
+
+For each of the 32 diagonal offsets we moved the pin axis toward the translated bore centre. Each of the 128 bore facets restricts the pin centre to a half-plane inset by the pin radius. The largest required inward displacement gives the tangency boundary. We counted tangency as contact and tested commands in 0.01 µm increments. Full triangle sweeps verified passage at the selected command and contact one increment earlier for every blocked case.
+
+| Displacement | First clear radial command | Placements |
+| --- | ---: | ---: |
+| 15 or 16 µm | 0 µm | 16 |
+| 18 µm | 0.99 to 1.02 µm | 8 |
+| 19 µm | 1.99 to 2.02 µm | 8 |
+
+The computed tangency distance exceeded the projected penetration by less than 0.001 µm on the blocked cases. This comparison characterizes the mesh geometry. The command grid is a numerical choice and does not imply robot positioning accuracy.
+
+Run `python -m scripts.workcell_diagonal_correction` for the [correction and preceding contact brackets](workcell-diagonal-correction-v1.json).

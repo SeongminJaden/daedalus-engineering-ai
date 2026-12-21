@@ -163,3 +163,17 @@ We held the computed-torque controller at 48 Hz and integrated the plant with fo
 All four simulations passed the 1 mm tracking and endpoint checks without torque clipping or travel violations. The ordering reversed and every change exceeded the tolerance. Only the millimetre-scale pass decision was stable across all four tested integration rates. A policy ranking remains inconclusive.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_refinement` to reproduce the [refinement traces](embodiment-behavior-clone-refinement-v1.json). These results describe a single simulated arm and task.
+
+### Explicit midpoint replay
+
+We repeated the two finest grids on the same development pair using explicit midpoint integration. Both acceleration evaluations within a step use the torque held from the last 48 Hz control update. Each rollout recomputes feedback from its own simulated state.
+
+| Endpoint error | 192 Hz | 384 Hz | Change |
+| --- | ---: | ---: | ---: |
+| Teacher | 138.693 µm | 139.048 µm | +0.355 µm |
+| Frozen clone | 134.900 µm | 135.293 µm | +0.393 µm |
+| Clone minus teacher | −3.793 µm | −3.755 µm | +0.038 µm |
+
+All three successive changes fell within 2 µm. All four simulations met the 1 mm tracking and endpoint criteria without saturation or joint travel violations. The smallest torque margin was 7.269 N·m. At 384 Hz the two methods still differ by about 21 µm for the teacher and 19 µm for the clone. The midpoint result establishes consistency across these steps for one task and design. Generalization and hardware accuracy remain open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_midpoint` for the [paired trajectories and method comparison](embodiment-behavior-clone-midpoint-v1.json).

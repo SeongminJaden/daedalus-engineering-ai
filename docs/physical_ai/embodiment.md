@@ -3396,3 +3396,7 @@ The [first closed-loop comparison](pai-4-demonstrations.md#closed-loop-tracking-
 ### Numerical stability of policy comparisons
 
 The [192 and 384 Hz simulations](pai-4-demonstrations.md#endpoint-sensitivity-to-integration-step) reversed the order of endpoint errors. Keep the controller clock fixed and verify the signed difference with a higher-order integrator before interpreting a policy advantage.
+
+### Numerical control for design transfer
+
+[Explicit midpoint replay](pai-4-demonstrations.md#explicit-midpoint-replay) stabilized the paired difference on one reference arm. Repeat the same step comparison on the 20 mm shorter arm before attributing changes in endpoint error to forearm length.

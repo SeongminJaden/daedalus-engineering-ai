@@ -21,7 +21,16 @@ def reference(knots, tick):
     return dynamics.quintic(knots[seg],knots[seg+1],(tick-24*seg)/24,.5)
 
 
-def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM):
+def midpoint_step(arm, q, v, applied, dt):
+    a0 = forward_dynamics(arm, q, v, applied, 2700.)
+    v_mid = v + .5*dt*a0
+    a_mid = forward_dynamics(arm, q + .5*dt*v, v_mid, applied, 2700.)
+    return q + dt*v_mid, v + dt*a_mid
+
+
+def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM, integrator="semi_implicit_euler"):
+    if integrator not in ("semi_implicit_euler", "explicit_midpoint"):
+        raise ValueError("Unknown plant integrator")
     if substeps not in (1,2,4,8) or not math.isfinite(limit_nm) or limit_nm <= 0:
         raise ValueError("Invalid integration settings")
     dt = 1/(HZ*substeps)
@@ -46,9 +55,12 @@ def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM):
         clipped += int(np.any(request!=applied))
         peak=max(peak,float(np.max(abs(request))))
         for step in range(substeps):
-            acceleration = forward_dynamics(arm,q,v,applied,2700.)
-            v=v+acceleration*dt
-            q=q+v*dt
+            if integrator == "explicit_midpoint":
+                q,v = midpoint_step(arm,q,v,applied,dt)
+            else:
+                acceleration = forward_dynamics(arm,q,v,applied,2700.)
+                v=v+acceleration*dt
+                q=q+v*dt
             elapsed=(tick+(step+1)/substeps)/HZ
             if not np.isfinite(q).all() or not np.isfinite(v).all():
                 termination="nonfinite_state"

@@ -17256,3 +17256,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Plant refinement](pai-4-demonstrations.md#endpoint-sensitivity-to-integration-step) changed the paired endpoint difference by −3.263 µm and reversed its sign. Keep the ranking unresolved. Next compare a second-order explicit midpoint integrator at two bounded step sizes with the same 48 Hz held torques, initial conditions and 2 µm criterion. Preserve failures. One optional MuJoCo export regression was skipped in the local environment.
 
 [Diagonal entry](pai-2-compression.md#insertion-depth-at-diagonal-offsets) found 16 late contacts after a clear 0.9 mm descent. Next quantify the smallest lateral correction toward the translated bore centre that restores full passage, and check the result against the signed gap. Use the same 32 controls. All 17 WEB reports remain New without replies, changelog 2.0.16. No upload, spending or provisioning. WEB pricing and APP eligibility remain open.
+
+### Midpoint consistency and corrective motion — 2026-12-21 KST
+
+[Midpoint refinement](pai-4-demonstrations.md#explicit-midpoint-replay) met the 2 µm criterion on one pair. Next evaluate the matching 20 mm shorter forearm on this same task at 192 and 384 Hz with 48 Hz feedback. Compare design differences per policy and their interaction, retaining failed simulations and numerical disagreement.
+
+[Radial correction](pai-2-compression.md#radial-correction-for-full-passage) cleared all 16 synthetic blocks with 0.99 to 2.02 µm inward travel. Next test whether the corrections tolerate bounded lateral positioning error. Determine the largest error disk from the facets and verify a worst-direction witness with a triangle sweep. All 17 WEB reports remain New without replies, changelog 2.0.16. Await WEB pricing and APP eligibility. No upload, spending or provisioning.

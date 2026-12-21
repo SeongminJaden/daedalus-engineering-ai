@@ -1280,3 +1280,7 @@ The [development replay](embodiment-behavior-clone-feedback-v1.json) links one p
 ### Integration refinement
 
 The [refinement archive](embodiment-behavior-clone-refinement-v1.json) joins the original feedback pair by file digest and pair ID. Its 192 and 384 Hz runs share the 73 control timestamps. Retain the inconclusive comparison when exporting results. A null endpoint leaves the corresponding change unassessed.
+
+### Integration method
+
+The [midpoint records](embodiment-behavior-clone-midpoint-v1.json) retain the same task, design, policy and trajectory identifiers as the Euler refinement. Use integrator and plant rate as numerical conditions within the pair. Keep the Euler disagreement visible alongside the midpoint result.

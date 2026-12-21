@@ -11,7 +11,7 @@ SOURCE_SHA = "7206c174a6c0c906b992c9d8b925afe68518554415842174d9d3034f74ebac3c"
 TOL_UM = 2.
 
 
-def additional_runs(name):
+def additional_runs(name, integrator="semi_implicit_euler"):
     parent=fb.dynamics.load(SOURCE,SOURCE_SHA)
     if (parent["control_hz"],parent["kp_s2"],parent["kd_s"],parent["limit_nm"]) != (
             fb.HZ,fb.KP,fb.KD,fb.dynamics.LIMIT_NM):
@@ -24,7 +24,7 @@ def additional_runs(name):
             fb.bc._digest([pair["design_sha256"],pair["task_id"],name,knots])!=parent["results"][name]["trajectory_sha256"]):
         raise ValueError("Arm or trajectory changed")
     q=np.asarray([k["q_rad"] for k in knots])
-    return [fb.simulate(arm,q,parent["goal_base_m"],n) for n in (4,8)]
+    return [fb.simulate(arm,q,parent["goal_base_m"],n,integrator=integrator) for n in (4,8)]
 
 
 def compare(errors):

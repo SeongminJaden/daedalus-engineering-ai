@@ -199,3 +199,7 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 ### Insertion depth control
 
 [Diagonal insertion](pai-2-compression.md#insertion-depth-at-diagonal-offsets) shows that stopping at 0.9 mm conceals 16 later contacts in the synthetic sweep. Record first contact and full passage when reviewing a changed export. This control adds no WEB report.
+
+### Corrective motion control
+
+[Radial correction](pai-2-compression.md#radial-correction-for-full-passage) restored full passage in all 16 synthetic interference cases. Retain the preceding contact bracket as a witness when quantifying any future export error. This local control adds no service report.
