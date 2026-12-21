@@ -877,3 +877,5 @@ Freeze the selected sites before varying endpoint error. Use the [WEB transfer s
 Use the [source pin bounds](workcell-web-400-pin-resolution.json) as an offline fixture control. Record command pitch independently of mesh settings in any future APP comparison.
 
 For a future APP comparison, keep the jaw pitch at 5 µm and the pin pitch at 2.5 µm. The [offline full-layer control](workcell-web-400-coupled-pitch.json) passed all 900 pairs at these settings. Check pin feasibility separately before attributing failures to altered jaw surfaces.
+
+Keep the [14-site overlay](workcell-jaw-overlay-14-v1.glb) offline as a paired control. Its site selection comes from WEB 400. For any future APP export, score the unmodified export first and retain the fixed site list even when new locations fail.

@@ -17616,3 +17616,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Selected replay](pai-4-demonstrations.md#frozen-task-after-model-selection) passed both tasks in 7.625 and 7.271 s versus 4.333 s direct. Next compare against known-wall controllers following the same two-leg route to separate detour and calibration costs. Preserve hold and task failures.
 
 [Coupled pitch](pai-2-compression.md#coupled-command-pitch) isolated 14 WEB target sites at 5 µm jaw and 2.5 µm pin pitch. Next freeze a 14-site overlay and test on distinct fractional origins with unchanged error and travel limits. All 17 reports remain New without replies, release 2.0.16. WEB quote and APP eligibility and billing remain pending. No new job or cloud launch.
+
+### 2026-12-21 KST — Route costs and held-out origins
+
+[Matched controls](pai-4-demonstrations.md#separating-route-and-controller-costs) took 5.750 s on both stopped routes. Next test whether one bounded change to the integral gain qualifies both walls within the original 72 updates. Preserve torque, clearance, command residual and motion gates and any failures.
+
+[The 14-site overlay](pai-2-compression.md#held-out-command-origins) restored all 346 failures on 25 new phases. Next test independent pin and jaw origins using separable feasible sets and worst paired travel, retaining the frozen sites. All 17 reports remain New without replies on 2.0.16. WEB pricing and APP eligibility and billing remain unresolved. No service run or cloud launch.

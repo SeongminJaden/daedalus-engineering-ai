@@ -1422,3 +1422,5 @@ The [extended holds](embodiment-behavior-clone-integral-extension-v1.json) inher
 The [selected controller traces](embodiment-behavior-clone-selected-leg-v1.json) contain two synthetic continuations. Group each with its parent calibration trajectory when partitioning data.
 
 The [selected task archive](embodiment-behavior-clone-selected-task-v1.json) pairs task traces by plant and frozen reference. The two direct controls reuse earlier trajectories. Count each control once across comparisons.
+
+The [route comparison](embodiment-behavior-clone-route-cost-v1.json) adds one simulated 3 mm known-wall trajectory. The 2 mm stopped control and both direct and selected pairs retain their original lineage.

@@ -3534,3 +3534,5 @@ The [release-pose selector](pai-4-demonstrations.md#selecting-a-model-at-the-obs
 [Controller handoff](pai-4-demonstrations.md#switching-controllers-during-loaded-motion) preserved nonzero velocities and met both terminal gates after 41 hold updates per design.
 
 [Frozen task replay](pai-4-demonstrations.md#frozen-task-after-model-selection) met all waypoint limits after selection. The 2 mm design spent 17 more updates in calibration than the 3 mm design under the same controller.
+
+[Matched route controls](pai-4-demonstrations.md#separating-route-and-controller-costs) assign 68 additional updates to the stop on each arm. The common controller added another 90 updates on the 2 mm arm and 73 on the 3 mm arm.

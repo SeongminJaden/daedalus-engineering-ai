@@ -341,3 +341,5 @@ The [full orthogonal screen](pai-2-compression.md#orthogonal-closures-across-the
 Job 400 follow-up — [source pin resolution](pai-2-compression.md#source-pin-resolution) explains 567 coarse-grid failures on the original geometry. These carry no additional service defect count.
 
 Job 400 — [coupled pitch control](pai-2-compression.md#coupled-command-pitch) isolated 14 sites with residual jaw or travel failures after refining the pin grid. No additional service run.
+
+Job 400 — [held-out origins](pai-2-compression.md#held-out-command-origins) produced 554 of 900 feasible pairs with WEB targets and 900 with the frozen overlay. Only the command phases changed. This is an offline control.

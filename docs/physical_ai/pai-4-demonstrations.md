@@ -1017,3 +1017,16 @@ We replayed the same 72 updates from each simulated release, including residual 
 All four waypoints passed the 1 mm threshold on both routes for both designs. No torque command clipped. The two selected runs maintained at least 18.09 mm sampled clearance during the task. The extra 158 and 141 control intervals include the change of approach path. These differences cannot isolate sensing cost. Acquisition and switching took zero modeled time, and 48 Hz clearance samples leave gaps between observations.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_selected_task` for the [paired traces and timing breakdown](embodiment-behavior-clone-selected-task-v1.json).
+
+### Separating route and controller costs
+
+We compared three simulated routes for each arm with a 250 g payload and the same frozen task. The known-wall controller followed either a direct approach or the same 82 and 51 update segments used during model selection. We reused the archived 2 mm stopped trajectory and simulated the 3 mm control through both holds.
+
+| Wall | Direct, known | Stopped, known | Stopped, selected | Stop overhead | Additional controller and hold time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 4.333 s | 5.750 s | 7.625 s | 1.417 s | 1.875 s |
+| 3 mm | 4.333 s | 5.750 s | 7.271 s | 1.417 s | 1.521 s |
+
+The known-wall stop added 68 control intervals on each arm. The common controller required 90 and 73 additional intervals respectively. Both exceeded the original 72-update intermediate hold budget before the extension. All completed routes passed the four waypoint checks. The timing difference includes settling under different feedback laws. Sensor acquisition, identification compute and switching latency remain unmeasured.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_route_cost` for the [paired comparisons and 3 mm control trace](embodiment-behavior-clone-route-cost-v1.json).

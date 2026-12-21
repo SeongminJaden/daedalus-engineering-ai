@@ -15078,3 +15078,17 @@ With independent 14 µm endpoint errors we varied jaw and pin resolution separat
 Refining only the pin grid recovered every full-layer failure. Refining both grids left 158 failures outside the seven replacements, including 142 travel violations and 16 cases without a jaw command. Both fine-pin configurations failed at the same 14 uncorrected sites with WEB targets. These are candidate locations for a new overlay. The counts describe a static offline search.
 
 Run `python -m scripts.workcell_coupled_pitch` for the [failure sets by grid and site](workcell-web-400-coupled-pitch.json).
+
+### Held-out command origins
+
+We froze the 14 sites that failed with the original WEB jaw targets at 5 µm jaw pitch and 2.5 µm pin pitch. We then shifted each of the 25 shared XZ origins by 0.25 µm on both axes. The resulting phases were disjoint from the selection set for each grid. The scene, source bores, 14 µm endpoint errors and 80 µm travel limit stayed fixed.
+
+| Jaw targets | Feasible site and origin pairs | Additional GLB bytes |
+| --- | ---: | ---: |
+| WEB export | 554 / 900 | 0 |
+| Frozen 14-site overlay | 900 / 900 | 57,940 |
+| Full source layer | 900 / 900 | 60,796 |
+
+All 346 failures occurred at the 14 selected sites. The largest required shift after correction was 76.541 µm at bushing-3-4, including endpoint errors. The [overlay](workcell-jaw-overlay-14-v1.glb) saved only 2,856 bytes because the full layer already shares a single mesh across instances. This experiment tests new grid phases on one fixture. Transfer to other fixtures remains open.
+
+Run `python -m scripts.workcell_overlay_holdout` for the [site selection, failures and largest shift](workcell-web-400-overlay-holdout.json).
