@@ -575,3 +575,16 @@ Both 192 and 384 Hz plant simulations first met the limits at tick 28 and releas
 Settling brought all four poses within tolerance. The final error increased by 0.003 mm. The settled task retained 7.565 N·m of torque headroom with zero clipping and passed sampled clearance checks. The time penalty warrants a comparison with a slower approach of equal total duration.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_access_settling` to reproduce the [hold traces and paired task results](embodiment-behavior-clone-access-settling-v1.json).
+
+### Equal time before task entry
+
+Does slowing the approach recover the benefit of settling? We held the time budget at 136 controller ticks (2.833 s) and used the same initial joint angles, zero initial velocity and frozen policy. One controller followed a single quintic for all 136 ticks. The other moved for 96 ticks and met the settling criterion after another 40. Each simulation carried position and velocity into the same 72-tick unloaded task.
+
+| Schedule at 384 Hz | Entry speed (mm/s) | Four pose errors (mm) | Task RMS (mm) | Cycle torque headroom (N·m) |
+| --- | ---: | --- | ---: | ---: |
+| 136 moving | 3.582 | 1.035, 0.147, 0.114, 0.126 | 0.342 | 6.977 |
+| 96 moving + 40 holding | 0.323 | 0.073, 0.105, 0.126, 0.128 | 0.143 | 6.764 |
+
+The long approach missed the first target by 1.034 mm at 192 Hz and 1.035 mm at 384 Hz. Both exceed the 1 mm limit despite passing the aggregate tracking and endpoint checks. The longer move improved torque headroom and minimum sampled ground clearance (18.610 versus 18.088 mm). Neither schedule clipped torque. The two schedules differ in both motion duration and time at rest. This comparison cannot isolate the effect of feedback from the effect of a fixed pause.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_access_matched` for the [paired states, checks and cycle margins](embodiment-behavior-clone-access-matched-v1.json).

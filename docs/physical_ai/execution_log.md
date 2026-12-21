@@ -17424,3 +17424,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Settling](pai-4-demonstrations.md#settling-before-the-first-task-pose) cost 40 controller ticks at both plant rates and brought all four poses within 1 mm at 384 Hz. Next compare a direct approach extended by the same 40 ticks. Preserve the initial state and compare entry speed, knot errors, tracking RMS, clearance and torque margins.
 
 [Tray transfer](pai-2-compression.md#does-a-tighter-threshold-transfer-between-trays) retained three simulated contacts at 2048 px on archived Job 400. Investigate tray 3 rejection using individual bore offsets and a calibration control with known source placement. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Equal approach time and spatial calibration
+
+[Equal-time access](pai-4-demonstrations.md#equal-time-before-task-entry) exposed a 1.035 mm first pose error after the 136-tick move at 384 Hz. Next evaluate an intermediate 116-tick move and 20-tick fixed pause. Check all poses, entry speed and dwell eligibility separately and compare whole-cycle torque and clearance at fixed elapsed time.
+
+[Spatial calibration](pai-2-compression.md#calibration-across-bore-locations) rejected every valid edge probe on trays 1 and 3 after correction. Next score the accepted raw edge slips on native triangles and identify whether the additional slip phases lead to contact across trays. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

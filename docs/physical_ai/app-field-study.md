@@ -813,3 +813,5 @@ Retain individual source instances for near-contact checks. The [native triangle
 When comparing registration methods, retain [diameter limits](pai-2-compression.md#pin-diameter-limits-on-the-native-tray) for all phases and report the accepted subset separately. A single limiting phase cannot establish a tolerance for the entire trajectory.
 
 Keep the original 10 µm threshold as a reference for future exports. Report any alternative selected using earlier incidents separately from independent validation. The [tray comparison](pai-2-compression.md#does-a-tighter-threshold-transfer-between-trays) shows how the failure can remain unseen during selection.
+
+For a future desktop export, record nominal bore centres before fitting. Reserve the four edge midpoints of each 3 × 3 tray for independent probes. Keep both raw and corrected decisions and score collisions separately. The [offline WEB control](pai-2-compression.md#calibration-across-bore-locations) quantifies the optimism of testing on the calibration sites themselves.

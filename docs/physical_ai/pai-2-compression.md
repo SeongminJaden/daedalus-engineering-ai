@@ -14604,3 +14604,20 @@ We varied the allowed distance between the marker estimate and the median of nin
 At 2048 px the only accepted contact case occurred on tray 2. With that tray excluded from selection, the other three trays supported 10 µm. The resulting rule retained the failure on tray 2 and rejected seven additional valid motions elsewhere. The fixed 9 µm comparison uses prior knowledge of the incident. It cannot establish transfer to a new export. Tray 3 rejected every genuine motion at both resolutions.
 
 Run `python -m scripts.workcell_tray_threshold` for the [selection grid and individual tray results](workcell-tray-threshold-400.json).
+
+### Calibration across bore locations
+
+Tray 3 had eight negative X offsets among nine fitted bore centres. Its coordinate median was (−21.68, 3.13) µm relative to the original box centres. Even the closest rigid-motion observation missed that reference by 17.86 µm at 2048 px and 19.99 µm at 4096 px. Neither resolution could meet the 10 µm agreement limit.
+
+We subtracted the median at a known nominal placement before replaying synthetic 20 µm translations. Using the same sites twice cancels a fixed bias by construction. To test spatial transfer, we estimated translation on the four corners and centre, then applied it to the median of the four edge midpoints. Each column counts accepted tray phases out of 1024 on the same Job 400 export.
+
+| Reference | Rigid 2048 px | Slip 2048 px | Rigid 4096 px | Slip 4096 px |
+| --- | ---: | ---: | ---: | ---: |
+| All nine, raw | 713 | 1 | 768 | 0 |
+| All nine, same sites calibrated | 1024 | 0 | 1024 | 0 |
+| Edge midpoints, raw | 504 | 58 | 517 | 2 |
+| Edge midpoints, calibrated | 512 | 0 | 512 | 0 |
+
+The calibrated edge test accepted every rigid phase on trays 0 and 2 and none on trays 1 and 3. A single translation therefore failed to recover agreement across the fixture. These counts describe marker decisions only. Each accepted slip requires a separate collision calculation.
+
+Run `python -m scripts.workcell_tray_calibration` for [offsets and decisions by tray](workcell-tray-calibration-400.json).
