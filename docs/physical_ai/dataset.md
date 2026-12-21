@@ -1496,3 +1496,5 @@ The [return traces](embodiment-behavior-clone-detour-return-v1.json) inherit the
 The [destination records](embodiment-behavior-clone-detour-destination-v1.json) separate time to release from time to timeout. The 3 mm continuation inherits the first hold failure and adds a destination timeout.
 
 The [extended destination trial](embodiment-behavior-clone-detour-destination-extension-v1.json) completes the 3 mm trajectory with six extra commands. Keep both original deadline failures when scoring the paired design task.
+
+The [detour beam record](embodiment-behavior-clone-detour-structure-v1.json) links each simulated trajectory to its pose sequence hash and individual peak witnesses. Keep gravitational deformation separate from the rigid-body tracking error and preserve both extended deadlines.

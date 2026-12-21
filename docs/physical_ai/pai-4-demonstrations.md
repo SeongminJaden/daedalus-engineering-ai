@@ -1513,3 +1513,16 @@ The 3 mm simulation continued with the saved integral and dwell history. The fir
 The 0.750 s difference came entirely from settling in this paired simulation. Both legs used the same fixed reference duration. The comparison covers one trajectory and a 250 g point load. It does not establish a general advantage for a thinner wall.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_destination_extension` for the [continuation archive](embodiment-behavior-clone-detour-destination-extension-v1.json).
+
+### Forearm response over the completed detour
+
+We evaluated each distinct control instant in the completed simulated detours as a stationary configuration. The 48 Hz traces include both endpoint poses and count each stage boundary once. Gravity acts on the forearm, distal links and a 250 g point load at the tool center. The uniform cantilever model combines axial and biaxial bending stress at the root and propagates end displacement and rotation to the tool.
+
+| Wall | Forearm mass | Elapsed time | Poses | Peak root normal stress | Peak end deflection | Peak tool displacement |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 182.23 g | 3.4375 s | 166 | 0.1910 MPa | 0.637 µm | 2.538 µm |
+| 3 mm | 268.64 g | 4.1875 s | 202 | 0.1376 MPa | 0.453 µm | 1.797 µm |
+
+The thinner forearm saved 86.40 g and settled 0.75 s sooner in this simulation. Its peak modeled tool displacement increased by 0.741 µm. Stress and tool displacement peaked at different ticks on each path. The 3 mm path required both deadline extensions. The beam evaluation excludes inertia, torsion, joint compliance and peaks between samples. It supplies no material allowable or hardware safety verdict.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_structure` for [peak configurations and trace hashes](embodiment-behavior-clone-detour-structure-v1.json).

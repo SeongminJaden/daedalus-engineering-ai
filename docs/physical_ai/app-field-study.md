@@ -951,3 +951,5 @@ The intact quintic control at 2 mm/s has only [4.965 µm of modeled WEB clearanc
 For a future eligible APP comparison, keep the full scene and [isolated cable](pai-2-compression.md#isolated-cable-under-finite-lift) in one coordinate frame. The WEB results show that isolated clearance does not establish full-scene clearance.
 
 For a future shared-scene APP export, preserve the placement-to-mesh mapping and compare [node and mesh label controls](pai-2-compression.md#instance-labels-on-repeated-geometry) before using first-hit IDs as targets. Current results are synthetic.
+
+For a future APP export, compare node and mesh assignments at the [400 and 401 pixel boundary](pai-2-compression.md#placement-recovery-with-overhead-coordinates). Verify first-hit ownership before applying the synthetic localization bound.

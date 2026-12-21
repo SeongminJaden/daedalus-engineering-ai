@@ -15606,3 +15606,19 @@ The earlier binding audit checked whether placements shared geometry as intended
 The decoder receives only an ID, with equal probability for each authored patch center. It can select one site per ID or minimize squared position error by predicting the mean XZ location of each group. Those are separate objectives. Pixel coordinates, depth or temporal tracking can supply additional information. The ambiguity arises from discarding placement identity in the synthetic consumer. Neither scene was submitted in this experiment.
 
 Run `python -m scripts.workcell_instance_labels` for the [ambiguous groups and target errors](workcell-instance-labels-v1.json).
+
+### Placement recovery with overhead coordinates
+
+For the same 120 authored sites, we supplied an XZ position to a nearest-site decoder. We compared unrestricted search with search restricted to placements sharing the observed mesh key. The orthographic view spans 1,280 mm horizontally with square pixels. Each axis allows 1 mm patch offset, half a pixel of rounding and two pixels of localization error.
+
+| Image width | Per-axis error bound | Coordinates only | Coordinates and mesh key |
+| --- | ---: | ---: | ---: |
+| 320 px | 11 mm | 104/120 | 112/120 |
+| 400 px | 9 mm | 104/120 | 112/120 |
+| 480 px | 7.67 mm | 104/120 | 120/120 |
+| 640 px | 6 mm | 112/120 | 120/120 |
+| 960 px | 4.33 mm | 120/120 | 120/120 |
+
+Counts measure guaranteed unique assignments. For displacement d to a competing site, the nearest decision boundary lies at a per-axis box radius of ‖d‖₂² / (2‖d‖₁). Ties remain uncertified. The limiting radius grows from 4.5 to 9 mm with a correct mesh key. Solving 1 + 3200 / width strictly below those radii gives minimum integer widths of 915 and 401 pixels respectively. These are coordinate error bounds conditional on visibility, correct calibration and the specified label. They do not measure detection rates or account for sampling different objects in the same pixel.
+
+Run `python -m scripts.workcell_instance_localization` for the [site-level results](workcell-instance-localization-v1.json).

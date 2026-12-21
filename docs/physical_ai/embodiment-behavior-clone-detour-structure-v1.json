@@ -1,0 +1,227 @@
+{
+  "cases": {
+    "2mm": {
+      "elapsed_detour_s": 3.4375,
+      "forearm_mass_kg": 0.18223421538461557,
+      "original_hold_timeouts": 0,
+      "peak_witnesses": {
+        "forearm_tip_deflection_m": {
+          "elapsed_tick": 0,
+          "forearm_tip_deflection_m": 6.372660607156664e-07,
+          "joint_headroom_nm": 6.47883482727655,
+          "limiting_joint": "j2_shoulder",
+          "payload_kg": 0.25,
+          "peak_root_normal_stress_pa": 190711.24933565588,
+          "pose_sha256": "0ab4b75a462a9b2c7f64f5aeaae10758f5d80ad6b6100105f50679b2b07b2eb0",
+          "root_corner_stress_range_pa": [
+            -190711.24933565588,
+            166494.31633640348
+          ],
+          "signed_holding_nm": [
+            -0.0,
+            3.5211651727234496,
+            1.6680188327178571,
+            -0.0010632648240757876,
+            0.4980796982236715,
+            2.1297717364698883e-18
+          ],
+          "stage": "outbound",
+          "stage_tick": 0,
+          "tcp_displacement_norm_m": 2.537925671543298e-06,
+          "tcp_displacement_world_m": [
+            1.548962169750645e-06,
+            -2.0060516860986866e-06,
+            1.3243694220455016e-07
+          ],
+          "wrench_check_error_nm": 2.1033522146218786e-17
+        },
+        "peak_root_normal_stress_pa": {
+          "elapsed_tick": 86,
+          "forearm_tip_deflection_m": 6.369792856698675e-07,
+          "joint_headroom_nm": 6.478810895166382,
+          "limiting_joint": "j2_shoulder",
+          "payload_kg": 0.25,
+          "peak_root_normal_stress_pa": 190997.7298250829,
+          "pose_sha256": "3b200c5cc11a9511c285900341d3c3394afb64f7df2d7ce62880ef5788540e19",
+          "root_corner_stress_range_pa": [
+            -190997.7298250829,
+            166765.52421923933
+          ],
+          "signed_holding_nm": [
+            -0.0,
+            3.521189104833618,
+            1.6672390955233927,
+            0.004202690674155269,
+            0.49706657434212875,
+            2.6589211810784663e-18
+          ],
+          "stage": "inbound",
+          "stage_tick": 1,
+          "tcp_displacement_norm_m": 2.5367435822938668e-06,
+          "tcp_displacement_world_m": [
+            1.5504992192383327e-06,
+            -2.0042923955521097e-06,
+            1.1761023162304429e-07
+          ],
+          "wrench_check_error_nm": 2.220446049250313e-16
+        },
+        "tcp_displacement_norm_m": {
+          "elapsed_tick": 0,
+          "forearm_tip_deflection_m": 6.372660607156664e-07,
+          "joint_headroom_nm": 6.47883482727655,
+          "limiting_joint": "j2_shoulder",
+          "payload_kg": 0.25,
+          "peak_root_normal_stress_pa": 190711.24933565588,
+          "pose_sha256": "0ab4b75a462a9b2c7f64f5aeaae10758f5d80ad6b6100105f50679b2b07b2eb0",
+          "root_corner_stress_range_pa": [
+            -190711.24933565588,
+            166494.31633640348
+          ],
+          "signed_holding_nm": [
+            -0.0,
+            3.5211651727234496,
+            1.6680188327178571,
+            -0.0010632648240757876,
+            0.4980796982236715,
+            2.1297717364698883e-18
+          ],
+          "stage": "outbound",
+          "stage_tick": 0,
+          "tcp_displacement_norm_m": 2.537925671543298e-06,
+          "tcp_displacement_world_m": [
+            1.548962169750645e-06,
+            -2.0060516860986866e-06,
+            1.3243694220455016e-07
+          ],
+          "wrench_check_error_nm": 2.1033522146218786e-17
+        }
+      },
+      "plant_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "pose_sequence_sha256": "e8fd1636112745a3262ca7548bb422227a6bd2631ebc5e6c4a8f22d5d3965e29",
+      "samples": 166
+    },
+    "3mm": {
+      "elapsed_detour_s": 4.1875,
+      "forearm_mass_kg": 0.26863836923076934,
+      "original_hold_timeouts": 2,
+      "peak_witnesses": {
+        "forearm_tip_deflection_m": {
+          "elapsed_tick": 131,
+          "forearm_tip_deflection_m": 4.5268863281587e-07,
+          "joint_headroom_nm": 6.291646310963754,
+          "limiting_joint": "j2_shoulder",
+          "payload_kg": 0.25,
+          "peak_root_normal_stress_pa": 137288.3153819996,
+          "pose_sha256": "ccb01375d6712bbd876c71688d09b590209128905b43e9c9bce40aab8c9e0f57",
+          "root_corner_stress_range_pa": [
+            -137288.3153819996,
+            119202.29360887989
+          ],
+          "signed_holding_nm": [
+            -0.0,
+            3.708353689036246,
+            1.7133685395815386,
+            -0.0012433724861036564,
+            0.4978566089285869,
+            -2.6556276915695722e-18
+          ],
+          "stage": "destination",
+          "stage_tick": 8,
+          "tcp_displacement_norm_m": 1.7970894601182085e-06,
+          "tcp_displacement_world_m": [
+            1.0974085337123185e-06,
+            -1.4198494903694403e-06,
+            9.618972138941695e-08
+          ],
+          "wrench_check_error_nm": 2.220446049250313e-16
+        },
+        "peak_root_normal_stress_pa": {
+          "elapsed_tick": 66,
+          "forearm_tip_deflection_m": 4.525417609858647e-07,
+          "joint_headroom_nm": 6.292367089835132,
+          "limiting_joint": "j2_shoulder",
+          "payload_kg": 0.25,
+          "peak_root_normal_stress_pa": 137565.04623232994,
+          "pose_sha256": "f60188886e23258ffd4b878394334b91225908ffe0a9e220d3d70e0c2ba36415",
+          "root_corner_stress_range_pa": [
+            -137565.04623232994,
+            119471.8606336797
+          ],
+          "signed_holding_nm": [
+            -0.0,
+            3.707632910164868,
+            1.7127945924780619,
+            0.0051268818016977635,
+            0.4964312169722642,
+            -5.0499741503437495e-18
+          ],
+          "stage": "first_hold",
+          "stage_tick": 41,
+          "tcp_displacement_norm_m": 1.796463611007131e-06,
+          "tcp_displacement_world_m": [
+            1.0989345297640618e-06,
+            -1.4189089810878741e-06,
+            7.950917150362224e-08
+          ],
+          "wrench_check_error_nm": 2.220446049250313e-16
+        },
+        "tcp_displacement_norm_m": {
+          "elapsed_tick": 132,
+          "forearm_tip_deflection_m": 4.526886295954184e-07,
+          "joint_headroom_nm": 6.291643252542443,
+          "limiting_joint": "j2_shoulder",
+          "payload_kg": 0.25,
+          "peak_root_normal_stress_pa": 137292.71779560053,
+          "pose_sha256": "384af66bb2d82b36c326463c88d02225d9ca4b74864f75f6a731a7783d5061a2",
+          "root_corner_stress_range_pa": [
+            -137292.71779560053,
+            119206.84806962246
+          ],
+          "signed_holding_nm": [
+            -0.0,
+            3.7083567474575574,
+            1.7133705118051745,
+            -0.001296654947386993,
+            0.49784359882488616,
+            -3.727100538822305e-18
+          ],
+          "stage": "destination",
+          "stage_tick": 9,
+          "tcp_displacement_norm_m": 1.797089748532026e-06,
+          "tcp_displacement_world_m": [
+            1.0974030871802043e-06,
+            -1.4198439693968723e-06,
+            9.633862721458719e-08
+          ],
+          "wrench_check_error_nm": 8.881784197001252e-16
+        }
+      },
+      "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "pose_sequence_sha256": "452c41619f59815db0873741f1239394e77f1136126a495ff81351428e42dcd3",
+      "samples": 202
+    }
+  },
+  "content_sha256": "4dc69dc224f57ff867d287ad85d60da015ba93e5d27f3738fec545e930146a50",
+  "gravity_world_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "payload_com_tool_m": [
+    0,
+    0,
+    0
+  ],
+  "payload_kg": 0.25,
+  "sample_hz": 48,
+  "schema": "daedalus.bc_detour_structure.v1",
+  "scope": "Each achieved control-tick configuration is evaluated as stationary. Gravity loads include the uniform forearm, distal links and TCP point mass. The clamped uniform tube model combines axial and biaxial bending stress and propagates elastic end displacement and slope to the tool. No acceleration loads, torsion, joint compliance, material allowable or intersample peak bound.",
+  "source_sha256": {
+    "destination": "e762a8c85d747bf388cf51a2f62f4cf5edfdfa29256c6297fb41f5bc09c66c74",
+    "destination_extension": "844075cf1d851d486b63e2b6251b39106f2a5b2015a2bbaaab1cc10eec43e512",
+    "first_extension": "c8a55a82bdc5ac883a7375bbde6ed47837cd7a65524b2333dd174aa13d857f89",
+    "first_hold": "947c5816717b1d861cc1b9bba2c249bafb5f91e7a23c91508582c4dfeb27dfa0",
+    "inbound": "acfd80b4c3e8d38b326f5665694275c6afa10fabde90d58f094e9c193a0dd61d",
+    "outbound": "90e18da0800c82c589a0a123c7a04f82f6c3b434f95375b52c1ac9f0f06bea11"
+  }
+}

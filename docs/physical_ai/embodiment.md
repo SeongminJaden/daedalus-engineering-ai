@@ -3608,3 +3608,5 @@ The [simulated return](pai-4-demonstrations.md#return-from-the-wrist-detour) fin
 Including both holds, the [simulated detour](pai-4-demonstrations.md#destination-dwell-and-detour-duration) took 3.4375 s on the 2 mm arm. The 3 mm arm had yet to qualify after 4.0625 s under the extended first hold.
 
 The [complete detour](pai-4-demonstrations.md#time-to-complete-the-observation-detour) required 36 more settling commands on the 3 mm arm than on the 2 mm arm. The two motion durations were fixed by protocol.
+
+The [matched forearm comparison](pai-4-demonstrations.md#forearm-response-over-the-completed-detour) pairs simulated elapsed time with a static gravity calculation on 368 poses. The lighter design finished earlier but had greater peak elastic displacement.

@@ -17838,3 +17838,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Destination continuation](pai-4-demonstrations.md#time-to-complete-the-observation-detour) released the 3 mm arm at 78 commands. Total time was 4.1875 s versus 3.4375 s with the 2 mm wall. Both original 3 mm deadline failures remain. Next pair timing with modeled forearm stress and deflection over the achieved detour poses using the existing beam model and matched payload. Separate static screening from dynamic estimates.
 
 [Instance labels](pai-2-compression.md#instance-labels-on-repeated-geometry) collapsed 120 sites to six mesh keys in a synthetic consumer. Next quantify how much image localization restores placement identity using the shared scene and bounded overhead pixel errors. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Detour beam response and placement recovery
+
+[Static screening](pai-4-demonstrations.md#forearm-response-over-the-completed-detour) gives peak tool displacements of 2.538 and 1.797 µm on the 2 and 3 mm designs. Next apply the signed gravity displacement at each hold pose to the original TCP targets and check whether any qualifying motion windows change. Preserve the rigid trajectories and report any speed approximation separately.
+
+[Placement recovery](pai-2-compression.md#placement-recovery-with-overhead-coordinates) requires at least 401 px with correct mesh keys or 915 px without them under the specified error model. Next test pixel-center first hits near the 401 px boundary over multiple subpixel alignments. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
