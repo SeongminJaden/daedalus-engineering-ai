@@ -14251,3 +14251,13 @@ We retained the 1 µm lateral error disk and the known inward direction at each 
 Grouping added 0.29 µm of total commanded travel relative to per-placement correction. A single magnitude added another 56.16 µm. The sums weight each synthetic placement once. The remaining slack is a numerical property of the mesh and is too small to infer manufacturing reliability. All three rules assume exact knowledge of correction direction.
 
 Run `python -m scripts.workcell_shared_command` for [commands and triangle-sweep witnesses](workcell-shared-command-v1.json).
+
+### Discrete corrections for the archived visual axes
+
+We replayed the 36 visual-axis offsets from [job 400](workcell-bore-contacts-v1.json) against the registered collision layer. For each site, an inward correction follows the exact direction to the bore centre and stops at or before it. The lower endpoint is the first 0.01 µm step that retains strict clearance for a 19.96 mm pin with a 1 µm lateral error disk. The upper endpoint is the last step before crossing the centre.
+
+The largest lower endpoint was 343.73 µm. The smallest upper endpoint was 19.89 µm. A single magnitude therefore cannot serve all sites. Selecting the smallest remaining upper endpoint and removing the intervals it covers gave **11 magnitudes**. The 11 intervals that generated those selections are disjoint, so every solution needs at least 11.
+
+For every assigned magnitude, the limiting-direction triangle sweep cleared the bore. Moving one step below each site's individual lower endpoint produced contact. The sum of assigned travel was 4,234.20 µm versus 3,838.37 µm for individual minima. The selection minimizes the number of magnitudes. Total travel remains a separate objective.
+
+Run `python -m scripts.workcell_command_intervals` for the [intervals and witnesses](workcell-command-intervals-400.json). This offline calculation assumes known directions and rigid geometry. It measures neither robot repeatability nor a new service outcome.

@@ -205,3 +205,20 @@ We translated the four waypoints by (−25, −20, −20) mm to start at (450, 1
 All four translated runs passed without clipping. Minimum requested torque margin was 7.547 N·m. Doubling the plant rate from 192 to 384 Hz changed each translated endpoint error by less than 0.5 µm. The difference between the two translation effects was 1.909 µm at 384 Hz, below the 2 µm study tolerance. The larger absolute errors at the second origin support repeating the length comparison there before making a design recommendation.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_origin` for the [paired origin records](embodiment-behavior-clone-origin-v1.json).
+
+### Forearm length at two origins
+
+We repeated the 20 mm shortening intervention at the translated origin with the frozen checkpoint, 48 Hz feedback and the same two plant rates. The table reports final Cartesian distance to the goal at 384 Hz. Negative changes indicate lower error on the shorter arm.
+
+| Origin | Reference signal | Original arm (µm) | Short arm (µm) | Change (µm) |
+| --- | --- | ---: | ---: | ---: |
+| Initial | Teacher | 139.048 | 125.010 | −14.038 |
+| Initial | Clone | 135.293 | 121.368 | −13.925 |
+| Translated | Teacher | 156.741 | 142.507 | −14.234 |
+| Translated | Clone | 154.896 | 141.486 | −13.410 |
+
+The four new runs met the travel, torque, tracking and endpoint criteria. The smallest requested torque margin was 7.560 N·m. The shortening effect differed between policies by 0.112 µm at the initial origin and 0.824 µm at the translated origin. Their difference changed by less than 0.001 µm under refinement from 192 to 384 Hz. Both interactions fall below the study’s 2 µm tolerance.
+
+Shortening reduced simulated error in all four comparisons. The experiment covers two translations of one motion family with an ideal rigid plant. It leaves load-dependent deformation, workspace loss and transfer to independent task families open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_origin_short` to reproduce the [matched comparison](embodiment-behavior-clone-origin-short-v1.json).

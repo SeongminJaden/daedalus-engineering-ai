@@ -211,3 +211,7 @@ The [1 µm error disk](pai-2-compression.md#lateral-positioning-error-after-corr
 ### Shared correction magnitudes
 
 The [local grouped-command comparison](pai-2-compression.md#shared-radial-commands-under-positioning-error) retains 32 placement-specific directions. Recheck those directions before transferring any radial command to an export. No new service observation follows from this control.
+
+### Job 400 correction intervals
+
+The [archived visual axes](pai-2-compression.md#discrete-corrections-for-the-archived-visual-axes) require at least 11 inward magnitudes for 36 sites under the specified positioning disk and no-centre-crossing constraint. This is a local consequence of existing observations. No additional incident was submitted.

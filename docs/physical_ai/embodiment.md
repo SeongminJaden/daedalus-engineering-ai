@@ -3408,3 +3408,7 @@ The [first matched length comparison](pai-4-demonstrations.md#forearm-length-and
 ### Sensitivity to the task origin
 
 [Translating the sweep](pai-4-demonstrations.md#translating-the-development-sweep) increased the reference arm’s final error by 17.7 µm for the teacher and 19.6 µm for the clone at 384 Hz. Both changes exceed the approximately 14 µm benefit observed for shortening at the first origin. Compare lengths within each origin.
+
+### Repeated length intervention
+
+Across [two development origins](pai-4-demonstrations.md#forearm-length-at-two-origins), shortening reduced endpoint error by 13.410 to 14.234 µm for both references. The observed effect is common to the two policies within the numerical tolerance. Check bending and deflection against these changes before drawing a design conclusion.

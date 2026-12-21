@@ -1292,3 +1292,7 @@ The [short-arm replay](embodiment-behavior-clone-short-v1.json) links the refere
 ### Translation of the development sweep
 
 The [second-origin archive](embodiment-behavior-clone-origin-v1.json) links the reference arm at two base-frame starts by task family and checkpoint. All four Cartesian waypoints shift by (−25, −20, −20) mm. Keep the task IDs distinct and the relative motion fixed. Both are development instances from one family.
+
+### Two-origin contrasts
+
+The [completed development comparison](embodiment-behavior-clone-origin-short-v1.json) links the original length comparison and translated reference-arm archive by digest. Its 384 Hz summary covers two origins, two designs and two policy references. Keep the paired differences grouped by task family. The 192 Hz records provide numerical checks on the same trajectories.

@@ -747,3 +747,7 @@ For a matched export, retain the [nominal and corrected commands](workcell-posit
 ### Fixed correction magnitudes
 
 The [four grouped magnitudes](workcell-shared-command-v1.json) define an offline reference for replay. Use the same physical units, pin size, shift groups and error disk when comparing eligible exports. The archive contains no APP measurements.
+
+### Future comparison of correction intervals
+
+For a future APP export, measure its own visual-axis offsets against the registered collision layer. Preserve the no-centre-crossing constraint and report disjoint witness intervals alongside command count. The [11-magnitude result](workcell-command-intervals-400.json) uses archived WEB axes only.
