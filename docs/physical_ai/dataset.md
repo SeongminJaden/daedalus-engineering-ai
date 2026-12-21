@@ -1428,3 +1428,5 @@ The [route comparison](embodiment-behavior-clone-route-cost-v1.json) adds one si
 Keep both [higher-gain timeouts](embodiment-behavior-clone-integral-gain-v1.json) paired with their baseline arrival states. Downstream task scores are missing because the calibration gate never opened.
 
 The [single-reading archive](embodiment-behavior-clone-single-reading-v1.json) reuses the initial measurement from each paired trajectory. Its eight synthetic perturbations and abstention controls add no independent hardware samples.
+
+The [initial dispatch records](embodiment-behavior-clone-start-dispatch-v1.json) reference existing direct trajectories. Count the eight perturbation decisions separately from rollout totals and leave abstention cycle times missing.

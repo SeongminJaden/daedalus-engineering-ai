@@ -347,3 +347,5 @@ Job 400 — [held-out origins](pai-2-compression.md#held-out-command-origins) pr
 Job 400 — [independent grid origins](pai-2-compression.md#independent-jaw-and-pin-origins) left 2.088 µm travel margin in the tightest corrected pair. This offline comparison uses the frozen 14-site correction.
 
 Job 400 — [continuous origin coverage](pai-2-compression.md#continuous-command-origins) bounded static travel by 79.933 µm with the frozen overlay and source bores. The proof uses 54 phase squares across 36 sites.
+
+Jobs 400, 617 and 619 — [sampled contact duration](pai-2-compression.md#cable-contact-duration-and-sampling-phase) changes the fraction of phases producing five consecutive hits. This offline analysis reuses the existing cable report.

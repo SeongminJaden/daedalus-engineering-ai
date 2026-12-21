@@ -15115,3 +15115,20 @@ For each jaw phase square we fixed an integer lattice index and translated its c
 A single square covered each of 35 sites. Bushing-3-4 required 19 squares in this construction. All 54 squares together gave a maximum travel bound of 79.933 µm against 80 µm. This conservative upper bound exceeds the sampled maximum of 77.912 µm. The calculation uses floating-point geometry, a fixed overlay and source bores. It does not cover part deformation or motion between commands.
 
 Run `python -m scripts.workcell_phase_cover` for the [phase squares and command bounds](workcell-web-400-phase-cover.json).
+
+### Cable contact duration and sampling phase
+
+We applied an illustrative five-consecutive-sample label to archived cable 2 sweeps at 250 mm/s. For one closed contact interval of duration D and an ideal clock of frequency f, the fraction of uniformly distributed start phases giving five hits is Df − 4 clipped to [0, 1]. Continuous intersection remains a separate flag.
+
+| Geometry at −100 µm | Contact duration | Phases with five hits at 50 Hz |
+| --- | ---: | ---: |
+| Source | 111.461 ms | 100% |
+| Mixed Render 400 | 127.940 ms | 100% |
+| Isolated Simulation 617 | 83.936 ms | 19.68% |
+| Isolated Render 619 | 84.458 ms | 22.29% |
+
+At 60 Hz every −100 µm control produced at least five hits and every +100 µm control produced fewer. The mixed scene still intersected the probe for 63.608 ms at +100 µm. At 100 Hz this shorter interval also passed the five-hit rule. Holding the sample count fixed changes the duration represented by the label.
+
+The period must exceed one quarter of the longest +100 µm interval and stay at or below one fifth of the shortest −100 µm interval to separate these recorded heights for every phase. The resulting limits are approximately 15.902 and 16.787 ms. This retrospective comparison assumes no jitter or contact response and provides no collision clearance guarantee.
+
+Run `python -m scripts.workcell_cable_dwell` for the [phase fractions and contact flags](workcell-web-cable-dwell.json).

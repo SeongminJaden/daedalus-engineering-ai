@@ -883,3 +883,5 @@ Keep the [14-site overlay](workcell-jaw-overlay-14-v1.glb) offline as a paired c
 The [independent-origin control](workcell-web-400-independent-origins.json) places the tightest corrected travel at bushing-3-4, jaw index 23 and pin index 9. Retain this pair alongside equal-origin probes for a future comparison.
 
 For future exports, recompute the [continuous phase cover](workcell-web-400-phase-cover.json) with measured jaw targets. Keep the source pin control separate. An unresolved phase square requires a tighter bound or a demonstrated counterexample before recording a failure.
+
+For a future cable comparison, archive continuous intersection intervals before evaluating the [five-sample label](workcell-web-cable-dwell.json). Record sample rate and phase so short contacts remain visible even when the label is absent.

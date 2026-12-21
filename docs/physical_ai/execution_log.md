@@ -17634,3 +17634,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Single-pose identification](pai-4-demonstrations.md#one-stationary-torque-reading) passed eight synthetic corners with calibrated offsets. Next route the single-reading choice into direct matched approach and task replay. Reuse identical trajectories only after validating the dispatch, plant and initial state. Preserve abstentions and quantify acquisition time break-even.
 
 [Phase coverage](pai-2-compression.md#continuous-command-origins) closed all 36 sites under the static assumptions. Next leave the grid study and audit existing job 400 and 619 cable controls for a distinct inspection or routing consequence before adding any new case. All 17 reports remain New without replies, release 2.0.16. No new WEB job or APP launch. Pricing and APP eligibility remain pending.
+
+### 2026-12-21 KST — Direct dispatch and cable dwell
+
+[Initial dispatch](pai-4-demonstrations.md#direct-dispatch-from-the-initial-reading) selected both matched direct trajectories. Next bound the payload uncertainty that preserves unique selection at the shared start with calibrated offsets. Distinguish unknown payload from unknown sensor bias and keep abstentions.
+
+[Cable dwell](pai-2-compression.md#cable-contact-duration-and-sampling-phase) exposed phase dependence in the archived controls. Next compare fixed-duration and fixed-count labels under bounded clock jitter while retaining all continuous contacts. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.

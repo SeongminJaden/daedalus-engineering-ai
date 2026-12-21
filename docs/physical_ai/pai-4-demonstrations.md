@@ -1058,3 +1058,16 @@ The models differed by 203.282 mN·m at the shoulder and 61.627 mN·m at the elb
 The corrections apply to the 2.5 mm model at the initial pose only. A moving controller must recompute gravity with the selected geometry. Physical bias stability and the time required to obtain a stationary reading remain unmeasured.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_single_reading` for the [decision boundaries and initial corrections](embodiment-behavior-clone-single-reading-v1.json).
+
+### Direct dispatch from the initial reading
+
+One calibrated reading selected the matched direct controller for both 250 g simulations and all eight synthetic perturbation corners. We verified the model identities, initial state, release continuity and frozen task reference. We simulated the first control interval again and checked it against the archived approach before reusing the remaining trajectory. Unknown offsets, ambiguous readings and inconsistent readings produced no motion decision. A controller mismatch has no matched trajectory.
+
+| Wall | Direct cycle before acquisition | Stopped selection | Break-even acquisition time |
+| --- | ---: | ---: | ---: |
+| 2 mm | 4.333 s | 7.625 s | 3.292 s |
+| 3 mm | 4.333 s | 7.271 s | 2.938 s |
+
+Each direct cycle comprised 96 approach, 40 hold and 72 task intervals at 48 Hz. Both passed all four waypoint limits. Break-even time is the additional delay the direct approach can absorb before equaling stopped selection with zero measurement latency. Sensor acquisition time remains unmeasured.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_start_dispatch` for the [dispatch decisions and trajectory references](embodiment-behavior-clone-start-dispatch-v1.json).

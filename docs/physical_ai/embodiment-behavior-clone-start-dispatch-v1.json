@@ -1,0 +1,195 @@
+{
+  "abstention_controls": {
+    "at_registered_bound": {
+      "cycle_s": null,
+      "reason": "inconsistent",
+      "status": "abstained",
+      "trajectory_sha256": null
+    },
+    "at_threshold": {
+      "cycle_s": null,
+      "reason": "ambiguous",
+      "status": "abstained",
+      "trajectory_sha256": null
+    }
+  },
+  "cases": {
+    "2mm": {
+      "access_sha256": "910b4a0252bff63a067f371e3d2cb48aac8ab0f262c6003b67dc10af95958ddd",
+      "acquisition_break_even_s": 3.291666666666667,
+      "controller_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "corner_dispatches": [
+        {
+          "controller_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+          "plant_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+          "selected_wall_mm": 2,
+          "status": "matched"
+        },
+        {
+          "controller_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+          "plant_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+          "selected_wall_mm": 2,
+          "status": "matched"
+        },
+        {
+          "controller_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+          "plant_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+          "selected_wall_mm": 2,
+          "status": "matched"
+        },
+        {
+          "controller_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+          "plant_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+          "selected_wall_mm": 2,
+          "status": "matched"
+        }
+      ],
+      "direct_summary": {
+        "checks": {
+          "actuator": true,
+          "clearance": true,
+          "completed": true,
+          "endpoint": true,
+          "tracking": true
+        },
+        "clipped_updates": 0,
+        "cycle_s": 4.333333333333333,
+        "four_knots": {
+          "errors_m": [
+            7.239601907628939e-05,
+            0.00010762514676073039,
+            0.00012684738510922026,
+            0.00012801846415806355
+          ],
+          "passes_all": true,
+          "passes_each": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "minimum_sampled_gap_m": 0.018087728009435373,
+        "peak_rotation_error_rad": 0.00022005691443693882,
+        "torque_headroom_nm": 6.528998294818532,
+        "tracking_rms_m": 0.00014259702805456115
+      },
+      "first_update_replayed": true,
+      "phase_ticks": [
+        96,
+        40,
+        72
+      ],
+      "plant_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "selected_wall_mm": 2,
+      "status": "matched",
+      "stopped_cycle_s": 7.625,
+      "trajectory_sha256": "b33cd62b144c919b689fa92bd0f1068a11e2d66c7229c3e794d24682cc588ceb",
+      "unknown_offsets": {
+        "cycle_s": null,
+        "reason": "unknown_offsets",
+        "status": "abstained",
+        "trajectory_sha256": null
+      }
+    },
+    "3mm": {
+      "access_sha256": "3f60b3948ccadd0da4dab441729fb934bfd5ff9a9a216cf9491f2c2ffa44106d",
+      "acquisition_break_even_s": 2.9375,
+      "controller_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "corner_dispatches": [
+        {
+          "controller_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "selected_wall_mm": 3,
+          "status": "matched"
+        },
+        {
+          "controller_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "selected_wall_mm": 3,
+          "status": "matched"
+        },
+        {
+          "controller_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "selected_wall_mm": 3,
+          "status": "matched"
+        },
+        {
+          "controller_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "selected_wall_mm": 3,
+          "status": "matched"
+        }
+      ],
+      "direct_summary": {
+        "checks": {
+          "actuator": true,
+          "clearance": true,
+          "completed": true,
+          "endpoint": true,
+          "tracking": true
+        },
+        "clipped_updates": 0,
+        "cycle_s": 4.333333333333333,
+        "four_knots": {
+          "errors_m": [
+            7.221514545263634e-05,
+            0.00010701026699208376,
+            0.00012607952160657846,
+            0.0001272254594761699
+          ],
+          "passes_all": true,
+          "passes_each": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "minimum_sampled_gap_m": 0.01808752255384046,
+        "peak_rotation_error_rad": 0.00022509818903809013,
+        "torque_headroom_nm": 6.360498380101591,
+        "tracking_rms_m": 0.00014218435698369858
+      },
+      "first_update_replayed": true,
+      "phase_ticks": [
+        96,
+        40,
+        72
+      ],
+      "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "selected_wall_mm": 3,
+      "status": "matched",
+      "stopped_cycle_s": 7.270833333333333,
+      "trajectory_sha256": "05b6b95f75cc6ef92555aec225d3013af8c86f2c78462eb44ce694f8b2b35eb1",
+      "unknown_offsets": {
+        "cycle_s": null,
+        "reason": "unknown_offsets",
+        "status": "abstained",
+        "trajectory_sha256": null
+      }
+    }
+  },
+  "content_sha256": "92690d607a792d08c64d5de32ea5f3415f10265aa46b45d19522e4d33b4abc96",
+  "initial_q_rad": [
+    -0.08325366449304543,
+    2.6179938779914944,
+    0.5235987755982988,
+    -0.007866302358000819,
+    -0.2895759806784855,
+    -3.08001334538303e-19
+  ],
+  "initial_v_rad_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "schema": "daedalus.bc_start_dispatch.v1",
+  "scope": "Decisions use only calibrated synthetic start readings. Verified model identities, initial state, first simulated update, release continuity, frozen task and direct summary precede reuse of the remaining deterministic trajectory. Break-even is additional single-reading acquisition time compared to archived stopped selection with zero acquisition latency there. No measured reading latency, sensor accuracy or hardware validation.",
+  "source_sha256": "721b604e160b1ec784bf9e872ea2c41d5fa1524bb0bdb4d663d68bf9d0f59d82",
+  "stopped_sha256": "21cb685e564b438e5e943aa183a5aea9f1ddfc0975937cbbbc2150f52a3b04c0"
+}

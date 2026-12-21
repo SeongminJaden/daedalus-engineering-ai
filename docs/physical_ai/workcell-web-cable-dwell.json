@@ -1,0 +1,292 @@
+{
+  "schema": "daedalus.cable_dwell.v1",
+  "mixed_sha256": "90e7e7bdade3148a814b0a7982c7a0858435a0499dc2204d21ceebf3ad29d392",
+  "isolated_sha256": "876fd073e6ed1d832b2b4b236537ce9f22fdc5ebe3267966492406ddd40de3c9",
+  "rows": {
+    "50": {
+      "source": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 111.46056925069381,
+          "min_hits": 5,
+          "max_hits": 6,
+          "phase_fraction": 1.0
+        },
+        "100": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      },
+      "job_617": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 83.93620056829442,
+          "min_hits": 4,
+          "max_hits": 5,
+          "phase_fraction": 0.1968100284147214
+        },
+        "100": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      },
+      "job_619": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 84.45784103933774,
+          "min_hits": 4,
+          "max_hits": 5,
+          "phase_fraction": 0.22289205196688666
+        },
+        "100": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      },
+      "job_400": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 127.93999593287175,
+          "min_hits": 6,
+          "max_hits": 7,
+          "phase_fraction": 1.0
+        },
+        "100": {
+          "contact": true,
+          "duration_ms": 63.60789276650003,
+          "min_hits": 3,
+          "max_hits": 4,
+          "phase_fraction": 0.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      }
+    },
+    "60": {
+      "source": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 111.46056925069381,
+          "min_hits": 6,
+          "max_hits": 7,
+          "phase_fraction": 1.0
+        },
+        "100": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      },
+      "job_617": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 83.93620056829442,
+          "min_hits": 5,
+          "max_hits": 6,
+          "phase_fraction": 1.0
+        },
+        "100": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      },
+      "job_619": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 84.45784103933774,
+          "min_hits": 5,
+          "max_hits": 6,
+          "phase_fraction": 1.0
+        },
+        "100": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      },
+      "job_400": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 127.93999593287175,
+          "min_hits": 7,
+          "max_hits": 8,
+          "phase_fraction": 1.0
+        },
+        "100": {
+          "contact": true,
+          "duration_ms": 63.60789276650003,
+          "min_hits": 3,
+          "max_hits": 4,
+          "phase_fraction": 0.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      }
+    },
+    "100": {
+      "source": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 111.46056925069381,
+          "min_hits": 11,
+          "max_hits": 12,
+          "phase_fraction": 1.0
+        },
+        "100": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      },
+      "job_617": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 83.93620056829442,
+          "min_hits": 8,
+          "max_hits": 9,
+          "phase_fraction": 1.0
+        },
+        "100": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      },
+      "job_619": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 84.45784103933774,
+          "min_hits": 8,
+          "max_hits": 9,
+          "phase_fraction": 1.0
+        },
+        "100": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      },
+      "job_400": {
+        "-100": {
+          "contact": true,
+          "duration_ms": 127.93999593287175,
+          "min_hits": 12,
+          "max_hits": 13,
+          "phase_fraction": 1.0
+        },
+        "100": {
+          "contact": true,
+          "duration_ms": 63.60789276650003,
+          "min_hits": 6,
+          "max_hits": 7,
+          "phase_fraction": 1.0
+        },
+        "500": {
+          "contact": false,
+          "duration_ms": 0.0,
+          "min_hits": 0,
+          "max_hits": 0,
+          "phase_fraction": 0.0
+        }
+      }
+    }
+  },
+  "min_period_exclusive_ms": 15.901973191625007,
+  "max_period_inclusive_ms": 16.787240113658886,
+  "scope": "Five consecutive samples, ideal periodic clock, uniform phase, one closed interval per contacting trace. Keep continuous contact independent of dwell. Period band separates nominal heights on these traces only."
+}

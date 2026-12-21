@@ -3540,3 +3540,5 @@ The [release-pose selector](pai-4-demonstrations.md#selecting-a-model-at-the-obs
 [Raising integral gain](pai-4-demonstrations.md#integral-gain-and-the-calibration-deadline) reduced terminal speed but increased terminal error for both wall thicknesses. Both missed the original 1.5 s deadline.
 
 [One stationary reading](pai-4-demonstrations.md#one-stationary-torque-reading) distinguished the two designs with known payload and calibrated offsets. Unknown independent offsets prevented a decision.
+
+[Direct dispatch](pai-4-demonstrations.md#direct-dispatch-from-the-initial-reading) reused both verified model-matched trajectories. The smaller time advantage was 2.938 s before sensor acquisition.
