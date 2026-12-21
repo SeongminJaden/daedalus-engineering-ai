@@ -1526,3 +1526,5 @@ The [payload trials](embodiment-behavior-clone-detour-payload-v1.json) distingui
 The [known-load records](embodiment-behavior-clone-detour-known-payload-v1.json) are privileged controls. Pair them with fixed-compensation failures by starting state, wall and plant mass. Exclude true mass from estimator observations.
 
 The [signed mass perturbations](embodiment-behavior-clone-detour-payload-error-v1.json) share the exact-mass starting states. Keep all signs and controls together. Preserve position and speed violations separately when labeling a timeout.
+
+The [mass identification records](embodiment-behavior-clone-detour-mass-fit-v1.json) hash position and applied torque sequences together. The mass label is used for scoring after estimation. Keep these rows in the split of their fixed-compensation source trajectories.

@@ -445,3 +445,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Job 400 group deletion](pai-2-compression.md#stability-of-neighboring-landmark-estimates) failed to reliably flag optical registration errors. This is an offline diagnostic limitation. No new service issue.
 
 [Independent marker registration](pai-2-compression.md#independent-marker-registration) on archived job 400 separates pixel sampling from bushing geometry. The depth errors depend on grid origin and provide no evidence of a new service failure.
+
+[Continuous marker grid origins](pai-2-compression.md#continuous-marker-grid-origins) quantify translation missed by sparse sampling on job 400. No additional service issue.

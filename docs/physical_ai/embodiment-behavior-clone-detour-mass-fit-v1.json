@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "estimate_kg": 0.22499976238409092,
+      "interior_samples": 24,
+      "label_kg": 0.225,
+      "observations_sha256": "0fea27d3a1af1bfe0026647f0234716a4097ff4f9e3905a1c2132eae760a3d47",
+      "sensitivity_norm_nm_per_kg": 27.295476496551817,
+      "signed_error_g": -0.00023761590908777386,
+      "status": "estimated",
+      "torque_fit_rms_nm": 6.080699983181247e-06,
+      "wall_mm": 2
+    },
+    {
+      "design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "estimate_kg": 0.2750003896811749,
+      "interior_samples": 24,
+      "label_kg": 0.275,
+      "observations_sha256": "b8f2513b7b56bd8fa9e6d0ca56ca6e3b82838a7be7a04814bd0218199e9e4c79",
+      "sensitivity_norm_nm_per_kg": 27.760259648035802,
+      "signed_error_g": 0.0003896811748838047,
+      "status": "estimated",
+      "torque_fit_rms_nm": 7.593149193822956e-06,
+      "wall_mm": 2
+    },
+    {
+      "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "estimate_kg": 0.22499982884507091,
+      "interior_samples": 24,
+      "label_kg": 0.225,
+      "observations_sha256": "ba09a5b1d264e6f95b5a83b2df88f4df96199da755ad39382bd3f2889d7a6be8",
+      "sensitivity_norm_nm_per_kg": 27.288961167462716,
+      "signed_error_g": -0.00017115492909058894,
+      "status": "estimated",
+      "torque_fit_rms_nm": 6.1687246490264264e-06,
+      "wall_mm": 3
+    },
+    {
+      "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "estimate_kg": 0.27500018509780083,
+      "interior_samples": 24,
+      "label_kg": 0.275,
+      "observations_sha256": "81933ee12ceccc44ad0611202766c7d5f7121985c936a269ca315ae113c6097d",
+      "sensitivity_norm_nm_per_kg": 27.75233711073814,
+      "signed_error_g": 0.0001850978008088866,
+      "status": "estimated",
+      "torque_fit_rms_nm": 7.402063614109925e-06,
+      "wall_mm": 3
+    }
+  ],
+  "content_sha256": "54f04f5073d3473a0faf0788294f912140df35528a4ffd6cd4a2383889b4906a",
+  "controller_payload_kg": 0.25,
+  "observation_hz": 48,
+  "schema": "daedalus.bc_detour_mass_fit.v1",
+  "scope": "Fixed unweighted single-parameter least squares over six joints and all 24 interior ticks. Known arm geometry and TCP payload location. No mass labels, hold data, solver accelerations, controller torque requests or true velocities enter the fit. Centered differences and adjacent-command averaging approximate continuous dynamics. Noise-free simulation, no closed-loop trial.",
+  "source_sha256": "4f91824f1de8cf048cea6612420a6e288426d4077075ad86d8d2654321b89099"
+}

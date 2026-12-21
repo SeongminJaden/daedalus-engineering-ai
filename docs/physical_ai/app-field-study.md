@@ -981,3 +981,5 @@ For a future authorized export, compare [opposite upper rim masks](pai-2-compres
 Do not use agreement between landmark subsets as a registration acceptance test. The [WEB group deletion study](pai-2-compression.md#stability-of-neighboring-landmark-estimates) motivates an independent reference measurement for any future APP export.
 
 For future APP output verify marker identity and rectangular footprint before the [independent registration control](pai-2-compression.md#independent-marker-registration). Keep missing or occluded markers separate from successful localizations. No APP output has been scored here.
+
+Recompute [marker edge partitions](pai-2-compression.md#continuous-marker-grid-origins) from the future APP export itself. Preserve exact projected edge coordinates and test near-corner origins separately from the nine sampled origins.

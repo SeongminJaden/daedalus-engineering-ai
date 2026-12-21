@@ -1721,3 +1721,18 @@ We changed only the mass supplied to both controllers by one gram in each direct
 All eight perturbed simulations completed the outbound motion and met the command residual criterion at tick 12. Only three met the combined hold criterion. In the last window of each 2 mm timeout, all 13 poses exceeded the position limit while speed remained within limits. For the three 3 mm timeouts the final window satisfied position but exceeded the speed limit at one to six samples.
 
 These discrete comparisons do not establish an error tolerance. The supplied mass remains a controlled input. No estimator or physical sensor was used. Run `python -m projects.manipulator.embodiment_behavior_clone_detour_payload_error` to reproduce the [paired perturbations](embodiment-behavior-clone-detour-payload-error-v1.json).
+
+### Payload identification from outbound motion
+
+We fitted one point mass at the known tool center using 26 joint positions and 25 applied torque vectors sampled at 48 Hz. The controller assumed 250 g for every motion. Centered differences supplied speed and acceleration at 24 interior ticks. We subtracted the unloaded inverse dynamics torque from the mean of the two adjacent commands and solved an unweighted least-squares problem against the unit-load torque contribution across all six joints.
+
+| Wall | Reference load | Estimate | Signed error |
+|---|---:|---:|---:|
+| 2 mm | 225 g | 224.999762 g | −0.238 mg |
+| 2 mm | 275 g | 275.000390 g | +0.390 mg |
+| 3 mm | 225 g | 224.999829 g | −0.171 mg |
+| 3 mm | 275 g | 275.000185 g | +0.185 mg |
+
+Swapping the evaluation labels and removing all hold data left the estimates unchanged. The four simulated motions share the same dynamics model with the estimator and contain no sensor noise. The small errors measure numerical consistency under those assumptions. The fit becomes available only after the outbound motion and cannot change its arrival error.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_mass_fit` for the [estimates and residuals](embodiment-behavior-clone-detour-mass-fit-v1.json).

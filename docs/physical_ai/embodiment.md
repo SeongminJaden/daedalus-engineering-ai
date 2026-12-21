@@ -3638,3 +3638,5 @@ The [payload comparison](pai-4-demonstrations.md#payload-mismatch-at-detour-entr
 [Known mass compensation](pai-4-demonstrations.md#known-payload-compensation) restored all four missed first holds. A mass estimator must still demonstrate the required accuracy and timing on the same plant states.
 
 [One gram compensation errors](pai-4-demonstrations.md#one-gram-compensation-errors) exposed distinct position and speed failures under the same hold policy. Evaluate payload estimation against both criteria while keeping the physical load hidden from the estimator.
+
+[Outbound identification](pai-4-demonstrations.md#payload-identification-from-outbound-motion) estimates a tool load after 25 commands under exact simulated geometry. Test the estimate from the actual mismatched arrival before comparing with a controller that knew the load from the start.

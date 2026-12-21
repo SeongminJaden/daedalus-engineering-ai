@@ -15816,3 +15816,17 @@ We estimated the shared 25 µm X translation from the projected center of the re
 At 50 µm pitch, six site-origin pairs read early and three read late by more than 50 µm for some ring phases. Bushing 3-8 exhibited both signs at different grid origins. The three sampled offsets per axis are 1/6, 1/2 and 5/6 of a pixel relative to the source center. This sparse grid cannot establish an acceptable pitch for arbitrary alignment. Marker decoding, inter-object occlusion and perspective are outside the model.
 
 Run `python -m scripts.workcell_bore_fiducial workcell_glb.low.glb` for the [marker estimates and depth witnesses](workcell-bore-fiducial-v1.json).
+
+### Continuous marker grid origins
+
+For each image axis the indices of the first and last included pixels change only when a pixel center crosses a marker edge. We partitioned one pitch at both edge remainders. Inside each interval the center error is affine in the grid origin. Its endpoint limits give the supremum of absolute error, and integrating its square gives the uniform-origin mean square. The X and Z origins vary independently.
+
+| Pitch | Largest residual in nine earlier samples | Continuous translation supremum | Uniform RMS | Affected site pairs at four near-corner origins |
+|---|---:|---:|---:|---:|
+| 10 µm | 10.14 µm | 12.00 µm | 7.43 µm | 0/144 |
+| 25 µm | 9.32 µm | 15.36 µm | 8.42 µm | 0/144 |
+| 50 µm | 30.05 µm | 32.71 µm | 15.57 µm | 13/144 |
+
+The earlier samples understated the largest possible translation at all three pitches. We evaluated the 512-ray depth check near the four corners of the translation envelope, moving inward by at most 0.001 µm per axis. All four 50 µm origins produced at least one depth error exceeding 50 µm. The translation bound does not bound depth error at interior origins.
+
+Run `python -m scripts.workcell_bore_grid workcell_glb.low.glb` to reproduce the [interval partitions and witnesses](workcell-bore-grid-v1.json).

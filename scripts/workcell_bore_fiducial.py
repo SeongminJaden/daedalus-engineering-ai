@@ -33,7 +33,7 @@ def estimate(edges,pitch,phase):
     return origin+(first+last)*pitch/2
 
 
-def study(export):
+def inputs(export):
     labels = offset.phase.prior.pixels.labels
     load = offset.phase.prior.pixels.archive
     stability = load("workcell-bore-stability-v1.json",PARENT)
@@ -48,21 +48,31 @@ def study(export):
     center = marker(labels.load((labels.ROOT/"complex-workcell-001.glb").read_bytes())).mean(axis=0)
     shift = np.array(baseline["shift_um"])
     edges = (marker(labels.load(export.read_bytes()))-center)*1e6+shift
+    return names,boxes,meshes,pin,sampling,shift,edges
+
+
+def check(residual,names,boxes,meshes,pin,sampling):
+    adverse = {}
+    for name in names:
+        box = boxes[name]
+        axis = box.mean(axis=0)[[0,2]]+residual*1e-6
+        result = offset.assess(meshes[name],axis,pin["pin_diameter_mm"]/2000,
+                               box[1,1],sampling["cases"][name]["contact"]["depth_mm"],
+                               sampling["target_mm"])
+        if any(r["phase_fraction"]>0 for r in result.values()):
+            adverse[name] = result
+    return adverse
+
+
+def study(export):
+    names,boxes,meshes,pin,sampling,shift,edges = inputs(export)
     rows = []
     for pitch in (0,10,25,50):
         phases = product((np.arange(3)+.5)/3,repeat=2) if pitch else [None]
         for phase in phases:
             correction = estimate(edges,pitch,phase) if pitch else edges.mean(axis=0)
             residual = shift-correction
-            adverse = {}
-            for name in names:
-                box = boxes[name]
-                axis = box.mean(axis=0)[[0,2]]+residual*1e-6
-                result = offset.assess(meshes[name],axis,pin["pin_diameter_mm"]/2000,
-                                       box[1,1],sampling["cases"][name]["contact"]["depth_mm"],
-                                       sampling["target_mm"])
-                if any(r["phase_fraction"]>0 for r in result.values()):
-                    adverse[name] = result
+            adverse = check(residual,names,boxes,meshes,pin,sampling)
             rows.append(dict(pitch_um=pitch,phase=phase,estimated_um=correction.tolist(),
                              residual_um=residual.tolist(),adverse=adverse))
     return dict(schema="daedalus.bore_fiducial.v1",parent_sha256=PARENT,shift_um=shift.tolist(),

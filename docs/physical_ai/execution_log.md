@@ -17928,3 +17928,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Signed mass errors](pai-4-demonstrations.md#one-gram-compensation-errors) produced five first-hold timeouts in eight trials. Next implement a model-based payload estimate using only applied commands and measured joint states from the outbound leg. Compare estimates with held-out mass labels before closing the loop.
 
 [Marker registration](pai-2-compression.md#independent-marker-registration) showed early and late readings at 50 µm pixel pitch. Next bound grid-origin dependence analytically using marker edge crossings before inferring any pitch limit. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB price and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Outbound mass identification and marker bounds
+
+[Mass identification](pai-4-demonstrations.md#payload-identification-from-outbound-motion) recovered four simulated loads within 0.390 mg using noise-free positions and applied commands. Next switch compensation only at first-hold entry using these estimates. Preserve the actual mismatched arrival state and integral, and distinguish delayed recovery from known-load control.
+
+[Grid bounds](pai-2-compression.md#continuous-marker-grid-origins) expose translation extrema missed by nine sampled origins. Next study the effect of camera sampling on a separate task such as roller pin presence using the archived source and export. Reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
