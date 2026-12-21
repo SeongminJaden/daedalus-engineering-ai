@@ -367,3 +367,5 @@ Job 400 — [flange interference](pai-2-compression.md#probe-mount-and-rail-inte
 Job 400 — [complete inspection path](pai-2-compression.md#complete-inspection-path) isolated contact to the lane 2 scan. The 23 approach, retraction and transfer segments cleared both geometries.
 
 Job 400 — [local correction](pai-2-compression.md#local-height-correction-on-cable-2) cleared the returned scene in a separate offline replay. The original collision is a local calculation on the returned geometry.
+
+Job 400 — [axial standoff](pai-2-compression.md#axial-standoff-can-miss-ball-contact) stayed positive at all 14 stations with off-axis sphere contact. This is a geometric replay of the archived return.

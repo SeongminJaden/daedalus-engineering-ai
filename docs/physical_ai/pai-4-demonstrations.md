@@ -1194,3 +1194,16 @@ At zero velocity and position error, we solved the coupled controller inertia eq
 Only wrist pitch exceeded the ±3 rad/s² cap. With this controller the cap prevents exact equilibrium at the target on both arms. We reconstructed the torque map with unit acceleration commands and replayed the uncapped solution in forward dynamics. The residual acceleration stayed below 4.6 × 10⁻¹⁴ rad/s². This static calculation leaves transient settling and the 1.5 s deadline open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_static_compensation` for the [per-joint requirements and recorded integrals](embodiment-behavior-clone-static-compensation-v1.json).
+
+### Raising the wrist pitch cap
+
+We changed the wrist pitch integral limit from 3 to 5 rad/s². All other limits, the 48 s⁻³ gain and the two arrival states stayed fixed. The paired commands first diverged at updates 26 and 34 for the 2 mm and 3 mm arms respectively.
+
+| Wall | Final error | Final speed | First passing command window | Combined window by tick 72 |
+| --- | ---: | ---: | ---: | --- |
+| 2 mm | 0.190 mm | 0.946 mm/s | 41 | None |
+| 3 mm | 0.443 mm | 0.442 mm/s | 38 | None |
+
+Both arms met the motion limits at the last sample. Neither sustained them for 250 ms within the original hold budget. Neither reached the new integral cap or clipped actuator torque. The command windows use modeled static torques and cannot establish sensor accuracy.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_wrist_cap` for the [paired command and motion traces](embodiment-behavior-clone-wrist-cap-v1.json).

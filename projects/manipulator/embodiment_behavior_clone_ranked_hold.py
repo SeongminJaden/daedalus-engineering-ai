@@ -13,7 +13,7 @@ SOURCE = ("embodiment-behavior-clone-ranked-stop-v1.json",
 fb, access = stop.mid.fb, stop.mid.access
 
 
-def run(wall):
+def run(wall, *, wrist_cap=stop.history.CAP):
     src = fb.dynamics.load(*SOURCE)
     old = src["cases"][f"{wall}mm"]
     _,_,design,_,_,original,_ = access.loaded.model.source.matched.inputs()
@@ -31,6 +31,9 @@ def run(wall):
     feedback = np.zeros_like(q)
     poses,commands = [],[]
     joints = plant.actuated_joints()
+    caps = np.array([wrist_cap if j.name == "j5_wrist_pitch" else stop.history.CAP for j in joints])
+    if not np.isfinite(caps).all() or np.any(caps <= 0):
+        raise ValueError("Integral caps must be positive and finite")
     lo = np.array([j.lower_limit for j in joints])
     hi = np.array([j.upper_limit for j in joints])
     min_travel = float(np.min(np.minimum(q-lo,hi-q)))
@@ -40,7 +43,7 @@ def run(wall):
         poses.append(dict(tick=tick,**obs))
         if tick==72:
             break
-        feedback = stop.history.integral_update(feedback,target-q)
+        feedback = np.clip(feedback+stop.history.KI*(target-q)/fb.HZ,-caps,caps)
         acceleration = fb.KP*(target-q)-fb.KD*v+feedback
         request = access.loaded.payload.torque(ctrl,q,v,acceleration,None,delta=delta,payload_kg=.25)
         applied = np.clip(request,-10,10)
@@ -65,7 +68,7 @@ def run(wall):
         poses=poses,commands=commands,first_end_ticks=first,clearance=clearance,
         min_joint_travel_margin_rad=min_travel,min_torque_headroom_nm=10-max(np.max(np.abs(c["requested_nm"])) for c in commands),
         clipped_updates=sum(c["requested_nm"]!=c["applied_nm"] for c in commands),
-        integral_cap_updates=sum(np.max(np.abs(c["integral_rad_s2"]))==stop.history.CAP for c in commands).item(),
+        integral_cap_updates=sum(np.any(np.abs(c["integral_rad_s2"])==caps) for c in commands).item(),
         last_state=access.bracket.snapshot((q,v)),sensor_readings=None)
 
 

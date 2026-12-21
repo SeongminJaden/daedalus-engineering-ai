@@ -15240,3 +15240,18 @@ We retained the original contact record and tested a separate path correction. T
 A lateral shift of −0.607274 mm and a downward shift of 0.05 mm align the sphere with the exported crown vertex. Contact with that vertex persists up to a lift of approximately 0.210096 mm. The chosen plateau retained at least 39.9 µm clearance on the export. We enclosed each transition by its endpoint height range and retained the verified support envelope. The 30 unchanged segments retained at least 21.3 µm clearance on the export. The source also cleared the revised path.
 
 This correction was chosen on job 400. The higher standoff may affect sensing. Run `python -m scripts.workcell_probe_correction workcell_glb.low.glb` for the [original contact and revised bounds](workcell-web-400-probe-correction.json).
+
+### Axial standoff can miss ball contact
+
+We sampled lane 2 every millimeter from X = 510 to 640 mm at nominal registration. At each station we compared the vertical distance from the bottom of the ball to the surface directly below its center with the shortest center-to-triangle distance minus the ball radius.
+
+| Geometry and path | Minimum axial distance | Minimum sphere gap | Intersecting stations |
+| --- | ---: | ---: | ---: |
+| Source, original | 100.0 µm | 100.0 µm | 0 |
+| Source, lifted | 350.0 µm | 350.0 µm | 0 |
+| WEB 400, original | 11.2 µm | −139.6 µm | 14 |
+| WEB 400, lifted | 261.2 µm | 110.1 µm | 0 |
+
+Every axial sample was positive, including all 14 intersecting stations from 569 to 582 mm. At X = 577 mm the original axial gap was 90.7 µm while an off-axis point intersected the sphere by 139.6 µm. The corrected path increased axial standoff there by 250 µm. These sampled distances describe geometry only. The preceding continuous bounds include registration uncertainty.
+
+Run `python -m scripts.workcell_probe_standoff workcell_glb.low.glb` for [the profiles and closest points](workcell-web-400-probe-standoff.json).

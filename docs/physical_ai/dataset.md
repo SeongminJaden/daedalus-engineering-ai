@@ -1448,3 +1448,5 @@ Both [ranked first-stop trajectories](embodiment-behavior-clone-ranked-stop-v1.j
 The [ranked integral holds](embodiment-behavior-clone-ranked-hold-v1.json) share their arrivals with the preceding PD controls. Preserve both timeouts and distinguish integral limiting from actuator clipping.
 
 The [static compensation archive](embodiment-behavior-clone-static-compensation-v1.json) provides target equilibrium values for both plants. Keep these model-derived diagnostics separate from recorded commands and sensor observations.
+
+[Wrist cap trials](embodiment-behavior-clone-wrist-cap-v1.json) remain failed holds. Retain the passing final samples separately from sustained release decisions.

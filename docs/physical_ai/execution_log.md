@@ -17694,3 +17694,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Static compensation](pai-4-demonstrations.md#static-compensation-at-reference-tick-36) exceeded the integral cap only at wrist pitch. Next change only that cap to 5 rad/s² and repeat both 72-update holds from identical arrivals with the same gain. Preserve command, motion, clearance and saturation checks.
 
 [The local lift](pai-2-compression.md#local-height-correction-on-cable-2) cleared both geometries. Next evaluate the tradeoff between sensing standoff and clearance with a geometric distance profile over the corrected section. Keep standoff distinct from measured sensor performance. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-21 KST — Wrist cap and off-axis contact
+
+[The 5 rad/s² wrist cap](pai-4-demonstrations.md#raising-the-wrist-pitch-cap) met both final motion limits but missed sustained dwell. Next continue the recorded holds without state or integral reset for up to 48 more commands. Reconstruct windows crossing tick 72. Preserve the original timeouts.
+
+[Axial sampling](pai-2-compression.md#axial-standoff-can-miss-ball-contact) missed 14 sphere contacts. Next assess a finite-width geometric probe using lateral rays with sphere curvature correction, comparing missed contacts against the archived closest-point profile. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

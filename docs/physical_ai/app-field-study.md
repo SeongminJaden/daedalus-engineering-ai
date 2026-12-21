@@ -903,3 +903,5 @@ The [flange control](workcell-web-400-probe-mount.json) identifies rail contact 
 Use the same [31-segment inspection path](workcell-web-400-probe-route.json) on future APP geometry. Report transitions separately from horizontal scans and separate ball contact from stem or mount interference.
 
 Retain the original path and the [0.25 mm lift](workcell-web-400-probe-correction.json) as separate comparisons for future APP returns. The lift was selected on WEB 400 and has no independent sensing validation.
+
+Compare axial standoff and full sphere distance at identical stations. The [WEB control](workcell-web-400-probe-standoff.json) shows why an axial ray alone cannot certify a finite probe.
