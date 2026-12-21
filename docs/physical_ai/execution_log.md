@@ -17406,3 +17406,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Tracked clearances](pai-4-demonstrations.md#clearance-at-the-observed-controller-ticks) remained positive at all 73 ticks at each plant rate. Next check the approach from the mirrored calibration hold to the retargeted start. Compare direct and via-original-start motions on a common clock with aligned inverse dynamics, travel and clearance checks. Preserve failures and separate sampled claims from continuous bounds.
 
 [Visual registration](pai-2-compression.md#using-visual-bores-as-the-fixture-reference) accepted a slipped marker pattern on tray 2 at one 2048 px phase with three simulated contacts. Next check the nine near-contact labels against individual source bore triangles instead of the translated prototype. Quantify any changes from per-instance vertex precision before considering further reporting. WEB reports remain New (17, no replies), release 2.0.16. No service run or provisioning pending verified pricing and APP eligibility.
+
+### Calibration access and native triangle replay — 2026-12-21 KST
+
+[Access motion](pai-4-demonstrations.md#access-from-the-calibration-hold) passed the prescribed geometry and torque screens for both routes. Next replay the direct two-second approach under aligned feedback. Carry the resulting position and velocity into the full-pose task without resetting state. Compare tracking, angular error, torque and clearance with the previous ideal-start baseline.
+
+[Native triangles](pai-2-compression.md#native-source-triangles-at-the-limiting-phase) preserved all nine contact decisions. Next quantify sensitivity to actual pin dimensions by solving the allowable radius per native source site and comparing against the correctly registered tray under the same phase. WEB reports remain New (17, no replies), release 2.0.16. No upload or provisioning pending pricing and APP eligibility.

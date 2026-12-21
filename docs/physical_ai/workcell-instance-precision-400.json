@@ -1,0 +1,135 @@
+{
+  "schema": "daedalus.workcell_instance_precision.v1",
+  "parent_sha256": "b26e0f3eff856bd4ce3a1955aab28167364e097ff83612b76dd5fa22c83b1b4d",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "rows": [
+    {
+      "name": "bushing-2-0",
+      "command_xz_m": [
+        0.530017408157873,
+        -0.5499977140357695
+      ],
+      "prototype_um": -0.5704692952676615,
+      "native_um": -0.5558672707094148,
+      "change_um": 0.014602024558246773,
+      "max_vertex_shift_um": 0.03057211339640986,
+      "contact_mm": [
+        0.9994287641982282,
+        0.9994343670358607
+      ],
+      "decision_changed": false
+    },
+    {
+      "name": "bushing-2-1",
+      "command_xz_m": [
+        0.600017401002253,
+        -0.5499983688430801
+      ],
+      "prototype_um": -0.48469184660976383,
+      "native_um": -0.47570256451329174,
+      "change_um": 0.008989282096472095,
+      "max_vertex_shift_um": 0.03167127859970975,
+      "contact_mm": [
+        0.9995072039250776,
+        0.9995128067627097
+      ],
+      "decision_changed": false
+    },
+    {
+      "name": "bushing-2-2",
+      "command_xz_m": [
+        0.6700174236489553,
+        -0.5499990236506693
+      ],
+      "prototype_um": -0.4586195907780449,
+      "native_um": -0.4544963007023506,
+      "change_um": 0.004123290075694341,
+      "max_vertex_shift_um": 0.0311668122421338,
+      "contact_mm": [
+        0.9995296152756055,
+        0.999535218113238
+      ],
+      "decision_changed": false
+    },
+    {
+      "name": "bushing-2-3",
+      "command_xz_m": [
+        0.5300167533505624,
+        -0.6199977068801494
+      ],
+      "prototype_um": 0.07857144876215194,
+      "native_um": 0.09401443691256506,
+      "change_um": 0.015442988150413117,
+      "max_vertex_shift_um": 0.06095699026930928,
+      "contact_mm": null,
+      "decision_changed": false
+    },
+    {
+      "name": "bushing-2-4",
+      "command_xz_m": [
+        0.6000167461949424,
+        -0.61999836168746
+      ],
+      "prototype_um": 0.1678261694580685,
+      "native_um": 0.17417914310695337,
+      "change_um": 0.006352973648884874,
+      "max_vertex_shift_um": 0.06104134206908015,
+      "contact_mm": null,
+      "decision_changed": false
+    },
+    {
+      "name": "bushing-2-5",
+      "command_xz_m": [
+        0.6700167688416447,
+        -0.6199990164950493
+      ],
+      "prototype_um": 0.19390830272719706,
+      "native_um": 0.19853554803807294,
+      "change_um": 0.004627245310875883,
+      "max_vertex_shift_um": 0.06067338867800281,
+      "contact_mm": null,
+      "decision_changed": false
+    },
+    {
+      "name": "bushing-2-6",
+      "command_xz_m": [
+        0.5300160985432519,
+        -0.6899976997245294
+      ],
+      "prototype_um": 0.7277689620457939,
+      "native_um": 0.7424083000029391,
+      "change_um": 0.014639337957145226,
+      "max_vertex_shift_um": 0.05619259189872922,
+      "contact_mm": null,
+      "decision_changed": false
+    },
+    {
+      "name": "bushing-2-7",
+      "command_xz_m": [
+        0.6000160913876319,
+        -0.68999835453184
+      ],
+      "prototype_um": 0.8170236827434452,
+      "native_um": 0.8240608506179109,
+      "change_um": 0.007037167874465733,
+      "max_vertex_shift_um": 0.056284084457321644,
+      "contact_mm": null,
+      "decision_changed": false
+    },
+    {
+      "name": "bushing-2-8",
+      "command_xz_m": [
+        0.6700161140343343,
+        -0.6899990093394293
+      ],
+      "prototype_um": 0.8465303933738455,
+      "native_um": 0.8515673966692089,
+      "change_um": 0.005037003295363385,
+      "max_vertex_shift_um": 0.05651834615512565,
+      "contact_mm": null,
+      "decision_changed": false
+    }
+  ],
+  "scope": "Fixed 19.960 mm vertical pin at nine tray-2 world coordinates. Native source triangles compared with the translated collision prototype. No manufacturing tolerance, tracking error or hardware measurement."
+}

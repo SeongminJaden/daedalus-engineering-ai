@@ -527,3 +527,18 @@ We compared the full-pose commands with simulated joint states at 73 matching co
 All three largest reductions occurred at 1.167 s. Each compares the same link or pair at the same tick. The stand and link values use guarded separating-axis projections on outer boxes. All observed ticks passed at both 192 and 384 Hz plant integration. The stored observations follow the 48 Hz controller clock. Motion between ticks and access to the first pose remain unverified.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_fixed_clearance` for the [limiting pairs and matched differences](embodiment-behavior-clone-fixed-clearance-v1.json).
+
+### Access from the calibration hold
+
+We connected the mirrored calibration hold to the first full-pose task configuration. The direct path uses a two-second rest-to-rest quintic. The second path stops at the original starting pose after one second and then follows a second one-second quintic. Both use the aligned base inertia and the same fixed stand.
+
+| Access path | Peak sampled shoulder torque | Peak joint speed | Peak joint acceleration |
+| --- | ---: | ---: | ---: |
+| Direct | 3.225 N·m | 3.292 rad/s | 5.069 rad/s² |
+| Via original start | 4.514 N·m | 6.331 rad/s | 19.495 rad/s² |
+
+The direct path reduced peak sampled torque by 1.289 N·m. All 193 sampled poses per path met the 10 N·m torque and box clearance checks. Both paths reached their smallest margins at the task start, with 18.047 mm above the floor, 18.902 mm to the stand and 60.676 mm between nonadjacent links.
+
+The continuous joint travel margin was 0.522 rad. Speed and acceleration extrema follow analytically from the prescribed quintics. No motor speed or acceleration limits were specified. Feedback errors, between-sample collisions and hardware feasibility remain untested for these access paths.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_fixed_access` for the [knots, limiting pairs and torque samples](embodiment-behavior-clone-fixed-access-v1.json).

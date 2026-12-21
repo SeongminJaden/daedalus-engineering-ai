@@ -3468,3 +3468,5 @@ The [full-pose comparison](pai-4-demonstrations.md#preserving-tool-orientation-a
 The [full-pose feedback comparison](pai-4-demonstrations.md#closed-loop-tracking-with-orientation-constraints) measures angular error against the original tool frames while retaining the independent task position goals. The two adapters use the same controller gains.
 
 The [tracked clearance comparison](pai-4-demonstrations.md#clearance-at-the-observed-controller-ticks) evaluates each link pair at the same time in the command and simulation. Global extrema alone missed a 0.211 mm local reduction in stand margin.
+
+The [access comparison](pai-4-demonstrations.md#access-from-the-calibration-hold) connects calibration to the full-pose start and tests the cost of an intermediate stop at fixed duration.

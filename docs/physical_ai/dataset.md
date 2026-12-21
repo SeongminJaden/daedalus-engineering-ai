@@ -1352,3 +1352,5 @@ The [full-pose record](embodiment-behavior-clone-fixed-pose-v1.json) links the t
 The [full-pose feedback record](embodiment-behavior-clone-fixed-pose-replay-v1.json) preserves the 73 observed joint states at each integration rate, sampled on the controller clock. Each knot includes a signed task residual and a rotation error.
 
 The [clearance record](embodiment-behavior-clone-fixed-clearance-v1.json) retains joint-state hashes for each rate, matched sample counts, limiting link pairs and failure records. Incomplete traces cannot qualify as complete passes.
+
+The [access record](embodiment-behavior-clone-fixed-access-v1.json) links both motion alternatives to the mirrored calibration hold, full-pose start and aligned arm. Analytic motion extrema and sampled inverse dynamics are separate fields.

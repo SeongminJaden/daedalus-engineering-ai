@@ -14564,3 +14564,13 @@ We replaced the hypothetical sensor with the mid-height inner circles measured o
 Each condition has 256 synthetic image phases across four trays. The median recovered more valid tray motions on the export. It also accepted a slipped pattern at tray 2, phase (0.40625, −0.28125) px. Three of nine simulated insertions then contacted the bore. The worst interference was 0.57 µm. A triangle sweep confirmed the three contacts and six clear placements. The small margins warrant a precision check before interpreting the failure beyond the registered model.
 
 Run `python -m scripts.workcell_visual_reference` for the [paired decisions and failing placements](workcell-visual-reference-400.json). The bore offsets come from the archived geometry. Marker images, fixture motion and pin placements are synthetic.
+
+### Native source triangles at the limiting phase
+
+We replayed the nine accepted tray-2 placements at the same world coordinates using the original bushing meshes. For each site we compared the distance from the pin axis to projected source triangles with the bore facet calculation and a vertical triangle sweep. All three methods agreed on the three contacts and six clear placements.
+
+The largest change from the translated prototype was 0.01545 µm or less. Each change was smaller than the largest corresponding vertex displacement, which was itself smaller than the original absolute gap for that site. Matching triangle connectivity lets us bound the displacement of any triangle point by the maximum displacement of its three vertices.
+
+The smallest positive gap, at bushing-2-3, increased from 0.07857 to 0.09401 µm. Increasing the simulated pin radius by 0.08 µm retained clearance. Increasing it by 0.11 µm produced contact. The classification survived the mesh substitution but remains sensitive to pin size.
+
+Run `python -m scripts.workcell_instance_precision` for the [native gaps and contact brackets](workcell-instance-precision-400.json). Manufacturing and positioning errors are outside this comparison.

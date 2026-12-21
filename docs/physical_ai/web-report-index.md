@@ -271,3 +271,5 @@ Job 400 · The [combined registration check](pai-2-compression.md#shared-transla
 Job 400 · The [independent fixture reference](pai-2-compression.md#distinguishing-mark-slip-from-fixture-motion) compares identical marker images with different bore motion. These are simulated controls.
 
 Job 400 · [Visual bore registration](pai-2-compression.md#using-visual-bores-as-the-fixture-reference) records one false acceptance using the exported median at 2048 px. Three contacts were confirmed in a simulated sweep. This extends the archived geometry analysis without a new submission.
+
+Job 400 · [Native source replay](pai-2-compression.md#native-source-triangles-at-the-limiting-phase) preserved all nine simulated decisions from the limiting phase. The smallest positive source gap was 0.094 µm. No new service report.

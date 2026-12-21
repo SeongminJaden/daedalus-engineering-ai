@@ -1,0 +1,173 @@
+{
+  "calibration_sha256": "7fedc2aa2b669ef2d52aed506de06e93e8e78b96cdbb9ec1266a5a28c42857be",
+  "content_sha256": "c3ae3004e9a763c26f0b40f4b4566048a4e8c11944d7e24aad6ce64cf50c83bd",
+  "duration_s": 2.0,
+  "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+  "pose_sha256": "88e48aa1b41e194c0b99d1bc8a0dfe11f0f2d0057e8a49586f0f006b29d4bf60",
+  "routes": {
+    "direct": {
+      "continuous_travel_margin_rad": 0.5220061220085057,
+      "knots_rad": [
+        [
+          -0.08325366449304543,
+          2.6179938779914944,
+          0.5235987755982988,
+          -0.007866302358000819,
+          -0.2895759806784855,
+          -3.08001334538303e-19
+        ],
+        [
+          -0.0832536644930089,
+          -0.8937334429237662,
+          1.3450204597300754,
+          -0.01830587248231217,
+          -0.12301890291210746,
+          0.010628758458751938
+        ]
+      ],
+      "limiting_travel_joint": "j2_shoulder",
+      "passes": true,
+      "peak_acceleration_rad_s2": 5.068741785127473,
+      "peak_speed_rad_s": 3.2922443633580567,
+      "per_joint_travel_rad": [
+        3.652633751016765e-14,
+        3.5117273209152606,
+        0.8214216841317766,
+        0.010439570124311352,
+        0.16655707776637804,
+        0.010628758458751938
+      ],
+      "sampled_failures": [],
+      "sampled_worst": {
+        "ground_m": {
+          "margin": 0.018046666586760768,
+          "pair": [
+            "floor",
+            "forearm"
+          ],
+          "status": "separated",
+          "tick": 192,
+          "time_s": 2.0
+        },
+        "nonadjacent_m": {
+          "margin": 0.060675507452004805,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "separated",
+          "tick": 192,
+          "time_s": 2.0
+        },
+        "stand_m": {
+          "margin": 0.018902245047386013,
+          "pair": [
+            "stand",
+            "upper_arm"
+          ],
+          "status": "separated",
+          "tick": 192,
+          "time_s": 2.0
+        },
+        "torque_nm": {
+          "joint": "j2_shoulder",
+          "margin": 6.775090502046947,
+          "signed_nm": -3.224909497953053,
+          "tick": 25,
+          "time_s": 0.2604166666666667
+        }
+      },
+      "segment_duration_s": 2.0
+    },
+    "via_original": {
+      "continuous_travel_margin_rad": 0.5220061220085057,
+      "knots_rad": [
+        [
+          -0.08325366449304543,
+          2.6179938779914944,
+          0.5235987755982988,
+          -0.007866302358000819,
+          -0.2895759806784855,
+          -3.08001334538303e-19
+        ],
+        [
+          -0.08325366449304543,
+          -0.7587051692492058,
+          1.3765612013418929,
+          -0.007866302358000819,
+          -0.2895759806784855,
+          -3.08001334538303e-19
+        ],
+        [
+          -0.0832536644930089,
+          -0.8937334429237662,
+          1.3450204597300754,
+          -0.01830587248231217,
+          -0.12301890291210746,
+          0.010628758458751938
+        ]
+      ],
+      "limiting_travel_joint": "j2_shoulder",
+      "passes": true,
+      "peak_acceleration_rad_s2": 19.49538103896771,
+      "peak_speed_rad_s": 6.331310713576313,
+      "per_joint_travel_rad": [
+        3.652633751016765e-14,
+        3.5117273209152606,
+        0.8845031673554115,
+        0.010439570124311352,
+        0.16655707776637804,
+        0.010628758458751938
+      ],
+      "sampled_failures": [],
+      "sampled_worst": {
+        "ground_m": {
+          "margin": 0.018046666586760768,
+          "pair": [
+            "floor",
+            "forearm"
+          ],
+          "status": "separated",
+          "tick": 192,
+          "time_s": 2.0
+        },
+        "nonadjacent_m": {
+          "margin": 0.060675507452004805,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "separated",
+          "tick": 192,
+          "time_s": 2.0
+        },
+        "stand_m": {
+          "margin": 0.018902245047386013,
+          "pair": [
+            "stand",
+            "upper_arm"
+          ],
+          "status": "separated",
+          "tick": 192,
+          "time_s": 2.0
+        },
+        "torque_nm": {
+          "joint": "j2_shoulder",
+          "margin": 5.486105615999021,
+          "signed_nm": -4.513894384000979,
+          "tick": 16,
+          "time_s": 0.16666666666666666
+        }
+      },
+      "segment_duration_s": 1.0
+    }
+  },
+  "sample_count": 193,
+  "sample_hz": 96,
+  "schema": "daedalus.bc_fixed_access.v1",
+  "scope": "Unloaded aligned rigid plant. Same two-second clock; direct has one rest-to-rest quintic and via-original has two equal one-second quintics with a full stop. Travel bounds and speed/acceleration peaks are analytic; no additional speed/acceleration limits registered. Inverse dynamics and box geometry are sampled at 96 Hz including endpoints. The 50 mm raised stand is fixed at original installation yaw. Torque and observed gaps apply to these sampled prescribed postures. Feedback, continuous swept clearance and hardware remain unverified.",
+  "source_sha256": "cfb0cae088d1e50e66c3b3e966a6a402ad40002c1eef3f00153375b3e85aa2d8",
+  "split": "development",
+  "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+  "torque_limit_nm": 10.0
+}
