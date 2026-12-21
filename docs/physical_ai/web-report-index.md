@@ -425,3 +425,5 @@ WEB 400 [paired first hits](pai-2-compression.md#matched-first-hits-on-web-400) 
 WEB 400 [depth witnesses](pai-2-compression.md#distinct-rays-behind-the-depth-discrepancies) isolate 14 bushing rays and one pin ray from 17 queries. Retain these as offline evidence while checking the extent of the bushing discrepancy.
 
 WEB 400 [bushing depth map](pai-2-compression.md#local-depth-map-on-the-bushing-lip) found one connected patch on placement 3-2 across two sample pitches. Its inner edge remains unmeasured. No additional service run or duplicate issue.
+
+WEB 400 [chamfer transition](pai-2-compression.md#bushing-lip-and-chamfer-transition) places the original depth patch inside the expanded window. The separate bore visibility changes require geometric interpretation before attributing insertion failure.

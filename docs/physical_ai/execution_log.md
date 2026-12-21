@@ -17868,3 +17868,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Distributed beam response](pai-4-demonstrations.md#beam-response-under-inertial-loading) gives 191.797 and 138.068 kPa sampled peak root stress. Next assemble the two designs into a reproducible constrained selection study using mass, dwell deadlines, elapsed time, stress and deflection. Preserve both strict and extended deadline outcomes and distinguish exploratory limits from material allowables.
 
 [Bushing patch](pai-2-compression.md#local-depth-map-on-the-bushing-lip) spans 114 fine cells only at 3-2 and touches the lower X edge. Next follow it inward across the chamfer with separate masks for planar, sloped and bore hits. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Constrained design choice and chamfer transition
+
+[Detour selection](pai-4-demonstrations.md#forearm-selection-under-explicit-constraints) returns neither wall under the original deadlines and a 150 kPa exploratory cap. Next evaluate a bounded controller adaptation for the 3 mm wall to recover both strict deadlines. Start by comparing one shared gain change against unchanged first-hold feedback from the same arrival. Preserve failed trials and check torque, travel and residuals before propagating any new release.
+
+[Expanded bushing patch](pai-2-compression.md#bushing-lip-and-chamfer-transition) spans both lip and chamfer. Next locate the axial depth of the material intercepting the 1,569 newly blocked bore rays and compare with existing pin passage evidence before any new report. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

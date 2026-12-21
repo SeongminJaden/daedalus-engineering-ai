@@ -1506,3 +1506,5 @@ The [moving-leg archive](embodiment-behavior-clone-detour-acceleration-v1.json) 
 The [inertial load archive](embodiment-behavior-clone-detour-inertia-v1.json) uses the same 400 motion samples as the acceleration record. Join by plant hash, motion trace hash and substep. Do not add another episode for these derived loads.
 
 The [beam response pairs](embodiment-behavior-clone-detour-response-v1.json) use identical poses for gravity and combined loading. Keep signed corner stresses and local displacement vectors with the motion trace hash and substep.
+
+The [detour selection cases](embodiment-behavior-clone-detour-selection-v1.json) are six constraint queries over two development trajectories. Preserve infeasible outcomes and the original dwell statuses. The queries add no independent trials.

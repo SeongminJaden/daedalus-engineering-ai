@@ -57,6 +57,12 @@ The [complete simulated detour](docs/physical_ai/pai-4-demonstrations.md#time-to
 
 The [192 Hz torque replay](docs/physical_ai/pai-4-demonstrations.md#acceleration-during-the-two-moving-legs) reproduced all 104 control boundaries. [Inertial loading](docs/physical_ai/pai-4-demonstrations.md#forearm-root-loads-during-wrist-motion) changed the sampled bending magnitude by at most 0.428 mN·m. The [instantaneous beam model](docs/physical_ai/pai-4-demonstrations.md#beam-response-under-inertial-loading) predicts peak root stresses of 191.8 and 138.1 kPa for the 2 and 3 mm walls.
 
+The [forearm selector](docs/physical_ai/pai-4-demonstrations.md#forearm-selection-under-explicit-constraints) minimizes mass subject to hold deadlines and sampled load, deflection and time limits. An illustrative 150 kPa stress cap leaves neither wall feasible under the original deadlines. Extending both holds admits the 3 mm design.
+
+```sh
+python -m projects.manipulator.embodiment_behavior_clone_detour_selection --deadline extended --peak-stress-pa 150000
+```
+
 [Two-pose synthetic torque readings](docs/physical_ai/pai-4-demonstrations.md#selecting-a-model-at-the-observed-release-pose) distinguished 2 mm and 3 mm forearm walls at 32 error corners. A [higher integral gain](docs/physical_ai/pai-4-demonstrations.md#integral-gain-and-the-calibration-deadline) reduced terminal speed but increased position error on both arms. Both designs needed [longer calibration holds](docs/physical_ai/pai-4-demonstrations.md#continuing-the-integral-hold-after-timeout) before [controller handoff](docs/physical_ai/pai-4-demonstrations.md#switching-controllers-during-loaded-motion).
 
 Both arms passed all four [frozen task waypoints](docs/physical_ai/pai-4-demonstrations.md#frozen-task-after-model-selection). With known geometry the simulated cycle took 4.333 s directly and 5.750 s with a stop. [Model selection on the same route](docs/physical_ai/pai-4-demonstrations.md#separating-route-and-controller-costs) brought the totals to 7.625 s for the 2 mm arm and 7.271 s for the 3 mm arm. Pretrained policy transfer and hardware trials remain open.

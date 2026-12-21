@@ -1,0 +1,86 @@
+{
+  "schema": "daedalus.bushing_edge.v1",
+  "parent_sha256": "53e0e03834d7d6e5d64464594ed19d3a278e064033c659cb5c9291e855fe5031",
+  "site": "bushing-3-2",
+  "rows": [
+    {
+      "pitch_mm": 0.1,
+      "lip": 5545,
+      "chamfer": 1046,
+      "bore": 1409,
+      "lost": 0,
+      "gained": 103,
+      "components": 5,
+      "seed_count": 114,
+      "region_cells": 160,
+      "region_area_mm2": 1.6,
+      "lip_cells": 150,
+      "chamfer_cells": 10,
+      "touches_edge": false,
+      "centers_xz_bounds_mm": [
+        [
+          10.75,
+          -2.65
+        ],
+        [
+          12.05,
+          -1.3499999999999996
+        ]
+      ],
+      "lowest_delta_mm": -0.6091863236481458
+    },
+    {
+      "pitch_mm": 0.05,
+      "lip": 22175,
+      "chamfer": 4198,
+      "bore": 5627,
+      "lost": 1,
+      "gained": 389,
+      "components": 9,
+      "seed_count": 459,
+      "region_cells": 647,
+      "region_area_mm2": 1.6175,
+      "lip_cells": 603,
+      "chamfer_cells": 44,
+      "touches_edge": false,
+      "centers_xz_bounds_mm": [
+        [
+          10.675,
+          -2.725
+        ],
+        [
+          12.024999999999999,
+          -1.2750000000000004
+        ]
+      ],
+      "lowest_delta_mm": -0.6108898414391888
+    },
+    {
+      "pitch_mm": 0.025,
+      "lip": 88718,
+      "chamfer": 16770,
+      "bore": 22512,
+      "lost": 1,
+      "gained": 1569,
+      "components": 19,
+      "seed_count": 1844,
+      "region_cells": 2594,
+      "region_area_mm2": 1.62125,
+      "lip_cells": 2421,
+      "chamfer_cells": 173,
+      "touches_edge": false,
+      "centers_xz_bounds_mm": [
+        [
+          10.6625,
+          -2.7125
+        ],
+        [
+          12.0625,
+          -1.2874999999999996
+        ]
+      ],
+      "lowest_delta_mm": -0.611244769420864
+    }
+  ],
+  "scope": "Source surface classes. A bore ray first hits another object. Only pairs retaining the bushing label contribute to the four-connected depth loss above 0.5 mm. Counts describe sampled cells, not continuous surface area."
+}

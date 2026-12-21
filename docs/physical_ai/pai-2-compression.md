@@ -15677,3 +15677,17 @@ We sampled the same 5 × 10 mm rectangle on all 36 placements. Its local X range
 Only bushing 3-2 exceeded the absolute 0.5 mm depth tolerance within the tested rectangles. Its affected cells formed one four-connected region at both pitches. The region reached the lower X boundary, so its full area remains unknown. These are sampled optical depth differences. The test does not infer contact or the cause of the local change.
 
 Run `python -m scripts.workcell_bushing_patch workcell_glb.low.glb` for the [cell centers and placement comparison](workcell-bushing-patch-v1.json).
+
+### Bushing lip and chamfer transition
+
+We extended the local X interval inward from 11.1 to 8.1 mm. The flat reference separates the upper lip, the sloped chamfer and rays passing through the bore to the bin. A depth loss counted toward the original patch only when both scenes first hit the bushing. We followed the four-connected component seeded by the original rectangle.
+
+| Pitch | Affected lip cells | Affected chamfer cells | Projected area | Maximum loss |
+| --- | ---: | ---: | ---: | ---: |
+| 0.100 mm | 150 | 10 | 1.600 mm² | 0.609 mm |
+| 0.050 mm | 603 | 44 | 1.618 mm² | 0.611 mm |
+| 0.025 mm | 2,421 | 173 | 1.621 mm² | 0.611 mm |
+
+The component now ends inside the sampled rectangle at every pitch. At the finest pitch, 1,569 additional rays changed from bin to bushing and one changed in the opposite direction. These visibility transitions are excluded from the area estimate. The sampled depth map alone cannot determine whether a pin passes through the bore.
+
+Run `python -m scripts.workcell_bushing_edge workcell_glb.low.glb` with the archived WEB 400 export for the [region measurements](workcell-bushing-edge-v1.json).

@@ -1582,3 +1582,17 @@ We recomputed the distributed load at each of 400 moving-leg states with a 250 g
 Each column reports its own peak across both moving legs. Stress is the largest absolute normal stress among four root corners. Deflection is measured at the forearm end. At matched instants the largest change in signed corner stress was 944.5 Pa and the largest change in the displacement vector was 4.703 nm. The stationarity assumption applies to the beam response under each instantaneous load. These results exclude transient vibration, damping, joint compliance and peaks between samples.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_response` for the [matched beam responses](embodiment-behavior-clone-detour-response-v1.json).
+
+### Forearm selection under explicit constraints
+
+The selector minimizes forearm mass among the two simulated designs. Each must meet the specified mass, time, root stress and end deflection limits and qualify at both holds. The structural screen takes the larger peak from the gravity record over the whole trajectory and the gravity-plus-inertia record for the two moving legs. Each margin is the inclusive cap minus the corresponding value. A negative margin excludes the design.
+
+| Mass cap | Root stress cap | Original 72 updates per hold | Up to 96 updates per hold |
+| --- | ---: | --- | --- |
+| 300 g | 200 kPa | 2 mm | 2 mm |
+| 300 g | 150 kPa | Neither | 3 mm |
+| 200 g | 150 kPa | Neither | Neither |
+
+All examples cap elapsed time at 4.2 s and end deflection at 0.65 µm. Under the 150 kPa cap the thin wall fails the stress screen. The thick wall requires 73 and 78 updates, so it qualifies only with extensions. These exploratory limits illustrate design selection on one trajectory. They establish no material allowable or safety factor.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_selection --deadline extended --peak-stress-pa 150000` for the second extended case. The [selection archive](embodiment-behavior-clone-detour-selection-v1.json) preserves exclusions and peak provenance for all six cases.

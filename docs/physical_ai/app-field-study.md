@@ -961,3 +961,5 @@ Use the [matched first-hit categories](pai-2-compression.md#matched-first-hits-o
 For a future APP export, replay the [15 unique WEB depth rays](pai-2-compression.md#distinct-rays-behind-the-depth-discrepancies) at their archived world coordinates. Compare depth and closest surface separately and recompute triangle indices.
 
 For an eligible APP export compare the [lip rectangles](pai-2-compression.md#local-depth-map-on-the-bushing-lip) across all 36 placements. Require a planar reference and intact first-hit labels. The current patch is clipped at its inner boundary.
+
+For a future APP export separate [chamfer depth and bore visibility](pai-2-compression.md#bushing-lip-and-chamfer-transition). Exclude background changes when estimating the projected area of the depression.

@@ -1,0 +1,303 @@
+{
+  "content_sha256": "c2c80808d642a82eb4b6fecf6d78c5c2de6335f48be5c079442bbb725a83a52c",
+  "designs": {
+    "2mm": {
+      "elapsed_s": 3.4375,
+      "extended": true,
+      "forearm_mass_kg": 0.18223421538461557,
+      "hold_ticks": {
+        "destination_hold": 55,
+        "first_hold": 60
+      },
+      "original_statuses": [
+        "released",
+        "released"
+      ],
+      "peak_stress_pa": 191797.16449355806,
+      "peak_witnesses": {
+        "peak_stress_pa": {
+          "clock": "leg_192_hz_gravity_plus_inertia",
+          "stage": "outbound",
+          "tick": 79,
+          "value": 191797.16449355806
+        },
+        "tip_displacement_m": {
+          "clock": "cycle_48_hz_gravity",
+          "stage": "outbound",
+          "tick": 0,
+          "value": 6.372660607156664e-07
+        }
+      },
+      "strict": true,
+      "tip_displacement_m": 6.372660607156664e-07
+    },
+    "3mm": {
+      "elapsed_s": 4.1875,
+      "extended": true,
+      "forearm_mass_kg": 0.26863836923076934,
+      "hold_ticks": {
+        "destination_hold": 78,
+        "first_hold": 73
+      },
+      "original_statuses": [
+        "budget_exhausted",
+        "budget_exhausted"
+      ],
+      "peak_stress_pa": 138068.35394496695,
+      "peak_witnesses": {
+        "peak_stress_pa": {
+          "clock": "leg_192_hz_gravity_plus_inertia",
+          "stage": "inbound",
+          "tick": 20,
+          "value": 138068.35394496695
+        },
+        "tip_displacement_m": {
+          "clock": "leg_192_hz_gravity_plus_inertia",
+          "stage": "inbound",
+          "tick": 60,
+          "value": 4.5277286348997564e-07
+        }
+      },
+      "strict": false,
+      "tip_displacement_m": 4.5277286348997564e-07
+    }
+  },
+  "examples": {
+    "broad": {
+      "extended": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.3,
+          "peak_stress_pa": 200000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [],
+            "margins": {
+              "elapsed_s": 0.7625000000000002,
+              "forearm_mass_kg": 0.11776578461538442,
+              "peak_stress_pa": 8202.835506441945,
+              "tip_displacement_m": 1.2733939284333585e-08
+            }
+          },
+          "3mm": {
+            "failed": [],
+            "margins": {
+              "elapsed_s": 0.012500000000000178,
+              "forearm_mass_kg": 0.03136163076923065,
+              "peak_stress_pa": 61931.64605503305,
+              "tip_displacement_m": 1.9722713651002439e-07
+            }
+          }
+        },
+        "deadline": "extended",
+        "qualified": [
+          "2mm",
+          "3mm"
+        ],
+        "selected": [
+          "2mm"
+        ],
+        "status": "selected"
+      },
+      "strict": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.3,
+          "peak_stress_pa": 200000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [],
+            "margins": {
+              "elapsed_s": 0.7625000000000002,
+              "forearm_mass_kg": 0.11776578461538442,
+              "peak_stress_pa": 8202.835506441945,
+              "tip_displacement_m": 1.2733939284333585e-08
+            }
+          },
+          "3mm": {
+            "failed": [
+              "hold_deadline"
+            ],
+            "margins": {
+              "elapsed_s": 0.012500000000000178,
+              "forearm_mass_kg": 0.03136163076923065,
+              "peak_stress_pa": 61931.64605503305,
+              "tip_displacement_m": 1.9722713651002439e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [
+          "2mm"
+        ],
+        "selected": [
+          "2mm"
+        ],
+        "status": "selected"
+      }
+    },
+    "lower_mass_and_stress": {
+      "extended": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.2,
+          "peak_stress_pa": 150000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa"
+            ],
+            "margins": {
+              "elapsed_s": 0.7625000000000002,
+              "forearm_mass_kg": 0.017765784615384445,
+              "peak_stress_pa": -41797.164493558055,
+              "tip_displacement_m": 1.2733939284333585e-08
+            }
+          },
+          "3mm": {
+            "failed": [
+              "forearm_mass_kg"
+            ],
+            "margins": {
+              "elapsed_s": 0.012500000000000178,
+              "forearm_mass_kg": -0.06863836923076932,
+              "peak_stress_pa": 11931.646055033052,
+              "tip_displacement_m": 1.9722713651002439e-07
+            }
+          }
+        },
+        "deadline": "extended",
+        "qualified": [],
+        "selected": [],
+        "status": "no_feasible_design"
+      },
+      "strict": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.2,
+          "peak_stress_pa": 150000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa"
+            ],
+            "margins": {
+              "elapsed_s": 0.7625000000000002,
+              "forearm_mass_kg": 0.017765784615384445,
+              "peak_stress_pa": -41797.164493558055,
+              "tip_displacement_m": 1.2733939284333585e-08
+            }
+          },
+          "3mm": {
+            "failed": [
+              "forearm_mass_kg",
+              "hold_deadline"
+            ],
+            "margins": {
+              "elapsed_s": 0.012500000000000178,
+              "forearm_mass_kg": -0.06863836923076932,
+              "peak_stress_pa": 11931.646055033052,
+              "tip_displacement_m": 1.9722713651002439e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [],
+        "selected": [],
+        "status": "no_feasible_design"
+      }
+    },
+    "lower_stress": {
+      "extended": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.3,
+          "peak_stress_pa": 150000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa"
+            ],
+            "margins": {
+              "elapsed_s": 0.7625000000000002,
+              "forearm_mass_kg": 0.11776578461538442,
+              "peak_stress_pa": -41797.164493558055,
+              "tip_displacement_m": 1.2733939284333585e-08
+            }
+          },
+          "3mm": {
+            "failed": [],
+            "margins": {
+              "elapsed_s": 0.012500000000000178,
+              "forearm_mass_kg": 0.03136163076923065,
+              "peak_stress_pa": 11931.646055033052,
+              "tip_displacement_m": 1.9722713651002439e-07
+            }
+          }
+        },
+        "deadline": "extended",
+        "qualified": [
+          "3mm"
+        ],
+        "selected": [
+          "3mm"
+        ],
+        "status": "selected"
+      },
+      "strict": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.3,
+          "peak_stress_pa": 150000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa"
+            ],
+            "margins": {
+              "elapsed_s": 0.7625000000000002,
+              "forearm_mass_kg": 0.11776578461538442,
+              "peak_stress_pa": -41797.164493558055,
+              "tip_displacement_m": 1.2733939284333585e-08
+            }
+          },
+          "3mm": {
+            "failed": [
+              "hold_deadline"
+            ],
+            "margins": {
+              "elapsed_s": 0.012500000000000178,
+              "forearm_mass_kg": 0.03136163076923065,
+              "peak_stress_pa": 11931.646055033052,
+              "tip_displacement_m": 1.9722713651002439e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [],
+        "selected": [],
+        "status": "no_feasible_design"
+      }
+    }
+  },
+  "schema": "daedalus.bc_detour_selection.v1",
+  "scope": "Minimum forearm mass, inclusive caps, all mass ties retained. Strict requires both original 72-command hold deadlines; extended permits the recorded 24 additional commands per hold. Elapsed time is the completed route. Conservative screening maxima pool the full-route 48 Hz gravity estimates and 192 Hz instantaneous moving-leg responses. Tip means the forearm end. Caps are illustrative engineering queries; material allowables, vibration and between-sample extrema are unassessed.",
+  "source_sha256": {
+    "deadline": "e762a8c85d747bf388cf51a2f62f4cf5edfdfa29256c6297fb41f5bc09c66c74",
+    "response": "c604272e60589b776c0f7725e652066b6ef819570d8b048b82bbf49b1607c897",
+    "structure": "60030188283fba65f25964a6f0c7e06a448a5bd69e282c5853a6d11be57165be",
+    "timing": "844075cf1d851d486b63e2b6251b39106f2a5b2015a2bbaaab1cc10eec43e512"
+  }
+}

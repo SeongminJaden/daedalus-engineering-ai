@@ -3618,3 +3618,5 @@ The [192 Hz replay](pai-4-demonstrations.md#acceleration-during-the-two-moving-l
 The [root load comparison](pai-4-demonstrations.md#forearm-root-loads-during-wrist-motion) measures the change in bending magnitude at matched poses before estimating deflection. Gravity dominates the two sampled wrist motions under the centered load.
 
 The [instantaneous beam calculation](pai-4-demonstrations.md#beam-response-under-inertial-loading) compares the same 400 achieved moving states under two load models. The lighter wall has higher peak stress and tip deflection but shorter settling time in this simulation.
+
+The [two-design screen](pai-4-demonstrations.md#forearm-selection-under-explicit-constraints) separates a structural constraint from a controller deadline. At an illustrative 150 kPa stress cap only the 3 mm arm passes the structural screen, and it needs longer holds.
