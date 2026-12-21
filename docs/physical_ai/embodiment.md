@@ -3500,3 +3500,5 @@ The [two-pose calibration](pai-4-demonstrations.md#estimating-payload-before-app
 The [2 mm forearm replay](pai-4-demonstrations.md#dynamic-approach-with-a-thinner-forearm) gained 0.222 N·m of approach torque headroom at equal release time under matched compensation. Compare its subsequent task against the 3 mm arm using each design’s release state.
 
 The [paired loaded task](pai-4-demonstrations.md#loaded-task-with-a-thinner-forearm) holds the clone and payload fixed while changing the forearm wall and matching the controller to each arm. This measures the combined effect of design and compensation.
+
+The [controller mismatch experiment](pai-4-demonstrations.md#controller-mismatch-after-a-wall-change) separates the controller model from the installed geometry. Record both identities when comparing design changes under frozen control.

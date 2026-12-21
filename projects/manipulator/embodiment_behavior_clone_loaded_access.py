@@ -13,10 +13,12 @@ SOURCE_SHA = "3ecd05bce2037129f0f74b8a8122ba5874241dd39fb2fb1dd1bb59ca17d60e4a"
 STEPS = 4
 
 
-def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,controller_payload_kg=0.,record_poses=False):
+def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,controller_payload_kg=0.,record_poses=False,controller_arm=None):
     if steps not in (4,8) or not np.isfinite(controller_payload_kg) or controller_payload_kg<0:
         raise ValueError("Unsupported integration rate or controller mass")
     torque=(partial(payload.torque,payload_kg=controller_payload_kg) if controller_payload_kg else model.torque)
+    command_arm = arm if controller_arm is None else controller_arm
+    command_delta = delta if controller_arm is None else model.yaw_delta(command_arm.link("base_column"),model.source.DENSITY)
     q,v=state
     states,commands,trace=[],[],[]
     peak=0.
@@ -34,7 +36,7 @@ def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,con
             break
         if i==len(refs)-1:
             break
-        request=torque(arm,q,v,accel+fb.KP*(goal-q)+fb.KD*(speed-v),None,delta=delta)
+        request=torque(command_arm,q,v,accel+fb.KP*(goal-q)+fb.KD*(speed-v),None,delta=command_delta)
         if not np.isfinite(request).all():
             status="nonfinite_request"
             failure=dict(tick=i)
@@ -65,11 +67,11 @@ def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,con
     return (q,v),result
 
 
-def run_loaded_state(arm,start,end,stand_start,plant_payload_kg,*,steps=STEPS,controller_payload_kg=0.):
+def run_loaded_state(arm,start,end,stand_start,plant_payload_kg,*,steps=STEPS,controller_payload_kg=0.,controller_arm=None):
     delta=model.yaw_delta(arm.link("base_column"),model.source.DENSITY)
     solve=partial(payload.acceleration,delta=delta,payload_kg=plant_payload_kg)
     refs=[fb.dynamics.quintic(start,end,i/96,2.) for i in range(97)]
-    options=dict(steps=steps,controller_payload_kg=controller_payload_kg)
+    options=dict(steps=steps,controller_payload_kg=controller_payload_kg,controller_arm=controller_arm)
     state,approach=simulate(arm,(start,np.zeros(arm.dof)),refs,delta,solve,stand_start,**options)
     row=dict(approach=approach,hold=None)
     if approach["termination"]=="complete":

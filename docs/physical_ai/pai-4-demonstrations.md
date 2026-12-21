@@ -770,3 +770,16 @@ Each arm carried 250 g from its own qualified release state. The controller used
 The thinner section gained 0.1685 N·m of torque headroom. No command clipped. Its four waypoint errors were 0.0724, 0.1076, 0.1268 and 0.1280 mm against a 1 mm limit. The 48 Hz clearance samples leave intersample motion unresolved. Elastic deformation remains a separate static calculation, so the small RMS difference cannot establish physical accuracy.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_thin_task` for the [2 mm trace](embodiment-behavior-clone-thin-task-v1.json) paired with the [3 mm control](embodiment-behavior-clone-loaded-task-v1.json).
+
+### Controller mismatch after a wall change
+
+We held the 2 mm plant, 250 g payload, route and feedback gains fixed. Only the controller’s arm model varied. Release required position error at most 0.5 mm and speed at most 1 mm/s for 13 consecutive observations at 48 Hz.
+
+| Controller wall | Approach endpoint error | Approach torque headroom | Hold endpoint error | Hold endpoint speed | Release |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 2 mm | 1.497 mm | 5.367 N·m | 0.0724 mm | 0.3191 mm/s | Tick 40 |
+| 3 mm | 14.759 mm | 5.484 N·m | 10.820 mm | 0.0804 mm/s | Failed at tick 72 |
+
+The endpoints occur at different times because the matched controller qualified early. With the old model, the arm slowed below the speed threshold while missing the position limit by more than a factor of 21. Both approach and hold passed sampled clearance checks with zero clips. The release gate prevented the downstream task from starting.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_thin_mismatch` to reproduce the [failed approach and hold](embodiment-behavior-clone-thin-mismatch-v1.json). The result covers one simulated development trajectory with rigid links and exact state feedback.

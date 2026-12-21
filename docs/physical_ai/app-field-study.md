@@ -841,3 +841,5 @@ At 6000 rpm evaluate the closest edge pair in addition to the regular phase grid
 For future encoder exports, report the phase fraction with a count deficit alongside regular clock samples. The [WEB phase intervals](encoder-web-615-phase.json) illustrate how fixed offsets can miss both rare successes and rare failures.
 
 For a future encoder comparison, retain the phase schedule and unwrapped count deficits over 100 turns. The [WEB-derived reference](pai-2-compression.md#repeated-turns-under-phase-drift) provides a synthetic control only. APP measurements remain pending.
+
+For future desktop exports, retain the last A/B state across turns. Include the 0.997 to 0.007 phase wrap as a decoder control. The [stream reference](encoder-web-615-stream.json) covers the source and an archived WEB export only.

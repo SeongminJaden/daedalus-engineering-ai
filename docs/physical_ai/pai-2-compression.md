@@ -14825,3 +14825,18 @@ At 6000 rpm, 100 turns span one second. For each turn we translate the archived 
 Translation preserves the mean over all starting phases. At 4.39 µs, a fixed phase concentrates the losses into a small subset of starts. The returned mesh lost no counts at 4 µs and lost 24 per turn at 10 µs (421.875° cumulative). The source retained every count at both settings. The model excludes within-turn jitter and sampling transients at turn boundaries.
 
 Run `python -m scripts.encoder_phase_drift` to regenerate the [phase distributions](encoder-web-615-drift.json) from the frozen single-turn archive.
+
+### Decoder continuity at the turn boundary
+
+We sampled both channels directly at 65,536 positions per turn and carried the last two-bit state into the next turn. Each run spans 100 turns with the phase step applied at zero angle. An initial sample from the preceding turn initializes the decoder. Simultaneous channel changes contribute zero signed counts.
+
+| Initial phase | Step | Missing counts at 4.39 µs | Missing counts at 5 µs |
+| ---: | ---: | ---: | ---: |
+| 0.657 | 0 | 400 | 800 |
+| 0.657 | 1/1024 | 14 | 622 |
+| 0.657 | 1/100 | 4 | 364 |
+| 0.997 | 1/100 | 4 | 364 |
+
+Each source run retained all 204,800 counts. For the returned mesh, each invalid transition corresponded to two missing counts in these runs. All 1,600 per-turn totals agreed with independent decoding, including the first phase wrap from 0.997 to 0.007. This tests one seam and discrete phase steps. Continuous frequency mismatch remains open.
+
+Run `python -m scripts.encoder_stream returned.glb` for the [stream comparison](encoder-web-615-stream.json). The source partition at 4.39 µs is computed from the source mesh because the single-turn archive omits that setting.

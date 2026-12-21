@@ -1386,3 +1386,5 @@ The [wall and tare comparison](embodiment-behavior-clone-wall-tare-v1.json) sepa
 The [thin forearm archive](embodiment-behavior-clone-thin-access-v1.json) pairs two arm identifiers on the same route and references the prior 3 mm control. Use the 2 mm release state only with its own plant and controller geometry. The design pair remains in the development split.
 
 The [2 mm loaded task](embodiment-behavior-clone-thin-task-v1.json) continues the thinner arm’s qualified approach. Pair it with the [3 mm control](embodiment-behavior-clone-loaded-task-v1.json) for rigid simulation comparisons. Keep each approach and continuation together when assigning splits.
+
+Keep the [stale controller trial](embodiment-behavior-clone-thin-mismatch-v1.json) with the matched thin-arm approach in the development split. Preserve its final state and failed release. Downstream tracking metrics are undefined for this trial.

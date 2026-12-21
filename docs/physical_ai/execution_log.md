@@ -17508,3 +17508,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 The matched 2 mm arm completed all 72 loaded updates and passed four waypoints. Relative to the 3 mm control, torque headroom increased by 0.1685 N·m and tracking RMS increased by 0.0004 mm in rigid simulation. Next isolate controller mismatch by retaining the 3 mm compensation on the 2 mm plant during approach and hold. Record clipping and release eligibility.
 
 Offline WEB 615 integration at 4.39 µs gave the same 0.3978° mean deficit across three phase schedules over 100 turns. Next carry decoder state across turn boundaries at selected offsets and compare with the independent-turn prediction. All 17 reports remain New. No reply or change beyond 2.0.16 was observed. The optimization quote remains unverified. APP access, device eligibility and billing remain open. No service run or cloud launch.
+
+### 2026-12-21 KST — Controller mismatch and continuous decoder state
+
+The [stale 3 mm model](pai-4-demonstrations.md#controller-mismatch-after-a-wall-change) left 10.820 mm of error on the 2 mm simulated plant after 72 hold ticks with zero clips. Next test model correction at the failed state without resetting joints or velocity. Compare with continued stale compensation over an equal recovery window and retain the original failure.
+
+[WEB 615 stream decoding](pai-2-compression.md#decoder-continuity-at-the-turn-boundary) agreed with all 1,600 independent turn counts. Next test a constant sampling frequency offset distributed within turns, fixing the physical observation interval and reporting partial end samples. All 17 reports remain New with no replies, changelog 2.0.16. No WEB run pending a verified quote. APP eligibility and billing remain unresolved. No cloud resources launched.
