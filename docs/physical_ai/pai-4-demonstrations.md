@@ -871,3 +871,16 @@ The matched run needed another 0.458 s to establish a 250 ms dwell. The stale mo
 A pose chosen for static identifiability can be inaccessible under the very model mismatch the experiment aims to detect. Treating the requested pose as the observed calibration pose would hide this failure. The dwell check covers tool position and speed only. Sensor settling, torque acquisition and the second leg remain open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_calibration_leg` to reproduce the [arrival and hold states](embodiment-behavior-clone-calibration-leg-v1.json).
+
+### Static predictions at the simulated hold poses
+
+We paired the original start with each simulated terminal posture and recomputed the ambiguity threshold under hypothetical static loading. The planned threshold was 0.023464 N·m. We also replayed the final hold command and subtracted the 2 mm plant’s predicted gravity torque at the instant of issue, one control interval before the terminal state.
+
+| Controller | Static ambiguity threshold | Shoulder residual | Elbow residual | Position and speed dwell |
+| --- | ---: | ---: | ---: | --- |
+| Matched | 0.023463 N·m | −0.295 mN·m | −0.108 mN·m | Passed |
+| Stale | 0.023676 N·m | +0.026 mN·m | +0.039 mN·m | Failed |
+
+Both postures retain model separation at the assumed 0.001 N·m reading bound. The stale run has smaller command residuals despite missing the target by 19.030 mm. A small residual alone cannot qualify a calibration pose. Sensor readings remain unavailable in both cases.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_calibration_signal` for the [time-aligned commands and static predictions](embodiment-behavior-clone-calibration-signal-v1.json).

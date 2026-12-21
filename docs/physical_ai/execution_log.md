@@ -17550,3 +17550,9 @@ The [ambiguity threshold](pai-4-demonstrations.md#when-two-wall-models-fit-the-s
 [Calibration access](pai-4-demonstrations.md#reaching-the-selected-calibration-pose) required 22 extra hold updates with matched compensation. The stale model ended 19.030 mm off target. Next evaluate whether static model separation survives at the actual final joint configurations. Compare the rigid static torque prediction with the commanded hold torque before assuming a usable sensor reading. Preserve the failed position gate.
 
 [WEB 400 continuous bounds](pai-2-compression.md#travel-limits-with-continuous-commands) excluded all four travel failures even without quantization. Next quantify the largest admissible endpoint error per site at fixed 80 µm travel, with boundary witnesses. All 17 reports remain New without replies, release 2.0.16. No WEB run pending a verified quote. APP device eligibility and billing remain open. No provisioning.
+
+### 2026-12-21 KST — Simulated hold signals and endpoint error bounds
+
+[Command replay](pai-4-demonstrations.md#static-predictions-at-the-simulated-hold-poses) preserved static model separation at both simulated final poses. The stale run retained a failed position gate despite smaller command residuals. Next evaluate residuals over the full 250 ms window, using each command’s own pose and preserving position failures. Keep sensor data absent.
+
+[WEB 400 endpoint limits](workcell-web-400-jaw-allowance.json) bracket the tightest of four travel-limited sites between 0.4394 and 0.4401 µm. Next test whether the three jaw-only failures persist when choosing a task-specific subset of jaw orientations. Retain all four directional residuals for comparison. All 17 reports remain New without replies, release 2.0.16. No service run pending a verified quote. APP device eligibility and billing remain open. No cloud launch.

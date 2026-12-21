@@ -1400,3 +1400,5 @@ Keep the [boundary readings](embodiment-behavior-clone-ambiguity-v1.json) with t
 The [36 calibration pairs](embodiment-behavior-clone-pose-pairs-v1.json) share nine reference poses from a single development approach. Keep the rankings together. Static torque predictions at these poses do not constitute independent dynamic episodes.
 
 The [first calibration leg](embodiment-behavior-clone-calibration-leg-v1.json) retains requested joints, simulated joint states and tool transforms at arrival and hold termination. Keep the timeout as a failed acquisition opportunity. Neither case contains a measured torque sample.
+
+The [calibration signal replay](embodiment-behavior-clone-calibration-signal-v1.json) distinguishes the issuing state and applied command from the terminal posture. The static sensor field remains null for both holds.

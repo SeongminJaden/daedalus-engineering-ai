@@ -319,3 +319,5 @@ The [grid command comparison](pai-2-compression.md#grid-commands-under-positioni
 The [grid-origin sweep](pai-2-compression.md#command-grid-origin-sensitivity) found two phase-sensitive sites at smaller errors. At 5 µm error, all 25 tested origins retained the same seven WEB 400 failures.
 
 [Continuous command bounds](pai-2-compression.md#travel-limits-with-continuous-commands) show that all four travel failures persist after removing quantization at 5 µm endpoint error. This extends the original WEB 400 report.
+
+[Endpoint error limits](pai-2-compression.md#maximum-endpoint-error-under-bounded-travel) identify bushing-3-6 as the tightest of the four travel-limited WEB 400 sites. Its feasible radius falls below 0.441 µm.

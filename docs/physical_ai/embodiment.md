@@ -3512,3 +3512,5 @@ The [continuous ambiguity threshold](pai-4-demonstrations.md#when-two-wall-model
 [Calibration pose selection](pai-4-demonstrations.md#choosing-two-calibration-poses-along-the-approach) treats measurement location as a design variable. Compare separation with retiming cost and the point at which the controller can use the new estimate.
 
 [Dynamic access to the selected pose](pai-4-demonstrations.md#reaching-the-selected-calibration-pose) failed with the stale controller. Evaluate whether a candidate measurement is reachable before using its predicted separation to select an arm model.
+
+[Static separation at the final poses](pai-4-demonstrations.md#static-predictions-at-the-simulated-hold-poses) survived the stale controller’s position failure. Keep position eligibility independent of predicted signal separation.

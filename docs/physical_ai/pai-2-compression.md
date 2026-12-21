@@ -14922,3 +14922,18 @@ Four WEB 400 sites exceeded the 80 µm travel allowance at all 25 tested grid or
 Even the closest case exceeds the allowance by approximately 0.599 µm with continuous commands. Finer grid spacing alone cannot resolve any of these four cases under the stated error model. Each continuous solution lies within the original command radii. The source pin sweep passed for the limiting facet displacement of each continuous and fine-grid witness. The three separate jaw-only failures are excluded.
 
 Run `python -m scripts.workcell_jaw_resolution` to regenerate the [bounds and command pairs](workcell-web-400-jaw-resolution.json).
+
+### Maximum endpoint error under bounded travel
+
+We varied the common radius of two independent error disks at the four travel-limited WEB 400 sites with an 80 µm travel limit. Increasing the radius shrinks both feasible command regions and adds twice the radius to worst-case travel. Bisection therefore brackets the largest feasible radius. The table rounds feasible values down and excluded values up.
+
+| Site | Feasible radius (µm) | Excluded radius (µm) |
+| --- | ---: | ---: |
+| bushing-1-2 | 2.9699 | 2.9706 |
+| bushing-2-0 | 1.9201 | 1.9208 |
+| bushing-2-2 | 4.8889 | 4.8896 |
+| bushing-3-6 | 0.4394 | 0.4401 |
+
+Bushing-3-6 sets the tightest limit for these four sites. The bounds use continuous commands and a source pin sweep at the limiting facet. They describe the numerical geometry model. They do not establish manufacturing accuracy or resolve the three separate jaw failures.
+
+Run `python -m scripts.workcell_jaw_allowance` for the [boundary commands and travel bounds](workcell-web-400-jaw-allowance.json).
