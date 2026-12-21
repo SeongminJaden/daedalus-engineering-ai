@@ -1381,3 +1381,17 @@ We evaluated six unused archived configurations against the four matched load pa
 Tick 96 already ends the planned 158-update route through ticks 0, 36 and 72. It ranks first by worst-case margin and added motion, yet both pose-dependent examples still overlap. Ticks 48 and 60 reject both fixed pairs. Neither resolves the pose-dependent ambiguity. Costs exclude settling and acquisition. This static screen does not establish dynamic feasibility or identification over all possible loads.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_extra_pose` for [the ranked candidates and nonlinear replays](embodiment-behavior-clone-extra-pose-v1.json).
+
+### Calibration detours from tick 72
+
+We varied the elbow, wrist roll and wrist pitch individually by ±5°, ±15° and ±30° from the planned pose at tick 72. Each detour retraces its outbound path. We checked travel and evaluated outer-box clearance and static gravity torque at 13 poses per path with a 250 g load at the tool center. All 18 candidates passed these screens. Fifteen rejected all four archived load pairs. The three negative elbow offsets retained at least one competing explanation.
+
+| Nondominated wrist roll | Worst lower margin above 2 mN·m | Round trip updates | Added motion time |
+| --- | ---: | ---: | ---: |
+| +5° | 28.518 mN·m | 50 | 1.042 s |
+| +15° | 86.065 mN·m | 84 | 1.750 s |
+| +30° | 166.945 mN·m | 120 | 2.500 s |
+
+The +5° roll gives the largest lower margin among the shortest detours. Times assume quintic motion limited to 1 rad/s and 2 rad/s², with each leg rounded up to a 48 Hz update. They exclude settling and acquisition. Rejecting these four fitted pairs leaves open whether other loads can explain the extended sequence. Dynamic tracking and clearance between samples remain unverified.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_offroute` for [the 18 candidates and their limiting margins](embodiment-behavior-clone-offroute-v1.json).

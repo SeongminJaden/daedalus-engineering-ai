@@ -395,3 +395,5 @@ WEB 400 · [Timestamp gaps](pai-2-compression.md#timestamp-gaps-and-split-contac
 WEB 400 · [Abstention under hidden interruptions](pai-2-compression.md#abstention-under-hidden-interruptions) tested synthetic gaps on the archived duration. No service submission.
 
 WEB 400 · [Acquisition jitter](pai-2-compression.md#hidden-breaks-under-acquisition-jitter) produced identical synthetic observations with and without an interruption. No new service issue.
+
+WEB 400 · [Ramp comparison](pai-2-compression.md#motion-cost-of-the-lane-2-correction) preserved a positive clearance bound while reducing prescribed jerk. This offline route study adds no service report.

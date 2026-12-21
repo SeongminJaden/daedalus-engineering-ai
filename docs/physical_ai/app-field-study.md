@@ -931,3 +931,5 @@ Use the [split-contact timing control](pai-2-compression.md#timestamp-gaps-and-s
 Before applying the [three-way timing check](pai-2-compression.md#abstention-under-hidden-interruptions) to any future APP export, specify a minimum detectable break and report unknown traces separately from observed clearance.
 
 For future APP contact traces, distinguish scheduled timestamps from actual acquisition times. Use the [hidden-break control](pai-2-compression.md#hidden-breaks-under-acquisition-jitter) to test the reported timing uncertainty.
+
+For a future APP export, compare the original and longer [quintic ramps](pai-2-compression.md#motion-cost-of-the-lane-2-correction) using the same registration box. Treat jerk as a command property and recompute geometric margins on the new mesh.

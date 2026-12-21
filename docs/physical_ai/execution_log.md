@@ -17778,3 +17778,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Six archived candidates](pai-4-demonstrations.md#screening-a-fourth-observation) retained both pose-dependent ambiguities. Next search a bounded set of off-route joint configurations around tick 72, screen travel, clearance and static torque, then rank discrimination against the four witnesses and added motion. Preserve unsuccessful cases.
 
 [Timing uncertainty](pai-2-compression.md#hidden-breaks-under-acquisition-jitter) can hide a 2 ms break even at 1,250 Hz. Next calculate peak lateral velocity, acceleration and jerk for the already verified lane 2 quintic correction at multiple scan speeds. Compare longer ramps using the same continuous geometric bounds. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Wrist roll detours and probe ramp costs
+
+[Three wrist roll detours](pai-4-demonstrations.md#calibration-detours-from-tick-72) form the cost and margin frontier. Next refit admissible loads and encoder offsets over all four poses for +5°, +15° and +30° on both release triples. Compare exact-angle separation and nonlinear ambiguity under the earlier error budgets. Retain unresolved cases.
+
+[WEB 400 ramp lengths](pai-2-compression.md#motion-cost-of-the-lane-2-correction) reduced peak jerk at the expense of integrated lift. Next compare a seventh-degree profile with zero endpoint jerk at matched lift, ramp length and speed. Recheck clearance and acceleration tradeoffs. All 17 reports remain New without replies on 2.0.16. No cloud launch or service job. WEB quote and APP eligibility and billing remain pending.

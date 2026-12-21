@@ -1476,3 +1476,5 @@ The [fixed-bias examples](embodiment-behavior-clone-encoder-bias-v1.json) use on
 The [matched fit archive](embodiment-behavior-clone-matched-bias-v1.json) retains one fixed load per hypothesis. Compare the two error models within each trajectory and keep their shared fixed-bias controls in the same split.
 
 Preserve all six [fourth-observation candidates](embodiment-behavior-clone-extra-pose-v1.json), including the overlapping nonlinear replays. Added motion uses the planned endpoint at tick 96 and excludes acquisition.
+
+Retain the full [detour screen](embodiment-behavior-clone-offroute-v1.json) with all 18 proposals. Separate sampled geometry, gravity torque, witness rejection and prescribed motion cost from executed rollouts.

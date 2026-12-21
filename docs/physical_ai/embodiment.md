@@ -3588,3 +3588,5 @@ The [sufficient release bounds](pai-4-demonstrations.md#sufficient-angle-bounds-
 [Matched load fitting](pai-4-demonstrations.md#matched-encoder-and-load-fits) exposed ambiguity at 0.006174° and 0.008978° with pose-dependent errors. Test additional observations against the same competing load pairs before extending the calibration route.
 
 [Six archived observations](pai-4-demonstrations.md#screening-a-fourth-observation) failed to exclude either pose-dependent load pair. Explore new joint configurations before adding an on-route calibration stop.
+
+The [wrist roll detours](pai-4-demonstrations.md#calibration-detours-from-tick-72) reject all four historical load pairs. Refit the competing loads over all four poses before selecting a motion for dynamic replay.

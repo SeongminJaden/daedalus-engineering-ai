@@ -15462,3 +15462,18 @@ With one dropped tick, the maximum interval between acquisitions is twice the no
 At ±0.20 ms the clock must exceed 1,250 Hz to exclude this hidden interruption for all phases. At equality both samples can fall exactly on its boundaries. Ignoring the timing error incorrectly labeled the split trace as sustained contact at 1,200 and 1,250 Hz. The revised detector expands possible gaps and shortens guaranteed hit spans by twice the timing error. The result assumes a minimum interruption of 2 ms and ideal binary readings.
 
 Run `python -m scripts.workcell_probe_clock` for [timing bounds and example traces](workcell-web-400-probe-clock.json).
+
+### Motion cost of the lane 2 correction
+
+We held the 0.25 mm lift constant from X = 540 to 610 mm and extended both quintic ramps symmetrically. The registration box allowed ±0.5 mm in X, ±0.05 mm in Y and ±1 mm in Z. The continuous sphere clearance lower bounds remained above 0.223 mm on the source and 0.0399 mm on the WEB 400 export for all four profiles.
+
+| Ramp length | Peak Y speed (mm/s) | Peak Y acceleration (mm/s²) | Peak one-sided Y jerk (mm/s³) | Integrated lift over X (mm²) |
+| ---: | ---: | ---: | ---: | ---: |
+| 30 mm | 3.906 | 100.234 | 8,680.56 | 25.0 |
+| 60 mm | 1.953 | 25.059 | 1,085.07 | 32.5 |
+| 120 mm | 0.977 | 6.265 | 135.63 | 47.5 |
+| 240 mm | 0.488 | 1.566 | 16.95 | 77.5 |
+
+At a constant X speed of 250 mm/s, doubling ramp length reduces peak jerk by a factor of eight while increasing the distance over which the probe departs from the original scan. The quintic joins have continuous acceleration and discontinuous jerk. These are prescribed kinematics. The clearance calculation does not include additional tracking error or inspection response.
+
+Run `python -m scripts.workcell_probe_ramps workcell_glb.low.glb` for [motion peaks and per-piece clearance bounds](workcell-web-400-probe-ramps.json) at 125, 250 and 500 mm/s.
