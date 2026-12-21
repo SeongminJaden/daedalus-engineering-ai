@@ -17652,3 +17652,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Load ambiguity](pai-4-demonstrations.md#uncertain-load-position-and-mass) begins at a numerical cube half-width of 39.632 mm for 200 to 300 g. Next test an existing second pose while keeping each candidate mass and tool-frame center fixed across poses. Separate rejection of the archived example from separation of the full envelope.
 
 [Probe registration](pai-2-compression.md#probe-registration-and-cable-clearance) retained 42.240 ms of common contact on cable 2 across bounded translations. Next bound orientation sensitivity about the tip center, keeping the translation envelope and source controls. All 17 reports remain New without replies on 2.0.16. WEB quote and APP eligibility and billing remain pending. No new service job or cloud allocation.
+
+### 2026-12-21 KST — Two-pose ambiguity and probe tilt
+
+[Two nominal poses](pai-4-demonstrations.md#a-second-pose-can-leave-both-walls-plausible) leave a different pair of loads indistinguishable. Next screen the remaining archived pose candidates for a third reading that separates the entire envelope using fixed per-design mass and center. Preserve unsuccessful choices and validate the best margin independently.
+
+[Probe tilt](pai-2-compression.md#inspection-tip-rotation) preserved the lane 2 distinction through 1.25°. At 2.5° a source contact is possible. Next evaluate a practical recovery using a revised rigid tip shape or standoff, retaining all eight lanes and the negative clearance control. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

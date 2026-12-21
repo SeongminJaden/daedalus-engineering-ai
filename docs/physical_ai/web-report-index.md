@@ -353,3 +353,5 @@ Jobs 400, 617 and 619 — [sampled contact duration](pai-2-compression.md#cable-
 Jobs 400, 617 and 619 — [clock jitter](pai-2-compression.md#clock-jitter-and-cable-inspection) can change sampled labels on the same trace. The continuous contact evidence remains unchanged.
 
 Job 400 — [probe registration](pai-2-compression.md#probe-registration-and-cable-clearance) leaves at least 10.560 mm of contact on exported cable 2 while all eight source lanes clear. This extends the existing cable report.
+
+Job 400 — [tip rotation](pai-2-compression.md#inspection-tip-rotation) preserves the source and export distinction through 1.25° under the stated translation bounds. The 2.5° source counterexample limits that claim.

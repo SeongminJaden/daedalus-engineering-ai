@@ -15150,3 +15150,13 @@ We allowed the tip to translate by ±0.5 mm along X, ±0.05 mm along Y and ±1 m
 All eight source lanes and seven of the eight job 400 lanes cleared the expanded box throughout the sweep. On exported cable 2 the common box intersected the surface from 2.183803 to 2.226043 s. Every allowed translation therefore intersects the jacket for at least 42.240 ms, equivalent to 10.560 mm of travel at 250 mm/s. We also checked the eight extreme translations directly. The outer interval of 2.157668 to 2.242643 s bounds possible contact times across translations.
 
 This local replay holds tip orientation fixed and excludes deformation. Run `python -m scripts.workcell_cable_registration workcell_glb.low.glb` with the original job 400 export for the [lane intervals](workcell-web-400-cable-registration.json).
+
+### Inspection tip rotation
+
+We retained the translation limits and allowed the rectangular tip to rotate about its center around any axis. Each rotated basis vector has a transverse component bounded by the sine of the angle limit. For each coordinate we multiplied this bound by the Euclidean norm of the other two half-lengths. Adding that amount to the translation margin gives a containing box. Applying the same argument to the inverse rotation gives a common inner box.
+
+At 1.25° every source lane cleared the outer box. Exported cable 2 intersected the inner box for 24.358 ms, or 6.089 mm at 250 mm/s. Outer intersections alone leave the result unresolved.
+
+At 2.5° the source itself can intersect the tip. A rotation about (−1, 0, 1) normalized to unit length, with −0.05 mm Y and +1 mm Z translation, placed a source vertex inside the tip near X = 575.64 mm. The nominal comparison therefore cannot be extended to that entire orientation range.
+
+Run `python -m scripts.workcell_cable_tilt workcell_glb.low.glb` with job 400 for the [bounds and source vertex](workcell-web-400-cable-tilt.json).

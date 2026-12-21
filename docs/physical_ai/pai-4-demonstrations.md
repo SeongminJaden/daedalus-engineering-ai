@@ -1100,3 +1100,18 @@ We minimized the cube half-width by scaling both mass and first moment differenc
 At overlap the selector must abstain. These are static model calculations. The cube describes uncertainty in load position and gives no mechanical load rating.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_load_envelope` for the [load coordinates, torques and channel errors](embodiment-behavior-clone-load-envelope-v1.json).
+
+### A second pose can leave both walls plausible
+
+We kept each candidate load fixed in the tool frame at the start and at the nominal tick 60 calibration pose. At tick 60 the previous boundary example gave shoulder and elbow differences of 175.660 and 180.266 mN·m. Both exceeded the 2 mN·m overlap limit.
+
+We then minimized the largest of the four absolute torque differences over 200 to 300 g and ±100 mm per tool axis. The following alternative explanations agreed at both poses to within 10⁻¹² N·m using unrounded parameters.
+
+| Wall | Mass | Tool-frame center in mm |
+| --- | ---: | --- |
+| 2 mm | 286.404 g | (−94.439, −7.949, 0) |
+| 3 mm | 200.000 g | (0, 0, 0) |
+
+The linear program uses one mass and three first moments per candidate across all four readings. A separate gravity calculation with the point Jacobian reproduced both predictions. The second pose eliminates the earlier example while leaving an ambiguity elsewhere in the envelope. The selector must abstain for the shared reading. This test uses prescribed static poses and excludes settling error.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_load_pair` for the [two-pose comparison](embodiment-behavior-clone-load-pair-v1.json).

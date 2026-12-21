@@ -1,0 +1,125 @@
+{
+  "archived_witness": {
+    "common_reading_possible_by_pose": [
+      true,
+      false
+    ],
+    "difference_nm": [
+      0.002000000000000668,
+      -0.002000000000000224,
+      0.17565957443016833,
+      0.1802661692853622
+    ],
+    "ideal_torques_nm": [
+      [
+        -4.127400203305989,
+        -2.1843791460111976,
+        3.25042082408824,
+        1.0127431225714854
+      ],
+      [
+        -4.129400203305989,
+        -2.1823791460111974,
+        3.0747612496580716,
+        0.8324769532861231
+      ]
+    ]
+  },
+  "center_half_width_m": 0.1,
+  "channels": [
+    "j2_shoulder",
+    "j3_elbow"
+  ],
+  "closest_models": [
+    {
+      "center_tool_m": [
+        -0.09443881695528059,
+        -0.007949425107048914,
+        0.0
+      ],
+      "mass_kg": 0.2864041538461538,
+      "wall_mm": 2
+    },
+    {
+      "center_tool_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_kg": 0.2,
+      "wall_mm": 3
+    }
+  ],
+  "conservative_separation_margin_nm": -0.002,
+  "content_sha256": "c553cde939cd01783569a510e6ea379353d50ebe4aa945d14584c28dcbdf7c6d",
+  "full_envelope_status": "ambiguous",
+  "mass_limits_kg": [
+    0.2,
+    0.3
+  ],
+  "minimax_gap": {
+    "lower_nm": 0.0,
+    "projection_weights": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "upper_nm": 1.0007216449660063e-12
+  },
+  "minimizing_replay": {
+    "common_reading_possible_by_pose": [
+      true,
+      true
+    ],
+    "difference_nm": [
+      0.0,
+      4.440892098500626e-16,
+      0.0,
+      -1.1102230246251565e-16
+    ],
+    "ideal_torques_nm": [
+      [
+        -3.93886877973537,
+        -2.0181372773634694,
+        3.0454207588912796,
+        0.833412794632611
+      ],
+      [
+        -3.93886877973537,
+        -2.01813727736347,
+        3.0454207588912796,
+        0.8334127946326111
+      ]
+    ]
+  },
+  "per_reading_error_nm": 0.001,
+  "q_rad": [
+    [
+      -0.08325366449304543,
+      2.6179938779914944,
+      0.5235987755982988,
+      -0.007866302358000819,
+      -0.2895759806784855,
+      -3.08001334538303e-19
+    ],
+    [
+      -0.08325366449301895,
+      0.07272032233544445,
+      1.1189590355509873,
+      -0.0154328242834279,
+      -0.16885666314456588,
+      0.007703644207622025
+    ]
+  ],
+  "reference_ticks": [
+    0,
+    60
+  ],
+  "schema": "daedalus.bc_load_pair.v1",
+  "scope": "Synthetic static torque at nominal tick 0 and tick 60 poses. Calibrated channel offsets cancel. Mass and tool-frame center remain constant across channels and poses within each hypothesis. The second pose uses the selected commanded calibration stop. Acquisition, actual settling, sensor validation and uncalibrated offsets are outside this comparison.",
+  "source_sha256": {
+    "poses": "49a4c021dbe8c80320eb63ee1869056d083bba9c4c0b13123db73330cdb8bb4c",
+    "start_envelope": "3ddd5a2a68c5eed08dcc99ebfb02be17f50cd852331ba344f5e57a8c635e0fcd"
+  }
+}

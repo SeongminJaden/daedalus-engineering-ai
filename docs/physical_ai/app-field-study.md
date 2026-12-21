@@ -889,3 +889,5 @@ For a future cable comparison, archive continuous intersection intervals before 
 For future cable sweeps retain timestamps and the geometric contact interval. The [timing control](workcell-web-cable-jitter.json) shows how a 0.5 ms displacement changes the label at 60 Hz without changing the mesh.
 
 Use the [translation envelope](workcell-web-400-cable-registration.json) to bracket each lane on a future APP export. Keep rotation, deformation and the original WEB result separate from the APP measurement.
+
+For a future inspection replay, retain the [1.25° orientation control](workcell-web-400-cable-tilt.json). At 2.5° the source can already intersect the tip, so an export contact alone cannot isolate a change.
