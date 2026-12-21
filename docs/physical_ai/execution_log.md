@@ -17358,3 +17358,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Both calibration transitions](pai-4-demonstrations.md#clearance-during-calibration-motion) failed the ground envelope at the shared start. Next reconcile the base and pedestal representation with the CAD and kinematic frames. Evaluate a raised support on the mirrored path and frozen trajectory, explicitly separating translated task coordinates from fixed world targets. Preserve the original failures.
 
 [Marker sampling](pai-2-compression.md#pixel-sampling-of-paired-tray-marks) met the 5 µm limit for 237/256 noisy pairs at 2048 px and 256/256 at 4096 px. Next propagate actual paired image errors to tray poses and insertion clearance, distinguishing failed localization thresholds from actual contacts. WEB reports remain New (17, no replies), release 2.0.16. No credit use or provisioning pending pricing and APP eligibility.
+
+### Raised support and camera-driven insertion — 2026-12-21 KST
+
+[Support geometry](pai-4-demonstrations.md#raised-support-and-task-coordinates) exposed a local X stock versus local Y shoulder mismatch. A 50 mm lift cleared sampled moving links under the vertical pedestal assumption but left a 50.036 mm fixed-goal error. Next implement an explicit design-specific base stock transform. Check CAD face alignment, mass, centre of mass and inertia against the dynamics representation before retargeting. Preserve original geometry as a negative control.
+
+[Camera replay](pai-2-compression.md#from-paired-image-errors-to-pin-contact) yielded 52 simulated contacts at noisy 1024 px and none at 2048 px despite 19 failed localization thresholds. Next isolate systematic field-scale error from centroid noise using fixed and estimated image scale. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

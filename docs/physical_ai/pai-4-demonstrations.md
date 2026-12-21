@@ -408,3 +408,18 @@ The minimum joint travel margin is 0.522 rad throughout both monotone paths. Tor
 The tracking result remains conditional on acquiring the two measurements. These sampled checks do not establish continuous clearance or physical collision.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_pose_transition` for the [first failures and limiting samples](embodiment-behavior-clone-pose-transition-v1.json).
+
+### Raised support and task coordinates
+
+We raised the unloaded arm by 50 mm and added a 90 mm square support beneath the base. Two descriptions of the base produce different results. The generated hollow stock extends 150 mm along local X. The shoulder joint lies 150 mm along local Y. The distal face centre and shoulder origin differ by 212.132 mm in this frame. Lifting both together preserves that discrepancy.
+
+| Prescribed path | Samples at 96 Hz | Moving links above ground | Support separation margin | Vertical pedestal model | Local X stock model |
+| --- | ---: | ---: | ---: | --- | --- |
+| Mirrored calibration | 193 | 38.164 mm | 37.900 mm | Clear at samples | Overlap |
+| Frozen reference | 145 | 38.164 mm | 37.900 mm | Clear at samples | Overlap |
+
+A vertical pedestal reaches the shoulder. The original base stock envelope still overlaps the forearm at the start of both paths. The two geometry models therefore cannot be used interchangeably. These samples exclude adjacent joint details and do not certify continuous clearance.
+
+For the archived clean tracking endpoint, lifting the goal with the arm preserved the 0.123 mm error. Leaving the world goal fixed increased the error to 50.036 mm with unchanged joint commands. This calculation transforms the archived endpoint. A fixed workpiece requires a new trajectory or a different mount.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_pose_support` with a supported CAD kernel to reproduce the [base dimensions, paths and target scores](embodiment-behavior-clone-pose-support-v1.json).

@@ -3452,3 +3452,5 @@ The [closed-loop calibration experiment](pai-4-demonstrations.md#calibration-err
 The [second-pose design](pai-4-demonstrations.md#designing-the-second-calibration-pose) changes the calibration procedure while holding the learned reference and physical design fixed. Both signed errors passed on the unloaded development trajectory.
 
 The [calibration transition check](pai-4-demonstrations.md#clearance-during-calibration-motion) rejects both tested paths at the common initial pose under the assumed mounting plane. Tracking success alone leaves calibration access unresolved.
+
+The [raised support comparison](pai-4-demonstrations.md#raised-support-and-task-coordinates) separates mount geometry from target placement. The stock base and vertical pedestal disagree even after a rigid lift.

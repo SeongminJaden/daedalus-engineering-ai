@@ -14433,3 +14433,20 @@ We simulated two bright Gaussian spots 140 mm apart across a 180 mm orthographic
 Both marks must meet the radial error limit at each of 16 × 16 subpixel translations. The noisy cases use a standard deviation of two counts and one realization per mark per translation. Only the 4096 px case passed at every sampled phase with noise. The finite sweep cannot establish a worst-case bound. Scale, lens distortion, background and occlusion are absent.
 
 Run `python -m scripts.workcell_mark_sampling` for the [phase counts and worst sampled offsets](workcell-mark-sampling-400.json).
+
+### From paired image errors to pin contact
+
+We estimated tray translation from the measured midpoint and yaw from the direction between the two marks. We discarded apparent scale changes. Each of 256 subpixel phases supplies the same error pair to four trays. The resulting 9,216 pin decisions per condition are correlated. Each uses the registered source bore and a 19.960 mm vertical pin.
+
+| Width | Read noise (counts, standard deviation) | Phases exceeding 5 µm | Phases with contact | Contact decisions | Minimum gap (µm) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1024 | 0 | 188 | 4 | 32 | −3.74 |
+| 1024 | 2 | 210 | 8 | 52 | −5.55 |
+| 2048 | 0 | 0 | 0 | 0 | 11.40 |
+| 2048 | 2 | 19 | 0 | 0 | 9.55 |
+| 4096 | 0 | 0 | 0 | 0 | 15.74 |
+| 4096 | 2 | 0 | 0 | 0 | 13.88 |
+
+At 2048 px, noise pushed 19 pairs outside the localization limit while every sampled insertion remained clear. No pair inside the 5 µm limit produced contact. The localization check can reject feasible commands. These synthetic results cover a fixed field, idealized spots and one seeded realization per phase.
+
+Run `python -m scripts.workcell_mark_insertion` to reproduce [contact counts and limiting offsets](workcell-mark-insertion-400.json). Triangle sweeps independently checked the worst case in each row.

@@ -1,0 +1,190 @@
+{
+  "schema": "daedalus.workcell_mark_insertion.v1",
+  "parent_sha256": "5a94ba51df3946d7434963ff6346a30d1587c1ec77ccbce2f655e195885d0f7a",
+  "contacts_sha256": "573466f9e311fbc072f7e6bf3bc84fac16ab4d7ac413b00d9ac8d325eac6348d",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "decisions_per_case": 9216,
+  "cases": [
+    {
+      "width_px": 1024,
+      "read_noise_counts": 0,
+      "accepted_phases": 68,
+      "phases_with_contact": 4,
+      "accepted_contacts": 0,
+      "total_contacts": 32,
+      "worst": {
+        "gap_um": -3.735240814648974,
+        "name": "bushing-2-2",
+        "phase_px": [
+          0.28125,
+          0.09375
+        ],
+        "mark_errors_um": [
+          [
+            5.4931640625,
+            3.051757812499999
+          ],
+          [
+            0.04069010416607455,
+            -16.4794921875
+          ]
+        ],
+        "offset_m": [
+          1.2546950915061092e-05,
+          -1.6480555464606933e-05
+        ]
+      }
+    },
+    {
+      "width_px": 1024,
+      "read_noise_counts": 2,
+      "accepted_phases": 46,
+      "phases_with_contact": 8,
+      "accepted_contacts": 0,
+      "total_contacts": 52,
+      "worst": {
+        "gap_um": -5.549829300654715,
+        "name": "bushing-1-2",
+        "phase_px": [
+          -0.40625,
+          0.03125
+        ],
+        "mark_errors_um": [
+          [
+            -5.518076371175962,
+            6.464744100765307
+          ],
+          [
+            -2.807617187499112,
+            19.775390624999996
+          ]
+        ],
+        "offset_m": [
+          -1.0827424156244592e-05,
+          1.9774944935012013e-05
+        ]
+      }
+    },
+    {
+      "width_px": 2048,
+      "read_noise_counts": 0,
+      "accepted_phases": 256,
+      "phases_with_contact": 0,
+      "accepted_contacts": 0,
+      "total_contacts": 0,
+      "worst": {
+        "gap_um": 11.401522070906763,
+        "name": "bushing-2-2",
+        "phase_px": [
+          0.21875,
+          0.21875
+        ],
+        "mark_errors_um": [
+          [
+            1.6030384230636407,
+            -1.2775835380368712
+          ],
+          [
+            2.480686301046253,
+            -4.287568649443069
+          ]
+        ],
+        "offset_m": [
+          3.5615299751925214e-06,
+          -4.287575666253579e-06
+        ]
+      }
+    },
+    {
+      "width_px": 2048,
+      "read_noise_counts": 2,
+      "accepted_phases": 237,
+      "phases_with_contact": 0,
+      "accepted_contacts": 0,
+      "total_contacts": 0,
+      "worst": {
+        "gap_um": 9.55080825837569,
+        "name": "bushing-1-6",
+        "phase_px": [
+          0.09375,
+          -0.28125
+        ],
+        "mark_errors_um": [
+          [
+            0.20916542310178698,
+            5.532841812550159
+          ],
+          [
+            -1.163206238680159,
+            -3.445390341938404
+          ]
+        ],
+        "offset_m": [
+          -4.968196070527502e-06,
+          5.5454860551053646e-06
+        ]
+      }
+    },
+    {
+      "width_px": 4096,
+      "read_noise_counts": 0,
+      "accepted_phases": 256,
+      "phases_with_contact": 0,
+      "accepted_contacts": 0,
+      "total_contacts": 0,
+      "worst": {
+        "gap_um": 15.742212347508513,
+        "name": "bushing-2-2",
+        "phase_px": [
+          -0.28125,
+          0.40625
+        ],
+        "mark_errors_um": [
+          [
+            0.38193512272854946,
+            -0.19602486640275488
+          ],
+          [
+            0.740518375319521,
+            -0.8486377949617357
+          ]
+        ],
+        "offset_m": [
+          9.022324082057651e-07,
+          -8.486377790032585e-07
+        ]
+      }
+    },
+    {
+      "width_px": 4096,
+      "read_noise_counts": 2,
+      "accepted_phases": 256,
+      "phases_with_contact": 0,
+      "accepted_contacts": 0,
+      "total_contacts": 0,
+      "worst": {
+        "gap_um": 13.877813280965823,
+        "name": "bushing-2-2",
+        "phase_px": [
+          0.03125,
+          0.34375
+        ],
+        "mark_errors_um": [
+          [
+            0.23601812227602714,
+            0.7712702251543062
+          ],
+          [
+            -0.14071719573571784,
+            -2.570747363122974
+          ]
+        ],
+        "offset_m": [
+          1.7333444624809884e-06,
+          -2.5707721077325337e-06
+        ]
+      }
+    }
+  ],
+  "scope": "Identical synthetic camera residuals replayed on four trays per phase. Rigid midpoint and direction fit. Vertical 19.960 mm pin, fixed source collision layer."
+}

@@ -1336,3 +1336,5 @@ The [calibration replay](embodiment-behavior-clone-calibration-replay-v1.json) k
 The [pose design record](embodiment-behavior-clone-pose-design-v1.json) links both original failures to revised replays under the same trajectory hash and reading error signs. The calibration grid is synthetic.
 
 The [transition record](embodiment-behavior-clone-pose-transition-v1.json) retains both rejected paths, their first failing samples and the limiting link or joint under two base representations.
+
+The [support record](embodiment-behavior-clone-pose-support-v1.json) preserves both base models, command and tracked endpoints, and scores for fixed and translated goals. Path samples follow prescribed joint references.

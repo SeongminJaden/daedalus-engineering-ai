@@ -255,3 +255,5 @@ Job 400 · [Cell and tray registration](pai-2-compression.md#registration-at-the
 Job 400 · The [two-point registration control](pai-2-compression.md#two-fiducials-per-tray) uses hypothetical fiducials on the source layout. It adds no WEB observation.
 
 Job 400 · [Paired spot sampling](pai-2-compression.md#pixel-sampling-of-paired-tray-marks) tests a hypothetical external camera using the source tray dimensions. It uses no WEB image output.
+
+Job 400 · [Camera residuals and pin passage](pai-2-compression.md#from-paired-image-errors-to-pin-contact) use the source collision layer and synthetic images only. The replay adds no service report.

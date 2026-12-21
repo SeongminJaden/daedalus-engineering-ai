@@ -24,7 +24,7 @@ def centroid(xy, sigma, noise):
     return np.array([weights.sum(axis=0)@grid, weights.sum(axis=1)@grid])/weights.sum()
 
 
-def sample(width, read_noise, span_um, tolerance_um):
+def paired_errors(width, read_noise, span_um):
     pitch = FIELD_UM/width
     rng = np.random.default_rng(SEED)
     phases = (np.indices((16,16)).reshape(2,-1).T+.5)/16-.5
@@ -38,7 +38,12 @@ def sample(width, read_noise, span_um, tolerance_um):
             estimate = origin+centroid(xy-origin,SIGMA_UM/pitch,noise)
             pair.append((estimate-xy)*pitch)
         errors.append(pair)
-    err = np.array(errors)
+    return phases, np.array(errors)
+
+
+def sample(width, read_noise, span_um, tolerance_um):
+    pitch = FIELD_UM/width
+    phases, err = paired_errors(width, read_noise, span_um)
     norms = np.linalg.norm(err,axis=2)
     vector = err[:,1]-err[:,0]+[span_um,0]
     yaw = np.arctan2(vector[:,1],vector[:,0])
