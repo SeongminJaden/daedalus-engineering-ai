@@ -1,0 +1,383 @@
+{
+  "schema": "daedalus.probe_offset.v1",
+  "parent_sha256": "d2ffec1d03cd7011ede5b56c1ad58e9e325b864bc1031ed30d6c1c6f60aed734",
+  "cases": {
+    "source": [
+      {
+        "lift_um": 6,
+        "gap_um": 134.78570432819305,
+        "rows": [
+          {
+            "dx_mm": -0.5,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": -0.25,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.0,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.125,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.25,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.375,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.5,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          }
+        ],
+        "any_row_common_phase": {
+          "rays": 88,
+          "pitch_mm": 0.045454545454545456,
+          "all_hit_phase_mm": [],
+          "fraction": 0.0
+        }
+      },
+      {
+        "lift_um": 7,
+        "gap_um": 135.78569270794816,
+        "rows": [
+          {
+            "dx_mm": -0.5,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": -0.25,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.0,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.125,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.25,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.375,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.5,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          }
+        ],
+        "any_row_common_phase": {
+          "rays": 88,
+          "pitch_mm": 0.045454545454545456,
+          "all_hit_phase_mm": [],
+          "fraction": 0.0
+        }
+      },
+      {
+        "lift_um": 8,
+        "gap_um": 136.78568108792888,
+        "rows": [
+          {
+            "dx_mm": -0.5,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": -0.25,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.0,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.125,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.25,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.375,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.5,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          }
+        ],
+        "any_row_common_phase": {
+          "rays": 88,
+          "pitch_mm": 0.045454545454545456,
+          "all_hit_phase_mm": [],
+          "fraction": 0.0
+        }
+      }
+    ],
+    "export": [
+      {
+        "lift_um": 6,
+        "gap_um": -1.796747622893946,
+        "rows": [
+          {
+            "dx_mm": -0.5,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": -0.25,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.0,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.125,
+            "windows_mm": [
+              [
+                -0.056896452784984404,
+                -0.04627303519984077
+              ]
+            ],
+            "uncorrected_hit": true,
+            "phase_fraction_88": 0.23371518687315987
+          },
+          {
+            "dx_mm": 0.25,
+            "windows_mm": [
+              [
+                -0.06792863159733536,
+                -0.05335056616274775
+              ]
+            ],
+            "uncorrected_hit": true,
+            "phase_fraction_88": 0.3207174395609276
+          },
+          {
+            "dx_mm": 0.375,
+            "windows_mm": [
+              [
+                -0.07237196512754303,
+                -0.06328062302428356
+              ]
+            ],
+            "uncorrected_hit": true,
+            "phase_fraction_88": 0.2000095262717084
+          },
+          {
+            "dx_mm": 0.5,
+            "windows_mm": [],
+            "uncorrected_hit": true,
+            "phase_fraction_88": 0.0
+          }
+        ],
+        "any_row_common_phase": {
+          "rays": 88,
+          "pitch_mm": 0.045454545454545456,
+          "all_hit_phase_mm": [
+            [
+              0.0185371257815478,
+              0.044636055709250055
+            ]
+          ],
+          "fraction": 0.5741764584094496
+        }
+      },
+      {
+        "lift_um": 7,
+        "gap_um": -0.79691478392796,
+        "rows": [
+          {
+            "dx_mm": -0.5,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": -0.25,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.0,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.125,
+            "windows_mm": [
+              [
+                -0.05119929629067215,
+                -0.048721983719271916
+              ]
+            ],
+            "uncorrected_hit": true,
+            "phase_fraction_88": 0.05450087657080517
+          },
+          {
+            "dx_mm": 0.25,
+            "windows_mm": [
+              [
+                -0.062257929833314365,
+                -0.0558026669355588
+              ]
+            ],
+            "uncorrected_hit": true,
+            "phase_fraction_88": 0.1420157837506225
+          },
+          {
+            "dx_mm": 0.375,
+            "windows_mm": [
+              [
+                -0.0667118778222124,
+                -0.06573716263056123
+              ]
+            ],
+            "uncorrected_hit": true,
+            "phase_fraction_88": 0.0214437342163257
+          },
+          {
+            "dx_mm": 0.5,
+            "windows_mm": [],
+            "uncorrected_hit": true,
+            "phase_fraction_88": 0.0
+          }
+        ],
+        "any_row_common_phase": {
+          "rays": 88,
+          "pitch_mm": 0.045454545454545456,
+          "all_hit_phase_mm": [
+            [
+              0.02419721308687843,
+              0.0251719282785296
+            ],
+            [
+              0.028651161075776463,
+              0.03510642397353203
+            ],
+            [
+              0.03970979461841868,
+              0.04218710718981891
+            ]
+          ],
+          "fraction": 0.21796039453775334
+        }
+      },
+      {
+        "lift_um": 8,
+        "gap_um": 0.20291805595284984,
+        "rows": [
+          {
+            "dx_mm": -0.5,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": -0.25,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.0,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.125,
+            "windows_mm": [],
+            "uncorrected_hit": false,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.25,
+            "windows_mm": [],
+            "uncorrected_hit": true,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.375,
+            "windows_mm": [],
+            "uncorrected_hit": true,
+            "phase_fraction_88": 0.0
+          },
+          {
+            "dx_mm": 0.5,
+            "windows_mm": [],
+            "uncorrected_hit": true,
+            "phase_fraction_88": 0.0
+          }
+        ],
+        "any_row_common_phase": {
+          "rays": 88,
+          "pitch_mm": 0.045454545454545456,
+          "all_hit_phase_mm": [],
+          "fraction": 0.0
+        }
+      }
+    ]
+  },
+  "scope": "One ball at X=569 mm. Per-row uniform lateral grid phase over 4 mm. Uncorrected control ignores the longitudinal curvature of the ball."
+}

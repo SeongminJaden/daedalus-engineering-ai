@@ -22,7 +22,7 @@ def union(intervals):
     return result
 
 
-def section(tri, x):
+def section(tri, x, radius=probe.RADIUS):
     intervals = []
     for face in tri[(tri[:,:,0].min(axis=1)<=x) & (tri[:,:,0].max(axis=1)>=x)]:
         u,v = face[1:]-face[0]
@@ -42,7 +42,7 @@ def section(tri, x):
         d = b-a
         t = -(a@d)/(d@d) if d@d else 0.
         nearest = a+t*d
-        slack = probe.RADIUS**2-nearest@nearest
+        slack = radius**2-nearest@nearest
         if slack < 0:
             continue
         span = np.sqrt(slack/(d@d)) if d@d else 0.

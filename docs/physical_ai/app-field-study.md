@@ -913,3 +913,5 @@ For the same future control, offset the 32-ray row by 0.0625 mm at fixed count. 
 For a future APP mesh, recompute the narrowest contact interval before choosing ray count. The [88-ray threshold](pai-2-compression.md#continuous-lateral-phase) applies only to the archived WEB mesh and nominal stations.
 
 For a future authorized APP mesh, compare the nearest surface point with a fixed-X row while lifting the probe. Use the [WEB height sweep](pai-2-compression.md#height-sensitivity-at-the-limiting-station) as an offline control and recompute the limiting station for each export.
+
+Use [curvature-corrected offset rows](pai-2-compression.md#longitudinal-sampling-at-the-limiting-station) and a separated control on future APP meshes. Record false intersections from the uncorrected disk separately.

@@ -1259,3 +1259,16 @@ At reference tick 72 we solved the coupled controller inertia equation for the i
 An independent reconstruction from unit acceleration commands verified the inertia map. Forward dynamics at the uncapped solutions returned residuals below 10⁻¹⁰ rad/s². Both original timeouts remain. Raising the cap alone cannot alter the first 72 commands for the 3 mm arm because its integral never reached the old bound. Exact equilibrium and the finite dwell tolerances are separate tests.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_second_compensation` for the [equilibrium calculations](embodiment-behavior-clone-second-compensation-v1.json).
+
+### Second stop with a higher wrist cap
+
+We raised only the wrist integral cap to 5.3 rad/s² at the second stop. The 2 mm trial restarted from its simulated arrival. Recomputing the 3 mm integral sequence confirmed that its original 72 commands could be reused. Both trials carried position, velocity, integral and dwell history across the 72-command deadline into a 48-command extension.
+
+| Wall | Error at 72 | Speed at 72 | Error at 120 | Speed at 120 | First passing residual window end | Cap hits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 1.183 mm | 2.980 mm/s | 0.624 mm | 1.164 mm/s | 113 | 31 |
+| 3 mm | 0.975 mm | 1.219 mm/s | 0.364 mm | 0.561 mm/s | 101 | 0 |
+
+Neither simulation sustained the 0.5 mm and 1 mm/s limits together for 250 ms. Only the 3 mm arm met both at the last sample. Neither clipped torque or violated joint travel. Minimum sampled clearance was 65.86 mm and 61.93 mm respectively. The modeled command residual passed before motion qualified in both cases, so a residual-only release would have been premature.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_second_cap` for the [paired traces](embodiment-behavior-clone-second-cap-v1.json).

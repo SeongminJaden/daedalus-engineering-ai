@@ -15320,3 +15320,17 @@ At X = 569 mm we varied the height of the sphere center and compared the fixed-X
 Bisection on the archived mesh placed the loss of full phase coverage near 0.0625 µm of lift. The fixed-X row lost its last intersection near 5.651 µm, while the sphere remained in contact until 7.797 µm. At +6 µm the nearest point was 0.240 mm ahead along X. Increasing lateral density cannot recover that contact in the center row. These numerical thresholds describe one mesh section and carry no inference about physical sensor precision.
 
 Run `python -m scripts.workcell_probe_height workcell_glb.low.glb` for [sampled heights and transition brackets](workcell-web-400-probe-height.json).
+
+### Longitudinal sampling at the limiting station
+
+At X = 569 mm we sampled seven rows at offsets −0.5, −0.25, 0, 0.125, 0.25, 0.375 and 0.5 mm. Each section uses radius √(R² − Δx²). All seven rows share the same lateral shift with 88 rays per row over 4 mm. Each contact interval was checked at its midpoint by a direct ray.
+
+| Lift | WEB 400 sphere gap | Center row coverage | +0.25 mm row coverage | Any row coverage |
+| --- | ---: | ---: | ---: | ---: |
+| 6 µm | −1.797 µm | 0% | 32.07% | 57.42% |
+| 7 µm | −0.797 µm | 0% | 14.20% | 21.80% |
+| 8 µm | +0.203 µm | 0% | 0% | 0% |
+
+Coverage denotes the fraction of grid shifts producing a hit. Ignoring longitudinal curvature produced spurious intersections on three rows at +8 µm. The corrected rows agreed with source separation at all three lifts. Even 616 rays can miss contact on the export. Use nearest-surface distance for the final clearance decision.
+
+Run `python -m scripts.workcell_probe_offset workcell_glb.low.glb` to reproduce the [offset intervals](workcell-web-400-probe-offset.json).

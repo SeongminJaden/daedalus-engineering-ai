@@ -17724,3 +17724,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Static wrist correction](pai-4-demonstrations.md#static-compensation-at-the-second-stop) exceeds the cap for both plants. Next test a shared 5.3 rad/s² wrist allowance at the second stop. Replay the 2 mm arrival and reuse the unchanged 3 mm prefix. Score at 72 commands and allow up to 48 extra commands with carried states and overlapping dwell windows.
 
 [WEB 400 height sensitivity](pai-2-compression.md#height-sensitivity-at-the-limiting-station) exposed a 2.146 µm interval where no center-row density detects sphere contact. Next test longitudinally offset rows with curvature correction at +6 and +7 µm against independent sphere distances. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Second-stop extension and longitudinal rows
+
+[The shared 5.3 allowance](pai-4-demonstrations.md#second-stop-with-a-higher-wrist-cap) left both arms short of combined dwell after 120 updates. Next measure settling cost through a final bounded 48-command continuation from the saved states. Preserve both deadlines and report total cycle duration for design comparison.
+
+[WEB 400 offset rows](pai-2-compression.md#longitudinal-sampling-at-the-limiting-station) recovered partial coverage at +6 and +7 µm. Next compare a local closest-point fallback against the full mesh using bounded triangle candidates across the nominal route. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
