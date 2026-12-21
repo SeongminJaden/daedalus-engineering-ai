@@ -269,3 +269,5 @@ Job 400 · [Four-mark recovery](pai-2-compression.md#isolating-a-displaced-mark)
 Job 400 · The [combined registration check](pai-2-compression.md#shared-translation-defeats-relative-checks) exposes an undetected common displacement of synthetic marks with fixed source bores. No service defect is inferred.
 
 Job 400 · The [independent fixture reference](pai-2-compression.md#distinguishing-mark-slip-from-fixture-motion) compares identical marker images with different bore motion. These are simulated controls.
+
+Job 400 · [Visual bore registration](pai-2-compression.md#using-visual-bores-as-the-fixture-reference) records one false acceptance using the exported median at 2048 px. Three contacts were confirmed in a simulated sweep. This extends the archived geometry analysis without a new submission.

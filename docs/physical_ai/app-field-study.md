@@ -805,3 +805,5 @@ The [four-mark control](pai-2-compression.md#isolating-a-displaced-mark) separat
 The [common shift control](pai-2-compression.md#shared-translation-defeats-relative-checks) requires an independent reference attached to the fixture. Relative mark geometry alone cannot validate registration to the bores.
 
 Preserve a matched true-motion control when testing shared mark shifts. The [bore-reference experiment](pai-2-compression.md#distinguishing-mark-slip-from-fixture-motion) assumes a separate measurement with bounded radial error.
+
+Keep correct fixture motion and mark-only slip as separate controls in the [visual bore comparison](pai-2-compression.md#using-visual-bores-as-the-fixture-reference). Preserve each tray and image phase when collecting near-contact examples.

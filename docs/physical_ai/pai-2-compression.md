@@ -14549,3 +14549,18 @@ For each image phase let d be the distance between the marker estimate and the t
 Before screening, marker slip produced 8,773 and 9,216 contacts respectively. Rigid motion produced none. The reference can separate these cases if its uncertainty is sufficiently small. The 681 contacts are possible under the assumed error disks. They are neither a frequency estimate nor a hardware measurement.
 
 Run `python -m scripts.workcell_bore_reference` for [distance intervals and sensitivity to the error radius](workcell-bore-reference-400.json).
+
+### Using visual bores as the fixture reference
+
+We replaced the hypothetical sensor with the mid-height inner circles measured on the source and archived WEB meshes. Each tray estimates translation from its central bore or from the coordinate-wise median of nine bore offsets relative to the original box centres. Both methods use the same 10 µm agreement threshold. The marker observations and the two motion scenarios are unchanged.
+
+| Mesh and reference | Rigid motion accepted at 2048 px | Rigid motion accepted at 4096 px | Slip accepted at 2048 / 4096 px |
+| --- | ---: | ---: | ---: |
+| Source, central | 1024 | 1024 | 0 / 0 |
+| Source, median | 1024 | 1024 | 0 / 0 |
+| Job 400, central | 299 | 258 | 0 / 0 |
+| Job 400, median | 713 | 768 | 1 / 0 |
+
+Each condition has 256 synthetic image phases across four trays. The median recovered more valid tray motions on the export. It also accepted a slipped pattern at tray 2, phase (0.40625, −0.28125) px. Three of nine simulated insertions then contacted the bore. The worst interference was 0.57 µm. A triangle sweep confirmed the three contacts and six clear placements. The small margins warrant a precision check before interpreting the failure beyond the registered model.
+
+Run `python -m scripts.workcell_visual_reference` for the [paired decisions and failing placements](workcell-visual-reference-400.json). The bore offsets come from the archived geometry. Marker images, fixture motion and pin placements are synthetic.

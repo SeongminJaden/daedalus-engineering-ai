@@ -513,3 +513,17 @@ We replayed the four full-pose solutions with the same 48 Hz controller, aligned
 The orientation constraint reduced terminal angular error by a factor of about 590 while the world path RMS remained nearly unchanged. Both paths met the 1 mm position and tracking limits without actuator clipping. No angular pass threshold was specified. Changing the integration rate from 192 to 384 Hz shifted the full-pose endpoint error by 0.437 µm.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_fixed_pose_replay` to reproduce the [paired metrics and full-pose joint states](embodiment-behavior-clone-fixed-pose-replay-v1.json). The 73 control ticks per run exclude initial access. This unloaded simulation does not establish swept clearance, contact performance or hardware accuracy.
+
+### Clearance at the observed controller ticks
+
+We compared the full-pose commands with simulated joint states at 73 matching control ticks. The minimum margins occurred at the shared start for both integration rates. Comparing only those minima would hide how tracking affected later poses.
+
+| Channel | Minimum observed margin | Largest reduction for a matched pair at 384 Hz | Pair at largest reduction |
+| --- | ---: | ---: | --- |
+| Floor | 18.047 mm | 0.146 mm | Forearm and floor |
+| Stand | 18.902 mm | 0.211 mm | Forearm and stand |
+| Nonadjacent links | 60.676 mm | 0.175 mm | Base column and wrist roll body |
+
+All three largest reductions occurred at 1.167 s. Each compares the same link or pair at the same tick. The stand and link values use guarded separating-axis projections on outer boxes. All observed ticks passed at both 192 and 384 Hz plant integration. The stored observations follow the 48 Hz controller clock. Motion between ticks and access to the first pose remain unverified.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_fixed_clearance` for the [limiting pairs and matched differences](embodiment-behavior-clone-fixed-clearance-v1.json).

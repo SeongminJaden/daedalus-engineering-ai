@@ -16,9 +16,19 @@ def classify(distance, radius):
     return distance+radius <= GATE_UM, distance-radius > GATE_UM
 
 
+def evaluate(geometry, centre, turn, motion):
+    _,_,arms,offsets,normals,support = geometry
+    residual = centre-CENTRE-motion
+    delta = residual[:,None]*1e-6+(turn[:,None]-1)*(arms[:,0]+1j*arms[:,1])
+    commands = offsets + np.stack([delta.real,delta.imag],axis=2)
+    gaps = ((support-commands@normals.T).min(axis=2)-.00998)*1e6
+    return residual, gaps
+
+
 def study():
     ref = json.loads(read("workcell-mark-gate-400.json",PARENT))
-    _,names,arms,offsets,normals,support = fixture()
+    geometry = fixture()
+    names = geometry[1]
     cases = []
     for width in (2048,4096):
         phases, observed = observe(width,[20]*4)
@@ -26,11 +36,8 @@ def study():
         if not direct.all():
             raise ValueError("Changed common-shift control")
         for label, motion in (("mark_slip",0.),("rigid_motion",20.)):
-            residual = centre-CENTRE-motion
+            residual, gaps = evaluate(geometry, centre, turn, motion)
             distance = abs(residual)
-            delta = residual[:,None]*1e-6+(turn[:,None]-1)*(arms[:,0]+1j*arms[:,1])
-            commands = offsets + np.stack([delta.real,delta.imag],axis=2)
-            gaps = ((support-commands@normals.T).min(axis=2)-.00998)*1e6
             contact = gaps<=0
             if label=="mark_slip":
                 previous = next(r for r in ref["cases"] if r["width_px"]==width and r["case"]=="common")

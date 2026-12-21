@@ -3466,3 +3466,5 @@ The [fixed-workpiece simulation](pai-4-demonstrations.md#closed-loop-tracking-at
 The [full-pose comparison](pai-4-demonstrations.md#preserving-tool-orientation-after-the-lift) reuses the original tool rotations as an added requirement. The orientation constraint changes the joint path and its floor clearance.
 
 The [full-pose feedback comparison](pai-4-demonstrations.md#closed-loop-tracking-with-orientation-constraints) measures angular error against the original tool frames while retaining the independent task position goals. The two adapters use the same controller gains.
+
+The [tracked clearance comparison](pai-4-demonstrations.md#clearance-at-the-observed-controller-ticks) evaluates each link pair at the same time in the command and simulation. Global extrema alone missed a 0.211 mm local reduction in stand margin.
