@@ -14071,3 +14071,17 @@ The [local controls](workcell-binding-rays-v1.json) use the same placement as th
 The [job 400 replay](workcell-binding-rays-400.json) checks the original expanded source against the shared control before measuring the returned file. All 13 baseline observations agree. In the export the two inner rays hit the bushing 40.167 and 17.002 mm above the original bin surface. An independent barycentric calculation over all projected triangles reproduced the four height changes within 0.000001 mm. The inner pair distinguishes this observation from the tested translation. Four rays cannot identify the deformation mechanism or certify insertion.
 
 Run `python -m scripts.workcell_binding_rays` for the controls. Add `--candidate result.glb` to measure a decoded asset. The archived WEB comparison is identified by its export digest. The shared upload has no service output yet.
+
+### Bore ray coverage across four trays
+
+The [36-site replay](workcell-bore-rays-400.json) fixes all axes to the original job 400 source. The shared control preserved the first-hit names and depths within 0.5 mm on all 144 rays. All 36 shared gaps remained positive. In the archived WEB export, each site failed at least one depth check and had a nonpositive projected gap for the 19.96 mm pin. No returned bushing passed the solid screen. The two tests measure different properties.
+
+| Ray X offset from axis | −10.05 mm | −9.95 mm | +9.95 mm | +10.05 mm |
+| --- | ---: | ---: | ---: | ---: |
+| Depth failures among 36 sites | 8 | 28 | 26 | 7 |
+
+We enumerated subsets by size and then ray index to find the shortest set detecting every observed four-ray failure. Fitting all trays selected the first three rays. Repeating selection on three trays at a time and evaluating on the fourth detected 35 of 36 failures. Holding out tray 1 selected only the two inner rays. At `bushing-1-8`, only the left outer ray failed, with a 9.966 mm lower hit despite unchanged labels. Its projected radial gap was −210.60 µm.
+
+Retain all four rays for the prospective comparison. Folds share one asset and the returned sites contain no positive gaps, so this replay cannot establish performance on unseen scenes or estimate false alarms on clear returned bores.
+
+Run `python -m scripts.workcell_bore_rays result.glb` with a decoded candidate. The script checks the input digests and rejects unregistered placements.

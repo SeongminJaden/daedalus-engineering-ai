@@ -171,3 +171,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Shared mesh binding audit](pai-2-compression.md#shared-mesh-binding-audit) distinguishes expansion from a placement error in local controls. The existing WEB upload remains unprocessed pending a verified quote.
 
 [Job 400 bore probes](pai-2-compression.md#overhead-rays-at-the-shared-bore) found two inner-ray occlusions despite nine matching face depths. This replay of an existing return is supporting evidence only.
+
+[Job 400 across four trays](pai-2-compression.md#bore-ray-coverage-across-four-trays) found one site that passed both inner depth probes despite a negative projected gap. This analysis reuses the archived return.

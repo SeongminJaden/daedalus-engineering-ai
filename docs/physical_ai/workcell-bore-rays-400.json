@@ -1,0 +1,678 @@
+{
+  "schema": "daedalus.workcell_bore_rays.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "shared_sha256": "ea5627500f0730ccdfc96921884e799edd52396a2098e110090acc2851062e75",
+  "shared_counts": {
+    "depth_pass_positive_gap": 36
+  },
+  "matches_web_400": true,
+  "edge_x_mm": [
+    -10.05,
+    -9.95,
+    9.95,
+    10.05
+  ],
+  "depth_limit_mm": 0.5,
+  "pin_diameter_mm": 19.96,
+  "candidate": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "closed": 0,
+    "coverage": {
+      "full_fit_indices": [
+        0,
+        1,
+        2
+      ],
+      "leave_one_tray_out": [
+        {
+          "test_tray": 0,
+          "ray_indices": [
+            0,
+            1,
+            2
+          ],
+          "test_failures": 9,
+          "missed": []
+        },
+        {
+          "test_tray": 1,
+          "ray_indices": [
+            1,
+            2
+          ],
+          "test_failures": 9,
+          "missed": [
+            "bushing-1-8"
+          ]
+        },
+        {
+          "test_tray": 2,
+          "ray_indices": [
+            0,
+            1,
+            2
+          ],
+          "test_failures": 9,
+          "missed": []
+        },
+        {
+          "test_tray": 3,
+          "ray_indices": [
+            0,
+            1,
+            2
+          ],
+          "test_failures": 9,
+          "missed": []
+        }
+      ]
+    },
+    "counts": {
+      "depth_fail_nonpositive_gap": 36
+    },
+    "failed_per_ray": [
+      8,
+      28,
+      26,
+      7
+    ],
+    "sites": {
+      "bushing-0-0": {
+        "gap_um": -221.9733166735627,
+        "failed": [
+          1,
+          2,
+          3
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.080727,
+          40.036104,
+          8.523865,
+          -16.714632
+        ]
+      },
+      "bushing-0-1": {
+        "gap_um": -213.90528912595096,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.183438,
+          40.166709,
+          17.001679,
+          0.08745
+        ]
+      },
+      "bushing-0-2": {
+        "gap_um": -255.3285355669007,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.085384,
+          28.54855,
+          40.05975,
+          0.090084
+        ]
+      },
+      "bushing-0-3": {
+        "gap_um": -232.40671618231582,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.106215,
+          40.076735,
+          40.077964,
+          0.114828
+        ]
+      },
+      "bushing-0-4": {
+        "gap_um": -190.95732801805397,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.129918,
+          40.10661,
+          17.292859,
+          0.084538
+        ]
+      },
+      "bushing-0-5": {
+        "gap_um": -198.5175052324293,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          -0.013535,
+          6.400959,
+          40.073522,
+          0.097356
+        ]
+      },
+      "bushing-0-6": {
+        "gap_um": -194.44827142440016,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.126228,
+          40.097679,
+          40.09916,
+          0.126007
+        ]
+      },
+      "bushing-0-7": {
+        "gap_um": -238.45784246057622,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.178906,
+          40.166262,
+          17.367752,
+          0.006419
+        ]
+      },
+      "bushing-0-8": {
+        "gap_um": -234.84876356713937,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          -0.012368,
+          24.247462,
+          40.022029,
+          0.050305
+        ]
+      },
+      "bushing-1-0": {
+        "gap_um": -250.18871534840045,
+        "failed": [
+          1
+        ],
+        "changed_labels": [
+          1
+        ],
+        "height_change_mm": [
+          0.425851,
+          40.419065,
+          0.008166,
+          0.001998
+        ]
+      },
+      "bushing-1-1": {
+        "gap_um": -184.85525706132302,
+        "failed": [
+          1,
+          3
+        ],
+        "changed_labels": [
+          1
+        ],
+        "height_change_mm": [
+          0.140964,
+          40.122766,
+          0.008166,
+          -15.584314
+        ]
+      },
+      "bushing-1-2": {
+        "gap_um": -232.87887447419504,
+        "failed": [
+          1
+        ],
+        "changed_labels": [
+          1
+        ],
+        "height_change_mm": [
+          0.028128,
+          20.662102,
+          0.008166,
+          0.110335
+        ]
+      },
+      "bushing-1-3": {
+        "gap_um": -317.3872058470952,
+        "failed": [
+          0,
+          2
+        ],
+        "changed_labels": [
+          0,
+          2
+        ],
+        "height_change_mm": [
+          -40.041857,
+          0.008166,
+          40.123233,
+          0.156203
+        ]
+      },
+      "bushing-1-4": {
+        "gap_um": -288.88836518059685,
+        "failed": [
+          2
+        ],
+        "changed_labels": [
+          2
+        ],
+        "height_change_mm": [
+          0.07131,
+          0.008166,
+          11.024129,
+          -0.073482
+        ]
+      },
+      "bushing-1-5": {
+        "gap_um": -226.54714935959123,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.146037,
+          40.129539,
+          40.250539,
+          0.307524
+        ]
+      },
+      "bushing-1-6": {
+        "gap_um": -289.24419389187057,
+        "failed": [
+          1,
+          2,
+          3
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.144513,
+          40.100791,
+          14.104591,
+          -19.011548
+        ]
+      },
+      "bushing-1-7": {
+        "gap_um": -205.0844723348374,
+        "failed": [
+          0,
+          2
+        ],
+        "changed_labels": [
+          2
+        ],
+        "height_change_mm": [
+          -6.65008,
+          0.008166,
+          40.062272,
+          0.103157
+        ]
+      },
+      "bushing-1-8": {
+        "gap_um": -210.59536412981748,
+        "failed": [
+          0
+        ],
+        "changed_labels": [],
+        "height_change_mm": [
+          -9.966356,
+          0.008166,
+          0.008166,
+          0.058785
+        ]
+      },
+      "bushing-2-0": {
+        "gap_um": -298.7247816560682,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.05507,
+          39.985619,
+          40.224693,
+          0.2304
+        ]
+      },
+      "bushing-2-1": {
+        "gap_um": -212.71525110163128,
+        "failed": [
+          1
+        ],
+        "changed_labels": [
+          1
+        ],
+        "height_change_mm": [
+          -0.489914,
+          11.031835,
+          0.008166,
+          0.054366
+        ]
+      },
+      "bushing-2-2": {
+        "gap_um": -252.51901774547662,
+        "failed": [
+          0,
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          -14.628164,
+          14.611242,
+          40.018388,
+          0.059954
+        ]
+      },
+      "bushing-2-3": {
+        "gap_um": -286.31210849954306,
+        "failed": [
+          1,
+          3
+        ],
+        "changed_labels": [
+          1,
+          3
+        ],
+        "height_change_mm": [
+          0.137542,
+          40.091253,
+          0.008166,
+          -40.041835
+        ]
+      },
+      "bushing-2-4": {
+        "gap_um": -269.5922625419265,
+        "failed": [
+          0,
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          -24.614161,
+          7.400513,
+          39.971819,
+          0.088671
+        ]
+      },
+      "bushing-2-5": {
+        "gap_um": -296.7624448883214,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.206159,
+          40.181419,
+          40.041612,
+          0.082146
+        ]
+      },
+      "bushing-2-6": {
+        "gap_um": -308.69517104620445,
+        "failed": [
+          1,
+          3
+        ],
+        "changed_labels": [
+          1,
+          3
+        ],
+        "height_change_mm": [
+          -0.013292,
+          25.76194,
+          0.008166,
+          -40.041835
+        ]
+      },
+      "bushing-2-7": {
+        "gap_um": -244.9756293828372,
+        "failed": [
+          0,
+          2
+        ],
+        "changed_labels": [
+          0,
+          2
+        ],
+        "height_change_mm": [
+          -40.041835,
+          0.008166,
+          40.125196,
+          0.144488
+        ]
+      },
+      "bushing-2-8": {
+        "gap_um": -290.19801974687965,
+        "failed": [
+          2
+        ],
+        "changed_labels": [
+          2
+        ],
+        "height_change_mm": [
+          -0.01765,
+          0.008166,
+          10.764564,
+          0.013319
+        ]
+      },
+      "bushing-3-0": {
+        "gap_um": -245.2384290006337,
+        "failed": [
+          1
+        ],
+        "changed_labels": [
+          1
+        ],
+        "height_change_mm": [
+          0.070153,
+          40.033686,
+          0.008166,
+          0.057534
+        ]
+      },
+      "bushing-3-1": {
+        "gap_um": -299.2312116304567,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.312153,
+          2.880777,
+          40.16855,
+          0.204852
+        ]
+      },
+      "bushing-3-2": {
+        "gap_um": -267.8350722898799,
+        "failed": [
+          1
+        ],
+        "changed_labels": [
+          1
+        ],
+        "height_change_mm": [
+          0.039615,
+          20.578644,
+          0.008166,
+          0.151557
+        ]
+      },
+      "bushing-3-3": {
+        "gap_um": -280.5628109593585,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.010713,
+          17.17609,
+          39.991378,
+          0.018916
+        ]
+      },
+      "bushing-3-4": {
+        "gap_um": -398.2597242649741,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.026858,
+          39.976697,
+          40.088454,
+          0.131141
+        ]
+      },
+      "bushing-3-5": {
+        "gap_um": -371.6208918257361,
+        "failed": [
+          0,
+          2,
+          3
+        ],
+        "changed_labels": [
+          2
+        ],
+        "height_change_mm": [
+          -16.805904,
+          0.008166,
+          6.191105,
+          -21.171267
+        ]
+      },
+      "bushing-3-6": {
+        "gap_um": -309.83388390864485,
+        "failed": [
+          1,
+          2
+        ],
+        "changed_labels": [
+          1,
+          2
+        ],
+        "height_change_mm": [
+          0.03108,
+          39.978781,
+          40.044375,
+          0.090038
+        ]
+      },
+      "bushing-3-7": {
+        "gap_um": -364.5984545631274,
+        "failed": [
+          2
+        ],
+        "changed_labels": [
+          2
+        ],
+        "height_change_mm": [
+          0.023833,
+          0.008166,
+          40.004208,
+          0.035288
+        ]
+      },
+      "bushing-3-8": {
+        "gap_um": -300.24944623903775,
+        "failed": [
+          0,
+          1,
+          3
+        ],
+        "changed_labels": [
+          1,
+          3
+        ],
+        "height_change_mm": [
+          -17.411318,
+          12.204099,
+          0.008166,
+          -40.041865
+        ]
+      }
+    }
+  },
+  "scope": "Fixed world axes. Four ideal overhead first hits per site. Projected surface distance only."
+}

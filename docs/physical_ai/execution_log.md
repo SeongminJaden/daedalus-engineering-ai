@@ -17196,3 +17196,9 @@ Reuse the existing asset without uploading again. Check for a documented quote-o
 ### Fixed estimator geometry — 2026-12-21 KST
 
 [Matched comparison](embodiment.md#wall-comparison-with-fixed-estimator-geometry) reversed the earlier tracking ranking. Next combine the six unique traces for three plant and estimator pairs into a design selector with explicit bounds on endpoint position and orientation. Return infeasibility with reasons when no pair qualifies. Show how a declared precision requirement changes the selected design without rerunning archived trajectories.
+
+### Endpoint selector and four-tray replay — 2026-12-21 KST
+
+[Endpoint selector](embodiment.md#selecting-a-design-under-endpoint-limits) tested three pairs against explicit precision bounds. Next expose the selector on the research site with editable limits, both objectives and visible failure reasons. Test browser results against the archived examples, including infeasibility and exact equality.
+
+[Four-tray replay](pai-2-compression.md#bore-ray-coverage-across-four-trays) missed one failure when the two inner probes were selected from the other trays. Next stress the frozen four-ray rule against known positive and negative gaps by translating one shared bushing in X and Z. Include the held-out site and count both missed interferences and false alarms. WEB showed 17 New reports without replies and changelog 2.0.16. No additional upload, execution or spending. Wait for verifiable pricing before using the existing upload. APP eligibility remains unverified.

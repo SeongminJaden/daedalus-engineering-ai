@@ -1,0 +1,526 @@
+{
+  "archived_limits": {
+    "displacement_limit_m": 1e-06,
+    "loss_fraction": 0.1,
+    "mass_cap_kg": 0.79,
+    "nominal_nm_rad": 2030000,
+    "required_margin_nm_rad": 36500,
+    "tracking_cap_m": 0.00842
+  },
+  "command_sha256": "b20c7e2e4d276dd38ae0cecbfa65fe64f7e1d13c8c84de36bfe095be1ebbf5d7",
+  "designs": [
+    {
+      "design": "wall_594_estimator_592",
+      "eligible": true,
+      "failure_reasons": [],
+      "forearm_mass_kg": 0.7844183826092309,
+      "model_walls_mm": {
+        "estimator": 5.92,
+        "plant": 5.94,
+        "predictor": 5.92,
+        "structure": 5.94,
+        "torque": 5.94
+      },
+      "phase_cases": [
+        {
+          "minimum_torque_margin_nm": 4.93778699477615,
+          "peak_displacement_m": 9.633178467830907e-07,
+          "pose_sha256": "b54bb8c0bf89ca72b46bf0b627a9fdc98f95edd302a51667a276f0f094f3d205",
+          "terminal_angle_rad": 8.426915474574487e-05,
+          "terminal_position_m": 5.780668207206169e-05,
+          "tracking_rms_m": 0.008321812332650804,
+          "velocity_phase": 0.5
+        },
+        {
+          "minimum_torque_margin_nm": 4.937790003786079,
+          "peak_displacement_m": 9.63265292573015e-07,
+          "pose_sha256": "0e7e4dd2cc650bdace4c49886c0d5ea68592fd3d3409b7b0557511aa7bf4cd24",
+          "terminal_angle_rad": 7.697583150968022e-05,
+          "terminal_position_m": 7.687059868051678e-05,
+          "tracking_rms_m": 0.00832486491292004,
+          "velocity_phase": 0.0
+        }
+      ]
+    },
+    {
+      "design": "wall_596_estimator_592",
+      "eligible": true,
+      "failure_reasons": [],
+      "forearm_mass_kg": 0.7868722605784615,
+      "model_walls_mm": {
+        "estimator": 5.92,
+        "plant": 5.96,
+        "predictor": 5.92,
+        "structure": 5.96,
+        "torque": 5.94
+      },
+      "phase_cases": [
+        {
+          "minimum_torque_margin_nm": 4.931192771284668,
+          "peak_displacement_m": 9.612078453680527e-07,
+          "pose_sha256": "d78dd6ce513743d7d3d0f11f6866d0a2054559e3618fc351417b74834e121c6b",
+          "terminal_angle_rad": 0.006147936979804688,
+          "terminal_position_m": 0.0004385148721959442,
+          "tracking_rms_m": 0.008270774241692114,
+          "velocity_phase": 0.5
+        },
+        {
+          "minimum_torque_margin_nm": 4.931249627949604,
+          "peak_displacement_m": 9.604533811783666e-07,
+          "pose_sha256": "ed4740ce9d41abc79ba6054095479052555a288a766128e1dd7a542e98c74aaf",
+          "terminal_angle_rad": 0.004510665360670143,
+          "terminal_position_m": 0.00016840092233065686,
+          "tracking_rms_m": 0.008308711131902369,
+          "velocity_phase": 0.0
+        }
+      ]
+    },
+    {
+      "design": "wall_596_estimator_596",
+      "eligible": true,
+      "failure_reasons": [],
+      "forearm_mass_kg": 0.7868722605784615,
+      "model_walls_mm": {
+        "estimator": 5.96,
+        "plant": 5.96,
+        "predictor": 5.92,
+        "structure": 5.96,
+        "torque": 5.94
+      },
+      "phase_cases": [
+        {
+          "minimum_torque_margin_nm": 4.931277037632619,
+          "peak_displacement_m": 9.600674024143415e-07,
+          "pose_sha256": "37b3cc3b1e6f17ded391242fbdfbb19bcbadc99afbb09c2a9a95872e2bf1975a",
+          "terminal_angle_rad": 0.0036720451675491448,
+          "terminal_position_m": 5.52715676822349e-05,
+          "tracking_rms_m": 0.00832988327046791,
+          "velocity_phase": 0.5
+        },
+        {
+          "minimum_torque_margin_nm": 4.9313273008291665,
+          "peak_displacement_m": 9.593131798516962e-07,
+          "pose_sha256": "7173038cfb4722371a675b467df33b0c602b4173993fee28cced2a7c4621f586",
+          "terminal_angle_rad": 0.002036025395084338,
+          "terminal_position_m": 0.0002620030668462003,
+          "tracking_rms_m": 0.00837467786640784,
+          "velocity_phase": 0.0
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "best_value": 0.008308711131902369,
+      "candidates": [
+        {
+          "design": "wall_594_estimator_592",
+          "failure_reasons": [],
+          "precision_headroom": {
+            "orientation_mrad": 6.915730845254255,
+            "position_um": 423.12940131948324
+          },
+          "qualifies": true,
+          "worst": {
+            "objective": {
+              "value": 0.00832486491292004,
+              "velocity_origins": [
+                0.0
+              ]
+            },
+            "orientation_mrad": {
+              "value": 0.08426915474574487,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 76.87059868051678,
+              "velocity_origins": [
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "design": "wall_596_estimator_592",
+          "failure_reasons": [],
+          "precision_headroom": {
+            "orientation_mrad": 0.8520630201953123,
+            "position_um": 61.48512780405582
+          },
+          "qualifies": true,
+          "worst": {
+            "objective": {
+              "value": 0.008308711131902369,
+              "velocity_origins": [
+                0.0
+              ]
+            },
+            "orientation_mrad": {
+              "value": 6.147936979804688,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 438.5148721959442,
+              "velocity_origins": [
+                0.5
+              ]
+            }
+          }
+        },
+        {
+          "design": "wall_596_estimator_596",
+          "failure_reasons": [],
+          "precision_headroom": {
+            "orientation_mrad": 3.3279548324508554,
+            "position_um": 237.99693315379972
+          },
+          "qualifies": true,
+          "worst": {
+            "objective": {
+              "value": 0.00837467786640784,
+              "velocity_origins": [
+                0.0
+              ]
+            },
+            "orientation_mrad": {
+              "value": 3.6720451675491446,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 262.0030668462003,
+              "velocity_origins": [
+                0.0
+              ]
+            }
+          }
+        }
+      ],
+      "minimize": "tracking_rms_m",
+      "orientation_limit_mrad": 7.0,
+      "position_limit_um": 500.0,
+      "selected": [
+        "wall_596_estimator_592"
+      ],
+      "status": "feasible"
+    },
+    {
+      "best_value": 9.600674024143415e-07,
+      "candidates": [
+        {
+          "design": "wall_594_estimator_592",
+          "failure_reasons": [],
+          "precision_headroom": {
+            "orientation_mrad": 6.915730845254255,
+            "position_um": 423.12940131948324
+          },
+          "qualifies": true,
+          "worst": {
+            "objective": {
+              "value": 9.633178467830907e-07,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "orientation_mrad": {
+              "value": 0.08426915474574487,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 76.87059868051678,
+              "velocity_origins": [
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "design": "wall_596_estimator_592",
+          "failure_reasons": [],
+          "precision_headroom": {
+            "orientation_mrad": 0.8520630201953123,
+            "position_um": 61.48512780405582
+          },
+          "qualifies": true,
+          "worst": {
+            "objective": {
+              "value": 9.612078453680527e-07,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "orientation_mrad": {
+              "value": 6.147936979804688,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 438.5148721959442,
+              "velocity_origins": [
+                0.5
+              ]
+            }
+          }
+        },
+        {
+          "design": "wall_596_estimator_596",
+          "failure_reasons": [],
+          "precision_headroom": {
+            "orientation_mrad": 3.3279548324508554,
+            "position_um": 237.99693315379972
+          },
+          "qualifies": true,
+          "worst": {
+            "objective": {
+              "value": 9.600674024143415e-07,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "orientation_mrad": {
+              "value": 3.6720451675491446,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 262.0030668462003,
+              "velocity_origins": [
+                0.0
+              ]
+            }
+          }
+        }
+      ],
+      "minimize": "peak_displacement_m",
+      "orientation_limit_mrad": 7.0,
+      "position_limit_um": 500.0,
+      "selected": [
+        "wall_596_estimator_596"
+      ],
+      "status": "feasible"
+    },
+    {
+      "best_value": 0.00832486491292004,
+      "candidates": [
+        {
+          "design": "wall_594_estimator_592",
+          "failure_reasons": [],
+          "precision_headroom": {
+            "orientation_mrad": 0.9157308452542552,
+            "position_um": 23.12940131948322
+          },
+          "qualifies": true,
+          "worst": {
+            "objective": {
+              "value": 0.00832486491292004,
+              "velocity_origins": [
+                0.0
+              ]
+            },
+            "orientation_mrad": {
+              "value": 0.08426915474574487,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 76.87059868051678,
+              "velocity_origins": [
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "design": "wall_596_estimator_592",
+          "failure_reasons": [
+            "position_um_exceeds_limit",
+            "orientation_mrad_exceeds_limit"
+          ],
+          "precision_headroom": {
+            "orientation_mrad": -5.147936979804688,
+            "position_um": -338.5148721959442
+          },
+          "qualifies": false,
+          "worst": {
+            "objective": {
+              "value": 0.008308711131902369,
+              "velocity_origins": [
+                0.0
+              ]
+            },
+            "orientation_mrad": {
+              "value": 6.147936979804688,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 438.5148721959442,
+              "velocity_origins": [
+                0.5
+              ]
+            }
+          }
+        },
+        {
+          "design": "wall_596_estimator_596",
+          "failure_reasons": [
+            "position_um_exceeds_limit",
+            "orientation_mrad_exceeds_limit"
+          ],
+          "precision_headroom": {
+            "orientation_mrad": -2.6720451675491446,
+            "position_um": -162.00306684620028
+          },
+          "qualifies": false,
+          "worst": {
+            "objective": {
+              "value": 0.00837467786640784,
+              "velocity_origins": [
+                0.0
+              ]
+            },
+            "orientation_mrad": {
+              "value": 3.6720451675491446,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 262.0030668462003,
+              "velocity_origins": [
+                0.0
+              ]
+            }
+          }
+        }
+      ],
+      "minimize": "tracking_rms_m",
+      "orientation_limit_mrad": 1.0,
+      "position_limit_um": 100.0,
+      "selected": [
+        "wall_594_estimator_592"
+      ],
+      "status": "feasible"
+    },
+    {
+      "best_value": null,
+      "candidates": [
+        {
+          "design": "wall_594_estimator_592",
+          "failure_reasons": [
+            "position_um_exceeds_limit"
+          ],
+          "precision_headroom": {
+            "orientation_mrad": 0.9157308452542552,
+            "position_um": -26.87059868051678
+          },
+          "qualifies": false,
+          "worst": {
+            "objective": {
+              "value": 0.00832486491292004,
+              "velocity_origins": [
+                0.0
+              ]
+            },
+            "orientation_mrad": {
+              "value": 0.08426915474574487,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 76.87059868051678,
+              "velocity_origins": [
+                0.0
+              ]
+            }
+          }
+        },
+        {
+          "design": "wall_596_estimator_592",
+          "failure_reasons": [
+            "position_um_exceeds_limit",
+            "orientation_mrad_exceeds_limit"
+          ],
+          "precision_headroom": {
+            "orientation_mrad": -5.147936979804688,
+            "position_um": -388.5148721959442
+          },
+          "qualifies": false,
+          "worst": {
+            "objective": {
+              "value": 0.008308711131902369,
+              "velocity_origins": [
+                0.0
+              ]
+            },
+            "orientation_mrad": {
+              "value": 6.147936979804688,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 438.5148721959442,
+              "velocity_origins": [
+                0.5
+              ]
+            }
+          }
+        },
+        {
+          "design": "wall_596_estimator_596",
+          "failure_reasons": [
+            "position_um_exceeds_limit",
+            "orientation_mrad_exceeds_limit"
+          ],
+          "precision_headroom": {
+            "orientation_mrad": -2.6720451675491446,
+            "position_um": -212.00306684620028
+          },
+          "qualifies": false,
+          "worst": {
+            "objective": {
+              "value": 0.00837467786640784,
+              "velocity_origins": [
+                0.0
+              ]
+            },
+            "orientation_mrad": {
+              "value": 3.6720451675491446,
+              "velocity_origins": [
+                0.5
+              ]
+            },
+            "position_um": {
+              "value": 262.0030668462003,
+              "velocity_origins": [
+                0.0
+              ]
+            }
+          }
+        }
+      ],
+      "minimize": "tracking_rms_m",
+      "orientation_limit_mrad": 1.0,
+      "position_limit_um": 50.0,
+      "selected": [],
+      "status": "infeasible"
+    }
+  ],
+  "paired_design_archive_sha256": "da412c90d1a88fdddafb014020eb06cc557bf66afa8511fe2583740c0e23b2bd",
+  "parent_sha256": "320b7c3c2897d2d628ccb583c11b7d98ae4fe9f5db3b3cd7089056a9370afeaa",
+  "schema": "daedalus.riser_bracket_selector.v1",
+  "scope": "Minimize worst observed tracking RMS or deflection after both origins meet both inclusive endpoint limits and archived feasibility constraints. Retain tied best scores. One synthetic path."
+}

@@ -707,3 +707,5 @@ The 21 December guide check confirmed Ubuntu 24.04 x86-64, a supported NVIDIA GP
 Use the [binding audit](pai-2-compression.md#shared-mesh-binding-audit) on a decoded APP export of the shared scene. The local displacement and deletion controls test the evaluator independently of the service. Record missing names separately from physical absence.
 
 [Overhead ray controls](pai-2-compression.md#overhead-rays-at-the-shared-bore) separate label loss from a missing instance and a 100 µm displacement. Compare the four individual edge offsets when scoring an APP export. The WEB 400 measurements refer to the expanded scene.
+
+Keep the [four registered bore rays](pai-2-compression.md#bore-ray-coverage-across-four-trays) fixed before decoding any APP result. Record projected gaps independently. The shared reference passes all 144 rays, and the two inner rays missed one failure on the archived expanded WEB return.

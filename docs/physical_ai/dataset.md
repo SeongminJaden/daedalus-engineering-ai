@@ -1250,3 +1250,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Two-origin design comparison](embodiment.md#two-origin-design-comparison) is a derived ranking of four archived trajectories. It adds zero episodes. Keep the parent hashes, pose digests, governing phases, feasibility failures and both geometry assignments when exporting the ranking.
 
 [Fixed estimator geometry](embodiment.md#wall-comparison-with-fixed-estimator-geometry) adds one 5.96 mm zero-origin trajectory. Three other trajectories are references. Keep the applied estimator wall distinct from the physical wall and preserve both the raw and quantized observation hashes.
+
+[Endpoint selection](embodiment.md#selecting-a-design-under-endpoint-limits) joins two design comparisons by design identity and checks for six unique pose hashes. The four example queries are derived decisions. They contribute no new trajectories to the dataset.

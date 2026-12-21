@@ -3338,3 +3338,21 @@ The [matched comparison](embodiment-riser-bracket-fixed-geometry-v1.json) holds 
 Both candidates passed the sampled constraints. The thicker wall reduced the maximum observed transfer RMS by 0.0162 mm and peak displacement by 0.00211 µm. The thinner wall retained lower endpoint errors. The tracking ranking reversed relative to the [comparison with different estimators](#two-origin-design-comparison). This result illustrates why the controller model must accompany a mechanical design ranking.
 
 The new 5.96 mm zero-origin replay fitted 550.820 g, reached 168.40 µm final position error and confirmed dwell at 2.25 s without clipping. Run `python -m projects.manipulator.embodiment_riser_bracket_fixed_geometry`. These are observations on one simulated trajectory.
+
+### Selecting a design under endpoint limits
+
+The [design selector](embodiment-riser-bracket-selector-v1.json) compares three forearm and estimator pairs across six archived simulations. Both velocity grid origins must meet the requested endpoint position and angle limits as well as the archived feasibility checks. Among eligible pairs, the selector minimizes the larger observed tracking RMS or peak displacement. It returns all ties and gives signed margins and governing origins for each candidate.
+
+| Position limit | Angle limit | Minimize | Selected plant / estimator wall |
+| ---: | ---: | --- | --- |
+| 500 µm | 7 mrad | Tracking RMS | 5.96 / 5.92 mm |
+| 500 µm | 7 mrad | Peak displacement | 5.96 / 5.96 mm |
+| 100 µm | 1 mrad | Tracking RMS | 5.94 / 5.92 mm |
+| 50 µm | 1 mrad | Tracking RMS | No feasible pair |
+
+The tightest example misses its position limit by at least 26.87 µm. These illustrative limits apply to one simulated path and two sampled encoder origins. They establish no general manufacturing tolerance.
+
+```sh
+python -m projects.manipulator.embodiment_riser_bracket_selector \
+  --position-um 100 --orientation-mrad 1 --minimize tracking
+```
