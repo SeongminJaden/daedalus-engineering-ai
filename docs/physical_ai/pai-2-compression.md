@@ -14128,3 +14128,18 @@ The [pin-radius replay](workcell-pin-visibility-400.json) freezes viewing direct
 All layouts flagged every site on this export. The [diagonal controls](#probe-layout-under-axial-and-diagonal-motion) show why this result alone cannot establish sensitivity near contact. Missing hits are recorded separately. A site with missing rays and no measured mismatch remains unresolved.
 
 Run `python -m scripts.workcell_pin_visibility result.glb`. The comparison derives probe positions and directions solely from the two source meshes.
+
+### Finite pixels at the pin radius
+
+The [footprint study](workcell-pin-footprint-400.json) replaces each of the four cardinal rays with an axis-aligned square centred on that ray. Both source and comparison use the same uniformly spaced subcell centres. We compare nearest, median and arithmetic mean heights at a 0.5 mm threshold. A pixel with any missing sample is unresolved. All sampled heights were finite.
+
+| Square width | Missed sites with nearest height, 5 × 5 | Missed sites with nearest height, 7 × 7 |
+| --- | ---: | ---: |
+| 40 µm | 0 | 0 |
+| 100 µm | 6 | 10 |
+| 250 µm | 17 | 17 |
+| 500 µm | 31 | 31 |
+
+All 36 archived job 400 sites had nonpositive projected gaps. Median and mean flagged all 36 at each width. The shared control exposed sampling sensitivity in the mean. At 100 µm it flagged 28 of 36 clear sites with 5 × 5 samples and zero with 7 × 7. At this width a 5 × 5 row falls 20 µm from the centre, the nominal radial distance from the probe to the bore edge. The exact contribution of boundary alignment requires a phase control. These reductions represent idealized depth calculations and have no physical camera calibration.
+
+Run `python -m scripts.workcell_pin_footprint result.glb`. Each grid’s centre reproduces the same point-probe result.

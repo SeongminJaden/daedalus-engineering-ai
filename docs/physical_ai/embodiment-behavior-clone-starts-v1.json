@@ -1,0 +1,808 @@
+{
+  "baseline_file_sha256": "4d93743a00d9bc6a64049b1a864b30c552030d9326f1cd3a6658a5563be43809",
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "content_sha256": "c6c103329e96aa956085cf0b30a2f699a408fdc2d24faaad1d8e86b2b8ca4315",
+  "family": "diagonal_sweep",
+  "rows": [
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "goals_base_m": [
+        [
+          0.45,
+          0.18,
+          0.02
+        ],
+        [
+          0.454,
+          0.186,
+          0.015
+        ],
+        [
+          0.458,
+          0.192,
+          0.01
+        ],
+        [
+          0.462,
+          0.198,
+          0.005
+        ]
+      ],
+      "pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+      "policies": {
+        "learned": {
+          "matched_transitions": {
+            "goal_rms_m": 1.8328210141038273e-05,
+            "samples": [
+              {
+                "action_m": [
+                  0.00399263979402629,
+                  0.005988217160435863,
+                  -0.004988114377552061
+                ],
+                "goal_error_m": 1.830114024400126e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 0.5,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.004000010349348749,
+                  0.005999981161183291,
+                  -0.004999979994653124
+                ],
+                "goal_error_m": 1.8341097912497676e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.0,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.004000025584744729,
+                  0.006000005151199969,
+                  -0.0050000081127221435
+                ],
+                "goal_error_m": 1.834236228122608e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.5,
+                "within_limits": true
+              }
+            ],
+            "success": true
+          },
+          "original_approach": {
+            "rms_m": 0.00016967932977228912,
+            "site_count": 1,
+            "success": true
+          },
+          "original_transitions": {
+            "rms_m": 1.824812520126787e-05,
+            "site_count": 3,
+            "success": true
+          },
+          "success": true
+        },
+        "teacher": {
+          "matched_transitions": {
+            "goal_rms_m": 2.7452023364594354e-08,
+            "samples": [
+              {
+                "action_m": [
+                  0.004000000333910181,
+                  0.006000000079641327,
+                  -0.005000000015812012
+                ],
+                "goal_error_m": 2.614911103340861e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 0.5,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.004000024545949998,
+                  0.006000004476901244,
+                  -0.005000007824941021
+                ],
+                "goal_error_m": 2.738880066863489e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.0,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.004000025616467562,
+                  0.006000005200944347,
+                  -0.005000008178824479
+                ],
+                "goal_error_m": 2.8756188038871844e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.5,
+                "within_limits": true
+              }
+            ],
+            "success": true
+          },
+          "original_approach": {
+            "rms_m": 1.0379717460210755e-05,
+            "site_count": 1,
+            "success": true
+          },
+          "original_transitions": {
+            "rms_m": 2.7450196843574357e-08,
+            "site_count": 3,
+            "success": true
+          },
+          "success": true
+        }
+      },
+      "seed_to_start_distance_m": 0.13884470672971674,
+      "start_base_m": [
+        0.44999999966608983,
+        0.17999999992035867,
+        0.020000000015812012
+      ],
+      "start_pass": true,
+      "start_residual_m": 3.4364046074525504e-10,
+      "start_screen": {
+        "iterations_per_seed": 70,
+        "iterations_used": 10,
+        "outer_reach_excess_m": -0.14855786638817148,
+        "output_headroom_nm": [
+          10.0,
+          7.689768075817166,
+          8.767223436055913,
+          9.999746798748061,
+          9.805005126694542,
+          10.0
+        ],
+        "output_limits_nm": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "position_status": "reached",
+        "position_tolerance_m": 1e-09,
+        "retarget_error_m": 3.4364046074525504e-10,
+        "retarget_q_rad": [
+          -0.04386375831806522,
+          -1.0287312677163258,
+          1.6682349655062148,
+          -0.004719782318237037,
+          -0.3330147170813666,
+          -8.907130277329766e-19
+        ],
+        "static_holding_torque_nm": [
+          -0.0,
+          2.310231924182834,
+          1.232776563944088,
+          -0.0002532012519379692,
+          0.1949948733054584,
+          3.1946576047048327e-18
+        ],
+        "success": true,
+        "torque_passes": true,
+        "within_joint_limits": true
+      },
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "goals_base_m": [
+        [
+          0.45,
+          0.18,
+          0.02
+        ],
+        [
+          0.454,
+          0.186,
+          0.015
+        ],
+        [
+          0.458,
+          0.192,
+          0.01
+        ],
+        [
+          0.462,
+          0.198,
+          0.005
+        ]
+      ],
+      "pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc",
+      "policies": {
+        "learned": {
+          "matched_transitions": {
+            "goal_rms_m": 1.8331417993263392e-05,
+            "samples": [
+              {
+                "action_m": [
+                  0.0039926394638251355,
+                  0.005988217081841741,
+                  -0.004988114361745649
+                ],
+                "goal_error_m": 1.830394655704151e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 0.5,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.00400001597500416,
+                  0.005999981391103663,
+                  -0.004999980582440982
+                ],
+                "goal_error_m": 1.83442858936796e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.0,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.004000031942316425,
+                  0.006000005398990542,
+                  -0.005000008814552104
+                ],
+                "goal_error_m": 1.83459906360801e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.5,
+                "within_limits": true
+              }
+            ],
+            "success": true
+          },
+          "original_approach": {
+            "rms_m": 0.00014579330830981422,
+            "site_count": 1,
+            "success": true
+          },
+          "original_transitions": {
+            "rms_m": 1.8268335510741845e-05,
+            "site_count": 3,
+            "success": true
+          },
+          "success": true
+        },
+        "teacher": {
+          "matched_transitions": {
+            "goal_rms_m": 3.376811242449544e-08,
+            "samples": [
+              {
+                "action_m": [
+                  0.004000000003273441,
+                  0.006000000000802169,
+                  -0.004999999999937853
+                ],
+                "goal_error_m": 3.172465064209586e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 0.5,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.004000030222096995,
+                  0.0060000047108638155,
+                  -0.005000008419386791
+                ],
+                "goal_error_m": 3.363131535231174e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.0,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.004000031976500729,
+                  0.006000005449085299,
+                  -0.005000008881229823
+                ],
+                "goal_error_m": 3.582369913130716e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.5,
+                "within_limits": true
+              }
+            ],
+            "success": true
+          },
+          "original_approach": {
+            "rms_m": 5.936928020984361e-08,
+            "site_count": 1,
+            "success": true
+          },
+          "original_transitions": {
+            "rms_m": 3.3768349629234575e-08,
+            "site_count": 3,
+            "success": true
+          },
+          "success": true
+        }
+      },
+      "seed_to_start_distance_m": 0.1206673770729605,
+      "start_base_m": [
+        0.4499999999967266,
+        0.17999999999919783,
+        0.019999999999937852
+      ],
+      "start_pass": true,
+      "start_residual_m": 3.370863332110799e-12,
+      "start_screen": {
+        "iterations_per_seed": 70,
+        "iterations_used": 10,
+        "outer_reach_excess_m": -0.12855786638817146,
+        "output_headroom_nm": [
+          10.0,
+          7.695172872246378,
+          8.88345533323548,
+          9.999799235333743,
+          9.807177153767924,
+          10.0
+        ],
+        "output_limits_nm": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "position_status": "reached",
+        "position_tolerance_m": 1e-09,
+        "retarget_error_m": 3.370863332110799e-12,
+        "retarget_q_rad": [
+          -0.0439838527393618,
+          -0.9334433898358608,
+          1.5543528836763956,
+          -0.004352251119601212,
+          -0.28097949188213983,
+          -3.162379707092639e-19
+        ],
+        "static_holding_torque_nm": [
+          -0.0,
+          2.3048271277536228,
+          1.1165446667645198,
+          -0.0002007646662563947,
+          0.19282284623207513,
+          -0.0
+        ],
+        "success": true,
+        "torque_passes": true,
+        "within_joint_limits": true
+      },
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "goals_base_m": [
+        [
+          0.475,
+          0.2,
+          0.04
+        ],
+        [
+          0.479,
+          0.206,
+          0.035
+        ],
+        [
+          0.483,
+          0.212,
+          0.03
+        ],
+        [
+          0.487,
+          0.218,
+          0.025
+        ]
+      ],
+      "pair_id": "c5a3ce0dad431b0a1437f4fab0670458d1643520a314e4dcc02cd31e07d93248",
+      "policies": {
+        "learned": {
+          "matched_transitions": {
+            "goal_rms_m": 1.8329248203403855e-05,
+            "samples": [
+              {
+                "action_m": [
+                  0.003992639803120413,
+                  0.005988217139573547,
+                  -0.004988114318855887
+                ],
+                "goal_error_m": 1.830177767708879e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 0.5,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.0040000155320720635,
+                  0.005999980784490372,
+                  -0.004999978128484359
+                ],
+                "goal_error_m": 1.8342096726634624e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.0,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.004000031760154308,
+                  0.006000004698814807,
+                  -0.005000006260491049
+                ],
+                "goal_error_m": 1.8343839310110196e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.5,
+                "within_limits": true
+              }
+            ],
+            "success": true
+          },
+          "original_approach": {
+            "rms_m": 0.00014940587849879527,
+            "site_count": 1,
+            "success": true
+          },
+          "original_transitions": {
+            "rms_m": 1.8259829119951324e-05,
+            "site_count": 3,
+            "success": true
+          },
+          "success": true
+        },
+        "teacher": {
+          "matched_transitions": {
+            "goal_rms_m": 3.2938678984023584e-08,
+            "samples": [
+              {
+                "action_m": [
+                  0.00400000034300424,
+                  0.006000000058739935,
+                  -0.004999999956987078
+                ],
+                "goal_error_m": 3.0634690860107235e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 0.5,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.00400002977271019,
+                  0.0060000040972014446,
+                  -0.005000005939945512
+                ],
+                "goal_error_m": 3.276445337596996e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.0,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.004000031795157566,
+                  0.006000004748646343,
+                  -0.005000006326746284
+                ],
+                "goal_error_m": 3.525444696087607e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.5,
+                "within_limits": true
+              }
+            ],
+            "success": true
+          },
+          "original_approach": {
+            "rms_m": 6.094790931341022e-06,
+            "site_count": 1,
+            "success": true
+          },
+          "original_transitions": {
+            "rms_m": 3.2955724079864466e-08,
+            "site_count": 3,
+            "success": true
+          },
+          "success": true
+        }
+      },
+      "seed_to_start_distance_m": 0.1239414772368168,
+      "start_base_m": [
+        0.47499999965699574,
+        0.19999999994126005,
+        0.03999999995698708
+      ],
+      "start_pass": true,
+      "start_residual_m": 3.506456898954478e-10,
+      "start_screen": {
+        "iterations_per_seed": 70,
+        "iterations_used": 9,
+        "outer_reach_excess_m": -0.12070364073988626,
+        "output_headroom_nm": [
+          10.0,
+          7.40341043591693,
+          8.76819224428756,
+          9.999553049181227,
+          9.805236739267244,
+          10.0
+        ],
+        "output_limits_nm": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "position_status": "reached",
+        "position_tolerance_m": 1e-09,
+        "retarget_error_m": 3.506456898954478e-10,
+        "retarget_q_rad": [
+          -0.08309180215867147,
+          -0.858618929226624,
+          1.4990807048377297,
+          -0.0084033171027198,
+          -0.330301528581138,
+          9.396270363733537e-20
+        ],
+        "static_holding_torque_nm": [
+          -0.0,
+          2.59658956408307,
+          1.23180775571244,
+          -0.00044695081877287296,
+          0.19476326073275557,
+          4.791986407057249e-18
+        ],
+        "success": true,
+        "torque_passes": true,
+        "within_joint_limits": true
+      },
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "goals_base_m": [
+        [
+          0.475,
+          0.2,
+          0.04
+        ],
+        [
+          0.479,
+          0.206,
+          0.035
+        ],
+        [
+          0.483,
+          0.212,
+          0.03
+        ],
+        [
+          0.487,
+          0.218,
+          0.025
+        ]
+      ],
+      "pair_id": "ee0efd1db0b8462d5e12de48cd386fdb198b6a4b2aaf200d65030ec4b4c3be67",
+      "policies": {
+        "learned": {
+          "matched_transitions": {
+            "goal_rms_m": 1.8334665427474987e-05,
+            "samples": [
+              {
+                "action_m": [
+                  0.003992639461214944,
+                  0.00598821708120303,
+                  -0.004988114361764841
+                ],
+                "goal_error_m": 1.8306234913573437e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 0.5,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.0040000261681413535,
+                  0.005999980908709236,
+                  -0.004999978238433938
+                ],
+                "goal_error_m": 1.834744427583487e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.0,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.004000044340877215,
+                  0.006000004882275588,
+                  -0.005000006469291049
+                ],
+                "goal_error_m": 1.8350283944575326e-05,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.5,
+                "within_limits": true
+              }
+            ],
+            "success": true
+          },
+          "original_approach": {
+            "rms_m": 0.0001342561044844571,
+            "site_count": 1,
+            "success": true
+          },
+          "original_transitions": {
+            "rms_m": 1.8276122475423916e-05,
+            "site_count": 3,
+            "success": true
+          },
+          "success": true
+        },
+        "teacher": {
+          "matched_transitions": {
+            "goal_rms_m": 4.5566455827496975e-08,
+            "samples": [
+              {
+                "action_m": [
+                  0.004000000000659809,
+                  0.006000000000161515,
+                  -0.004999999999956817
+                ],
+                "goal_error_m": 4.116947127555261e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 0.5,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.0040000405023497,
+                  0.006000004225615002,
+                  -0.005000006052207212
+                ],
+                "goal_error_m": 4.513159141792369e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.0,
+                "within_limits": true
+              },
+              {
+                "action_m": [
+                  0.004000044382473034,
+                  0.00600000493304606,
+                  -0.005000006536183002
+                ],
+                "goal_error_m": 4.997118950970393e-08,
+                "ik_status": "reached",
+                "passes": true,
+                "static_torque_pass": true,
+                "time_s": 1.5,
+                "within_limits": true
+              }
+            ],
+            "success": true
+          },
+          "original_approach": {
+            "rms_m": 5.741200768118986e-05,
+            "site_count": 1,
+            "success": true
+          },
+          "original_transitions": {
+            "rms_m": 4.575141140849253e-08,
+            "site_count": 3,
+            "success": true
+          },
+          "success": true
+        }
+      },
+      "seed_to_start_distance_m": 0.10867883267483884,
+      "start_base_m": [
+        0.4749999999993402,
+        0.19999999999983847,
+        0.03999999999995682
+      ],
+      "start_pass": true,
+      "start_residual_m": 6.806631171776161e-13,
+      "start_screen": {
+        "iterations_per_seed": 70,
+        "iterations_used": 9,
+        "outer_reach_excess_m": -0.10070364073988625,
+        "output_headroom_nm": [
+          10.0,
+          7.431472423360448,
+          8.88066153613575,
+          9.999625529770505,
+          9.806399230739494,
+          10.0
+        ],
+        "output_limits_nm": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "position_status": "reached",
+        "position_tolerance_m": 1e-09,
+        "retarget_error_m": 6.806631171776161e-13,
+        "retarget_q_rad": [
+          -0.08325366449304543,
+          -0.7587051692492058,
+          1.3765612013418929,
+          -0.007866302358000819,
+          -0.2895759806784855,
+          -3.08001334538303e-19
+        ],
+        "static_holding_torque_nm": [
+          -0.0,
+          2.568527576639552,
+          1.1193384638642494,
+          -0.0003744702294954871,
+          0.19360076926050512,
+          3.727100538822305e-18
+        ],
+        "success": true,
+        "torque_passes": true,
+        "within_joint_limits": true
+      },
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907"
+    }
+  ],
+  "schema": "daedalus.bc_matched_starts.v1",
+  "scope": "Offline policy-independent position IK at the first goal. Both policies use identical joint starts per arm, then independently track three transitions. The original approach and original three transitions are reported separately. Tool orientation, continuous-time dynamics and physical tracking are unassessed.",
+  "seed_joint_rad": [
+    0.0,
+    -0.25,
+    0.5,
+    0.0,
+    -0.25,
+    0.0
+  ],
+  "start_tolerance_m": 1e-09,
+  "teacher_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306"
+}

@@ -1,0 +1,758 @@
+{
+  "schema": "daedalus.workcell_pin_footprint.v1",
+  "parent_sha256": "5d10e02e57d30669693b917446ef989a6dc20a35afa58bfe096c5f3d4f34cb36",
+  "side_samples": [
+    5,
+    7
+  ],
+  "depth_limit_mm": 0.5,
+  "shared": {
+    "sha256": "ea5627500f0730ccdfc96921884e799edd52396a2098e110090acc2851062e75",
+    "point_failed": 0,
+    "point_counts": {
+      "clear": 36
+    },
+    "rows": [
+      {
+        "side": 5,
+        "width_um": 40,
+        "method": "nearest",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 40,
+        "method": "median",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 40,
+        "method": "mean",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 100,
+        "method": "nearest",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 100,
+        "method": "median",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 100,
+        "method": "mean",
+        "counts": {
+          "clear": 8,
+          "false_alarm": 28
+        },
+        "failed": 36,
+        "missing": 0,
+        "false_alarms": [
+          "bushing-0-6",
+          "bushing-0-7",
+          "bushing-0-8",
+          "bushing-1-1",
+          "bushing-1-2",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-6",
+          "bushing-1-7",
+          "bushing-1-8",
+          "bushing-2-0",
+          "bushing-2-1",
+          "bushing-2-2",
+          "bushing-2-3",
+          "bushing-2-4",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-2-7",
+          "bushing-2-8",
+          "bushing-3-0",
+          "bushing-3-1",
+          "bushing-3-2",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-5",
+          "bushing-3-6",
+          "bushing-3-7",
+          "bushing-3-8"
+        ],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 250,
+        "method": "nearest",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 250,
+        "method": "median",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 250,
+        "method": "mean",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 500,
+        "method": "nearest",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 500,
+        "method": "median",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 500,
+        "method": "mean",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 40,
+        "method": "nearest",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 40,
+        "method": "median",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 40,
+        "method": "mean",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 100,
+        "method": "nearest",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 100,
+        "method": "median",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 100,
+        "method": "mean",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 250,
+        "method": "nearest",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 250,
+        "method": "median",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 250,
+        "method": "mean",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 500,
+        "method": "nearest",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 500,
+        "method": "median",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 500,
+        "method": "mean",
+        "counts": {
+          "clear": 36
+        },
+        "failed": 0,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      }
+    ]
+  },
+  "candidate": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "point_failed": 114,
+    "point_counts": {
+      "detected": 36
+    },
+    "rows": [
+      {
+        "side": 5,
+        "width_um": 40,
+        "method": "nearest",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 121,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 40,
+        "method": "median",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 114,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 40,
+        "method": "mean",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 121,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 100,
+        "method": "nearest",
+        "counts": {
+          "detected": 30,
+          "missed": 6
+        },
+        "failed": 49,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": [
+          "bushing-0-3",
+          "bushing-0-6",
+          "bushing-0-8",
+          "bushing-1-0",
+          "bushing-1-2",
+          "bushing-3-1"
+        ]
+      },
+      {
+        "side": 5,
+        "width_um": 100,
+        "method": "median",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 114,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 100,
+        "method": "mean",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 138,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 250,
+        "method": "nearest",
+        "counts": {
+          "missed": 17,
+          "detected": 19
+        },
+        "failed": 29,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": [
+          "bushing-0-0",
+          "bushing-0-1",
+          "bushing-0-3",
+          "bushing-0-4",
+          "bushing-0-5",
+          "bushing-0-6",
+          "bushing-0-8",
+          "bushing-1-0",
+          "bushing-1-2",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-7",
+          "bushing-2-0",
+          "bushing-2-8",
+          "bushing-3-0",
+          "bushing-3-1",
+          "bushing-3-4"
+        ]
+      },
+      {
+        "side": 5,
+        "width_um": 250,
+        "method": "median",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 114,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 250,
+        "method": "mean",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 137,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 500,
+        "method": "nearest",
+        "counts": {
+          "missed": 31,
+          "detected": 5
+        },
+        "failed": 7,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": [
+          "bushing-0-0",
+          "bushing-0-1",
+          "bushing-0-2",
+          "bushing-0-3",
+          "bushing-0-4",
+          "bushing-0-5",
+          "bushing-0-6",
+          "bushing-0-7",
+          "bushing-0-8",
+          "bushing-1-0",
+          "bushing-1-1",
+          "bushing-1-2",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-6",
+          "bushing-1-7",
+          "bushing-2-0",
+          "bushing-2-1",
+          "bushing-2-2",
+          "bushing-2-3",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-2-8",
+          "bushing-3-0",
+          "bushing-3-1",
+          "bushing-3-2",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-5",
+          "bushing-3-7",
+          "bushing-3-8"
+        ]
+      },
+      {
+        "side": 5,
+        "width_um": 500,
+        "method": "median",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 114,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 5,
+        "width_um": 500,
+        "method": "mean",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 137,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 40,
+        "method": "nearest",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 121,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 40,
+        "method": "median",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 114,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 40,
+        "method": "mean",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 121,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 100,
+        "method": "nearest",
+        "counts": {
+          "detected": 26,
+          "missed": 10
+        },
+        "failed": 45,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": [
+          "bushing-0-1",
+          "bushing-0-3",
+          "bushing-0-4",
+          "bushing-0-5",
+          "bushing-0-6",
+          "bushing-0-8",
+          "bushing-1-0",
+          "bushing-1-2",
+          "bushing-2-8",
+          "bushing-3-1"
+        ]
+      },
+      {
+        "side": 7,
+        "width_um": 100,
+        "method": "median",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 114,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 100,
+        "method": "mean",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 143,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 250,
+        "method": "nearest",
+        "counts": {
+          "missed": 17,
+          "detected": 19
+        },
+        "failed": 27,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": [
+          "bushing-0-0",
+          "bushing-0-1",
+          "bushing-0-3",
+          "bushing-0-4",
+          "bushing-0-5",
+          "bushing-0-6",
+          "bushing-0-8",
+          "bushing-1-0",
+          "bushing-1-2",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-7",
+          "bushing-2-0",
+          "bushing-2-8",
+          "bushing-3-0",
+          "bushing-3-1",
+          "bushing-3-4"
+        ]
+      },
+      {
+        "side": 7,
+        "width_um": 250,
+        "method": "median",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 114,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 250,
+        "method": "mean",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 139,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 500,
+        "method": "nearest",
+        "counts": {
+          "missed": 31,
+          "detected": 5
+        },
+        "failed": 6,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": [
+          "bushing-0-0",
+          "bushing-0-1",
+          "bushing-0-2",
+          "bushing-0-3",
+          "bushing-0-4",
+          "bushing-0-5",
+          "bushing-0-6",
+          "bushing-0-7",
+          "bushing-0-8",
+          "bushing-1-0",
+          "bushing-1-1",
+          "bushing-1-2",
+          "bushing-1-4",
+          "bushing-1-5",
+          "bushing-1-6",
+          "bushing-1-7",
+          "bushing-2-0",
+          "bushing-2-1",
+          "bushing-2-2",
+          "bushing-2-3",
+          "bushing-2-5",
+          "bushing-2-6",
+          "bushing-2-8",
+          "bushing-3-0",
+          "bushing-3-1",
+          "bushing-3-2",
+          "bushing-3-3",
+          "bushing-3-4",
+          "bushing-3-5",
+          "bushing-3-7",
+          "bushing-3-8"
+        ]
+      },
+      {
+        "side": 7,
+        "width_um": 500,
+        "method": "median",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 114,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      },
+      {
+        "side": 7,
+        "width_um": 500,
+        "method": "mean",
+        "counts": {
+          "detected": 36
+        },
+        "failed": 139,
+        "missing": 0,
+        "false_alarms": [],
+        "missed": []
+      }
+    ]
+  },
+  "scope": "Four cardinal pixels per site at 9.98 mm radius. Synthetic depth aggregation only."
+}

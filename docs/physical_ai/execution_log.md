@@ -17220,3 +17220,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [PAI-4 baseline](pai-4-demonstrations.md#cartesian-behavior-cloning) used 12 synthetic labels and six distinct displacements. The initial approach dominated the held-out position error. Next compare the same frozen checkpoint and teacher with matched Cartesian starts on development paths. Separate approach error from transition error and retain failures. Keep the arch family out of selection and do not retrain on evaluation data.
 
 [Pin visibility](pai-2-compression.md#pin-radius-visibility-in-the-archived-workcell) found no missing rays and 36 flagged sites on the archived job 400 output. Next compare matched finite pixel footprints at the pin radius against the ideal point rays on the shared control and archived return. The 17 WEB issues remain New without replies and changelog 2.0.16 is unchanged. No service runs or spending. Reuse the existing upload only with a verified quote. APP eligibility remains unverified.
+
+### Matched starts and depth aggregation — 2026-12-21 KST
+
+[Matched development starts](pai-4-demonstrations.md#matched-cartesian-starts) retained roughly 18.3 µm transition RMS error for the frozen clone. Next decompose signed goal errors into displacement prediction and inverse kinematics residuals for each move. Preserve joint trajectories and task/design hashes as inputs to a subsequent controlled dynamic replay. Keep held-out paths outside tuning.
+
+[Finite footprint replay](pai-2-compression.md#finite-pixels-at-the-pin-radius) showed 28 false alarms on the shared control with 5 × 5 mean heights at 100 µm. Next shift the subcell sampling phase within that footprint while keeping both views registered and count changed floor and rim hits. No new uploads or spending. WEB reports remained New with 17 empty replies and changelog 2.0.16. Await a verified quote for the existing asset. APP eligibility remains unverified.

@@ -1260,3 +1260,5 @@ The research page embeds the three design records from the [selector archive](em
 ### Behavior cloning split
 
 [Training](embodiment-behavior-clone-train-v1.json) uses two synthetic path families with two translated instances each. The [checkpoint](embodiment-behavior-clone-checkpoint-v1.json) links to the training content hash. Each [evaluation row](embodiment-behavior-clone-evaluation-v1.json) joins the two controllers by task, design and joint seed. The eight paired rows cover four paths on two designs. Count families separately from translated instances. Initial approaches appear in evaluation scores while training labels cover transitions between waypoints. The earlier static-only demonstration and service assets are excluded from training.
+
+[Matched starts](embodiment-behavior-clone-starts-v1.json) reuse the development pair IDs. The setup records the solved joint vector and position residual. Subsequent samples retain the original time indices. Keep failed setups with null transition results and keep each pair with its original split.

@@ -75,3 +75,17 @@ python -m projects.manipulator.embodiment_behavior_clone evaluate
 ```
 
 This experiment measures kinematic transfer of a linear imitation policy within a small synthetic task set. Contact, dynamic tracking, pretrained-policy transfer and physical validation remain open.
+
+### Matched Cartesian starts
+
+The [development replay](embodiment-behavior-clone-starts-v1.json) initializes each arm at the first waypoint by inverse kinematics. Each controller then receives the same starting joints for a given task and design. The largest numerical position residual after initialization was 0.351 nm. The initialization does not constrain orientation. A failed setup remains in the denominator.
+
+| Position error across four pairs | Frozen clone | Synthetic teacher |
+| --- | ---: | ---: |
+| Original approach | 134.256–169.679 µm | 0.059–57.412 µm |
+| Original transition RMS | 18.248–18.276 µm | 0.027–0.046 µm |
+| Matched-start transition RMS | 18.328–18.335 µm | 0.027–0.046 µm |
+
+Both controllers passed all four pairs on the diagonal sweep. Matching starts removed the approach from scoring. The clone still accumulated roughly 18.3 µm RMS error across the three subsequent moves. The subnanometre initialization residual measures solver convergence only.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_starts`. The checkpoint stayed fixed. This replay uses development paths only.

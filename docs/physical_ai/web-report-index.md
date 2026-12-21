@@ -179,3 +179,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Probe layout controls](pai-2-compression.md#probe-layout-under-axial-and-diagonal-motion) show eight missed diagonal interferences with eight evenly spaced pin-radius rays. This is an offline evaluator study.
 
 [Pin-radius replay](pai-2-compression.md#pin-radius-visibility-in-the-archived-workcell) flagged all 36 sites in the existing job 400 return with each layout. This is a local measurement of the archived file.
+
+[Finite pixel replay](pai-2-compression.md#finite-pixels-at-the-pin-radius) shows that nearest-height aggregation at 500 µm can miss 31 of 36 projected interferences in the archived workcell. This dependence on the evaluator is separate from service behavior.

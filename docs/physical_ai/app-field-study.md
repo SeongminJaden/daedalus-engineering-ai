@@ -715,3 +715,5 @@ The [translation controls](pai-2-compression.md#translation-sensitivity-of-the-f
 The [probe layout study](pai-2-compression.md#probe-layout-under-axial-and-diagonal-motion) provides a dense reference using the source facet normals. Keep those directions fixed across decoded assets. Score any missing depth hits and measure the projected gap independently.
 
 Use the [pin-radius evaluator](pai-2-compression.md#pin-radius-visibility-in-the-archived-workcell) with fixed source directions. Preserve missing hits independently from depth failures. The expanded WEB return and the local shared control are separate references.
+
+Record footprint width, subcell grid and height reduction with future APP depth measurements. The [shared control](pai-2-compression.md#finite-pixels-at-the-pin-radius) produced false alarms under one mean-height sampling configuration. Keep ideal point rays as a comparator.

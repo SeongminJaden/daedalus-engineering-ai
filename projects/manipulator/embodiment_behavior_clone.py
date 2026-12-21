@@ -86,10 +86,10 @@ def fit(dataset):
                      ridge_m2=RIDGE, training_samples=len(samples), train_sha256=dataset["content_sha256"]))
 
 
-def episode(arm, task, weights):
-    q = SEED
+def episode(arm, task, weights, *, initial_q=SEED, first_site=0):
+    q = initial_q
     scores = []
-    for i, goal in enumerate(task["xyz_m"]):
+    for i, goal in enumerate(task["xyz_m"][first_site:], start=first_site):
         tool = forward_kinematics(arm,q).tool_position()
         error = np.subtract(goal, tool)
         action = error @ weights
