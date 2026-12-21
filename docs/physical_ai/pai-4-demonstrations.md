@@ -313,3 +313,11 @@ With the original gravity model, updating the inertial and velocity terms increa
 All four new runs with the original gravity model failed the 1 mm tracking and endpoint checks without torque clipping or joint travel violations. Refining the plant from 192 to 384 Hz changed the new measurements and reported effects by less than 0.9 µm. This single development task supports checking gravity compensation whenever the forearm mass changes. It leaves generalization to other poses and payloads open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_model_matrix` for the [controller comparison and failure flags](embodiment-behavior-clone-model-matrix-v1.json).
+
+### Identifying forearm mass from a static hold
+
+At the initial development pose, we decomposed static holding torque into the contribution from other links and the forearm mass times its gravity sensitivity. The forearm centre of mass, all other weights and the joint geometry were known. We selected the shoulder before generating the observation because it had the largest absolute sensitivity. The elbow was also informative. Base yaw and the three distal joints had zero sensitivity.
+
+Subtracting 1.880482 N·m of background torque from the synthetic 2.405731 N·m observation and dividing by 1.955228 N·m/kg recovered 0.268638 kg. The original controller assumed 0.351901 kg. Across 13 distinct development poses excluded from fitting, the maximum absolute joint torque error fell from 0.172849 N·m to below 10⁻¹⁵ N·m.
+
+This agreement tests the algebra in a noiseless simulation using the same gravity model for observation and prediction. A single hold cannot identify rotational inertia or separate mass from unknown payload and sensor bias. Run `python -m projects.manipulator.embodiment_behavior_clone_mass_calibration` for the [fit and validation poses](embodiment-behavior-clone-mass-calibration-v1.json).

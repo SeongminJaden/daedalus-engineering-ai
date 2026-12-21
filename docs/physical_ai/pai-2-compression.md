@@ -14347,3 +14347,7 @@ We varied the pin diameter at the four sites that admitted contact under ±5° h
 The common 19.929 mm gauge passed all four limiting-direction triangle sweeps. At bushing-3-7 the remaining slack was 0.1245 µm. Increasing diameter by 1 µm gave −0.3755 µm. Even the continuous travel upper bound remained negative. The nominal 19.960 mm gauge still failed at all four sites. A smaller test gauge can therefore conceal the original interference.
 
 Run `python -m scripts.workcell_heading_gauge` for the [diagnostic results](workcell-heading-gauge-400.json). This local mesh comparison supplies no manufacturing tolerance or recommendation to change the production part.
+
+### Reproducing the workcell result
+
+The [job 400 audit](workcell-400-audit.md) reconstructs source and optional export targets, checks archived contacts and repeats the insertion sweeps without a new optimizer run.

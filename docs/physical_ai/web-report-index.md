@@ -239,3 +239,7 @@ The [archived job 400 analysis](pai-2-compression.md#sensitivity-to-correction-h
 ### Diagnostic gauge sensitivity
 
 [Changing the gauge](pai-2-compression.md#diagnostic-gauge-under-five-degrees-of-heading-uncertainty) by 31 µm in diameter masked four modeled failures. Preserve the nominal pin for regression decisions. The smaller gauge is a local diagnostic only.
+
+### Reproduction summary for job 400
+
+The [insertion audit](workcell-400-audit.md) links the source scene, collision layer, static contact archive and entry sweeps. Both the archive-only path and the exact visual GLB path reproduced the 36 paired decisions. The report-title review identified six existing entries involving job 400.

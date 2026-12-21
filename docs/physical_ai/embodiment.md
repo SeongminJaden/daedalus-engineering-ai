@@ -3436,3 +3436,7 @@ The [3 mm dynamic replay](pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wal
 ### Joint selection of controller terms
 
 In the [four controller assignments](pai-4-demonstrations.md#controller-inertia-and-gravity-interaction), only the two with updated gravity met both 1 mm criteria. Full matching minimized endpoint error. Updating gravity alone gave the lowest trajectory RMS on this task. Retain both objectives when selecting an adaptation.
+
+### Static calibration before motion
+
+[A single synthetic shoulder torque](pai-4-demonstrations.md#identifying-forearm-mass-from-a-static-hold) recovered the lighter forearm mass under known geometry and background loads. Rotational inertia remains unidentified. The next test is sensitivity to biased torque observations.

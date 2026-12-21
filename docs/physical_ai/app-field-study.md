@@ -775,3 +775,7 @@ The [four archived thresholds](workcell-heading-limit-400.json) are offline WEB 
 ### Gauge size control
 
 Compare the nominal 19.960 mm pin with the [19.929 and 19.930 mm diagnostic gauges](workcell-heading-gauge-400.json) at fixed ±5° heading uncertainty on a future eligible export. Keep the original pin as the primary test. No APP output was used here.
+
+### Baseline integrity check
+
+Run the [job 400 audit](workcell-400-audit.md) before a cross-platform comparison. Its visual input is digest-locked to the WEB baseline. Keep any APP export and its independently computed offsets in a separate record.

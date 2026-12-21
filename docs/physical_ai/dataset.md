@@ -1320,3 +1320,7 @@ The [gravity transfer archive](embodiment-behavior-clone-gravity-transfer-v1.jso
 ### Factorial controller comparison
 
 The [controller matrix](embodiment-behavior-clone-model-matrix-v1.json) indexes each controller by the wall thickness assumed for its inertia and velocity terms, followed by its gravity term. All cells use the same 3 mm plant. The two integration rates repeat the same conditions for numerical verification. Keep signed contrasts separate from the underlying nonnegative distance metrics.
+
+### Static calibration records
+
+The [hold archive](embodiment-behavior-clone-mass-calibration-v1.json) identifies the fitting pose and deduplicates 13 other development poses by joint coordinates. Each validation pose retains its task, policy and knot references. Joint channels with insufficient sensitivity carry a null estimate. These static predictions do not add motion episodes.
