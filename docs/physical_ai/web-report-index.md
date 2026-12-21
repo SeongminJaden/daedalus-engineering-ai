@@ -469,3 +469,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Alternative reference gaps](pai-2-compression.md#alternative-bench-reference-locations) on job 400 identified two geometrically separate backups for the 2.95 mm footprint. No additional service report.
 
 WEB 400 · [Redundant deck observations](pai-2-compression.md#redundant-deck-observations) isolate shared reference error in local replay. No additional issue filed.
+
+WEB 400 · [Staggered references](pai-2-compression.md#staggered-deck-observations) rejected all eight harmful fourth-corner survivors under a common interior bias in offline replay. No new service issue.

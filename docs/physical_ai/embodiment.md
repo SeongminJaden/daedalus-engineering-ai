@@ -3662,3 +3662,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Candidate packaging](pai-4-demonstrations.md#packaging-of-the-candidate-forearms) retained positive external clearances at sampled poses. Overlapping elbow stock and unresolved wrist contact prevent a mounting verdict.
 
 [Forearm end setbacks](pai-4-demonstrations.md#forearm-end-setbacks) bound the stock available for joint mounting on the sampled trajectories.
+
+[Combined adapter mass allowance](pai-4-demonstrations.md#combined-adapter-mass-allowance) constrains mounting geometry before coupled replay.

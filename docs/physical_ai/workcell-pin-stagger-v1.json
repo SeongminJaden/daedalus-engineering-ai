@@ -1,0 +1,218 @@
+{
+  "schema": "daedalus.pin_stagger.v1",
+  "parent_sha256": "832cfd624a4802b326353dd9471dbbd3eedf04e2df87cae912fafcfcb3646219",
+  "sites_xz_m": [
+    [
+      0.225,
+      -0.26
+    ],
+    [
+      0.575,
+      -0.14
+    ],
+    [
+      1.025,
+      -0.2
+    ]
+  ],
+  "heights_mm": [
+    [
+      740.0000095367432,
+      740.0000095367432,
+      740.0000095367432
+    ],
+    [
+      740.0000095367432,
+      740.0000095367432,
+      740.0000095367432
+    ],
+    [
+      739.9653196334839,
+      739.9653196334839,
+      739.9653196334839
+    ]
+  ],
+  "cases": [
+    {
+      "parent_index": 0,
+      "failed_layouts": 0,
+      "straight": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "staggered": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "parent_index": 9,
+      "failed_layouts": 192,
+      "straight": [
+        null,
+        null,
+        null
+      ],
+      "staggered": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "parent_index": 10,
+      "failed_layouts": 360,
+      "straight": [
+        null,
+        null,
+        null
+      ],
+      "staggered": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "parent_index": 11,
+      "failed_layouts": 216,
+      "straight": [
+        [
+          -6.000000000000001,
+          -4.0000000000000036
+        ],
+        [
+          -6.000000000000001,
+          -4.0000000000000036
+        ],
+        [
+          -6.000000000000001,
+          -4.000000000000002
+        ]
+      ],
+      "staggered": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "parent_index": 12,
+      "failed_layouts": 360,
+      "straight": [
+        [
+          4.000000000000004,
+          6.000000000000001
+        ],
+        [
+          4.000000000000004,
+          6.000000000000001
+        ],
+        [
+          4.000000000000003,
+          6.000000000000001
+        ]
+      ],
+      "staggered": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "parent_index": 17,
+      "failed_layouts": 192,
+      "straight": [
+        [
+          -5.9999999999999964,
+          -3.9999999999999982
+        ],
+        [
+          -5.9999999999999964,
+          -3.9999999999999982
+        ],
+        [
+          -5.999999999999998,
+          -3.9999999999999982
+        ]
+      ],
+      "staggered": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "parent_index": 18,
+      "failed_layouts": 360,
+      "straight": [
+        [
+          3.9999999999999964,
+          5.9999999999999964
+        ],
+        [
+          3.9999999999999964,
+          5.9999999999999964
+        ],
+        [
+          3.9999999999999964,
+          5.9999999999999964
+        ]
+      ],
+      "staggered": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "parent_index": 19,
+      "failed_layouts": 192,
+      "straight": [
+        null,
+        null,
+        null
+      ],
+      "staggered": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "parent_index": 20,
+      "failed_layouts": 360,
+      "straight": [
+        null,
+        null,
+        null
+      ],
+      "staggered": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "scope": "Fourth-corner survivors only. Entry j omits site j. Closed intervals in mm give every common interior offset passing both remaining rays on all assets. Null means empty. Point rays only. Corners and inspection retain parent errors."
+}

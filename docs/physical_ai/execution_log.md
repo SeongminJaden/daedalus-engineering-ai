@@ -18000,3 +18000,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [End setbacks](pai-4-demonstrations.md#forearm-end-setbacks) left 107.162 mm on all four sections. Next estimate adapter mass allowances under the 200 g budget using trimmed tube volume, retaining attachment and load-path uncertainty.
 
 [Redundant observations](pai-2-compression.md#redundant-deck-observations) tolerated a missing site but accepted four harmful fits under shared offsets. Next test Z-separated bench references against these cases. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Adapter allowances and staggered references
+
+[Adapter budgets](pai-4-demonstrations.md#combined-adapter-mass-allowance) left 45.946 to 55.043 g at the thicker wall endpoint. Next screen explicit paired mounting geometries with fastener mass against these allowances and bore constraints.
+
+[Staggered point rays](pai-2-compression.md#staggered-deck-observations) eliminated the shared-offset ambiguity across 24 harmful fit and omission pairs. Next bound finite footprint clearance at the relocated sites. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

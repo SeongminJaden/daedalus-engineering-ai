@@ -15984,3 +15984,11 @@ At gaps 04–05, 11–12 and 20–21, require two common interior sites and the 
 All three points lie on the same Z coordinate. Shifting their readings together by −5 or +5 mm admitted four erroneous planes across 42 trials. Their respective inspection failures were 216, 360, 192 and 360 out of 3,600 layouts in parent index order. Occlusion tolerance therefore leaves a correlated error mode. This offline WEB 400 replay perturbs point observations only.
 
 Run `python -m scripts.workcell_pin_redundancy artifacts/beta/complex-workcell-001` for the [paired decisions](workcell-pin-redundancy-v1.json).
+
+### Staggered deck observations
+
+We retained the three gap X coordinates and moved the rays from Z = −200 mm to −260, −140 and −200 mm respectively. All first hits belonged to the bench in the source and WEB 400 export. For each omitted site, intersect the allowable common offset intervals [−1 − e, 1 − e] mm for the two retained rays across all three assets, where e is the signed residual in millimetres.
+
+Eight harmful fits survived the fourth corner. With aligned sites, four admitted a shared interior offset near +5 or −5 mm. With staggered sites, all 24 harmful fit and omission combinations had empty intersections. The unbiased plane retained the full [−1, 1] mm interval for every omission. This result covers a single additive offset on the interior points under the archived corner faults. Finite footprints and spatially varying errors remain open.
+
+Run `python -m scripts.workcell_pin_stagger artifacts/beta/complex-workcell-001` for the [paired intervals](workcell-pin-stagger-v1.json).

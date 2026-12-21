@@ -1,0 +1,97 @@
+{
+  "candidates": [
+    {
+      "cases": {
+        "nominal": {
+          "combined_allowance_g": 54.82269144615384,
+          "trimmed_tube_mass_g": 145.17730855384616,
+          "wall_mm": 1.6
+        },
+        "thick": {
+          "combined_allowance_g": 45.94585824615385,
+          "trimmed_tube_mass_g": 154.05414175384615,
+          "wall_mm": 1.7000000000000002
+        },
+        "thin": {
+          "combined_allowance_g": 63.722671538461555,
+          "trimmed_tube_mass_g": 136.27732846153845,
+          "wall_mm": 1.5
+        }
+      },
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "full_length_tube_mass_g": 197.0643101538462,
+      "minimum_combined_allowance_g": 45.94585824615385,
+      "remaining_length_mm": 107.16153846153846
+    },
+    {
+      "cases": {
+        "nominal": {
+          "combined_allowance_g": 54.82269144615384,
+          "trimmed_tube_mass_g": 145.17730855384616,
+          "wall_mm": 1.6
+        },
+        "thick": {
+          "combined_allowance_g": 45.94585824615385,
+          "trimmed_tube_mass_g": 154.05414175384615,
+          "wall_mm": 1.7000000000000002
+        },
+        "thin": {
+          "combined_allowance_g": 63.722671538461555,
+          "trimmed_tube_mass_g": 136.27732846153845,
+          "wall_mm": 1.5
+        }
+      },
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "full_length_tube_mass_g": 197.0643101538462,
+      "minimum_combined_allowance_g": 45.94585824615385,
+      "remaining_length_mm": 107.16153846153846
+    },
+    {
+      "cases": {
+        "nominal": {
+          "combined_allowance_g": 64.54438621538466,
+          "trimmed_tube_mass_g": 135.45561378461534,
+          "wall_mm": 1.4
+        },
+        "thick": {
+          "combined_allowance_g": 55.042586923076925,
+          "trimmed_tube_mass_g": 144.95741307692307,
+          "wall_mm": 1.5
+        },
+        "thin": {
+          "combined_allowance_g": 74.06933240000002,
+          "trimmed_tube_mass_g": 125.93066759999998,
+          "wall_mm": 1.2999999999999998
+        }
+      },
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "full_length_tube_mass_g": 183.86803938461534,
+      "minimum_combined_allowance_g": 55.042586923076925,
+      "remaining_length_mm": 107.16153846153846
+    }
+  ],
+  "cap_g": 200.0,
+  "content_sha256": "583f648006ac1fc7d7247aa0fc51f7fe210722492e8c1f616f443dae9bbf1729",
+  "density_kg_m3": 2700.0,
+  "illustrative_symmetric_wall_tolerance_mm": 0.1,
+  "material_id": "alsi10mg_slm",
+  "schema": "daedalus.bc_detour_adapter_budget.v1",
+  "scope": "Combined budget for both end adapters and all added hardware within the forearm mass cap. Uniform hollow rectangular stock, fixed outer dimensions, cut length and density. Illustrative wall variation changes the bore only; the thicker wall consumes more mass throughout this interval. No adapter solid, fastener, interface clearance, structural load path, manufacturing capability or coupled replay assessed.",
+  "section_grid_source_sha256": "83a4eecfb455e556186c307902b7bbabfbdd021ee5b43a9799da4439ed9f6b38",
+  "setback_source_sha256": "1013022858b502f714c3aaa3642c9dd8656556fdb4d9111d4c5ba36d5bd9619d"
+}

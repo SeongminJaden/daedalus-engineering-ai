@@ -1005,3 +1005,5 @@ Use the [shared opening calculation](pai-2-compression.md#common-center-for-the-
 For a future approved APP comparison, verify [backup gaps](pai-2-compression.md#alternative-bench-reference-locations) against local roller edges. Record whether backup rays share rollers with the original reference before testing faults.
 
 Future APP control only · Replay [one missing deck ray and common offsets](pai-2-compression.md#redundant-deck-observations) after checking first-hit ownership on the APP export.
+
+Future APP control only · Check bench ownership at the [staggered sites](pai-2-compression.md#staggered-deck-observations) before comparing common-offset intervals. Preserve any non-bench first hit as a failure.

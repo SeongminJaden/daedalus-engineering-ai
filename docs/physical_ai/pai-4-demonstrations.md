@@ -1891,3 +1891,17 @@ Holding joint frames fixed, we shortened the local X extent of each forearm box 
 With both cuts, 107.162 mm of stock remained. Minimum guarded projection gaps across 711 samples per section were approximately 0.0644 mm and 0.1000 mm respectively. These values describe sampled box geometry at 48 Hz. Mounts must bridge the cut regions. Their mass, load transfer, manufacturing allowance and between-sample clearance remain open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_setback` for the [boundary witnesses](embodiment-behavior-clone-detour-setback-v1.json).
+
+### Combined adapter mass allowance
+
+For a 200 g forearm, subtract the mass of the remaining 107.162 mm of tube to obtain a single allowance shared by both adapters, fasteners and other attached hardware. The model uses a uniform rectangular hollow section at 2,700 kg/m³. With fixed outer dimensions, the thickest wall in an illustrative ±0.1 mm interval governs mass.
+
+| Width × height × wall (mm) | Nominal tube (g) | Nominal allowance (g) | Allowance at +0.1 mm (g) |
+| --- | ---: | ---: | ---: |
+| 60 × 100 × 1.6 | 145.177 | 54.823 | 45.946 |
+| 70 × 90 × 1.6 | 145.177 | 54.823 | 45.946 |
+| 70 × 100 × 1.4 | 135.456 | 64.544 | 55.043 |
+
+The 1.4 mm section retains 9.097 g more at the thick endpoint. Use unrounded values for comparisons. Thinning the wall may compromise stiffness and local bearing capacity. The trimmed assembly still requires a load path, mounting geometry and dynamic replay.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_adapter_budget` for the [mass sensitivity archive](embodiment-behavior-clone-detour-adapter-budget-v1.json).
