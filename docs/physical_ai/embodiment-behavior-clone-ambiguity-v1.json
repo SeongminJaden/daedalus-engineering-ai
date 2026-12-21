@@ -1,0 +1,95 @@
+{
+  "cases": {
+    "2": {
+      "alternative_payload_kg": 0.2216463074196316,
+      "alternative_wall_mm": 3,
+      "at_bound": {
+        "possible_walls_mm": [
+          2,
+          3
+        ],
+        "selected_wall_mm": null,
+        "status": "ambiguous"
+      },
+      "exact_bound_nm": "1892889667276080074762340155721/86570406137447275995282125357056",
+      "minimum_bound_nm": 0.021865320399106727,
+      "sensor_perturbation_nm": [
+        [
+          0.021865320399106727,
+          -0.021865320399106727
+        ],
+        [
+          -0.021865320399106727,
+          0.021865320399106727
+        ]
+      ],
+      "smaller_bound_certificate_gap_nm": 4e-06,
+      "smaller_bound_nm": 0.021864320399106726,
+      "smaller_witness_selector": {
+        "possible_walls_mm": [
+          2
+        ],
+        "selected_wall_mm": 2,
+        "status": "selected"
+      },
+      "witness_readings_nm": [
+        [
+          3.47731767465112,
+          1.7940318380481661
+        ],
+        [
+          -3.9758773850904965,
+          -2.151097616771737
+        ]
+      ]
+    },
+    "3": {
+      "alternative_payload_kg": 0.27835369258036835,
+      "alternative_wall_mm": 2,
+      "at_bound": {
+        "possible_walls_mm": [
+          2,
+          3
+        ],
+        "selected_wall_mm": null,
+        "status": "ambiguous"
+      },
+      "exact_bound_nm": "946444833638040320262834317653/43285203068723637997641062678528",
+      "minimum_bound_nm": 0.021865320399106734,
+      "sensor_perturbation_nm": [
+        [
+          -0.021865320399106734,
+          0.021865320399106734
+        ],
+        [
+          0.021865320399106734,
+          -0.021865320399106734
+        ]
+      ],
+      "smaller_bound_certificate_gap_nm": 4e-06,
+      "smaller_bound_nm": 0.021864320399106733,
+      "smaller_witness_selector": {
+        "possible_walls_mm": [
+          3
+        ],
+        "selected_wall_mm": 3,
+        "status": "selected"
+      },
+      "witness_readings_nm": [
+        [
+          3.6025268645846715,
+          1.8879963047123363
+        ],
+        [
+          -4.135428396742553,
+          -2.2564556053946196
+        ]
+      ]
+    }
+  },
+  "content_sha256": "bb26bd368e62d340f2c8ce8a07662b5a1c0d204aa0cba8a400c0d8849d90997f",
+  "registered_sensor_bound_nm": 0.001,
+  "schema": "daedalus.bc_preflight_ambiguity.v1",
+  "scope": "Continuous independent box about each archived physical wall's four readings. Same error magnitude bounds perturbations and alternate-model sensor residuals. Each channel has its own unknown constant offset and both share a nonnegative payload. For each alternative mass, nominal torque-difference residual magnitude must be at most four times the bound in each channel. Intersecting the resulting mass intervals gives the exact threshold on stored binary inputs. Equal and opposite perturbations split the limiting residual between sensor and alternative fit. The selector uses its existing floating-point rounding guard. No hardware inference.",
+  "source_sha256": "42bdefef8899b3ff0debdf4beef0309e4fb836aa5e90eef5a1a78e343b20ba36"
+}

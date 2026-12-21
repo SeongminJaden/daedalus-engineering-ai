@@ -17532,3 +17532,9 @@ The [recovered task](pai-4-demonstrations.md#task-completion-after-model-correct
 [Preflight](pai-4-demonstrations.md#selecting-the-forearm-model-before-approach) identified 32 of 32 error corners and abstained on both controls. A dedicated 2 s transfer leaves 20.83 ms per hold to match reactive timing. Next find the smallest error bound that allows both models across the continuous four-reading error box. Verify a witness and a smaller infeasible bound with the selector.
 
 [WEB 400 separate commands](pai-2-compression.md#separating-jaw-and-pin-commands) recovered geometric feasibility at 13 sites with 4.416 to 77.548 µm of axis separation. Next evaluate a finite command grid with positioning error and a bounded shift. All 17 reports remain New, no replies, changelog 2.0.16. No WEB run pending a verified quote. APP device eligibility and billing remain unconfirmed. No cloud launch.
+
+### 2026-12-21 KST — Continuous ambiguity and finite command resolution
+
+The [ambiguity threshold](pai-4-demonstrations.md#when-two-wall-models-fit-the-same-readings) was 0.02186532 N·m per reading for both arms. Next rank candidate calibration pose pairs along the verified approach by model separation and incremental stop cost. Distinguish hypothetical static holds from measured dynamic readings.
+
+[WEB 400 grid commands](pai-2-compression.md#grid-commands-under-positioning-error) passed at 29 of 36 returned sites with 5 µm errors. Next separate resolution from grid origin by testing paired lateral offsets of the quantization grid, retaining worst cases. All 17 reports remain New with no replies, changelog 2.0.16. No service run or cloud launch. WEB pricing and APP device eligibility and billing remain unverified.

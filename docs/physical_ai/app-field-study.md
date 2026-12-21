@@ -849,3 +849,5 @@ For encoder runs, retain the observation window and actual sample count. Include
 Use the [36-site control](workcell-web-400-jaw-pin.json) to compare jaw-only and shared command feasibility. Retain the source bore and recompute the four directional support midpoints for any future APP export. No APP result is included.
 
 On sites where a shared command fails despite feasible jaws, compare the required planar shift with the [WEB 400 reference pairs](workcell-web-400-jaw-separation.json). Report jaw-only failures separately.
+
+For a future workcell export, reuse the [bounded grid](workcell-web-400-jaw-grid.json) and separate jaw feasibility, pin clearance and travel failures. The reference contains source and WEB data only.

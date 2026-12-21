@@ -14879,3 +14879,17 @@ The shortest planar shift ranged from **4.416 µm** at bushing-0-5 to **77.548 �
 A feasible command pair gives an upper bound. Projecting the two regions onto the line joining those commands gives a lower bound from two independent linear programs. The padded bounds differed by less than 0.000013 µm in all cases. This is numerical agreement within the model. Positioning uncertainty and mechanical play remain unresolved. Each proposed pin command also passed a source triangle sweep.
 
 Run `python -m scripts.workcell_jaw_separation` for the [command pairs and bounds](workcell-web-400-jaw-separation.json).
+
+### Grid commands under positioning error
+
+We enumerated a 5 µm square grid within command radii of 150 µm for the jaws and 20 µm for the pin. Each endpoint has an independent circular error region of radius e. We reduced the 100 µm jaw allowance by e and required a nominal pin gap of at least 1 µm plus e. The worst travel equals the distance between grid commands plus 2e. The illustrative limit is 80 µm.
+
+| Error radius | Source passes | WEB 400 passes | No jaw command | Exceeds travel |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 µm | 36 | 32 | 3 | 1 |
+| 2 µm | 36 | 30 | 3 | 3 |
+| 5 µm | 36 | 29 | 3 | 4 |
+
+At bushing-3-6, the continuous 77.548 µm shift increased to 87.321 µm on the grid even with zero positioning error. Every selected pin command passed a triangle sweep after displacement toward its closest bore facet. The pin uses the source geometry throughout. The travel test bounds the separation of endpoints and leaves the intermediate path untested.
+
+Run `python -m scripts.workcell_jaw_grid` for the [grid commands and failure categories](workcell-web-400-jaw-grid.json).

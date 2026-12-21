@@ -313,3 +313,5 @@ The [free-running clock comparison](pai-2-compression.md#free-running-encoder-cl
 [Shared jaw and pin commands](pai-2-compression.md#one-command-for-jaw-closure-and-pin-insertion) extend the existing WEB 400 grasp report. Requiring source pin clearance reduced passing returned sites from 33 to 20. This is an offline comparison.
 
 The [separate command study](pai-2-compression.md#separating-jaw-and-pin-commands) bounds the lateral shift required by the 13 additional failures in WEB 400. The largest minimum was 77.548 µm.
+
+The [grid command comparison](pai-2-compression.md#grid-commands-under-positioning-error) distinguishes sites without a feasible jaw position from those exceeding the travel budget. With 5 µm errors, the WEB 400 targets passed at 29 of 36 sites.

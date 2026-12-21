@@ -824,3 +824,18 @@ At ±0.001 N·m per reading, the selector chose the correct wall in all 16 sign 
 Each pose takes an assumed 50 ms for simultaneous channel acquisition. The matched cycle leaves 2.042 s for extra acquisition before reaching the 6.375 s reactive cycle. A dedicated 2 s move leaves 20.83 ms per pose. These estimates exclude access to the first pose, settling, and switching latency. The loaded transfer has yet to be verified.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_preflight` for the [selection and timing results](embodiment-behavior-clone-preflight-v1.json).
+
+### When two wall models fit the same readings
+
+For the two archived poses and 250 g load, the first ambiguous reading occurs at a per-reading bound of **0.02186532 N·m** for either arm. This is 21.87 times the assumed 0.001 N·m bound. The threshold describes a continuous box around four simulated readings with independent errors and a constant unknown offset on each channel.
+
+Differencing two poses cancels each offset. If each reading can move by ε, the difference can move by 2ε. The alternate model also accepts residuals of up to ε per reading. Its nominal difference must therefore lie within 4ε of the payload prediction on each channel. The smallest ε is where the two admissible payload intervals first share a nonnegative mass.
+
+| Simulated wall | Alternate model | Alternate payload at first overlap |
+| --- | --- | ---: |
+| 2 mm | 3 mm | 221.646 g |
+| 3 mm | 2 mm | 278.354 g |
+
+The selector abstained on both boundary examples. An independent linear program over the four readings found no ambiguous input after reducing the bound by 0.000001 N·m. Pose errors, changing offsets and hardware noise remain unmeasured.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_ambiguity` to reproduce the [boundary readings and exact ratios](embodiment-behavior-clone-ambiguity-v1.json).
