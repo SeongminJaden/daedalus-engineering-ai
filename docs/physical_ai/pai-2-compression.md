@@ -14713,3 +14713,18 @@ For step size s, rounding changes each component by at most s/2. Euclidean dista
 All five packets have the same size. The 1 µm step provides the smallest error for these offsets. Without correction, the export admitted 470 slips and retained 6,144 rigid placements. The comparison reuses the same 17 µm simulated shifts and native collision geometry. It assumes the consumer recovers the same tray order and exported medians.
 
 Run `python -m scripts.workcell_edge_sidecar` to reproduce the encoded packets and decision counts.
+
+### Transferring the correction packet
+
+We decoded the original 1 and 7 µm packets without fitting any new offsets. At each width and shift we evaluated 24 directions, 256 phase positions and four trays on the same export. The counts below are accepted rigid translations out of 24,576. Both packets rejected all slip phases that reached registration.
+
+| Width | Shift | Source | Raw export | 1 µm packet | 7 µm packet |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 4096 px | 20 µm | 24,576 | 6,144 | 24,576 | 24,576 |
+| 4096 px | 24 µm | 24,576 | 6,145 | 24,576 | 24,576 |
+| 2048 px | 20 µm | 24,572 | 6,172 | 24,572 | 24,348 |
+| 2048 px | 24 µm | 24,576 | 6,164 | 24,576 | 24,343 |
+
+At 2048 px and 20 µm, the initial marker check withheld one observation at 75° for all four trays in each motion class. We excluded it from the reference comparison and kept it in the denominator. The 1 µm packet matched every source decision. Its rounding bound of 0.707 µm remained below the smallest sampled margin of 0.962 µm. The 7 µm packet rejected 457 additional valid placements at the lower resolution. The raw export admitted 97 and 54 simulated pin contacts at that resolution for the two shifts respectively.
+
+Run `python -m scripts.workcell_sidecar_transfer` for [decision counts and the withheld phase](workcell-sidecar-transfer-400.json).

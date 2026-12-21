@@ -291,3 +291,5 @@ Job 400 · [Displacement and coverage](pai-2-compression.md#slip-magnitude-and-t
 Job 400 · [Reference centres](pai-2-compression.md#source-and-export-reference-centres) isolates the effect of swapping source and exported rings in the agreement check. The exact synthetic marker control leaves interference on tray 2.
 
 Job 400 · [Reference sidecar](pai-2-compression.md#carrying-source-references-with-a-compressed-scene) preserves all sampled decisions at 1 µm in an 81-byte packet. This is a local prototype requiring both source and export during encoding.
+
+Job 400 · [Frozen packet transfer](pai-2-compression.md#transferring-the-correction-packet) compares two widths and displacements. The 1 µm packet matched source decisions throughout. The 7 µm packet lost 457 valid placements at 2048 px.

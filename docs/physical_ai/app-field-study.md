@@ -827,3 +827,5 @@ Include a shift close to the minimum measured radial gap and tabulate retained r
 Retain a source-derived reference alongside any desktop export and evaluate both on identical commands. Change only the reference during the comparison. The [offline source control](workcell-edge-reference-400.json) documents the decision margins at 17 µm.
 
 Generate a new correction packet for each desktop source and export pair. Verify both identifiers and the checksum before use. Record coordinate overflow as a failure and retain the raw comparison. The [Job 400 prototype](workcell-edge-sidecar-400.json) applies only to its archived pair.
+
+Freeze a single packet per asset pair across views. Record initial marker rejections before comparing the source and corrected references. The [offline transfer experiment](workcell-sidecar-transfer-400.json) includes a rejected marker observation affecting four trays.

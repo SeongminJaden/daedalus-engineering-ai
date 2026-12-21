@@ -65,7 +65,7 @@ def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,con
     return (q,v),result
 
 
-def run_loaded(arm,start,end,stand_start,plant_payload_kg,*,steps=STEPS,controller_payload_kg=0.):
+def run_loaded_state(arm,start,end,stand_start,plant_payload_kg,*,steps=STEPS,controller_payload_kg=0.):
     delta=model.yaw_delta(arm.link("base_column"),model.source.DENSITY)
     solve=partial(payload.acceleration,delta=delta,payload_kg=plant_payload_kg)
     refs=[fb.dynamics.quintic(start,end,i/96,2.) for i in range(97)]
@@ -78,7 +78,11 @@ def run_loaded(arm,start,end,stand_start,plant_payload_kg,*,steps=STEPS,controll
         state,row["hold"]=simulate(arm,state,[(end,zeros,zeros)]*(settle.MAX_HOLD_TICKS+1),delta,solve,stand_start,True,**options)
         if row["hold"]["termination"]=="confirmed":
             row["release_state"]=dict(q_rad=state[0].tolist(),v_rad_s=state[1].tolist())
-    return row
+    return state,row
+
+
+def run_loaded(*args,**kwargs):
+    return run_loaded_state(*args,**kwargs)[1]
 
 
 def study():

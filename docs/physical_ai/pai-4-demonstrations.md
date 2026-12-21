@@ -675,3 +675,17 @@ The 192 Hz plant resumed from the archived joint positions and velocities after 
 Both conditions completed the task. The load reduced available torque headroom by 1.205 N·m without clipping. Minimum sampled clearance in the loaded case was 18.088 mm to the ground, 18.951 mm to the stand and 60.725 mm between nonadjacent links. This single rigid simulation assumes exact payload knowledge. It cannot establish robustness to mass error or physical contact.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_loaded_task` for the [controller samples, release state and paired errors](embodiment-behavior-clone-loaded-task-v1.json).
+
+### Sensitivity to payload estimation
+
+We changed the controller estimate by 10% in either direction while holding the simulated tool load at 250 g. The reference, 192 Hz plant, 48 Hz controller, two-second approach and 1.5 s hold budget remained fixed. Every approach completed without clipping or sampled clearance violations.
+
+| Estimated load | Approach error | Final hold error | Final speed | Release |
+| --- | ---: | ---: | ---: | --- |
+| 225 g | 23.901 mm | 21.892 mm | 0.018 mm/s | Timeout |
+| 250 g | 1.502 mm | 0.072 mm | 0.319 mm/s | 0.833 s |
+| 275 g | 18.769 mm | 17.582 mm | 0.030 mm/s | Timeout |
+
+Both biased controllers slowed the tool below 1 mm/s but left it outside the 0.5 mm position limit. The final vertical residual changed sign from −21.490 mm to +17.103 mm. Neither trial entered the task. Three estimates on one development case cannot establish a permissible mass tolerance.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_payload_bracket` for [paired traces and terminal states](embodiment-behavior-clone-payload-bracket-v1.json).

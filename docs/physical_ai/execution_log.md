@@ -17466,3 +17466,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Loaded task continuation](pai-4-demonstrations.md#loaded-task-after-compensated-entry) met all four position limits at 192 Hz with exact compensation. Next bracket the controller mass with 225 g and 275 g estimates on the same 250 g plant. Keep the approach and hold clock fixed and preserve unreached tasks.
 
 [Reference corrections](pai-2-compression.md#carrying-source-references-with-a-compressed-scene) recovered the source decisions at 1 µm with an 81-byte packet. Next test whether the same packet transfers across the 20 and 24 µm sweeps without refitting. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Controller mass error and frozen corrections
+
+[Payload estimates](pai-4-demonstrations.md#sensitivity-to-payload-estimation) of 225 and 275 g both timed out on the 250 g plant. Next assess whether existing calibration poses can identify the payload from synthetic static torques before approach. Carry sensor error bounds through to the estimated mass without selecting on tracking success.
+
+[Packet transfer](pai-2-compression.md#transferring-the-correction-packet) preserved all source decisions at 1 µm. Next isolate the withheld 75° marker case at 2048 px and quantify the cost of withholding versus accepting it on the native geometry. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

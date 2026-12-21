@@ -1,0 +1,155 @@
+{
+  "schema": "daedalus.workcell_sidecar_transfer.v1",
+  "parent_sha256": "9990a8775cebd71598a04a722380e77e228865dd2d0770375bd931748745b0a9",
+  "rows": [
+    {
+      "width_px": 4096,
+      "shift_um": 20,
+      "withheld_before_registration": [],
+      "source_margins_um": {
+        "rigid": 4.943914763898023,
+        "slip": 11.126694424708646
+      },
+      "scores": {
+        "source": {
+          "rigid": 24576,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 0
+        },
+        "export": {
+          "rigid": 6144,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 18432
+        },
+        "step_1": {
+          "rigid": 24576,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 0
+        },
+        "step_7": {
+          "rigid": 24576,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 0
+        }
+      }
+    },
+    {
+      "width_px": 4096,
+      "shift_um": 24,
+      "withheld_before_registration": [],
+      "source_margins_um": {
+        "rigid": 4.750027985811275,
+        "slip": 15.343400002906442
+      },
+      "scores": {
+        "source": {
+          "rigid": 24576,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 0
+        },
+        "export": {
+          "rigid": 6145,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 18431
+        },
+        "step_1": {
+          "rigid": 24576,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 0
+        },
+        "step_7": {
+          "rigid": 24576,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 0
+        }
+      }
+    },
+    {
+      "width_px": 2048,
+      "shift_um": 20,
+      "withheld_before_registration": [
+        {
+          "angle_deg": 75,
+          "phase_px": [
+            0.21875,
+            -0.34375
+          ]
+        }
+      ],
+      "source_margins_um": {
+        "rigid": 1.0610052842321656,
+        "slip": 8.2403934553337
+      },
+      "scores": {
+        "source": {
+          "rigid": 24572,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 0
+        },
+        "export": {
+          "rigid": 6172,
+          "slip": 24,
+          "contacts": 97,
+          "disagreements": 18424
+        },
+        "step_1": {
+          "rigid": 24572,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 0
+        },
+        "step_7": {
+          "rigid": 24348,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 224
+        }
+      }
+    },
+    {
+      "width_px": 2048,
+      "shift_um": 24,
+      "withheld_before_registration": [],
+      "source_margins_um": {
+        "rigid": 0.9621647532162143,
+        "slip": 11.360450440247565
+      },
+      "scores": {
+        "source": {
+          "rigid": 24576,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 0
+        },
+        "export": {
+          "rigid": 6164,
+          "slip": 6,
+          "contacts": 54,
+          "disagreements": 18418
+        },
+        "step_1": {
+          "rigid": 24576,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 0
+        },
+        "step_7": {
+          "rigid": 24343,
+          "slip": 0,
+          "contacts": 0,
+          "disagreements": 233
+        }
+      }
+    }
+  ],
+  "scope": "Frozen 1 and 7 \u00b5m packets on one Job 400 export. Each row has 24,576 rigid and 24,576 slip phases. Disagreements count phase decisions against source. Contacts count individual pins on accepted phases."
+}

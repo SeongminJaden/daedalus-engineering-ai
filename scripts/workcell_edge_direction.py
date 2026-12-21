@@ -11,11 +11,14 @@ def fit(grid):
     return max((r["limit_um"] for r in grid if r["contacts"] == 0), default=0)
 
 
-def observations(width, shift, source, names, arms, bias):
+def observations(width, shift, source, names, arms, bias, *, withheld=None):
     phases, points = observe(width,[shift]*4)
-    direct, _, centre, turn = select(points)
-    if not direct.all() or len(phases) != 256:
+    direct, recovered, centre, turn = select(points)
+    if len(phases) != 256 or recovered.any() or (withheld is None and not direct.all()):
         raise ValueError("Marker decisions changed")
+    if withheld is not None:
+        withheld.extend(phases[~direct].tolist())
+        centre, turn = centre[direct], turn[direct]
     for tray, offset in enumerate(bias):
         for case, motion in (("slip",0),("rigid",shift)):
             residual = centre-CENTRE-motion

@@ -1372,3 +1372,5 @@ The [loaded approach](embodiment-behavior-clone-loaded-access-v1.json) records s
 The [compensated comparison](embodiment-behavior-clone-compensated-access-v1.json) embeds the prior 192 Hz failure as a paired control. Count it once. Only the matched 192 Hz trial supplies release positions and velocities. A confirmed hold establishes eligibility to start the task.
 
 The [loaded task record](embodiment-behavior-clone-loaded-task-v1.json) continues the confirmed approach at the recorded joint positions and velocities. The first of 73 observations is the final hold sample. Count it once when joining traces. The paired zero-load control shares the development split.
+
+The [payload estimate comparison](embodiment-behavior-clone-payload-bracket-v1.json) varies controller mass with the same plant. The 250 g row reuses the earlier control. Both biased estimates have a final hold state and an unreached task. Retain their timeouts when counting end-to-end outcomes.
