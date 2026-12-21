@@ -17376,3 +17376,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Aligned feedback](pai-4-demonstrations.md#tracking-with-aligned-base-inertia) passed the translated target with both controller models. Next retarget the frozen Cartesian knots to the original fixed world frame after lifting by 50 mm. Check reachability, joint travel, floor and pedestal clearance, retain IK failures and compare unmodified and retargeted world errors before dynamic replay.
 
 [Mark spacing](pai-2-compression.md#mark-spacing-as-a-calibration-error-source) introduced simulated contacts for ±140 µm errors when the scale estimator assumed exact spacing. Next test whether an independent third mark can distinguish a misplaced endpoint from a common scale change. WEB remains at 17 New reports without replies and release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### Fixed workpiece and redundant registration — 2026-12-21 KST
+
+[Fixed-world IK](pai-4-demonstrations.md#retargeting-a-fixed-workpiece) reduced the commanded endpoint error to 0.01834 mm with a 0.09880 rad change in tool orientation. Next run the retargeted knots with aligned plant and controller at both integration rates, score fixed-world tracking and task error, actuator margins and orientation change. Keep initial access separate and retain the original joint control.
+
+[Third-mark consistency](pai-2-compression.md#a-third-mark-for-checking-the-baseline) rejected all phases with simulated contact but also rejected many clear commands. Next use a fourth mark and leave-one-out fitting to isolate a single displaced endpoint, abstaining when multiple assignments remain plausible. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

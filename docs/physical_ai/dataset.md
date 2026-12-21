@@ -1342,3 +1342,5 @@ The [support record](embodiment-behavior-clone-pose-support-v1.json) preserves b
 The [base alignment record](embodiment-behavior-clone-base-alignment-v1.json) stores original and aligned transforms, independent CAD properties and four joint-space inertia comparisons. The frozen controller traces retain their original model identity.
 
 The [aligned replay record](embodiment-behavior-clone-base-replay-v1.json) pairs both controller models with the original run by trajectory hash. Translated and fixed world goal scores are distinct fields.
+
+The [fixed-world IK record](embodiment-behavior-clone-base-retarget-v1.json) distinguishes commanded position, task goal, joint solution, orientation change and signed command residual. An unreachable-target regression checks that later solutions remain available.

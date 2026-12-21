@@ -24,21 +24,25 @@ def centroid(xy, sigma, noise):
     return np.array([weights.sum(axis=0)@grid, weights.sum(axis=1)@grid])/weights.sum()
 
 
-def paired_errors(width, read_noise, span_um):
+def mark_errors(width, read_noise, positions_um, seed=SEED):
     pitch = FIELD_UM/width
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(seed)
     phases = (np.indices((16,16)).reshape(2,-1).T+.5)/16-.5
     errors = []
     for phase in phases:
         pair = []
-        for side in (-1,1):
-            xy = phase + [side*span_um/(2*pitch),0]
+        for position in positions_um:
+            xy = phase + np.asarray(position)/pitch
             origin = np.rint(xy)
             noise = rng.normal(0,read_noise,(17,17))
             estimate = origin+centroid(xy-origin,SIGMA_UM/pitch,noise)
             pair.append((estimate-xy)*pitch)
         errors.append(pair)
     return phases, np.array(errors)
+
+
+def paired_errors(width, read_noise, span_um):
+    return mark_errors(width,read_noise,[[-span_um/2,0],[span_um/2,0]])
 
 
 def sample(width, read_noise, span_um, tolerance_um):

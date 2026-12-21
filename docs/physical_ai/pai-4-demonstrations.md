@@ -447,3 +447,20 @@ We integrated the squared distance to the yaw axis over the hollow stock and rec
 At 384 Hz the controller with the original inertia finished slightly closer to the goal on this single motion but had higher RMS tracking error. Both aligned runs met the 1 mm limits without torque clipping at 192 and 384 Hz. Endpoint variation between integration rates stayed below 0.37 µm. The controller ran at 48 Hz. The task goal moved up 50 mm with the base. A fixed workpiece still requires retargeting.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_base_replay` for the [paired trajectories and goal scores](embodiment-behavior-clone-base-replay-v1.json). This is an unloaded simulation with known state and no contact model.
+
+### Retargeting a fixed workpiece
+
+The 50 mm lift changes the transform from the robot base to the workpiece. We held the learned world commands and the independently defined task goals fixed. We subtracted the lift from each command before solving position-only inverse kinematics. Each reached configuration seeded the next solve. All four commands met the 0.1 mm position tolerance and the 10 N·m static limit.
+
+| Time (s) | Task error with original joints (mm) | Retargeted task error (mm) | Change in tool orientation (rad) |
+| --- | ---: | ---: | ---: |
+| 0.0 | 50.000 | 0.01851 | 0.10714 |
+| 0.5 | 49.988 | 0.01830 | 0.10447 |
+| 1.0 | 49.988 | 0.01834 | 0.10167 |
+| 1.5 | 49.988 | 0.01834 | 0.09880 |
+
+These errors compare commanded configurations with task goals. The earlier 50.036 mm result used the simulated tracking endpoint. The orientation changes matter for insertion tasks that constrain tool direction.
+
+At 145 samples on the retargeted joint path, the minimum floor gap was 21.560 mm. The minimum separating margins were 21.669 mm to the fixed stand and 61.326 mm between nonadjacent link boxes. The monotone joint segments retained 1.743 rad of travel margin. Initial access, clearance between samples and closed-loop tracking remain open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_base_retarget` to reproduce the [IK solutions, residuals and clearance samples](embodiment-behavior-clone-base-retarget-v1.json).

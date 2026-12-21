@@ -261,3 +261,5 @@ Job 400 · [Camera residuals and pin passage](pai-2-compression.md#from-paired-i
 Job 400 · [Off-axis scale sensitivity](pai-2-compression.md#image-scale-and-off-axis-insertion) isolates a synthetic camera calibration effect on the source fixture. No optimizer defect is inferred.
 
 Job 400 · [Mark spacing sensitivity](pai-2-compression.md#mark-spacing-as-a-calibration-error-source) isolates a synthetic calibration failure while the source bores remain fixed. It adds no optimizer observation.
+
+Job 400 · [Third-mark consistency](pai-2-compression.md#a-third-mark-for-checking-the-baseline) is a synthetic check of calibration geometry. The source fixture supplies the contact labels.

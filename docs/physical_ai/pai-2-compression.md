@@ -14483,3 +14483,19 @@ The previous scale correction assumed a precisely known 140 mm baseline. We held
 Keeping the correct supplied scale gave zero contacts across all ten conditions. The estimated scale confounds a baseline error with magnification. At 15 mm off axis a 0.1% spacing error contributes about 15 µm of midpoint displacement before centroid noise. Both signs produced contact at both resolutions. The intermediate cases establish results for the sampled phases only.
 
 Run `python -m scripts.workcell_mark_spacing` for [limiting sites and signed gaps](workcell-mark-spacing-400.json). The zero spacing error cases reproduce the earlier controls. Each limiting placement was checked with a triangle sweep.
+
+### A third mark for checking the baseline
+
+We added a third synthetic mark 70 mm below the midpoint of the 140 mm baseline. The prediction rotates half the measured baseline clockwise by 90° and adds it to the measured midpoint. A common translation, rotation or uniform scale preserves this relation. For radial localization errors bounded by 5 µm per point, the two endpoint contributions each have gain 1/√2. Including the third measurement gives a rejection threshold of 5(1 + √2) µm, approximately 12.07 µm.
+
+| Perturbation | Rejected phases at 2048 px | Rejected phases at 4096 px | Contact decisions before rejection, 2048 / 4096 px |
+| --- | ---: | ---: | ---: |
+| Uniform scale +0.1% | 0 | 0 | 0 / 0 |
+| Symmetric 140 µm increase in spacing | 256 | 256 | 1319 / 44 |
+| Right mark shifted 20 µm outward | 199 | 251 | 0 / 0 |
+| Right mark shifted 140 µm outward | 256 | 256 | 9216 / 9216 |
+| Left mark shifted 140 µm outward | 256 | 256 | 9216 / 9216 |
+
+The screen rejected every phase with a simulated contact. It also rejected many clear placements with the smaller shift. The residual detects inconsistent geometry without identifying a particular faulty mark. The 5 µm premise is conditional because some simulated centroid errors exceed it. Each row covers 256 translations, one seeded noise draw per mark per translation and 36 sites per translation.
+
+Run `python -m scripts.workcell_third_mark` for the [residual ranges and contact counts](workcell-third-mark-400.json).

@@ -1,0 +1,385 @@
+{
+  "all_knots_pass": true,
+  "content_sha256": "700fb273e3d3c278794bd8631810a95c229965650824807c8a17c9ccb7fd9b14",
+  "lift_m": 0.05,
+  "original_path": {
+    "minimum_continuous_travel_margin_rad": 1.7634387986581073,
+    "passes": true,
+    "sample_count": 145,
+    "worst": {
+      "ground": {
+        "links": [
+          "upper_arm"
+        ],
+        "margin_m": 0.038163852275255164,
+        "time_s": 0.0
+      },
+      "nonadjacent": {
+        "links": [
+          "wrist_roll_body",
+          "tool_flange"
+        ],
+        "margin_m": 0.07321608876221797,
+        "time_s": 1.5
+      },
+      "stand": {
+        "links": [
+          "upper_arm"
+        ],
+        "margin_m": 0.03789991117530185,
+        "time_s": 0.0
+      }
+    }
+  },
+  "passes": true,
+  "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+  "retarget_path": {
+    "minimum_continuous_travel_margin_rad": 1.7427007690069003,
+    "passes": true,
+    "sample_count": 145,
+    "worst": {
+      "ground": {
+        "links": [
+          "forearm"
+        ],
+        "margin_m": 0.021560011367221667,
+        "time_s": 0.0
+      },
+      "nonadjacent": {
+        "links": [
+          "base_column",
+          "forearm"
+        ],
+        "margin_m": 0.061325694844261536,
+        "time_s": 0.0
+      },
+      "stand": {
+        "links": [
+          "upper_arm"
+        ],
+        "margin_m": 0.021669485761251155,
+        "time_s": 0.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "ik": {
+        "iterations_per_seed": 70,
+        "iterations_used": 3,
+        "outer_reach_excess_m": -0.10331876479139646,
+        "output_headroom_nm": [
+          10.0,
+          7.6883171075507635,
+          8.867865401357538,
+          9.999584647628808,
+          9.800458099192193,
+          10.0
+        ],
+        "output_limits_nm": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "position_status": "reached",
+        "position_tolerance_m": 0.0001,
+        "retarget_error_m": 1.851224646865925e-05,
+        "retarget_q_rad": [
+          -0.08322066492853887,
+          -0.8745820172869769,
+          1.3972992309930998,
+          -0.00789083165045871,
+          -0.3015766131930802,
+          -9.317636753380398e-19
+        ],
+        "static_holding_torque_nm": [
+          -0.0,
+          2.3116828924492365,
+          1.1321345986424627,
+          -0.00041535237119131625,
+          0.19954190080780754,
+          5.856872275292193e-18
+        ],
+        "success": true,
+        "torque_passes": true,
+        "within_joint_limits": true
+      },
+      "orientation_change_rad": 0.1071390994167562,
+      "original_q_rad": [
+        -0.08325366449304543,
+        -0.7587051692492058,
+        1.3765612013418929,
+        -0.007866302358000819,
+        -0.2895759806784855,
+        -3.08001334538303e-19
+      ],
+      "original_world_command_error_m": 0.04999999999983845,
+      "original_world_goal_error_m": 0.04999999999983845,
+      "raised_base_command_m": [
+        0.475,
+        0.15000000000000002,
+        0.04
+      ],
+      "retarget_world_command_residual_m": [
+        -1.5538244708679372e-05,
+        9.97691835702419e-06,
+        -1.3142757651490866e-06
+      ],
+      "retarget_world_goal_error_m": 1.851224646865925e-05,
+      "time_s": 0.0,
+      "world_command_m": [
+        0.475,
+        0.2,
+        0.04
+      ],
+      "world_task_goal_m": [
+        0.475,
+        0.2,
+        0.04
+      ]
+    },
+    {
+      "ik": {
+        "iterations_per_seed": 70,
+        "iterations_used": 3,
+        "outer_reach_excess_m": -0.09969214087510408,
+        "output_headroom_nm": [
+          10.0,
+          7.648953422865226,
+          8.871557875510353,
+          9.99964387198951,
+          9.80069746641253,
+          10.0
+        ],
+        "output_limits_nm": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "position_status": "reached",
+        "position_tolerance_m": 0.0001,
+        "retarget_error_m": 3.422263502953812e-08,
+        "retarget_q_rad": [
+          -0.07228891858852196,
+          -0.843667781742243,
+          1.372773805360482,
+          -0.0067672246494623785,
+          -0.30266089349477604,
+          -8.956678503619671e-19
+        ],
+        "static_holding_torque_nm": [
+          -0.0,
+          2.3510465771347744,
+          1.1284421244896468,
+          -0.00035612801048845525,
+          0.1993025335874701,
+          -3.727100538822305e-18
+        ],
+        "success": true,
+        "torque_passes": true,
+        "within_joint_limits": true
+      },
+      "orientation_change_rad": 0.10447074977850829,
+      "original_q_rad": [
+        -0.0723116007048236,
+        -0.7254533650813859,
+        1.3479647736181635,
+        -0.006780953632731259,
+        -0.2915952929461708,
+        -4.01417845754793e-19
+      ],
+      "original_world_command_error_m": 0.04999999579873649,
+      "original_world_goal_error_m": 0.049988214842044375,
+      "raised_base_command_m": [
+        0.4789926394605551,
+        0.1559882170810415,
+        0.03501188563819198
+      ],
+      "retarget_world_command_residual_m": [
+        -3.378244212148829e-08,
+        1.4256523461764203e-09,
+        5.2823165355708745e-09
+      ],
+      "retarget_world_goal_error_m": 1.8299551121022834e-05,
+      "time_s": 0.5,
+      "world_command_m": [
+        0.4789926394605551,
+        0.2059882170810415,
+        0.03501188563819198
+      ],
+      "world_task_goal_m": [
+        0.479,
+        0.206,
+        0.035
+      ]
+    },
+    {
+      "ik": {
+        "iterations_per_seed": 70,
+        "iterations_used": 3,
+        "outer_reach_excess_m": -0.09592737326761253,
+        "output_headroom_nm": [
+          10.0,
+          7.609540267702219,
+          8.874958696991138,
+          9.999701871511387,
+          9.800914599178778,
+          10.0
+        ],
+        "output_limits_nm": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "position_status": "reached",
+        "position_tolerance_m": 0.0001,
+        "retarget_error_m": 3.702588165887576e-08,
+        "retarget_q_rad": [
+          -0.061493943345711156,
+          -0.8120599000680513,
+          1.34699523674217,
+          -0.005664189117557159,
+          -0.3037843139265066,
+          -1.2369188940413533e-18
+        ],
+        "static_holding_torque_nm": [
+          -0.0,
+          2.3904597322977814,
+          1.1250413030088615,
+          -0.00029812848861271907,
+          0.19908540082122184,
+          5.324429341174721e-19
+        ],
+        "success": true,
+        "torque_passes": true,
+        "within_joint_limits": true
+      },
+      "orientation_change_rad": 0.1016704113997358,
+      "original_q_rad": [
+        -0.061507614013216125,
+        -0.6914242410836605,
+        1.3178748890109964,
+        -0.00571218560442545,
+        -0.29362907517534653,
+        -3.1232193629000937e-19
+      ],
+      "original_world_command_error_m": 0.04999999506857863,
+      "original_world_goal_error_m": 0.0499881908287511,
+      "raised_base_command_m": [
+        0.4829926254254952,
+        0.16198819378847074,
+        0.03001191339902604
+      ],
+      "retarget_world_command_residual_m": [
+        -3.657477326557412e-08,
+        9.512744481021684e-10,
+        5.68304056938751e-09
+      ],
+      "retarget_world_goal_error_m": 1.8339951488925367e-05,
+      "time_s": 1.0,
+      "world_command_m": [
+        0.4829926254254952,
+        0.21198819378847072,
+        0.03001191339902604
+      ],
+      "world_task_goal_m": [
+        0.483,
+        0.212,
+        0.03
+      ]
+    },
+    {
+      "ik": {
+        "iterations_per_seed": 70,
+        "iterations_used": 3,
+        "outer_reach_excess_m": -0.09203382482377881,
+        "output_headroom_nm": [
+          10.0,
+          7.570101227736375,
+          8.878000814750862,
+          9.99975856909309,
+          9.801103624501563,
+          10.0
+        ],
+        "output_limits_nm": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        "position_status": "reached",
+        "position_tolerance_m": 0.0001,
+        "retarget_error_m": 4.021132773189489e-08,
+        "retarget_q_rad": [
+          -0.05086044741451703,
+          -0.7797321056020744,
+          1.31984330240956,
+          -0.004584244676579739,
+          -0.3049404370754114,
+          -1.4002555631552422e-18
+        ],
+        "static_holding_torque_nm": [
+          -0.0,
+          2.429898772263625,
+          1.1219991852491378,
+          -0.00024143090690991676,
+          0.1988963754984365,
+          -1.0648858682349442e-18
+        ],
+        "success": true,
+        "torque_passes": true,
+        "within_joint_limits": true
+      },
+      "orientation_change_rad": 0.09880074254086287,
+      "original_q_rad": [
+        -0.05086633130747717,
+        -0.6566369459054657,
+        1.2862530072077798,
+        -0.0046628276473677285,
+        -0.29564450086882066,
+        -2.2896726377774306e-19
+      ],
+      "original_world_command_error_m": 0.049999994336535035,
+      "original_world_goal_error_m": 0.049988190048394845,
+      "raised_base_command_m": [
+        0.4869926253927781,
+        0.1679881937393048,
+        0.025011913464529318
+      ],
+      "retarget_world_command_residual_m": [
+        -3.973952578117945e-08,
+        4.5096806844391324e-10,
+        6.125160930542384e-09
+      ],
+      "retarget_world_goal_error_m": 1.8341927363053726e-05,
+      "time_s": 1.5,
+      "world_command_m": [
+        0.4869926253927781,
+        0.2179881937393048,
+        0.025011913464529318
+      ],
+      "world_task_goal_m": [
+        0.487,
+        0.218,
+        0.025
+      ]
+    }
+  ],
+  "schema": "daedalus.bc_base_retarget.v1",
+  "scope": "Frozen learned Cartesian commands and independent task goals retain their original world coordinates. Targets are position-only; orientation change is diagnostic. Position tolerance 0.1 mm, static torque cap 10 Nm. Warm starts follow each reached knot. Joint limits hold continuously along monotone rest-to-rest quintics, while clearance uses sampled outer boxes at 96 Hz with the same fixed square stand orientation and aligned vertical base. Initial access motion to the new start, continuous collision, feedback and dynamic torque remain unassessed.",
+  "source_sha256": "99d1bd7f9edd03325073dd5f584a5ff817f22be1fd84cb88cb3f1f03a7b7dd39",
+  "split": "development",
+  "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+  "trajectory_sha256": "63303a65fd61fb38ecc96e98865dd0ce43280b088f2c1f0f522a3fdf20ff9b72"
+}

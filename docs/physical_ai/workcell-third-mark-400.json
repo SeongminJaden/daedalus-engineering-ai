@@ -1,0 +1,170 @@
+{
+  "schema": "daedalus.workcell_third_mark.v1",
+  "parent_sha256": "2be6aa9e5d4d85236130d62b86e84b8371a567d783cf0e404661a6398b05bb20",
+  "phase_count": 256,
+  "sites": 36,
+  "threshold_um": 12.071067811865476,
+  "cases": [
+    {
+      "width_px": 2048,
+      "case": "scale_only",
+      "endpoint_shift_um": [
+        0,
+        0
+      ],
+      "ppm": 1000,
+      "rejected_phases": 0,
+      "contacts": 0,
+      "accepted_contacts": 0,
+      "score_range_um": [
+        0.054920870143227926,
+        10.994695708430276
+      ]
+    },
+    {
+      "width_px": 2048,
+      "case": "symmetric",
+      "endpoint_shift_um": [
+        -70,
+        70
+      ],
+      "ppm": 0,
+      "rejected_phases": 256,
+      "contacts": 1319,
+      "accepted_contacts": 0,
+      "score_range_um": [
+        59.91748696170723,
+        77.27566201210796
+      ]
+    },
+    {
+      "width_px": 2048,
+      "case": "right_small",
+      "endpoint_shift_um": [
+        0,
+        20
+      ],
+      "ppm": 0,
+      "rejected_phases": 199,
+      "contacts": 0,
+      "accepted_contacts": 0,
+      "score_range_um": [
+        7.406042701753718,
+        22.02977098419949
+      ]
+    },
+    {
+      "width_px": 2048,
+      "case": "right_large",
+      "endpoint_shift_um": [
+        0,
+        140
+      ],
+      "ppm": 0,
+      "rejected_phases": 256,
+      "contacts": 9216,
+      "accepted_contacts": 0,
+      "score_range_um": [
+        92.30814925847666,
+        107.25814192205227
+      ]
+    },
+    {
+      "width_px": 2048,
+      "case": "left_large",
+      "endpoint_shift_um": [
+        -140,
+        0
+      ],
+      "ppm": 0,
+      "rejected_phases": 256,
+      "contacts": 9216,
+      "accepted_contacts": 0,
+      "score_range_um": [
+        90.61505697296589,
+        106.09061986776031
+      ]
+    },
+    {
+      "width_px": 4096,
+      "case": "scale_only",
+      "endpoint_shift_um": [
+        0,
+        0
+      ],
+      "ppm": 1000,
+      "rejected_phases": 0,
+      "contacts": 0,
+      "accepted_contacts": 0,
+      "score_range_um": [
+        0.048048540985962084,
+        3.4192045498582817
+      ]
+    },
+    {
+      "width_px": 4096,
+      "case": "symmetric",
+      "endpoint_shift_um": [
+        -70,
+        70
+      ],
+      "ppm": 0,
+      "rejected_phases": 256,
+      "contacts": 44,
+      "accepted_contacts": 0,
+      "score_range_um": [
+        67.15497534943395,
+        72.6100655538013
+      ]
+    },
+    {
+      "width_px": 4096,
+      "case": "right_small",
+      "endpoint_shift_um": [
+        0,
+        20
+      ],
+      "ppm": 0,
+      "rejected_phases": 251,
+      "contacts": 0,
+      "accepted_contacts": 0,
+      "score_range_um": [
+        11.07555350788784,
+        16.992688836768288
+      ]
+    },
+    {
+      "width_px": 4096,
+      "case": "right_large",
+      "endpoint_shift_um": [
+        0,
+        140
+      ],
+      "ppm": 0,
+      "rejected_phases": 256,
+      "contacts": 9216,
+      "accepted_contacts": 0,
+      "score_range_um": [
+        96.17582906480398,
+        101.83140253701461
+      ]
+    },
+    {
+      "width_px": 4096,
+      "case": "left_large",
+      "endpoint_shift_um": [
+        -140,
+        0
+      ],
+      "ppm": 0,
+      "rejected_phases": 256,
+      "contacts": 9216,
+      "accepted_contacts": 0,
+      "score_range_um": [
+        96.50213463444267,
+        102.11717607111308
+      ]
+    }
+  ],
+  "scope": "Noisy synthetic points. Third mark 70 mm below baseline, separate noise seed. Rejection uses image geometry only. Collision labels evaluate the two-mark command. A residual cannot identify which point moved or detect a common similarity transform."
+}
