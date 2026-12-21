@@ -1,0 +1,315 @@
+{
+  "schema": "daedalus.probe_retime.v1",
+  "parent_sha256": "7e7ac478e22c1bb6d368d0de4cab2cf5174eb81e59ae5da22d3978e6b675565b",
+  "cases": [
+    {
+      "original_mm": 30,
+      "extended_mm": 35.0,
+      "bounds_mm": {
+        "source": [
+          0.22346858978278306,
+          0.438760566711494,
+          0.30001907348639634,
+          0.438760566711494,
+          0.22346858978278306
+        ],
+        "export": [
+          0.515054512023994,
+          0.43446903228766587,
+          0.03990440368659165,
+          0.43446903228766587,
+          0.35388355255133774
+        ]
+      },
+      "breakpoints_mm": [
+        25,
+        505.0,
+        540,
+        610,
+        645.0,
+        1125
+      ],
+      "integrated_lift_mm2": 26.25,
+      "added_area_mm2": 1.25,
+      "checks": [
+        {
+          "speed_mm_s": 125,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 1.953125000000001,
+            "acceleration_mm_s2": 23.95787118749781,
+            "jerk_mm_s3": 597.8954081632644,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 381.1315718540795
+          }
+        },
+        {
+          "speed_mm_s": 250,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 3.906250000000002,
+            "acceleration_mm_s2": 95.83148474999123,
+            "jerk_mm_s3": 4783.163265306115,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 3049.052574832636
+          }
+        },
+        {
+          "speed_mm_s": 500,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 7.812500000000004,
+            "acceleration_mm_s2": 383.32593899996493,
+            "jerk_mm_s3": 38265.30612244892,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 24392.420598661087
+          }
+        }
+      ]
+    },
+    {
+      "original_mm": 60,
+      "extended_mm": 70.0,
+      "bounds_mm": {
+        "source": [
+          0.22346858978278306,
+          0.438760566711494,
+          0.30001907348639634,
+          0.438760566711494,
+          0.22346858978278306
+        ],
+        "export": [
+          0.515054512023994,
+          0.43446903228766587,
+          0.03990440368659165,
+          0.43446903228766587,
+          0.35388355255133774
+        ]
+      },
+      "breakpoints_mm": [
+        25,
+        470.0,
+        540,
+        610,
+        680.0,
+        1125
+      ],
+      "integrated_lift_mm2": 35.0,
+      "added_area_mm2": 2.5,
+      "checks": [
+        {
+          "speed_mm_s": 125,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 0.9765625000000006,
+            "acceleration_mm_s2": 5.989467796874452,
+            "jerk_mm_s3": 74.73692602040805,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 47.641446481759935
+          }
+        },
+        {
+          "speed_mm_s": 250,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 1.953125000000001,
+            "acceleration_mm_s2": 23.95787118749781,
+            "jerk_mm_s3": 597.8954081632644,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 381.1315718540795
+          }
+        },
+        {
+          "speed_mm_s": 500,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 3.906250000000002,
+            "acceleration_mm_s2": 95.83148474999123,
+            "jerk_mm_s3": 4783.163265306115,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 3049.052574832636
+          }
+        }
+      ]
+    },
+    {
+      "original_mm": 120,
+      "extended_mm": 140.0,
+      "bounds_mm": {
+        "source": [
+          0.22346858978278306,
+          0.438760566711494,
+          0.30001907348639634,
+          0.438760566711494,
+          0.22346858978278306
+        ],
+        "export": [
+          0.515054512023994,
+          0.43446903228766587,
+          0.03990440368659165,
+          0.43446903228766587,
+          0.35388355255133774
+        ]
+      },
+      "breakpoints_mm": [
+        25,
+        400.0,
+        540,
+        610,
+        750.0,
+        1125
+      ],
+      "integrated_lift_mm2": 52.5,
+      "added_area_mm2": 5.0,
+      "checks": [
+        {
+          "speed_mm_s": 125,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 0.4882812500000003,
+            "acceleration_mm_s2": 1.497366949218613,
+            "jerk_mm_s3": 9.342115752551006,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 5.955180810219992
+          }
+        },
+        {
+          "speed_mm_s": 250,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 0.9765625000000006,
+            "acceleration_mm_s2": 5.989467796874452,
+            "jerk_mm_s3": 74.73692602040805,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 47.641446481759935
+          }
+        },
+        {
+          "speed_mm_s": 500,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 1.953125000000001,
+            "acceleration_mm_s2": 23.95787118749781,
+            "jerk_mm_s3": 597.8954081632644,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 381.1315718540795
+          }
+        }
+      ]
+    },
+    {
+      "original_mm": 240,
+      "extended_mm": 280.0,
+      "bounds_mm": {
+        "source": [
+          0.22346858978278306,
+          0.438760566711494,
+          0.30001907348639634,
+          0.438760566711494,
+          0.22346858978278306
+        ],
+        "export": [
+          0.515054512023994,
+          0.43446903228766587,
+          0.03990440368659165,
+          0.43446903228766587,
+          0.35388355255133774
+        ]
+      },
+      "breakpoints_mm": [
+        25,
+        260.0,
+        540,
+        610,
+        890.0,
+        1125
+      ],
+      "integrated_lift_mm2": 87.5,
+      "added_area_mm2": 10.0,
+      "checks": [
+        {
+          "speed_mm_s": 125,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 0.24414062500000014,
+            "acceleration_mm_s2": 0.37434173730465325,
+            "jerk_mm_s3": 1.1677644690688758,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 0.744397601277499
+          }
+        },
+        {
+          "speed_mm_s": 250,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 0.4882812500000003,
+            "acceleration_mm_s2": 1.497366949218613,
+            "jerk_mm_s3": 9.342115752551006,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 5.955180810219992
+          }
+        },
+        {
+          "speed_mm_s": 500,
+          "required_ratios": {
+            "velocity_mm_s": 1.1666666666666674,
+            "acceleration_mm_s2": 1.1407551903566755,
+            "jerk_mm_s3": 0.9564655913861941
+          },
+          "retimed": {
+            "velocity_mm_s": 0.9765625000000006,
+            "acceleration_mm_s2": 5.989467796874452,
+            "jerk_mm_s3": 74.73692602040805,
+            "join_jerk_mm_s3": 0.0,
+            "rms_jerk_mm_s3": 47.641446481759935
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Fixed X speed, plateau and lift. Stretch each monotone ramp into the flat approach or departure. Bounds apply only to the prescribed sphere path."
+}

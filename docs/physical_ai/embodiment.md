@@ -3592,3 +3592,5 @@ The [sufficient release bounds](pai-4-demonstrations.md#sufficient-angle-bounds-
 The [wrist roll detours](pai-4-demonstrations.md#calibration-detours-from-tick-72) reject all four historical load pairs. Refit the competing loads over all four poses before selecting a motion for dynamic replay.
 
 [Refitting all admissible loads](pai-4-demonstrations.md#refitting-loads-across-four-poses) narrowed the apparent benefit of large wrist rolls. The shortest detour warrants tighter angle analysis before dynamic testing.
+
+The [five-degree wrist roll](pai-4-demonstrations.md#local-angle-bounds-for-the-five-degree-roll) gives common sufficient radii of 0.093789° for fixed bias and 0.004927° for pose-dependent errors under the static model.

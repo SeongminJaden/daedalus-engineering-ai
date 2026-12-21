@@ -1480,3 +1480,5 @@ Preserve all six [fourth-observation candidates](embodiment-behavior-clone-extra
 Retain the full [detour screen](embodiment-behavior-clone-offroute-v1.json) with all 18 proposals. Separate sampled geometry, gravity torque, witness rejection and prescribed motion cost from executed rollouts.
 
 The [four-pose refits](embodiment-behavior-clone-detour-refit-v1.json) combine three achieved configurations with one proposed target. Keep all twelve uncertain-angle outcomes unresolved and separate from exact-angle margins.
+
+The [local angle bounds](embodiment-behavior-clone-detour-local-v1.json) retain each unresolved test budget alongside a smaller sufficient radius. Keep the proposed fourth pose separate from the three simulated configurations.

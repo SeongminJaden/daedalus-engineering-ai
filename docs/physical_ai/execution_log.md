@@ -17790,3 +17790,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Four-pose refitting](pai-4-demonstrations.md#refitting-loads-across-four-poses) found nearly identical exact-angle margins across detours. All twelve bounded comparisons remain unresolved. Next tighten the +5° case using pose-local derivative bounds over the load envelope and nonlinear checks, distinguishing fixed and independent angle errors.
 
 [Seventh-degree ramps](pai-2-compression.md#seventh-degree-lift-profile) removed endpoint jerk but increased acceleration and RMS jerk. Next determine the minimum ramp extension matching the original quintic velocity, acceleration and jerk limits, then verify clearance and integrated lift. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Local detour bounds and matched motion peaks
+
+[The +5° roll](pai-4-demonstrations.md#local-angle-bounds-for-the-five-degree-roll) separates the wall models at reduced encoder budgets. The earlier budgets remain unresolved. Next simulate the 25-update outbound quintic from both actual second release states to the nominal +5° target with the existing 250 g load, shared controller and carried integral. Measure torque, travel, sampled clearance and arrival error before a separate dwell.
+
+[Retimed seventh-degree ramps](pai-2-compression.md#matching-quintic-limits-with-a-longer-ramp) need seven sixths of the original length to match peak speed. Next compare the 30 mm quintic and 35 mm seventh-degree commands after discrete interpolation at 48 and 192 Hz, including maximum deviation and clearance under registration error. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

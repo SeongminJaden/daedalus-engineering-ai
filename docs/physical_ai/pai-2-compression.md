@@ -15493,3 +15493,18 @@ We replaced the normalized quintic rise with 35t⁴ − 84t⁵ + 70t⁶ − 20t�
 At equal duration and lift, the seventh-degree profile removes endpoint jerk and reduces peak jerk by 12.5%. Peak acceleration increases by 30.1% and RMS jerk by 24.7%. The ratios hold across the twelve tested speed and length combinations. The RMS calculation excludes the plateau. No actuator response was measured.
 
 Run `python -m scripts.workcell_probe_septic workcell_glb.low.glb` for [the matched profile calculations](workcell-web-400-probe-septic.json).
+
+### Matching quintic limits with a longer ramp
+
+We kept the scan speed, lift and plateau fixed. The required duration ratio is the largest of the peak speed ratio, the square root of the acceleration ratio and the cube root of the jerk ratio. For the seventh-degree profile these factors are 1.166667, 1.140755 and 0.956466. Peak speed sets the minimum length at seven sixths of the quintic length.
+
+| Original ramp (mm) | Extended ramp (mm) | Integrated lift (mm²) | Increase (mm²) |
+| ---: | ---: | ---: | ---: |
+| 30 | 35 | 26.25 | 1.25 |
+| 60 | 70 | 35.00 | 2.50 |
+| 120 | 140 | 52.50 | 5.00 |
+| 240 | 280 | 87.50 | 10.00 |
+
+At 250 mm/s the 35 mm ramp matches the 30 mm quintic peak Y speed of 3.90625 mm/s. Peak acceleration falls from 100.23 to 95.83 mm/s² and peak jerk from 8,680.56 to 4,783.16 mm/s³. Jerk is zero at both joins. Extending the ramps into the level sections preserves total scan time. Continuous sphere clearance lower bounds remain above 0.223 mm on the source and 0.0399 mm on WEB 400. The extra lift area may affect inspection quality, which remains unmeasured.
+
+Run `python -m scripts.workcell_probe_retime workcell_glb.low.glb` for [retimed commands and clearance bounds](workcell-web-400-probe-retime.json).

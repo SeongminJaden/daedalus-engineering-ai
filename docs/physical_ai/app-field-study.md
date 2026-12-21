@@ -935,3 +935,5 @@ For future APP contact traces, distinguish scheduled timestamps from actual acqu
 For a future APP export, compare the original and longer [quintic ramps](pai-2-compression.md#motion-cost-of-the-lane-2-correction) using the same registration box. Treat jerk as a command property and recompute geometric margins on the new mesh.
 
 For a future APP export, compare the [matched lift profiles](pai-2-compression.md#seventh-degree-lift-profile) at equal duration. Reuse the enclosure only after checking the new mesh bounds. Track RMS and peak jerk separately.
+
+For a future APP comparison, use the [35 mm seventh-degree ramp](pai-2-compression.md#matching-quintic-limits-with-a-longer-ramp) alongside the 30 mm quintic at the same scan speed. Recompute the geometry bounds on the authorized mesh.

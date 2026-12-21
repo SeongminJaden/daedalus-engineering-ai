@@ -1412,3 +1412,18 @@ The +5° detour produced nearly the same exact-angle margin as the longer altern
 All twelve comparisons under the earlier fixed and pose-dependent encoder budgets remain unresolved. Two linear proposal settings failed to find a nonlinear overlap, and the conservative derivative bounds did not certify separation. The fourth pose remains a planned target. No dynamic arrival or hardware readings enter these results.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_refit` for [the refits and unsuccessful searches](embodiment-behavior-clone-detour-refit-v1.json).
+
+### Local angle bounds for the five-degree roll
+
+We evaluated holding torques and joint derivatives at all 16 mass and first-moment vertices per wall. For a fixed bias, gradients sum across the four poses before taking absolute values. Pose-dependent errors can instead follow the worst direction at each pose. We optimized a linear projection of the eight channels, then subtracted a uniform second-order remainder and numerical padding. Each reported sufficient radius retains a positive projected margin after the 2 mN·m overlap allowance.
+
+| Trajectory | Encoder error model | Sufficient radius | Earlier test budget |
+| --- | --- | ---: | ---: |
+| 2 mm | Fixed | 0.093789° | 0.195257° |
+| 3 mm | Fixed | 0.132003° | 0.304288° |
+| 2 mm | Pose-dependent | 0.004927° | 0.006174° |
+| 3 mm | Pose-dependent | 0.007774° | 0.008978° |
+
+All four earlier budgets remain unresolved for the +5° target. The radii are conservative and do not locate the first ambiguity. Nonlinear replay checked selected load vertices and feasible angle perturbations. The fourth pose remains nominal and requires a dynamic approach and settling test.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_local` for [projection weights and nonlinear checks](embodiment-behavior-clone-detour-local-v1.json).

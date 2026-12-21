@@ -19,14 +19,14 @@ def peaks(length, speed, lift):
                 acceleration_mm_s2=10*lift/(math.sqrt(3)*t*t),jerk_mm_s3=60*lift/t**3)
 
 
-def study(export):
+def study(export, *, extra_lengths=()):
     control = archive("workcell-web-400-probe-correction.json",PARENT)
     sweep,error = inputs()
     start,_,a,b,_,end = control["breakpoints_mm"]
     lift = control["lift_mm"]
     heights = [0,0,lift,lift,0,0]
     cases = []
-    for length in (30,60,120,240):
+    for length in (30,60,120,240,*extra_lengths):
         breaks = [start,a-length,a,b,b+length,end]
         if not all(x<y for x,y in zip(breaks,breaks[1:])):
             raise ValueError("Invalid ramp placement")
