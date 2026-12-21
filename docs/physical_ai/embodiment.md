@@ -3548,3 +3548,5 @@ The [release-pose selector](pai-4-demonstrations.md#selecting-a-model-at-the-obs
 [Load position uncertainty](pai-4-demonstrations.md#uncertain-load-position-and-mass) introduces a shared-start ambiguity when both the payload mass and its position can differ between designs. A second pose can test the competing load explanations.
 
 [A second pose](pai-4-demonstrations.md#a-second-pose-can-leave-both-walls-plausible) rejects the original boundary example. Another pair of fixed loads still matches both wall designs at the two nominal poses.
+
+[Adding reference tick 36](pai-4-demonstrations.md#selecting-a-third-static-pose) separated the candidate walls at nominal poses. Only 0.219492 mN·m remained after channel errors, motivating a check of actual settling accuracy.

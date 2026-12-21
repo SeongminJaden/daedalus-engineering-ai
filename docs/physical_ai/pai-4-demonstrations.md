@@ -1115,3 +1115,13 @@ We then minimized the largest of the four absolute torque differences over 200 t
 The linear program uses one mass and three first moments per candidate across all four readings. A separate gravity calculation with the point Jacobian reproduced both predictions. The second pose eliminates the earlier example while leaving an ambiguity elsewhere in the envelope. The selector must abstain for the shared reading. This test uses prescribed static poses and excludes settling error.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_load_pair` for the [two-pose comparison](embodiment-behavior-clone-load-pair-v1.json).
+
+### Selecting a third static pose
+
+We retained reference ticks 0 and 60 and evaluated each of the seven remaining archived poses. Each candidate forearm carried one fixed mass between 200 and 300 g with one fixed center within ±100 mm per tool axis. We minimized the largest absolute difference across six shoulder and elbow readings.
+
+Only tick 36 separated the models. The minimum gap was 2.219492 mN·m. Allowing ±1 mN·m per reading left 0.219492 mN·m of separation. A weighted sum of the channels gave an independent lower bound at both mass limits and all eight corners of the load box. A realizable pair of loads attained the matching upper bound. Ticks 12, 24, 48, 72, 84 and 96 retained ambiguous pairs.
+
+These are nominal stationary postures. Tick numbers index reference poses and do not specify the order or duration of a physical calibration sequence.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_load_triples` for the [seven comparisons and load examples](embodiment-behavior-clone-load-triples-v1.json).

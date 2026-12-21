@@ -15160,3 +15160,17 @@ At 1.25° every source lane cleared the outer box. Exported cable 2 intersected 
 At 2.5° the source itself can intersect the tip. A rotation about (−1, 0, 1) normalized to unit length, with −0.05 mm Y and +1 mm Z translation, placed a source vertex inside the tip near X = 575.64 mm. The nominal comparison therefore cannot be extended to that entire orientation range.
 
 Run `python -m scripts.workcell_cable_tilt workcell_glb.low.glb` with job 400 for the [bounds and source vertex](workcell-web-400-cable-tilt.json).
+
+### Spherical inspection tip
+
+A 13.5 mm radius sphere removes orientation dependence about its center. We chose this radius after inspecting job 400. The center followed the same XZ path with its height adjusted to maintain each nominal bottom clearance. Translation uncertainty remained ±0.5, ±0.05 and ±1 mm along X, Y and Z.
+
+| Nominal bottom clearance | Source lanes | Exported lanes |
+| --- | --- | --- |
+| +100 µm | 8 clear | 7 clear, cable 2 contact |
+| −100 µm | 8 contact | 2 contact, 6 unresolved |
+| −250 µm | 8 contact | 8 contact |
+
+At +100 µm the source retained at least 50 µm clearance. On exported cable 2 a vertex lay at least 4.7 µm inside the sphere across all translations at one commanded X. For clearance we measured the distance between the swept center box and triangle bounding boxes, subdividing overlapping candidates once. For contact we checked the largest distance to a fixed vertex over all center offsets. Inconclusive bounds remain unresolved. The model omits the probe stem, compliance and force response.
+
+Run `python -m scripts.workcell_spherical_tip workcell_glb.low.glb` with job 400 for the [lane bounds and contact vertices](workcell-web-400-spherical-tip.json).

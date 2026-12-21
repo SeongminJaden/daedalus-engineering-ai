@@ -355,3 +355,5 @@ Jobs 400, 617 and 619 — [clock jitter](pai-2-compression.md#clock-jitter-and-c
 Job 400 — [probe registration](pai-2-compression.md#probe-registration-and-cable-clearance) leaves at least 10.560 mm of contact on exported cable 2 while all eight source lanes clear. This extends the existing cable report.
 
 Job 400 — [tip rotation](pai-2-compression.md#inspection-tip-rotation) preserves the source and export distinction through 1.25° under the stated translation bounds. The 2.5° source counterexample limits that claim.
+
+Job 400 — [spherical tip](pai-2-compression.md#spherical-inspection-tip) isolates the cable 2 difference without orientation dependence. Six exported lanes remain unresolved at −100 µm.

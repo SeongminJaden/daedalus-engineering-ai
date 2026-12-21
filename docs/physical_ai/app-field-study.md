@@ -891,3 +891,5 @@ For future cable sweeps retain timestamps and the geometric contact interval. Th
 Use the [translation envelope](workcell-web-400-cable-registration.json) to bracket each lane on a future APP export. Keep rotation, deformation and the original WEB result separate from the APP measurement.
 
 For a future inspection replay, retain the [1.25° orientation control](workcell-web-400-cable-tilt.json). At 2.5° the source can already intersect the tip, so an export contact alone cannot isolate a change.
+
+Freeze the [13.5 mm spherical tip](workcell-web-400-spherical-tip.json) before any APP comparison. Retain the unresolved −100 µm controls and the deeper −250 µm control. The radius was chosen on WEB data.

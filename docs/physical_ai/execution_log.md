@@ -17658,3 +17658,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Two nominal poses](pai-4-demonstrations.md#a-second-pose-can-leave-both-walls-plausible) leave a different pair of loads indistinguishable. Next screen the remaining archived pose candidates for a third reading that separates the entire envelope using fixed per-design mass and center. Preserve unsuccessful choices and validate the best margin independently.
 
 [Probe tilt](pai-2-compression.md#inspection-tip-rotation) preserved the lane 2 distinction through 1.25°. At 2.5° a source contact is possible. Next evaluate a practical recovery using a revised rigid tip shape or standoff, retaining all eight lanes and the negative clearance control. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-21 KST — Third pose and spherical probe
+
+[Third-pose screening](pai-4-demonstrations.md#selecting-a-third-static-pose) identified tick 36 as the sole separating choice. Next bound how much joint pose uncertainty the small margin tolerates or find a perturbed pose counterexample, keeping all load parameters fixed across postures.
+
+[Ball probe](pai-2-compression.md#spherical-inspection-tip) preserved the +100 µm distinction. Next resolve the six inconclusive −100 µm lanes by checking explicit offset extremes for both clearance and contact. Retain mixed outcomes. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain unresolved.

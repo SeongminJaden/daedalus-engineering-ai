@@ -1436,3 +1436,5 @@ The [payload ambiguity study](embodiment-behavior-clone-payload-uncertainty-v1.j
 Retain the two [ambiguous load explanations](embodiment-behavior-clone-load-envelope-v1.json) as one paired observation. Neither candidate supplies a unique label from the two measured channels alone.
 
 The [paired pose example](embodiment-behavior-clone-load-pair-v1.json) holds one mass and tool-frame center per candidate across both poses. Keep both explanations in the same split to preserve the ambiguity.
+
+The [third-pose screen](embodiment-behavior-clone-load-triples-v1.json) retains six ambiguous choices alongside the separating one. Treat these as pose selection data on the same two models.
