@@ -1,0 +1,471 @@
+{
+  "schema": "daedalus.workcell_fiducial_budget.v1",
+  "parent_sha256": "ee8b6c95d6e99055a1fc22b3c417e9875d6244dfb5619da8427be7575e9c39ff",
+  "point_error_m": 5e-06,
+  "minimum_span_m": 0.10000000016666666,
+  "cases": [
+    {
+      "span_m": 0.07,
+      "max_yaw_rad": 0.00014285714334305152,
+      "meets_yaw_limit": false,
+      "left_error_m": [
+        7.142857142857144e-10,
+        -4.999999948979592e-06
+      ],
+      "right_error_m": [
+        -7.142857142857144e-10,
+        4.999999948979592e-06
+      ],
+      "rows": [
+        {
+          "name": "bushing-0-0",
+          "lower_um": -2.1455227190428894,
+          "coupled_lower_um": 1.966250473660116,
+          "tangent_um": 2.8549896550281173
+        },
+        {
+          "name": "bushing-0-1",
+          "lower_um": 1.9892030717711,
+          "coupled_lower_um": 5.785818132867209,
+          "tangent_um": 6.989203071771851
+        },
+        {
+          "name": "bushing-0-2",
+          "lower_um": -2.1472605678130012,
+          "coupled_lower_um": 1.9658317090206028,
+          "tangent_um": 2.856727118440844
+        },
+        {
+          "name": "bushing-0-3",
+          "lower_um": 1.977425111859697,
+          "coupled_lower_um": 5.7841155485267075,
+          "tangent_um": 6.991157986141125
+        },
+        {
+          "name": "bushing-0-4",
+          "lower_um": 11.96433184444152,
+          "coupled_lower_um": 11.964332108529428,
+          "tangent_um": 16.964332372623737
+        },
+        {
+          "name": "bushing-0-5",
+          "lower_um": 1.9773998360670653,
+          "coupled_lower_um": 5.783815638607417,
+          "tangent_um": 6.977399836067058
+        },
+        {
+          "name": "bushing-0-6",
+          "lower_um": -2.154031991055157,
+          "coupled_lower_um": 1.9589102032720762,
+          "tangent_um": 2.863498924230573
+        },
+        {
+          "name": "bushing-0-7",
+          "lower_um": 1.9888973610947964,
+          "coupled_lower_um": 5.778447199526089,
+          "tangent_um": 6.991987728289378
+        },
+        {
+          "name": "bushing-0-8",
+          "lower_um": -2.156282211086742,
+          "coupled_lower_um": 1.9586103539580662,
+          "tangent_um": 2.843717788914013
+        },
+        {
+          "name": "bushing-1-0",
+          "lower_um": -2.146499472529989,
+          "coupled_lower_um": 1.9660406272979103,
+          "tangent_um": 2.8535005274707426
+        },
+        {
+          "name": "bushing-1-1",
+          "lower_um": 1.9884199448410493,
+          "coupled_lower_um": 5.785684187980774,
+          "tangent_um": 6.988419944840493
+        },
+        {
+          "name": "bushing-1-2",
+          "lower_um": -2.1512124177178995,
+          "coupled_lower_um": 1.9648598265424173,
+          "tangent_um": 2.848787582282117
+        },
+        {
+          "name": "bushing-1-3",
+          "lower_um": 1.9774075244077216,
+          "coupled_lower_um": 5.783908460054063,
+          "tangent_um": 6.991140398688797
+        },
+        {
+          "name": "bushing-1-4",
+          "lower_um": 11.96423586374328,
+          "coupled_lower_um": 11.964236215867555,
+          "tangent_um": 16.96423586374299
+        },
+        {
+          "name": "bushing-1-5",
+          "lower_um": 1.9772033962421687,
+          "coupled_lower_um": 5.783063259407194,
+          "tangent_um": 6.977203396242581
+        },
+        {
+          "name": "bushing-1-6",
+          "lower_um": -2.1555211186131786,
+          "coupled_lower_um": 1.95870303383279,
+          "tangent_um": 2.8649885662167254
+        },
+        {
+          "name": "bushing-1-7",
+          "lower_um": 1.9881142341647455,
+          "coupled_lower_um": 5.778351306864221,
+          "tangent_um": 6.992770855231145
+        },
+        {
+          "name": "bushing-1-8",
+          "lower_um": -2.1483412589289017,
+          "coupled_lower_um": 1.957857752378875,
+          "tangent_um": 2.851658741070268
+        },
+        {
+          "name": "bushing-2-0",
+          "lower_um": -2.146695947981142,
+          "coupled_lower_um": 1.965959374433495,
+          "tangent_um": 2.8561623696462397
+        },
+        {
+          "name": "bushing-2-1",
+          "lower_um": 1.9832215833294111,
+          "coupled_lower_um": 5.784795092497689,
+          "tangent_um": 6.983221583330145
+        },
+        {
+          "name": "bushing-2-2",
+          "lower_um": -2.1557102951709526,
+          "coupled_lower_um": 1.9637356896039257,
+          "tangent_um": 2.865174658750469
+        },
+        {
+          "name": "bushing-2-3",
+          "lower_um": 1.9773830281047184,
+          "coupled_lower_um": 5.783906998895564,
+          "tangent_um": 6.991115902386241
+        },
+        {
+          "name": "bushing-2-4",
+          "lower_um": 11.963598293857622,
+          "coupled_lower_um": 11.963599702331043,
+          "tangent_um": 16.96360111082956
+        },
+        {
+          "name": "bushing-2-5",
+          "lower_um": 1.9770977641864507,
+          "coupled_lower_um": 5.781876413032778,
+          "tangent_um": 6.977097764185661
+        },
+        {
+          "name": "bushing-2-6",
+          "lower_um": -2.1528592764364554,
+          "coupled_lower_um": 1.9587017344479756,
+          "tangent_um": 2.862325695292961
+        },
+        {
+          "name": "bushing-2-7",
+          "lower_um": 1.982915872653104,
+          "coupled_lower_um": 5.777714793326078,
+          "tangent_um": 6.997969216816085
+        },
+        {
+          "name": "bushing-2-8",
+          "lower_um": -2.1647319384446932,
+          "coupled_lower_um": 1.9571088325252164,
+          "tangent_um": 2.835268061555235
+        },
+        {
+          "name": "bushing-3-0",
+          "lower_um": -2.1527153253227103,
+          "coupled_lower_um": 1.9644674363251713,
+          "tangent_um": 2.8621838005869065
+        },
+        {
+          "name": "bushing-3-1",
+          "lower_um": 1.9872575544284306,
+          "coupled_lower_um": 5.785301513798508,
+          "tangent_um": 6.994238948924633
+        },
+        {
+          "name": "bushing-3-2",
+          "lower_um": -2.1463557022183846,
+          "coupled_lower_um": 1.9660643229914738,
+          "tangent_um": 2.8536442977823704
+        },
+        {
+          "name": "bushing-3-3",
+          "lower_um": 1.9771702678729972,
+          "coupled_lower_um": 5.782839493483459,
+          "tangent_um": 6.9909031421549335
+        },
+        {
+          "name": "bushing-3-4",
+          "lower_um": 11.96401925934638,
+          "coupled_lower_um": 11.964019259347111,
+          "tangent_um": 16.96401925934711
+        },
+        {
+          "name": "bushing-3-5",
+          "lower_um": 1.9773765219562813,
+          "coupled_lower_um": 5.783925720071301,
+          "tangent_um": 6.977376521956
+        },
+        {
+          "name": "bushing-3-6",
+          "lower_um": -2.1468378454970485,
+          "coupled_lower_um": 1.9576339058076826,
+          "tangent_um": 2.8563063179509047
+        },
+        {
+          "name": "bushing-3-7",
+          "lower_um": 1.986951851063051,
+          "coupled_lower_um": 5.77813435050163,
+          "tangent_um": 6.986951851063738
+        },
+        {
+          "name": "bushing-3-8",
+          "lower_um": -2.1531974621803633,
+          "coupled_lower_um": 1.9587201322376657,
+          "tangent_um": 2.8468025378199786
+        }
+      ]
+    },
+    {
+      "span_m": 0.14,
+      "max_yaw_rad": 7.142857148931001e-05,
+      "meets_yaw_limit": true,
+      "left_error_m": [
+        3.571428571428572e-10,
+        -4.999999987244898e-06
+      ],
+      "right_error_m": [
+        -3.571428571428572e-10,
+        4.999999987244898e-06
+      ],
+      "rows": [
+        {
+          "name": "bushing-0-0",
+          "lower_um": 4.922822441018455,
+          "coupled_lower_um": 8.305996096010709,
+          "tangent_um": 9.922822441018816
+        },
+        {
+          "name": "bushing-0-1",
+          "lower_um": 6.98770966404506,
+          "coupled_lower_um": 9.895089676401339,
+          "tangent_um": 11.987709664044305
+        },
+        {
+          "name": "bushing-0-2",
+          "lower_um": 4.9209193431666245,
+          "coupled_lower_um": 8.305577431951788,
+          "tangent_um": 9.925644268960268
+        },
+        {
+          "name": "bushing-0-3",
+          "lower_um": 6.975933691360418,
+          "coupled_lower_um": 9.89338766774996,
+          "tangent_um": 11.989666565641668
+        },
+        {
+          "name": "bushing-0-4",
+          "lower_um": 11.964331976485314,
+          "coupled_lower_um": 11.964332108529431,
+          "tangent_um": 16.964332240576585
+        },
+        {
+          "name": "bushing-0-5",
+          "lower_um": 6.975882265954504,
+          "coupled_lower_um": 9.89308790175295,
+          "tangent_um": 11.975882265953878
+        },
+        {
+          "name": "bushing-0-6",
+          "lower_um": 4.914922267310262,
+          "coupled_lower_um": 8.298655825622669,
+          "tangent_um": 9.931988180767599
+        },
+        {
+          "name": "bushing-0-7",
+          "lower_um": 6.987403953368757,
+          "coupled_lower_um": 9.88771874306022,
+          "tangent_um": 11.990494385806516
+        },
+        {
+          "name": "bushing-0-8",
+          "lower_um": 4.912672200170097,
+          "coupled_lower_um": 8.29835607688925,
+          "tangent_um": 9.9126722001696
+        },
+        {
+          "name": "bushing-1-0",
+          "lower_um": 4.921411826544835,
+          "coupled_lower_um": 8.305786115541048,
+          "tangent_um": 9.92141182654463
+        },
+        {
+          "name": "bushing-1-1",
+          "lower_um": 6.986926529529302,
+          "coupled_lower_um": 9.894955731514907,
+          "tangent_um": 11.986926529528736
+        },
+        {
+          "name": "bushing-1-2",
+          "lower_um": 4.917704379446535,
+          "coupled_lower_um": 8.304605180678108,
+          "tangent_um": 9.917704379447043
+        },
+        {
+          "name": "bushing-1-3",
+          "lower_um": 6.975889643948533,
+          "coupled_lower_um": 9.893180387380937,
+          "tangent_um": 11.989622518230117
+        },
+        {
+          "name": "bushing-1-4",
+          "lower_um": 11.964236039806327,
+          "coupled_lower_um": 11.964236215867565,
+          "tangent_um": 16.964236039807012
+        },
+        {
+          "name": "bushing-1-5",
+          "lower_um": 6.975711621059168,
+          "coupled_lower_um": 9.8923349948377,
+          "tangent_um": 11.975711621059828
+        },
+        {
+          "name": "bushing-1-6",
+          "lower_um": 4.913433011286182,
+          "coupled_lower_um": 8.298448522075928,
+          "tangent_um": 9.933399064920161
+        },
+        {
+          "name": "bushing-1-7",
+          "lower_um": 6.986620818852998,
+          "coupled_lower_um": 9.887622850398353,
+          "tangent_um": 11.991277520332494
+        },
+        {
+          "name": "bushing-1-8",
+          "lower_um": 4.920612799046397,
+          "coupled_lower_um": 8.297603106514567,
+          "tangent_um": 9.92061279904595
+        },
+        {
+          "name": "bushing-2-0",
+          "lower_um": 4.922221291697435,
+          "coupled_lower_um": 8.305705130891539,
+          "tangent_um": 9.923933348348484
+        },
+        {
+          "name": "bushing-2-1",
+          "lower_um": 6.98172818969111,
+          "coupled_lower_um": 9.894066636031875,
+          "tangent_um": 11.981728189690289
+        },
+        {
+          "name": "bushing-2-2",
+          "lower_um": 4.912916200280899,
+          "coupled_lower_um": 8.303481982491824,
+          "tangent_um": 9.934092355360843
+        },
+        {
+          "name": "bushing-2-3",
+          "lower_um": 6.975891784947296,
+          "coupled_lower_um": 9.893179310015189,
+          "tangent_um": 11.9896246592293
+        },
+        {
+          "name": "bushing-2-4",
+          "lower_um": 11.963598998091182,
+          "coupled_lower_um": 11.963599702331194,
+          "tangent_um": 16.963600406576933
+        },
+        {
+          "name": "bushing-2-5",
+          "lower_um": 6.9755809477728405,
+          "coupled_lower_um": 9.891149491737904,
+          "tangent_um": 11.975580947773402
+        },
+        {
+          "name": "bushing-2-6",
+          "lower_um": 4.9160951103950135,
+          "coupled_lower_um": 8.29844749090602,
+          "tangent_um": 9.930877003976393
+        },
+        {
+          "name": "bushing-2-7",
+          "lower_um": 6.981422479014803,
+          "coupled_lower_um": 9.886986336860264,
+          "tangent_um": 11.996475860245534
+        },
+        {
+          "name": "bushing-2-8",
+          "lower_um": 4.904223018792712,
+          "coupled_lower_um": 8.296855125413115,
+          "tangent_um": 9.904223018792486
+        },
+        {
+          "name": "bushing-3-0",
+          "lower_um": 4.91620140038696,
+          "coupled_lower_um": 8.304212656353412,
+          "tangent_um": 9.929636426925583
+        },
+        {
+          "name": "bushing-3-1",
+          "lower_um": 6.9857642151968,
+          "coupled_lower_um": 9.894573057332636,
+          "tangent_um": 11.992745537947949
+        },
+        {
+          "name": "bushing-3-2",
+          "lower_um": 4.922560966453781,
+          "coupled_lower_um": 8.305809543019715,
+          "tangent_um": 9.922560966454594
+        },
+        {
+          "name": "bushing-3-3",
+          "lower_um": 6.9756783153481345,
+          "coupled_lower_um": 9.892111037017585,
+          "tangent_um": 11.989411189629665
+        },
+        {
+          "name": "bushing-3-4",
+          "lower_um": 11.96401925934638,
+          "coupled_lower_um": 11.964019259347111,
+          "tangent_um": 16.96401925934711
+        },
+        {
+          "name": "bushing-3-5",
+          "lower_um": 6.975884569431419,
+          "coupled_lower_um": 9.89319726360543,
+          "tangent_um": 11.97588456943073
+        },
+        {
+          "name": "bushing-3-6",
+          "lower_um": 4.922116027470202,
+          "coupled_lower_um": 8.297379125835922,
+          "tangent_um": 9.925174995957867
+        },
+        {
+          "name": "bushing-3-7",
+          "lower_um": 6.985458511831419,
+          "coupled_lower_um": 9.887405894035757,
+          "tangent_um": 11.985458511831748
+        },
+        {
+          "name": "bushing-3-8",
+          "lower_um": 4.915756467328919,
+          "coupled_lower_um": 8.298465352265907,
+          "tangent_um": 9.915756467328979
+        }
+      ]
+    }
+  ],
+  "scope": "Two hypothetical marks symmetric about each tray centre along X. Independent isotropic error disks. lower_um relaxes midpoint and yaw coupling. Tangent columns use one attainable pair of errors per tray. Source geometry only."
+}

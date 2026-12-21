@@ -17346,3 +17346,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Signed calibration errors](pai-4-demonstrations.md#calibration-error-in-closed-loop) shifted endpoint error from 0.123 mm to 1.646 and 1.849 mm at 384 Hz without torque saturation. Next compare geometry-selected calibration poses with the original pair under the same reading bound. Seek wider gravity sensitivity separation within joint and torque limits, preserving the reference and clean baseline. Report both signs and any failure.
 
 [Fixture registration](pai-2-compression.md#registration-at-the-cell-or-tray-centroid) retained positive worst-case clearance at 36 tray-referenced sites versus six cell-referenced sites. Next include localization error from a finite fiducial baseline and determine whether the assumed tray accuracy is achievable in the synthetic fixture. WEB reports remain New (17, no replies), changelog 2.0.16. No upload, spend or APP launch pending verified pricing and eligibility.
+
+### Calibration pose selection and tray localization — 2026-12-21 KST
+
+[Pose selection](pai-4-demonstrations.md#designing-the-second-calibration-pose) reduced both signed endpoint errors below 0.22 mm. The mirrored +150°/+30° candidate has identical shoulder mass sensitivity and raises the forearm origin from 53.5 to 246.5 mm. Next screen both calibration transitions with link geometry, base plane, self-clearance and torque checks. Preserve failures and distinguish sampled clearances from continuous guarantees.
+
+[Paired fiducials](pai-2-compression.md#two-fiducials-per-tray) at 140 mm met the assumed yaw bound under 5 µm localization error. Next relate this requirement to image sampling, field of view and marker localization with a synthetic camera before claiming feasibility. WEB remains at 17 New reports without replies, changelog 2.0.16. No service run or provisioning pending verified pricing and APP eligibility.

@@ -376,3 +376,18 @@ Both perturbed runs exceeded the 1 mm endpoint and tracking limits without clipp
 These two error patterns maximize the absolute mass error under the assumed reading bounds. They do not bound every possible trajectory error. This experiment covers one synthetic development task with a frozen behavior clone.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_calibration_replay` to reproduce the [signed inputs and traces](embodiment-behavior-clone-calibration-replay-v1.json).
+
+### Designing the second calibration pose
+
+Could changing one static measurement restore task success with the same sensor accuracy? We kept the first hold and varied the shoulder and elbow from −150° to +150° in 30° steps. All 121 candidates passed nominal joint travel and static torque checks. We maximized the absolute difference between the two shoulder gravity sensitivities. Grid order selected −150° at the shoulder and −30° at the elbow. The simulated plant retained 7.135 N·m of static torque margin there.
+
+Sensitivity separation rose from 0.248607 to 4.307912 N·m/kg. With a 1 mN·m error bound per reading, the maximum fitted mass error fell from 8.045 to 0.464 g. The unloaded plant, behavior clone, reference and 48 Hz controller remained fixed.
+
+| Reading errors (mN·m) | Original endpoint (mm) | Revised endpoint (mm) | Revised tracking RMS (mm) | Revised torque margin (N·m) |
+| --- | ---: | ---: | ---: | ---: |
+| +1, −1 | 1.646 | 0.058 | 0.117 | 7.477 |
+| −1, +1 | 1.849 | 0.217 | 0.200 | 7.478 |
+
+Both revised cases met both 1 mm limits at 192 and 384 Hz without clipping. The table uses 384 Hz. The clean endpoint error was 0.123 mm. An error in one direction partly cancels the residual on this trajectory. These two trials do not establish general tracking robustness. Calibration transitions, collision clearance and hardware performance remain unverified.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_pose_design` for the [pose selection and paired traces](embodiment-behavior-clone-pose-design-v1.json).

@@ -787,3 +787,5 @@ For a later APP comparison, retain the middle outer circle as the primary target
 Keep the [20 µm visual agreement rule](pai-2-compression.md#can-visual-agreement-screen-for-contact) as a negative control. For future APP exports, retain the independently registered source collision layer even when both circle fits agree.
 
 For future comparisons, preserve tray identities and coordinate frames. The [registration control](pai-2-compression.md#registration-at-the-cell-or-tray-centroid) assumes independent tray datums. Missing transforms would prevent direct reuse of the control without an external mapping.
+
+For a later camera trial, use the [140 mm reference spacing](pai-2-compression.md#two-fiducials-per-tray) as the first synthetic control. Measure localization error before applying the 5 µm assumption to any rendered or physical observation.

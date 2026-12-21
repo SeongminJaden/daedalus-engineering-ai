@@ -14404,3 +14404,18 @@ The visual agreement rule missed two contacts. We therefore considered a separat
 For each bore facet, we maximized the projection of the rotated target displacement onto its normal and added the translation radius. Each site has its own worst case. A negative bound means that contact is possible at that site. The 30 vulnerable sites need not fail together. Moving the datum closer to the target shortens the lever arm for yaw. Separate tray registration would require each tray to meet the assumed error limits.
 
 Run `python -m scripts.workcell_datum_budget` to reproduce the [72 limiting transforms](workcell-datum-budget-400.json). A triangle sweep checked each transform against the source collision layer with the same 19.960 mm pin. This control uses the original workcell geometry independently of the compressed visuals.
+
+### Two fiducials per tray
+
+Can two observed points meet the assumed 5 µm translation and 0.1 mrad yaw limits? We placed two hypothetical marks symmetrically about each tray centre and bounded each planar localization error by ε = 5 µm. For mark spacing B, the midpoint error is at most ε. The measured baseline lies within a disk of radius 2ε about the true baseline. The tangent to that disk gives a maximum yaw α = asin(2ε/B). Meeting the yaw requirement therefore needs a spacing slightly greater than 100 mm.
+
+| Spacing | Maximum yaw | Minimum gap bound with independent limits | Minimum gap bound with coupled errors |
+| --- | ---: | ---: | ---: |
+| 70 mm | 0.14286 mrad | −2.165 µm | +1.957 µm |
+| 140 mm | 0.07143 mrad | +4.904 µm | +8.297 µm |
+
+The negative bound for the shorter pair leaves 16 sites unresolved if translation and yaw vary independently. The same two readings determine both quantities. Write m and d for the mean and half-difference of the two point errors. The parallelogram identity gives ‖m‖² + ‖d‖² ≤ ε². For a target at radius r, the rotation displacement is bounded by 2r‖d‖/(B cos(α/2)). Adding the midpoint displacement and applying Cauchy–Schwarz bounds total displacement by ε√(1 + (2r/(B cos(α/2)))²).
+
+Subtracting this bound from each centred clearance leaves positive clearance at all 36 sites for both spacings. Only the 140 mm pair meets the separate yaw specification. This analysis assumes exact nominal mark locations and rigid planar motion. Actual camera precision, mark visibility and robot positioning error remain unmeasured.
+
+Run `python -m scripts.workcell_fiducial_budget` for [site bounds and attainable yaw examples](workcell-fiducial-budget-400.json).

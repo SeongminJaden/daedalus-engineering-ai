@@ -3448,3 +3448,5 @@ The [unknown payload study](pai-4-demonstrations.md#unknown-mass-at-the-tool-cen
 The [paired sensor comparison](pai-4-demonstrations.md#does-the-elbow-improve-loaded-calibration) holds the calibration poses fixed and propagates mass uncertainty to physical actuator demand.
 
 The [closed-loop calibration experiment](pai-4-demonstrations.md#calibration-error-in-closed-loop) tests whether a controller identified from two noisy holds still tracks the same learned motion on the unloaded arm.
+
+The [second-pose design](pai-4-demonstrations.md#designing-the-second-calibration-pose) changes the calibration procedure while holding the learned reference and physical design fixed. Both signed errors passed on the unloaded development trajectory.

@@ -251,3 +251,5 @@ Job 400 · [Three-height comparison](pai-2-compression.md#ring-centres-across-th
 Job 400 · The [visual agreement screen](pai-2-compression.md#can-visual-agreement-screen-for-contact) missed two simulated contacts. This analysis reuses the original export and adds no service report.
 
 Job 400 · [Cell and tray registration](pai-2-compression.md#registration-at-the-cell-or-tray-centroid) is a synthetic control for an external positioning system. No service retest.
+
+Job 400 · The [two-point registration control](pai-2-compression.md#two-fiducials-per-tray) uses hypothetical fiducials on the source layout. It adds no WEB observation.
