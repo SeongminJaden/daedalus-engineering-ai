@@ -1,0 +1,39 @@
+{
+  "schema": "daedalus.bore_azimuth.v1",
+  "parent_sha256": "c8e390f6d53d2bf9f8f1eda07358d6a159349f7629e6564f5731a805ae8e92d3",
+  "full": {
+    "depth_mm": [
+      0.5466634551507932,
+      0.5466641555054972
+    ],
+    "xyz_mm": [
+      943.3589575165395,
+      786.4533363213317,
+      -540.6022577019833
+    ],
+    "azimuth_deg": 70.33201547903634,
+    "radius_mm": 9.979999798316241
+  },
+  "local": {
+    "depth_mm": [
+      0.6424369609239591,
+      0.6424376612786631
+    ],
+    "xyz_mm": [
+      949.6551948456034,
+      786.3575628155585,
+      -552.5253939595045
+    ],
+    "azimuth_deg": -14.657732046023064,
+    "radius_mm": 9.97999939814076
+  },
+  "coverage_delay_mm": [
+    0.09577280541846189,
+    0.09577420612786991
+  ],
+  "sampling_delay_mm": [
+    0.0014454114239157434,
+    0.001446111778619752
+  ],
+  "scope": "Bushing 3-2. Same axis, source lip and 19.96 mm pin. Local continuous sweep clipped to the optical rectangle. Azimuth from +X toward +Z. Witnesses at contacting bracket endpoints need not be unique."
+}

@@ -1609,3 +1609,16 @@ We increased the first-hold integral gain from 48 to 60 s⁻³ on both designs. 
 The thinner arm saved seven updates (146 ms). Both command residual windows passed at update 12. Neither arm clipped torque or exceeded joint travel. The 3 mm arm ended at 0.0102 mm position error and 0.702 mm/s speed, yet failed to sustain the motion limits for the full window. This trial covers only the first hold. The archived return and structural estimates still describe the original controller.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_gain` for the [paired controller trials](embodiment-behavior-clone-detour-gain-v1.json).
+
+### First hold with higher damping
+
+The last 250 ms window of the baseline 3 mm hold failed one test. At update 60 the TCP speed was 1.01266 mm/s against a 1 mm/s limit. Raising the integral gain alone left two speed violations in the final window. We restored the original 48 s⁻³ integral gain and increased damping from 12 to 13.2 s⁻¹ on both arms, starting from the same archived states.
+
+| Wall | Baseline release | Higher damping | Torque headroom | Minimum sampled clearance |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 60 | 62 | 6.478 N·m | 66.644 mm |
+| 3 mm | Timeout | 71 | 6.292 N·m | 66.591 mm |
+
+Both arms now satisfy the first 72-command deadline. The thin arm takes two extra updates. No trial clipped torque or exceeded joint travel. A new return trajectory and destination hold must start from these releases before evaluating the complete detour.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_damping` for the [matched windows and release states](embodiment-behavior-clone-detour-damping-v1.json).

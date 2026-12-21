@@ -429,3 +429,5 @@ WEB 400 [bushing depth map](pai-2-compression.md#local-depth-map-on-the-bushing-
 WEB 400 [chamfer transition](pai-2-compression.md#bushing-lip-and-chamfer-transition) places the original depth patch inside the expanded window. The separate bore visibility changes require geometric interpretation before attributing insertion failure.
 
 WEB 400 [interception depths](pai-2-compression.md#bore-interception-and-pin-entry-depth) reproduce the archived pin interference at bushing 3-2. The local optical patch overestimates entry travel by about 97 µm. No duplicate report.
+
+WEB 400 [contact azimuth](pai-2-compression.md#contact-azimuth-and-optical-coverage) attributes 95.77 µm of a 97.22 µm entry-depth overestimate to the limited viewing region on bushing 3-2. This extends the existing clearance evidence.

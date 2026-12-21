@@ -17880,3 +17880,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Integral gain trial](pai-4-demonstrations.md#shared-integral-gain-at-the-first-hold) saved seven updates on the 2 mm arm but the 3 mm arm timed out. Next inspect which motion gate prevents a 3 mm dwell and test a bounded change in damping from the same arrivals. Reuse the parameterized hold routine and preserve both baseline histories.
 
 [Pin entry](pai-2-compression.md#bore-interception-and-pin-entry-depth) reproduced the earlier radial gap. Next locate the full-sweep first contact azimuth to distinguish limited field of view from finite sampling. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Damping and optical coverage
+
+[Higher first-hold damping](pai-4-demonstrations.md#first-hold-with-higher-damping) qualified both walls at ticks 62 and 71. Next replay the matched 25-command return from both updated releases with original moving gains and inherited integral. Check handoff torque and arrival before testing the destination with 13.2 s⁻¹ damping.
+
+[Contact azimuth](pai-2-compression.md#contact-azimuth-and-optical-coverage) places the limiting point outside the optical rectangle. Next compare full-circle pin-rim sampling with exact entry brackets across all 36 placements and quantify angular coverage needed for a 0.05 mm depth error target. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

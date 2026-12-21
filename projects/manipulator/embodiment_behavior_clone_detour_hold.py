@@ -12,7 +12,9 @@ SOURCE=("embodiment-behavior-clone-detour-motion-v1.json",
 hold=leg.hold
 
 
-def run(wall, *, integral_gain=None):
+def run(wall, *, integral_gain=None, damping=hold.fb.KD):
+    if not np.isfinite(damping) or damping < 0:
+        raise ValueError("Expected finite nonnegative damping")
     parent=hold.fb.dynamics.load(*SOURCE)
     src=hold.fb.dynamics.load(*leg.extension.SOURCE)
     gain=src["ki_s3"] if integral_gain is None else integral_gain
@@ -49,7 +51,7 @@ def run(wall, *, integral_gain=None):
     failure=None
     for tick in range(72):
         feedback=np.clip(feedback+gain*(target-q)/fb.HZ,-caps,caps)
-        request=access.loaded.payload.torque(ctrl,q,v,fb.KP*(target-q)-fb.KD*v+feedback,
+        request=access.loaded.payload.torque(ctrl,q,v,fb.KP*(target-q)-damping*v+feedback,
                                              None,delta=delta,payload_kg=src["payload_kg"])
         applied=np.clip(request,-10.,10.)
         static=joint_torques(plant,q,density,tip_force_n=src["payload_kg"]*gravity_vector())

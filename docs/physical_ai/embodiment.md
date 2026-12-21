@@ -3622,3 +3622,5 @@ The [instantaneous beam calculation](pai-4-demonstrations.md#beam-response-under
 The [two-design screen](pai-4-demonstrations.md#forearm-selection-under-explicit-constraints) separates a structural constraint from a controller deadline. At an illustrative 150 kPa stress cap only the 3 mm arm passes the structural screen, and it needs longer holds.
 
 A [25% integral gain increase](pai-4-demonstrations.md#shared-integral-gain-at-the-first-hold) reduced the thin arm’s first hold by 146 ms. It did not recover the original deadline for the thick arm.
+
+[Increasing damping by 10%](pai-4-demonstrations.md#first-hold-with-higher-damping) recovered the first 3 mm deadline and delayed the thin arm by two updates. This comparison covers the first hold only.
