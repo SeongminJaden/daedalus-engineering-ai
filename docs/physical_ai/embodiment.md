@@ -3672,3 +3672,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Joint-axis reach](pai-4-demonstrations.md#reaching-the-joint-axes) constrains the rib mass before checking neighboring envelopes.
 
 [Rib interference](pai-4-demonstrations.md#rib-interference-outside-the-hub) excludes centered wrist ribs from the current stock model despite acceptable mass.
+
+[Stepped wrist geometry](pai-4-demonstrations.md#stepped-wrist-rib) restores sampled clearance outside the assumed hub. The joint interior remains unresolved.

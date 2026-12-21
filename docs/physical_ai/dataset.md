@@ -1560,3 +1560,5 @@ The [channel insert screen](embodiment-behavior-clone-detour-adapter-pair-v1.jso
 The [bridge screen](embodiment-behavior-clone-detour-bridge-v1.json) retains five exclusions, one mass failure and three passing rib estimates with frozen trajectory hashes.
 
 The [hub replay](embodiment-behavior-clone-detour-hub-v1.json) retains six excluded combinations and separates internal engagement regions from external stock conflicts for the remaining three.
+
+The [stepped wrist comparison](embodiment-behavior-clone-detour-stepped-rib-v1.json) retains baseline overlaps, altered masses and frozen pose hashes. It adds no training trajectories.

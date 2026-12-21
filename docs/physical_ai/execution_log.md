@@ -18030,3 +18030,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Hub replay](pai-4-demonstrations.md#rib-interference-outside-the-hub) found 6,399 outside wrist overlaps. Next test a stepped wrist rib with the outer portion shifted proximally, retaining finite connecting material inside the hub, checking mass and external clearance.
 
 [Yaw decisions](pai-2-compression.md#yaw-and-reference-acceptance) differed at ±0.27° with one clear site missing. Full votes agreed. Next evaluate a fixed 2-of-3 protocol with abstentions and median fallback on these witnesses and archived harmful plane faults before closing the reference study. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Stepped rib and deck protocol
+
+[Stepped geometry](pai-4-demonstrations.md#stepped-wrist-rib) cleared 6,399 outside-hub checks with 2.500 mm minimum guarded margin. Next evaluate transfer of the archived load cases through the stepped section, bounding bending and shear under explicit support assumptions before coupled replay.
+
+[Deck protocol](pai-2-compression.md#deck-reference-decision-protocol) accepted all 448 clean controls and no harmful plane in the archived cases. Close the reference study. Next audit existing shared-workcell coverage for a distinct offline instance-transform or camera control using the authorized source. Reuse the existing upload only after pricing is verified. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. APP eligibility and billing remain pending.

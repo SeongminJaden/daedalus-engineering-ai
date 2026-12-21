@@ -16044,3 +16044,11 @@ We evaluated 28 signed yaw angles from 0.26° through 0.39° in magnitude at 0.0
 Additional differences at +0.26° on the 64² grid and −0.28° on the 128² grid disappeared at higher resolutions. The two other footprints stayed clear, so every complete two-of-three vote accepted both meshes. Removing either clear site exposed the discrepancy at ±0.27°. The median stayed at the deck on both assets. These are local calibration outcomes with an unbiased corner fit. They do not establish a downstream pin classification error.
 
 Run `python -m scripts.workcell_pin_yaw_vote artifacts/beta/complex-workcell-001` for the [paired decisions](workcell-pin-yaw-vote-v1.json).
+
+### Deck reference decision protocol
+
+A failed fourth corner vetoes the plane. Otherwise require two site means within 1 mm of the plane. If the mean vote fails, recompute the whole vote with medians. Fewer than two available sites or a failed second vote produces an abstention. Votes never combine estimators.
+
+Each plane received 448 checks across 28 signed angles, two assets, two grid resolutions and four visibility patterns. For the unperturbed plane, 248 checks accepted the means and 200 used the median fallback. Among the 18 corner faults associated with downstream layout failures, the veto rejected 4,480 checks and the protocol abstained on 3,584. The veto also rejected all 896 checks where only the withheld corner was corrupted and the fitted plane remained correct.
+
+This replay closes the reference study on the archived scene. The same observations informed protocol design and evaluation. Counts describe correlated synthetic controls and cannot establish field reliability. Run `python -m scripts.workcell_pin_protocol` for the [per-fault counts](workcell-pin-protocol-v1.json).

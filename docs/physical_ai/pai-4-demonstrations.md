@@ -1950,3 +1950,11 @@ All three mass-feasible designs intersected the wrist stock beyond an illustrati
 The centered 3 mm axial rib extends across the wrist end plane. Moving the outer segment toward the forearm could avoid the wrist stock while preserving a connection inside the cube. The cube is a design assumption. The stock boxes omit bearing pockets and detailed interfaces, and the 48 Hz samples leave motion between poses unresolved.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_hub` for the [regional classifications](embodiment-behavior-clone-detour-hub-v1.json).
+
+### Stepped wrist rib
+
+Moving the 3 × 12 mm outer leg 4 mm toward the elbow changed all 6,399 outside-hub wrist checks from overlap to separation. The minimum guarded projection margin was 2.500 mm across three designs, three tube wall cases and 711 poses per case. A solid connector between local Y = −8 and −5 mm joins the legs inside the illustrative 20 mm cube through 36 mm² faces.
+
+The step adds 0.389 g. At the thick-wall endpoint the 60 × 100, 70 × 90 and 70 × 100 mm tubes retain 2.003, 2.975 and 11.061 g respectively under the 200 g cap. The connector and axis leg still overlap wrist stock inside the cube. Bearing geometry, load transfer, fastener access and motion between samples remain open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_stepped_rib` for the [paired outcomes](embodiment-behavior-clone-detour-stepped-rib-v1.json).

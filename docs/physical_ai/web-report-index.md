@@ -479,3 +479,5 @@ WEB 400 · [Yaw sensitivity](pai-2-compression.md#yaw-sensitivity-of-staggered-r
 WEB 400 · [Area sampling](pai-2-compression.md#area-sampling-under-yaw) found matching 1 mm mean-error decisions at all six archived yaw witnesses. No new service issue.
 
 WEB 400 · [Yaw acceptance](pai-2-compression.md#yaw-and-reference-acceptance) diverged at ±0.27° with one clear site omitted. Full votes agreed. Offline control only.
+
+WEB 400 · [Deck protocol](pai-2-compression.md#deck-reference-decision-protocol) closes the offline reference study. No harmful archived fit was accepted. Two harmless withheld-corner faults were also rejected.

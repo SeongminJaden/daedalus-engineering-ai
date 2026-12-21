@@ -1,0 +1,747 @@
+{
+  "bridge_sha256": "e50d7931699bd8b3dd4e7ff9735eb84041d3e139b5d507bb297f49bb1c3a45fd",
+  "connector_y_bounds_mm": [
+    -8.0,
+    -5.0
+  ],
+  "content_sha256": "6085a14090ba71945c31cbe4421a8842dcf0c30ba3dfef9c2a44558c112f5c25",
+  "pose_sha256": {
+    "2mm_225": "289c844b6a3c602bcf8164d455e9a97b46986513f4d493c904bd2564a8d6ac19",
+    "2mm_275": "11c1f4e3e15640eede398407d18798d01d81dc3847a2d90166345852fe96f781",
+    "3mm_225": "f6353c24fd78d927614ce794a023aba81618af8ef195e16d0533d6e6d5b3f944",
+    "3mm_275": "33a388a8a5acc5d88bbb9255a1001a47caa14b1519d9a3476843cddf345f71c3"
+  },
+  "proximal_shift_mm": 4.0,
+  "rows": [
+    {
+      "cases": {
+        "nominal": {
+          "additional_rib_mass_g": 0.3888,
+          "assembled_mass_g": 189.13950355384614,
+          "baseline_wrist_outside": {
+            "envelope_overlap": 711
+          },
+          "parts": {
+            "axis_leg": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050263,
+                "history": "3mm_275",
+                "status": "envelope_overlap",
+                "tick": 34
+              }
+            },
+            "connector": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000502554,
+                "history": "2mm_275",
+                "status": "envelope_overlap",
+                "tick": 32
+              }
+            },
+            "inner_leg": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949848,
+                "history": "3mm_275",
+                "status": "separated",
+                "tick": 123
+              }
+            },
+            "outer": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949192,
+                "history": "3mm_275",
+                "status": "separated",
+                "tick": 34
+              }
+            }
+          },
+          "passes_sampled_external_and_mass": true,
+          "residual_mass_g": 10.86049644615384,
+          "retained_elbow_outside": {
+            "separated": 711
+          }
+        },
+        "thick": {
+          "additional_rib_mass_g": 0.38880000000000065,
+          "assembled_mass_g": 197.99689675384616,
+          "baseline_wrist_outside": {
+            "envelope_overlap": 711
+          },
+          "parts": {
+            "axis_leg": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050263,
+                "history": "3mm_275",
+                "status": "envelope_overlap",
+                "tick": 34
+              }
+            },
+            "connector": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000502554,
+                "history": "2mm_275",
+                "status": "envelope_overlap",
+                "tick": 32
+              }
+            },
+            "inner_leg": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949848,
+                "history": "3mm_275",
+                "status": "separated",
+                "tick": 123
+              }
+            },
+            "outer": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949194,
+                "history": "2mm_225",
+                "status": "separated",
+                "tick": 44
+              }
+            }
+          },
+          "passes_sampled_external_and_mass": true,
+          "residual_mass_g": 2.003103246153846,
+          "retained_elbow_outside": {
+            "separated": 711
+          }
+        },
+        "thin": {
+          "additional_rib_mass_g": 0.3888,
+          "assembled_mass_g": 180.25896346153843,
+          "baseline_wrist_outside": {
+            "envelope_overlap": 711
+          },
+          "parts": {
+            "axis_leg": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050263,
+                "history": "3mm_275",
+                "status": "envelope_overlap",
+                "tick": 34
+              }
+            },
+            "connector": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000502554,
+                "history": "2mm_275",
+                "status": "envelope_overlap",
+                "tick": 32
+              }
+            },
+            "inner_leg": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949848,
+                "history": "3mm_275",
+                "status": "separated",
+                "tick": 123
+              }
+            },
+            "outer": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.0024999999999491913,
+                "history": "2mm_275",
+                "status": "separated",
+                "tick": 32
+              }
+            }
+          },
+          "passes_sampled_external_and_mass": true,
+          "residual_mass_g": 19.741036538461554,
+          "retained_elbow_outside": {
+            "separated": 711
+          }
+        }
+      },
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "side_clearance_mm"
+        ],
+        "thick": [
+          "mass_g",
+          "side_clearance_mm"
+        ],
+        "thin": [
+          "side_clearance_mm"
+        ]
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    },
+    {
+      "cases": {
+        "nominal": {
+          "additional_rib_mass_g": 0.3888,
+          "assembled_mass_g": 188.16750355384616,
+          "baseline_wrist_outside": {
+            "envelope_overlap": 711
+          },
+          "parts": {
+            "axis_leg": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050263,
+                "history": "3mm_275",
+                "status": "envelope_overlap",
+                "tick": 34
+              }
+            },
+            "connector": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000502554,
+                "history": "2mm_275",
+                "status": "envelope_overlap",
+                "tick": 32
+              }
+            },
+            "inner_leg": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949848,
+                "history": "3mm_275",
+                "status": "separated",
+                "tick": 123
+              }
+            },
+            "outer": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.0024999999999492854,
+                "history": "2mm_225",
+                "status": "separated",
+                "tick": 44
+              }
+            }
+          },
+          "passes_sampled_external_and_mass": true,
+          "residual_mass_g": 11.832496446153842,
+          "retained_elbow_outside": {
+            "separated": 711
+          }
+        },
+        "thick": {
+          "additional_rib_mass_g": 0.3888,
+          "assembled_mass_g": 197.02489675384618,
+          "baseline_wrist_outside": {
+            "envelope_overlap": 711
+          },
+          "parts": {
+            "axis_leg": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050263,
+                "history": "3mm_275",
+                "status": "envelope_overlap",
+                "tick": 34
+              }
+            },
+            "connector": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000502554,
+                "history": "2mm_275",
+                "status": "envelope_overlap",
+                "tick": 32
+              }
+            },
+            "inner_leg": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949848,
+                "history": "3mm_275",
+                "status": "separated",
+                "tick": 123
+              }
+            },
+            "outer": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.0024999999999492945,
+                "history": "2mm_225",
+                "status": "separated",
+                "tick": 46
+              }
+            }
+          },
+          "passes_sampled_external_and_mass": true,
+          "residual_mass_g": 2.9751032461538482,
+          "retained_elbow_outside": {
+            "separated": 711
+          }
+        },
+        "thin": {
+          "additional_rib_mass_g": 0.3888,
+          "assembled_mass_g": 179.28696346153845,
+          "baseline_wrist_outside": {
+            "envelope_overlap": 711
+          },
+          "parts": {
+            "axis_leg": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050263,
+                "history": "3mm_275",
+                "status": "envelope_overlap",
+                "tick": 34
+              }
+            },
+            "connector": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000502554,
+                "history": "2mm_275",
+                "status": "envelope_overlap",
+                "tick": 32
+              }
+            },
+            "inner_leg": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949848,
+                "history": "3mm_275",
+                "status": "separated",
+                "tick": 123
+              }
+            },
+            "outer": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.0024999999999492776,
+                "history": "2mm_275",
+                "status": "separated",
+                "tick": 32
+              }
+            }
+          },
+          "passes_sampled_external_and_mass": true,
+          "residual_mass_g": 20.713036538461555,
+          "retained_elbow_outside": {
+            "separated": 711
+          }
+        }
+      },
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    },
+    {
+      "cases": {
+        "nominal": {
+          "additional_rib_mass_g": 0.3888,
+          "assembled_mass_g": 179.45668878461535,
+          "baseline_wrist_outside": {
+            "envelope_overlap": 711
+          },
+          "parts": {
+            "axis_leg": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050263,
+                "history": "3mm_275",
+                "status": "envelope_overlap",
+                "tick": 34
+              }
+            },
+            "connector": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000502554,
+                "history": "2mm_275",
+                "status": "envelope_overlap",
+                "tick": 32
+              }
+            },
+            "inner_leg": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949848,
+                "history": "3mm_275",
+                "status": "separated",
+                "tick": 123
+              }
+            },
+            "outer": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.0024999999999491904,
+                "history": "3mm_225",
+                "status": "separated",
+                "tick": 26
+              }
+            }
+          },
+          "passes_sampled_external_and_mass": true,
+          "residual_mass_g": 20.543311215384662,
+          "retained_elbow_outside": {
+            "separated": 711
+          }
+        },
+        "thick": {
+          "additional_rib_mass_g": 0.3888,
+          "assembled_mass_g": 188.9390480769231,
+          "baseline_wrist_outside": {
+            "envelope_overlap": 711
+          },
+          "parts": {
+            "axis_leg": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050263,
+                "history": "3mm_275",
+                "status": "envelope_overlap",
+                "tick": 34
+              }
+            },
+            "connector": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000502554,
+                "history": "2mm_275",
+                "status": "envelope_overlap",
+                "tick": 32
+              }
+            },
+            "inner_leg": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949848,
+                "history": "3mm_275",
+                "status": "separated",
+                "tick": 123
+              }
+            },
+            "outer": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.0024999999999491913,
+                "history": "2mm_275",
+                "status": "separated",
+                "tick": 32
+              }
+            }
+          },
+          "passes_sampled_external_and_mass": true,
+          "residual_mass_g": 11.060951923076926,
+          "retained_elbow_outside": {
+            "separated": 711
+          }
+        },
+        "thin": {
+          "additional_rib_mass_g": 0.38879999999999937,
+          "assembled_mass_g": 169.95118259999998,
+          "baseline_wrist_outside": {
+            "envelope_overlap": 711
+          },
+          "parts": {
+            "axis_leg": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050263,
+                "history": "3mm_275",
+                "status": "envelope_overlap",
+                "tick": 34
+              }
+            },
+            "connector": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000502554,
+                "history": "2mm_275",
+                "status": "envelope_overlap",
+                "tick": 32
+              }
+            },
+            "inner_leg": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949848,
+                "history": "3mm_275",
+                "status": "separated",
+                "tick": 123
+              }
+            },
+            "outer": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.002499999999949186,
+                "history": "2mm_225",
+                "status": "separated",
+                "tick": 44
+              }
+            }
+          },
+          "passes_sampled_external_and_mass": true,
+          "residual_mass_g": 30.048817400000022,
+          "retained_elbow_outside": {
+            "separated": 711
+          }
+        }
+      },
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "previous_mass_failures": [
+        "thick"
+      ],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    }
+  ],
+  "sample_hz": 48,
+  "schema": "daedalus.bc_detour_stepped_rib.v1",
+  "scope": "One-piece gross solid with 3 x 12 mm legs and shared 36 mm\u00b2 faces on a finite interior connector. The shifted foot seats on the existing 12.1 mm wrist insert. Retain elbow diagnostics and prior hardware. Only the outer wrist leg lies beyond the assumed 20 mm hub cube. Inside overlap does not establish a bearing or usable attachment. Tube-wall endpoints and nominal at archived poses only. No verification of strength, cutouts, actual hub, fastener geometry, running tolerances or continuous motion.",
+  "source_sha256": "a5323c257a4446dfdc1c6c820d64786bb84c717fdb72111d3ab20ef994792bc8"
+}

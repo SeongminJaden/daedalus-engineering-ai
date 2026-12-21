@@ -1015,3 +1015,5 @@ Future APP control only · Replay the [±0.25° source corner witnesses](pai-2-c
 Future APP control only · Compare [area estimates](pai-2-compression.md#area-sampling-under-yaw) at identical source shifts with a separate APP bench datum.
 
 Future APP control only · Use [±0.27°](pai-2-compression.md#yaw-and-reference-acceptance) with 256² and 512² midpoint grids, recording all three sites and each omission independently.
+
+Future APP control only · Freeze the [deck protocol](pai-2-compression.md#deck-reference-decision-protocol) before evaluating any APP export. Record vetoes and abstentions separately.

@@ -1,0 +1,157 @@
+{
+  "schema": "daedalus.pin_protocol.v1",
+  "yaw_sha256": "b47fad99e99f33df55d01134019e9af56e6f4979ceca2c5b128ded6d1f39a5d3",
+  "stagger_sha256": "da5595b9a7382348826f8e6f602ef92d9db1d87f7c4c6a8cb2c693ab6bf6741e",
+  "fault_sha256": "746aee8c14a25ecda95d5417d40add3226d14fc5676f9b968e3e702885bbc8c6",
+  "cases": [
+    {
+      "parent_index": 0,
+      "failed_layouts": 0,
+      "counts": {
+        "accept_mean": 248,
+        "accept_median": 200
+      }
+    },
+    {
+      "parent_index": 1,
+      "failed_layouts": 552,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 2,
+      "failed_layouts": 552,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 3,
+      "failed_layouts": 192,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 4,
+      "failed_layouts": 360,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 5,
+      "failed_layouts": 192,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 6,
+      "failed_layouts": 360,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 7,
+      "failed_layouts": 0,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 8,
+      "failed_layouts": 0,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 9,
+      "failed_layouts": 192,
+      "counts": {
+        "abstain": 448
+      }
+    },
+    {
+      "parent_index": 10,
+      "failed_layouts": 360,
+      "counts": {
+        "abstain": 448
+      }
+    },
+    {
+      "parent_index": 11,
+      "failed_layouts": 216,
+      "counts": {
+        "abstain": 448
+      }
+    },
+    {
+      "parent_index": 12,
+      "failed_layouts": 360,
+      "counts": {
+        "abstain": 448
+      }
+    },
+    {
+      "parent_index": 13,
+      "failed_layouts": 552,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 14,
+      "failed_layouts": 552,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 15,
+      "failed_layouts": 192,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 16,
+      "failed_layouts": 360,
+      "counts": {
+        "reject_corner": 448
+      }
+    },
+    {
+      "parent_index": 17,
+      "failed_layouts": 192,
+      "counts": {
+        "abstain": 448
+      }
+    },
+    {
+      "parent_index": 18,
+      "failed_layouts": 360,
+      "counts": {
+        "abstain": 448
+      }
+    },
+    {
+      "parent_index": 19,
+      "failed_layouts": 192,
+      "counts": {
+        "abstain": 448
+      }
+    },
+    {
+      "parent_index": 20,
+      "failed_layouts": 360,
+      "counts": {
+        "abstain": 448
+      }
+    }
+  ],
+  "scope": "28 signed angles, source and export scored individually, 256 and 512 grids, complete and each single omission. Fourth corner veto then two mean votes or two median votes within 1 mm. All remaining cases abstain. Parent failed layouts are counterfactual risk labels. No downstream images changed or hardware measured."
+}
