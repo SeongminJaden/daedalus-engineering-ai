@@ -1440,3 +1440,16 @@ We initialized each arm at its simulated second release with nonzero joint veloc
 Neither arm clipped torque or exceeded joint travel. Both exceeded the 0.5 mm and 1 mm/s static limits at arrival. Roll tracking error describes the difference from the commanded target. Encoder uncertainty concerns the difference between reported and true angles. A new static comparison requires settled poses. Neither a hold nor a return leg was simulated here.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_motion` for the [outbound traces](embodiment-behavior-clone-detour-motion-v1.json).
+
+### Settling after wrist roll
+
+The simulated 250 g load remained centered. Each hold resumed from its own +5° arrival and carried integral, with the wrist pitch contribution capped at 5.3 rad/s². For release, all 13 consecutive TCP samples had to stay within 0.5 mm and 1 mm/s. All 12 intervening shoulder and elbow commands had to agree with modeled static gravity within 1 mN·m. Both command windows first passed at update 12.
+
+| Wall | Hold endpoint | TCP error | TCP speed | Torque headroom | Minimum sampled clearance |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2 mm | Released at 1.25 s | 0.334 mm | 0.563 mm/s | 6.478 N·m | 66.64 mm |
+| 3 mm | Timeout at 1.50 s | 0.193 mm | 0.800 mm/s | 6.292 N·m | 66.59 mm |
+
+The last 3 mm sample passed both motion limits. The preceding window still failed. Neither simulation clipped torque or violated joint travel. Only the 2 mm pose qualifies for a static comparison under this deadline. Command residuals are computed from the model. No sensor measurements enter the test.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_hold` for the [hold traces](embodiment-behavior-clone-detour-hold-v1.json).

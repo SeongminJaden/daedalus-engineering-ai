@@ -403,3 +403,5 @@ WEB 400 · [Seventh-degree lift](pai-2-compression.md#seventh-degree-lift-profil
 WEB 400 · [Retimed lift](pai-2-compression.md#matching-quintic-limits-with-a-longer-ramp) matched the original speed bound and reduced acceleration and jerk without a new service run.
 
 WEB 400 · [Linear interpolation](pai-2-compression.md#linear-interpolation-of-the-lift-command) preserved the registered geometric bounds at 48 and 192 Hz. No additional report.
+
+WEB 400 offline [single omissions](pai-2-compression.md#one-missing-buffered-waypoint) preserved aligned clearance for both ramps. Inconclusive arbitrary-phase bounds provide no evidence of a new service defect.

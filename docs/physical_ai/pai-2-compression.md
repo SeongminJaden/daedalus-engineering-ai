@@ -15523,3 +15523,16 @@ We linearly interpolated Y at constant X speed with the clock starting at X = 25
 All twelve combinations retained positive bounds on both meshes. The lowest export bound was 18.152 µm at 500 mm/s with the 48 Hz quintic. The calculation assumes both endpoints are present and no commands are lost. Piecewise linear interpolation introduces slope changes at the knots, so the smooth reference jerk limits do not carry over.
 
 Run `python -m scripts.workcell_probe_interpolation` for [the interpolation extrema and clearance bounds](workcell-web-400-probe-interpolation.json).
+
+### One missing buffered waypoint
+
+At 500 mm/s and 48 Hz we removed each of 105 interior waypoints individually. Buffered interpolation joins its neighbors directly. Doubling the longest interval quadruples the acceleration error bound. Subtracting that bound from the original minimum clearance leaves the export inconclusive for arbitrary clock phase.
+
+| Ramp | Worst omitted tick | Peak error and X location | Export lower bound, arbitrary phase | Export lower bound, aligned |
+| --- | ---: | --- | ---: | ---: |
+| Quintic 30 mm | 49 | 56.57 µm at 534.25 mm | −47.11 µm | 39.90 µm |
+| Septic 35 mm | 47 | 57.98 µm at 514.57 mm | −43.29 µm | 39.90 µm |
+
+Direct segment enclosures with registration uncertainty preserved at least 223.46 µm on the source and 39.90 µm on the export across all aligned omissions. The global bound allows the worst interpolation error to coincide with the closest obstacle. The aligned geometry places those extrema separately. This calculation assumes lookahead and an initial waypoint at X = 25 mm. A controller holding its last command requires a separate model.
+
+Run `python -m scripts.workcell_probe_omission workcell_glb.low.glb` with the archived WEB 400 export for [all omissions](workcell-web-400-probe-omission.json).

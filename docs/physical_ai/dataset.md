@@ -1484,3 +1484,5 @@ The [four-pose refits](embodiment-behavior-clone-detour-refit-v1.json) combine t
 The [local angle bounds](embodiment-behavior-clone-detour-local-v1.json) retain each unresolved test budget alongside a smaller sufficient radius. Keep the proposed fourth pose separate from the three simulated configurations.
 
 The [outbound roll records](embodiment-behavior-clone-detour-motion-v1.json) retain velocity and controller state from the second release. Both endpoints are moving arrivals. Keep them separate from static observations.
+
+The [wrist roll hold](embodiment-behavior-clone-detour-hold-v1.json) pairs a simulated release with a timeout. Preserve the timeout integral and final state for continuation. Exclude the timeout from static pose fitting.

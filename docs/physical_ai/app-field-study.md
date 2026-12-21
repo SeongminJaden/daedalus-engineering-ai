@@ -939,3 +939,5 @@ For a future APP export, compare the [matched lift profiles](pai-2-compression.m
 For a future APP comparison, use the [35 mm seventh-degree ramp](pai-2-compression.md#matching-quintic-limits-with-a-longer-ramp) alongside the 30 mm quintic at the same scan speed. Recompute the geometry bounds on the authorized mesh.
 
 For future APP paths, record the interpolation rule and command frequency. Apply the [interpolation bound](pai-2-compression.md#linear-interpolation-of-the-lift-command) only to linear ramps between updates with no omitted commands.
+
+Future offline comparison on an eligible APP export can reuse the [buffered waypoint omissions](pai-2-compression.md#one-missing-buffered-waypoint) with a separately verified mesh hash. No APP observation is available for this control.

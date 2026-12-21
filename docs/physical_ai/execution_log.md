@@ -17802,3 +17802,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Both +5° moves](pai-4-demonstrations.md#outbound-wrist-roll-simulation) completed in 25 updates but exceeded static limits. Next resume integral feedback from each recorded arrival with the 5.3 rad/s² wrist pitch cap. Check the first combined 250 ms dwell within 72 commands, preserving failure states, torque, travel and sampled clearance.
 
 [Linear lift interpolation](pai-2-compression.md#linear-interpolation-of-the-lift-command) preserved clearance without missed commands. Next locate the worst single missing update at 500 mm/s and 48 Hz and compare direct segment enclosures against the acceleration bound. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Wrist roll dwell and missing waypoints
+
+[Hold simulation](pai-4-demonstrations.md#settling-after-wrist-roll) released the 2 mm arm at update 60. The 3 mm arm timed out at 72. Next extend only the timeout by up to 24 updates with continuous history and unchanged feedback. Preserve the original deadline failure before fitting any achieved poses.
+
+[Single waypoint omissions](pai-2-compression.md#one-missing-buffered-waypoint) preserved 39.90 µm aligned export clearance. Next contrast buffered interpolation with causal zero-order hold at fixed X speed. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

@@ -14,6 +14,10 @@ def profile(x, length, p):
 
 def maximum(length, p, pitch):
     nodes = np.r_[np.arange(25.,1125.,pitch),1125.]
+    return maximum_nodes(length,p,nodes)
+
+
+def maximum_nodes(length,p,nodes):
     values = profile(nodes,length,p)
     errors = []
     for origin,sign in ((540-length,1),(610+length,-1)):

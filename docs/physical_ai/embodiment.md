@@ -3596,3 +3596,5 @@ The [wrist roll detours](pai-4-demonstrations.md#calibration-detours-from-tick-7
 The [five-degree wrist roll](pai-4-demonstrations.md#local-angle-bounds-for-the-five-degree-roll) gives common sufficient radii of 0.093789° for fixed bias and 0.004927° for pose-dependent errors under the static model.
 
 [Both outbound rolls](pai-4-demonstrations.md#outbound-wrist-roll-simulation) completed without clipping, but the arms exceeded both static limits. Measure settling before evaluating the achieved fourth pose.
+
+At a common 1.50 s deadline, only the 2 mm arm sustained the [wrist roll dwell](pai-4-demonstrations.md#settling-after-wrist-roll). Scoring the final sample alone would classify both designs as successful.
