@@ -461,3 +461,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Reference fault injection](pai-2-compression.md#reference-faults-in-planar-calibration) on WEB 400 exposed false acceptance by the offline calibration check. No additional service report.
 
 [Interior bench visibility](pai-2-compression.md#visibility-of-the-interior-bench-reference) on job 400 retained the point-ray reference within the tested lateral range. No new service defect.
+
+[Finite reference footprints](pai-2-compression.md#finite-footprints-at-the-bench-reference) on job 400 showed that a clean median can mask projected contact. This offline sampling result adds no separate service report.

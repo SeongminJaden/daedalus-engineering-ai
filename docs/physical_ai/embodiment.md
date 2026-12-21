@@ -3654,3 +3654,5 @@ The [revised first hold](pai-4-demonstrations.md#first-hold-gain-after-online-es
 All four [returns with online compensation](pai-4-demonstrations.md#return-with-the-online-mass-estimate) reached the position tolerance with residual tool speed above the dwell limit. Evaluate settling from the archived arrival velocities.
 
 [Both dwell deadlines](pai-4-demonstrations.md#destination-dwell-with-online-compensation) were met in the four simulated wall and payload combinations. The 3 mm arm at 275 g has only one destination tick of margin.
+
+[Selection across both payloads](pai-4-demonstrations.md#structural-selection-under-two-loads) retains the 3 mm wall under a 300 g mass limit and 150 kPa stress limit. Both designs fail the joint 200 g and 150 kPa screen. The 2 mm arm reaches both dwell targets despite structural violations at 275 g.

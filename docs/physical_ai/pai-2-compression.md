@@ -15933,3 +15933,17 @@ We checked whether the independent overhead ray at X = 575 mm and Z = −200 mm 
 The positive X edge of the gap governed both scenes. The export reduced the limiting displacement by 39.82 µm. At the earlier ±3.5 mm inspection offsets, the remaining X margin exceeds 1.46 mm. These are rounded geometric limits for an overhead point ray. Avoid edge contact and account for beam footprint separately.
 
 Run `python -m scripts.workcell_pin_gap artifacts/beta/complex-workcell-001` for [edge positions and hit identities](workcell-pin-gap-v1.json).
+
+### Finite footprints at the bench reference
+
+We replaced the point ray with a square footprint at X offsets of ±3.5 mm and Z offsets of −3.5, 0 and +3.5 mm. After clipping roller triangles to each footprint’s Z interval, we measured the signed X separation from the nearest projected edge. We also sampled each square with uniform 32 × 32 and 128 × 128 overhead rays. The table reports the WEB 400 export.
+
+| Width | Minimum edge margin | Mixed footprints at 128 × 128 | Largest mean height bias |
+|---|---:|---:|---:|
+| 2 mm | +0.460 mm | 0/6 | 0 mm |
+| 3 mm | −0.040 mm | 3/6 | 0.627 mm |
+| 4 mm | −0.540 mm | 6/6 | 5.555 mm |
+
+At +3.5 mm X, the 3 mm footprint crossed the roller edge by 39.83 µm. The coarse grid missed the overlap at all three Z positions. Two of 128 columns hit the roller on the finer grid. The median stayed at the bench height even for mixed footprints. At 3 mm width the source edge was within 0.02 µm of contact, too close to treat as a robust clearance. These sampling summaries assume ideal parallel rays and do not model a specific depth sensor.
+
+Run `python -m scripts.workcell_pin_aperture artifacts/beta/complex-workcell-001` for the [footprint margins and height summaries](workcell-pin-aperture-v1.json).

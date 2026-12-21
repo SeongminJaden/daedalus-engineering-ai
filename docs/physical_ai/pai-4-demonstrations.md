@@ -1837,3 +1837,18 @@ All four simulated detours passed both 72-command hold deadlines. We resumed fee
 All destination command residual windows passed at tick 12. The motion criterion determined release. At 275 g the thicker forearm had one tick to spare. No destination command clipped. The residual diagnostic uses simulated plant gravity. The observations are noise-free and the estimator has no processing delay. Structural replay is required before choosing a wall.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_destination` for [paired destination traces](embodiment-behavior-clone-detour-two-destination-v1.json).
+
+### Structural selection under two loads
+
+Only the 3 mm wall met the exploratory limits at both loads. We replayed the four online-compensated detours at 192 Hz, including both holds. The applied torques drove the rigid plant with its actual load. The controller’s estimated mass remained separate. We checked control boundaries and reconstructed instantaneous beam response at 2,828 substep starts. Both structural peaks occurred during outbound motion in every case.
+
+| Wall | Point load | Forearm mass | Elapsed | Peak root stress | Peak tip deflection |
+|---|---:|---:|---:|---:|---:|
+| 2 mm | 225 g | 182.23 g | 3.3750 s | 190.674 kPa | 0.6374 µm |
+| 2 mm | 275 g | 182.23 g | 3.4792 s | 203.622 kPa | 0.6822 µm |
+| 3 mm | 225 g | 268.64 g | 3.9167 s | 137.236 kPa | 0.4526 µm |
+| 3 mm | 275 g | 268.64 g | 3.9583 s | 146.179 kPa | 0.4836 µm |
+
+Both walls met the 300 g forearm mass and 4.2 s timing limits. At 275 g the thinner wall exceeded both 200 kPa and 0.65 µm despite meeting both hold deadlines. The thicker wall retained 3.821 kPa of margin under the tighter 150 kPa criterion. Neither wall met that criterion together with a 200 g mass limit.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_structure` for the [peak witnesses, trace hashes and selection results](embodiment-behavior-clone-detour-two-structure-v1.json). The comparison covers two simulated geometries and two point loads. The illustrative caps do not constitute material allowables. The beam model excludes vibration and cannot bound peaks between samples.

@@ -42,7 +42,7 @@ def extrema(triangles,depth):
     return p[np.argmin(abs(p[:,0]))]
 
 
-def measure(path,digest):
+def window(path,digest):
     if sha256(path.read_bytes()).hexdigest()!=digest:
         raise ValueError("Changed scene")
     parts = []
@@ -58,6 +58,11 @@ def measure(path,digest):
     depth,owner = first_hits(parts,1,1,*fault.CENTER.T)
     if owner[0]!="bench" or abs(depth[0]-top)>1e-10:
         raise ValueError("Unverified center")
+    return parts,rollers,top
+
+
+def measure(path,digest):
+    parts,rollers,_ = window(path,digest)
     results = []
     for extent in (.0035,.005):
         sides = []

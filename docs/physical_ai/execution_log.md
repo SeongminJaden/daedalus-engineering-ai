@@ -17976,3 +17976,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Destination dwell](pai-4-demonstrations.md#destination-dwell-with-online-compensation) completed all four detours in 3.3750 to 3.9583 seconds. Next reconstruct distributed stress and deflection over all four stages using the actual simulated load and applied commands per case. Check the existing mass, stress, deflection and time screens before ranking designs.
 
 [Interior reference visibility](pai-2-compression.md#visibility-of-the-interior-bench-reference) retained over 1.46 mm of lateral margin after a 3.5 mm shift. Next test finite measurement footprints near the limiting edge and distinguish mixed pixels from valid deck readings. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Paired structural selection and mixed reference pixels
+
+[Structural replay](pai-4-demonstrations.md#structural-selection-under-two-loads) selected the 3 mm wall at both loads with the 300 g cap. Neither design met 200 g and 150 kPa together. Next screen alternate rectangular forearm sections against the archived peak loads under both limits. Preserve mounting and envelope assumptions explicitly. Treat frozen loads as a preliminary filter before rerunning dynamics with new inertia.
+
+[Pixel footprint checks](pai-2-compression.md#finite-footprints-at-the-bench-reference) found mixed returns at 3 mm width even when the median was unchanged. Next check whether shifting the reference within the gap can improve worst-case clearance across the source and export, with an explicit feasibility bound. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB price and APP eligibility and billing remain pending.

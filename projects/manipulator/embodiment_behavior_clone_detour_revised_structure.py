@@ -21,6 +21,19 @@ SOURCES={
 
 def run(wall):
     name=f"{wall}mm"
+    records={}
+    for stage,source in SOURCES.items():
+        doc=fb.dynamics.load(*source)
+        if stage in ("outbound","inbound") and doc["payload_kg"]!=.25:
+            raise ValueError("Changed nominal payload")
+        records[stage]=doc["trials" if stage=="destination" else "cases"][name]
+    return reconstruct(wall,records,.25)
+
+
+def reconstruct(wall,records,payload_kg):
+    name=f"{wall}mm"
+    if tuple(records)!=("outbound","first_hold","inbound","destination") or not np.isfinite(payload_kg) or payload_kg<0:
+        raise ValueError("Incomplete route or invalid payload")
     base=replay.structural.beam.split.model.source.matched.inputs()[-2]
     arm=replay.structural.beam.section_arm(base,(50,70,wall))
     identity=fb.bc._digest(arm.model_dump(mode="json"))
@@ -36,12 +49,10 @@ def run(wall):
     stages={}
     prior=None
     max_projection_error=0.
-    for stage,source in SOURCES.items():
-        doc=fb.dynamics.load(*source)
-        row=doc["trials" if stage=="destination" else "cases"][name]
+    for stage,row in records.items():
         motion=stage in ("outbound","inbound")
         if motion:
-            if row["status"]!="complete" or doc["payload_kg"]!=.25:
+            if row["status"]!="complete":
                 raise ValueError("Incomplete motion")
             torques=row["applied_commands_nm"]
             qs=row["motion"]["control_tick_q_rad"]
@@ -73,14 +84,14 @@ def run(wall):
                 index=len(trace)
                 def observe(plant,pos,velocity,applied,density):
                     nonlocal max_projection_error
-                    a=replay.access.loaded.payload.acceleration(plant,pos,velocity,applied,density,delta=delta,payload_kg=.25)
+                    a=replay.access.loaded.payload.acceleration(plant,pos,velocity,applied,density,delta=delta,payload_kg=payload_kg)
                     if len(trace)==index:
-                        load=beam.inertia.wrench(plant,pos,velocity,a,.25,[0.,0.,0.])
+                        load=beam.inertia.wrench(plant,pos,velocity,a,payload_kg,[0.,0.,0.])
                         error=abs(load["projected_elbow_output_nm"]-applied[elbow])
                         if not np.isfinite(error) or error>1e-8:
                             raise ValueError("Elbow projection mismatch")
                         max_projection_error=max(max_projection_error,float(error))
-                        result=beam.response(plant,stiffness,(pos,velocity,a),.25,load,"effective")
+                        result=beam.response(plant,stiffness,(pos,velocity,a),payload_kg,load,"effective")
                         trace.append(dict(q_rad=pos.tolist(),v_rad_s=velocity.tolist(),a_rad_s2=a.tolist(),
                                           peak_stress_pa=result["peak_stress_pa"],tip_local_m=result["tip_local_m"],
                                           tip_displacement_m=result["tip_displacement_m"]))

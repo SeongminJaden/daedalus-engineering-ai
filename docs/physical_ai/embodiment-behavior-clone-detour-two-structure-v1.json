@@ -1,0 +1,952 @@
+{
+  "cases": {
+    "2mm": {
+      "225": {
+        "controller_payload_kg": 0.22499544136854963,
+        "elapsed_s": 3.375,
+        "final_state": {
+          "q_rad": [
+            -0.08262750711526254,
+            -0.5302163858335479,
+            1.26004566782971,
+            -0.01348234992005461,
+            -0.14045016994701767,
+            0.005334553592028288
+          ],
+          "v_rad_s": [
+            -0.0006532011580162658,
+            -7.23489237067958e-05,
+            -0.00012569143730619545,
+            -0.006866918559772756,
+            0.0008095058765781023,
+            0.007251434476874319
+          ]
+        },
+        "forearm_mass_kg": 0.18223421538461557,
+        "max_elbow_balance_error_nm": 6.8833827526759706e-15,
+        "metrics": {
+          "elapsed_s": 3.375,
+          "extended": true,
+          "forearm_mass_kg": 0.18223421538461557,
+          "peak_stress_pa": 190673.97873176236,
+          "strict": true,
+          "tip_displacement_m": 6.373569041782572e-07
+        },
+        "peak_substeps": {
+          "peak_stress_pa": 0,
+          "tip_displacement_m": 3
+        },
+        "peak_witnesses": {
+          "peak_stress_pa": {
+            "sample": {
+              "a_rad_s2": [
+                -0.017055630567518888,
+                0.6351865544214867,
+                -1.5800704955112896,
+                -0.13682855655480122,
+                6.102899677117457,
+                0.14719412975915935
+              ],
+              "peak_stress_pa": 190673.97873176236,
+              "q_rad": [
+                -0.08324497243268719,
+                -0.5309075859895912,
+                1.2599969095414965,
+                -0.017085695401781467,
+                -0.13970994556059294,
+                0.009385483331086056
+              ],
+              "tip_displacement_m": 6.373491119185763e-07,
+              "tip_local_m": [
+                0.0,
+                -6.373483989197188e-07,
+                9.53340374148075e-10
+              ],
+              "v_rad_s": [
+                -3.710177990823951e-05,
+                0.003082955702451258,
+                -0.0020487196588008768,
+                -0.00021482030192560673,
+                -0.0011319396809066986,
+                0.00023920246819684985
+              ]
+            },
+            "stage": "outbound",
+            "substep": 0
+          },
+          "tip_displacement_m": {
+            "sample": {
+              "a_rad_s2": [
+                -0.017060028705941803,
+                0.632575553116188,
+                -1.6136546241020344,
+                -0.1557137138275302,
+                6.222288014133101,
+                0.1660340443710667
+              ],
+              "peak_stress_pa": 190671.6987986733,
+              "q_rad": [
+                -0.08324763520331098,
+                -0.5307819438185272,
+                1.2597716276423558,
+                -0.017105980505934964,
+                -0.13898110284467666,
+                0.009407415100698873
+              ],
+              "tip_displacement_m": 6.373569041782572e-07,
+              "tip_local_m": [
+                0.0,
+                -6.373561930549445e-07,
+                9.520914874141738e-10
+              ],
+              "v_rad_s": [
+                -0.00030376120257322593,
+                0.012991495151931126,
+                -0.026883944761787085,
+                -0.002435954490740918,
+                0.09476819898776884,
+                0.00262222939611478
+              ]
+            },
+            "stage": "outbound",
+            "substep": 3
+          }
+        },
+        "plant_payload_kg": 0.225,
+        "plant_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+        "sample_count": 648,
+        "stages": {
+          "destination": {
+            "commands": 51,
+            "end_substep_exclusive": 648,
+            "first_substep": 444,
+            "torque_sha256": "a2fcb60a9a84a80f309fb06eb565cfef2d7be899c4bd9ab69332574c7bc1a0d0",
+            "verified_boundaries": 52
+          },
+          "first_hold": {
+            "commands": 61,
+            "end_substep_exclusive": 344,
+            "first_substep": 100,
+            "torque_sha256": "880496d216f14eb8460808c2cf9614e28d074eedfa60bc6514b9ad78fa1724b6",
+            "verified_boundaries": 62
+          },
+          "inbound": {
+            "commands": 25,
+            "end_substep_exclusive": 444,
+            "first_substep": 344,
+            "torque_sha256": "8d4e5c7033b62705169a89be6fb1c4aafd01027970ccdda4a7e0d753d2056dc5",
+            "verified_boundaries": 26
+          },
+          "outbound": {
+            "commands": 25,
+            "end_substep_exclusive": 100,
+            "first_substep": 0,
+            "torque_sha256": "aba081319abae5d8665e3276db27ea463e1cf681dd5a43a800731e385e0334ce",
+            "verified_boundaries": 26
+          }
+        },
+        "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+      },
+      "275": {
+        "controller_payload_kg": 0.27500133911931385,
+        "elapsed_s": 3.4791666666666665,
+        "final_state": {
+          "q_rad": [
+            -0.08263296936500505,
+            -0.530204424583262,
+            1.2600110353086416,
+            -0.013764861856889013,
+            -0.14027198652884076,
+            0.005618754788046005
+          ],
+          "v_rad_s": [
+            -0.0006609090759470397,
+            -2.6250797272276438e-05,
+            -8.133601000054897e-05,
+            -0.006555655232835148,
+            0.00013334969130360748,
+            0.006958517079671405
+          ]
+        },
+        "forearm_mass_kg": 0.18223421538461557,
+        "max_elbow_balance_error_nm": 3.1086244689504383e-15,
+        "metrics": {
+          "elapsed_s": 3.4791666666666665,
+          "extended": true,
+          "forearm_mass_kg": 0.18223421538461557,
+          "peak_stress_pa": 203622.15382515517,
+          "strict": true,
+          "tip_displacement_m": 6.821992565705274e-07
+        },
+        "peak_substeps": {
+          "peak_stress_pa": 10,
+          "tip_displacement_m": 8
+        },
+        "peak_witnesses": {
+          "peak_stress_pa": {
+            "sample": {
+              "a_rad_s2": [
+                -0.0056077143660432744,
+                0.2649731620480767,
+                -0.5662582300184452,
+                1.240574030410114,
+                2.2207921791877063,
+                0.09796317157489196
+              ],
+              "peak_stress_pa": 203622.15382515517,
+              "q_rad": [
+                -0.08322939402589435,
+                -0.5314635268970254,
+                1.261633880750821,
+                -0.016538274261035876,
+                -0.14609678537204088,
+                0.00923657890606958
+              ],
+              "tip_displacement_m": 6.821768192526789e-07,
+              "tip_local_m": [
+                0.0,
+                -6.821641184112998e-07,
+                4.162724809092993e-09
+              ],
+              "v_rad_s": [
+                0.0004271699305932681,
+                -0.01633165690559842,
+                0.04637386959753157,
+                0.03375672237648071,
+                -0.17625057513582648,
+                -0.004003952699939026
+              ]
+            },
+            "stage": "outbound",
+            "substep": 10
+          },
+          "tip_displacement_m": {
+            "sample": {
+              "a_rad_s2": [
+                -0.006911704733745423,
+                0.2568110954039564,
+                -0.6628235016920854,
+                1.2795884616752615,
+                2.5546973446676993,
+                0.05965630113682461
+              ],
+              "peak_stress_pa": 203620.3767678677,
+              "q_rad": [
+                -0.08323417962987621,
+                -0.5312791334084195,
+                1.2611189001273297,
+                -0.016821684576888592,
+                -0.14413620526163695,
+                0.00928270705679592
+              ],
+              "tip_displacement_m": 6.821992565705274e-07,
+              "tip_local_m": [
+                0.0,
+                -6.82186451299145e-07,
+                4.179871919013583e-09
+              ],
+              "v_rad_s": [
+                0.0004945433963783564,
+                -0.01905031867054626,
+                0.05275800711580421,
+                0.020571300431364445,
+                -0.2010645483191755,
+                -0.004767269907426204
+              ]
+            },
+            "stage": "outbound",
+            "substep": 8
+          }
+        },
+        "plant_payload_kg": 0.275,
+        "plant_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+        "sample_count": 668,
+        "stages": {
+          "destination": {
+            "commands": 54,
+            "end_substep_exclusive": 668,
+            "first_substep": 452,
+            "torque_sha256": "1832c0a549b0814b53c4f198b584729f27e5dba312cf12d3d0be2f96c9634687",
+            "verified_boundaries": 55
+          },
+          "first_hold": {
+            "commands": 63,
+            "end_substep_exclusive": 352,
+            "first_substep": 100,
+            "torque_sha256": "f6d7272df6a1d2f1a4c44cde4abcc28a868a6eb43924d8ce5dc3537b080b9892",
+            "verified_boundaries": 64
+          },
+          "inbound": {
+            "commands": 25,
+            "end_substep_exclusive": 452,
+            "first_substep": 352,
+            "torque_sha256": "e92feb857869da8e5278e7fb2f357a52b8fc844b197f00ce51c96bb1c1dffa15",
+            "verified_boundaries": 26
+          },
+          "outbound": {
+            "commands": 25,
+            "end_substep_exclusive": 100,
+            "first_substep": 0,
+            "torque_sha256": "3ec6cfdbd91c3f68169a6114012d4772bc2df9fc68c3822be61048c7ac08623f",
+            "verified_boundaries": 26
+          }
+        },
+        "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+      }
+    },
+    "3mm": {
+      "225": {
+        "controller_payload_kg": 0.2249955409863931,
+        "elapsed_s": 3.9166666666666665,
+        "final_state": {
+          "q_rad": [
+            -0.08358776451092942,
+            -0.5302321957621486,
+            1.2599711390065007,
+            -0.023255393868668733,
+            -0.1401550429864898,
+            0.015792551149507207
+          ],
+          "v_rad_s": [
+            0.0010602706689727215,
+            2.781695787702582e-05,
+            3.159366637561287e-05,
+            0.010448293134314791,
+            -0.00014071612985541802,
+            -0.011255869065206776
+          ]
+        },
+        "forearm_mass_kg": 0.26863836923076934,
+        "max_elbow_balance_error_nm": 1.0436096431476471e-14,
+        "metrics": {
+          "elapsed_s": 3.9166666666666665,
+          "extended": true,
+          "forearm_mass_kg": 0.26863836923076934,
+          "peak_stress_pa": 137235.99778479137,
+          "strict": true,
+          "tip_displacement_m": 4.526341315750905e-07
+        },
+        "peak_substeps": {
+          "peak_stress_pa": 0,
+          "tip_displacement_m": 3
+        },
+        "peak_witnesses": {
+          "peak_stress_pa": {
+            "sample": {
+              "a_rad_s2": [
+                -0.01837865732647497,
+                0.5984025715908858,
+                -1.5093641870373309,
+                -0.1527717736017904,
+                6.04369077494563,
+                0.1640362610765334
+              ],
+              "peak_stress_pa": 137235.99778479137,
+              "q_rad": [
+                -0.0832335063056602,
+                -0.5306674824836709,
+                1.2596596903047175,
+                -0.018889895312520773,
+                -0.13606512498356402,
+                0.011187140570959238
+              ],
+              "tip_displacement_m": 4.526286896890772e-07,
+              "tip_local_m": [
+                0.0,
+                -4.526280967966357e-07,
+                7.32611702279654e-10
+              ],
+              "v_rad_s": [
+                0.00011135943811583551,
+                0.0008834381082119086,
+                0.0007869283717131601,
+                0.0030367781524932194,
+                -0.0076855294047047055,
+                -0.0031385268894330853
+              ]
+            },
+            "stage": "outbound",
+            "substep": 0
+          },
+          "tip_displacement_m": {
+            "sample": {
+              "a_rad_s2": [
+                -0.017905787602604605,
+                0.5970178372481998,
+                -1.5374717116831726,
+                -0.1813458932893109,
+                6.141409575210294,
+                0.19214534005223713
+              ],
+              "peak_stress_pa": 137233.85871608037,
+              "q_rad": [
+                -0.08323399353733901,
+                -0.5305806620675508,
+                1.2594875079095662,
+                -0.018861629751738006,
+                -0.13544657174866861,
+                0.011158645401749207
+              ],
+              "tip_displacement_m": 4.526341315750905e-07,
+              "tip_local_m": [
+                0.0,
+                -4.526335488193902e-07,
+                7.263263047914708e-10
+              ],
+              "v_rad_s": [
+                -0.00017223204598114546,
+                0.010225609741110307,
+                -0.022905901961511294,
+                0.0004965512318989677,
+                0.08713739781017728,
+                -0.0004256463137319703
+              ]
+            },
+            "stage": "outbound",
+            "substep": 3
+          }
+        },
+        "plant_payload_kg": 0.225,
+        "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+        "sample_count": 752,
+        "stages": {
+          "destination": {
+            "commands": 69,
+            "end_substep_exclusive": 752,
+            "first_substep": 476,
+            "torque_sha256": "3387538a63088b6700a57c4796114998461bfc878fac84580aba6f63b8657e57",
+            "verified_boundaries": 70
+          },
+          "first_hold": {
+            "commands": 69,
+            "end_substep_exclusive": 376,
+            "first_substep": 100,
+            "torque_sha256": "8ff7d62f68d04c983e561f89687cd563498ba7c5a4c72a1ad954e4bc3307c910",
+            "verified_boundaries": 70
+          },
+          "inbound": {
+            "commands": 25,
+            "end_substep_exclusive": 476,
+            "first_substep": 376,
+            "torque_sha256": "f20174f80bfd1edbf96525501ea3cd826f377d413dd1eb73a33223ea83f45c20",
+            "verified_boundaries": 26
+          },
+          "outbound": {
+            "commands": 25,
+            "end_substep_exclusive": 100,
+            "first_substep": 0,
+            "torque_sha256": "bd9cf1f673a34d3f46fa4ea49e84aa8c2e5d1f6ff1b6c7e8f9ff7aff252cd2fc",
+            "verified_boundaries": 26
+          }
+        },
+        "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+      },
+      "275": {
+        "controller_payload_kg": 0.27500124715935576,
+        "elapsed_s": 3.9583333333333335,
+        "final_state": {
+          "q_rad": [
+            -0.08355962067998429,
+            -0.5302188658931043,
+            1.2599495578613145,
+            -0.02352057611564091,
+            -0.14012735822552172,
+            0.01603286561035167
+          ],
+          "v_rad_s": [
+            0.0010708012910092897,
+            -2.4825744726107843e-05,
+            7.944825559021727e-05,
+            0.011132350755823257,
+            -0.00016429269197168817,
+            -0.011935619131685607
+          ]
+        },
+        "forearm_mass_kg": 0.26863836923076934,
+        "max_elbow_balance_error_nm": 9.769962616701378e-15,
+        "metrics": {
+          "elapsed_s": 3.9583333333333335,
+          "extended": true,
+          "forearm_mass_kg": 0.26863836923076934,
+          "peak_stress_pa": 146178.63478417095,
+          "strict": true,
+          "tip_displacement_m": 4.836039752798694e-07
+        },
+        "peak_substeps": {
+          "peak_stress_pa": 10,
+          "tip_displacement_m": 8
+        },
+        "peak_witnesses": {
+          "peak_stress_pa": {
+            "sample": {
+              "a_rad_s2": [
+                -0.005835376770134861,
+                0.28623745226954656,
+                -0.6110283670815209,
+                1.2227680171699726,
+                2.2360103064688803,
+                0.11586423181518812
+              ],
+              "peak_stress_pa": 146178.63478417095,
+              "q_rad": [
+                -0.08320958043448647,
+                -0.5312926625213483,
+                1.261351954261152,
+                -0.018157031553387257,
+                -0.14268071827797205,
+                0.01084601172580185
+              ],
+              "tip_displacement_m": 4.835848010540622e-07,
+              "tip_local_m": [
+                0.0,
+                -4.835758066673679e-07,
+                2.949409517420705e-09
+              ],
+              "v_rad_s": [
+                0.0005946227983611422,
+                -0.01705867146990846,
+                0.04611189066691305,
+                0.037298602923502636,
+                -0.17916911818623085,
+                -0.007678851657872061
+              ]
+            },
+            "stage": "outbound",
+            "substep": 10
+          },
+          "tip_displacement_m": {
+            "sample": {
+              "a_rad_s2": [
+                -0.007236372519919447,
+                0.2789763196287045,
+                -0.7056597634549732,
+                1.2623079364492626,
+                2.5641495627698654,
+                0.07711867952996483
+              ],
+              "peak_stress_pa": 146177.61329875205,
+              "q_rad": [
+                -0.08321612293549338,
+                -0.5310995308187496,
+                1.2608372974354718,
+                -0.01847830132733101,
+                -0.14068898075969702,
+                0.010931390425915143
+              ],
+              "tip_displacement_m": 4.836039752798694e-07,
+              "tip_local_m": [
+                0.0,
+                -4.83594890314388e-07,
+                2.964282089735597e-09
+              ],
+              "v_rad_s": [
+                0.0006647079073682366,
+                -0.0200034181122664,
+                0.05295269355863481,
+                0.02429681719960051,
+                -0.20411289512229966,
+                -0.008627116260426069
+              ]
+            },
+            "stage": "outbound",
+            "substep": 8
+          }
+        },
+        "plant_payload_kg": 0.275,
+        "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+        "sample_count": 760,
+        "stages": {
+          "destination": {
+            "commands": 71,
+            "end_substep_exclusive": 760,
+            "first_substep": 476,
+            "torque_sha256": "53b77122ab5af19fc7b22df8893d3712f56b8c93fd06ebe1a8b52e291646c087",
+            "verified_boundaries": 72
+          },
+          "first_hold": {
+            "commands": 69,
+            "end_substep_exclusive": 376,
+            "first_substep": 100,
+            "torque_sha256": "842b5ee3f8ef78f7ef0a6b1d5025b39ab7857b0da2548dac3f22936eb99443b1",
+            "verified_boundaries": 70
+          },
+          "inbound": {
+            "commands": 25,
+            "end_substep_exclusive": 476,
+            "first_substep": 376,
+            "torque_sha256": "9d9f0b0eb58a6855e9eb905852ca9de51ad669c473d3148b8e7e84414d5a3f62",
+            "verified_boundaries": 26
+          },
+          "outbound": {
+            "commands": 25,
+            "end_substep_exclusive": 100,
+            "first_substep": 0,
+            "torque_sha256": "6a20f041f9d6a1502606ebadb93b02aefe1e2302e314ab94e1684f8723010990",
+            "verified_boundaries": 26
+          }
+        },
+        "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+      }
+    }
+  },
+  "content_sha256": "f446f831c030cc0df12676afe2c2d78056b67c6ddf641ee654ec4669a3625e56",
+  "controller_hz": 48,
+  "plant_hz": 192,
+  "schema": "daedalus.bc_detour_two_structure.v1",
+  "scope": "Actual TCP point load drives rigid dynamics and distributed beam loading. Every applied command is replayed, including both holds. Sampled instantaneous root normal stress and forearm-end bending. Illustrative caps, no vibration, intersample bounds or material qualification.",
+  "screens": {
+    "broad": {
+      "225": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.3,
+          "peak_stress_pa": 200000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [],
+            "margins": {
+              "elapsed_s": 0.8250000000000002,
+              "forearm_mass_kg": 0.11776578461538442,
+              "peak_stress_pa": 9326.021268237644,
+              "tip_displacement_m": 1.264309582174281e-08
+            }
+          },
+          "3mm": {
+            "failed": [],
+            "margins": {
+              "elapsed_s": 0.28333333333333366,
+              "forearm_mass_kg": 0.03136163076923065,
+              "peak_stress_pa": 62764.00221520863,
+              "tip_displacement_m": 1.9736586842490954e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [
+          "2mm",
+          "3mm"
+        ],
+        "selected": [
+          "2mm"
+        ],
+        "status": "selected"
+      },
+      "275": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.3,
+          "peak_stress_pa": 200000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa",
+              "tip_displacement_m"
+            ],
+            "margins": {
+              "elapsed_s": 0.7208333333333337,
+              "forearm_mass_kg": 0.11776578461538442,
+              "peak_stress_pa": -3622.1538251551683,
+              "tip_displacement_m": -3.219925657052734e-08
+            }
+          },
+          "3mm": {
+            "failed": [],
+            "margins": {
+              "elapsed_s": 0.2416666666666667,
+              "forearm_mass_kg": 0.03136163076923065,
+              "peak_stress_pa": 53821.36521582905,
+              "tip_displacement_m": 1.6639602472013067e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [
+          "3mm"
+        ],
+        "selected": [
+          "3mm"
+        ],
+        "status": "selected"
+      },
+      "both_payloads": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.3,
+          "peak_stress_pa": 200000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa",
+              "tip_displacement_m"
+            ],
+            "margins": {
+              "elapsed_s": 0.7208333333333337,
+              "forearm_mass_kg": 0.11776578461538442,
+              "peak_stress_pa": -3622.1538251551683,
+              "tip_displacement_m": -3.219925657052734e-08
+            }
+          },
+          "3mm": {
+            "failed": [],
+            "margins": {
+              "elapsed_s": 0.2416666666666667,
+              "forearm_mass_kg": 0.03136163076923065,
+              "peak_stress_pa": 53821.36521582905,
+              "tip_displacement_m": 1.6639602472013067e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [
+          "3mm"
+        ],
+        "selected": [
+          "3mm"
+        ],
+        "status": "selected"
+      }
+    },
+    "lower_mass_and_stress": {
+      "225": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.2,
+          "peak_stress_pa": 150000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa"
+            ],
+            "margins": {
+              "elapsed_s": 0.8250000000000002,
+              "forearm_mass_kg": 0.017765784615384445,
+              "peak_stress_pa": -40673.978731762356,
+              "tip_displacement_m": 1.264309582174281e-08
+            }
+          },
+          "3mm": {
+            "failed": [
+              "forearm_mass_kg"
+            ],
+            "margins": {
+              "elapsed_s": 0.28333333333333366,
+              "forearm_mass_kg": -0.06863836923076932,
+              "peak_stress_pa": 12764.002215208631,
+              "tip_displacement_m": 1.9736586842490954e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [],
+        "selected": [],
+        "status": "no_feasible_design"
+      },
+      "275": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.2,
+          "peak_stress_pa": 150000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa",
+              "tip_displacement_m"
+            ],
+            "margins": {
+              "elapsed_s": 0.7208333333333337,
+              "forearm_mass_kg": 0.017765784615384445,
+              "peak_stress_pa": -53622.15382515517,
+              "tip_displacement_m": -3.219925657052734e-08
+            }
+          },
+          "3mm": {
+            "failed": [
+              "forearm_mass_kg"
+            ],
+            "margins": {
+              "elapsed_s": 0.2416666666666667,
+              "forearm_mass_kg": -0.06863836923076932,
+              "peak_stress_pa": 3821.3652158290497,
+              "tip_displacement_m": 1.6639602472013067e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [],
+        "selected": [],
+        "status": "no_feasible_design"
+      },
+      "both_payloads": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.2,
+          "peak_stress_pa": 150000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa",
+              "tip_displacement_m"
+            ],
+            "margins": {
+              "elapsed_s": 0.7208333333333337,
+              "forearm_mass_kg": 0.017765784615384445,
+              "peak_stress_pa": -53622.15382515517,
+              "tip_displacement_m": -3.219925657052734e-08
+            }
+          },
+          "3mm": {
+            "failed": [
+              "forearm_mass_kg"
+            ],
+            "margins": {
+              "elapsed_s": 0.2416666666666667,
+              "forearm_mass_kg": -0.06863836923076932,
+              "peak_stress_pa": 3821.3652158290497,
+              "tip_displacement_m": 1.6639602472013067e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [],
+        "selected": [],
+        "status": "no_feasible_design"
+      }
+    },
+    "lower_stress": {
+      "225": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.3,
+          "peak_stress_pa": 150000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa"
+            ],
+            "margins": {
+              "elapsed_s": 0.8250000000000002,
+              "forearm_mass_kg": 0.11776578461538442,
+              "peak_stress_pa": -40673.978731762356,
+              "tip_displacement_m": 1.264309582174281e-08
+            }
+          },
+          "3mm": {
+            "failed": [],
+            "margins": {
+              "elapsed_s": 0.28333333333333366,
+              "forearm_mass_kg": 0.03136163076923065,
+              "peak_stress_pa": 12764.002215208631,
+              "tip_displacement_m": 1.9736586842490954e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [
+          "3mm"
+        ],
+        "selected": [
+          "3mm"
+        ],
+        "status": "selected"
+      },
+      "275": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.3,
+          "peak_stress_pa": 150000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa",
+              "tip_displacement_m"
+            ],
+            "margins": {
+              "elapsed_s": 0.7208333333333337,
+              "forearm_mass_kg": 0.11776578461538442,
+              "peak_stress_pa": -53622.15382515517,
+              "tip_displacement_m": -3.219925657052734e-08
+            }
+          },
+          "3mm": {
+            "failed": [],
+            "margins": {
+              "elapsed_s": 0.2416666666666667,
+              "forearm_mass_kg": 0.03136163076923065,
+              "peak_stress_pa": 3821.3652158290497,
+              "tip_displacement_m": 1.6639602472013067e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [
+          "3mm"
+        ],
+        "selected": [
+          "3mm"
+        ],
+        "status": "selected"
+      },
+      "both_payloads": {
+        "caps": {
+          "elapsed_s": 4.2,
+          "forearm_mass_kg": 0.3,
+          "peak_stress_pa": 150000.0,
+          "tip_displacement_m": 6.5e-07
+        },
+        "checks": {
+          "2mm": {
+            "failed": [
+              "peak_stress_pa",
+              "tip_displacement_m"
+            ],
+            "margins": {
+              "elapsed_s": 0.7208333333333337,
+              "forearm_mass_kg": 0.11776578461538442,
+              "peak_stress_pa": -53622.15382515517,
+              "tip_displacement_m": -3.219925657052734e-08
+            }
+          },
+          "3mm": {
+            "failed": [],
+            "margins": {
+              "elapsed_s": 0.2416666666666667,
+              "forearm_mass_kg": 0.03136163076923065,
+              "peak_stress_pa": 3821.3652158290497,
+              "tip_displacement_m": 1.6639602472013067e-07
+            }
+          }
+        },
+        "deadline": "strict",
+        "qualified": [
+          "3mm"
+        ],
+        "selected": [
+          "3mm"
+        ],
+        "status": "selected"
+      }
+    }
+  },
+  "source_sha256": {
+    "destination": "bc4ef38a2ae751999203a102a0d54d79f56082aab687dbce6ba85334a11d2ec4",
+    "first_hold": "5ea4b503ddaf469f3e4e5c3b243a445c2b675eb745798e7cba3dbbc5bdb788a2",
+    "inbound": "ad625a5e6eb35a8b4d737ecb721a714acad49089ba508f4bcdb5502abe0cd48f",
+    "outbound": "abda2a5e1dab40ae911b8a48f3782ff3dbcf8f076a3f7242085f32450bdedcbb"
+  }
+}
