@@ -9,7 +9,10 @@ PARENT = "66acc18f528e3c84f8fd431337c39c552d1316749d9a13f9486ec8c96c647e1a"
 BREAK_MS = 2.
 
 
-def classify(samples, minimum_break=BREAK_MS):
+def classify(samples, minimum_break=BREAK_MS, *, error_ms=0.):
+    if not math.isfinite(error_ms) or error_ms<0:
+        raise ValueError("Invalid acquisition error")
+    padding = 2*error_ms
     if not math.isfinite(minimum_break) or minimum_break<=0:
         raise ValueError("Expected positive minimum interruption")
     start = previous = None
@@ -19,17 +22,17 @@ def classify(samples, minimum_break=BREAK_MS):
         if not math.isfinite(t) or (previous is not None and t<=previous):
             raise ValueError("Invalid timestamp order")
         if hit:
-            if start is None or t-previous>=minimum_break-1e-10:
+            if start is None or t-previous+padding>=minimum_break-1e-10:
                 start = t
             longest = max(longest,t-start)
         else:
             negatives.append(t)
             start = None
         previous = t
-    if longest>=DWELL_MS+1e-10:
+    if longest-padding>=DWELL_MS+1e-10:
         return "dwell"
     if (len(negatives)>=2 and not samples[0][1] and not samples[-1][1]
-            and max(b-a for a,b in zip(negatives,negatives[1:]))<DWELL_MS-1e-10):
+            and max(b-a for a,b in zip(negatives,negatives[1:]))+padding<DWELL_MS-1e-10):
         return "short"
     return "unknown"
 

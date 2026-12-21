@@ -1,0 +1,176 @@
+{
+  "schema": "daedalus.probe_clock.v1",
+  "parent_sha256": "7090536a755e261849ca33441f1b8c3391859343be67c61394ca08d327c25e2c",
+  "duration_ms": 56.92100524902344,
+  "cases": [
+    {
+      "hz": 1200,
+      "error_ms": 0,
+      "max_gap_ms": 1.6666666666666667,
+      "interruption_visible_all_phases": true,
+      "identical_samples": false,
+      "nominal_split_label": "short",
+      "bounded_split_label": "short",
+      "bounded_full_label": "dwell",
+      "central_actual_ms": [
+        -0.8333333333333334,
+        0.8333333333333334
+      ]
+    },
+    {
+      "hz": 1200,
+      "error_ms": 0.15,
+      "max_gap_ms": 1.9666666666666668,
+      "interruption_visible_all_phases": true,
+      "identical_samples": false,
+      "nominal_split_label": "short",
+      "bounded_split_label": "short",
+      "bounded_full_label": "dwell",
+      "central_actual_ms": [
+        -0.9833333333333334,
+        0.9833333333333334
+      ]
+    },
+    {
+      "hz": 1200,
+      "error_ms": 0.2,
+      "max_gap_ms": 2.066666666666667,
+      "interruption_visible_all_phases": false,
+      "identical_samples": true,
+      "nominal_split_label": "dwell",
+      "bounded_split_label": "unknown",
+      "bounded_full_label": "unknown",
+      "central_actual_ms": [
+        -1.0333333333333334,
+        1.0333333333333334
+      ]
+    },
+    {
+      "hz": 1200,
+      "error_ms": 0.25,
+      "max_gap_ms": 2.166666666666667,
+      "interruption_visible_all_phases": false,
+      "identical_samples": true,
+      "nominal_split_label": "dwell",
+      "bounded_split_label": "unknown",
+      "bounded_full_label": "unknown",
+      "central_actual_ms": [
+        -1.0833333333333335,
+        1.0833333333333335
+      ]
+    },
+    {
+      "hz": 1250,
+      "error_ms": 0,
+      "max_gap_ms": 1.6,
+      "interruption_visible_all_phases": true,
+      "identical_samples": false,
+      "nominal_split_label": "short",
+      "bounded_split_label": "short",
+      "bounded_full_label": "dwell",
+      "central_actual_ms": [
+        -0.8,
+        0.8
+      ]
+    },
+    {
+      "hz": 1250,
+      "error_ms": 0.15,
+      "max_gap_ms": 1.9000000000000001,
+      "interruption_visible_all_phases": true,
+      "identical_samples": false,
+      "nominal_split_label": "short",
+      "bounded_split_label": "short",
+      "bounded_full_label": "dwell",
+      "central_actual_ms": [
+        -0.9500000000000001,
+        0.9500000000000001
+      ]
+    },
+    {
+      "hz": 1250,
+      "error_ms": 0.2,
+      "max_gap_ms": 2.0,
+      "interruption_visible_all_phases": false,
+      "identical_samples": true,
+      "nominal_split_label": "dwell",
+      "bounded_split_label": "unknown",
+      "bounded_full_label": "unknown",
+      "central_actual_ms": [
+        -1.0,
+        1.0
+      ]
+    },
+    {
+      "hz": 1250,
+      "error_ms": 0.25,
+      "max_gap_ms": 2.1,
+      "interruption_visible_all_phases": false,
+      "identical_samples": true,
+      "nominal_split_label": "dwell",
+      "bounded_split_label": "unknown",
+      "bounded_full_label": "unknown",
+      "central_actual_ms": [
+        -1.05,
+        1.05
+      ]
+    },
+    {
+      "hz": 1500,
+      "error_ms": 0,
+      "max_gap_ms": 1.3333333333333333,
+      "interruption_visible_all_phases": true,
+      "identical_samples": false,
+      "nominal_split_label": "short",
+      "bounded_split_label": "short",
+      "bounded_full_label": "dwell",
+      "central_actual_ms": [
+        -0.6666666666666666,
+        0.6666666666666666
+      ]
+    },
+    {
+      "hz": 1500,
+      "error_ms": 0.15,
+      "max_gap_ms": 1.6333333333333333,
+      "interruption_visible_all_phases": true,
+      "identical_samples": false,
+      "nominal_split_label": "short",
+      "bounded_split_label": "short",
+      "bounded_full_label": "dwell",
+      "central_actual_ms": [
+        -0.8166666666666667,
+        0.8166666666666667
+      ]
+    },
+    {
+      "hz": 1500,
+      "error_ms": 0.2,
+      "max_gap_ms": 1.7333333333333334,
+      "interruption_visible_all_phases": true,
+      "identical_samples": false,
+      "nominal_split_label": "short",
+      "bounded_split_label": "short",
+      "bounded_full_label": "dwell",
+      "central_actual_ms": [
+        -0.8666666666666667,
+        0.8666666666666667
+      ]
+    },
+    {
+      "hz": 1500,
+      "error_ms": 0.25,
+      "max_gap_ms": 1.8333333333333333,
+      "interruption_visible_all_phases": true,
+      "identical_samples": false,
+      "nominal_split_label": "short",
+      "bounded_split_label": "short",
+      "bounded_full_label": "dwell",
+      "central_actual_ms": [
+        -0.9166666666666666,
+        0.9166666666666666
+      ]
+    }
+  ],
+  "scope": "One lost midpoint tick. Recorded times are scheduled times. Actual times move outward by the error bound. Visibility assumes a complete observation window around an open 2 ms interruption and at most one lost tick."
+}

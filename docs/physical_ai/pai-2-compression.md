@@ -15447,3 +15447,18 @@ We replayed the 56.921 ms inner contact interval with two guard ticks on each si
 Every definitive decision agreed with the constructed trace. At 1,200 Hz a single omission still leaves a gap below 2 ms on the ideal clock. The minimum interruption is a modeling assumption. Shorter breaks or timestamp error can invalidate this result.
 
 Run `python -m scripts.workcell_probe_abstain` for [three-way decisions](workcell-web-400-probe-abstain.json).
+
+### Hidden breaks under acquisition jitter
+
+With one dropped tick, the maximum interval between acquisitions is twice the nominal period plus twice the per-sample timing error. To guarantee a reading inside an open 2 ms break this bound must be strictly below 2 ms. We placed a missing tick at the center of the 56.921 ms contact and displaced actual acquisitions outward while recording scheduled timestamps.
+
+| Clock | Error per sample | Maximum interval | Continuous and split samples identical | Bounded decision for split |
+| ---: | ---: | ---: | --- | --- |
+| 1,200 Hz | ±0.15 ms | 1.967 ms | No | Short |
+| 1,200 Hz | ±0.20 ms | 2.067 ms | Yes | Unknown |
+| 1,250 Hz | ±0.20 ms | 2.000 ms | Yes | Unknown |
+| 1,500 Hz | ±0.20 ms | 1.733 ms | No | Short |
+
+At ±0.20 ms the clock must exceed 1,250 Hz to exclude this hidden interruption for all phases. At equality both samples can fall exactly on its boundaries. Ignoring the timing error incorrectly labeled the split trace as sustained contact at 1,200 and 1,250 Hz. The revised detector expands possible gaps and shortens guaranteed hit spans by twice the timing error. The result assumes a minimum interruption of 2 ms and ideal binary readings.
+
+Run `python -m scripts.workcell_probe_clock` for [timing bounds and example traces](workcell-web-400-probe-clock.json).

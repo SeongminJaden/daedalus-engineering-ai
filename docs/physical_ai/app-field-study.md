@@ -929,3 +929,5 @@ For future APP comparisons, use the measured contact bounds of each export in th
 Use the [split-contact timing control](pai-2-compression.md#timestamp-gaps-and-split-contacts) to test whether a future APP analysis merges separate contact runs. Label injected gaps separately from geometric clearance.
 
 Before applying the [three-way timing check](pai-2-compression.md#abstention-under-hidden-interruptions) to any future APP export, specify a minimum detectable break and report unknown traces separately from observed clearance.
+
+For future APP contact traces, distinguish scheduled timestamps from actual acquisition times. Use the [hidden-break control](pai-2-compression.md#hidden-breaks-under-acquisition-jitter) to test the reported timing uncertainty.

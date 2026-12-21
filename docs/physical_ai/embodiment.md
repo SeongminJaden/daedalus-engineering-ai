@@ -3586,3 +3586,5 @@ The [sufficient release bounds](pai-4-demonstrations.md#sufficient-angle-bounds-
 [Constant encoder offsets](pai-4-demonstrations.md#fixed-encoder-bias-across-poses) still admit ambiguous load fits. To compare calibration and repeatability, allow matched load freedom in both searches.
 
 [Matched load fitting](pai-4-demonstrations.md#matched-encoder-and-load-fits) exposed ambiguity at 0.006174° and 0.008978° with pose-dependent errors. Test additional observations against the same competing load pairs before extending the calibration route.
+
+[Six archived observations](pai-4-demonstrations.md#screening-a-fourth-observation) failed to exclude either pose-dependent load pair. Explore new joint configurations before adding an on-route calibration stop.

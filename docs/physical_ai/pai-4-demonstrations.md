@@ -1364,3 +1364,20 @@ Both searches optimized one mass and one tool-frame first moment per wall across
 Fixed fits reproduced the archived results exactly. Allowing the load to vary during optimization yielded pose-dependent overlap examples at substantially smaller errors. Each selected load remains constant across poses. The examples bound ambiguity from above. They do not measure encoder precision or prove the fixed offsets needed for ambiguity are larger.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_matched_bias` for [matched fits and nonlinear readings](embodiment-behavior-clone-matched-bias-v1.json).
+
+### Screening a fourth observation
+
+We evaluated six unused archived configurations against the four matched load pairs. Each fixed bias had to repeat unchanged. For pose-dependent errors, each hypothesis could choose a new offset inside its previous angle bound. A linear projection with a second-order remainder bounded the minimum torque difference. Nonlinear replay established overlap when competing predictions differed by at most 2 mN·m on both channels.
+
+| Reference tick | Extra motion updates | Lowest margin bound (mN·m) | Fixed pairs rejected | Pose-dependent pairs rejected |
+| ---: | ---: | ---: | ---: | ---: |
+| 96 | 0 | −0.650 | 1 | 0 |
+| 12 | 11 | −0.692 | 0 | 0 |
+| 84 | 11 | −1.078 | 0 | 0 |
+| 60 | 29 | −1.707 | 2 | 0 |
+| 24 | 20 | −1.860 | 0 | 0 |
+| 48 | 31 | −2.000 | 2 | 0 |
+
+Tick 96 already ends the planned 158-update route through ticks 0, 36 and 72. It ranks first by worst-case margin and added motion, yet both pose-dependent examples still overlap. Ticks 48 and 60 reject both fixed pairs. Neither resolves the pose-dependent ambiguity. Costs exclude settling and acquisition. This static screen does not establish dynamic feasibility or identification over all possible loads.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_extra_pose` for [the ranked candidates and nonlinear replays](embodiment-behavior-clone-extra-pose-v1.json).

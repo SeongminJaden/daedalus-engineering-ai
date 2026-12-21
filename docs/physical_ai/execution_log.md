@@ -17772,3 +17772,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Matched load optimization](pai-4-demonstrations.md#matched-encoder-and-load-fits) found pose-dependent overlap examples at 0.006174° and 0.008978°. Next screen additional archived calibration poses against those competing load pairs, accounting for bounded angle errors. Rank by worst-case discrimination and added motion cost. Preserve the distinction between rejecting these witnesses and all-load identification.
 
 [Three-way timing](pai-2-compression.md#abstention-under-hidden-interruptions) avoided false merges on synthetic 2 ms interruptions. Next test bounded timestamp jitter with a missing tick and determine when the assumed interruption can be hidden. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Fourth observation and acquisition jitter
+
+[Six archived candidates](pai-4-demonstrations.md#screening-a-fourth-observation) retained both pose-dependent ambiguities. Next search a bounded set of off-route joint configurations around tick 72, screen travel, clearance and static torque, then rank discrimination against the four witnesses and added motion. Preserve unsuccessful cases.
+
+[Timing uncertainty](pai-2-compression.md#hidden-breaks-under-acquisition-jitter) can hide a 2 ms break even at 1,250 Hz. Next calculate peak lateral velocity, acceleration and jerk for the already verified lane 2 quintic correction at multiple scan speeds. Compare longer ramps using the same continuous geometric bounds. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
