@@ -945,3 +945,5 @@ Future offline comparison on an eligible APP export can reuse the [buffered wayp
 For future APP geometry, distinguish the [causal hold](pai-2-compression.md#causal-lift-commands) from buffered interpolation. Include missing updates 48 and 58 plus intact baselines. These indices come from an offline WEB control.
 
 Future APP control for a verified export can compare the 2 and 4 mm/s [finite lift rates](pai-2-compression.md#finite-lift-rate-and-probe-contact) with quintic tick 48 missing. Recompute the nearest vertex and validate the coordinate frame before comparing. The current evidence covers WEB only.
+
+The intact quintic control at 2 mm/s has only [4.965 µm of modeled WEB clearance](pai-2-compression.md#resolving-the-three-uncertain-lift-paths). Pair it with omission 48 on any future eligible APP export. Recompute the geometry and retain independent mesh hashes.

@@ -1474,3 +1474,16 @@ We replaced the nominal +5° fourth pose with each simulated release under the e
 Exact angles preserve separation on both trajectories. At the original larger encoder budgets all four comparisons remain unresolved. The search found no overlapping pair of loads and the conservative bound could not exclude one. The radii above are sufficient conditions. The final command precedes release by one update, so its residual uses the gravity prediction at command issue. No physical torque observations enter the fit.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_achieved` for the [paired load fits](embodiment-behavior-clone-detour-achieved-v1.json).
+
+### Return from the wrist detour
+
+We reversed the reference quintic over 25 updates (0.521 s), starting from each simulated release with its achieved joint angles, velocities and last integral correction. The 2.5 mm controller kept that correction fixed throughout the return. The 3 mm trajectory uses the extended deadline.
+
+| Wall | TCP position error | TCP speed | Torque headroom | Minimum sampled clearance |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 0.378 mm | 2.391 mm/s | 6.478 N·m | 66.644 mm |
+| 3 mm | 0.540 mm | 2.342 mm/s | 6.291 N·m | 66.624 mm |
+
+Neither trajectory violated travel limits or clipped torque. The stand and upper arm governed clearance at the 48 Hz samples. Both arrivals exceeded 1 mm/s, and the thicker arm also exceeded 0.5 mm position error. A destination hold is required before collecting another static observation.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_return` for the [paired return traces](embodiment-behavior-clone-detour-return-v1.json).

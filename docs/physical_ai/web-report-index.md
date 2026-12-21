@@ -409,3 +409,5 @@ WEB 400 offline [single omissions](pai-2-compression.md#one-missing-buffered-way
 WEB 400 offline [held lift commands](pai-2-compression.md#causal-lift-commands) increased tracking error while preserving positive aligned clearance. The command model changed independently of the mesh. No new service issue was filed.
 
 WEB 400 [finite lift rate](pai-2-compression.md#finite-lift-rate-and-probe-contact) extends the existing cable evidence. A 2 mm/s lift with update 48 missing admits export contact while the source remains clear. No duplicate report.
+
+WEB 400 [separating planes](pai-2-compression.md#resolving-the-three-uncertain-lift-paths) resolve all three previously uncertain paths as clear. The intact quintic and omission 48 form a matched control pair for the existing cable report.

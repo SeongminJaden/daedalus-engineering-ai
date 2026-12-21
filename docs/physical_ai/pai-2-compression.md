@@ -15563,3 +15563,17 @@ The causal controller now moves Y toward the last received target at a bounded r
 At 2 mm/s with tick 48 omitted, a constant registration shift of (0.459687, −0.050000, −0.607274) mm places an export vertex 36.43 µm inside the sphere at commanded X = 577.083 mm. The source retains at least 140.34 µm clearance over all allowed shifts. This witness establishes contact for one admissible alignment. A negative enclosure alone cannot establish contact. The model permits instantaneous changes in velocity and excludes tracking dynamics.
 
 Run `python -m scripts.workcell_probe_slew workcell_glb.low.glb` with the archived WEB 400 export for [paths and witnesses](workcell-web-400-probe-slew.json).
+
+### Resolving the three uncertain lift paths
+
+For each nearby triangle and linear path segment we minimized the distance between feasible points, allowing the same registration box as before. The candidate direction defines a separating plane. The minimum triangle projection minus the maximum registered segment projection and sphere radius gives a lower bound independent of optimizer convergence. The distance between the feasible points minus radius gives an upper bound. Distant pairs were excluded by bounding boxes at 50 µm clearance.
+
+| 2 mm/s lift at 500 mm/s scan speed | Pairs refined | Export clearance interval (µm) |
+| --- | ---: | ---: |
+| Quintic, intact | 28 | 4.965–4.966 |
+| Septic, intact | 29 | 21.628–21.629 |
+| Septic, missing update 58 | 29 | 21.628–21.629 |
+
+All three paths clear the export in this geometric model. On the quintic path, omitting update 48 changes a small positive margin into possible contact under admissible registration. The previous contact witness remains valid. The intervals bound geometric clearance for the specified trajectory and exclude actuator and sensor uncertainty.
+
+Run `python -m scripts.workcell_probe_refine workcell_glb.low.glb` on the archived WEB 400 export for [bounds and feasible points](workcell-web-400-probe-refine.json).

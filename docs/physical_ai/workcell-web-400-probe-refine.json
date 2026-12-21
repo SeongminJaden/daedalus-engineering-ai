@@ -1,0 +1,97 @@
+{
+  "schema": "daedalus.probe_refine.v1",
+  "parent_sha256": "fa246c49ab777296e648c77886db26d100fe6fba4d9591314c4939f7395ae2d5",
+  "cases": [
+    {
+      "ramp_mm": 30,
+      "omitted_tick": null,
+      "rate_mm_s": 2,
+      "lower_mm": 0.004965257153314167,
+      "status": "clear",
+      "candidates": 28,
+      "witness": {
+        "segment": 53,
+        "triangle": 42199,
+        "lower_mm": 0.0049652623806065435,
+        "upper_mm": 0.004965264381848218,
+        "normal": [
+          0.003999968000245852,
+          -0.9999920000959992,
+          0.0
+        ],
+        "fraction": 0.9909440786734388,
+        "weights": [
+          0.0,
+          2.3644902534415198e-14,
+          0.9999999999999765
+        ],
+        "shift_mm": [
+          0.5,
+          -0.05,
+          -0.6072735786437704
+        ]
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": null,
+      "rate_mm_s": 2,
+      "lower_mm": 0.02162809103542615,
+      "status": "clear",
+      "candidates": 29,
+      "witness": {
+        "segment": 53,
+        "triangle": 42791,
+        "lower_mm": 0.02162809103542615,
+        "upper_mm": 0.02162809314980399,
+        "normal": [
+          0.0039999692126533,
+          -0.9999920000911496,
+          0.0
+        ],
+        "fraction": 0.9909376786246039,
+        "weights": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "shift_mm": [
+          0.5,
+          -0.05,
+          -0.6072735786437988
+        ]
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": 58,
+      "rate_mm_s": 2,
+      "lower_mm": 0.02162809103542615,
+      "status": "clear",
+      "candidates": 29,
+      "witness": {
+        "segment": 53,
+        "triangle": 42791,
+        "lower_mm": 0.02162809103542615,
+        "upper_mm": 0.02162809314980399,
+        "normal": [
+          0.0039999692126533,
+          -0.9999920000911496,
+          0.0
+        ],
+        "fraction": 0.9909376786246039,
+        "weights": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "shift_mm": [
+          0.5,
+          -0.05,
+          -0.6072735786437988
+        ]
+      }
+    }
+  ],
+  "scope": "WEB 400 export only. Separating projections give lower bounds. Feasible triangle and registered segment points give upper bounds. Broad phase caps the lower bound at 0.05 mm."
+}

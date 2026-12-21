@@ -1490,3 +1490,5 @@ The [wrist roll hold](embodiment-behavior-clone-detour-hold-v1.json) pairs a sim
 The [3 mm continuation](embodiment-behavior-clone-detour-extension-v1.json) shares its first 72 commands with the timeout. Count it as a paired deadline sensitivity test, never as an independent episode or a second held-out sample.
 
 The [achieved pose fits](embodiment-behavior-clone-detour-achieved-v1.json) distinguish command issue from release. Keep gravity predictions, applied commands and missing sensor readings in separate fields. Preserve unresolved uncertainty cases.
+
+The [return traces](embodiment-behavior-clone-detour-return-v1.json) inherit the release histories. Keep the 3 mm extended deadline flag and distinguish motion completion from qualification for another static reading.

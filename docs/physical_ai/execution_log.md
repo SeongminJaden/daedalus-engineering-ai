@@ -17820,3 +17820,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Achieved refits](pai-4-demonstrations.md#load-discrimination-at-the-achieved-poses) retain exact-angle separation. All original encoder budgets remain unresolved. Next simulate a return from the two achieved releases to the pre-detour target with matched timing and carried integrals. Check torque, travel, sampled clearance and arrival state before attempting a hold.
 
 [Finite lift rate](pai-2-compression.md#finite-lift-rate-and-probe-contact) exposed five possible contacts and three unresolved export paths. Next refine those three 2 mm/s paths with tighter segment and triangle bounds. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Return motion and resolved lift paths
+
+[Return simulation](pai-4-demonstrations.md#return-from-the-wrist-detour) completed both 25-command legs without clipping or travel violations. Next resume feedback from each arrival and measure the first combined destination dwell within 72 commands. Compare elapsed detour time including both holds and preserve the original 3 mm timeout.
+
+[Projection bounds](pai-2-compression.md#resolving-the-three-uncertain-lift-paths) resolved all three uncertain export paths as clear. Next evaluate the intact and missing-48 quintic paths at 2 mm/s on the archived isolated cable control from job 619 after verifying frame correspondence. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
