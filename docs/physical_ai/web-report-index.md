@@ -365,3 +365,5 @@ Job 400 — [stem clearance](pai-2-compression.md#spherical-probe-stem-clearance
 Job 400 — [flange interference](pai-2-compression.md#probe-mount-and-rail-interference) on lanes 6 and 7 also occurs in the source with the short stem. Exclude it from export-specific failures.
 
 Job 400 — [complete inspection path](pai-2-compression.md#complete-inspection-path) isolated contact to the lane 2 scan. The 23 approach, retraction and transfer segments cleared both geometries.
+
+Job 400 — [local correction](pai-2-compression.md#local-height-correction-on-cable-2) cleared the returned scene in a separate offline replay. The original collision is a local calculation on the returned geometry.

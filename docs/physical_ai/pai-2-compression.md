@@ -15232,3 +15232,11 @@ We connected the eight +100 µm scans in alternating directions. Each starts wit
 We reused the horizontal sweep results because reversing direction preserves the swept volume. All 31 source segments cleared. On the export, only the horizontal scan of lane 2 intersected the ball. The bounds include the registration envelope and support tilt up to 2.5°. The prescribed path continues through that contact for comparison. Robot reach, contact forces and stopping behavior remain untested.
 
 Run `python -m scripts.workcell_probe_route workcell_glb.low.glb` with job 400 for [the route and component bounds](workcell-web-400-probe-route.json).
+
+### Local height correction on cable 2
+
+We retained the original contact record and tested a separate path correction. The probe rises 0.25 mm over X = 510 to 540 mm, holds that height through 610 mm and returns by 640 mm. Both transitions follow the monotone quintic 10t³ − 15t⁴ + 6t⁵ for normalized progress t. Their slopes and second derivatives vanish at the endpoints.
+
+A lateral shift of −0.607274 mm and a downward shift of 0.05 mm align the sphere with the exported crown vertex. Contact with that vertex persists up to a lift of approximately 0.210096 mm. The chosen plateau retained at least 39.9 µm clearance on the export. We enclosed each transition by its endpoint height range and retained the verified support envelope. The 30 unchanged segments retained at least 21.3 µm clearance on the export. The source also cleared the revised path.
+
+This correction was chosen on job 400. The higher standoff may affect sensing. Run `python -m scripts.workcell_probe_correction workcell_glb.low.glb` for the [original contact and revised bounds](workcell-web-400-probe-correction.json).

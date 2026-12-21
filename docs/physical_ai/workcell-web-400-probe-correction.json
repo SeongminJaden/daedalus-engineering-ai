@@ -1,0 +1,64 @@
+{
+  "schema": "daedalus.probe_correction.v1",
+  "parent_sha256": "bc357633280f4edede5ef83b82bfccdcd878e09defb66b1c0e5cf628596167ac",
+  "cases": {
+    "source": {
+      "original": {
+        "status": "clear",
+        "lower_mm": 0.05001907348639634,
+        "upper_mm": 0.19573008257249924
+      },
+      "piece_lower_mm": [
+        0.22346858978278306,
+        0.438760566711494,
+        0.30001907348639634,
+        0.438760566711494,
+        0.22346858978278306
+      ],
+      "unchanged_lower_mm": 0.05001907348639634,
+      "support_lower": {
+        "stem_mm": 10.127611880164253,
+        "flange_mm": 131.96673663221645
+      }
+    },
+    "export": {
+      "original": {
+        "status": "contact",
+        "upper_mm": -0.004709403037265858,
+        "vertex_mm": [
+          577.5430202484131,
+          770.2600955963135,
+          84.3927264213562
+        ]
+      },
+      "piece_lower_mm": [
+        0.515054512023994,
+        0.43446903228766587,
+        0.03990440368659165,
+        0.43446903228766587,
+        0.35388355255133774
+      ],
+      "unchanged_lower_mm": 0.02138117056066413,
+      "support_lower": {
+        "stem_mm": 10.115834374885665,
+        "flange_mm": 131.97591574751186
+      }
+    }
+  },
+  "breakpoints_mm": [
+    25,
+    510,
+    540,
+    610,
+    640,
+    1125
+  ],
+  "lift_mm": 0.25,
+  "contact_offset_mm": [
+    0.0,
+    -0.05,
+    -0.6072735786437988
+  ],
+  "crown_touch_lift_mm": 0.21009559631340835,
+  "scope": "Retrospective lane 2 correction on WEB 400. Fixed XZ path and nominal speed along X. No force or inspection quality model."
+}

@@ -1446,3 +1446,5 @@ The [28 pose triples](embodiment-behavior-clone-pose-ranking-v1.json) reuse the 
 Both [ranked first-stop trajectories](embodiment-behavior-clone-ranked-stop-v1.json) reached the end of the commanded motion and failed the hold. Record later task phases as unobserved.
 
 The [ranked integral holds](embodiment-behavior-clone-ranked-hold-v1.json) share their arrivals with the preceding PD controls. Preserve both timeouts and distinguish integral limiting from actuator clipping.
+
+The [static compensation archive](embodiment-behavior-clone-static-compensation-v1.json) provides target equilibrium values for both plants. Keep these model-derived diagnostics separate from recorded commands and sensor observations.

@@ -901,3 +901,5 @@ The [rigid support control](workcell-web-400-probe-stem.json) adds a 150 mm stem
 The [flange control](workcell-web-400-probe-mount.json) identifies rail contact with the short 15 mm stem on both models. Use the original 150 mm support for paired cable sweeps and keep this contact control separate.
 
 Use the same [31-segment inspection path](workcell-web-400-probe-route.json) on future APP geometry. Report transitions separately from horizontal scans and separate ball contact from stem or mount interference.
+
+Retain the original path and the [0.25 mm lift](workcell-web-400-probe-correction.json) as separate comparisons for future APP returns. The lift was selected on WEB 400 and has no independent sensing validation.

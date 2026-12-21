@@ -1181,3 +1181,16 @@ We restarted from each actual arrival state with zero accumulated error. The sha
 Neither arm achieved the required motion or command window. Both finished farther from the target than under PD alone. The integral acceleration reached its cap while the actuator torque stayed below saturation. All sampled clearance checks passed. Residuals compare applied commands with simulated static torques at the issuing postures. No sensor readings or subsequent moves were generated.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_ranked_hold` for [the failed holds and command traces](embodiment-behavior-clone-ranked-hold-v1.json).
+
+### Static compensation at reference tick 36
+
+At zero velocity and position error, we solved the coupled controller inertia equation for the integral acceleration needed to balance gravity. The 2.5 mm controller and both simulated arms carried the same centered 250 g load.
+
+| Wall | Wrist pitch required | Final recorded value | Updates at cap | Static torque headroom |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | −4.407 rad/s² | −3.000 rad/s² | 46 of 72 | 8.337 N·m |
+| 3 mm | +4.327 rad/s² | +3.000 rad/s² | 38 of 72 | 8.278 N·m |
+
+Only wrist pitch exceeded the ±3 rad/s² cap. With this controller the cap prevents exact equilibrium at the target on both arms. We reconstructed the torque map with unit acceleration commands and replayed the uncapped solution in forward dynamics. The residual acceleration stayed below 4.6 × 10⁻¹⁴ rad/s². This static calculation leaves transient settling and the 1.5 s deadline open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_static_compensation` for the [per-joint requirements and recorded integrals](embodiment-behavior-clone-static-compensation-v1.json).

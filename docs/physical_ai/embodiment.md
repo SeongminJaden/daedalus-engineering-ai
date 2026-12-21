@@ -3558,3 +3558,5 @@ The [release-pose selector](pai-4-demonstrations.md#selecting-a-model-at-the-obs
 [The first stop at reference tick 36](pai-4-demonstrations.md#reaching-the-first-ranked-stop) missed the dwell requirement on both arms with the shared PD controller, even under a fixed centered load.
 
 [Integral action at tick 36](pai-4-demonstrations.md#integral-feedback-at-reference-tick-36) reached the acceleration cap on both arms and increased terminal errors under the original deadline.
+
+[Wrist pitch compensation](pai-4-demonstrations.md#static-compensation-at-reference-tick-36) exceeded the integral cap on both arms at the first target despite positive torque headroom.

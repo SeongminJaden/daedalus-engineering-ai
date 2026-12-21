@@ -40,7 +40,7 @@ def support_bounds(triangles, error):
                 flange_mm=bound(envelope(LENGTH,40,error)))
 
 
-def study(export):
+def inputs():
     mount = archive("workcell-web-400-probe-mount.json", PARENT)
     stem = archive("workcell-web-400-probe-stem.json", mount["parent_sha256"])
     ball = archive("workcell-web-400-spherical-tip.json", stem["parent_sha256"])
@@ -50,6 +50,11 @@ def study(export):
     error = np.array(ball["xyz_error_mm"])
     if LENGTH != stem["length_mm"] or RADIUS != ball["radius_mm"]:
         raise ValueError("Changed assembly")
+    return sweep, error
+
+
+def study(export):
+    sweep, error = inputs()
     cases = {}
     for key, path in (("source", ROOT/"complex-workcell-001.glb"), ("export", export)):
         tri = scene(path, sweep["sha256"][key])*1000
