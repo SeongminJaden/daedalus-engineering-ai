@@ -15830,3 +15830,17 @@ For each image axis the indices of the first and last included pixels change onl
 The earlier samples understated the largest possible translation at all three pitches. We evaluated the 512-ray depth check near the four corners of the translation envelope, moving inward by at most 0.001 µm per axis. All four 50 µm origins produced at least one depth error exceeding 50 µm. The translation bound does not bound depth error at interior origins.
 
 Run `python -m scripts.workcell_bore_grid workcell_glb.low.glb` to reproduce the [interval partitions and witnesses](workcell-bore-grid-v1.json).
+
+### Roller pin detection under sparse sampling
+
+We subsampled the 48 archived overhead height images from WEB 400 at every integer row and column phase for each stride. We held the native full-frame relief threshold at 22.7534 mm (rounded). A phase passes when all source pins, all source removal controls and all exported three-section retention labels are classified correctly. Crops are centered. The table gives passing phases over tested phases.
+
+| Native crop | 0.5 mm pitch | 1 mm pitch | 2 mm pitch | 4 mm pitch |
+|---|---:|---:|---:|---:|
+| 32 × 48 | 1/1 | 4/4 | 8/16 | 16/64 |
+| 16 × 32 | 1/1 | 4/4 | 16/16 | 60/64 |
+| 8 × 24 | 0/1 | 0/4 | 0/16 | 0/64 |
+
+At 2 mm pitch the middle crop used 32 rays per site, compared with 1,536 in the original image. At 4 mm pitch all middle-crop controls still passed, yet four phases missed pin-17-1 on the export. All four shared column offset 3. The smallest crop failed even at native pitch. These results cover point sampling on one aligned scene. Retention at three sections does not establish a mechanical fit.
+
+Run `python -m scripts.workcell_pin_stride` for the [phase records](workcell-pin-stride-v1.json).

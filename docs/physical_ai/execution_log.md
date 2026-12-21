@@ -17934,3 +17934,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Mass identification](pai-4-demonstrations.md#payload-identification-from-outbound-motion) recovered four simulated loads within 0.390 mg using noise-free positions and applied commands. Next switch compensation only at first-hold entry using these estimates. Preserve the actual mismatched arrival state and integral, and distinguish delayed recovery from known-load control.
 
 [Grid bounds](pai-2-compression.md#continuous-marker-grid-origins) expose translation extrema missed by nine sampled origins. Next study the effect of camera sampling on a separate task such as roller pin presence using the archived source and export. Reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Delayed compensation and sparse pin inspection
+
+[Delayed compensation](pai-4-demonstrations.md#compensation-at-first-hold-entry) recovered zero of four first holds. Next estimate mass using only the first four completed outbound commands and five positions, switch before the fifth command and propagate the remaining motion and hold without resetting the trajectory.
+
+[Roller inspection](pai-2-compression.md#roller-pin-detection-under-sparse-sampling) retained all labels with 32 rays per site on aligned images. Next test one native pixel of crop displacement along each axis with the same phases and threshold. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB pricing and APP eligibility and billing remain pending.

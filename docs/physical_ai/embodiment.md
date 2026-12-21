@@ -3640,3 +3640,5 @@ The [payload comparison](pai-4-demonstrations.md#payload-mismatch-at-detour-entr
 [One gram compensation errors](pai-4-demonstrations.md#one-gram-compensation-errors) exposed distinct position and speed failures under the same hold policy. Evaluate payload estimation against both criteria while keeping the physical load hidden from the estimator.
 
 [Outbound identification](pai-4-demonstrations.md#payload-identification-from-outbound-motion) estimates a tool load after 25 commands under exact simulated geometry. Test the estimate from the actual mismatched arrival before comparing with a controller that knew the load from the start.
+
+[Compensation at first hold entry](pai-4-demonstrations.md#compensation-at-first-hold-entry) failed in all four simulation trials. Earlier updates must use only measurements available before the switch.

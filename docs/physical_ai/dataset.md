@@ -1528,3 +1528,5 @@ The [known-load records](embodiment-behavior-clone-detour-known-payload-v1.json)
 The [signed mass perturbations](embodiment-behavior-clone-detour-payload-error-v1.json) share the exact-mass starting states. Keep all signs and controls together. Preserve position and speed violations separately when labeling a timeout.
 
 The [mass identification records](embodiment-behavior-clone-detour-mass-fit-v1.json) hash position and applied torque sequences together. The mass label is used for scoring after estimation. Keep these rows in the split of their fixed-compensation source trajectories.
+
+[Delayed mass trials](embodiment-behavior-clone-detour-delayed-mass-v1.json) share observation hashes with the outbound fits. Group these with the fixed and known-load controls. Retain the four timeouts and their measured arrival states.

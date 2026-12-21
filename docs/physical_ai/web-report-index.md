@@ -447,3 +447,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Independent marker registration](pai-2-compression.md#independent-marker-registration) on archived job 400 separates pixel sampling from bushing geometry. The depth errors depend on grid origin and provide no evidence of a new service failure.
 
 [Continuous marker grid origins](pai-2-compression.md#continuous-marker-grid-origins) quantify translation missed by sparse sampling on job 400. No additional service issue.
+
+[Roller pin sampling](pai-2-compression.md#roller-pin-detection-under-sparse-sampling) on job 400 isolated four phase-dependent misses at pin-17-1. This offline inspection limitation does not warrant duplicating the roller report.

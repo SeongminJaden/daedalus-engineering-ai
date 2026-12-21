@@ -1736,3 +1736,18 @@ We fitted one point mass at the known tool center using 26 joint positions and 2
 Swapping the evaluation labels and removing all hold data left the estimates unchanged. The four simulated motions share the same dynamics model with the estimator and contain no sensor noise. The small errors measure numerical consistency under those assumptions. The fit becomes available only after the outbound motion and cannot change its arrival error.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_mass_fit` for the [estimates and residuals](embodiment-behavior-clone-detour-mass-fit-v1.json).
+
+### Compensation at first hold entry
+
+The outbound controller assumed 250 g for 25 commands. At arrival we estimated the load from the measured positions and applied torques, then changed only the mass used by the hold controller. Each delayed trial inherited its fixed-compensation arrival position, velocity and integral state. We assumed no additional readout or computation delay.
+
+| Wall | Load | Fixed compensation | Estimate at arrival | Known from start | Delayed final error | Delayed final speed |
+|---|---:|---|---|---:|---:|---:|
+| 2 mm | 225 g | Timeout | Timeout | Tick 61 | 2.99 mm | 4.85 mm/s |
+| 2 mm | 275 g | Timeout | Timeout | Tick 62 | 1.68 mm | 3.50 mm/s |
+| 3 mm | 225 g | Timeout | Timeout | Tick 70 | 0.91 mm | 1.27 mm/s |
+| 3 mm | 275 g | Timeout | Timeout | Tick 71 | 2.48 mm | 3.82 mm/s |
+
+Despite estimation errors below 0.390 mg in these noise-free simulations, all four delayed trials exhausted the 72-command budget. The known-load controls reached the hold from different states. The comparison leaves open whether an update during the outbound motion can recover the dwell.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_delayed_mass` for [hold histories and paired controls](embodiment-behavior-clone-detour-delayed-mass-v1.json).

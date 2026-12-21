@@ -983,3 +983,5 @@ Do not use agreement between landmark subsets as a registration acceptance test.
 For future APP output verify marker identity and rectangular footprint before the [independent registration control](pai-2-compression.md#independent-marker-registration). Keep missing or occluded markers separate from successful localizations. No APP output has been scored here.
 
 Recompute [marker edge partitions](pai-2-compression.md#continuous-marker-grid-origins) from the future APP export itself. Preserve exact projected edge coordinates and test near-corner origins separately from the nine sampled origins.
+
+For an approved APP export, regenerate independent three-section labels before using the [sparse roller inspection](pai-2-compression.md#roller-pin-detection-under-sparse-sampling). Keep source removal controls and report every grid phase. No APP observations are included.
