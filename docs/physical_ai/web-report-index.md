@@ -245,3 +245,5 @@ The [archived job 400 analysis](pai-2-compression.md#sensitivity-to-correction-h
 The [insertion audit](workcell-400-audit.md) links the source scene, collision layer, static contact archive and entry sweeps. Both the archive-only path and the exact visual GLB path reproduced the 36 paired decisions. The report-title review identified six existing entries involving job 400.
 
 Job 400 · The [mid-height ring study](pai-2-compression.md#target-selection-from-mid-height-rings) is an offline sensitivity analysis of the existing report. No additional service submission.
+
+Job 400 · [Three-height comparison](pai-2-compression.md#ring-centres-across-three-heights) records paired changes by site on the same archived export. No new issue filed.

@@ -14365,3 +14365,16 @@ How much of the insertion result depends on how the robot locates a bushing? We 
 Only eight sites passed with both circles. Six passed only with the inner fit, nine only with the outer fit and thirteen with neither. The higher aggregate count for the outer fit therefore hides six regressions relative to the inner fit. These are simulated targeting decisions on one archived export. They do not establish physical insertion performance.
 
 Run `python -m scripts.workcell_ring_center path/to/workcell_glb.low.glb` with the registered export. The facet clearance sign agreed with the rigid sweep for [all 216 decisions](workcell-ring-center-400.json).
+
+### Ring centres across three heights
+
+For each profile we fitted circles at 25%, 50% and 75% of visual height and took the coordinate-wise median of their centres. All source targets passed. The table counts successful rigid sweeps on the archived WEB export with nine sites per tray.
+
+| Profile | Low | Middle | High | Median | Median by tray 0–3 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Inner | 12 | 14 | 11 | 15 | 9, 3, 1, 2 |
+| Outer | 12 | 17 | 14 | 17 | 5, 5, 4, 3 |
+
+Compared with the middle section, the inner median recovered only bushing-0-2. The outer median recovered bushing-2-2 and lost bushing-3-4. Aggregation left the outer pass count unchanged while moving a failure between trays. A single section therefore remains a useful baseline.
+
+Reproduce the [648 simulated decisions](workcell-ring-heights-400.json) with `python -m scripts.workcell_ring_center --multi path/to/workcell_glb.low.glb`. The archive includes the box control for each scene.

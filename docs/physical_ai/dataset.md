@@ -1326,3 +1326,5 @@ The [controller matrix](embodiment-behavior-clone-model-matrix-v1.json) indexes 
 The [hold archive](embodiment-behavior-clone-mass-calibration-v1.json) identifies the fitting pose and deduplicates 13 other development poses by joint coordinates. Each validation pose retains its task, policy and knot references. Joint channels with insufficient sensitivity carry a null estimate. These static predictions do not add motion episodes.
 
 [Two-hold calibration](embodiment-behavior-clone-bias-calibration-v1.json) records pose hashes, candidate sensitivity differences, the repeated-pose control and signed torque errors on 12 unused development poses. All readings are synthetic. The held-out family remains sealed.
+
+The [three-hold record](embodiment-behavior-clone-payload-calibration-v1.json) separates synthetic truth from fitted parameters. Pose hashes identify three calibration and eleven validation states within the development split.

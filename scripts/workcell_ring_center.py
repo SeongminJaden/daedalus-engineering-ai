@@ -25,8 +25,12 @@ def circle(segments):
     return fit[:2]
 
 
-def targets(mesh):
+def targets(mesh, height=0.5):
+    if not 0 < height < 1:
+        raise ValueError("Expected interior slice")
     center = mesh.bounds.mean(axis=0)
+    if height != 0.5:
+        center[1] = mesh.bounds[0,1] + height * mesh.extents[1]
     box = center[[0,2]]
     segments = mesh_plane(mesh, [0,1,0], center)[:, :, [0,2]] - box
     inner = np.linalg.norm(segments, axis=2) < .015
@@ -35,7 +39,18 @@ def targets(mesh):
     return dict(box=box, inner=box+circle(segments[inner[:,0]]), outer=box+circle(segments[~inner[:,0]]))
 
 
-def study(visual):
+def multilevel(mesh):
+    slices = [targets(mesh, h) for h in (.25,.5,.75)]
+    result = {"box": slices[1]["box"]}
+    for ring in ("inner", "outer"):
+        points = [section[ring] for section in slices]
+        for label, point in zip(("low", "mid", "high"), points):
+            result[f"{ring}_{label}"] = point
+        result[f"{ring}_median"] = np.median(points, axis=0)
+    return result
+
+
+def study(visual, multi=False):
     job = json.loads(read("workcell-web-400.json", JOB))["geometry"]
     contacts = json.loads(read("workcell-bore-contacts-v1.json", CONTACT_SHA256))
     layer = load(read("workcell-bushing-collision-v1.glb", contacts["collision_sha256"]))
@@ -50,7 +65,7 @@ def study(visual):
             raise ValueError("Missing or duplicate bushing")
         for name, part in sorted(items):
             pose, _ = layer.graph[name]
-            for method, target in targets(part).items():
+            for method, target in (multilevel(part) if multi else targets(part)).items():
                 offset = target - pose[[0,2],3] - origin
                 if method == "box" and np.linalg.norm(offset-cases[name]["offset_xz_m"]) > 1e-12:
                     raise ValueError("Changed box control")
@@ -60,6 +75,11 @@ def study(visual):
                     raise ValueError("Triangle sweep disagrees with facet gap")
                 rows.append(dict(scene=kind, name=name, method=method, offset_xz_m=offset.tolist(),
                                  gap_um=gap, contact_mm=bracket))
+    if multi:
+        return dict(schema="daedalus.workcell_ring_heights.v1", source_sha256=job["source"]["sha256"],
+                    export_sha256=job["export"]["sha256"], contacts_sha256=CONTACT_SHA256,
+                    fractions=[.25,.5,.75], scope="Vertical 19.96 mm pin, source collision layer, "
+                    "coordinate median of three section centres, no corrective motion.", rows=rows)
     return dict(schema="daedalus.workcell_ring_center.v1", source_sha256=job["source"]["sha256"],
                 export_sha256=job["export"]["sha256"], contacts_sha256=CONTACT_SHA256,
                 scope="Vertical 19.96 mm pin, source collision layer, mid-height ring fits, no corrective motion.",
@@ -69,4 +89,6 @@ def study(visual):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("visual", type=Path)
-    print(json.dumps(study(parser.parse_args().visual), indent=2, allow_nan=False))
+    parser.add_argument("--multi", action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(study(args.visual, args.multi), indent=2, allow_nan=False))

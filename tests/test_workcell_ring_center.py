@@ -27,3 +27,30 @@ def test_contact_archive():
 @pytest.mark.skipif("WORKCELL_400_GLB" not in os.environ, reason="Requires original job 400 visual GLB")
 def test_original_export():
     assert study(os.environ["WORKCELL_400_GLB"]) == json.loads((ROOT/"workcell-ring-center-400.json").read_bytes())
+
+
+def test_three_slices_preserve_midpoint_and_site_identity():
+    archive = json.loads((ROOT/"workcell-ring-heights-400.json").read_bytes())
+    rows = {(r["scene"],r["name"],r["method"]):r for r in archive["rows"]}
+    assert len(rows) == len(archive["rows"]) == 648
+    for r in json.loads((ROOT/"workcell-ring-center-400.json").read_bytes())["rows"]:
+        key = r["scene"], r["name"]
+        method = r["method"]
+        if method == "box":
+            assert rows[key + (method,)] == r
+            continue
+        assert rows[key + (method+"_mid",)] == dict(r, method=method+"_mid")
+        points = [rows[key + (method+"_"+h,)]["offset_xz_m"] for h in ("low","mid","high")]
+        np.testing.assert_allclose(rows[key + (method+"_median",)]["offset_xz_m"],
+                                   np.median(points, axis=0), atol=1e-15, rtol=0)
+    assert all(r["gap_um"]>0 for r in rows.values() if r["scene"]=="source")
+    for ring, gained, lost in (("inner",{"bushing-0-2"},set()), ("outer",{"bushing-2-2"},{"bushing-3-4"})):
+        mid, median = [{name for (s,name,m),r in rows.items() if s=="export" and m==ring+h
+                        and r["contact_mm"] is None} for h in ("_mid","_median")]
+        assert (median-mid, mid-median) == (gained, lost)
+
+
+@pytest.mark.skipif("WORKCELL_400_GLB" not in os.environ, reason="Requires original job 400 visual GLB")
+def test_multi_original_export():
+    assert study(os.environ["WORKCELL_400_GLB"], multi=True) == json.loads(
+        (ROOT/"workcell-ring-heights-400.json").read_bytes())

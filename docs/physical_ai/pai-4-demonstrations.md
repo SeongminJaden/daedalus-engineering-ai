@@ -331,3 +331,17 @@ Keeping the original hold, we selected the largest absolute sensitivity change a
 This agreement follows from using the same static model with a known centre of mass, no payload, no friction and a constant offset. Independent errors bounded by 1 mN·m per hold can shift mass by up to 8.045 g and offset by 14.730 mN·m. These bounds follow from dividing the difference of two errors by the sensitivity difference and substituting the mass estimate into the first equation.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_bias_calibration` to reproduce the [pose selection and signed errors](embodiment-behavior-clone-bias-calibration-v1.json).
+
+### Unknown mass at the tool centre point
+
+Can the same shoulder sensor distinguish a lighter forearm from a load at the tool? We modelled each static reading after subtraction of known torques as the sum of two gravitational moments and a constant offset. We selected three of 14 development poses by maximizing the absolute determinant of the sensitivity matrix across 364 triples before generating readings. Repeating a pose reduced the rank from three to two.
+
+| Parameter | Noiseless estimate | Worst absolute error with 1 mN·m per reading |
+| --- | ---: | ---: |
+| Forearm mass | 268.638 g | 84.88 g |
+| Point mass at tool origin | 250.000 g | 85.94 g |
+| Shoulder offset | 0.050 N·m | 0.23377 N·m |
+
+The three-parameter fit reproduced six-axis holding torques within 4.5 × 10⁻¹⁴ N·m on 11 unused poses. The numerical condition number was 1,420 in kg, kg and N·m coordinates. For each parameter, the absolute row sum of the inverse times the reading error bound gives the last column. Even a small reading error can obscure a change in link mass. The calculation assumes known load locations and static equilibrium. Hardware accuracy remains unmeasured.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_payload_calibration` to reproduce the [selected poses, error gains and validation residuals](embodiment-behavior-clone-payload-calibration-v1.json).

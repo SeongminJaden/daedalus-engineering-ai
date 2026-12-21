@@ -1,0 +1,257 @@
+{
+  "candidate_triples": 364,
+  "content_sha256": "335cc68d48d574964daa15944331edc5a796884f99fc7a14ec6e173c3d696f84",
+  "fit": {
+    "condition_number_si": 1419.9459618608064,
+    "determinant": 0.008595024448032269,
+    "estimate": {
+      "forearm_kg": 0.26863836923078177,
+      "offset_nm": 0.05000000000004293,
+      "payload_kg": 0.24999999999998546
+    },
+    "rank": 3,
+    "status": "identified",
+    "worst_parameter_error_per_nm": {
+      "forearm_kg": 84.88114768878725,
+      "offset_nm": 233.77209330634042,
+      "payload_kg": 85.94117036449379
+    }
+  },
+  "fit_poses": [
+    {
+      "background_nm": 1.962332911034611,
+      "pose_sha256": "7df5361a412f0e925e6aa0241ed356479aeb24940ae41c9aba4782f6373869c7",
+      "q_rad": [
+        -0.05084139287274807,
+        -0.6565707332564439,
+        1.2861934627334617,
+        -0.004660384650784099,
+        -0.2956481123082763,
+        -9.136061279289227e-19
+      ],
+      "row": [
+        2.0759548573459177,
+        4.782126219656065,
+        1.0
+      ],
+      "shoulder_sensor_nm": 3.765545593422728
+    },
+    {
+      "background_nm": 1.7042660319508098,
+      "pose_sha256": "86f05d253973f5695df7853e2079b65f9fd446bcecf6a91970e3550433b26daa",
+      "q_rad": [
+        -0.0439838527393618,
+        -0.9334433898358608,
+        1.5543528836763956,
+        -0.004352251119601212,
+        -0.28097949188213983,
+        -3.162379707092639e-19
+      ],
+      "row": [
+        1.7066216271582508,
+        4.417348449874981,
+        1.0
+      ],
+      "shoulder_sensor_nm": 3.3170671952333097
+    },
+    {
+      "background_nm": 1.7961821919250638,
+      "pose_sha256": "dc9b8f2c9f1c01eee5529d07af4c67324e060bf992f69b67087af9203afc83f6",
+      "q_rad": [
+        -0.010720688698786836,
+        -0.8328499738930849,
+        1.474008586814889,
+        -0.0010243038826599732,
+        -0.28811424351570947,
+        -1.7245214441308497e-19
+      ],
+      "row": [
+        1.8451913363765764,
+        4.530937267806487,
+        1.0
+      ],
+      "shoulder_sensor_nm": 3.474605700399633
+    }
+  ],
+  "joint_names": [
+    "j1_base_yaw",
+    "j2_shoulder",
+    "j3_elbow",
+    "j4_wrist_roll",
+    "j5_wrist_pitch",
+    "j6_tool_roll"
+  ],
+  "nominal_model_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+  "pose_pool_file_sha256": "01b6c6eda270675e8e6cb356cb541089d8d4de6c1144f311d87124a2796ad7ae",
+  "repeated_pose_control": {
+    "estimate": null,
+    "rank": 2,
+    "status": "unobservable"
+  },
+  "schema": "daedalus.bc_payload_calibration.v1",
+  "scope": "Three noiseless static shoulder readings. Select a full-rank triple by maximizing absolute determinant using only pose geometry. First two columns are holding torque per kg at the forearm CoM and TCP, third is additive sensor offset. The condition number uses numerical SI coordinates (kg, kg, N\u00b7m). Absolute row sums of the inverse bound parameter error per unit independent bounded sensor error. Known load points and all other link weights; no drift, contact, motion or physical calibration.",
+  "sensitivity_columns": [
+    "forearm_kg",
+    "payload_kg",
+    "offset_nm"
+  ],
+  "shoulder_axis": 1,
+  "source_sha256": "b3d3664dfcf8a9818831e4dfa0f7b5f04796a59b64d73d4f5a6a11c2072b16e2",
+  "split": "development",
+  "synthetic_truth": {
+    "forearm_kg": 0.26863836923076934,
+    "offset_nm": 0.05,
+    "payload_kg": 0.25
+  },
+  "tcp_mass_point_tool_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "validation": [
+    {
+      "observed_shoulder_nm": 3.6243921849837784,
+      "physical_errors_nm": [
+        0.0,
+        -4.39648317751562e-14,
+        -4.085620730620576e-14,
+        4.206704429243757e-17,
+        -2.1760371282653068e-14,
+        -8.658981029965012e-31
+      ],
+      "pose_sha256": "15bbf5a872115f6ba59fd5f6a64f0a0ac35ce5b2bfa08170f6229569ff273d4f",
+      "shoulder_sensor_error_nm": -8.881784197001252e-16
+    },
+    {
+      "observed_shoulder_nm": 3.369555806845255,
+      "physical_errors_nm": [
+        0.0,
+        -4.3076653355456074e-14,
+        -4.04121180963557e-14,
+        1.6642503347652493e-17,
+        -2.1649348980190553e-14,
+        1.2364470242966054e-31
+      ],
+      "pose_sha256": "15ead91e6ada83515425f453369a5dec01a1907df0b2528d36d15fef9e2e9be9",
+      "shoulder_sensor_error_nm": 0.0
+    },
+    {
+      "observed_shoulder_nm": 3.6715222271942136,
+      "physical_errors_nm": [
+        0.0,
+        -4.39648317751562e-14,
+        -4.085620730620576e-14,
+        3.621235256101585e-17,
+        -2.1760371282653068e-14,
+        0.0
+      ],
+      "pose_sha256": "1976e24cbd6cf0981c6b535e8f075d76df9a328f6b0ab2019dcf4b3675381aee",
+      "shoulder_sensor_error_nm": -8.881784197001252e-16
+    },
+    {
+      "observed_shoulder_nm": 3.4745076062942846,
+      "physical_errors_nm": [
+        0.0,
+        -4.3076653355456074e-14,
+        -4.0190073491430667e-14,
+        5.366800753803247e-18,
+        -2.1538326677728037e-14,
+        3.0911175607415135e-32
+      ],
+      "pose_sha256": "237f3694a05e17600fa99ae8d52dd1eec9d865017471ce0b072878501622773f",
+      "shoulder_sensor_error_nm": 0.0
+    },
+    {
+      "observed_shoulder_nm": 3.7185089029851612,
+      "physical_errors_nm": [
+        0.0,
+        -4.3076653355456074e-14,
+        -4.063416270128073e-14,
+        3.0899761915836876e-17,
+        -2.1649348980190553e-14,
+        0.0
+      ],
+      "pose_sha256": "7f1ed4d2d9d1e17b5dd1bc4ef2ac8b001deb9f57af2255db9a600b127e1a68dd",
+      "shoulder_sensor_error_nm": 0.0
+    },
+    {
+      "observed_shoulder_nm": 3.3694583993545484,
+      "physical_errors_nm": [
+        0.0,
+        -4.3520742565306136e-14,
+        -4.04121180963557e-14,
+        1.6750923564901044e-17,
+        -2.1649348980190553e-14,
+        -6.182235121483027e-32
+      ],
+      "pose_sha256": "91182dd590d72b92db92a658fb7e9dce14d791d47f547a2013561d600a6e6764",
+      "shoulder_sensor_error_nm": -4.440892098500626e-16
+    },
+    {
+      "observed_shoulder_nm": 3.765459125981701,
+      "physical_errors_nm": [
+        0.0,
+        -4.3520742565306136e-14,
+        -4.063416270128073e-14,
+        2.5261910618912253e-17,
+        -2.1649348980190553e-14,
+        0.0
+      ],
+      "pose_sha256": "c88c800a70877840804ff32cca6a31f5dc365f3b9f016579c62f346ff0c25dca",
+      "shoulder_sensor_error_nm": -4.440892098500626e-16
+    },
+    {
+      "observed_shoulder_nm": 3.7185954007502593,
+      "physical_errors_nm": [
+        0.0,
+        -4.3520742565306136e-14,
+        -4.063416270128073e-14,
+        3.0791341698588326e-17,
+        -2.1649348980190553e-14,
+        2.472894048593211e-31
+      ],
+      "pose_sha256": "c9ea1fbe6cf2f72f52f96792987e2b5663b8d561e73ef1b22a267cab648b0ca4",
+      "shoulder_sensor_error_nm": -4.440892098500626e-16
+    },
+    {
+      "observed_shoulder_nm": 3.4220907512701597,
+      "physical_errors_nm": [
+        0.0,
+        -4.263256414560601e-14,
+        -4.04121180963557e-14,
+        1.100465205072787e-17,
+        -2.1538326677728037e-14,
+        -2.164745257491253e-31
+      ],
+      "pose_sha256": "ce753656e2bbbc957264cd9e2798c4129fc71f108ab6bd1da25a8c81ae243a81",
+      "shoulder_sensor_error_nm": 4.440892098500626e-16
+    },
+    {
+      "observed_shoulder_nm": 3.4219928384292224,
+      "physical_errors_nm": [
+        0.0,
+        -4.263256414560601e-14,
+        -4.04121180963557e-14,
+        1.100465205072787e-17,
+        -2.1538326677728037e-14,
+        -1.8565964663892954e-31
+      ],
+      "pose_sha256": "e195fdb1c15e1cee13962153e86591459ad66b419f99a759f0abab5871270fdc",
+      "shoulder_sensor_error_nm": 4.440892098500626e-16
+    },
+    {
+      "observed_shoulder_nm": 3.6714360005220863,
+      "physical_errors_nm": [
+        0.0,
+        -4.263256414560601e-14,
+        -4.085620730620576e-14,
+        3.63207727782644e-17,
+        -2.1760371282653068e-14,
+        -2.4805977683707598e-31
+      ],
+      "pose_sha256": "e7347065b55882ca379702209afbd10073713aa1225078ef7c9b7bfa407f0d91",
+      "shoulder_sensor_error_nm": 4.440892098500626e-16
+    }
+  ]
+}
