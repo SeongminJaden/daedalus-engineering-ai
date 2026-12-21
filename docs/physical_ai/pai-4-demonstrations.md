@@ -1139,3 +1139,19 @@ The nominal separation at ticks 0, 60 and 36 disappears for one perturbation of 
 We chose a direction from local sensitivities and recomputed the nonlinear kinematics at each trial. At 0.025° both models reproduced the same readings with at most 0.966133 mN·m error per channel. This example bounds the perturbation needed to lose separation from above. The smaller trial covers only one direction. No global joint tolerance follows from it.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_pose_uncertainty` for the [perturbed angles and load pair](embodiment-behavior-clone-pose-uncertainty-v1.json).
+
+### Ranking all triples from the shared start
+
+Removing the constraint that tick 60 must appear gave 28 choices from eight archived postures and the shared start. Five choices separated the two wall models at nominal angles. The other 23 admitted ambiguous readings. Each model retained one mass and one tool-frame center across all three poses.
+
+| Reference ticks | Margin after channel errors |
+| --- | ---: |
+| 0, 36, 72 | 0.401918 mN·m |
+| 0, 36, 60 | 0.219492 mN·m |
+| 0, 36, 84 | 0.218357 mN·m |
+| 0, 36, 96 | 0.155050 mN·m |
+| 0, 48, 72 | 0.020611 mN·m |
+
+For the leading choice a shared perturbation within 0.05° per joint reduced the largest channel difference to 1.927637 mN·m. Both explanations then fit the ±1 mN·m channel allowance. A larger nominal margin alone does not establish a usable settling tolerance. The directional search provides one counterexample and leaves the smallest adverse perturbation unknown.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_pose_ranking` for the [ranking and perturbed readings](embodiment-behavior-clone-pose-ranking-v1.json).

@@ -359,3 +359,5 @@ Job 400 — [tip rotation](pai-2-compression.md#inspection-tip-rotation) preserv
 Job 400 — [spherical tip](pai-2-compression.md#spherical-inspection-tip) isolates the cable 2 difference without orientation dependence. Six exported lanes remain unresolved at −100 µm.
 
 Job 400 — [negative clearance controls](pai-2-compression.md#registration-changes-the-negative-control) resolved all 24 corner cases. Six lanes switched between contact and clearance as registration changed.
+
+Job 400 — [stem clearance](pai-2-compression.md#spherical-probe-stem-clearance) exceeded 10 mm across eight lanes for the modeled support within 2.5° of vertical. Ball contacts remain separate.

@@ -3552,3 +3552,5 @@ The [release-pose selector](pai-4-demonstrations.md#selecting-a-model-at-the-obs
 [Adding reference tick 36](pai-4-demonstrations.md#selecting-a-third-static-pose) separated the candidate walls at nominal poses. Only 0.219492 mN·m remained after channel errors, motivating a check of actual settling accuracy.
 
 [Joint perturbations within 0.025°](pai-4-demonstrations.md#joint-angle-uncertainty-at-the-three-poses) produced ambiguous readings for the nominally separating triple. Calibration pose selection needs a larger margin.
+
+[Screening every shared-start triple](pai-4-demonstrations.md#ranking-all-triples-from-the-shared-start) ranked ticks 0, 36 and 72 first by nominal margin. A perturbation within 0.05° still admitted two explanations.

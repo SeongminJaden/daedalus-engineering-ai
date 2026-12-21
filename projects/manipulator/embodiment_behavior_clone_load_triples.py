@@ -18,6 +18,19 @@ def study():
     fixed = prior["reference_ticks"]
     if [poses[str(i)]["q_rad"] for i in fixed] != prior["q_rad"]:
         raise ValueError("Archived calibration poses changed")
+    cases = screen(prior, poses, [[*fixed, tick] for tick in sorted(map(int, poses)) if tick not in fixed])
+    best = max(cases,key=lambda c:c["certified_gap_lower_nm"])
+    return pair.envelope.fb.bc.seal(dict(schema="daedalus.bc_load_triples.v1", parent_sha256=PARENT[1],
+        pose_source_sha256=pair.SOURCES["poses"][1], channels=prior["channels"], mass_limits_kg=prior["mass_limits_kg"],
+        center_half_width_m=prior["center_half_width_m"], overlap_threshold_nm=2*prior["per_reading_error_nm"], cases=cases,
+        best_tick=best["ticks"][-1], best_margin_nm=best["margin_nm"],
+        scope="Nominal archived static poses, calibrated offsets, independent bounded reading errors. "
+              "Each model has one mass and one center across all six readings. Torque rows follow "
+              "the listed pose order and then channel order. Tick order labels comparisons only. "
+              "Acquisition motion, settling, measurement time and hardware were not evaluated."))
+
+
+def screen(prior, poses, triplets):
     masses = prior["mass_limits_kg"]
     radius = prior["center_half_width_m"]
     threshold = 2 * prior["per_reading_error_nm"]
@@ -42,8 +55,7 @@ def study():
         return tares[0]-tares[1], coeff, direct
     geometries = {int(t): geometry(v["q_rad"]) for t,v in poses.items()}
     cases = []
-    for tick in sorted(set(geometries)-set(fixed)):
-        triplet = [*fixed, tick]
+    for triplet in triplets:
         selected = [geometries[t] for t in triplet]
         params, gap = pair.minimize_gap(np.concatenate([v[0] for v in selected]),
             np.vstack([v[1] for v in selected]), masses, radius)
@@ -70,15 +82,7 @@ def study():
             direct_witness_gap_nm=upper, margin_nm=lower-threshold, witnesses=witnesses,
             projection_weights=weights.tolist(),
             decision="separated" if lower>threshold else "ambiguous" if upper<=threshold else "unresolved"))
-    best = max(cases,key=lambda c:c["certified_gap_lower_nm"])
-    return pair.envelope.fb.bc.seal(dict(schema="daedalus.bc_load_triples.v1", parent_sha256=PARENT[1],
-        pose_source_sha256=pair.SOURCES["poses"][1], channels=names, mass_limits_kg=masses,
-        center_half_width_m=radius, overlap_threshold_nm=threshold, cases=cases,
-        best_tick=best["ticks"][-1], best_margin_nm=best["margin_nm"],
-        scope="Nominal archived static poses, calibrated offsets, independent bounded reading errors. "
-              "Each model has one mass and one center across all six readings. Torque rows follow "
-              "the listed pose order and then channel order. Tick order labels comparisons only. "
-              "Acquisition motion, settling, measurement time and hardware were not evaluated."))
+    return cases
 
 
 if __name__ == "__main__":

@@ -15188,3 +15188,16 @@ At −100 µm nominal clearance the six unresolved export lanes each admitted bo
 We subdivided candidate triangles until their boxes cleared the entire swept center region or a surface point lay inside the sphere along every shifted path. All 24 cases resolved within four subdivision levels. The smallest clearance lower bound was 0.445 µm to rounding on lane 0. The four corners establish sensitivity to registration. They do not classify intermediate YZ offsets. The −250 µm control remains the common contact check.
 
 Run `python -m scripts.workcell_sphere_offsets workcell_glb.low.glb` with job 400 for the [offset cases and geometric bounds](workcell-web-400-sphere-offsets.json).
+
+### Spherical probe stem clearance
+
+We modeled a 3 mm radius cylindrical stem extending 150 mm upward from the ball center. Each 10 mm axial section received a bounding box covering the full sweep, registration offsets, bottom clearances from −250 to +100 µm and all azimuths within the tilt limit. For each section we computed a lower bound on distance to every triangle using its enclosing box.
+
+| Stem orientation | Source lower bound | WEB 400 lower bound |
+| --- | ---: | ---: |
+| Vertical | 10.999 mm | 10.988 mm |
+| Within 2.5° of vertical | 10.127 mm | 10.115 mm |
+
+Values round down to the nearest micrometer. Lane 7 limited both scenes. With tilt, the limiting section lay 10 to 20 mm from the ball center. These bounds exclude stem interference in the modeled sweeps. They leave the ball contacts unchanged and omit the mount, arm and elastic deflection.
+
+Run `python -m scripts.workcell_probe_stem workcell_glb.low.glb` with job 400 for [segment bounds by lane](workcell-web-400-probe-stem.json).

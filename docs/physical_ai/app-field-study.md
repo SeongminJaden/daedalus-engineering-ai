@@ -895,3 +895,5 @@ For a future inspection replay, retain the [1.25° orientation control](workcell
 Freeze the [13.5 mm spherical tip](workcell-web-400-spherical-tip.json) before any APP comparison. Retain the unresolved −100 µm controls and the deeper −250 µm control. The radius was chosen on WEB data.
 
 The [sphere offset cases](workcell-web-400-sphere-offsets.json) show that six WEB lanes change outcome at −100 µm. Preserve the four YZ offsets as sensitivity probes and the −250 µm sweep as the common contact control.
+
+The [rigid support control](workcell-web-400-probe-stem.json) adds a 150 mm stem to the ball without altering its path. Preserve separate ball and stem results for any APP return.

@@ -16,6 +16,10 @@ def study():
     archive = load(*SOURCE)
     poses = load(*PAIR.SOURCES["poses"])["poses"]
     winner = next(c for c in archive["cases"] if c["ticks"][-1] == archive["best_tick"])
+    return perturb(archive, winner, poses, SOURCE[1])
+
+
+def perturb(archive, winner, poses, source_sha):
     q0 = np.array([poses[str(t)]["q_rad"] for t in winner["ticks"]])
     access = PAIR.envelope.access
     original = access.loaded.model.source.matched.inputs()[-2]
@@ -96,7 +100,7 @@ def study():
             raise ValueError("Nonlinear witness replay failed")
         w["required_error_nm"]=error.tolist()
     return PAIR.envelope.fb.bc.seal(dict(schema="daedalus.bc_pose_uncertainty.v1",
-        source_sha256=SOURCE[1],pose_source_sha256=PAIR.SOURCES["poses"][1],ticks=winner["ticks"],
+        source_sha256=source_sha,pose_source_sha256=PAIR.SOURCES["poses"][1],ticks=winner["ticks"],
         channels=channels,nominal_gap_nm=nominal["upper_nm"],overlap_threshold_nm=threshold,
         trials=trials,ambiguity_witness_bound_deg=degrees,nominal_q_rad=q0.tolist(),actual_q_rad=q.tolist(),
         perturbation_deg=np.rad2deg(q-q0).tolist(),joint_limits_rad=np.column_stack((low,high)).tolist(),

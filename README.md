@@ -45,7 +45,7 @@ A [250 g payload](docs/physical_ai/pai-4-demonstrations.md#unmodeled-payload-dur
 
 With calibrated offsets and a known load point, [one stationary reading](docs/physical_ai/pai-4-demonstrations.md#one-stationary-torque-reading) distinguished both forearm designs in simulation. [Direct dispatch](docs/physical_ai/pai-4-demonstrations.md#direct-dispatch-from-the-initial-reading) reused the verified 4.333 s trajectories. Unknown offsets prevented selection.
 
-When both mass and load position varied, [three nominal poses](docs/physical_ai/pai-4-demonstrations.md#selecting-a-third-static-pose) separated the designs across the tested envelope. A [joint angle perturbation within 0.025°](docs/physical_ai/pai-4-demonstrations.md#joint-angle-uncertainty-at-the-three-poses) made all six readings compatible with either wall thickness.
+When both mass and load position varied, [five of 28 pose triples](docs/physical_ai/pai-4-demonstrations.md#ranking-all-triples-from-the-shared-start) separated the designs at nominal angles. Even the strongest choice admitted ambiguous readings after joint angle changes within 0.05°.
 
 [Two-pose synthetic torque readings](docs/physical_ai/pai-4-demonstrations.md#selecting-a-model-at-the-observed-release-pose) distinguished 2 mm and 3 mm forearm walls at 32 error corners. A [higher integral gain](docs/physical_ai/pai-4-demonstrations.md#integral-gain-and-the-calibration-deadline) reduced terminal speed but increased position error on both arms. Both designs needed [longer calibration holds](docs/physical_ai/pai-4-demonstrations.md#continuing-the-integral-hold-after-timeout) before [controller handoff](docs/physical_ai/pai-4-demonstrations.md#switching-controllers-during-loaded-motion).
 

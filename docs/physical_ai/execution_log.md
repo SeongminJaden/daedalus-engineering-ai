@@ -17670,3 +17670,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [A shared perturbation](pai-4-demonstrations.md#joint-angle-uncertainty-at-the-three-poses) defeated the three-pose selection within 0.025°. Next compare all archived triples containing the start without requiring tick 60. Rank by nominal separation, test the leading alternative under perturbation and keep ambiguity cases.
 
 [Offset extremes](pai-2-compression.md#registration-changes-the-negative-control) changed the contact decision on each of six lanes. Next verify whether a vertical probe stem can clear the full workcell over the sweep, keeping ball and stem contacts separate. All 17 reports remain New without replies on 2.0.16. WEB quote and APP eligibility and billing remain pending. No cloud or service execution.
+
+### 2026-12-21 KST — Pose ranking and probe support
+
+[All 28 triples](pai-4-demonstrations.md#ranking-all-triples-from-the-shared-start) ranked 0, 36, 72 first. Next test whether these two intermediate stops are dynamically reachable under the existing common controller at the known 250 g reference load. Start with a timed first leg and hold at tick 36. Keep the full uncertain load study separate.
+
+[Stem clearance](pai-2-compression.md#spherical-probe-stem-clearance) exceeded 10 mm under the modeled tilt and translation envelope. Next extend to a bounded rigid mount, checking lane 7 and neighboring features before attributing any collision to the cable. All 17 reports remain New without replies on 2.0.16. No new cloud launch or WEB operation. WEB quote and APP eligibility and billing remain unresolved.
