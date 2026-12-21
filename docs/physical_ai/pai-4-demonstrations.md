@@ -1569,3 +1569,16 @@ We evaluated gravity and inertia at each of 400 simulated substep starts with th
 Comparing each sample with gravity at its own pose, the largest absolute change in bending magnitude was 0.4275 mN·m on the 3 mm outbound leg. The table reports separate maxima. The calculation checks rigid-body loads and excludes elastic vibration and between-sample peaks.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_inertia` for the [force and moment histories](embodiment-behavior-clone-detour-inertia-v1.json).
+
+### Beam response under inertial loading
+
+We recomputed the distributed load at each of 400 moving-leg states with a 250 g TCP payload. A second evaluation set velocity and acceleration to zero at the same joint angles. Both calculations reproduced their archived root loads. Numerical quadrature checked the integrated beam curvature.
+
+| Wall | Gravity stress | Combined stress | Gravity tip deflection | Combined tip deflection |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 190.998 kPa | 191.797 kPa | 0.637266 µm | 0.637251 µm |
+| 3 mm | 137.544 kPa | 138.068 kPa | 0.452684 µm | 0.452773 µm |
+
+Each column reports its own peak across both moving legs. Stress is the largest absolute normal stress among four root corners. Deflection is measured at the forearm end. At matched instants the largest change in signed corner stress was 944.5 Pa and the largest change in the displacement vector was 4.703 nm. The stationarity assumption applies to the beam response under each instantaneous load. These results exclude transient vibration, damping, joint compliance and peaks between samples.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_response` for the [matched beam responses](embodiment-behavior-clone-detour-response-v1.json).

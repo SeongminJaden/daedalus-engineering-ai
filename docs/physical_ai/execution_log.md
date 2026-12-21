@@ -17862,3 +17862,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Root loads](pai-4-demonstrations.md#forearm-root-loads-during-wrist-motion) agree with integrated forces, moments and elbow commands across 400 samples. Next apply the existing distributed beam model to these matched states. Compare peak root stress and tip displacement with gravity at identical poses, separating instantaneous inertial loading from vibration.
 
 [Unique depth rays](pai-2-compression.md#distinct-rays-behind-the-depth-discrepancies) confirmed 14 bushing hits over 0.5 mm from the original surface. Next map the contiguous discrepancy around bushing 3-2 and compare other placements using identical local coordinates. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Beam response and bushing depth map
+
+[Distributed beam response](pai-4-demonstrations.md#beam-response-under-inertial-loading) gives 191.797 and 138.068 kPa sampled peak root stress. Next assemble the two designs into a reproducible constrained selection study using mass, dwell deadlines, elapsed time, stress and deflection. Preserve both strict and extended deadline outcomes and distinguish exploratory limits from material allowables.
+
+[Bushing patch](pai-2-compression.md#local-depth-map-on-the-bushing-lip) spans 114 fine cells only at 3-2 and touches the lower X edge. Next follow it inward across the chamfer with separate masks for planar, sloped and bore hits. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.

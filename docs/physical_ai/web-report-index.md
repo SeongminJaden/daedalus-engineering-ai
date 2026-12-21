@@ -423,3 +423,5 @@ Shared workcell [pixel ownership](pai-2-compression.md#pixel-ownership-near-the-
 WEB 400 [paired first hits](pai-2-compression.md#matched-first-hits-on-web-400) distinguish a simultaneous pin depth and owner change from isolated depth differences. This is an offline extension of the existing workcell evidence.
 
 WEB 400 [depth witnesses](pai-2-compression.md#distinct-rays-behind-the-depth-discrepancies) isolate 14 bushing rays and one pin ray from 17 queries. Retain these as offline evidence while checking the extent of the bushing discrepancy.
+
+WEB 400 [bushing depth map](pai-2-compression.md#local-depth-map-on-the-bushing-lip) found one connected patch on placement 3-2 across two sample pitches. Its inner edge remains unmeasured. No additional service run or duplicate issue.

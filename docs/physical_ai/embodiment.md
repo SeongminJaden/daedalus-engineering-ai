@@ -3616,3 +3616,5 @@ The [matched forearm comparison](pai-4-demonstrations.md#forearm-response-over-t
 The [192 Hz replay](pai-4-demonstrations.md#acceleration-during-the-two-moving-legs) reproduced all controller boundaries on both moving legs. Its 400 simulated acceleration samples are separate from the static beam estimates.
 
 The [root load comparison](pai-4-demonstrations.md#forearm-root-loads-during-wrist-motion) measures the change in bending magnitude at matched poses before estimating deflection. Gravity dominates the two sampled wrist motions under the centered load.
+
+The [instantaneous beam calculation](pai-4-demonstrations.md#beam-response-under-inertial-loading) compares the same 400 achieved moving states under two load models. The lighter wall has higher peak stress and tip deflection but shorter settling time in this simulation.

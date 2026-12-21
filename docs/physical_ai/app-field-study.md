@@ -959,3 +959,5 @@ Use the [401 and 480 px first-hit controls](pai-2-compression.md#pixel-ownership
 Use the [matched first-hit categories](pai-2-compression.md#matched-first-hits-on-web-400) on future APP exports. Exclude failed source queries and retain depth evidence even when a mesh label changes.
 
 For a future APP export, replay the [15 unique WEB depth rays](pai-2-compression.md#distinct-rays-behind-the-depth-discrepancies) at their archived world coordinates. Compare depth and closest surface separately and recompute triangle indices.
+
+For an eligible APP export compare the [lip rectangles](pai-2-compression.md#local-depth-map-on-the-bushing-lip) across all 36 placements. Require a planar reference and intact first-hit labels. The current patch is clipped at its inner boundary.

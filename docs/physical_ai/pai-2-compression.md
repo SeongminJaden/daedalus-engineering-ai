@@ -15664,3 +15664,16 @@ The 17 depth-only queries correspond to 15 distinct world-space rays. We preserv
 At the bushing, all 14 export hits were over 0.5 mm from the nearest source triangle. The pin discrepancy exceeds the same threshold along the viewing direction, yet a closer surface exists laterally. These are local observations at selected rays. They do not establish a whole-part distance or identify the optimizer operation responsible.
 
 Run `python -m scripts.workcell_depth_witnesses workcell_glb.low.glb` with the archived WEB 400 export for [world rays and triangle witnesses](workcell-depth-witnesses-v1.json).
+
+### Local depth map on the bushing lip
+
+We sampled the same 5 × 10 mm rectangle on all 36 placements. Its local X range was 11.1 to 16.1 mm and its Z range was −6 to 4 mm. All source queries hit the planar lip at Y = 787 mm. All export queries retained the expected placement label.
+
+| Pitch | Samples per placement | Cells below −0.5 mm on bushing 3-2 | Sampled area | Largest depth loss |
+| --- | ---: | ---: | ---: | ---: |
+| 0.2 mm | 1,250 | 28 | 1.12 mm² | 0.577 mm |
+| 0.1 mm | 5,000 | 114 | 1.14 mm² | 0.583 mm |
+
+Only bushing 3-2 exceeded the absolute 0.5 mm depth tolerance within the tested rectangles. Its affected cells formed one four-connected region at both pitches. The region reached the lower X boundary, so its full area remains unknown. These are sampled optical depth differences. The test does not infer contact or the cause of the local change.
+
+Run `python -m scripts.workcell_bushing_patch workcell_glb.low.glb` for the [cell centers and placement comparison](workcell-bushing-patch-v1.json).
