@@ -17448,3 +17448,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Payload increments](pai-4-demonstrations.md#point-payload-dynamics-at-task-entry) agree with independent force moments, energy and finite differences at six states. Next replay the 96-tick approach with a 0.250 kg plant and an unchanged unloaded controller at 192 Hz. Bound the settling window, retain timeouts and compare against the unloaded trace before extending to compensated control.
 
 [Directional transfer](pai-2-compression.md#directional-transfer-of-the-edge-check) found 342 accepted contacts at 45° despite clean cardinal directions. Next check a distinct marker displacement magnitude with the limits frozen and compare how many rigid phases each tray retained. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Unmodeled payload and displacement sensitivity
+
+[Loaded access](pai-4-demonstrations.md#unmodeled-payload-during-approach) crossed wrist travel at 1.500 s before the hold. Next repeat the unloaded-controller case at 384 Hz and compare compensated control at 192 Hz. Preserve the same plant mass, initial state and clearance checks. Distinguish sampled overlap from physical contact.
+
+[Displacement sensitivity](pai-2-compression.md#slip-magnitude-and-tray-coverage) exposed 1722 contacts at 17 µm with the frozen radial rule. Next compare tray-specific acceptance on native reference centres and exported edge centres at that shift to isolate reference bias from camera error. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

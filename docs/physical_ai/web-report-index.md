@@ -285,3 +285,5 @@ Job 400 · [Edge registration and contact](pai-2-compression.md#contact-after-ed
 Job 400 · [Motion components](pai-2-compression.md#separating-translation-and-rotation) isolate X translation as sufficient for both 4096 px incidents. At 2048 px the phase and pin counts move in opposite directions when yaw is removed.
 
 Job 400 · [Direction sweep](pai-2-compression.md#directional-transfer-of-the-edge-check) reproduces a 45° failure missed by cardinal directions under an X-only secondary limit. All motion and camera observations are synthetic.
+
+Job 400 · [Displacement and coverage](pai-2-compression.md#slip-magnitude-and-tray-coverage) shows that the same 7 µm radial threshold admitted 1722 simulated pin contacts at 17 µm slip. All retained rigid motions at this displacement came from tray 0.

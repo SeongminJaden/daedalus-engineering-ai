@@ -634,3 +634,17 @@ The added yaw inertia ranged from 0.05682 to 0.05704 kg·m². The largest additi
 | Velocity contribution | 8.44 × 10⁻¹⁴ N·m or less |
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_payload_terms` for [matrices and residuals by state](embodiment-behavior-clone-payload-terms-v1.json). These checks use unloaded trajectories. Loaded tracking performance remains open.
+
+### Unmodeled payload during approach
+
+A rigid 250 g point mass was present at the tool from the initial stationary pose. We retained the unloaded controller, gains, 48 Hz command clock, 3 mm forearm and two-second approach. The plant ran at 192 Hz. The unloaded reference completed the approach with 1.534 mm error and satisfied the dwell rule after 0.833 s.
+
+| Time from start | Loaded simulation |
+| --- | --- |
+| 1.396 s | The sampled outer boxes of the forearm and tool flange first overlapped. |
+| 1.479 s | Tool position error reached 307.2 mm at the last recorded controller tick. |
+| 1.500 s | Wrist pitch reached 3.140882 rad at 5.314 rad/s, above the model limit of 3.140000 rad. The integrator stopped. |
+
+The controller retained 5.254 N·m of requested torque headroom without clipping. The joint travel violation prevented the hold and task from starting. Box overlap is a clearance warning. The simulation has no contact response, so the subsequent trajectory describes unconstrained motion. The result concerns one development case and one integration rate.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_loaded_access` for the [loaded trace, failure state and unloaded control](embodiment-behavior-clone-loaded-access-v1.json).

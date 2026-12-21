@@ -1366,3 +1366,5 @@ The [fixed-pause record](embodiment-behavior-clone-access-split-v1.json) preserv
 The [static entry archive](embodiment-behavior-clone-entry-load-v1.json) contains six posture hashes paired across three section choices and two gravity cases. Join on schedule, source plant rate and posture hash. The plant rate describes the source of the angles. Only the 3 mm section generated those trajectories. Keep static estimates separate from loaded episodes.
 
 The [point mass archive](embodiment-behavior-clone-payload-terms-v1.json) hashes position and velocity together. Join on schedule and source rate within the 3 mm development arm. These rows verify model terms at unloaded states and do not count as loaded episodes.
+
+The [loaded approach](embodiment-behavior-clone-loaded-access-v1.json) records separate plant and controller payloads. The failed substep follows the final valid tick. The null hold denotes an unreached phase. Exclude this case from conditional dwell statistics and retain it in approach failure counts.

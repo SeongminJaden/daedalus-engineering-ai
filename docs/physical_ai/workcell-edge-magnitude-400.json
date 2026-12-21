@@ -1,0 +1,261 @@
+{
+  "schema": "daedalus.workcell_edge_magnitude.v1",
+  "parent_sha256": "2a28b79f3d282109a20ee8bc87d67ed55431ad352490cac89addd4e72e608aee",
+  "limits_um": {
+    "radial": 7,
+    "x": 5
+  },
+  "radial_prerequisite_um": 10,
+  "rows": [
+    {
+      "distance_um": 17,
+      "trays": {
+        "baseline": [
+          {
+            "rigid": 6144,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 5980,
+            "slip": 929,
+            "contact_phases": 697,
+            "contacts": 3850
+          },
+          {
+            "rigid": 265,
+            "slip": 1101,
+            "contact_phases": 826,
+            "contacts": 4576
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          }
+        ],
+        "radial": [
+          {
+            "rigid": 6144,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 11,
+            "contact_phases": 1,
+            "contacts": 1
+          },
+          {
+            "rigid": 0,
+            "slip": 459,
+            "contact_phases": 341,
+            "contacts": 1721
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          }
+        ],
+        "x": [
+          {
+            "rigid": 6144,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 281,
+            "contact_phases": 208,
+            "contacts": 1092
+          },
+          {
+            "rigid": 0,
+            "slip": 481,
+            "contact_phases": 348,
+            "contacts": 1679
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          }
+        ]
+      }
+    },
+    {
+      "distance_um": 20,
+      "trays": {
+        "baseline": [
+          {
+            "rigid": 6144,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 5994,
+            "slip": 5,
+            "contact_phases": 5,
+            "contacts": 45
+          },
+          {
+            "rigid": 242,
+            "slip": 496,
+            "contact_phases": 496,
+            "contacts": 4464
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          }
+        ],
+        "radial": [
+          {
+            "rigid": 6144,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          }
+        ],
+        "x": [
+          {
+            "rigid": 6144,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 38,
+            "contact_phases": 38,
+            "contacts": 342
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          }
+        ]
+      }
+    },
+    {
+      "distance_um": 24,
+      "trays": {
+        "baseline": [
+          {
+            "rigid": 6144,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 6005,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 242,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 192,
+            "contact_phases": 192,
+            "contacts": 1728
+          }
+        ],
+        "radial": [
+          {
+            "rigid": 6144,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 1,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          }
+        ],
+        "x": [
+          {
+            "rigid": 6144,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          },
+          {
+            "rigid": 0,
+            "slip": 0,
+            "contact_phases": 0,
+            "contacts": 0
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "4096 px synthetic marker observations. Each tray has 24 directions and 256 phases per direction for each motion. Rigid motions are clear. Contacts count individual pins."
+}

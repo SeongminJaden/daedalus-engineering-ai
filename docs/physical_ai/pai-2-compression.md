@@ -14667,3 +14667,17 @@ We froze both limits and rotated the imposed 20 µm displacement through 24 dire
 Both fitted rules rejected every positive X slip at 4096 px. Only the diagonal at 45° defeated the X limit, with all nine pins interfering in each of 38 accepted phases. The tighter radial limit rejected 75% of genuine translations. This loss of useful placements limits its practical value even on this fixture.
 
 Run `python -m scripts.workcell_edge_direction` for the [training grid and frozen decisions by angle](workcell-edge-direction-400.json).
+
+### Slip magnitude and tray coverage
+
+The smallest nominal radial gap on tray 2 was about 17 µm. We therefore included a displacement near that gap and one beyond the 20 µm selection case. All runs used 4096 px observations, the same 24 directions and the same 256 phases per direction. The 7 µm radial rule was fixed before this comparison. Each tray has 6144 rigid placements and 6144 marker slips per magnitude.
+
+| Shift | Rigid placements retained on trays 0, 1, 2, 3 | Accepted slips | Slip phases with contact | Pin contacts |
+| --- | --- | ---: | ---: | ---: |
+| 17 µm | 6144, 0, 0, 0 | 470 | 342 | 1722 |
+| 20 µm | 6144, 0, 0, 0 | 0 | 0 | 0 |
+| 24 µm | 6144, 1, 0, 0 | 0 | 0 | 0 |
+
+At 17 µm the radial rule admitted one interfering pin on tray 1 and 1721 on tray 2. Neither tray retained a single genuine translation. For comparison, the original 10 µm rule admitted 8426 contacts at 17 µm and 1728 at 24 µm. All 1728 at the larger shift were on tray 3. The clean 20 µm result concealed both a displacement dependence and almost complete exclusion of three trays.
+
+Run `python -m scripts.workcell_edge_magnitude` for the [three rules and tray counts](workcell-edge-magnitude-400.json).

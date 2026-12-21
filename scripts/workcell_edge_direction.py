@@ -11,14 +11,11 @@ def fit(grid):
     return max((r["limit_um"] for r in grid if r["contacts"] == 0), default=0)
 
 
-def evaluate(width, shift, source, names, arms, bias):
+def observations(width, shift, source, names, arms, bias):
     phases, points = observe(width,[shift]*4)
     direct, _, centre, turn = select(points)
     if not direct.all() or len(phases) != 256:
         raise ValueError("Marker decisions changed")
-    grids = {}
-    for rule in ("radial","x"):
-        grids[rule] = [dict(limit_um=k, rigid=0, slip=0, contacts=0) for k in range(11)]
     for tray, offset in enumerate(bias):
         for case, motion in (("slip",0),("rigid",shift)):
             residual = centre-CENTRE-motion
@@ -27,23 +24,36 @@ def evaluate(width, shift, source, names, arms, bias):
             hits = (gaps<=0).sum(axis=1)
             if case=="rigid" and hits.any():
                 raise ValueError("Unexpected rigid interference")
-            for rule, metric in (("radial",abs(error)),("x",abs(error.real))):
-                for r in grids[rule][1:]:
-                    mask = (abs(error)<=10) & (metric<=r["limit_um"])
-                    r[case] += int(mask.sum())
-                    r["contacts"] += int(hits[mask].sum())
+            yield tray, case, error, hits
+
+
+def evaluate(width, shift, source, names, arms, bias):
+    grids = {}
+    for rule in ("radial","x"):
+        grids[rule] = [dict(limit_um=k, rigid=0, slip=0, contacts=0) for k in range(11)]
+    for _, case, error, hits in observations(width, shift, source, names, arms, bias):
+        for rule, metric in (("radial",abs(error)),("x",abs(error.real))):
+            for r in grids[rule][1:]:
+                mask = (abs(error)<=10) & (metric<=r["limit_um"])
+                r[case] += int(mask.sum())
+                r["contacts"] += int(hits[mask].sum())
     return grids
 
 
-def study():
+def inputs():
     parent = json.loads(read("workcell-tray-calibration-400.json",PARENT))
-    motion = json.loads(read("workcell-edge-motion-400.json",MOTION))
     digest,names,arms,*_ = fixture()
     source = load(read("complex-workcell-001.glb",digest))
     bias = []
     for tray in range(4):
         b, = {tuple(r["scores"]["edge_raw"]["bias_xz_um"]) for r in parent["rows"] if r["tray"]==tray}
         bias.append(complex(*b))
+    return digest,source,names,arms,bias
+
+
+def study():
+    motion = json.loads(read("workcell-edge-motion-400.json",MOTION))
+    digest,source,names,arms,bias = inputs()
     def run(width,shift):
         return evaluate(width,shift,source,names,arms,bias)
     training = run(2048,20)
