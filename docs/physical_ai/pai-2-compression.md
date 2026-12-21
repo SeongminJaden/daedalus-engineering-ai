@@ -14840,3 +14840,19 @@ We sampled both channels directly at 65,536 positions per turn and carried the l
 Each source run retained all 204,800 counts. For the returned mesh, each invalid transition corresponded to two missing counts in these runs. All 1,600 per-turn totals agreed with independent decoding, including the first phase wrap from 0.997 to 0.007. This tests one seam and discrete phase steps. Continuous frequency mismatch remains open.
 
 Run `python -m scripts.encoder_stream returned.glb` for the [stream comparison](encoder-web-615-stream.json). The source partition at 4.39 µs is computed from the source mesh because the single-turn archive omits that setting.
+
+### Free-running encoder clock
+
+At 6000 rpm we sampled a one-second interval starting at phase 0.657 of a sample period. A constant clock offset shifts sampling times throughout each turn. The decoder starts with the preceding sample and excludes samples at or after one second. The last gap is measured in clock periods.
+
+| Offset from 6,553,600 Hz | Samples | Last gap | Missing at 4.39 µs | Missing at 5 µs |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 Hz | 6,553,600 | 0.343 | 400 | 800 |
+| −1 Hz | 6,553,599 | 0.343 | 2 | 368 |
+| +1 Hz | 6,553,601 | 0.343 | 2 | 366 |
+| −65.536 Hz | 6,553,534 | 0.807 | 2 | 360 |
+| +65.536 Hz | 6,553,665 | 0.879 | 2 | 372 |
+
+The source retained 204,800 counts in every case. At 4.39 µs, a phase selected inside the narrow loss interval repeatedly aligned the nominal clock with the same defect. Each offset clock encountered just one invalid transition. The result depends on the initial phase and does not establish an optimal clock setting.
+
+Run `python -m scripts.encoder_frequency returned.glb` for the [one-second records](encoder-web-615-frequency.json). The model uses a 120 µm beam with no jitter or index correction.

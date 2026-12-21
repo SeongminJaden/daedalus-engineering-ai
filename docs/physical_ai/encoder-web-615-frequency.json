@@ -1,0 +1,227 @@
+{
+  "schema": "daedalus.encoder_frequency.v1",
+  "parent_sha256": "a805214bf867c07539516b7978cb0b38b9eab6218868318bdea8bbe5b797ae0f",
+  "rows": [
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": 0,
+      "frequency_hz": 6553600,
+      "samples": 6553600,
+      "last_gap_periods": 0.343,
+      "signed_count": 204800,
+      "invalid_transitions": 0,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": -1,
+      "frequency_hz": 6553599,
+      "samples": 6553599,
+      "last_gap_periods": 0.343,
+      "signed_count": 204800,
+      "invalid_transitions": 0,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": 1,
+      "frequency_hz": 6553601,
+      "samples": 6553601,
+      "last_gap_periods": 0.343,
+      "signed_count": 204800,
+      "invalid_transitions": 0,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": -65.536,
+      "frequency_hz": 6553534.464,
+      "samples": 6553534,
+      "last_gap_periods": 0.807,
+      "signed_count": 204800,
+      "invalid_transitions": 0,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": 65.536,
+      "frequency_hz": 6553665.536,
+      "samples": 6553665,
+      "last_gap_periods": 0.879000001,
+      "signed_count": 204800,
+      "invalid_transitions": 0,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": 0,
+      "frequency_hz": 6553600,
+      "samples": 6553600,
+      "last_gap_periods": 0.343,
+      "signed_count": 204800,
+      "invalid_transitions": 0,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": -1,
+      "frequency_hz": 6553599,
+      "samples": 6553599,
+      "last_gap_periods": 0.343,
+      "signed_count": 204800,
+      "invalid_transitions": 0,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": 1,
+      "frequency_hz": 6553601,
+      "samples": 6553601,
+      "last_gap_periods": 0.343,
+      "signed_count": 204800,
+      "invalid_transitions": 0,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": -65.536,
+      "frequency_hz": 6553534.464,
+      "samples": 6553534,
+      "last_gap_periods": 0.807,
+      "signed_count": 204800,
+      "invalid_transitions": 0,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": 65.536,
+      "frequency_hz": 6553665.536,
+      "samples": 6553665,
+      "last_gap_periods": 0.879000001,
+      "signed_count": 204800,
+      "invalid_transitions": 0,
+      "deficit": 0
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": 0,
+      "frequency_hz": 6553600,
+      "samples": 6553600,
+      "last_gap_periods": 0.343,
+      "signed_count": 204400,
+      "invalid_transitions": 200,
+      "deficit": 400
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": -1,
+      "frequency_hz": 6553599,
+      "samples": 6553599,
+      "last_gap_periods": 0.343,
+      "signed_count": 204798,
+      "invalid_transitions": 1,
+      "deficit": 2
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": 1,
+      "frequency_hz": 6553601,
+      "samples": 6553601,
+      "last_gap_periods": 0.343,
+      "signed_count": 204798,
+      "invalid_transitions": 1,
+      "deficit": 2
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": -65.536,
+      "frequency_hz": 6553534.464,
+      "samples": 6553534,
+      "last_gap_periods": 0.807,
+      "signed_count": 204798,
+      "invalid_transitions": 1,
+      "deficit": 2
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": 65.536,
+      "frequency_hz": 6553665.536,
+      "samples": 6553665,
+      "last_gap_periods": 0.879000001,
+      "signed_count": 204798,
+      "invalid_transitions": 1,
+      "deficit": 2
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": 0,
+      "frequency_hz": 6553600,
+      "samples": 6553600,
+      "last_gap_periods": 0.343,
+      "signed_count": 204000,
+      "invalid_transitions": 400,
+      "deficit": 800
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": -1,
+      "frequency_hz": 6553599,
+      "samples": 6553599,
+      "last_gap_periods": 0.343,
+      "signed_count": 204432,
+      "invalid_transitions": 184,
+      "deficit": 368
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": 1,
+      "frequency_hz": 6553601,
+      "samples": 6553601,
+      "last_gap_periods": 0.343,
+      "signed_count": 204434,
+      "invalid_transitions": 183,
+      "deficit": 366
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": -65.536,
+      "frequency_hz": 6553534.464,
+      "samples": 6553534,
+      "last_gap_periods": 0.807,
+      "signed_count": 204440,
+      "invalid_transitions": 180,
+      "deficit": 360
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": 65.536,
+      "frequency_hz": 6553665.536,
+      "samples": 6553665,
+      "last_gap_periods": 0.879000001,
+      "signed_count": 204428,
+      "invalid_transitions": 186,
+      "deficit": 372
+    }
+  ],
+  "scope": "Synthetic 6000 rpm, 120 \u00b5m beam, initial phase 0.657 sample. Decode over [0,1) s from the previous sample with no terminal padding, jitter or index reset."
+}

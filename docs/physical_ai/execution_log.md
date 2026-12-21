@@ -17514,3 +17514,9 @@ Offline WEB 615 integration at 4.39 µs gave the same 0.3978° mean deficit acro
 The [stale 3 mm model](pai-4-demonstrations.md#controller-mismatch-after-a-wall-change) left 10.820 mm of error on the 2 mm simulated plant after 72 hold ticks with zero clips. Next test model correction at the failed state without resetting joints or velocity. Compare with continued stale compensation over an equal recovery window and retain the original failure.
 
 [WEB 615 stream decoding](pai-2-compression.md#decoder-continuity-at-the-turn-boundary) agreed with all 1,600 independent turn counts. Next test a constant sampling frequency offset distributed within turns, fixing the physical observation interval and reporting partial end samples. All 17 reports remain New with no replies, changelog 2.0.16. No WEB run pending a verified quote. APP eligibility and billing remain unresolved. No cloud resources launched.
+
+### 2026-12-21 KST — Recovery and free-running clock
+
+[Controller correction](pai-4-demonstrations.md#recovery-from-the-failed-hold) recovered release eligibility at tick 66. The stale continuation ended 10.797 mm off target. Next run the same frozen task from the corrected release, compare it with matched 2 mm tracking and include the failed hold and recovery in total cycle time.
+
+[WEB 615 timing](pai-2-compression.md#free-running-encoder-clock) reproduced the nominal stream and quantified sensitivity to frequency at one initial phase. Next return to the archived complex workcell and test whether the same grasp can satisfy both opposing jaw contact and approach alignment at a common bushing site. Check existing controls first. All 17 reports remain New without replies, release 2.0.16. Pricing remains unverified. No service runs or cloud provisioning. APP device eligibility and billing remain pending.

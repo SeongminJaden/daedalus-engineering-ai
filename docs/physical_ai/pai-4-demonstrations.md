@@ -783,3 +783,16 @@ We held the 2 mm plant, 250 g payload, route and feedback gains fixed. Only the 
 The endpoints occur at different times because the matched controller qualified early. With the old model, the arm slowed below the speed threshold while missing the position limit by more than a factor of 21. Both approach and hold passed sampled clearance checks with zero clips. The release gate prevented the downstream task from starting.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_thin_mismatch` to reproduce the [failed approach and hold](embodiment-behavior-clone-thin-mismatch-v1.json). The result covers one simulated development trajectory with rigid links and exact state feedback.
+
+### Recovery from the failed hold
+
+We resumed both continuations from the same archived joint positions and nonzero velocities after the 3 mm controller failed on the 2 mm arm. Each continuation had 72 additional updates, the original target and a 250 g payload. One retained the old model. The other switched immediately to the installed geometry. The dwell rule stopped each run on qualification.
+
+| Controller | Updates | Terminal error | Terminal speed | Torque headroom | Release |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Retained 3 mm | 72 | 10.797 mm | 0.00043 mm/s | 6.569 N·m | Failed |
+| Corrected 2 mm | 66 | 0.079 mm | 0.337 mm/s | 6.586 N·m | Qualified |
+
+Additional settling with the old model reduced speed while leaving the arm outside the 0.5 mm position limit. With the corrected model, the arm qualified after 1.375 s. Neither controller clipped torque or failed a sampled clearance check. The model switch assumes exact geometry and zero delay. This simulation ends at release eligibility.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_thin_recovery` to reproduce the [paired continuations](embodiment-behavior-clone-thin-recovery-v1.json).

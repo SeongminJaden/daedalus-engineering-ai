@@ -1388,3 +1388,5 @@ The [thin forearm archive](embodiment-behavior-clone-thin-access-v1.json) pairs 
 The [2 mm loaded task](embodiment-behavior-clone-thin-task-v1.json) continues the thinner arm’s qualified approach. Pair it with the [3 mm control](embodiment-behavior-clone-loaded-task-v1.json) for rigid simulation comparisons. Keep each approach and continuation together when assigning splits.
 
 Keep the [stale controller trial](embodiment-behavior-clone-thin-mismatch-v1.json) with the matched thin-arm approach in the development split. Preserve its final state and failed release. Downstream tracking metrics are undefined for this trial.
+
+The [recovery pair](embodiment-behavior-clone-thin-recovery-v1.json) inherits its development split from the failed hold. Retain the parent failure, two child outcomes and the time spent before repair when scoring recovery.

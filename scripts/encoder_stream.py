@@ -46,29 +46,37 @@ def stream(visible, intervals, phases):
                 invalid_transitions=invalid, lost_counts=len(phases)*COUNTS-total)
 
 
-def study(export):
+def scenes(export):
     def checked(path, digest):
         data = path.read_bytes()
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError("Input hash mismatch")
         return data
 
-    archive = json.loads(checked(ROOT/"encoder-web-615-phase.json", PARENT))
     beam = json.loads(checked(ROOT/"encoder-web-615-beam.json", BEAM))
-    rows = []
     for scene, path in (("source", ROOT/"encoder-disk-001.glb"), ("job_615", export)):
         checked(path, beam[scene]["sha256"])
         arcs = openings(trimesh.load_scene(path, process=False).to_mesh())
         for exposure in (4.39, 5.):
             visible, _ = integrated(arcs, 120, TRAVEL_UM_US*round(exposure*100)/100)
-            intervals = next((r["intervals"] for r in archive["rows"]
-                             if r["scene"] == scene and r["exposure_us"] == exposure), None)
-            if intervals is None:
-                intervals = partition(visible)["intervals"]
-            for start, step in ((.657, 0.), (.657, 1/1024), (.657, .01), (.997, .01)):
-                phases = [(start+k*step)%1 for k in range(100)]
-                rows.append(dict(scene=scene, exposure_us=exposure, start=start, step=step,
-                                 **stream(visible, intervals, phases)))
+            yield scene, exposure, visible
+
+
+def study(export):
+    raw = (ROOT/"encoder-web-615-phase.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != PARENT:
+        raise ValueError("Input hash mismatch")
+    archive = json.loads(raw)
+    rows = []
+    for scene, exposure, visible in scenes(export):
+        intervals = next((r["intervals"] for r in archive["rows"]
+                         if r["scene"] == scene and r["exposure_us"] == exposure), None)
+        if intervals is None:
+            intervals = partition(visible)["intervals"]
+        for start, step in ((.657, 0.), (.657, 1/1024), (.657, .01), (.997, .01)):
+            phases = [(start+k*step)%1 for k in range(100)]
+            rows.append(dict(scene=scene, exposure_us=exposure, start=start, step=step,
+                             **stream(visible, intervals, phases)))
     return dict(schema="daedalus.encoder_stream.v1", parent_sha256=PARENT, turns=100, rows=rows,
                 scope="Synthetic stepped phase at the zero-angle seam. State persists across turns. "
                       "128 samples per pitch at 6000 rpm with a 120 µm beam. No index correction.")

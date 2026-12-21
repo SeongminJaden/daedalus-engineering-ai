@@ -307,3 +307,5 @@ Job 615 · [Clock phase fractions](pai-2-compression.md#fraction-of-clock-phases
 The [100-turn control](pai-2-compression.md#repeated-turns-under-phase-drift) reuses WEB 615 offline. Preserve the fraction of affected starts and the maximum deficit alongside the mean when comparing fixes.
 
 [Decoder continuity](pai-2-compression.md#decoder-continuity-at-the-turn-boundary) confirmed the WEB 615 predictions at selected offsets. This extends the existing offline evidence without a new service job or issue.
+
+The [free-running clock comparison](pai-2-compression.md#free-running-encoder-clock) adds a timing control to WEB 615. The count deficit depends on clock alignment over the observation window. This is an offline simulation.
