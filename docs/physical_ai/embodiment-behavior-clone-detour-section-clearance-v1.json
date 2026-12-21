@@ -1,0 +1,1145 @@
+{
+  "candidate_source_sha256": "83a4eecfb455e556186c307902b7bbabfbdd021ee5b43a9799da4439ed9f6b38",
+  "candidates": [
+    {
+      "cases": {
+        "2mm_225": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03808609754474717,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 119
+            },
+            "ground": {
+              "margin_m": 0.06497242904481303,
+              "pair": [
+                "floor",
+                "forearm"
+              ],
+              "status": "separated",
+              "tick": 0
+            },
+            "nonadjacent": {
+              "margin_m": 0.07697023999374028,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 113
+            },
+            "stand": {
+              "margin_m": 0.06656782380519927,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 0
+            },
+            "wrist_interface": {
+              "margin_m": -5.229231712519013e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 21
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 163,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 163
+            },
+            "ground": {
+              "separated": 815
+            },
+            "nonadjacent": {
+              "separated": 1630
+            },
+            "stand": {
+              "separated": 815
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 163
+            }
+          }
+        },
+        "2mm_275": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03813558363716733,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 10
+            },
+            "ground": {
+              "margin_m": 0.06486056089110659,
+              "pair": [
+                "floor",
+                "forearm"
+              ],
+              "status": "separated",
+              "tick": 6
+            },
+            "nonadjacent": {
+              "margin_m": 0.07661797013299851,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 9
+            },
+            "stand": {
+              "margin_m": 0.0664255001739274,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 8
+            },
+            "wrist_interface": {
+              "margin_m": -5.227665052961247e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 100
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 168,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 168
+            },
+            "ground": {
+              "separated": 840
+            },
+            "nonadjacent": {
+              "separated": 1680
+            },
+            "stand": {
+              "separated": 840
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 168
+            }
+          }
+        },
+        "3mm_225": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03809647667582945,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 48
+            },
+            "ground": {
+              "margin_m": 0.06498752309541093,
+              "pair": [
+                "floor",
+                "forearm"
+              ],
+              "status": "separated",
+              "tick": 51
+            },
+            "nonadjacent": {
+              "margin_m": 0.07700220365748928,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 108
+            },
+            "stand": {
+              "margin_m": 0.06653296788204974,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 48
+            },
+            "wrist_interface": {
+              "margin_m": -5.22797674540556e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 22
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 189,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 189
+            },
+            "ground": {
+              "separated": 945
+            },
+            "nonadjacent": {
+              "separated": 1890
+            },
+            "stand": {
+              "separated": 945
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 189
+            }
+          }
+        },
+        "3mm_275": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03812787395052451,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 8
+            },
+            "ground": {
+              "margin_m": 0.06487556699606173,
+              "pair": [
+                "floor",
+                "forearm"
+              ],
+              "status": "separated",
+              "tick": 7
+            },
+            "nonadjacent": {
+              "margin_m": 0.07670783297871044,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 9
+            },
+            "stand": {
+              "margin_m": 0.06644187418653896,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 8
+            },
+            "wrist_interface": {
+              "margin_m": -5.228093937828127e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 59
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 191,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 191
+            },
+            "ground": {
+              "separated": 955
+            },
+            "nonadjacent": {
+              "separated": 1910
+            },
+            "stand": {
+              "separated": 955
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 191
+            }
+          }
+        }
+      },
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ]
+    },
+    {
+      "cases": {
+        "2mm_225": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03808609754474717,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 119
+            },
+            "ground": {
+              "margin_m": 0.06776758282156642,
+              "pair": [
+                "floor",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 0
+            },
+            "nonadjacent": {
+              "margin_m": 0.07697023999374028,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 113
+            },
+            "stand": {
+              "margin_m": 0.06656782380519927,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 0
+            },
+            "wrist_interface": {
+              "margin_m": -5.229231712519013e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 21
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 163,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 163
+            },
+            "ground": {
+              "separated": 815
+            },
+            "nonadjacent": {
+              "separated": 1630
+            },
+            "stand": {
+              "separated": 815
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 163
+            }
+          }
+        },
+        "2mm_275": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03813558363716733,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 10
+            },
+            "ground": {
+              "margin_m": 0.06758759604849597,
+              "pair": [
+                "floor",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 8
+            },
+            "nonadjacent": {
+              "margin_m": 0.07661797013299851,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 9
+            },
+            "stand": {
+              "margin_m": 0.0664255001739274,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 8
+            },
+            "wrist_interface": {
+              "margin_m": -5.227665052961247e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 100
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 168,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 168
+            },
+            "ground": {
+              "separated": 840
+            },
+            "nonadjacent": {
+              "separated": 1680
+            },
+            "stand": {
+              "separated": 840
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 168
+            }
+          }
+        },
+        "3mm_225": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03809647667582945,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 48
+            },
+            "ground": {
+              "margin_m": 0.06775306896662668,
+              "pair": [
+                "floor",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 50
+            },
+            "nonadjacent": {
+              "margin_m": 0.07700220365748928,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 108
+            },
+            "stand": {
+              "margin_m": 0.06653296788204974,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 48
+            },
+            "wrist_interface": {
+              "margin_m": -5.22797674540556e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 22
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 189,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 189
+            },
+            "ground": {
+              "separated": 945
+            },
+            "nonadjacent": {
+              "separated": 1890
+            },
+            "stand": {
+              "separated": 945
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 189
+            }
+          }
+        },
+        "3mm_275": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03812787395052451,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 8
+            },
+            "ground": {
+              "margin_m": 0.06760954960076569,
+              "pair": [
+                "floor",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 8
+            },
+            "nonadjacent": {
+              "margin_m": 0.07670783297871044,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 9
+            },
+            "stand": {
+              "margin_m": 0.06644187418653896,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 8
+            },
+            "wrist_interface": {
+              "margin_m": -5.228093937828127e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 59
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 191,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 191
+            },
+            "ground": {
+              "separated": 955
+            },
+            "nonadjacent": {
+              "separated": 1910
+            },
+            "stand": {
+              "separated": 955
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 191
+            }
+          }
+        }
+      },
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ]
+    },
+    {
+      "cases": {
+        "2mm_225": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03808609754474731,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 119
+            },
+            "ground": {
+              "margin_m": 0.06497242904481303,
+              "pair": [
+                "floor",
+                "forearm"
+              ],
+              "status": "separated",
+              "tick": 0
+            },
+            "nonadjacent": {
+              "margin_m": 0.07697023999374028,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 113
+            },
+            "stand": {
+              "margin_m": 0.06656782380519927,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 0
+            },
+            "wrist_interface": {
+              "margin_m": -5.2434425672342144e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 21
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 163,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 163
+            },
+            "ground": {
+              "separated": 815
+            },
+            "nonadjacent": {
+              "separated": 1630
+            },
+            "stand": {
+              "separated": 815
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 163
+            }
+          }
+        },
+        "2mm_275": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03813558363716748,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 10
+            },
+            "ground": {
+              "margin_m": 0.06486056089110659,
+              "pair": [
+                "floor",
+                "forearm"
+              ],
+              "status": "separated",
+              "tick": 6
+            },
+            "nonadjacent": {
+              "margin_m": 0.07661797013299851,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 9
+            },
+            "stand": {
+              "margin_m": 0.0664255001739274,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 8
+            },
+            "wrist_interface": {
+              "margin_m": -5.241875907676449e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 100
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 168,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 168
+            },
+            "ground": {
+              "separated": 840
+            },
+            "nonadjacent": {
+              "separated": 1680
+            },
+            "stand": {
+              "separated": 840
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 168
+            }
+          }
+        },
+        "3mm_225": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03809647667582959,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 48
+            },
+            "ground": {
+              "margin_m": 0.06498752309541093,
+              "pair": [
+                "floor",
+                "forearm"
+              ],
+              "status": "separated",
+              "tick": 51
+            },
+            "nonadjacent": {
+              "margin_m": 0.07700220365748928,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 108
+            },
+            "stand": {
+              "margin_m": 0.06653296788204974,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 48
+            },
+            "wrist_interface": {
+              "margin_m": -5.2421876001207616e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 22
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 189,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 189
+            },
+            "ground": {
+              "separated": 945
+            },
+            "nonadjacent": {
+              "separated": 1890
+            },
+            "stand": {
+              "separated": 945
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 189
+            }
+          }
+        },
+        "3mm_275": {
+          "minima": {
+            "elbow_interface": {
+              "margin_m": -0.03812787395052466,
+              "pair": [
+                "upper_arm",
+                "forearm"
+              ],
+              "status": "envelope_overlap",
+              "tick": 8
+            },
+            "ground": {
+              "margin_m": 0.06487556699606173,
+              "pair": [
+                "floor",
+                "forearm"
+              ],
+              "status": "separated",
+              "tick": 7
+            },
+            "nonadjacent": {
+              "margin_m": 0.07670783297871044,
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "status": "separated",
+              "tick": 9
+            },
+            "stand": {
+              "margin_m": 0.06644187418653896,
+              "pair": [
+                "stand",
+                "upper_arm"
+              ],
+              "status": "separated",
+              "tick": 8
+            },
+            "wrist_interface": {
+              "margin_m": -5.242304792543329e-14,
+              "pair": [
+                "wrist_roll_body",
+                "forearm"
+              ],
+              "status": "contact_or_unresolved",
+              "tick": 59
+            }
+          },
+          "sampled_nonmount_pass": true,
+          "samples": 191,
+          "status_counts": {
+            "elbow_interface": {
+              "envelope_overlap": 191
+            },
+            "ground": {
+              "separated": 955
+            },
+            "nonadjacent": {
+              "separated": 1910
+            },
+            "stand": {
+              "separated": 955
+            },
+            "wrist_interface": {
+              "contact_or_unresolved": 191
+            }
+          }
+        }
+      },
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ]
+    }
+  ],
+  "content_sha256": "0468b4cca56f9966d70b8b7c6dfb344791559361fd2141798245e65db1eee646",
+  "original_outer_box": {
+    "2mm_225": {
+      "minima": {
+        "elbow_interface": {
+          "margin_m": -0.033325335351659234,
+          "pair": [
+            "upper_arm",
+            "forearm"
+          ],
+          "status": "envelope_overlap",
+          "tick": 119
+        },
+        "ground": {
+          "margin_m": 0.06776758282156642,
+          "pair": [
+            "floor",
+            "upper_arm"
+          ],
+          "status": "separated",
+          "tick": 0
+        },
+        "nonadjacent": {
+          "margin_m": 0.07697023999374028,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "separated",
+          "tick": 113
+        },
+        "stand": {
+          "margin_m": 0.06656782380519927,
+          "pair": [
+            "stand",
+            "upper_arm"
+          ],
+          "status": "separated",
+          "tick": 0
+        },
+        "wrist_interface": {
+          "margin_m": -5.1723882936582046e-14,
+          "pair": [
+            "wrist_roll_body",
+            "forearm"
+          ],
+          "status": "contact_or_unresolved",
+          "tick": 21
+        }
+      },
+      "sampled_nonmount_pass": true,
+      "samples": 163,
+      "status_counts": {
+        "elbow_interface": {
+          "envelope_overlap": 163
+        },
+        "ground": {
+          "separated": 815
+        },
+        "nonadjacent": {
+          "separated": 1630
+        },
+        "stand": {
+          "separated": 815
+        },
+        "wrist_interface": {
+          "contact_or_unresolved": 163
+        }
+      }
+    },
+    "2mm_275": {
+      "minima": {
+        "elbow_interface": {
+          "margin_m": -0.03336863568252685,
+          "pair": [
+            "upper_arm",
+            "forearm"
+          ],
+          "status": "envelope_overlap",
+          "tick": 10
+        },
+        "ground": {
+          "margin_m": 0.06758759604849597,
+          "pair": [
+            "floor",
+            "upper_arm"
+          ],
+          "status": "separated",
+          "tick": 8
+        },
+        "nonadjacent": {
+          "margin_m": 0.07661797013299851,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "separated",
+          "tick": 9
+        },
+        "stand": {
+          "margin_m": 0.0664255001739274,
+          "pair": [
+            "stand",
+            "upper_arm"
+          ],
+          "status": "separated",
+          "tick": 8
+        },
+        "wrist_interface": {
+          "margin_m": -5.1708216341004394e-14,
+          "pair": [
+            "wrist_roll_body",
+            "forearm"
+          ],
+          "status": "contact_or_unresolved",
+          "tick": 100
+        }
+      },
+      "sampled_nonmount_pass": true,
+      "samples": 168,
+      "status_counts": {
+        "elbow_interface": {
+          "envelope_overlap": 168
+        },
+        "ground": {
+          "separated": 840
+        },
+        "nonadjacent": {
+          "separated": 1680
+        },
+        "stand": {
+          "separated": 840
+        },
+        "wrist_interface": {
+          "contact_or_unresolved": 168
+        }
+      }
+    },
+    "3mm_225": {
+      "minima": {
+        "elbow_interface": {
+          "margin_m": -0.03333441709135622,
+          "pair": [
+            "upper_arm",
+            "forearm"
+          ],
+          "status": "envelope_overlap",
+          "tick": 48
+        },
+        "ground": {
+          "margin_m": 0.06775306896662668,
+          "pair": [
+            "floor",
+            "upper_arm"
+          ],
+          "status": "separated",
+          "tick": 50
+        },
+        "nonadjacent": {
+          "margin_m": 0.07700220365748928,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "separated",
+          "tick": 108
+        },
+        "stand": {
+          "margin_m": 0.06653296788204974,
+          "pair": [
+            "stand",
+            "upper_arm"
+          ],
+          "status": "separated",
+          "tick": 48
+        },
+        "wrist_interface": {
+          "margin_m": -5.171133326544752e-14,
+          "pair": [
+            "wrist_roll_body",
+            "forearm"
+          ],
+          "status": "contact_or_unresolved",
+          "tick": 22
+        }
+      },
+      "sampled_nonmount_pass": true,
+      "samples": 189,
+      "status_counts": {
+        "elbow_interface": {
+          "envelope_overlap": 189
+        },
+        "ground": {
+          "separated": 945
+        },
+        "nonadjacent": {
+          "separated": 1890
+        },
+        "stand": {
+          "separated": 945
+        },
+        "wrist_interface": {
+          "contact_or_unresolved": 189
+        }
+      }
+    },
+    "3mm_275": {
+      "minima": {
+        "elbow_interface": {
+          "margin_m": -0.03336188970671442,
+          "pair": [
+            "upper_arm",
+            "forearm"
+          ],
+          "status": "envelope_overlap",
+          "tick": 8
+        },
+        "ground": {
+          "margin_m": 0.06760954960076569,
+          "pair": [
+            "floor",
+            "upper_arm"
+          ],
+          "status": "separated",
+          "tick": 8
+        },
+        "nonadjacent": {
+          "margin_m": 0.07670783297871044,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "separated",
+          "tick": 9
+        },
+        "stand": {
+          "margin_m": 0.06644187418653896,
+          "pair": [
+            "stand",
+            "upper_arm"
+          ],
+          "status": "separated",
+          "tick": 8
+        },
+        "wrist_interface": {
+          "margin_m": -5.171250518967319e-14,
+          "pair": [
+            "wrist_roll_body",
+            "forearm"
+          ],
+          "status": "contact_or_unresolved",
+          "tick": 59
+        }
+      },
+      "sampled_nonmount_pass": true,
+      "samples": 191,
+      "status_counts": {
+        "elbow_interface": {
+          "envelope_overlap": 191
+        },
+        "ground": {
+          "separated": 955
+        },
+        "nonadjacent": {
+          "separated": 1910
+        },
+        "stand": {
+          "separated": 955
+        },
+        "wrist_interface": {
+          "contact_or_unresolved": 191
+        }
+      }
+    }
+  },
+  "original_outer_width_height_mm": [
+    50,
+    70
+  ],
+  "path_sources": {
+    "destination": "bc4ef38a2ae751999203a102a0d54d79f56082aab687dbce6ba85334a11d2ec4",
+    "first_hold": "5ea4b503ddaf469f3e4e5c3b243a445c2b675eb745798e7cba3dbbc5bdb788a2",
+    "inbound": "ad625a5e6eb35a8b4d737ecb721a714acad49089ba508f4bcdb5502abe0cd48f",
+    "outbound": "abda2a5e1dab40ae911b8a48f3782ff3dbcf8f076a3f7242085f32450bdedcbb"
+  },
+  "pose_sha256": {
+    "2mm_225": "289c844b6a3c602bcf8164d455e9a97b46986513f4d493c904bd2564a8d6ac19",
+    "2mm_275": "11c1f4e3e15640eede398407d18798d01d81dc3847a2d90166345852fe96f781",
+    "3mm_225": "f6353c24fd78d927614ce794a023aba81618af8ef195e16d0533d6e6d5b3f944",
+    "3mm_275": "33a388a8a5acc5d88bbb9255a1001a47caa14b1519d9a3476843cddf345f71c3"
+  },
+  "sample_hz": 48,
+  "schema": "daedalus.bc_detour_section_clearance.v1",
+  "scope": "Original historical poses applied to candidate geometry. Full-length outer boxes and aligned raised pedestal. Fixed stand mount excluded. Adjacent elbow and wrist areas reported separately: overlap of stock envelopes can require a joint cutout; contact is not evidence of a verified physical fit. Guarded positive separating-axis projection bounds sampled separation. Negative values are signed projection margins, not machined interference measurements. No continuous sweep, cables, motors, cutouts, mounts, payload solid, manufacturing tolerance or redesigned dynamics."
+}

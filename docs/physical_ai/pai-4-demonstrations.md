@@ -1868,3 +1868,18 @@ None of the 36 sections within the original 50 × 70 mm envelope passed. Three p
 The screen reuses eight distributed loads at the stress and deflection peaks of the four prior detours. These loads include the old tubes’ self-weight and inertia. The new mass and stiffness enter the screen, but a different trajectory or time sample may govern after dynamic replay. Mount compatibility, clearance, adapter mass, buckling and manufacturing feasibility remain open. The lightest candidate has 16.13 g remaining for any added mass.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_section_grid` for [all dimensions, governing loads and failures](embodiment-behavior-clone-detour-section-grid-v1.json).
+
+### Packaging of the candidate forearms
+
+We replayed the four archived detours at 48 Hz, including endpoints and counting each stage boundary once. Each candidate was evaluated at 711 joint poses. The table gives minimum signed projection margins in millimeters for oriented stock boxes.
+
+| Width × height × wall (mm) | Ground | Stand | Nonadjacent links | Elbow interface |
+|---|---:|---:|---:|---:|
+| Original 50 × 70 envelope | 67.588 | 66.426 | 76.618 | −33.369 |
+| 60 × 100 × 1.6 | 64.861 | 66.426 | 76.618 | −38.136 |
+| 70 × 90 × 1.6 | 67.588 | 66.426 | 76.618 | −38.136 |
+| 70 × 100 × 1.4 | 64.861 | 66.426 | 76.618 | −38.136 |
+
+All three candidates remained separated from the ground, stand and nonadjacent links at every sampled pose. The elbow boxes overlapped at every sample, including the original geometry. The wrist boxes were in contact or numerically unresolved. These measurements describe stock envelopes. Establishing actual joint fit requires the mounting faces, cutouts and hardware. The archived poses exclude trajectory changes from redesigned inertia and provide no bound between samples.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_section_clearance` for the [per-path margins and interface classifications](embodiment-behavior-clone-detour-section-clearance-v1.json).

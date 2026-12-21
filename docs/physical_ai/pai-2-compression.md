@@ -15962,3 +15962,17 @@ The source sets the left boundary at −5.000007 mm and the export sets the righ
 | 3 mm | −19.913 µm |
 
 Moving the ray cannot clear a 3 mm footprint in this gap. The geometric margin at 2.96 mm leaves little allowance for calibration uncertainty. Direct clipping of each enlarged footprint reproduced the calculated margins. Run `python -m scripts.workcell_pin_centering artifacts/beta/complex-workcell-001` for [the shared bounds and placement intervals](workcell-pin-centering-v1.json).
+
+### Alternative bench reference locations
+
+We checked all 23 gaps between the 24 rollers at Z = −200 mm. Each gap used a single X adjustment for the source and WEB 400 export, with independent ±3.5 mm shifts in X and Z. We clipped both neighboring rollers to the swept footprint and verified the limiting edges with direct rays.
+
+| Square width | Positive nominal margin | Positive centered margin | Centered margin above 10 µm |
+|---|---:|---:|---:|
+| 2 mm | 23 | 23 | 23 |
+| 2.95 mm | 10 | 18 | 15 |
+| 3 mm | 1 | 1 | 0 |
+
+The 10 µm column illustrates sensitivity to a small reserve. At 3 mm width, the sole positive centered margin was 0.0027 µm on the decoded meshes. At 2.95 mm width the gaps between rollers 04 and 05 and between 20 and 21 each provided approximately 25 µm after centering. They share no roller with the original 11–12 gap. Separate locations can still share calibration bias.
+
+Run `python -m scripts.workcell_pin_backup artifacts/beta/complex-workcell-001` for the [edge coordinates and feasible intervals](workcell-pin-backup-v1.json).

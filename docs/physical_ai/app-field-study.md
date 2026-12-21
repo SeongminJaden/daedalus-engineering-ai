@@ -1001,3 +1001,5 @@ For future APP geometry, verify [interior ray clearance](pai-2-compression.md#vi
 For a future approved APP export, apply the [finite footprint check](pai-2-compression.md#finite-footprints-at-the-bench-reference) to the local geometry. Require positive projected clearance before using a reference with an apparently clean median.
 
 Use the [shared opening calculation](pai-2-compression.md#common-center-for-the-bench-reference) on each future source and APP export pair. Recompute both edges before choosing a footprint.
+
+For a future approved APP comparison, verify [backup gaps](pai-2-compression.md#alternative-bench-reference-locations) against local roller edges. Record whether backup rays share rollers with the original reference before testing faults.

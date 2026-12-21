@@ -17,26 +17,26 @@ CENTER = fault.CENTER[0]
 LIMIT = .006
 
 
-def deck_check(mesh):
+def deck_check(mesh,center=CENTER):
     top = mesh.bounds[1,1]
     faces = mesh.triangles[(mesh.triangles[:,:,1]==top).all(axis=1)][:,:,[0,2]]
     edges = Counter((tuple(a),tuple(b)) for tri in faces for a,b in zip(tri,np.roll(tri,-1,axis=0)))
     for (a,b),count in edges.items():
-        if (np.minimum(a,b)<=CENTER+LIMIT).all() and (np.maximum(a,b)>=CENTER-LIMIT).all():
+        if (np.minimum(a,b)<=center+LIMIT).all() and (np.maximum(a,b)>=center-LIMIT).all():
             if count!=1 or edges[b,a]!=1:
                 raise ValueError("Deck boundary inside check window")
     return top
 
 
-def extrema(triangles,depth):
+def extrema(triangles,depth,center=CENTER):
     points = []
     for tri in triangles:
-        section = clip(tri,2,CENTER[1]-depth,1)
+        section = clip(tri,2,center[1]-depth,1)
         if len(section):
-            points.extend(clip(section,2,CENTER[1]+depth,-1))
+            points.extend(clip(section,2,center[1]+depth,-1))
     if not points:
         raise ValueError("No roller at requested depth")
-    p = np.asarray(points)[:,[0,2]]-CENTER
+    p = np.asarray(points)[:,[0,2]]-center
     if p[:,0].min()<=0<=p[:,0].max():
         raise ValueError("Roller overlaps central axis")
     return p[np.argmin(abs(p[:,0]))]
@@ -45,17 +45,21 @@ def extrema(triangles,depth):
 def window(path,digest):
     if sha256(path.read_bytes()).hexdigest()!=digest:
         raise ValueError("Changed scene")
+    return local_window(trimesh.load_scene(path,process=False).dump(),CENTER)
+
+
+def local_window(meshes,center):
     parts = []
-    for m in trimesh.load_scene(path,process=False).dump():
+    for m in meshes:
         lo,hi = m.bounds[:,[0,2]]
-        if (lo<=CENTER+LIMIT).all() and (hi>=CENTER-LIMIT).all():
+        if (lo<=center+LIMIT).all() and (hi>=center-LIMIT).all():
             parts.append((m.metadata["name"],m))
     bench, = [m for n,m in parts if n=="bench"]
-    top = deck_check(bench)
+    top = deck_check(bench,center)
     rollers = [(n,m) for n,m in parts if m.bounds[1,1]>top]
     if len(rollers)!=2 or any(not n.startswith("roller-") or m.bounds[0,1]<=top for n,m in rollers):
         raise ValueError("Unexpected obstruction")
-    depth,owner = first_hits(parts,1,1,*fault.CENTER.T)
+    depth,owner = first_hits(parts,1,1,*center.reshape(2,1))
     if owner[0]!="bench" or abs(depth[0]-top)>1e-10:
         raise ValueError("Unverified center")
     return parts,rollers,top

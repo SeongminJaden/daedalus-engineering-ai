@@ -3658,3 +3658,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Selection across both payloads](pai-4-demonstrations.md#structural-selection-under-two-loads) retains the 3 mm wall under a 300 g mass limit and 150 kPa stress limit. Both designs fail the joint 200 g and 150 kPa screen. The 2 mm arm reaches both dwell targets despite structural violations at 275 g.
 
 [Preliminary sizing](pai-4-demonstrations.md#rectangular-forearm-section-search) identifies three candidates outside the original section envelope. Check packaging along the archived trajectories before simulating the new mass distribution.
+
+[Candidate packaging](pai-4-demonstrations.md#packaging-of-the-candidate-forearms) retained positive external clearances at sampled poses. Overlapping elbow stock and unresolved wrist contact prevent a mounting verdict.
