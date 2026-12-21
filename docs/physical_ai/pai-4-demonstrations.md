@@ -1942,3 +1942,11 @@ Forward kinematics across 711 poses placed the elbow axis along local Z at the f
 Values use the thickest modeled tube wall. All three 56 mm pairings meet the mass cap at every wall case. The ribs straddle the joint planes and may overlap neighboring bodies. Bearings, bosses, fasteners beyond the previous allowance and load transfer require separate checks.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_bridge` for the [axis checks and mass estimates](embodiment-behavior-clone-detour-bridge-v1.json).
+
+### Rib interference outside the hub
+
+All three mass-feasible designs intersected the wrist stock beyond an illustrative 20 mm joint cube. We aligned each cube to the forearm at its joint origin and split the rib at the lower face. The outside wrist segment overlapped at all 711 poses for each design and each of three tube wall cases, giving 6,399 overlaps. All 6,399 corresponding elbow checks separated. Inside both cubes the model registered overlap in every case.
+
+The centered 3 mm axial rib extends across the wrist end plane. Moving the outer segment toward the forearm could avoid the wrist stock while preserving a connection inside the cube. The cube is a design assumption. The stock boxes omit bearing pockets and detailed interfaces, and the 48 Hz samples leave motion between poses unresolved.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_hub` for the [regional classifications](embodiment-behavior-clone-detour-hub-v1.json).

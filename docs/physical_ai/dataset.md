@@ -1558,3 +1558,5 @@ The [channel insert screen](embodiment-behavior-clone-detour-adapter-pair-v1.jso
 [Insert clearance witnesses](embodiment-behavior-clone-detour-insert-clearance-v1.json) preserve pose hashes and component minima for four pairings alongside the five earlier exclusions.
 
 The [bridge screen](embodiment-behavior-clone-detour-bridge-v1.json) retains five exclusions, one mass failure and three passing rib estimates with frozen trajectory hashes.
+
+The [hub replay](embodiment-behavior-clone-detour-hub-v1.json) retains six excluded combinations and separates internal engagement regions from external stock conflicts for the remaining three.

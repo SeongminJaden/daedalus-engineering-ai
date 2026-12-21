@@ -1013,3 +1013,5 @@ Future APP control only · Evaluate the [2 mm staggered footprint](pai-2-compres
 Future APP control only · Replay the [±0.25° source corner witnesses](pai-2-compression.md#yaw-sensitivity-of-staggered-references) at identical translations on the APP export.
 
 Future APP control only · Compare [area estimates](pai-2-compression.md#area-sampling-under-yaw) at identical source shifts with a separate APP bench datum.
+
+Future APP control only · Use [±0.27°](pai-2-compression.md#yaw-and-reference-acceptance) with 256² and 512² midpoint grids, recording all three sites and each omission independently.

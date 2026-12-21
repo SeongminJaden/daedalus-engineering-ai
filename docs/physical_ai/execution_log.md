@@ -18024,3 +18024,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Joint ribs](pai-4-demonstrations.md#reaching-the-joint-axes) retained three mass-feasible combinations. Next replay rib solids against adjacent stock and distinguish intended joint-region intersection from clearance outside a defined hub envelope.
 
 [Area sampling](pai-2-compression.md#area-sampling-under-yaw) found matching 1 mm decisions at six angles. Next isolate any source/export disagreement between 0.25° and 0.40° using shared translations and resolution checks, then evaluate the two-site vote. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Wrist conflict and reference decisions
+
+[Hub replay](pai-4-demonstrations.md#rib-interference-outside-the-hub) found 6,399 outside wrist overlaps. Next test a stepped wrist rib with the outer portion shifted proximally, retaining finite connecting material inside the hub, checking mass and external clearance.
+
+[Yaw decisions](pai-2-compression.md#yaw-and-reference-acceptance) differed at ±0.27° with one clear site missing. Full votes agreed. Next evaluate a fixed 2-of-3 protocol with abstentions and median fallback on these witnesses and archived harmful plane faults before closing the reference study. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

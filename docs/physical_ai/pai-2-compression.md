@@ -16031,3 +16031,16 @@ We integrated the first rotated footprint at each source corner witness, using t
 At −0.25° and +0.25°, rollers covered an estimated 1.009% and 1.348% of the source footprint respectively. Both means stayed within the 1 mm reference limit. At larger tested angles both assets exceeded it. Median errors were zero at all four resolutions. The 256 and 512 grid means differed by less than 0.01 mm in every pair. This isolated sample comparison leaves the full inspection decision untested.
 
 Run `python -m scripts.workcell_pin_yaw_area artifacts/beta/complex-workcell-001` for the [grid estimates](workcell-pin-yaw-area-v1.json).
+
+### Yaw and reference acceptance
+
+We evaluated 28 signed yaw angles from 0.26° through 0.39° in magnitude at 0.01° spacing. Each source and export pair used the same 3.5 mm X shift in the direction of yaw and −3.5 mm Z shift. The first site crossed the 1 mm mean-error threshold differently on the two meshes at two angles across all four resolutions.
+
+| Yaw | Source mean (mm), 512² | Export mean (mm), 512² |
+| ---: | ---: | ---: |
+| −0.27° | 1.242 | 0.604 |
+| +0.27° | 1.400 | 0.627 |
+
+Additional differences at +0.26° on the 64² grid and −0.28° on the 128² grid disappeared at higher resolutions. The two other footprints stayed clear, so every complete two-of-three vote accepted both meshes. Removing either clear site exposed the discrepancy at ±0.27°. The median stayed at the deck on both assets. These are local calibration outcomes with an unbiased corner fit. They do not establish a downstream pin classification error.
+
+Run `python -m scripts.workcell_pin_yaw_vote artifacts/beta/complex-workcell-001` for the [paired decisions](workcell-pin-yaw-vote-v1.json).

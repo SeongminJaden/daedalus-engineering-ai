@@ -3670,3 +3670,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Insert clearance](pai-4-demonstrations.md#insert-clearance-at-the-joints) leaves a joint interface to design at both ends.
 
 [Joint-axis reach](pai-4-demonstrations.md#reaching-the-joint-axes) constrains the rib mass before checking neighboring envelopes.
+
+[Rib interference](pai-4-demonstrations.md#rib-interference-outside-the-hub) excludes centered wrist ribs from the current stock model despite acceptable mass.

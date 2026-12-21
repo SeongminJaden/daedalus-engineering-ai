@@ -1,0 +1,715 @@
+{
+  "content_sha256": "cc2a314253913d7d0a5849a2f99ec0b7a6419648f27b408e63878c9d359459b4",
+  "hub_half_width_mm": 10.0,
+  "pose_sha256": {
+    "2mm_225": "289c844b6a3c602bcf8164d455e9a97b46986513f4d493c904bd2564a8d6ac19",
+    "2mm_275": "11c1f4e3e15640eede398407d18798d01d81dc3847a2d90166345852fe96f781",
+    "3mm_225": "f6353c24fd78d927614ce794a023aba81618af8ef195e16d0533d6e6d5b3f944",
+    "3mm_275": "33a388a8a5acc5d88bbb9255a1001a47caa14b1519d9a3476843cddf345f71c3"
+  },
+  "rows": [
+    {
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "results": {
+        "nominal": {
+          "elbow": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.000466176088537212,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.0005775396753876783,
+                "status": "envelope_overlap",
+                "tick": 10
+              }
+            },
+            "outside": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.009038629373298603,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.012639137806458242,
+                "status": "separated",
+                "tick": 10
+              }
+            }
+          },
+          "wrist": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000503372,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 46
+              }
+            },
+            "outside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000509252,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 131
+              }
+            }
+          }
+        },
+        "thick": {
+          "elbow": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.000466176088537212,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.0005775396753876783,
+                "status": "envelope_overlap",
+                "tick": 10
+              }
+            },
+            "outside": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.009038629373298591,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.012629633000996385,
+                "status": "separated",
+                "tick": 10
+              }
+            }
+          },
+          "wrist": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000503372,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 46
+              }
+            },
+            "outside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050904,
+                "history": "3mm_275",
+                "max_test_point_neighbor_interior_margin_m": 0.0012000000000000621,
+                "status": "envelope_overlap",
+                "tick": 87
+              }
+            }
+          }
+        },
+        "thin": {
+          "elbow": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.000466176088537212,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.0005775396753876783,
+                "status": "envelope_overlap",
+                "tick": 10
+              }
+            },
+            "outside": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.009038629373298628,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.012648642611920072,
+                "status": "separated",
+                "tick": 10
+              }
+            }
+          },
+          "wrist": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000503372,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 46
+              }
+            },
+            "outside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050921,
+                "history": "3mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.0012000000000000552,
+                "status": "envelope_overlap",
+                "tick": 10
+              }
+            }
+          }
+        }
+      },
+      "source_passes_mass": true
+    },
+    {
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "side_clearance_mm"
+        ],
+        "thick": [
+          "mass_g",
+          "side_clearance_mm"
+        ],
+        "thin": [
+          "side_clearance_mm"
+        ]
+      },
+      "results": null,
+      "source_passes_mass": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "results": null,
+      "source_passes_mass": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "results": {
+        "nominal": {
+          "elbow": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.000466176088537212,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.0005775396753876783,
+                "status": "envelope_overlap",
+                "tick": 10
+              }
+            },
+            "outside": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.009038629373298725,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.012163897533366427,
+                "status": "separated",
+                "tick": 10
+              }
+            }
+          },
+          "wrist": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000503372,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 46
+              }
+            },
+            "outside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050826,
+                "history": "3mm_275",
+                "max_test_point_neighbor_interior_margin_m": 0.0012000000000000621,
+                "status": "envelope_overlap",
+                "tick": 123
+              }
+            }
+          }
+        },
+        "thick": {
+          "elbow": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.000466176088537212,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.0005775396753876783,
+                "status": "envelope_overlap",
+                "tick": 10
+              }
+            },
+            "outside": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.009038629373298713,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.01215439272790457,
+                "status": "separated",
+                "tick": 10
+              }
+            }
+          },
+          "wrist": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000503372,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 46
+              }
+            },
+            "outside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000508107,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.0012000000000000621,
+                "status": "envelope_overlap",
+                "tick": 44
+              }
+            }
+          }
+        },
+        "thin": {
+          "elbow": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.000466176088537212,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.0005775396753876783,
+                "status": "envelope_overlap",
+                "tick": 10
+              }
+            },
+            "outside": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.009038629373298709,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.012173402338828257,
+                "status": "separated",
+                "tick": 10
+              }
+            }
+          },
+          "wrist": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000503372,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 46
+              }
+            },
+            "outside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000508283,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 44
+              }
+            }
+          }
+        }
+      },
+      "source_passes_mass": true
+    },
+    {
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "results": null,
+      "source_passes_mass": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "results": null,
+      "source_passes_mass": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "results": {
+        "nominal": {
+          "elbow": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.000466176088537212,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.0005775396753876783,
+                "status": "envelope_overlap",
+                "tick": 10
+              }
+            },
+            "outside": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.009038629373298598,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.012658147417381888,
+                "status": "separated",
+                "tick": 10
+              }
+            }
+          },
+          "wrist": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000503372,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 46
+              }
+            },
+            "outside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000509144,
+                "history": "3mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 43
+              }
+            }
+          }
+        },
+        "thick": {
+          "elbow": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.000466176088537212,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.0005775396753876783,
+                "status": "envelope_overlap",
+                "tick": 10
+              }
+            },
+            "outside": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.009038629373298628,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.012648642611920072,
+                "status": "separated",
+                "tick": 10
+              }
+            }
+          },
+          "wrist": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000503372,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 46
+              }
+            },
+            "outside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.001500000000050921,
+                "history": "3mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.0012000000000000552,
+                "status": "envelope_overlap",
+                "tick": 10
+              }
+            }
+          }
+        },
+        "thin": {
+          "elbow": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.000466176088537212,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.0005775396753876783,
+                "status": "envelope_overlap",
+                "tick": 10
+              }
+            },
+            "outside": {
+              "counts": {
+                "separated": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": 0.009038629373298582,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": -0.012667652222843759,
+                "status": "separated",
+                "tick": 10
+              }
+            }
+          },
+          "wrist": {
+            "inside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000503372,
+                "history": "2mm_225",
+                "max_test_point_neighbor_interior_margin_m": 0.001200000000000076,
+                "status": "envelope_overlap",
+                "tick": 46
+              }
+            },
+            "outside": {
+              "counts": {
+                "envelope_overlap": 711
+              },
+              "minimum": {
+                "guarded_axis_margin_m": -0.0015000000000509176,
+                "history": "3mm_275",
+                "max_test_point_neighbor_interior_margin_m": 0.0012000000000000621,
+                "status": "envelope_overlap",
+                "tick": 123
+              }
+            }
+          }
+        }
+      },
+      "source_passes_mass": true
+    },
+    {
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "mass_failures": [
+        "thick"
+      ],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "results": null,
+      "source_passes_mass": false
+    },
+    {
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "results": null,
+      "source_passes_mass": null
+    }
+  ],
+  "sample_hz": 48,
+  "schema": "daedalus.bc_detour_hub.v1",
+  "scope": "A 20 mm cube centered at each joint origin, aligned to forearm axes, designates a possible engagement region. Split the finite rib at local Y=-10 mm; the two solids share their boundary face. Strict overlap with the outside piece proves stock intersection beyond the hub; boundary contact remains unresolved. Interior overlap is diagnostic only. Synthetic adjacent full boxes, nominal and two tube-wall endpoints, sampled poses only; no real hub, pin, cutout, bearing, fastener or physical load path verified.",
+  "source_sha256": "e50d7931699bd8b3dd4e7ff9735eb84041d3e139b5d507bb297f49bb1c3a45fd"
+}

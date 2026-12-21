@@ -477,3 +477,5 @@ WEB 400 · [Finite staggered windows](pai-2-compression.md#finite-staggered-refe
 WEB 400 · [Yaw sensitivity](pai-2-compression.md#yaw-sensitivity-of-staggered-references) exposed a source-only roller hit at ±0.25° in offline replay. Inspection impact remains open.
 
 WEB 400 · [Area sampling](pai-2-compression.md#area-sampling-under-yaw) found matching 1 mm mean-error decisions at all six archived yaw witnesses. No new service issue.
+
+WEB 400 · [Yaw acceptance](pai-2-compression.md#yaw-and-reference-acceptance) diverged at ±0.27° with one clear site omitted. Full votes agreed. Offline control only.
