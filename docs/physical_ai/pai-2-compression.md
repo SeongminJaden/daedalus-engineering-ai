@@ -15288,3 +15288,19 @@ We shifted each single-row grid in 0.03125 mm increments over one pitch. Offsets
 At 0.125 mm the half-pitch shift detected all contacts while the aligned grid missed one. Both tested 64-ray grids detected all 14. The source and corrected paths remained clear in every screen. The finite sweep leaves intermediate shifts unresolved.
 
 Run `python -m scripts.workcell_probe_phase workcell_glb.low.glb` with the archived WEB 400 export for [station-level misses](workcell-web-400-probe-phase.json).
+
+### Continuous lateral phase
+
+For each of the 131 nominal stations we intersected mesh triangles at fixed X with the 13.5 mm probe disk, then projected the clipped segments onto Z. The source had no contacts. The WEB 400 export had a single contiguous interval at each of 14 stations. Projecting these intervals modulo ray pitch and intersecting across stations gives the fraction of a common grid shift that detects every contact.
+
+| Rays over 4 mm | Fraction of phase detecting all 14 |
+| ---: | ---: |
+| 4, 8 or 16 | 0% |
+| 32 | 36.768% |
+| 64 | 73.536% |
+| 87 | 99.963% |
+| 88 | 100% |
+
+The 64-ray screen passed both sampled shifts but misses at least one contact over 26.464% of the phase period. At X = 569 mm the narrowest interval spans 45.960 µm. Uniform pitch must fit this width, giving a minimum of 88 rays for arbitrary phase in this nominal model. At a shift of 0.041598 mm, direct ray evaluation at X = 569 mm gave a positive vertical gap of 0.00000143 mm with 87 rays and −0.00423 mm with 88. The 87-ray distinction is sensitive to geometric perturbations. The result covers floating-point mesh sections at fixed stations, without camera noise or physical validation.
+
+Run `python -m scripts.workcell_probe_sections workcell_glb.low.glb` on the archived export to reproduce [section intervals](workcell-web-400-probe-sections.json) and check every earlier discrete phase.

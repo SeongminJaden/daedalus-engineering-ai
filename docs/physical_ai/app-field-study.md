@@ -909,3 +909,5 @@ Compare axial standoff and full sphere distance at identical stations. The [WEB 
 For a future authorized APP export, compare center rays and a 65-ray lateral row against independent sphere distances on cable 2. The [WEB reference](pai-2-compression.md#lateral-ray-spacing) provides an offline control only.
 
 For the same future control, offset the 32-ray row by 0.0625 mm at fixed count. [Offline WEB results](pai-2-compression.md#grid-alignment-on-cable-2) changed with alignment. Record both grids before comparing devices.
+
+For a future APP mesh, recompute the narrowest contact interval before choosing ray count. The [88-ray threshold](pai-2-compression.md#continuous-lateral-phase) applies only to the archived WEB mesh and nominal stations.

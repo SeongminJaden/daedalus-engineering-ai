@@ -17712,3 +17712,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Both simulated arms](pai-4-demonstrations.md#second-calibration-move) completed 76 updates with frozen integral compensation but exceeded static limits at arrival. Next hold reference tick 72 from each actual arrival, resume integral feedback and score combined 250 ms dwell within 72 commands.
 
 [WEB 400 grid alignment](pai-2-compression.md#grid-alignment-on-cable-2) changed recall at 32 rays. Next intersect cable triangles with fixed-X sphere sections to bound lateral coverage between tested phases. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Second dwell and phase coverage
+
+[Both second holds](pai-4-demonstrations.md#second-calibration-dwell) timed out. Next compute the static acceleration compensation at reference tick 72 for each plant, compare with caps and final integral terms, and retain the failures before changing feedback or time.
+
+[WEB 400 sections](pai-2-compression.md#continuous-lateral-phase) required 88 uniform rays for arbitrary lateral phase on 131 nominal stations. Next quantify sensitivity to probe height at X = 569 mm and distinguish nominal coverage from robust coverage. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.

@@ -1454,3 +1454,5 @@ The [static compensation archive](embodiment-behavior-clone-static-compensation-
 The [extended wrist holds](embodiment-behavior-clone-wrist-extension-v1.json) inherit the parent trial and split. Preserve tick 72 as a timeout and store later qualifying windows as conditional observations of the same trajectory.
 
 The [second calibration move](embodiment-behavior-clone-ranked-leg-v1.json) shares the release trial split. Keep the two reference indices separate from the 76 elapsed controller updates. Motion completion and static readiness are distinct outcomes.
+
+Store both [second-stop timeouts](embodiment-behavior-clone-ranked-second-hold-v1.json) with their final integrals and velocities. Neither trial supplied a valid second static observation.

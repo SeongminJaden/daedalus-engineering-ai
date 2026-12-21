@@ -1233,3 +1233,16 @@ We carried both release states, including nonzero velocity, into a quintic move 
 Both arms completed the move within joint travel and torque limits. Arrival exceeded the 0.5 mm and 1 mm/s static limits in both trials. The 77 sampled poses cannot establish continuous clearance. Neither a second dwell nor a sensor reading is included.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_ranked_leg` to reproduce the [motion records](embodiment-behavior-clone-ranked-leg-v1.json).
+
+### Second calibration dwell
+
+At reference tick 72 we resumed integral feedback from the final moving command and carried each simulated joint position and velocity into a fresh 72-command hold. Neither arm achieved a 250 ms motion window or a 250 ms command-residual window in 1.5 s.
+
+| Wall | Final TCP error | Final speed | Updates at integral cap | Torque headroom | Minimum sampled clearance |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 1.423 mm | 4.456 mm/s | 24 | 6.475 N·m | 65.98 mm |
+| 3 mm | 0.975 mm | 1.219 mm/s | 0 | 6.294 N·m | 61.93 mm |
+
+Both trials exceeded 0.5 mm and 1 mm/s at the deadline. Neither clipped actuator torque or exceeded joint travel. The 2 mm arm ended at the wrist pitch cap of 5 rad/s². The 3 mm arm missed the deadline without reaching any cap. Compare the modeled equilibrium corrections before extending the hold. These residuals use computed gravity and do not establish sensor performance.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_ranked_second_hold` for the [second dwell records](embodiment-behavior-clone-ranked-second-hold-v1.json).
