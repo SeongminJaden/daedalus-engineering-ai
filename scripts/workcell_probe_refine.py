@@ -37,13 +37,13 @@ def pair(a, b, tri, error):
                 fraction=float(t),weights=weights.tolist(),shift_mm=shift.tolist())
 
 
-def refine(centers, triangles, error):
+def refine(centers, triangles, error, cap=.05):
     lo,hi = triangles.min(1),triangles.max(1)
-    lower, witness, count = .05,None,0
+    lower, witness, count = cap,None,0
     for i,(a,b) in enumerate(zip(centers,centers[1:])):
         delta = np.maximum(lo-np.maximum(a,b),np.minimum(a,b)-hi)-error
         gaps = np.linalg.norm(np.maximum(delta,0),axis=1)-scan.RADIUS
-        for j in np.flatnonzero(gaps <= .050001):
+        for j in np.flatnonzero(gaps <= cap+1e-6):
             result = pair(a,b,triangles[j],error)
             count += 1
             lower = min(lower,result["lower_mm"])

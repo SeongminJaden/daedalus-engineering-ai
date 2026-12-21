@@ -1487,3 +1487,16 @@ We reversed the reference quintic over 25 updates (0.521 s), starting from each 
 Neither trajectory violated travel limits or clipped torque. The stand and upper arm governed clearance at the 48 Hz samples. Both arrivals exceeded 1 mm/s, and the thicker arm also exceeded 0.5 mm position error. A destination hold is required before collecting another static observation.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_return` for the [paired return traces](embodiment-behavior-clone-detour-return-v1.json).
+
+### Destination dwell and detour duration
+
+Both simulated arms resumed integral feedback on return. Each required a fresh 250 ms interval satisfying motion and command limits. The command residuals passed at update 12 for both designs. Motion determined the outcome.
+
+| Wall | Outbound | First hold | Return | Destination hold | Elapsed time | Outcome |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 2 mm | 25 | 60 | 25 | 55 | 3.4375 s | Released |
+| 3 mm | 25 | 73 | 25 | 72 | 4.0625 s | Timeout |
+
+Counts are 48 Hz commands. The 3 mm trajectory already exceeded the first 72-command deadline by one update. Its continuation ended within the motion limits at 0.202 mm error and 0.859 mm/s speed, but the preceding dwell failed. Its elapsed time measures time to timeout. Neither design clipped torque or exceeded travel. Minimum sampled destination clearances were 66.636 and 66.617 mm respectively.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_destination` for the [destination windows and elapsed times](embodiment-behavior-clone-detour-destination-v1.json).

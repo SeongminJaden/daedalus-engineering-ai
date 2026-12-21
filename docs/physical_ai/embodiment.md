@@ -3604,3 +3604,5 @@ One additional 48 Hz command changed the 3 mm [release decision](pai-4-demonstra
 [Achieved release poses](pai-4-demonstrations.md#load-discrimination-at-the-achieved-poses) preserve exact-angle wall discrimination. Pose-dependent uncertainty has a smaller certified tolerance than a fixed offset across the same four poses.
 
 The [simulated return](pai-4-demonstrations.md#return-from-the-wrist-detour) finishes in 25 commands on both designs. Neither arrival meets the static speed limit. Include destination settling when estimating the cost of the extra observation.
+
+Including both holds, the [simulated detour](pai-4-demonstrations.md#destination-dwell-and-detour-duration) took 3.4375 s on the 2 mm arm. The 3 mm arm had yet to qualify after 4.0625 s under the extended first hold.

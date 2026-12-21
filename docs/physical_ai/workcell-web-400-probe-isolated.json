@@ -1,0 +1,187 @@
+{
+  "schema": "daedalus.probe_isolated.v1",
+  "isolated_sha256": "876fd073e6ed1d832b2b4b236537ce9f22fdc5ebe3267966492406ddd40de3c9",
+  "parent_sha256": "e0e81109c3e2669ba952fbb0c8db4a14c58048e5bc4faf2588b8674ce5ef6252",
+  "xyz_error_mm": [
+    0.5,
+    0.05,
+    1.0
+  ],
+  "cases": [
+    {
+      "mesh": "source",
+      "omitted_tick": null,
+      "lower_mm": 0.2549058039880823,
+      "status": "clear",
+      "candidates": 69,
+      "witness": {
+        "segment": 53,
+        "triangle": 4614,
+        "lower_mm": 0.2549058039880823,
+        "upper_mm": 0.2549058059879172,
+        "normal": [
+          0.003999968000382356,
+          -0.9999920000959988,
+          0.0
+        ],
+        "fraction": 0.7467170140162888,
+        "weights": [
+          0.9999999999999992,
+          6.999975055043961e-16,
+          1.08472419699406e-16
+        ],
+        "shift_mm": [
+          0.5,
+          -0.05,
+          8.940696716308594e-07
+        ]
+      }
+    },
+    {
+      "mesh": "source",
+      "omitted_tick": 48,
+      "lower_mm": 0.21323947065036827,
+      "status": "clear",
+      "candidates": 84,
+      "witness": {
+        "segment": 52,
+        "triangle": 1541,
+        "lower_mm": 0.2132394706506898,
+        "upper_mm": 0.21323947265071466,
+        "normal": [
+          0.003999968000389181,
+          -0.9999920000959988,
+          0.0
+        ],
+        "fraction": 0.7467330137602726,
+        "weights": [
+          0.0,
+          0.9999999999999996,
+          4.302049384667737e-16
+        ],
+        "shift_mm": [
+          0.5,
+          -0.05,
+          8.940696716308594e-07
+        ]
+      }
+    },
+    {
+      "mesh": "job_617",
+      "omitted_tick": null,
+      "lower_mm": 0.2846556747026306,
+      "status": "clear",
+      "candidates": 55,
+      "witness": {
+        "segment": 53,
+        "triangle": 1536,
+        "lower_mm": 0.2846556747026306,
+        "upper_mm": 0.28465567670889586,
+        "normal": [
+          0.003999968001328348,
+          -0.999992000095995,
+          0.0
+        ],
+        "fraction": 0.35206180658672515,
+        "weights": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "shift_mm": [
+          0.5,
+          -0.05,
+          -0.017604827880859375
+        ]
+      }
+    },
+    {
+      "mesh": "job_617",
+      "omitted_tick": 48,
+      "lower_mm": 0.2429893413696612,
+      "status": "clear",
+      "candidates": 61,
+      "witness": {
+        "segment": 52,
+        "triangle": 1520,
+        "lower_mm": 0.24298934137151038,
+        "upper_mm": 0.24298934337152636,
+        "normal": [
+          0.0039999680003867544,
+          -0.9999920000959988,
+          0.0
+        ],
+        "fraction": 0.3520778063319817,
+        "weights": [
+          0.9999999999999997,
+          2.3579992414507323e-18,
+          3.2940140375351253e-16
+        ],
+        "shift_mm": [
+          0.5,
+          -0.05,
+          -0.017604827880859375
+        ]
+      }
+    },
+    {
+      "mesh": "job_619",
+      "omitted_tick": null,
+      "lower_mm": 0.2394397144898673,
+      "status": "clear",
+      "candidates": 46,
+      "witness": {
+        "segment": 53,
+        "triangle": 2740,
+        "lower_mm": 0.23943971448998988,
+        "upper_mm": 0.23943971648991527,
+        "normal": [
+          0.0039999680003855965,
+          -0.9999920000959986,
+          0.0
+        ],
+        "fraction": 0.35264565192175734,
+        "weights": [
+          3.3524952035528465e-15,
+          0.9999999999999936,
+          3.0867983392730614e-15
+        ],
+        "shift_mm": [
+          0.5,
+          -0.05,
+          -0.016576647758498098
+        ]
+      }
+    },
+    {
+      "mesh": "job_619",
+      "omitted_tick": 48,
+      "lower_mm": 0.19777338115228824,
+      "status": "clear",
+      "candidates": 52,
+      "witness": {
+        "segment": 52,
+        "triangle": 2760,
+        "lower_mm": 0.19777338115228824,
+        "upper_mm": 0.19777338315259377,
+        "normal": [
+          0.003999968000326078,
+          -0.999992000095999,
+          0.0
+        ],
+        "fraction": 0.3526616516658126,
+        "weights": [
+          0.9999999999998715,
+          8.180090573052524e-14,
+          4.6657451748988964e-14
+        ],
+        "shift_mm": [
+          0.5,
+          -0.05,
+          -0.016576647758597574
+        ]
+      }
+    }
+  ],
+  "scope": "Cable 2 in world coordinates. 30 mm quintic, 500 mm/s scan, 48 Hz, 2 mm/s lift. No alignment adjustment. Clearance lower bound capped at 0.35 mm."
+}

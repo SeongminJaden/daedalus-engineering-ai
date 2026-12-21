@@ -15577,3 +15577,18 @@ For each nearby triangle and linear path segment we minimized the distance betwe
 All three paths clear the export in this geometric model. On the quintic path, omitting update 48 changes a small positive margin into possible contact under admissible registration. The previous contact witness remains valid. The intervals bound geometric clearance for the specified trajectory and exclude actuator and sensor uncertainty.
 
 Run `python -m scripts.workcell_probe_refine workcell_glb.low.glb` on the archived WEB 400 export for [bounds and feasible points](workcell-web-400-probe-refine.json).
+
+### Isolated cable under finite lift
+
+We verified that the isolated source reproduces cable 2 world triangles exactly and checked both archived export hashes, bounds and face counts. We applied no additional alignment. The 30 mm quintic ran at 500 mm/s with a 2 mm/s lift. Each column uses the same registration box.
+
+| Geometry | Intact clearance (µm) | Missing tick 48 (µm) |
+| --- | ---: | ---: |
+| Isolated source | 254.91 | 213.24 |
+| Isolated WEB 617 | 284.66 | 242.99 |
+| Isolated WEB 619 | 239.44 | 197.77 |
+| Full WEB 400 | 4.97 | ≤ −36.43 |
+
+Values are rounded geometric minima except for the full-scene omission, which uses a feasible upper bound. All isolated cases retain clearance. Jobs 619 and 400 share the Real-time Render preset. Their different outcomes show why an isolated cable test cannot establish whole-scene clearance. These archived meshes do not identify which optimizer step caused the difference.
+
+Run `python -m scripts.workcell_probe_isolated job617.glb job619.glb` for the [isolated bounds](workcell-web-400-probe-isolated.json). See the [full-scene contact witness](workcell-web-400-probe-slew.json) and [intact bounds](workcell-web-400-probe-refine.json).

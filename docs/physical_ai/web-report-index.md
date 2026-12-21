@@ -411,3 +411,5 @@ WEB 400 offline [held lift commands](pai-2-compression.md#causal-lift-commands) 
 WEB 400 [finite lift rate](pai-2-compression.md#finite-lift-rate-and-probe-contact) extends the existing cable evidence. A 2 mm/s lift with update 48 missing admits export contact while the source remains clear. No duplicate report.
 
 WEB 400 [separating planes](pai-2-compression.md#resolving-the-three-uncertain-lift-paths) resolve all three previously uncertain paths as clear. The intact quintic and omission 48 form a matched control pair for the existing cable report.
+
+WEB 400, 617 and 619 [finite lift controls](pai-2-compression.md#isolated-cable-under-finite-lift) close the offline comparison. The intact and missing-update trajectories clear both isolated exports. Await organizer feedback on the existing cable report.

@@ -17826,3 +17826,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Return simulation](pai-4-demonstrations.md#return-from-the-wrist-detour) completed both 25-command legs without clipping or travel violations. Next resume feedback from each arrival and measure the first combined destination dwell within 72 commands. Compare elapsed detour time including both holds and preserve the original 3 mm timeout.
 
 [Projection bounds](pai-2-compression.md#resolving-the-three-uncertain-lift-paths) resolved all three uncertain export paths as clear. Next evaluate the intact and missing-48 quintic paths at 2 mm/s on the archived isolated cable control from job 619 after verifying frame correspondence. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Destination dwell and isolated controls
+
+[Destination hold](pai-4-demonstrations.md#destination-dwell-and-detour-duration) released the 2 mm design after 165 total commands. The 3 mm design timed out after 195 including an extended first hold. Next continue only the destination timeout up to 24 ticks with unchanged feedback and continuous window history. Preserve both deadline failures.
+
+[Isolated controls](pai-2-compression.md#isolated-cable-under-finite-lift) completed the finite lift comparison. Close cable testing pending replies. Next audit existing shared workcell perception evidence for an untested instance-level camera failure and define a bounded offline control. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.

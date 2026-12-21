@@ -947,3 +947,5 @@ For future APP geometry, distinguish the [causal hold](pai-2-compression.md#caus
 Future APP control for a verified export can compare the 2 and 4 mm/s [finite lift rates](pai-2-compression.md#finite-lift-rate-and-probe-contact) with quintic tick 48 missing. Recompute the nearest vertex and validate the coordinate frame before comparing. The current evidence covers WEB only.
 
 The intact quintic control at 2 mm/s has only [4.965 µm of modeled WEB clearance](pai-2-compression.md#resolving-the-three-uncertain-lift-paths). Pair it with omission 48 on any future eligible APP export. Recompute the geometry and retain independent mesh hashes.
+
+For a future eligible APP comparison, keep the full scene and [isolated cable](pai-2-compression.md#isolated-cable-under-finite-lift) in one coordinate frame. The WEB results show that isolated clearance does not establish full-scene clearance.

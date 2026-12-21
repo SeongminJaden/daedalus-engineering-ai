@@ -1492,3 +1492,5 @@ The [3 mm continuation](embodiment-behavior-clone-detour-extension-v1.json) shar
 The [achieved pose fits](embodiment-behavior-clone-detour-achieved-v1.json) distinguish command issue from release. Keep gravity predictions, applied commands and missing sensor readings in separate fields. Preserve unresolved uncertainty cases.
 
 The [return traces](embodiment-behavior-clone-detour-return-v1.json) inherit the release histories. Keep the 3 mm extended deadline flag and distinguish motion completion from qualification for another static reading.
+
+The [destination records](embodiment-behavior-clone-detour-destination-v1.json) separate time to release from time to timeout. The 3 mm continuation inherits the first hold failure and adds a destination timeout.
