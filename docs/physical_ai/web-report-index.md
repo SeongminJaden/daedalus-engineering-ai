@@ -167,3 +167,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Workcell position grid](pai-2-compression.md#workcell-position-grid) uses the job 400 source locally. A half-pitch origin change at 40 µm reverses 36 projected clearance decisions with no loss of closure. This control does not identify a WEB failure mechanism.
 
 [Placement order](pai-2-compression.md#rounding-before-or-after-placement) changed 20 of 36 projected insertion outcomes in a local control. No additional report was submitted.
+
+[Shared mesh binding audit](pai-2-compression.md#shared-mesh-binding-audit) distinguishes expansion from a placement error in local controls. The existing WEB upload remains unprocessed pending a verified quote.

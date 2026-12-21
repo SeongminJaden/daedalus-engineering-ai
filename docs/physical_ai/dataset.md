@@ -1246,3 +1246,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Estimator geometry](embodiment.md#estimator-geometry-on-the-thicker-forearm) records the section used by each model, the common pre-update observation digest and the signed base-frame Y error. The known wall is privileged simulation information. Keep the three cases together and count only the geometry-corrected replay as new.
 
 [Velocity grid on the thicker forearm](embodiment.md#velocity-grid-on-the-thicker-forearm) retains one raw observation digest and two quantized digests. Reuse the earlier half-step case within its existing split. The zero-origin case contributes one additional simulation.
+
+[Two-origin design comparison](embodiment.md#two-origin-design-comparison) is a derived ranking of four archived trajectories. It adds zero episodes. Keep the parent hashes, pose digests, governing phases, feasibility failures and both geometry assignments when exporting the ranking.

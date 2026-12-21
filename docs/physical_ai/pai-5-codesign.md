@@ -218,3 +218,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Estimator geometry](embodiment.md#estimator-geometry-on-the-thicker-forearm) gave the lowest terminal position error among three simulated 5.96 mm cases. The other two led on transfer RMS and endpoint orientation respectively. Preserve all three objectives in design comparisons.
 
 [Velocity grid on the thicker forearm](embodiment.md#velocity-grid-on-the-thicker-forearm) shows a reversal of signed Y error under a half-step change in sensor origin. Compare terminal position, orientation and transfer limits jointly across sensor settings.
+
+[Two-origin design comparison](embodiment.md#two-origin-design-comparison) retains both feasible candidates. The 5.94 mm pair has lower observed worst position, angle and tracking errors. The 5.96 mm pair has lower modeled peak displacement. Ranking uses no scalar weights.

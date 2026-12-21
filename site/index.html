@@ -165,6 +165,8 @@
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#estimator-geometry-on-the-thicker-forearm">Compare three estimation rules</a></p>
 <p>With the 5.96 mm estimator, changing the velocity grid origin increased final position error from 55.27 to 262.00 µm and reduced angle error from 3.672 to 2.036 mrad. Both simulations confirmed dwell at 2.25 s.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#velocity-grid-on-the-thicker-forearm">Check sensitivity to the sensor grid</a></p>
+<p>Across two sensor origins, the thinner design had lower worst observed position, angle and tracking errors. The thicker design reduced peak modeled displacement by 3.25 nm.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#two-origin-design-comparison">Compare both design pairs</a></p>
 <p>In the preliminary command screen, the largest sampled shoulder torque was 4.5423 N·m at station 02 with a 0.55 kg load. The command used a 0.50 kg model. The 10 N·m limit applies to shoulder output.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-commands-v1.json">Compensated commands and sampled load checks</a></p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-transfer-qualification-v1.json">Joint trajectories and kinematic limits</a></p>
@@ -258,6 +260,8 @@
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#workcell-position-grid">Inspect the workcell grid experiment</a></p>
 <p>At a 36 µm grid pitch, rounding the shared bushing before placement preserved 36 clear axes. Rounding after placement preserved 16. Moving the grid by half a step blocked every axis in both cases.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#rounding-before-or-after-placement">Compare rounding order</a></p>
+<p>Moving one shared bushing by 100 µm reversed the pin clearance decision while preserving all 147 names and 14 mesh references.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#shared-mesh-binding-audit">Inspect the placement controls</a></p>
 <h3>Where does coordinate precision matter?</h3>
 <p>With translation (64, 64, −64) m stored on a GLB node, all 12 local comparisons recovered the original signal using double precision. Rounding world positions to single precision before inversion moved the reference 2.205 µm in depth. All 12 comparisons then failed the ±1 µm depth check.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-2-compression.md#glb-node-precision">Review node and vertex precision controls</a></p>

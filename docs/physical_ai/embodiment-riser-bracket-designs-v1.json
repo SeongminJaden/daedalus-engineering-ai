@@ -1,0 +1,161 @@
+{
+  "command_sha256": "b20c7e2e4d276dd38ae0cecbfa65fe64f7e1d13c8c84de36bfe095be1ebbf5d7",
+  "designs": [
+    {
+      "design": "wall_594_estimator_592",
+      "dominated_by": [],
+      "eligible": true,
+      "failure_reasons": [],
+      "forearm_mass_kg": 0.7844183826092309,
+      "mass_margin_kg": 0.0055816173907691224,
+      "model_walls_mm": {
+        "estimator": 5.92,
+        "plant": 5.94,
+        "predictor": 5.92,
+        "structure": 5.94,
+        "torque": 5.94
+      },
+      "nondominated": true,
+      "objective_ranks": {
+        "peak_displacement_m": 2,
+        "terminal_angle_rad": 1,
+        "terminal_position_m": 1,
+        "tracking_rms_m": 1
+      },
+      "phase_cases": [
+        {
+          "minimum_torque_margin_nm": 4.93778699477615,
+          "peak_displacement_m": 9.633178467830907e-07,
+          "pose_sha256": "b54bb8c0bf89ca72b46bf0b627a9fdc98f95edd302a51667a276f0f094f3d205",
+          "terminal_angle_rad": 8.426915474574487e-05,
+          "terminal_position_m": 5.780668207206169e-05,
+          "tracking_rms_m": 0.008321812332650804,
+          "velocity_phase": 0.5
+        },
+        {
+          "minimum_torque_margin_nm": 4.937790003786079,
+          "peak_displacement_m": 9.63265292573015e-07,
+          "pose_sha256": "0e7e4dd2cc650bdace4c49886c0d5ea68592fd3d3409b7b0557511aa7bf4cd24",
+          "terminal_angle_rad": 7.697583150968022e-05,
+          "terminal_position_m": 7.687059868051678e-05,
+          "tracking_rms_m": 0.00832486491292004,
+          "velocity_phase": 0.0
+        }
+      ],
+      "worst_observed": {
+        "peak_displacement_m": {
+          "value": 9.633178467830907e-07,
+          "velocity_phases": [
+            0.5
+          ]
+        },
+        "terminal_angle_rad": {
+          "value": 8.426915474574487e-05,
+          "velocity_phases": [
+            0.5
+          ]
+        },
+        "terminal_position_m": {
+          "value": 7.687059868051678e-05,
+          "velocity_phases": [
+            0.0
+          ]
+        },
+        "tracking_rms_m": {
+          "value": 0.00832486491292004,
+          "velocity_phases": [
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "design": "wall_596_estimator_596",
+      "dominated_by": [],
+      "eligible": true,
+      "failure_reasons": [],
+      "forearm_mass_kg": 0.7868722605784615,
+      "mass_margin_kg": 0.0031277394215385446,
+      "model_walls_mm": {
+        "estimator": 5.96,
+        "plant": 5.96,
+        "predictor": 5.92,
+        "structure": 5.96,
+        "torque": 5.94
+      },
+      "nondominated": true,
+      "objective_ranks": {
+        "peak_displacement_m": 1,
+        "terminal_angle_rad": 2,
+        "terminal_position_m": 2,
+        "tracking_rms_m": 2
+      },
+      "phase_cases": [
+        {
+          "minimum_torque_margin_nm": 4.931277037632619,
+          "peak_displacement_m": 9.600674024143415e-07,
+          "pose_sha256": "37b3cc3b1e6f17ded391242fbdfbb19bcbadc99afbb09c2a9a95872e2bf1975a",
+          "terminal_angle_rad": 0.0036720451675491448,
+          "terminal_position_m": 5.52715676822349e-05,
+          "tracking_rms_m": 0.00832988327046791,
+          "velocity_phase": 0.5
+        },
+        {
+          "minimum_torque_margin_nm": 4.9313273008291665,
+          "peak_displacement_m": 9.593131798516962e-07,
+          "pose_sha256": "7173038cfb4722371a675b467df33b0c602b4173993fee28cced2a7c4621f586",
+          "terminal_angle_rad": 0.002036025395084338,
+          "terminal_position_m": 0.0002620030668462003,
+          "tracking_rms_m": 0.00837467786640784,
+          "velocity_phase": 0.0
+        }
+      ],
+      "worst_observed": {
+        "peak_displacement_m": {
+          "value": 9.600674024143415e-07,
+          "velocity_phases": [
+            0.5
+          ]
+        },
+        "terminal_angle_rad": {
+          "value": 0.0036720451675491448,
+          "velocity_phases": [
+            0.5
+          ]
+        },
+        "terminal_position_m": {
+          "value": 0.0002620030668462003,
+          "velocity_phases": [
+            0.0
+          ]
+        },
+        "tracking_rms_m": {
+          "value": 0.00837467786640784,
+          "velocity_phases": [
+            0.0
+          ]
+        }
+      }
+    }
+  ],
+  "frontier": [
+    "wall_594_estimator_592",
+    "wall_596_estimator_596"
+  ],
+  "limits": {
+    "displacement_limit_m": 1e-06,
+    "loss_fraction": 0.1,
+    "mass_cap_kg": 0.79,
+    "nominal_nm_rad": 2030000,
+    "required_margin_nm_rad": 36500,
+    "tracking_cap_m": 0.00842
+  },
+  "physical_payload_kg": 0.55,
+  "schema": "daedalus.riser_bracket_designs.v1",
+  "scope": "Four objectives minimized independently at the worst observed origin (0 or 0.5), subject to archived sampled checks, forearm mass cap and torque limits. Ties retained. Two paired plant/estimator choices on one synthetic path; unobserved sensor phases and hardware unassessed.",
+  "source_sha256": {
+    "embodiment-riser-bracket-phase-v1.json": "b52151f8d73578ef04c9f4ade9f8e4b777e013391caea650388a651e5b9b7907",
+    "embodiment-riser-bracket-wall-phase-v1.json": "c38f721f30fecc90f9b07c756c9440bb4628662948cd4856838f1d5ed88a9169",
+    "embodiment-riser-bracket-wall-v1.json": "548946948e8dba084c38e1452d33e5e01c4ef1be8c23c5a6a90907742e1e7dc0"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "daedalus.workcell_binding_audit.v1",
+  "probe_node": "bushing-0-1",
+  "pin_diameter_mm": 19.96,
+  "center_limit_um": 0.15,
+  "extent_limit_um": 0.3,
+  "identity": {
+    "sha256": "ea5627500f0730ccdfc96921884e799edd52396a2098e110090acc2851062e75",
+    "probe_gap_um": 16.966249854860962,
+    "named_matches": 147,
+    "missing_names": [],
+    "extra_names": [],
+    "split_groups": {},
+    "merged_sources": [],
+    "center_shift_um": {},
+    "extent_change_um": {},
+    "referenced_meshes": 14,
+    "bindings_and_bounds_match": true
+  },
+  "expanded": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "probe_gap_um": 16.966183339475748,
+    "named_matches": 147,
+    "missing_names": [],
+    "extra_names": [],
+    "split_groups": {
+      "bin-0": 4,
+      "bushing-0-0": 36,
+      "cable-0": 4,
+      "cable-1": 4,
+      "leg-0-0": 4,
+      "pin-00-0": 48,
+      "rail-0": 2,
+      "rim-x-0-0": 8,
+      "rim-z-0-0": 8,
+      "roller-00": 24,
+      "terminal-0": 2
+    },
+    "merged_sources": [],
+    "center_shift_um": {},
+    "extent_change_um": {},
+    "referenced_meshes": 147,
+    "bindings_and_bounds_match": false
+  },
+  "scope": "Named mesh partitions and axis-aligned bounds only. Missing names do not prove lost geometry.",
+  "shift_x_100um": {
+    "sha256": "c618785ea70511906d6722b765ecbf47b4092918f12b0c65570c0b54123ddfaf",
+    "probe_gap_um": -82.98219836472623,
+    "named_matches": 147,
+    "missing_names": [],
+    "extra_names": [],
+    "split_groups": {},
+    "merged_sources": [],
+    "center_shift_um": {
+      "bushing-0-1": 100.00000000000287
+    },
+    "extent_change_um": {},
+    "referenced_meshes": 14,
+    "bindings_and_bounds_match": false
+  },
+  "removed_node": {
+    "sha256": "0ce03981db83d625379cc43f183557a97a3863bdf3d8c4791d2ca84b752d3e4c",
+    "probe_gap_um": null,
+    "named_matches": 146,
+    "missing_names": [
+      "bushing-0-1"
+    ],
+    "extra_names": [],
+    "split_groups": {},
+    "merged_sources": [],
+    "center_shift_um": {},
+    "extent_change_um": {},
+    "referenced_meshes": 14,
+    "bindings_and_bounds_match": false
+  }
+}

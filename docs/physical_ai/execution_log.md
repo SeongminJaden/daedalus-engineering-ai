@@ -17182,3 +17182,9 @@ Reuse the existing asset without uploading again. Check for a documented quote-o
 ### Estimator grid robustness — 2026-12-21 KST
 
 [Zero-origin replay](embodiment.md#velocity-grid-on-the-thicker-forearm) retained dwell and structural feasibility but increased terminal position error to 262.00 µm. Next implement a two-origin design comparison using the existing 5.94 and 5.96 mm traces. Rank the worst observed endpoint position, angle, tracking and deflection jointly, with mass and actuator constraints. Label the distinct estimator geometries explicitly and preserve nondominated alternatives.
+
+### Two-origin ranking and instance controls — 2026-12-21 KST
+
+[Design ranking](embodiment.md#two-origin-design-comparison) kept both designs. Next run the missing zero-origin case for a 5.96 mm plant with the original 5.92 mm estimator. Combine it with the archived half-step case to compare thickness at fixed estimator geometry. Preserve the existing torque and prediction models and all feasibility failures.
+
+[Binding audit](pai-2-compression.md#shared-mesh-binding-audit) distinguished expansion, deletion and a single 100 µm offset. Next check whether overhead label and depth probes can distinguish a renamed instance from removal or misregistration at the same site. WEB still showed 17 New reports without replies and changelog 2.0.16. Reuse the uploaded asset only after verifying a quote. No upload, run or spending this cycle. APP eligibility remains unverified.

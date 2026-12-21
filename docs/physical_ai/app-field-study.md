@@ -703,3 +703,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Placement order](pai-2-compression.md#rounding-before-or-after-placement) provides a local control for future APP testing. Record shared mesh bindings, instance transforms and each fixed-axis gap. Compare the decoded asset with the original axes even if its mesh count changes. No APP run has taken place.
 
 The 21 December guide check confirmed Ubuntu 24.04 x86-64, a supported NVIDIA GPU with at least 16 GB VRAM and a bundled CUDA 12.8 runtime. Retain the [shared workcell](workcell-reuse-001.glb) locally for a matched APP trial after entitlement, cloud eligibility and billing are confirmed. The WEB upload has no optimizer output yet.
+
+Use the [binding audit](pai-2-compression.md#shared-mesh-binding-audit) on a decoded APP export of the shared scene. The local displacement and deletion controls test the evaluator independently of the service. Record missing names separately from physical absence.

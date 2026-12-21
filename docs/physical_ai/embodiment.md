@@ -3312,3 +3312,16 @@ The [paired replay](embodiment-riser-bracket-wall-phase-v1.json) shifts the velo
 Both passed the sampled checks with dwell at 2.25 s and no clipping. The zero-origin fit left 45.32 µm of transfer RMS margin. It improved angular error while increasing final position error by a factor of 4.74. The earlier 55.27 µm endpoint result depends on the sensor grid. Comparing these two settings cannot establish a distribution over sensor errors.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_wall_phase`.
+
+### Two-origin design comparison
+
+The [paired design ranking](embodiment-riser-bracket-designs-v1.json) reuses four simulations with a common command and 550 g payload. Each candidate must pass both observed velocity grid origins, including the mass, actuator, travel, dwell and structural checks. For each objective we minimize the larger of the two observed values. A design dominates another if it is at least as good on all four objectives and better on at least one.
+
+| Forearm / estimator wall | Position | Angle | Transfer RMS | Peak displacement | Mass allowance left |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5.94 / 5.92 mm | 76.87 µm | 0.0843 mrad | 8.3249 mm | 0.96332 µm | 5.58 g |
+| 5.96 / 5.96 mm | 262.00 µm | 3.6720 mrad | 8.3747 mm | 0.96007 µm | 3.13 g |
+
+Both designs remain on the Pareto frontier. The thinner pair leads on three error measures. The thicker pair reduces modeled peak displacement by 3.25 nm. For both pairs, zero origin governed position and tracking, and half step governed angle and displacement. The table combines extrema from different runs. The comparison changes estimator geometry along with the forearm, so it cannot isolate a thickness effect.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_designs`. This ranks two candidate pairs on one synthetic trajectory. The extrema cover only the sampled origins.

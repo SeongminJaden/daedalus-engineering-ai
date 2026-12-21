@@ -14040,3 +14040,18 @@ On 21 December 2026 the WEB Optimizer accepted [workcell-reuse-001.glb](workcell
 The run used the configuration screen only. Selecting Modeled Asset, Real-time Render, automatic quality and GLB led to a ready preflight with zero advisories. The English WEB guide asks testers to check the amount in step 05. The observed footer described charging at job start and the button read “Run Optimization” without an amount. The manual report asks for the amount or a clear indication that the next step only displays a quote. A later dialog was not inspected. No optimization or billing fault was observed.
 
 Use the existing upload for any future run. Compare decoded output with the [shared reference](workcell-reuse-001.json) and original source using the same target axes and camera rays.
+
+### Shared mesh binding audit
+
+The [decoded controls](workcell-binding-audit-v1.json) compare each named placement with the [shared workcell](workcell-reuse-001.glb). Mesh identifiers may change. The audit compares which nodes refer to the same mesh, then checks world bounding box centers and extents separately. Center and extent thresholds are 0.15 and 0.30 µm respectively. These numerical tolerances come from the source conversion check.
+
+| Local input | Names matched | Referenced meshes | Gap at bushing-0-1 |
+| --- | ---: | ---: | ---: |
+| Shared reference | 147 | 14 | +16.966 µm |
+| Original expanded scene | 147 | 147 | +16.966 µm |
+| One instance moved 100 µm along X | 147 | 14 | −82.982 µm |
+| One instance removed | 146 | 14 | Unavailable |
+
+Expansion split 11 groups without exceeding the bounds thresholds. Moving one instance retained sharing and reversed the 19.96 mm pin decision on the original axis. A missing name in an unknown export could also reflect renaming. Matching bounds cannot establish surface or orientation fidelity.
+
+Run `python -m scripts.workcell_binding_audit` for the controls. Add `--candidate result.glb` for a decoded candidate. Keep the input digest and compare camera rays independently.
