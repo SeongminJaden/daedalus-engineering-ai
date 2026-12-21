@@ -989,3 +989,5 @@ For an approved APP export, regenerate independent three-section labels before u
 After obtaining independent retention labels, replay the [integer crop displacement test](pai-2-compression.md#registration-limits-for-sparse-roller-inspection) on an approved APP export. Record distinct ray sets separately from repeated shift-phase combinations.
 
 For future [selective reinspection](pai-2-compression.md#selective-roller-reinspection), verify vertical registration independently and count only additional rays in the nested second pass. Keep APP results separate from the WEB-derived rule.
+
+For a future approved APP scene, verify all four [bench reference rays](pai-2-compression.md#vertical-reference-for-sparse-reinspection) before correcting crown heights. Record missing or obstructed references independently.

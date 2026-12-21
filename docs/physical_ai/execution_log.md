@@ -17952,3 +17952,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Updating after two commands](pai-4-demonstrations.md#shortest-centered-estimate) recovered three first holds. Next compare 192 and 384 Hz plant integration with the same 48 Hz controller for the 3 mm arm at 275 g. Preserve the deadline, examine tick 60 speed and recompute the estimator from each trajectory.
 
 [Selective reinspection](pai-2-compression.md#selective-roller-reinspection) matched dense decisions within ±3.5 mm with 41.24 modeled rays per export site. Next test vertical datum sensitivity and an independent deck reference for the height rule. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Plant rate and deck reference
+
+[Plant integration](pai-4-demonstrations.md#integration-rate-sensitivity) preserved the 3 mm, 275 g timeout at 192 and 384 Hz. Next evaluate the previous destination proportional gain of 39.6 s⁻² at the first hold for all four two-command arrivals with the original limits. Preserve the 36 s⁻² baseline and check for regressions.
+
+[Deck referencing](pai-2-compression.md#vertical-reference-for-sparse-reinspection) corrected the common height offsets in the sparse inspection sweep. Next compare a planar reference to the median under tilt with a withheld validation point. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

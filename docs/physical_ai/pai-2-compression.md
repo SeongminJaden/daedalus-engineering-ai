@@ -15875,3 +15875,19 @@ We then added a scene-specific check. If any sparse sample falls between 770 and
 Within ±3.5 mm the combined rule passed all 3,600 shift-phase layouts. It refined 16,640 of 172,800 export site evaluations, averaging 41.24 rays per site. These are modeled query counts from archived rasters. The rule was developed on this scene, repeated layouts share rays and the result does not establish transfer to different axle heights.
 
 Run `python -m scripts.workcell_pin_refinement` for [trigger counts and missed cases](workcell-pin-refinement-v1.json).
+
+### Vertical reference for sparse reinspection
+
+We added a common vertical translation in 1 mm increments from −15 to +15 mm to the simulated roller heights and four independent bench measurements. The reference rays crossed X coordinates −50 and 1210 mm with Z coordinates −300 and −100 mm. All first hits belonged to the bench. The median height was 740.0000 mm in the source and 739.9653 mm in WEB export 400. We subtracted the measured median minus 740 mm from each crown height. Relief, a difference of percentiles, is invariant to the translation.
+
+| Height bias | Failed layouts before correction | Failed layouts after correction |
+|---:|---:|---:|
+| −15 mm | 360 | 0 |
+| −6 mm | 3 | 0 |
+| −5 through +5 mm | 0 at each step | 0 at each step |
+| +6 mm | 96 | 0 |
+| +15 mm | 216 | 0 |
+
+At every tested bias, correction restored all 3,600 shift-phase layouts within the ±3.5 mm lateral range and retained 16,640 export refinements. The four reference rays are shared across all sites. These simulated offsets do not model tilt, nonuniform depth errors or reference occlusion.
+
+Run `python -m scripts.workcell_pin_vertical artifacts/beta/complex-workcell-001` for the [reference heights and bias sweep](workcell-pin-vertical-v1.json).

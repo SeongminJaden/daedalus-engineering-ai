@@ -1781,3 +1781,16 @@ After two applied commands and three observed positions, the estimator has one c
 The earlier estimate reduced arrival error in all four simulations. Minimum torque headroom rose from 6.089 to 6.124 N·m and minimum sampled clearance from 66.260 to 66.426 mm. No command clipped. At 275 g the 3 mm arm reached 1.0019 mm/s at tick 60, the first sample of its last possible dwell window. All twelve following samples were below 1 mm/s. This narrow miss warrants a time-step check before changing the controller.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_mass` for [paired histories](embodiment-behavior-clone-detour-two-mass-v1.json). The simulation excludes noise, processing delay and return motion.
+
+### Integration rate sensitivity
+
+We repeated the 3 mm, 275 g timeout with four and eight midpoint steps per 48 Hz command. Both runs began at the same release state and estimated the mass independently from the first three positions and two applied torque vectors. The 192 Hz replay reproduced the archived estimate, motion and hold exactly.
+
+| Plant rate | Estimated load | Arrival error | Tool speed at tick 60 | First hold |
+|---|---:|---:|---:|---|
+| 192 Hz | 275.001247 g | 0.651754 mm | 1.001870 mm/s | Timeout |
+| 384 Hz | 275.001751 g | 0.650776 mm | 1.001531 mm/s | Timeout |
+
+Both speeds exceeded 1 mm/s at the beginning of the last possible 250 ms window. Both runs passed the command residual criterion at tick 17, retained at least 66.44 mm sampled clearance and had no torque clipping. The decision persisted under this change in integration rate. Two rates do not establish a continuous-time error bound.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_rate` for the [paired trajectories](embodiment-behavior-clone-detour-two-rate-v1.json).

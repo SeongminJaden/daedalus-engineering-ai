@@ -3646,3 +3646,5 @@ The [payload comparison](pai-4-demonstrations.md#payload-mismatch-at-detour-entr
 [Updating during outbound motion](pai-4-demonstrations.md#compensation-during-outbound-motion) restored first-hold eligibility for the 2 mm arm only. Its earlier nominal stress result cannot qualify these new trajectories.
 
 [Two-command identification](pai-4-demonstrations.md#shortest-centered-estimate) released three of four simulated first holds. The remaining speed violation is close enough to the threshold to require a convergence check.
+
+The [integration-rate comparison](pai-4-demonstrations.md#integration-rate-sensitivity) retained the 3 mm, 275 g timeout at 384 Hz. Keep the 48 Hz deadline and speed criterion fixed for controller comparisons.

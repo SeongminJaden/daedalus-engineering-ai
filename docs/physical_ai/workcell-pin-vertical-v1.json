@@ -1,0 +1,937 @@
+{
+  "schema": "daedalus.pin_vertical.v1",
+  "parent_sha256": "010b2b8042997e32a258e29dd31339307c2c4732e4b17da15b0bf2b68f462048",
+  "reference_xz_m": [
+    [
+      -0.05,
+      -0.3
+    ],
+    [
+      -0.05,
+      -0.1
+    ],
+    [
+      1.21,
+      -0.3
+    ],
+    [
+      1.21,
+      -0.1
+    ]
+  ],
+  "source_mm": [
+    740.0000095367432,
+    740.0000095367432,
+    740.0000095367432,
+    740.0000095367432
+  ],
+  "export_mm": [
+    739.9653196334839,
+    739.9653196334839,
+    739.9653196334839,
+    739.9653196334839
+  ],
+  "layouts": 3600,
+  "cases": [
+    {
+      "bias_mm": -15,
+      "raw": {
+        "failed_layouts": 360,
+        "errors": [
+          0,
+          17280,
+          15840
+        ],
+        "extra_sites": [
+          9216,
+          155520,
+          143360
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -14,
+      "raw": {
+        "failed_layouts": 360,
+        "errors": [
+          0,
+          17280,
+          15840
+        ],
+        "extra_sites": [
+          9216,
+          155520,
+          143360
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -13,
+      "raw": {
+        "failed_layouts": 360,
+        "errors": [
+          0,
+          17280,
+          15840
+        ],
+        "extra_sites": [
+          9216,
+          155520,
+          143360
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -12,
+      "raw": {
+        "failed_layouts": 360,
+        "errors": [
+          0,
+          17280,
+          15840
+        ],
+        "extra_sites": [
+          9216,
+          155520,
+          143360
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -11,
+      "raw": {
+        "failed_layouts": 360,
+        "errors": [
+          0,
+          17280,
+          15840
+        ],
+        "extra_sites": [
+          9216,
+          155520,
+          143360
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -10,
+      "raw": {
+        "failed_layouts": 360,
+        "errors": [
+          0,
+          8640,
+          15840
+        ],
+        "extra_sites": [
+          9216,
+          97920,
+          143360
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -9,
+      "raw": {
+        "failed_layouts": 360,
+        "errors": [
+          0,
+          8640,
+          7920
+        ],
+        "extra_sites": [
+          9216,
+          97920,
+          90560
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -8,
+      "raw": {
+        "failed_layouts": 264,
+        "errors": [
+          0,
+          5184,
+          4788
+        ],
+        "extra_sites": [
+          9216,
+          65664,
+          61328
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -7,
+      "raw": {
+        "failed_layouts": 72,
+        "errors": [
+          0,
+          864,
+          972
+        ],
+        "extra_sites": [
+          9216,
+          25344,
+          25712
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -6,
+      "raw": {
+        "failed_layouts": 3,
+        "errors": [
+          0,
+          0,
+          3
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16668
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -5,
+      "raw": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -4,
+      "raw": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -3,
+      "raw": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -2,
+      "raw": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": -1,
+      "raw": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 0,
+      "raw": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 1,
+      "raw": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 2,
+      "raw": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 3,
+      "raw": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 4,
+      "raw": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 5,
+      "raw": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 6,
+      "raw": {
+        "failed_layouts": 96,
+        "errors": [
+          4608,
+          0,
+          264
+        ],
+        "extra_sites": [
+          17280,
+          17280,
+          17286
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 7,
+      "raw": {
+        "failed_layouts": 160,
+        "errors": [
+          7680,
+          0,
+          592
+        ],
+        "extra_sites": [
+          22656,
+          17280,
+          17789
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 8,
+      "raw": {
+        "failed_layouts": 192,
+        "errors": [
+          9216,
+          0,
+          720
+        ],
+        "extra_sites": [
+          94464,
+          17280,
+          23993
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 9,
+      "raw": {
+        "failed_layouts": 216,
+        "errors": [
+          9216,
+          0,
+          744
+        ],
+        "extra_sites": [
+          163584,
+          17280,
+          28226
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 10,
+      "raw": {
+        "failed_layouts": 216,
+        "errors": [
+          9216,
+          0,
+          744
+        ],
+        "extra_sites": [
+          163584,
+          17280,
+          28764
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 11,
+      "raw": {
+        "failed_layouts": 216,
+        "errors": [
+          9216,
+          0,
+          744
+        ],
+        "extra_sites": [
+          163584,
+          17280,
+          29496
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 12,
+      "raw": {
+        "failed_layouts": 216,
+        "errors": [
+          9216,
+          0,
+          744
+        ],
+        "extra_sites": [
+          163584,
+          17280,
+          29496
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 13,
+      "raw": {
+        "failed_layouts": 216,
+        "errors": [
+          9216,
+          0,
+          744
+        ],
+        "extra_sites": [
+          163584,
+          17280,
+          29496
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 14,
+      "raw": {
+        "failed_layouts": 216,
+        "errors": [
+          9216,
+          0,
+          744
+        ],
+        "extra_sites": [
+          163584,
+          17280,
+          29496
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    },
+    {
+      "bias_mm": 15,
+      "raw": {
+        "failed_layouts": 216,
+        "errors": [
+          9216,
+          0,
+          744
+        ],
+        "extra_sites": [
+          163584,
+          17280,
+          29496
+        ]
+      },
+      "registered": {
+        "failed_layouts": 0,
+        "errors": [
+          0,
+          0,
+          0
+        ],
+        "extra_sites": [
+          9216,
+          17280,
+          16640
+        ]
+      }
+    }
+  ],
+  "scope": "Uniform vertical translation. Relief is translation invariant. Register crown heights with four independent overhead deck rays per scene, shared across sites. Source removal leaves deck rays unchanged. Arrays ordered source, removal, export. Integer pixel offsets through \u00b13.5 mm in X and Z. No tilt or independent pixel noise."
+}

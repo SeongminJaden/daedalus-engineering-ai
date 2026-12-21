@@ -12,7 +12,9 @@ SOURCE=("embodiment-behavior-clone-detour-motion-v1.json",
 hold=leg.hold
 
 
-def run(wall, *, integral_gain=None, damping=hold.fb.KD, arrival=None, plant_payload_kg=.25, controller_payload_kg=.25):
+def run(wall, *, integral_gain=None, damping=hold.fb.KD, arrival=None, plant_payload_kg=.25, controller_payload_kg=.25, steps=4):
+    if steps not in (4,8):
+        raise ValueError("Expected four or eight midpoint substeps per command")
     if not np.isfinite(controller_payload_kg) or controller_payload_kg<0:
         raise ValueError("Invalid controller payload")
     if not np.isfinite(plant_payload_kg) or plant_payload_kg<0:
@@ -61,8 +63,8 @@ def run(wall, *, integral_gain=None, damping=hold.fb.KD, arrival=None, plant_pay
         static=joint_torques(plant,q,density,tip_force_n=plant_payload_kg*gravity_vector())
         commands.append(dict(tick=tick,integral_rad_s2=feedback.tolist(),requested_nm=request.tolist(),
                              applied_nm=applied.tolist(),channel_residual_nm=(applied-static)[1:3].tolist()))
-        for sub in range(4):
-            q,v=fb.midpoint_step(plant,q,v,applied,1/192,plant_acceleration=solve)
+        for sub in range(steps):
+            q,v=fb.midpoint_step(plant,q,v,applied,1/(steps*fb.HZ),plant_acceleration=solve)
             if not np.isfinite([q,v]).all():
                 raise ValueError("Nonfinite continuation state")
             travel=min(travel,float(np.min(np.minimum(q-lo,hi-q))))
