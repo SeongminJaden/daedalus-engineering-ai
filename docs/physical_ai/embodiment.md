@@ -3652,3 +3652,5 @@ The [integration-rate comparison](pai-4-demonstrations.md#integration-rate-sensi
 The [revised first hold](pai-4-demonstrations.md#first-hold-gain-after-online-estimation) met the deadline for both wall designs and both payloads. Compare return and structural performance from these new release states.
 
 All four [returns with online compensation](pai-4-demonstrations.md#return-with-the-online-mass-estimate) reached the position tolerance with residual tool speed above the dwell limit. Evaluate settling from the archived arrival velocities.
+
+[Both dwell deadlines](pai-4-demonstrations.md#destination-dwell-with-online-compensation) were met in the four simulated wall and payload combinations. The 3 mm arm at 275 g has only one destination tick of margin.

@@ -995,3 +995,5 @@ For a future approved APP scene, verify all four [bench reference rays](pai-2-co
 For a future APP comparison fit the [deck plane](pai-2-compression.md#planar-deck-calibration) to three verified bench corners and withhold the fourth for validation. Record all four ray locations and residuals.
 
 Before using the [interior reference check](pai-2-compression.md#reference-faults-in-planar-calibration), verify that the independent ray reaches the bench between rollers. Treat an obstructed or missing hit as an unavailable check.
+
+For future APP geometry, verify [interior ray clearance](pai-2-compression.md#visibility-of-the-interior-bench-reference) on both sides of the roller gap before using the center reference. Reject ambiguous surface identity.

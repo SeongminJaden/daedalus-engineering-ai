@@ -1,0 +1,121 @@
+{
+  "schema": "daedalus.pin_gap.v1",
+  "parent_sha256": "746aee8c14a25ecda95d5417d40add3226d14fc5676f9b968e3e702885bbc8c6",
+  "source": [
+    {
+      "z_half_span_mm": 3.5,
+      "sides": [
+        {
+          "name": "roller-11",
+          "edge_offset_mm": [
+            -5.000007152557329,
+            3.500000000000003
+          ],
+          "probe_hits": [
+            "bench",
+            "roller-11"
+          ]
+        },
+        {
+          "name": "roller-12",
+          "edge_offset_mm": [
+            4.999983310699507,
+            3.500000000000003
+          ],
+          "probe_hits": [
+            "bench",
+            "roller-12"
+          ]
+        }
+      ],
+      "lateral_limit_mm": 4.999983310699507
+    },
+    {
+      "z_half_span_mm": 5.0,
+      "sides": [
+        {
+          "name": "roller-11",
+          "edge_offset_mm": [
+            -5.000007152557329,
+            5.000000000000004
+          ],
+          "probe_hits": [
+            "bench",
+            "roller-11"
+          ]
+        },
+        {
+          "name": "roller-12",
+          "edge_offset_mm": [
+            4.999983310699507,
+            5.000000000000004
+          ],
+          "probe_hits": [
+            "bench",
+            "roller-12"
+          ]
+        }
+      ],
+      "lateral_limit_mm": 4.999983310699507
+    }
+  ],
+  "export": [
+    {
+      "z_half_span_mm": 3.5,
+      "sides": [
+        {
+          "name": "roller-11",
+          "edge_offset_mm": [
+            -5.030643939971879,
+            -0.023412704467762335
+          ],
+          "probe_hits": [
+            "bench",
+            "roller-11"
+          ]
+        },
+        {
+          "name": "roller-12_1",
+          "edge_offset_mm": [
+            4.960167407989546,
+            -0.023412704467762335
+          ],
+          "probe_hits": [
+            "bench",
+            "roller-12_1"
+          ]
+        }
+      ],
+      "lateral_limit_mm": 4.960167407989546
+    },
+    {
+      "z_half_span_mm": 5.0,
+      "sides": [
+        {
+          "name": "roller-11",
+          "edge_offset_mm": [
+            -5.030643939971879,
+            -0.023412704467762335
+          ],
+          "probe_hits": [
+            "bench",
+            "roller-11"
+          ]
+        },
+        {
+          "name": "roller-12_1",
+          "edge_offset_mm": [
+            4.960167407989546,
+            -0.023412704467762335
+          ],
+          "probe_hits": [
+            "bench",
+            "roller-12_1"
+          ]
+        }
+      ],
+      "lateral_limit_mm": 4.960167407989546
+    }
+  ],
+  "scope": "Clip roller triangles to each Z strip and take the nearest X extrema. Require strictly smaller absolute X shifts. Direct point rays 1 um either side. No optical blur or camera rotation."
+}

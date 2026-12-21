@@ -18,7 +18,9 @@ def run(wall):
     return from_arrival(wall,parent,first_hold["status"],hold.fb.KD)
 
 
-def from_arrival(wall,parent,first_hold_status,damping,*,proportional=hold.fb.KP):
+def from_arrival(wall,parent,first_hold_status,damping,*,proportional=hold.fb.KP,plant_payload_kg=.25,controller_payload_kg=.25):
+    if not all(np.isfinite(m) and m>=0 for m in (plant_payload_kg,controller_payload_kg)):
+        raise ValueError("Invalid destination payload")
     if not np.isfinite(proportional) or proportional<0:
         raise ValueError("Expected finite nonnegative proportional gain")
     if not np.isfinite(damping) or damping<0:
@@ -45,7 +47,7 @@ def from_arrival(wall,parent,first_hold_status,damping,*,proportional=hold.fb.KP
     target=np.array(parent["target_q_rad"])
     density=access.loaded.model.source.DENSITY
     delta=access.loaded.model.yaw_delta(ctrl.link("base_column"),density)
-    solve=partial(access.loaded.payload.acceleration,delta=delta,payload_kg=src["payload_kg"])
+    solve=partial(access.loaded.payload.acceleration,delta=delta,payload_kg=plant_payload_kg)
     joints=plant.actuated_joints()
     lo=np.array([j.lower_limit for j in joints])
     hi=np.array([j.upper_limit for j in joints])
@@ -56,9 +58,9 @@ def from_arrival(wall,parent,first_hold_status,damping,*,proportional=hold.fb.KP
     for tick in range(72):
         feedback=np.clip(feedback+src["ki_s3"]*(target-q)/fb.HZ,-caps,caps)
         request=access.loaded.payload.torque(ctrl,q,v,proportional*(target-q)-damping*v+feedback,
-                                             None,delta=delta,payload_kg=src["payload_kg"])
+                                             None,delta=delta,payload_kg=controller_payload_kg)
         applied=np.clip(request,-10.,10.)
-        static=joint_torques(plant,q,density,tip_force_n=src["payload_kg"]*gravity_vector())
+        static=joint_torques(plant,q,density,tip_force_n=plant_payload_kg*gravity_vector())
         commands.append(dict(tick=tick,integral_rad_s2=feedback.tolist(),requested_nm=request.tolist(),
                              applied_nm=applied.tolist(),channel_residual_nm=(applied-static)[1:3].tolist()))
         for sub in range(4):

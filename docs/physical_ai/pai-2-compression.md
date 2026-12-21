@@ -15920,3 +15920,16 @@ We added either −10 or +10 mm to one or two corner observations while leaving 
 Equal shifts at neighboring corners mimic a slope across the bench. All eight such cases passed the corner check despite 192 to 360 failed layouts per case across source, removal and export. The independent interior ray rejected all eight. This result assumes a clean interior reference. A common bias on all five reference readings can evade both checks.
 
 Run `python -m scripts.workcell_pin_reference_fault artifacts/beta/complex-workcell-001` for the [reference residuals and counterfactual inspection errors](workcell-pin-reference-fault-v1.json).
+
+### Visibility of the interior bench reference
+
+We checked whether the independent overhead ray at X = 575 mm and Z = −200 mm could hit a neighboring roller after lateral misregistration. The bench top covers the local 12 mm square. We clipped the two overlying roller meshes to strips of constant Z extent and measured the closest projected X edge on each side. Direct rays 1 µm either side of each edge confirmed the transition from bench to roller.
+
+| Z half-span | Source limiting X displacement | WEB 400 limiting X displacement |
+|---|---:|---:|
+| 3.5 mm | 4.99998 mm | 4.96017 mm |
+| 5.0 mm | 4.99998 mm | 4.96017 mm |
+
+The positive X edge of the gap governed both scenes. The export reduced the limiting displacement by 39.82 µm. At the earlier ±3.5 mm inspection offsets, the remaining X margin exceeds 1.46 mm. These are rounded geometric limits for an overhead point ray. Avoid edge contact and account for beam footprint separately.
+
+Run `python -m scripts.workcell_pin_gap artifacts/beta/complex-workcell-001` for [edge positions and hit identities](workcell-pin-gap-v1.json).

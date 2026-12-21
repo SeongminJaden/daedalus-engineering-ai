@@ -1822,3 +1822,18 @@ We carried each first-hold release position, velocity and integral into the orig
 | 3 mm | 275 g | 0.431 mm | 2.360 mm/s | 6.176 N·m | 66.637 mm |
 
 The position errors fell below 0.5 mm. All four speeds exceeded the 1 mm/s dwell criterion at arrival. Destination hold and structural loads remain unassessed. Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_return` for the [return trajectories](embodiment-behavior-clone-detour-two-return-v1.json).
+
+### Destination dwell with online compensation
+
+All four simulated detours passed both 72-command hold deadlines. We resumed feedback at the return position and velocity, carrying the integral and the mass fitted after the second outbound command. Both holds used 39.6 s⁻² proportional gain. Elapsed time includes 25 outbound and 25 return commands plus both holds at 48 Hz.
+
+| Wall | Payload | First release tick | Destination release tick | Total time |
+|---|---:|---:|---:|---:|
+| 2 mm | 225 g | 61 | 51 | 3.3750 s |
+| 2 mm | 275 g | 63 | 54 | 3.4792 s |
+| 3 mm | 225 g | 69 | 69 | 3.9167 s |
+| 3 mm | 275 g | 69 | 71 | 3.9583 s |
+
+All destination command residual windows passed at tick 12. The motion criterion determined release. At 275 g the thicker forearm had one tick to spare. No destination command clipped. The residual diagnostic uses simulated plant gravity. The observations are noise-free and the estimator has no processing delay. Structural replay is required before choosing a wall.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_two_destination` for [paired destination traces](embodiment-behavior-clone-detour-two-destination-v1.json).

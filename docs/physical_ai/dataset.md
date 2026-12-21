@@ -1540,3 +1540,5 @@ The [two-command records](embodiment-behavior-clone-detour-two-mass-v1.json) sha
 The [first-hold gain pairs](embodiment-behavior-clone-detour-two-gain-v1.json) share outbound motion hashes. Retain the 3 mm, 275 g baseline timeout with its successful revision in the same split.
 
 The [return records](embodiment-behavior-clone-detour-two-return-v1.json) retain first-hold release hashes and the original fitted mass. Keep terminal position and speed separate from any subsequent destination dwell verdict.
+
+The [online destination records](embodiment-behavior-clone-detour-two-destination-v1.json) link each terminal window to its hashed return arrival. Count one completed detour per wall and load. Keep structural response labels pending until replay.

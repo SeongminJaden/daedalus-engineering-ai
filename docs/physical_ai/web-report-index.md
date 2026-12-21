@@ -459,3 +459,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Planar calibration](pai-2-compression.md#planar-deck-calibration) on job 400 separated affine depth bias from inspection failures. The injected bias is an offline control and requires no product report.
 
 [Reference fault injection](pai-2-compression.md#reference-faults-in-planar-calibration) on WEB 400 exposed false acceptance by the offline calibration check. No additional service report.
+
+[Interior bench visibility](pai-2-compression.md#visibility-of-the-interior-bench-reference) on job 400 retained the point-ray reference within the tested lateral range. No new service defect.
