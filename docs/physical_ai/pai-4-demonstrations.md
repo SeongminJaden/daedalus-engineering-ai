@@ -978,3 +978,16 @@ We preserved the 1.5 s failures and extended each hold for up to 72 more updates
 Both arms met the position and speed dwell within the extended budget. Neither reached the integral cap, clipped torque or violated joint limits. Minimum sampled clearances during extension were 76.307 mm and 76.350 mm respectively. No observed tool position crossed the target plane normal to the error vector at tick 72. This projection leaves lateral and intersample motion unresolved. Torque sensing and wall identification remain untested.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_integral_extension` for the [continuation states and release histories](embodiment-behavior-clone-integral-extension-v1.json).
+
+### Selecting a model at the observed release pose
+
+We generated synthetic shoulder and elbow torques at the common start and each simulated arm’s actual release posture after the integral hold. The selector received the four readings, geometric sensitivities and candidate tare tables. It had no installed wall label. All 16 sign combinations of ±1 mN·m per arm gave the correct selection.
+
+| Installed wall | First ambiguity bound | Peak shoulder residual | Peak elbow residual |
+| --- | ---: | ---: | ---: |
+| 2 mm | 23.461 mN·m | 0.314 mN·m | 0.146 mN·m |
+| 3 mm | 23.458 mN·m | 0.801 mN·m | 0.180 mN·m |
+
+We separately compared the final 12 actuator commands with static gravity at their issuing poses. Both windows stayed within the 1 mN·m reference. This consistency check supports the static approximation during those simulated intervals. Sensor accuracy and switching transients remain unmeasured.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_release_selection` for the [synthetic readings and command windows](embodiment-behavior-clone-release-selection-v1.json).

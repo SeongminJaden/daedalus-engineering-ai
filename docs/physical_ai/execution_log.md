@@ -17598,3 +17598,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Extended integral holds](pai-4-demonstrations.md#continuing-the-integral-hold-after-timeout) qualified both simulated arms at 2.500 and 2.146 s. Next evaluate model selection using explicitly synthetic bounded torque readings at the simulated release postures and common start. Keep the estimator blind to the wall label and test whether the final command residuals justify static assumptions.
 
 [Seven contact replacements](pai-2-compression.md#selective-contact-geometry-for-the-seven-failed-sites) restored 36 of 36 sites across the 25 origins while saving only 3,796 bytes versus all 36. Next test transfer to a previously unselected positioning error or finger depth without changing the seven sites. All 17 reports remain New without replies, release 2.0.16. No service runs or provisioning. WEB pricing and APP device eligibility and billing remain unverified.
+
+### 2026-12-21 KST — Release selection and overlay transfer
+
+[Synthetic selection](pai-4-demonstrations.md#selecting-a-model-at-the-observed-release-pose) chose the correct wall at 32 of 32 corners. Next switch to the selected model on each release and simulate the 51-update second leg with the original nonzero joint velocities. Define the integrator handoff, measure the command jump and verify final eligibility. Keep sensor latency separate.
+
+[Fixed overlay transfer](pai-2-compression.md#transferring-the-seven-site-overlay-to-larger-errors) retained 822 of 900 cases at 12 µm against 900 for the full layer. Next isolate 14 µm source-pin failures with continuous facet limits and a finer grid. All 17 reports remain New without replies, release 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain unresolved.

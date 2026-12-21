@@ -871,3 +871,5 @@ Evaluate bushing-2-0 and bushing-2-2 first within a future full workcell export.
 Measure the unmodified export before substituting contact targets. Compare the affected and untouched site lists against the [offline WEB substitution](workcell-web-400-jaw-patch.json).
 
 Compare raw desktop output first. Use the [seven-site layer](workcell-jaw-overlay-v1.glb) only as a separate intervention. The selected sites come from WEB 400 and may differ on the desktop export.
+
+Freeze the selected sites before varying endpoint error. Use the [WEB transfer study](workcell-web-400-jaw-transfer.json) to distinguish pin-grid restrictions from jaw-induced travel failures.

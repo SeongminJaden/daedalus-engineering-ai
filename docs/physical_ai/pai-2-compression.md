@@ -15039,3 +15039,19 @@ We extracted seven named instances from the [source collision layer](workcell-bu
 The seven-site layer saved only 3,796 bytes because both layers store one shared mesh. The full layer covers the other 29 sites at little additional cost. The selective layer used sites identified on this same grid. Its result covers the 25 tested origins and provides no estimate for unseen scenes or physical grasp stability.
 
 Run `python -m scripts.workcell_jaw_overlay` to regenerate the GLB and [coverage comparison](workcell-web-400-jaw-overlay.json).
+
+### Transferring the seven-site overlay to larger errors
+
+We froze the seven sites chosen at 5 µm and increased the independent endpoint error radius without changing the grid or travel allowance. Each row counts passing site and origin combinations across 36 sites and 25 grid origins.
+
+| Error radius | WEB targets | Seven replacements | Full layer |
+| --- | ---: | ---: | ---: |
+| 5 µm | 725 | 900 | 900 |
+| 8 µm | 700 | 875 | 900 |
+| 10 µm | 700 | 875 | 900 |
+| 12 µm | 647 | 822 | 900 |
+| 14 µm | 201 | 269 | 333 |
+
+At 8 and 10 µm, bushing-3-2 exceeded the travel limit at every origin with the selective layer. At 12 µm, seven sites outside the original selection accounted for 78 failures. The full layer retained every pass through 12 µm. At 14 µm its 567 failures all lacked a feasible pin command. Changing jaw targets alone cannot resolve those cases. This comparison varies positioning assumptions on the original fixture.
+
+Run `python -m scripts.workcell_jaw_transfer` for the [site and origin breakdown](workcell-web-400-jaw-transfer.json).

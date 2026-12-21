@@ -1416,3 +1416,5 @@ The [midpoint controller pair](embodiment-behavior-clone-midwall-v1.json) shares
 The [integral hold pair](embodiment-behavior-clone-midwall-integral-v1.json) branches from the unchanged midpoint controller arrivals. Both terminal states retain their timeout labels and the final integral state in the last command record.
 
 The [extended holds](embodiment-behavior-clone-integral-extension-v1.json) inherit their parent’s integral state. Preserve both time budgets and count the shared tick 72 observation once when reconstructing a trajectory.
+
+[Release-pose decisions](embodiment-behavior-clone-release-selection-v1.json) retain the simulated joint configurations and generated static torque readings separately from the applied commands. The 32 corner decisions derive from two trajectories.

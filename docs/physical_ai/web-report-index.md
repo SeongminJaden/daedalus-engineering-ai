@@ -335,3 +335,5 @@ The [full orthogonal screen](pai-2-compression.md#orthogonal-closures-across-the
 [Two contact replacements](pai-2-compression.md#replacing-two-contact-targets) restored only the selected sites in offline WEB 400 replay. Five failures remained at each grid origin.
 
 [Selective contact geometry](pai-2-compression.md#selective-contact-geometry-for-the-seven-failed-sites) restored 36 of 36 sites at each tested origin in offline replay. This intervention uses source geometry and leaves the WEB 400 visual asset intact.
+
+[Fixed overlay transfer](pai-2-compression.md#transferring-the-seven-site-overlay-to-larger-errors) exposed 78 failures at 12 µm outside the original seven sites. The full source layer passed all 900 static cases at that setting.

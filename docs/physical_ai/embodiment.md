@@ -3528,3 +3528,5 @@ The [fixed 2.5 mm controller](pai-4-demonstrations.md#one-controller-for-two-unk
 [Integral feedback at the stop](pai-4-demonstrations.md#bounded-integral-feedback-at-the-calibration-stop) reduced position error on both unknown wall designs while increasing terminal speed. Evaluate both criteria under the same hold budget.
 
 The [extended integral hold](pai-4-demonstrations.md#continuing-the-integral-hold-after-timeout) reached the calibration pose on both simulated designs without a wall label. The added time belongs in the cost of acquiring the pose.
+
+The [release-pose selector](pai-4-demonstrations.md#selecting-a-model-at-the-observed-release-pose) distinguished both arms using synthetic readings after a common controller brought each to rest. Controller handoff remains a separate experiment.
