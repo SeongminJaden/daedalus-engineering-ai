@@ -845,3 +845,5 @@ For a future encoder comparison, retain the phase schedule and unwrapped count d
 For future desktop exports, retain the last A/B state across turns. Include the 0.997 to 0.007 phase wrap as a decoder control. The [stream reference](encoder-web-615-stream.json) covers the source and an archived WEB export only.
 
 For encoder runs, retain the observation window and actual sample count. Include a nominal clock and ±10 ppm controls alongside the [WEB timing reference](encoder-web-615-frequency.json).
+
+Use the [36-site control](workcell-web-400-jaw-pin.json) to compare jaw-only and shared command feasibility. Retain the source bore and recompute the four directional support midpoints for any future APP export. No APP result is included.

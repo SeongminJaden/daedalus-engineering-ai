@@ -1,0 +1,871 @@
+{
+  "schema": "daedalus.jaw_pin.v1",
+  "parent_sha256": "666f13cb3e3746fab1e837cf2dac3abe943ce27db944d50270922f6642c729d1",
+  "rows": [
+    {
+      "name": "bushing-0-0",
+      "jaws": "source",
+      "free_mm": 1.229e-05,
+      "shared_mm": 1.229e-05,
+      "command_xz_mm": [
+        7.071e-07,
+        2.929e-07
+      ],
+      "pin_gap_um": 16.959091,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-0",
+      "jaws": "export",
+      "free_mm": 0.04491144,
+      "shared_mm": 0.11051633,
+      "command_xz_mm": [
+        -0.0113279273,
+        0.0112848752
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-0-1",
+      "jaws": "source",
+      "free_mm": 1.229e-05,
+      "shared_mm": 1.229e-05,
+      "command_xz_mm": [
+        7.071e-07,
+        2.929e-07
+      ],
+      "pin_gap_um": 16.959071,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-1",
+      "jaws": "export",
+      "free_mm": 0.03349437,
+      "shared_mm": 0.0559998,
+      "command_xz_mm": [
+        0.0049537963,
+        -0.0152188341
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-2",
+      "jaws": "source",
+      "free_mm": 1.259e-05,
+      "shared_mm": 1.259e-05,
+      "command_xz_mm": [
+        2.8284e-06,
+        5.858e-07
+      ],
+      "pin_gap_um": 16.958557,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-2",
+      "jaws": "export",
+      "free_mm": 0.06486205,
+      "shared_mm": 0.1030793,
+      "command_xz_mm": [
+        0.0135344412,
+        0.0084847037
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-0-3",
+      "jaws": "source",
+      "free_mm": 2.9e-07,
+      "shared_mm": 2.9e-07,
+      "command_xz_mm": [
+        2.929e-07,
+        -4.9497e-06
+      ],
+      "pin_gap_um": 16.966059,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-3",
+      "jaws": "export",
+      "free_mm": 0.02295375,
+      "shared_mm": 0.0281594,
+      "command_xz_mm": [
+        0.0157888573,
+        0.0025204
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-4",
+      "jaws": "source",
+      "free_mm": 5.4e-07,
+      "shared_mm": 5.4e-07,
+      "command_xz_mm": [
+        1.4645e-06,
+        -4.9497e-06
+      ],
+      "pin_gap_um": 16.96591,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-4",
+      "jaws": "export",
+      "free_mm": 0.00697515,
+      "shared_mm": 0.07739874,
+      "command_xz_mm": [
+        -0.0113276293,
+        -0.0113015645
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-5",
+      "jaws": "source",
+      "free_mm": 3.1e-07,
+      "shared_mm": 3.1e-07,
+      "command_xz_mm": [
+        2.8284e-06,
+        -4.6863e-06
+      ],
+      "pin_gap_um": 16.965032,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-5",
+      "jaws": "export",
+      "free_mm": 0.06251808,
+      "shared_mm": 0.1044157,
+      "command_xz_mm": [
+        -1.0506e-06,
+        0.0159812964
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-0-6",
+      "jaws": "source",
+      "free_mm": 2.9e-07,
+      "shared_mm": 2.9e-07,
+      "command_xz_mm": [
+        2.929e-07,
+        2.1213e-06
+      ],
+      "pin_gap_um": 16.966497,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-6",
+      "jaws": "export",
+      "free_mm": 0.03895124,
+      "shared_mm": 0.06873348,
+      "command_xz_mm": [
+        0.0151497954,
+        -0.00512511
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-7",
+      "jaws": "source",
+      "free_mm": 5.4e-07,
+      "shared_mm": 5.4e-07,
+      "command_xz_mm": [
+        1.4645e-06,
+        2.1213e-06
+      ],
+      "pin_gap_um": 16.966348,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-7",
+      "jaws": "export",
+      "free_mm": 0.01473365,
+      "shared_mm": 0.08542209,
+      "command_xz_mm": [
+        -0.0159929061,
+        2.3842e-06
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-8",
+      "jaws": "source",
+      "free_mm": 3.4e-07,
+      "shared_mm": 3.4e-07,
+      "command_xz_mm": [
+        2.8284e-06,
+        2.3431e-06
+      ],
+      "pin_gap_um": 16.964992,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-0-8",
+      "jaws": "export",
+      "free_mm": 0.07295837,
+      "shared_mm": 0.09997273,
+      "command_xz_mm": [
+        0.0159425682,
+        -0.0012037337
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-0",
+      "jaws": "source",
+      "free_mm": 1.229e-05,
+      "shared_mm": 1.229e-05,
+      "command_xz_mm": [
+        -2.1213e-06,
+        2.929e-07
+      ],
+      "pin_gap_um": 16.958861,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-0",
+      "jaws": "export",
+      "free_mm": 0.03855226,
+      "shared_mm": 0.07746749,
+      "command_xz_mm": [
+        -0.0159955103,
+        -1.19209e-05
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-1",
+      "jaws": "source",
+      "free_mm": 1.229e-05,
+      "shared_mm": 1.229e-05,
+      "command_xz_mm": [
+        -2.1213e-06,
+        2.929e-07
+      ],
+      "pin_gap_um": 16.959737,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-1",
+      "jaws": "export",
+      "free_mm": 0.02186703,
+      "shared_mm": 0.05282791,
+      "command_xz_mm": [
+        0.0159990866,
+        -1.19209e-05
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-2",
+      "jaws": "source",
+      "free_mm": 1.229e-05,
+      "shared_mm": 1.229e-05,
+      "command_xz_mm": [
+        6.364e-06,
+        2.929e-07
+      ],
+      "pin_gap_um": 16.957558,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-2",
+      "jaws": "export",
+      "free_mm": 0.0600878,
+      "shared_mm": 0.16811807,
+      "command_xz_mm": [
+        0.0159919341,
+        -1.19209e-05
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-1-3",
+      "jaws": "source",
+      "free_mm": 2.95e-06,
+      "shared_mm": 2.95e-06,
+      "command_xz_mm": [
+        2.0503e-06,
+        -4.9497e-06
+      ],
+      "pin_gap_um": 16.965505,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-3",
+      "jaws": "export",
+      "free_mm": 0.05009309,
+      "shared_mm": 0.07890672,
+      "command_xz_mm": [
+        -0.011454496,
+        -0.0111690796
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-4",
+      "jaws": "source",
+      "free_mm": 5e-08,
+      "shared_mm": 5e-08,
+      "command_xz_mm": [
+        -2.0503e-06,
+        -4.9497e-06
+      ],
+      "pin_gap_um": 16.966027,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-4",
+      "jaws": "export",
+      "free_mm": 0.05174285,
+      "shared_mm": 0.12722691,
+      "command_xz_mm": [
+        0.0159990866,
+        -4.7684e-06
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-1-5",
+      "jaws": "source",
+      "free_mm": 1.5e-07,
+      "shared_mm": 1.5e-07,
+      "command_xz_mm": [
+        6.1508e-06,
+        -4.9497e-06
+      ],
+      "pin_gap_um": 16.963491,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-5",
+      "jaws": "export",
+      "free_mm": 0.05142918,
+      "shared_mm": 0.07361007,
+      "command_xz_mm": [
+        0.0159919341,
+        -4.7684e-06
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-6",
+      "jaws": "source",
+      "free_mm": 2.95e-06,
+      "shared_mm": 2.95e-06,
+      "command_xz_mm": [
+        2.0503e-06,
+        2.1213e-06
+      ],
+      "pin_gap_um": 16.965942,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-6",
+      "jaws": "export",
+      "free_mm": 0.0589925,
+      "shared_mm": 0.12722158,
+      "command_xz_mm": [
+        0.0113061863,
+        -0.0113133389
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-1-7",
+      "jaws": "source",
+      "free_mm": 7e-08,
+      "shared_mm": 7e-08,
+      "command_xz_mm": [
+        -2.0711e-06,
+        2.0711e-06
+      ],
+      "pin_gap_um": 16.96651,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-7",
+      "jaws": "export",
+      "free_mm": 0.15961569,
+      "shared_mm": 0.22622825,
+      "command_xz_mm": [
+        0.0114580722,
+        -0.0111619271
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-1-8",
+      "jaws": "source",
+      "free_mm": 1.5e-07,
+      "shared_mm": 1.5e-07,
+      "command_xz_mm": [
+        6.1508e-06,
+        2.1213e-06
+      ],
+      "pin_gap_um": 16.963929,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-1-8",
+      "jaws": "export",
+      "free_mm": 0.05606698,
+      "shared_mm": 0.08580823,
+      "command_xz_mm": [
+        -1.4748e-06,
+        -0.0159837719
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-0",
+      "jaws": "source",
+      "free_mm": 1.229e-05,
+      "shared_mm": 1.229e-05,
+      "command_xz_mm": [
+        7.071e-07,
+        2.929e-07
+      ],
+      "pin_gap_um": 16.955869,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-0",
+      "jaws": "export",
+      "free_mm": 0.08540393,
+      "shared_mm": 0.15407942,
+      "command_xz_mm": [
+        -0.0160145838,
+        -1.19209e-05
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-2-1",
+      "jaws": "source",
+      "free_mm": 1.229e-05,
+      "shared_mm": 1.229e-05,
+      "command_xz_mm": [
+        -6.364e-06,
+        2.929e-07
+      ],
+      "pin_gap_um": 16.955096,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-1",
+      "jaws": "export",
+      "free_mm": 0.07299832,
+      "shared_mm": 0.12383644,
+      "command_xz_mm": [
+        -0.0112918812,
+        0.0113038022
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-2-2",
+      "jaws": "source",
+      "free_mm": 1.761e-05,
+      "shared_mm": 1.761e-05,
+      "command_xz_mm": [
+        -6.066e-07,
+        5.6066e-06
+      ],
+      "pin_gap_um": 16.952973,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-2",
+      "jaws": "export",
+      "free_mm": 0.07158853,
+      "shared_mm": 0.13650578,
+      "command_xz_mm": [
+        0.0113324124,
+        0.0113038022
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-2-3",
+      "jaws": "source",
+      "free_mm": 1.2e-07,
+      "shared_mm": 1.2e-07,
+      "command_xz_mm": [
+        8.787e-07,
+        -4.9497e-06
+      ],
+      "pin_gap_um": 16.961651,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-3",
+      "jaws": "export",
+      "free_mm": 0.03998663,
+      "shared_mm": 0.07963243,
+      "command_xz_mm": [
+        -1.37406e-05,
+        0.0159815701
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-4",
+      "jaws": "source",
+      "free_mm": 1.5e-07,
+      "shared_mm": 1.5e-07,
+      "command_xz_mm": [
+        -6.1508e-06,
+        -4.9497e-06
+      ],
+      "pin_gap_um": 16.961213,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-4",
+      "jaws": "export",
+      "free_mm": 0.02869862,
+      "shared_mm": 0.07868028,
+      "command_xz_mm": [
+        0.0115980237,
+        -0.0110176806
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-5",
+      "jaws": "source",
+      "free_mm": 1.261e-05,
+      "shared_mm": 1.261e-05,
+      "command_xz_mm": [
+        4.3934e-06,
+        -4.9497e-06
+      ],
+      "pin_gap_um": 16.963075,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-5",
+      "jaws": "export",
+      "free_mm": 0.03601689,
+      "shared_mm": 0.0565403,
+      "command_xz_mm": [
+        -0.006303857,
+        0.0146741601
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-6",
+      "jaws": "source",
+      "free_mm": 3.6e-07,
+      "shared_mm": 3.6e-07,
+      "command_xz_mm": [
+        1.364e-06,
+        2.364e-06
+      ],
+      "pin_gap_um": 16.961308,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-6",
+      "jaws": "export",
+      "free_mm": 0.12108608,
+      "shared_mm": 0.12120663,
+      "command_xz_mm": [
+        -0.0108646266,
+        0.0117180636
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-2-7",
+      "jaws": "source",
+      "free_mm": 1.5e-07,
+      "shared_mm": 1.5e-07,
+      "command_xz_mm": [
+        -6.1508e-06,
+        2.1213e-06
+      ],
+      "pin_gap_um": 16.961172,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-7",
+      "jaws": "export",
+      "free_mm": 0.13021244,
+      "shared_mm": 0.26569097,
+      "command_xz_mm": [
+        0.0115980237,
+        0.0110152964
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-2-8",
+      "jaws": "source",
+      "free_mm": 1.261e-05,
+      "shared_mm": 1.261e-05,
+      "command_xz_mm": [
+        4.3934e-06,
+        2.1213e-06
+      ],
+      "pin_gap_um": 16.963513,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-2-8",
+      "jaws": "export",
+      "free_mm": 0.0854798,
+      "shared_mm": 0.10644172,
+      "command_xz_mm": [
+        -0.0159692843,
+        2.3842e-06
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-3-0",
+      "jaws": "source",
+      "free_mm": 1.738e-05,
+      "shared_mm": 1.738e-05,
+      "command_xz_mm": [
+        -5.3848e-06,
+        5.3848e-06
+      ],
+      "pin_gap_um": 16.952605,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-0",
+      "jaws": "export",
+      "free_mm": 0.06208001,
+      "shared_mm": 0.06454011,
+      "command_xz_mm": [
+        0.0159978945,
+        -1.19209e-05
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-1",
+      "jaws": "source",
+      "free_mm": 1.229e-05,
+      "shared_mm": 1.229e-05,
+      "command_xz_mm": [
+        4.9497e-06,
+        2.929e-07
+      ],
+      "pin_gap_um": 16.956107,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-1",
+      "jaws": "export",
+      "free_mm": 0.02558395,
+      "shared_mm": 0.04057926,
+      "command_xz_mm": [
+        0.015990742,
+        -1.19209e-05
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-2",
+      "jaws": "source",
+      "free_mm": 1.229e-05,
+      "shared_mm": 1.229e-05,
+      "command_xz_mm": [
+        -2.1213e-06,
+        2.929e-07
+      ],
+      "pin_gap_um": 16.959745,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-2",
+      "jaws": "export",
+      "free_mm": 0.06403425,
+      "shared_mm": 0.14606189,
+      "command_xz_mm": [
+        -0.0113181073,
+        0.0113038022
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-3-3",
+      "jaws": "source",
+      "free_mm": 1.229e-05,
+      "shared_mm": 1.229e-05,
+      "command_xz_mm": [
+        -2.929e-07,
+        -4.9497e-06
+      ],
+      "pin_gap_um": 16.956107,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-3",
+      "jaws": "export",
+      "free_mm": 0.0214915,
+      "shared_mm": 0.03813311,
+      "command_xz_mm": [
+        0.0159978945,
+        -4.7684e-06
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-4",
+      "jaws": "source",
+      "free_mm": 3e-08,
+      "shared_mm": 3e-08,
+      "command_xz_mm": [
+        4.9706e-06,
+        -4.9706e-06
+      ],
+      "pin_gap_um": 16.966018,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-4",
+      "jaws": "export",
+      "free_mm": 0.03084817,
+      "shared_mm": 0.10824989,
+      "command_xz_mm": [
+        -0.0113109547,
+        0.0113109547
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-3-5",
+      "jaws": "source",
+      "free_mm": 5e-08,
+      "shared_mm": 5e-08,
+      "command_xz_mm": [
+        -2.0503e-06,
+        -4.9497e-06
+      ],
+      "pin_gap_um": 16.966016,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-5",
+      "jaws": "export",
+      "free_mm": 0.02121707,
+      "shared_mm": 0.07522909,
+      "command_xz_mm": [
+        -0.0113181073,
+        -0.0113204915
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-6",
+      "jaws": "source",
+      "free_mm": 1.229e-05,
+      "shared_mm": 1.229e-05,
+      "command_xz_mm": [
+        -2.929e-07,
+        2.1213e-06
+      ],
+      "pin_gap_um": 16.959745,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-6",
+      "jaws": "export",
+      "free_mm": 0.09161482,
+      "shared_mm": 0.13376227,
+      "command_xz_mm": [
+        -0.0113038022,
+        -0.0113133389
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": false
+    },
+    {
+      "name": "bushing-3-7",
+      "jaws": "source",
+      "free_mm": 5e-08,
+      "shared_mm": 5e-08,
+      "command_xz_mm": [
+        4.9497e-06,
+        2.0503e-06
+      ],
+      "pin_gap_um": 16.966016,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-7",
+      "jaws": "export",
+      "free_mm": 0.00806037,
+      "shared_mm": 0.04534692,
+      "command_xz_mm": [
+        0.0112230795,
+        -0.0114060795
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-8",
+      "jaws": "source",
+      "free_mm": 7e-08,
+      "shared_mm": 7e-08,
+      "command_xz_mm": [
+        -2.0711e-06,
+        2.0711e-06
+      ],
+      "pin_gap_um": 16.966507,
+      "shared_pass": true
+    },
+    {
+      "name": "bushing-3-8",
+      "jaws": "export",
+      "free_mm": 0.04045677,
+      "shared_mm": 0.07521978,
+      "command_xz_mm": [
+        -0.0113181073,
+        0.0113181073
+      ],
+      "pin_gap_um": 1.0,
+      "shared_pass": true
+    }
+  ],
+  "scope": "Four 24 mm jaw strips, 0.1 mm midpoint allowance. One translation per part also serves a 19.960 mm source pin with at least 1 \u00b5m nominal gap. Sequential static checks, no compliance or simultaneous tool motion."
+}

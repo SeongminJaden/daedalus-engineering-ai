@@ -309,3 +309,5 @@ The [100-turn control](pai-2-compression.md#repeated-turns-under-phase-drift) re
 [Decoder continuity](pai-2-compression.md#decoder-continuity-at-the-turn-boundary) confirmed the WEB 615 predictions at selected offsets. This extends the existing offline evidence without a new service job or issue.
 
 The [free-running clock comparison](pai-2-compression.md#free-running-encoder-clock) adds a timing control to WEB 615. The count deficit depends on clock alignment over the observation window. This is an offline simulation.
+
+[Shared jaw and pin commands](pai-2-compression.md#one-command-for-jaw-closure-and-pin-insertion) extend the existing WEB 400 grasp report. Requiring source pin clearance reduced passing returned sites from 33 to 20. This is an offline comparison.

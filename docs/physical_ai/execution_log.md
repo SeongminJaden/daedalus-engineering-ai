@@ -17520,3 +17520,9 @@ The [stale 3 mm model](pai-4-demonstrations.md#controller-mismatch-after-a-wall-
 [Controller correction](pai-4-demonstrations.md#recovery-from-the-failed-hold) recovered release eligibility at tick 66. The stale continuation ended 10.797 mm off target. Next run the same frozen task from the corrected release, compare it with matched 2 mm tracking and include the failed hold and recovery in total cycle time.
 
 [WEB 615 timing](pai-2-compression.md#free-running-encoder-clock) reproduced the nominal stream and quantified sensitivity to frequency at one initial phase. Next return to the archived complex workcell and test whether the same grasp can satisfy both opposing jaw contact and approach alignment at a common bushing site. Check existing controls first. All 17 reports remain New without replies, release 2.0.16. Pricing remains unverified. No service runs or cloud provisioning. APP device eligibility and billing remain pending.
+
+### 2026-12-21 KST — Recovered task and paired workcell commands
+
+The [recovered task](pai-4-demonstrations.md#task-completion-after-model-correction) passed all four waypoints with a 6.375 s total cycle versus 4.333 s matched. Next compare preflight model selection against reactive recovery using the existing wall identification signals. Include acquisition time and an explicit abstention on ambiguous evidence.
+
+[WEB 400 shared commands](pai-2-compression.md#one-command-for-jaw-closure-and-pin-insertion) passed at 20 of 36 sites with returned jaw targets and all 36 with source targets. Next bound the minimum separation between jaw and insertion commands at the 13 additional failures and verify feasible witnesses. All 17 reports remain New with no replies, changelog 2.0.16. WEB quote and APP eligibility and billing remain unresolved. No new service run or cloud launch.

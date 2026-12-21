@@ -796,3 +796,16 @@ We resumed both continuations from the same archived joint positions and nonzero
 Additional settling with the old model reduced speed while leaving the arm outside the 0.5 mm position limit. With the corrected model, the arm qualified after 1.375 s. Neither controller clipped torque or failed a sampled clearance check. The model switch assumes exact geometry and zero delay. This simulation ends at release eligibility.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_thin_recovery` to reproduce the [paired continuations](embodiment-behavior-clone-thin-recovery-v1.json).
+
+### Task completion after model correction
+
+The frozen controller resumed from the qualified recovery state with the recorded joint velocities. The 2 mm arm carried 250 g through the same 72 updates as the matched control. Its four waypoint errors were 0.0790, 0.1056, 0.1266 and 0.1280 mm. All passed the 1 mm limit. No torque command clipped and the sampled clearances passed.
+
+| Initial controller | Approach ticks | First hold | Recovery | Task | Total time | Task RMS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Matched | 96 | 40 | 0 | 72 | 4.333 s | 0.1426 mm |
+| Corrected after failure | 96 | 72 | 66 | 72 | 6.375 s | 0.1425 mm |
+
+The failed hold and subsequent recovery cost 98 extra ticks at 48 Hz, or 2.042 s. Task RMS alone obscures that delay. Both runs retained 6.529 N·m of minimum task torque headroom. The rigid simulation assigns zero time to diagnosing the mismatch and changing the controller model.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_recovered_task` for the [recovered task and phase times](embodiment-behavior-clone-recovered-task-v1.json).

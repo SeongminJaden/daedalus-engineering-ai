@@ -14856,3 +14856,16 @@ At 6000 rpm we sampled a one-second interval starting at phase 0.657 of a sample
 The source retained 204,800 counts in every case. At 4.39 µs, a phase selected inside the narrow loss interval repeatedly aligned the nominal clock with the same defect. Each offset clock encountered just one invalid transition. The result depends on the initial phase and does not establish an optimal clock setting.
 
 Run `python -m scripts.encoder_frequency returned.glb` for the [one-second records](encoder-web-615-frequency.json). The model uses a 120 µm beam with no jitter or index correction.
+
+### One command for jaw closure and pin insertion
+
+Can the same planar command serve two sequential operations at one bushing? For each of 36 sites we minimized the largest jaw midpoint error at 0°, 45°, 90° and 135° under a second constraint. A vertical 19.960 mm pin must retain at least 1 µm clearance against every source bore facet. We checked each solution with a triangle sweep. The bore stays fixed to the source so the comparison isolates the effect of deriving jaw targets from the returned outer surface.
+
+| Surface for jaw targets | Jaw fit alone within 0.1 mm | Shared command within 0.1 mm |
+| --- | ---: | ---: |
+| Source | 36/36 | 36/36 |
+| WEB 400 | 33/36 | 20/36 |
+
+At bushing-0-0, the best jaw residual rose from 0.04491 mm to 0.11052 mm when the command also had to admit the pin. Thirteen additional returned sites crossed the limit. A separate axis for each operation would relax the constraint. These static tests use 24 mm finger depth and exclude friction, contact forces and tool changes.
+
+Run `python -m scripts.workcell_jaw_pin` to reproduce the [paired commands](workcell-web-400-jaw-pin.json) from the archived midpoint measurements and source mesh.
