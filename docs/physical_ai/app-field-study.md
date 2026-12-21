@@ -847,3 +847,5 @@ For future desktop exports, retain the last A/B state across turns. Include the 
 For encoder runs, retain the observation window and actual sample count. Include a nominal clock and ±10 ppm controls alongside the [WEB timing reference](encoder-web-615-frequency.json).
 
 Use the [36-site control](workcell-web-400-jaw-pin.json) to compare jaw-only and shared command feasibility. Retain the source bore and recompute the four directional support midpoints for any future APP export. No APP result is included.
+
+On sites where a shared command fails despite feasible jaws, compare the required planar shift with the [WEB 400 reference pairs](workcell-web-400-jaw-separation.json). Report jaw-only failures separately.

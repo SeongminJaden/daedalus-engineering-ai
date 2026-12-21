@@ -3504,3 +3504,5 @@ The [paired loaded task](pai-4-demonstrations.md#loaded-task-with-a-thinner-fore
 The [controller mismatch experiment](pai-4-demonstrations.md#controller-mismatch-after-a-wall-change) separates the controller model from the installed geometry. Record both identities when comparing design changes under frozen control.
 
 The [recovery comparison](pai-4-demonstrations.md#recovery-from-the-failed-hold) isolates additional settling time from an instantaneous change to the controller geometry. The [subsequent task](pai-4-demonstrations.md#task-completion-after-model-correction) passed all waypoints and added 2.042 s to the matched cycle.
+
+[Preflight selection](pai-4-demonstrations.md#selecting-the-forearm-model-before-approach) compares the cost of identifying a wall before approach with recovery after failure. The estimated time advantage depends on whether the two measurement poses are already on the route.

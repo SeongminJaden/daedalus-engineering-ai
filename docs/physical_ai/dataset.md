@@ -1392,3 +1392,5 @@ Keep the [stale controller trial](embodiment-behavior-clone-thin-mismatch-v1.jso
 The [recovery pair](embodiment-behavior-clone-thin-recovery-v1.json) inherits its development split from the failed hold. Retain the parent failure, two child outcomes and the time spent before repair when scoring recovery.
 
 The [recovered task](embodiment-behavior-clone-recovered-task-v1.json) belongs to the same development lineage as the failed approach. Its successful task label coexists with the original failed release. Use the complete phase clock when comparing designs.
+
+The [preflight records](embodiment-behavior-clone-preflight-v1.json) summarize synthetic sensor perturbations in the existing development lineage. Keep ambiguous and inconsistent readings as blocked decisions. Acquisition costs are scenario assumptions.

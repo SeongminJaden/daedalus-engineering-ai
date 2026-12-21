@@ -809,3 +809,18 @@ The frozen controller resumed from the qualified recovery state with the recorde
 The failed hold and subsequent recovery cost 98 extra ticks at 48 Hz, or 2.042 s. Task RMS alone obscures that delay. Both runs retained 6.529 N·m of minimum task torque headroom. The rigid simulation assigns zero time to diagnosing the mismatch and changing the controller model.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_recovered_task` for the [recovered task and phase times](embodiment-behavior-clone-recovered-task-v1.json).
+
+### Selecting the forearm model before approach
+
+Two stationary poses supply two torque readings each. For each candidate wall, the selector subtracts that arm’s unloaded torques and checks whether both channels admit a common nonnegative payload. It proceeds only when one wall remains and its payload interval is identifiable.
+
+At ±0.001 N·m per reading, the selector chose the correct wall in all 16 sign combinations for each of the two simulated arms. These 32 cases sample the corners of the error box. Relaxing the bound to 0.1 N·m admitted both walls. Averaging the readings of the two arms at the original bound admitted neither. Both controls blocked the approach.
+
+| Acquisition scenario on the 2 mm arm | Added time | Projected cycle | Time saved versus recovery |
+| --- | ---: | ---: | ---: |
+| Both poses already visited | 0.100 s | 4.433 s | 1.942 s |
+| Dedicated 2 s transfer | 2.100 s | 6.433 s | −0.058 s |
+
+Each pose takes an assumed 50 ms for simultaneous channel acquisition. The matched cycle leaves 2.042 s for extra acquisition before reaching the 6.375 s reactive cycle. A dedicated 2 s move leaves 20.83 ms per pose. These estimates exclude access to the first pose, settling, and switching latency. The loaded transfer has yet to be verified.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_preflight` for the [selection and timing results](embodiment-behavior-clone-preflight-v1.json).

@@ -14869,3 +14869,13 @@ Can the same planar command serve two sequential operations at one bushing? For 
 At bushing-0-0, the best jaw residual rose from 0.04491 mm to 0.11052 mm when the command also had to admit the pin. Thirteen additional returned sites crossed the limit. A separate axis for each operation would relax the constraint. These static tests use 24 mm finger depth and exclude friction, contact forces and tool changes.
 
 Run `python -m scripts.workcell_jaw_pin` to reproduce the [paired commands](workcell-web-400-jaw-pin.json) from the archived midpoint measurements and source mesh.
+
+### Separating jaw and pin commands
+
+For 13 sites where the returned jaws passed alone but the shared axis failed, we allowed the jaw and pin commands to differ. The jaw region intersects eight half-planes for the four 0.1 mm midpoint limits. The pin region retains at least 1 µm clearance to all 128 source bore facets.
+
+The shortest planar shift ranged from **4.416 µm** at bushing-0-5 to **77.548 µm** at bushing-3-6. Seven sites required more than 25 µm. The three sites that failed the jaw-only screen remain outside this comparison.
+
+A feasible command pair gives an upper bound. Projecting the two regions onto the line joining those commands gives a lower bound from two independent linear programs. The padded bounds differed by less than 0.000013 µm in all cases. This is numerical agreement within the model. Positioning uncertainty and mechanical play remain unresolved. Each proposed pin command also passed a source triangle sweep.
+
+Run `python -m scripts.workcell_jaw_separation` for the [command pairs and bounds](workcell-web-400-jaw-separation.json).

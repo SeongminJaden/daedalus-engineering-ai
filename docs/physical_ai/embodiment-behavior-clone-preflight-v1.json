@@ -1,0 +1,71 @@
+{
+  "abstention_controls": {
+    "midpoint_observations": {
+      "possible_walls_mm": [],
+      "selected_wall_mm": null,
+      "status": "inconsistent"
+    },
+    "relaxed_0p1_nm": {
+      "possible_walls_mm": [
+        2,
+        3
+      ],
+      "selected_wall_mm": null,
+      "status": "ambiguous"
+    }
+  },
+  "calibration_sha256": "51aeea42f49b9e8827c9fdb99e9d0ea9fd83e308c80a518da6da469b284d216c",
+  "content_sha256": "a600fc1a46d936e882aba8ec9b70fdf6bcaf68280e6fb21897fb92e810bfe629",
+  "cycle_sha256": "97e2bac33c1ea41fd25d2528c3253b9ea2c65df8b74c788ea50a879aa31830aa",
+  "full_transfer_break_even_per_hold_s": 0.02083333333333326,
+  "matched_cycle_s": 4.333333333333333,
+  "maximum_extra_acquisition_for_tie_s": 2.0416666666666665,
+  "nominal_error_nm": 0.001,
+  "reactive_cycle_s": 6.375,
+  "schema": "daedalus.bc_preflight.v1",
+  "scope": "Selector receives four torque readings, candidate empty-arm torques, common sensitivities and error bound. Physical labels are used only for scoring. Abstention blocks approach. Timing applies only to the archived 2 mm plant and assumes correct identification reproduces the matched run. The two 50 ms acquisitions are illustrative and include both channels simultaneously. The 2 s move is a nominal commanded duration. Loaded stabilization, access to the first hold, sensor latency, switching costs and hardware qualification are unmeasured.",
+  "signal_sha256": "59f905ea7ecd8439498b26aa556dc10220d1ea56743f40f6fbb7d839ef78e903",
+  "static_selection": {
+    "2": {
+      "abstaining_corners": 0,
+      "corners": 16,
+      "correct_corners": 16,
+      "nominal": {
+        "possible_walls_mm": [
+          2
+        ],
+        "selected_wall_mm": 2,
+        "status": "selected"
+      }
+    },
+    "3": {
+      "abstaining_corners": 0,
+      "corners": 16,
+      "correct_corners": 16,
+      "nominal": {
+        "possible_walls_mm": [
+          3
+        ],
+        "selected_wall_mm": 3,
+        "status": "selected"
+      }
+    }
+  },
+  "timing_cases": {
+    "dedicated_transfer": {
+      "additional_acquisition_s": 2.1,
+      "additional_transfer_s": 2.0,
+      "assumed_time_per_hold_s": 0.05,
+      "preflight_cycle_s": 6.433333333333334,
+      "reactive_minus_preflight_s": -0.05833333333333357
+    },
+    "holds_already_visited": {
+      "additional_acquisition_s": 0.1,
+      "additional_transfer_s": 0.0,
+      "assumed_time_per_hold_s": 0.05,
+      "preflight_cycle_s": 4.433333333333333,
+      "reactive_minus_preflight_s": 1.9416666666666673
+    }
+  },
+  "transition_sha256": "7fedc2aa2b669ef2d52aed506de06e93e8e78b96cdbb9ec1266a5a28c42857be"
+}

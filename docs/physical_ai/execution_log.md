@@ -17526,3 +17526,9 @@ The [stale 3 mm model](pai-4-demonstrations.md#controller-mismatch-after-a-wall-
 The [recovered task](pai-4-demonstrations.md#task-completion-after-model-correction) passed all four waypoints with a 6.375 s total cycle versus 4.333 s matched. Next compare preflight model selection against reactive recovery using the existing wall identification signals. Include acquisition time and an explicit abstention on ambiguous evidence.
 
 [WEB 400 shared commands](pai-2-compression.md#one-command-for-jaw-closure-and-pin-insertion) passed at 20 of 36 sites with returned jaw targets and all 36 with source targets. Next bound the minimum separation between jaw and insertion commands at the 13 additional failures and verify feasible witnesses. All 17 reports remain New with no replies, changelog 2.0.16. WEB quote and APP eligibility and billing remain unresolved. No new service run or cloud launch.
+
+### 2026-12-21 KST — Preflight timing and separated commands
+
+[Preflight](pai-4-demonstrations.md#selecting-the-forearm-model-before-approach) identified 32 of 32 error corners and abstained on both controls. A dedicated 2 s transfer leaves 20.83 ms per hold to match reactive timing. Next find the smallest error bound that allows both models across the continuous four-reading error box. Verify a witness and a smaller infeasible bound with the selector.
+
+[WEB 400 separate commands](pai-2-compression.md#separating-jaw-and-pin-commands) recovered geometric feasibility at 13 sites with 4.416 to 77.548 µm of axis separation. Next evaluate a finite command grid with positioning error and a bounded shift. All 17 reports remain New, no replies, changelog 2.0.16. No WEB run pending a verified quote. APP device eligibility and billing remain unconfirmed. No cloud launch.
