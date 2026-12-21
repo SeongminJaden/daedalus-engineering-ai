@@ -857,3 +857,5 @@ For future grid comparisons retain the same origin across both commands. Record 
 When a finer grid still exceeds the travel limit, compare the continuous lower bound against the same allowance before attributing failure to resolution. The [reference bounds](workcell-web-400-jaw-resolution.json) use WEB jaw targets and source pin facets.
 
 For travel failures, retain the feasible and excluded error radii alongside both commands. The [WEB bounds](workcell-web-400-jaw-allowance.json) assume continuous commands and 80 µm of travel.
+
+For future APP comparisons, preserve the full four-direction test even if the intended operation needs only orthogonal closures. The [subset archive](workcell-web-400-jaw-subsets.json) retains the omitted residuals for the WEB controls.

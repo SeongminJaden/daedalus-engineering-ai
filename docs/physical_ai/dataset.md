@@ -1402,3 +1402,5 @@ The [36 calibration pairs](embodiment-behavior-clone-pose-pairs-v1.json) share n
 The [first calibration leg](embodiment-behavior-clone-calibration-leg-v1.json) retains requested joints, simulated joint states and tool transforms at arrival and hold termination. Keep the timeout as a failed acquisition opportunity. Neither case contains a measured torque sample.
 
 The [calibration signal replay](embodiment-behavior-clone-calibration-signal-v1.json) distinguishes the issuing state and applied command from the terminal posture. The static sensor field remains null for both holds.
+
+The [hold window](embodiment-behavior-clone-hold-window-v1.json) records 12 actuator commands between 13 observations. Keep the original tick indices because the two windows begin at different times. Sensor fields remain null.

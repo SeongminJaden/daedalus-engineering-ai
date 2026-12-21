@@ -3514,3 +3514,5 @@ The [continuous ambiguity threshold](pai-4-demonstrations.md#when-two-wall-model
 [Dynamic access to the selected pose](pai-4-demonstrations.md#reaching-the-selected-calibration-pose) failed with the stale controller. Evaluate whether a candidate measurement is reachable before using its predicted separation to select an arm model.
 
 [Static separation at the final poses](pai-4-demonstrations.md#static-predictions-at-the-simulated-hold-poses) survived the stale controller’s position failure. Keep position eligibility independent of predicted signal separation.
+
+The [250 ms hold replay](pai-4-demonstrations.md#torque-residuals-across-the-dwell-window) separates tool settling from command convergence. Compare both conditions over the same elapsed interval before selecting a calibration time.

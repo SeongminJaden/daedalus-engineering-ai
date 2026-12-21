@@ -14937,3 +14937,19 @@ We varied the common radius of two independent error disks at the four travel-li
 Bushing-3-6 sets the tightest limit for these four sites. The bounds use continuous commands and a source pin sweep at the limiting facet. They describe the numerical geometry model. They do not establish manufacturing accuracy or resolve the three separate jaw failures.
 
 Run `python -m scripts.workcell_jaw_allowance` for the [boundary commands and travel bounds](workcell-web-400-jaw-allowance.json).
+
+### Restricting the required jaw directions
+
+We evaluated all 15 nonempty subsets of four closure directions at the three sites that lacked a four-direction jaw command. Each subset uses one jaw center per site. We minimized its largest selected midpoint error while retaining the 5 µm grid, 5 µm endpoint errors, 80 µm travel limit and source pin geometry.
+
+All 15 subsets passed at each source site. The only two-direction subset that passed at all three returned sites was 0° and 90°. No larger subset passed across all three.
+
+| Site | Worst selected error including uncertainty | Worst travel | Largest omitted nominal error |
+| --- | ---: | ---: | ---: |
+| bushing-1-7 | 99.827 µm | 80.000 µm | 298.792 µm |
+| bushing-2-6 | 64.077 µm | 77.268 µm | 211.421 µm |
+| bushing-2-7 | 6.993 µm | 50.311 µm | 299.359 µm |
+
+The first site uses the full travel allowance. The large diagonal residuals remain relevant if the task changes direction. This screen covers static surface alignment and excludes grasp forces.
+
+Run `python -m scripts.workcell_jaw_subsets` for the [commands and all four signed residuals](workcell-web-400-jaw-subsets.json).

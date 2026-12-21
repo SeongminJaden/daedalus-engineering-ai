@@ -884,3 +884,16 @@ We paired the original start with each simulated terminal posture and recomputed
 Both postures retain model separation at the assumed 0.001 N·m reading bound. The stale run has smaller command residuals despite missing the target by 19.030 mm. A small residual alone cannot qualify a calibration pose. Sensor readings remain unavailable in both cases.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_calibration_signal` for the [time-aligned commands and static predictions](embodiment-behavior-clone-calibration-signal-v1.json).
+
+### Torque residuals across the dwell window
+
+Thirteen observations bound twelve 48 Hz commands over 250 ms. For each command we subtracted the simulated 2 mm arm’s static torque at the issuing posture, including the 250 g load. The 1 mN·m reference comes from the assumed calibration error bound.
+
+| Controller | Hold command ticks | Shoulder peak | Elbow peak | Commands above reference, shoulder / elbow | Pose gate |
+| --- | --- | ---: | ---: | ---: | --- |
+| Matched | 10–21 | 6.034 mN·m | 3.204 mN·m | 8 / 5 | Passed |
+| Stale | 60–71 | 0.056 mN·m | 0.083 mN·m | 0 / 0 | Failed |
+
+Checking only the final command would miss both peaks in the matched run. The stale run ended at the wrong pose despite small residuals. These windows occur at different elapsed times. The comparison describes actuator commands and leaves torque sensor performance unmeasured.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_hold_window` for the [per-command traces](embodiment-behavior-clone-hold-window-v1.json).

@@ -321,3 +321,5 @@ The [grid-origin sweep](pai-2-compression.md#command-grid-origin-sensitivity) fo
 [Continuous command bounds](pai-2-compression.md#travel-limits-with-continuous-commands) show that all four travel failures persist after removing quantization at 5 µm endpoint error. This extends the original WEB 400 report.
 
 [Endpoint error limits](pai-2-compression.md#maximum-endpoint-error-under-bounded-travel) identify bushing-3-6 as the tightest of the four travel-limited WEB 400 sites. Its feasible radius falls below 0.441 µm.
+
+[Orientation subsets](pai-2-compression.md#restricting-the-required-jaw-directions) show why a two-direction acceptance test can miss the WEB 400 grasp failure. All three affected parts passed the 0° and 90° pair while retaining large diagonal errors.

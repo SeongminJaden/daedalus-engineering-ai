@@ -17556,3 +17556,9 @@ The [ambiguity threshold](pai-4-demonstrations.md#when-two-wall-models-fit-the-s
 [Command replay](pai-4-demonstrations.md#static-predictions-at-the-simulated-hold-poses) preserved static model separation at both simulated final poses. The stale run retained a failed position gate despite smaller command residuals. Next evaluate residuals over the full 250 ms window, using each command’s own pose and preserving position failures. Keep sensor data absent.
 
 [WEB 400 endpoint limits](workcell-web-400-jaw-allowance.json) bracket the tightest of four travel-limited sites between 0.4394 and 0.4401 µm. Next test whether the three jaw-only failures persist when choosing a task-specific subset of jaw orientations. Retain all four directional residuals for comparison. All 17 reports remain New without replies, release 2.0.16. No service run pending a verified quote. APP device eligibility and billing remain open. No cloud launch.
+
+### 2026-12-21 KST — Hold windows and jaw direction subsets
+
+[Command windows](pai-4-demonstrations.md#torque-residuals-across-the-dwell-window) exceeded 1 mN·m on 8 shoulder and 5 elbow commands in the qualified matched hold. Next simulate both holds for the same 72 ticks and find the first 250 ms window satisfying position, speed and both command residual limits together. Preserve the original stop times and distinguish the diagnostic from sensor qualification.
+
+[WEB 400 subsets](pai-2-compression.md#restricting-the-required-jaw-directions) found only one two-direction pair common to the three jaw failures. Next compare that pair across all 36 sites and grid origins, including the site at the travel limit. All 17 reports remain New without replies, release 2.0.16. No new service job or cloud launch. WEB pricing and APP device eligibility and billing remain unresolved.

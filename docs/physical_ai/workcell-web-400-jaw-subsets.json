@@ -1,0 +1,2258 @@
+{
+  "schema": "daedalus.jaw_subsets.v1",
+  "parent_sha256": "16b7c3c3e14b0cad856258679105269d5f7df4ba2f262af165f9f3a55f849908",
+  "rows": [
+    {
+      "name": "bushing-1-7",
+      "jaws": "source",
+      "target_um": [
+        -0.002,
+        0.0,
+        0.002,
+        0.003
+      ],
+      "trials": [
+        {
+          "angles_deg": [
+            0
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.002,
+          "residuals_um": [
+            -0.002,
+            7.071067811865475,
+            10.002,
+            7.074067811865476
+          ],
+          "jaw_um": [
+            0,
+            -10
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.0,
+          "residuals_um": [
+            -5.002,
+            -4.440892098500626e-16,
+            5.002,
+            7.074067811865476
+          ],
+          "jaw_um": [
+            5,
+            -5
+          ],
+          "pin_um": [
+            5,
+            -5
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.001999999999995,
+          "residuals_um": [
+            -70.002,
+            -49.49747468305833,
+            0.001999999999995714,
+            49.50047468305832
+          ],
+          "jaw_um": [
+            70,
+            0
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 70.0
+        },
+        {
+          "angles_deg": [
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.002999999999992,
+          "residuals_um": [
+            -50.002,
+            -70.71067811865476,
+            -49.998,
+            0.0029999999999917844
+          ],
+          "jaw_um": [
+            50,
+            50
+          ],
+          "pin_um": [
+            5,
+            5
+          ],
+          "worst_travel_um": 73.63961030678928
+        },
+        {
+          "angles_deg": [
+            0,
+            45
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.002,
+          "residuals_um": [
+            -0.002,
+            0.0,
+            0.002,
+            0.003
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.002,
+          "residuals_um": [
+            -0.002,
+            0.0,
+            0.002,
+            0.003
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            -0.002,
+            0.0,
+            0.002,
+            0.003
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.002,
+          "residuals_um": [
+            -0.002,
+            0.0,
+            0.002,
+            0.003
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            -0.002,
+            0.0,
+            0.002,
+            0.003
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            -0.002,
+            0.0,
+            0.002,
+            0.003
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.002,
+          "residuals_um": [
+            -0.002,
+            0.0,
+            0.002,
+            0.003
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            -0.002,
+            0.0,
+            0.002,
+            0.003
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            -0.002,
+            0.0,
+            0.002,
+            0.003
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            -0.002,
+            0.0,
+            0.002,
+            0.003
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            -0.002,
+            0.0,
+            0.002,
+            0.003
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        }
+      ]
+    },
+    {
+      "name": "bushing-1-7",
+      "jaws": "export",
+      "target_um": [
+        -27.580000000000002,
+        8.149999999999999,
+        174.827,
+        -242.22299999999998
+      ],
+      "trials": [
+        {
+          "angles_deg": [
+            0
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 7.419999999999998,
+          "residuals_um": [
+            2.419999999999998,
+            29.363203435596425,
+            174.827,
+            -263.4362034355964
+          ],
+          "jaw_um": [
+            -30,
+            0
+          ],
+          "pin_um": [
+            -10,
+            0
+          ],
+          "worst_travel_um": 30.0
+        },
+        {
+          "angles_deg": [
+            45
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 6.0789321881345195,
+          "residuals_um": [
+            -72.58,
+            1.0789321881345195,
+            209.827,
+            -185.65445750507618
+          ],
+          "jaw_um": [
+            45,
+            -35
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 59.49747468305833
+        },
+        {
+          "angles_deg": [
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 99.827,
+          "residuals_um": [
+            -27.580000000000002,
+            -48.4185424949238,
+            94.827,
+            -298.79154249492376
+          ],
+          "jaw_um": [
+            0,
+            80
+          ],
+          "pin_um": [
+            0,
+            10
+          ],
+          "worst_travel_um": 80.0
+        },
+        {
+          "angles_deg": [
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": false,
+          "peak_um": 172.9767879754125,
+          "residuals_um": [
+            -72.58,
+            18.756601717798205,
+            234.827,
+            -167.9767879754125
+          ],
+          "jaw_um": [
+            45,
+            -60
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            0,
+            45
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 7.419999999999998,
+          "residuals_um": [
+            2.419999999999998,
+            1.0789321881345266,
+            134.827,
+            -291.72047468305834
+          ],
+          "jaw_um": [
+            -30,
+            40
+          ],
+          "pin_um": [
+            0,
+            10
+          ],
+          "worst_travel_um": 52.42640687119285
+        },
+        {
+          "angles_deg": [
+            0,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 99.827,
+          "residuals_um": [
+            -27.580000000000002,
+            -48.4185424949238,
+            94.827,
+            -298.79154249492376
+          ],
+          "jaw_um": [
+            0,
+            80
+          ],
+          "pin_um": [
+            0,
+            10
+          ],
+          "worst_travel_um": 80.0
+        },
+        {
+          "angles_deg": [
+            0,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 172.9767879754125,
+          "residuals_um": [
+            -72.58,
+            18.756601717798205,
+            234.827,
+            -167.9767879754125
+          ],
+          "jaw_um": [
+            45,
+            -60
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            45,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 99.827,
+          "residuals_um": [
+            -27.580000000000002,
+            -48.4185424949238,
+            94.827,
+            -298.79154249492376
+          ],
+          "jaw_um": [
+            0,
+            80
+          ],
+          "pin_um": [
+            0,
+            10
+          ],
+          "worst_travel_um": 80.0
+        },
+        {
+          "angles_deg": [
+            45,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": false,
+          "peak_um": 172.9767879754125,
+          "residuals_um": [
+            -72.58,
+            18.756601717798205,
+            234.827,
+            -167.9767879754125
+          ],
+          "jaw_um": [
+            45,
+            -60
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            90,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 189.827,
+          "residuals_um": [
+            -102.58,
+            -37.81194077712559,
+            184.827,
+            -182.11892359914344
+          ],
+          "jaw_um": [
+            75,
+            -10
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 75.76473218982953
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 99.827,
+          "residuals_um": [
+            -27.580000000000002,
+            -48.4185424949238,
+            94.827,
+            -298.79154249492376
+          ],
+          "jaw_um": [
+            0,
+            80
+          ],
+          "pin_um": [
+            0,
+            10
+          ],
+          "worst_travel_um": 80.0
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 172.9767879754125,
+          "residuals_um": [
+            -72.58,
+            18.756601717798205,
+            234.827,
+            -167.9767879754125
+          ],
+          "jaw_um": [
+            45,
+            -60
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            0,
+            90,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 189.827,
+          "residuals_um": [
+            -102.58,
+            -37.81194077712559,
+            184.827,
+            -182.11892359914344
+          ],
+          "jaw_um": [
+            75,
+            -10
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 75.76473218982953
+        },
+        {
+          "angles_deg": [
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 189.827,
+          "residuals_um": [
+            -102.58,
+            -37.81194077712559,
+            184.827,
+            -182.11892359914344
+          ],
+          "jaw_um": [
+            75,
+            -10
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 75.76473218982953
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 189.827,
+          "residuals_um": [
+            -102.58,
+            -37.81194077712559,
+            184.827,
+            -182.11892359914344
+          ],
+          "jaw_um": [
+            75,
+            -10
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 75.76473218982953
+        }
+      ]
+    },
+    {
+      "name": "bushing-2-6",
+      "jaws": "source",
+      "target_um": [
+        0.001,
+        0.003,
+        0.002,
+        0.001
+      ],
+      "trials": [
+        {
+          "angles_deg": [
+            0
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.001,
+          "residuals_um": [
+            0.001,
+            7.074067811865475,
+            10.002,
+            7.072067811865476
+          ],
+          "jaw_um": [
+            0,
+            -10
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.002999999999996,
+          "residuals_um": [
+            -44.999,
+            0.0029999999999960033,
+            45.002,
+            63.64061030678928
+          ],
+          "jaw_um": [
+            45,
+            -45
+          ],
+          "pin_um": [
+            5,
+            -5
+          ],
+          "worst_travel_um": 66.5685424949238
+        },
+        {
+          "angles_deg": [
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.001999999999995,
+          "residuals_um": [
+            -69.999,
+            -49.49447468305833,
+            0.001999999999995714,
+            49.49847468305832
+          ],
+          "jaw_um": [
+            70,
+            0
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 70.0
+        },
+        {
+          "angles_deg": [
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.0009999999999915,
+          "residuals_um": [
+            -49.999,
+            -70.70767811865475,
+            -49.998,
+            0.0009999999999917844
+          ],
+          "jaw_um": [
+            50,
+            50
+          ],
+          "pin_um": [
+            5,
+            5
+          ],
+          "worst_travel_um": 73.63961030678928
+        },
+        {
+          "angles_deg": [
+            0,
+            45
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            0.001,
+            0.003,
+            0.002,
+            0.001
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.002,
+          "residuals_um": [
+            0.001,
+            0.003,
+            0.002,
+            0.001
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.001,
+          "residuals_um": [
+            0.001,
+            0.003,
+            0.002,
+            0.001
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            0.001,
+            0.003,
+            0.002,
+            0.001
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            0.001,
+            0.003,
+            0.002,
+            0.001
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.002,
+          "residuals_um": [
+            0.001,
+            0.003,
+            0.002,
+            0.001
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            0.001,
+            0.003,
+            0.002,
+            0.001
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            0.001,
+            0.003,
+            0.002,
+            0.001
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.002,
+          "residuals_um": [
+            0.001,
+            0.003,
+            0.002,
+            0.001
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            0.001,
+            0.003,
+            0.002,
+            0.001
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            0.001,
+            0.003,
+            0.002,
+            0.001
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        }
+      ]
+    },
+    {
+      "name": "bushing-2-6",
+      "jaws": "export",
+      "target_um": [
+        110.342,
+        -80.05900000000001,
+        -109.077,
+        137.17499999999998
+      ],
+      "trials": [
+        {
+          "angles_deg": [
+            0
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 35.342,
+          "residuals_um": [
+            30.342,
+            -136.62754249492383,
+            -109.077,
+            193.7435424949238
+          ],
+          "jaw_um": [
+            80,
+            0
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 80.0
+        },
+        {
+          "angles_deg": [
+            45
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 10.812787975412519,
+          "residuals_um": [
+            155.34199999999998,
+            -5.812787975412519,
+            -49.077,
+            147.7816017177982
+          ],
+          "jaw_um": [
+            -45,
+            -60
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 34.077,
+          "residuals_um": [
+            110.342,
+            -23.490457505076215,
+            -29.076999999999998,
+            193.7435424949238
+          ],
+          "jaw_um": [
+            0,
+            -80
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 80.0
+        },
+        {
+          "angles_deg": [
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 67.92878797541249,
+          "residuals_um": [
+            170.34199999999998,
+            -69.4523982822018,
+            -154.077,
+            62.92878797541249
+          ],
+          "jaw_um": [
+            -60,
+            45
+          ],
+          "pin_um": [
+            -10,
+            0
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            0,
+            45
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 74.4523982822018,
+          "residuals_um": [
+            65.342,
+            -69.4523982822018,
+            -49.077,
+            211.42121202458748
+          ],
+          "jaw_um": [
+            45,
+            -60
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            0,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 64.077,
+          "residuals_um": [
+            55.342,
+            -83.59453390593275,
+            -59.077,
+            211.42121202458748
+          ],
+          "jaw_um": [
+            55,
+            -50
+          ],
+          "pin_um": [
+            5,
+            -5
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            0,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": false,
+          "peak_um": 100.342,
+          "residuals_um": [
+            95.342,
+            -143.69861030678928,
+            -184.077,
+            94.74859312880713
+          ],
+          "jaw_um": [
+            15,
+            75
+          ],
+          "pin_um": [
+            0,
+            10
+          ],
+          "worst_travel_um": 76.70832032063167
+        },
+        {
+          "angles_deg": [
+            45,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 34.077,
+          "residuals_um": [
+            110.342,
+            -23.490457505076215,
+            -29.076999999999998,
+            193.7435424949238
+          ],
+          "jaw_um": [
+            0,
+            -80
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 80.0
+        },
+        {
+          "angles_deg": [
+            45,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 67.92878797541249,
+          "residuals_um": [
+            175.34199999999998,
+            -62.38133047033632,
+            -149.077,
+            62.92878797541249
+          ],
+          "jaw_um": [
+            -65,
+            40
+          ],
+          "pin_um": [
+            -10,
+            0
+          ],
+          "worst_travel_um": 78.00735254367721
+        },
+        {
+          "angles_deg": [
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 99.74859312880713,
+          "residuals_um": [
+            185.34199999999998,
+            -16.419389693210732,
+            -94.077,
+            94.74859312880713
+          ],
+          "jaw_um": [
+            -75,
+            -15
+          ],
+          "pin_um": [
+            -10,
+            0
+          ],
+          "worst_travel_um": 76.70832032063167
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 74.4523982822018,
+          "residuals_um": [
+            65.342,
+            -69.4523982822018,
+            -49.077,
+            211.42121202458748
+          ],
+          "jaw_um": [
+            45,
+            -60
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 115.342,
+          "residuals_um": [
+            110.342,
+            -108.34327124746191,
+            -149.077,
+            108.89072875253808
+          ],
+          "jaw_um": [
+            0,
+            40
+          ],
+          "pin_um": [
+            0,
+            10
+          ],
+          "worst_travel_um": 40.0
+        },
+        {
+          "angles_deg": [
+            0,
+            90,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 128.03286437626903,
+          "residuals_um": [
+            120.342,
+            -80.05900000000001,
+            -119.077,
+            123.03286437626903
+          ],
+          "jaw_um": [
+            -10,
+            10
+          ],
+          "pin_um": [
+            -5,
+            5
+          ],
+          "worst_travel_um": 17.071067811865476
+        },
+        {
+          "angles_deg": [
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 99.74859312880713,
+          "residuals_um": [
+            185.34199999999998,
+            -16.419389693210732,
+            -94.077,
+            94.74859312880713
+          ],
+          "jaw_um": [
+            -75,
+            -15
+          ],
+          "pin_um": [
+            -10,
+            0
+          ],
+          "worst_travel_um": 76.70832032063167
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 128.03286437626903,
+          "residuals_um": [
+            120.342,
+            -80.05900000000001,
+            -119.077,
+            123.03286437626903
+          ],
+          "jaw_um": [
+            -10,
+            10
+          ],
+          "pin_um": [
+            -5,
+            5
+          ],
+          "worst_travel_um": 17.071067811865476
+        }
+      ]
+    },
+    {
+      "name": "bushing-2-7",
+      "jaws": "source",
+      "target_um": [
+        -0.006,
+        -0.003,
+        0.002,
+        0.006
+      ],
+      "trials": [
+        {
+          "angles_deg": [
+            0
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.006,
+          "residuals_um": [
+            -0.006,
+            7.0680678118654745,
+            10.002,
+            7.077067811865476
+          ],
+          "jaw_um": [
+            0,
+            -10
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.002999999999996,
+          "residuals_um": [
+            44.994,
+            -0.0029999999999960033,
+            -44.998,
+            -63.63361030678928
+          ],
+          "jaw_um": [
+            -45,
+            45
+          ],
+          "pin_um": [
+            -5,
+            5
+          ],
+          "worst_travel_um": 66.5685424949238
+        },
+        {
+          "angles_deg": [
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.001999999999995,
+          "residuals_um": [
+            -70.006,
+            -49.50047468305833,
+            0.001999999999995714,
+            49.50347468305832
+          ],
+          "jaw_um": [
+            70,
+            0
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 70.0
+        },
+        {
+          "angles_deg": [
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.005999999999991,
+          "residuals_um": [
+            -50.006,
+            -70.71367811865476,
+            -49.998,
+            0.0059999999999917845
+          ],
+          "jaw_um": [
+            50,
+            50
+          ],
+          "pin_um": [
+            5,
+            5
+          ],
+          "worst_travel_um": 73.63961030678928
+        },
+        {
+          "angles_deg": [
+            0,
+            45
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.006,
+          "residuals_um": [
+            -0.006,
+            -0.003,
+            0.002,
+            0.006
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.006,
+          "residuals_um": [
+            -0.006,
+            -0.003,
+            0.002,
+            0.006
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.006,
+          "residuals_um": [
+            -0.006,
+            -0.003,
+            0.002,
+            0.006
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.003,
+          "residuals_um": [
+            -0.006,
+            -0.003,
+            0.002,
+            0.006
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.006,
+          "residuals_um": [
+            -0.006,
+            -0.003,
+            0.002,
+            0.006
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.006,
+          "residuals_um": [
+            -0.006,
+            -0.003,
+            0.002,
+            0.006
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.006,
+          "residuals_um": [
+            -0.006,
+            -0.003,
+            0.002,
+            0.006
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.006,
+          "residuals_um": [
+            -0.006,
+            -0.003,
+            0.002,
+            0.006
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.006,
+          "residuals_um": [
+            -0.006,
+            -0.003,
+            0.002,
+            0.006
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.006,
+          "residuals_um": [
+            -0.006,
+            -0.003,
+            0.002,
+            0.006
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 5.006,
+          "residuals_um": [
+            -0.006,
+            -0.003,
+            0.002,
+            0.006
+          ],
+          "jaw_um": [
+            0,
+            0
+          ],
+          "pin_um": [
+            0,
+            0
+          ],
+          "worst_travel_um": 10.0
+        }
+      ]
+    },
+    {
+      "name": "bushing-2-7",
+      "jaws": "export",
+      "target_um": [
+        -43.007,
+        281.68100000000004,
+        18.121000000000002,
+        -102.071
+      ],
+      "trials": [
+        {
+          "angles_deg": [
+            0
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 6.993000000000002,
+          "residuals_um": [
+            1.993000000000002,
+            313.5008051533947,
+            18.121000000000006,
+            -133.89080515339464
+          ],
+          "jaw_um": [
+            -45,
+            0
+          ],
+          "pin_um": [
+            -10,
+            0
+          ],
+          "worst_travel_um": 45.0
+        },
+        {
+          "angles_deg": [
+            45
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 212.43478797541255,
+          "residuals_um": [
+            -103.007,
+            207.43478797541255,
+            -26.879000000000005,
+            -91.4643982822018
+          ],
+          "jaw_um": [
+            60,
+            45
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 6.878999999999994,
+          "residuals_um": [
+            -13.006999999999998,
+            288.7520678118655,
+            -1.8789999999999942,
+            -137.42633905932738
+          ],
+          "jaw_um": [
+            -30,
+            20
+          ],
+          "pin_um": [
+            -10,
+            0
+          ],
+          "worst_travel_um": 38.2842712474619
+        },
+        {
+          "angles_deg": [
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 32.824787975412505,
+          "residuals_um": [
+            -88.007,
+            292.2876017177982,
+            78.12100000000001,
+            -27.824787975412505
+          ],
+          "jaw_um": [
+            45,
+            -60
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            0,
+            45
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 212.43478797541255,
+          "residuals_um": [
+            -103.007,
+            207.43478797541255,
+            -26.879000000000005,
+            -91.4643982822018
+          ],
+          "jaw_um": [
+            60,
+            45
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            0,
+            90
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 6.993000000000002,
+          "residuals_um": [
+            1.993000000000002,
+            299.35866952966376,
+            -1.8789999999999942,
+            -148.0329407771256
+          ],
+          "jaw_um": [
+            -45,
+            20
+          ],
+          "pin_um": [
+            -10,
+            0
+          ],
+          "worst_travel_um": 50.311288741492746
+        },
+        {
+          "angles_deg": [
+            0,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 50.502457505076194,
+          "residuals_um": [
+            -43.007,
+            338.24954249492384,
+            98.12100000000001,
+            -45.502457505076194
+          ],
+          "jaw_um": [
+            0,
+            -80
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 80.0
+        },
+        {
+          "angles_deg": [
+            45,
+            90
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 212.43478797541255,
+          "residuals_um": [
+            -103.007,
+            207.43478797541255,
+            -26.879000000000005,
+            -91.4643982822018
+          ],
+          "jaw_um": [
+            60,
+            45
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            45,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 212.43478797541255,
+          "residuals_um": [
+            -103.007,
+            207.43478797541255,
+            -26.879000000000005,
+            -91.4643982822018
+          ],
+          "jaw_um": [
+            60,
+            45
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 43.120999999999995,
+          "residuals_um": [
+            -118.007,
+            242.79012703473992,
+            38.120999999999995,
+            -34.89585578727798
+          ],
+          "jaw_um": [
+            75,
+            -20
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 78.00735254367721
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 212.43478797541255,
+          "residuals_um": [
+            -103.007,
+            207.43478797541255,
+            -26.879000000000005,
+            -91.4643982822018
+          ],
+          "jaw_um": [
+            60,
+            45
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 212.43478797541255,
+          "residuals_um": [
+            -103.007,
+            207.43478797541255,
+            -26.879000000000005,
+            -91.4643982822018
+          ],
+          "jaw_um": [
+            60,
+            45
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            0,
+            90,
+            135
+          ],
+          "jaw_only_pass": true,
+          "reachable_pass": true,
+          "peak_um": 68.007,
+          "residuals_um": [
+            -63.007,
+            295.823135623731,
+            58.121,
+            -59.644593128807145
+          ],
+          "jaw_um": [
+            20,
+            -40
+          ],
+          "pin_um": [
+            0,
+            -10
+          ],
+          "worst_travel_um": 46.05551275463989
+        },
+        {
+          "angles_deg": [
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 212.43478797541255,
+          "residuals_um": [
+            -103.007,
+            207.43478797541255,
+            -26.879000000000005,
+            -91.4643982822018
+          ],
+          "jaw_um": [
+            60,
+            45
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 77.26812023536856
+        },
+        {
+          "angles_deg": [
+            0,
+            45,
+            90,
+            135
+          ],
+          "jaw_only_pass": false,
+          "reachable_pass": false,
+          "peak_um": 212.43478797541255,
+          "residuals_um": [
+            -103.007,
+            207.43478797541255,
+            -26.879000000000005,
+            -91.4643982822018
+          ],
+          "jaw_um": [
+            60,
+            45
+          ],
+          "pin_um": [
+            10,
+            0
+          ],
+          "worst_travel_um": 77.26812023536856
+        }
+      ]
+    }
+  ],
+  "residual_order_deg": [
+    0,
+    45,
+    90,
+    135
+  ],
+  "error_um": 5,
+  "scope": "5 \u00b5m grid and independent 5 \u00b5m endpoint errors. Minimize worst selected midpoint residual within 80 \u00b5m travel. Signed residuals exclude error. Source bore, static checks, no claim of grasp stability."
+}
