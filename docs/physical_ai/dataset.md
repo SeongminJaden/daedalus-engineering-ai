@@ -1338,3 +1338,5 @@ The [pose design record](embodiment-behavior-clone-pose-design-v1.json) links bo
 The [transition record](embodiment-behavior-clone-pose-transition-v1.json) retains both rejected paths, their first failing samples and the limiting link or joint under two base representations.
 
 The [support record](embodiment-behavior-clone-pose-support-v1.json) preserves both base models, command and tracked endpoints, and scores for fixed and translated goals. Path samples follow prescribed joint references.
+
+The [base alignment record](embodiment-behavior-clone-base-alignment-v1.json) stores original and aligned transforms, independent CAD properties and four joint-space inertia comparisons. The frozen controller traces retain their original model identity.

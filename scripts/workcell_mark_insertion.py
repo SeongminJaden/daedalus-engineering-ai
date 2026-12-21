@@ -19,8 +19,7 @@ def displacement(errors, span, arms):
     return errors.mean(axis=1)[:,None,:] + arms @ (rotation-np.eye(2)).transpose(0,2,1)
 
 
-def study():
-    parent = json.loads(read("workcell-mark-sampling-400.json", PARENT))
+def fixture():
     contacts = json.loads(read("workcell-bore-contacts-v1.json", CONTACT_SHA256))
     layer = load(read("workcell-bushing-collision-v1.glb", contacts["collision_sha256"]))
     origin, normals, support = planes(next(iter(layer.geometry.values())))
@@ -31,6 +30,12 @@ def study():
     offsets = points - np.array([layer.graph[k][0][[0,2],3] for k in names]) - origin
     trays = points.reshape(4,9,2)
     arms = (trays-trays.mean(axis=1,keepdims=True)).reshape(-1,2)
+    return digest, names, arms, offsets, normals, support
+
+
+def study():
+    parent = json.loads(read("workcell-mark-sampling-400.json", PARENT))
+    digest, names, arms, offsets, normals, support = fixture()
     cases = []
     for row in parent["cases"]:
         width, noise = row["width_px"], row["read_noise_counts"]

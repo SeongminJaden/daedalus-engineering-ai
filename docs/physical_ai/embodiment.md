@@ -3454,3 +3454,5 @@ The [second-pose design](pai-4-demonstrations.md#designing-the-second-calibratio
 The [calibration transition check](pai-4-demonstrations.md#clearance-during-calibration-motion) rejects both tested paths at the common initial pose under the assumed mounting plane. Tracking success alone leaves calibration access unresolved.
 
 The [raised support comparison](pai-4-demonstrations.md#raised-support-and-task-coordinates) separates mount geometry from target placement. The stock base and vertical pedestal disagree even after a rigid lift.
+
+The [base alignment experiment](pai-4-demonstrations.md#aligning-base-stock-and-inertia) compares link-local stock transforms while holding all joint frames fixed. The yaw inertia changes even though mass is preserved.

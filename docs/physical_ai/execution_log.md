@@ -17364,3 +17364,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Support geometry](pai-4-demonstrations.md#raised-support-and-task-coordinates) exposed a local X stock versus local Y shoulder mismatch. A 50 mm lift cleared sampled moving links under the vertical pedestal assumption but left a 50.036 mm fixed-goal error. Next implement an explicit design-specific base stock transform. Check CAD face alignment, mass, centre of mass and inertia against the dynamics representation before retargeting. Preserve original geometry as a negative control.
 
 [Camera replay](pai-2-compression.md#from-paired-image-errors-to-pin-contact) yielded 52 simulated contacts at noisy 1024 px and none at 2048 px despite 19 failed localization thresholds. Next isolate systematic field-scale error from centroid noise using fixed and estimated image scale. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### Stock alignment and image scale — 2026-12-21 KST
+
+[Aligned base stock](pai-4-demonstrations.md#aligning-base-stock-and-inertia) matched the shoulder and reduced the yaw inertia contribution by 0.004332 kg·m². Next integrate the design-specific correction into a bounded closed-loop replay. Compare matched and stale controllers on the aligned plant with an unchanged reference and translated goal. Preserve the original plant control and verify the constant yaw correction independently before fixed-world IK.
+
+[Image scale](pai-2-compression.md#image-scale-and-off-axis-insertion) introduced contacts at both resolutions. Exact known spacing removed uniform conversion error. Next vary actual mark spacing independently of the assumed 140 mm baseline and quantify when self-calibration introduces contact. WEB reports remain New (17, no replies), release 2.0.16. No new service action or provisioning pending verified pricing and APP eligibility.

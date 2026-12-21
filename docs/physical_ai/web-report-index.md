@@ -257,3 +257,5 @@ Job 400 · The [two-point registration control](pai-2-compression.md#two-fiducia
 Job 400 · [Paired spot sampling](pai-2-compression.md#pixel-sampling-of-paired-tray-marks) tests a hypothetical external camera using the source tray dimensions. It uses no WEB image output.
 
 Job 400 · [Camera residuals and pin passage](pai-2-compression.md#from-paired-image-errors-to-pin-contact) use the source collision layer and synthetic images only. The replay adds no service report.
+
+Job 400 · [Off-axis scale sensitivity](pai-2-compression.md#image-scale-and-off-axis-insertion) isolates a synthetic camera calibration effect on the source fixture. No optimizer defect is inferred.

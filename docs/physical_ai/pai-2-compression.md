@@ -14450,3 +14450,20 @@ We estimated tray translation from the measured midpoint and yaw from the direct
 At 2048 px, noise pushed 19 pairs outside the localization limit while every sampled insertion remained clear. No pair inside the 5 µm limit produced contact. The localization check can reject feasible commands. These synthetic results cover a fixed field, idealized spots and one seeded realization per phase.
 
 Run `python -m scripts.workcell_mark_insertion` to reproduce [contact counts and limiting offsets](workcell-mark-insertion-400.json). Triangle sweeps independently checked the worst case in each row.
+
+### Image scale and off-axis insertion
+
+A uniform scale error leaves the mark direction unchanged but shifts the measured midpoint away from the optical origin. We placed the nominal midpoint 15 mm off axis and replayed the same noisy centroid errors. A ±0.1% error in length per pixel introduces a ±15 µm midpoint shift before noise. We compared the supplied scale with a correction that multiplies both observed positions by the known 140 mm spacing divided by the observed distance.
+
+| Image width | Scale error | Contacts with supplied scale | Contacts after correction | Minimum corrected gap |
+| --- | ---: | ---: | ---: | ---: |
+| 2048 px | −0.1% | 1552 | 0 | 9.44 µm |
+| 2048 px | 0 | 0 | 0 | 9.44 µm |
+| 2048 px | +0.1% | 1452 | 0 | 9.44 µm |
+| 4096 px | −0.1% | 40 | 0 | 13.91 µm |
+| 4096 px | 0 | 0 | 0 | 13.91 µm |
+| 4096 px | +0.1% | 12 | 0 | 13.91 µm |
+
+Each column uses 9,216 correlated site decisions per row. The correction cancels uniform scale algebraically when the optical origin and mark spacing are exact. It also introduces sensitivity to errors in the measured distance. At 2048 px with correct supplied scale the minimum gap decreased from 9.55 to 9.44 µm. These are synthetic coordinate conversions with fixed image residuals. Optical distortion and physical mark tolerances remain open.
+
+Run `python -m scripts.workcell_mark_scale` for the [limiting sites and paired results](workcell-mark-scale-400.json).

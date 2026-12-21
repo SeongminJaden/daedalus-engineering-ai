@@ -1,0 +1,278 @@
+{
+  "base_yaw_axis": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "cases": {
+    "aligned": {
+      "analytic_distal_face_to_shoulder_m": 0.0,
+      "base_yaw_inertia_kg_m2": 0.001663875,
+      "cad": {
+        "com_inertia_kg_m2": [
+          [
+            0.0021228749999999998,
+            -4.942280154732918e-22,
+            -1.2375643990312949e-21
+          ],
+          [
+            -4.942280154732918e-22,
+            0.0016638750000000002,
+            -1.8560542811059398e-20
+          ],
+          [
+            -1.2375643990312949e-21,
+            -1.8560542811059398e-20,
+            0.0021228749999999998
+          ]
+        ],
+        "com_m": [
+          -8.470783987100801e-19,
+          0.075,
+          8.506287870989503e-19
+        ],
+        "distal_face_center_m": [
+          -5.0573924133513005e-18,
+          0.15,
+          -8.559950134333441e-18
+        ],
+        "mass_kg": 0.6885,
+        "proximal_face_center_m": [
+          -5.0573924133513005e-18,
+          0.0,
+          -8.559950134333441e-18
+        ]
+      },
+      "cad_vs_model": {
+        "com_m": 1.2004628886403213e-18,
+        "distal_face_to_shoulder_m": 9.942331935964439e-18,
+        "mass_kg": 4.440892098500626e-16,
+        "max_tensor_entry_kg_m2": 8.673617379884035e-19,
+        "proximal_face_error_m": 9.942331935964439e-18
+      },
+      "matches_default_com_and_tensor": false,
+      "properties": {
+        "com_inertia_kg_m2": [
+          [
+            0.0021228750000000006,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.001663875,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0021228750000000006
+          ]
+        ],
+        "com_m": [
+          0.0,
+          0.075,
+          0.0
+        ],
+        "mass_kg": 0.6884999999999996,
+        "origin_inertia_kg_m2": [
+          [
+            0.0059956874999999975,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.001663875,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0059956874999999975
+          ]
+        ]
+      },
+      "stock_to_base_transform": [
+        [
+          0.0,
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "original": {
+      "analytic_distal_face_to_shoulder_m": 0.21213203435596426,
+      "base_yaw_inertia_kg_m2": 0.0059956874999999975,
+      "cad": {
+        "com_inertia_kg_m2": [
+          [
+            0.0016638750000000002,
+            4.942280154732918e-22,
+            -1.8560542811059398e-20
+          ],
+          [
+            4.942280154732918e-22,
+            0.0021228749999999998,
+            1.2375643990312949e-21
+          ],
+          [
+            -1.8560542811059398e-20,
+            1.2375643990312949e-21,
+            0.0021228749999999998
+          ]
+        ],
+        "com_m": [
+          0.075,
+          8.470783987100801e-19,
+          8.506287870989503e-19
+        ],
+        "distal_face_center_m": [
+          0.15,
+          5.0573924133513005e-18,
+          -8.559950134333441e-18
+        ],
+        "mass_kg": 0.6885,
+        "proximal_face_center_m": [
+          0.0,
+          5.0573924133513005e-18,
+          -8.559950134333441e-18
+        ]
+      },
+      "cad_vs_model": {
+        "com_m": 1.2004628886403213e-18,
+        "distal_face_to_shoulder_m": 0.21213203435596426,
+        "mass_kg": 4.440892098500626e-16,
+        "max_tensor_entry_kg_m2": 8.673617379884035e-19,
+        "proximal_face_error_m": 9.942331935964439e-18
+      },
+      "matches_default_com_and_tensor": true,
+      "properties": {
+        "com_inertia_kg_m2": [
+          [
+            0.001663875,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0021228750000000006,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0021228750000000006
+          ]
+        ],
+        "com_m": [
+          0.075,
+          0.0,
+          0.0
+        ],
+        "mass_kg": 0.6884999999999996,
+        "origin_inertia_kg_m2": [
+          [
+            0.001663875,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0059956874999999975,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0059956874999999975
+          ]
+        ]
+      },
+      "stock_to_base_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "content_sha256": "e905917387055b81b78a282ad4b044b09989ccd7a67dc05355c492f81f3d3fcf",
+  "density_kg_m3": 2700.0,
+  "frozen_knots": [
+    {
+      "aligned_base_yaw_total_kg_m2": 0.07370402131601891,
+      "max_change_outside_yaw_diagonal": 0.0,
+      "original_base_yaw_total_kg_m2": 0.0780358338160189,
+      "time_s": 0.0
+    },
+    {
+      "aligned_base_yaw_total_kg_m2": 0.07550390888136618,
+      "max_change_outside_yaw_diagonal": 0.0,
+      "original_base_yaw_total_kg_m2": 0.07983572138136619,
+      "time_s": 0.5
+    },
+    {
+      "aligned_base_yaw_total_kg_m2": 0.07733544227496658,
+      "max_change_outside_yaw_diagonal": 0.0,
+      "original_base_yaw_total_kg_m2": 0.08166725477496659,
+      "time_s": 1.0
+    },
+    {
+      "aligned_base_yaw_total_kg_m2": 0.0791926789100511,
+      "max_change_outside_yaw_diagonal": 0.0,
+      "original_base_yaw_total_kg_m2": 0.08352449141005111,
+      "time_s": 1.5
+    }
+  ],
+  "kernel": "build123d",
+  "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+  "schema": "daedalus.bc_base_alignment.v1",
+  "scope": "Stock-to-base rotation only on this design. Shoulder joint and all FK frames are unchanged. CAD end-face centroids and volume inertia measured independently when the optional kernel exists. The dependency-free analytic rows transform COM and centroidal inertia together. Joint-space comparison replaces only this link contribution to the existing dynamics mass matrix. Existing generic controller and plant retain original stock properties. No retargeting or rollout.",
+  "shoulder_origin_in_base_m": [
+    0.0,
+    0.15,
+    0.0
+  ],
+  "source_sha256": "71680808bc99886467b82d2edb682523456d95b594c5de43e876e4204ec928fc",
+  "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907"
+}

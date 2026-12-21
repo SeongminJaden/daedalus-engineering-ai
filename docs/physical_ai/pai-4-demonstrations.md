@@ -423,3 +423,13 @@ A vertical pedestal reaches the shoulder. The original base stock envelope still
 For the archived clean tracking endpoint, lifting the goal with the arm preserved the 0.123 mm error. Leaving the world goal fixed increased the error to 50.036 mm with unchanged joint commands. This calculation transforms the archived endpoint. A fixed workpiece requires a new trajectory or a different mount.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_pose_support` with a supported CAD kernel to reproduce the [base dimensions, paths and target scores](embodiment-behavior-clone-pose-support-v1.json).
+
+### Aligning base stock and inertia
+
+We rotated the base stock 90° about local Z while keeping the shoulder frame fixed. A solid model generated with build123d placed the distal face centre within 10⁻¹² m of the shoulder origin. The original mismatch was 212.132 mm. The mass remained 0.6885 kg and the centre of mass moved from (75, 0, 0) to (0, 75, 0) mm.
+
+The analytical model rotates the centroidal inertia tensor with the stock and applies the parallel-axis theorem at the joint. OpenCascade volume integration agreed with every centroidal tensor entry within 10⁻¹⁵ kg·m². The base link contribution to yaw inertia decreased from 0.005996 to 0.001664 kg·m². At the four frozen knots, substituting that contribution reduced the yaw diagonal of the assembly mass matrix by 0.004332 kg·m². All other entries were unchanged.
+
+This design-specific comparison leaves the default exporter and controller unchanged. The earlier tracking runs still use the original inertia. A controller replay with aligned geometry is required before assessing the fixed world goal.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_base_alignment` for the [transforms, CAD measurements and inertial comparison](embodiment-behavior-clone-base-alignment-v1.json). The CAD measurements require an installed kernel.
