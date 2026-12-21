@@ -14953,3 +14953,16 @@ All 15 subsets passed at each source site. The only two-direction subset that pa
 The first site uses the full travel allowance. The large diagonal residuals remain relevant if the task changes direction. This screen covers static surface alignment and excludes grasp forces.
 
 Run `python -m scripts.workcell_jaw_subsets` for the [commands and all four signed residuals](workcell-web-400-jaw-subsets.json).
+
+### Orthogonal closures across the full fixture
+
+We repeated the 0° and 90° screen on all 36 sites at 25 common grid origins. At each origin we minimized travel among commands meeting both jaw limits. The pitch and independent endpoint error radii remained 5 µm, with a maximum travel of 80 µm.
+
+| Surface | All four directions | Orthogonal pair |
+| --- | ---: | ---: |
+| Source | 36 at every origin | 36 at every origin |
+| WEB 400 | 29 at every origin | 35 at 5 origins, 34 at 20 origins |
+
+Bushing-1-2 exceeded the travel allowance at every origin. Bushing-1-7 passed only when the Z offset was zero. All five passing placements used exactly 80 µm of worst-case travel. The X offset did not change the decision on this grid. The orthogonal screen therefore admits five or six sites per origin that fail the four-direction requirement.
+
+Run `python -m scripts.workcell_jaw_orthogonal` for [site failures and worst commands](workcell-web-400-jaw-orthogonal.json). These are static geometric comparisons using the source bore.

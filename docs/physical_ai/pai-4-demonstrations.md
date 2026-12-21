@@ -897,3 +897,16 @@ Thirteen observations bound twelve 48 Hz commands over 250 ms. For each command 
 Checking only the final command would miss both peaks in the matched run. The stale run ended at the wrong pose despite small residuals. These windows occur at different elapsed times. The comparison describes actuator commands and leaves torque sensor performance unmeasured.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_hold_window` for the [per-command traces](embodiment-behavior-clone-hold-window-v1.json).
+
+### Simultaneous motion and command criteria
+
+We extended both holds to 72 updates from their original arrival states. Each 250 ms window contains 13 tool observations and 12 commands. All observations must remain within 0.5 mm and 1 mm/s. Each shoulder and elbow command must remain within 1 mN·m of predicted static torque at its issuing pose.
+
+| Controller | First motion pass | First command pass | First simultaneous pass |
+| --- | ---: | ---: | ---: |
+| Matched | 22 | 30 | 30 |
+| Stale | None | 31 | None |
+
+The table gives the ending tick of each first qualifying window. The matched controller needed eight extra updates (0.167 s) beyond the original motion gate. At tick 30 the position error was 0.040 mm and speed was 0.198 mm/s. The stale controller met the command criterion at tick 31 while still 18.818 mm off target. It never met the motion criterion during the 1.5 s hold.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_combined_hold` for the [equal-duration traces](embodiment-behavior-clone-combined-hold-v1.json). The additional criterion is a simulation diagnostic. Sensor settling remains unmeasured.

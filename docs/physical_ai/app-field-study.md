@@ -859,3 +859,5 @@ When a finer grid still exceeds the travel limit, compare the continuous lower b
 For travel failures, retain the feasible and excluded error radii alongside both commands. The [WEB bounds](workcell-web-400-jaw-allowance.json) assume continuous commands and 80 µm of travel.
 
 For future APP comparisons, preserve the full four-direction test even if the intended operation needs only orthogonal closures. The [subset archive](workcell-web-400-jaw-subsets.json) retains the omitted residuals for the WEB controls.
+
+For the full fixture, compare the four-direction and orthogonal results at each shared origin. The [WEB 400 reference](workcell-web-400-jaw-orthogonal.json) identifies bushing-1-7 as an exact travel-boundary control.

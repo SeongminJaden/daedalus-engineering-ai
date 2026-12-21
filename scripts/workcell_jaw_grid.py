@@ -22,9 +22,9 @@ JAWS = lattice(BOUND)
 PINS = lattice(20)
 
 
-def choose(target, gaps, error, *, jaws=JAWS, pins=PINS):
+def choose(target, gaps, error, *, jaws=JAWS, pins=PINS, axes=AXES):
     # Unit normals make the support of the isotropic error disk exactly its radius.
-    peaks = abs(jaws@AXES.T-target).max(axis=1)
+    peaks = abs(jaws@axes.T-target).max(axis=1)
     jaw = np.flatnonzero(peaks+error <= 100)
     pin = np.flatnonzero(gaps >= 1+error)
     if not len(jaw) or not len(pin):

@@ -17562,3 +17562,9 @@ The [ambiguity threshold](pai-4-demonstrations.md#when-two-wall-models-fit-the-s
 [Command windows](pai-4-demonstrations.md#torque-residuals-across-the-dwell-window) exceeded 1 mN·m on 8 shoulder and 5 elbow commands in the qualified matched hold. Next simulate both holds for the same 72 ticks and find the first 250 ms window satisfying position, speed and both command residual limits together. Preserve the original stop times and distinguish the diagnostic from sensor qualification.
 
 [WEB 400 subsets](pai-2-compression.md#restricting-the-required-jaw-directions) found only one two-direction pair common to the three jaw failures. Next compare that pair across all 36 sites and grid origins, including the site at the travel limit. All 17 reports remain New without replies, release 2.0.16. No new service job or cloud launch. WEB pricing and APP device eligibility and billing remain unresolved.
+
+### 2026-12-21 KST — Equal hold budgets and orthogonal screening
+
+[Equal-duration holds](pai-4-demonstrations.md#simultaneous-motion-and-command-criteria) first satisfied both criteria at tick 30 for matched control. Stale compensation passed only the command screen at tick 31. Next carry the matched tick 30 state into the 51-update second leg and verify final dwell, clearance, clipping and total time against the direct approach. Retain the stale failure.
+
+[WEB 400 orthogonal screening](pai-2-compression.md#orthogonal-closures-across-the-full-fixture) passed 34 or 35 sites per origin. Next compare all six two-direction choices on the full fixture and rank by worst-origin coverage. Keep omitted-direction errors separate. All 17 reports remain New without replies, release 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain unresolved.

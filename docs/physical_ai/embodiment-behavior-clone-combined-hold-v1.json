@@ -1,0 +1,1965 @@
+{
+  "budget_ticks": 72,
+  "cases": {
+    "matched": {
+      "commands": [
+        {
+          "channel_residual_nm": [
+            -0.04259898220794467,
+            -0.02275128430959439
+          ],
+          "clipped": false,
+          "tick": 0
+        },
+        {
+          "channel_residual_nm": [
+            -0.03538649895365786,
+            -0.01892519760571809
+          ],
+          "clipped": false,
+          "tick": 1
+        },
+        {
+          "channel_residual_nm": [
+            -0.029346859534521208,
+            -0.015711326951530658
+          ],
+          "clipped": false,
+          "tick": 2
+        },
+        {
+          "channel_residual_nm": [
+            -0.024294401990959003,
+            -0.013015273198228483
+          ],
+          "clipped": false,
+          "tick": 3
+        },
+        {
+          "channel_residual_nm": [
+            -0.02007215524108119,
+            -0.010756590952597067
+          ],
+          "clipped": false,
+          "tick": 4
+        },
+        {
+          "channel_residual_nm": [
+            -0.016547542982401353,
+            -0.008866872613338739
+          ],
+          "clipped": false,
+          "tick": 5
+        },
+        {
+          "channel_residual_nm": [
+            -0.013608695047030661,
+            -0.007288051665244932
+          ],
+          "clipped": false,
+          "tick": 6
+        },
+        {
+          "channel_residual_nm": [
+            -0.011161291337697943,
+            -0.005970915001253796
+          ],
+          "clipped": false,
+          "tick": 7
+        },
+        {
+          "channel_residual_nm": [
+            -0.009125868900350831,
+            -0.0048738083785415665
+          ],
+          "clipped": false,
+          "tick": 8
+        },
+        {
+          "channel_residual_nm": [
+            -0.007435529259242291,
+            -0.0039615165585832335
+          ],
+          "clipped": false,
+          "tick": 9
+        },
+        {
+          "channel_residual_nm": [
+            -0.0060339900327948115,
+            -0.003204299056137172
+          ],
+          "clipped": false,
+          "tick": 10
+        },
+        {
+          "channel_residual_nm": [
+            -0.004873931580748003,
+            -0.0025770629543195867
+          ],
+          "clipped": false,
+          "tick": 11
+        },
+        {
+          "channel_residual_nm": [
+            -0.003915595738496869,
+            -0.0020586554274604207
+          ],
+          "clipped": false,
+          "tick": 12
+        },
+        {
+          "channel_residual_nm": [
+            -0.003125599442233895,
+            -0.0016312601249649505
+          ],
+          "clipped": false,
+          "tick": 13
+        },
+        {
+          "channel_residual_nm": [
+            -0.0024759311914634985,
+            -0.0012798832021574391
+          ],
+          "clipped": false,
+          "tick": 14
+        },
+        {
+          "channel_residual_nm": [
+            -0.001943102836777566,
+            -0.000991916411851479
+          ],
+          "clipped": false,
+          "tick": 15
+        },
+        {
+          "channel_residual_nm": [
+            -0.0015074331522888507,
+            -0.0007567662191240165
+          ],
+          "clipped": false,
+          "tick": 16
+        },
+        {
+          "channel_residual_nm": [
+            -0.0011524431000289326,
+            -0.0005655393316630342
+          ],
+          "clipped": false,
+          "tick": 17
+        },
+        {
+          "channel_residual_nm": [
+            -0.0008643456705681452,
+            -0.0004107763310872148
+          ],
+          "clipped": false,
+          "tick": 18
+        },
+        {
+          "channel_residual_nm": [
+            -0.0006316157435102276,
+            -0.00028622624264407204
+          ],
+          "clipped": false,
+          "tick": 19
+        },
+        {
+          "channel_residual_nm": [
+            -0.0004446276045340092,
+            -0.0001866558956507003
+          ],
+          "clipped": false,
+          "tick": 20
+        },
+        {
+          "channel_residual_nm": [
+            -0.0002953496299396008,
+            -0.00010768881374523254
+          ],
+          "clipped": false,
+          "tick": 21
+        },
+        {
+          "channel_residual_nm": [
+            -0.0001770872481468011,
+            -4.5669143654669675e-05
+          ],
+          "clipped": false,
+          "tick": 22
+        },
+        {
+          "channel_residual_nm": [
+            -8.426664853367072e-05,
+            2.4532043410019355e-06
+          ],
+          "clipped": false,
+          "tick": 23
+        },
+        {
+          "channel_residual_nm": [
+            -1.2252865192241558e-05,
+            3.921945963536455e-05
+          ],
+          "clipped": false,
+          "tick": 24
+        },
+        {
+          "channel_residual_nm": [
+            4.2803154074011474e-05,
+            6.674370384107675e-05
+          ],
+          "clipped": false,
+          "tick": 25
+        },
+        {
+          "channel_residual_nm": [
+            8.409304932888162e-05,
+            8.678173965437352e-05
+          ],
+          "clipped": false,
+          "tick": 26
+        },
+        {
+          "channel_residual_nm": [
+            0.00011425896960703952,
+            0.00010078910592703494
+          ],
+          "clipped": false,
+          "tick": 27
+        },
+        {
+          "channel_residual_nm": [
+            0.00013548416363695637,
+            0.00010996992480205581
+          ],
+          "clipped": false,
+          "tick": 28
+        },
+        {
+          "channel_residual_nm": [
+            0.0001495689832915481,
+            0.00011531800823827432
+          ],
+          "clipped": false,
+          "tick": 29
+        },
+        {
+          "channel_residual_nm": [
+            0.00015799461391585723,
+            0.00011765143169195635
+          ],
+          "clipped": false,
+          "tick": 30
+        },
+        {
+          "channel_residual_nm": [
+            0.00016197648298632572,
+            0.00011764159647076333
+          ],
+          "clipped": false,
+          "tick": 31
+        },
+        {
+          "channel_residual_nm": [
+            0.0001625089919192746,
+            0.0001158376443385345
+          ],
+          "clipped": false,
+          "tick": 32
+        },
+        {
+          "channel_residual_nm": [
+            0.00016040295690711304,
+            0.00011268695419297536
+          ],
+          "clipped": false,
+          "tick": 33
+        },
+        {
+          "channel_residual_nm": [
+            0.00015631692593665036,
+            0.00010855233733375602
+          ],
+          "clipped": false,
+          "tick": 34
+        },
+        {
+          "channel_residual_nm": [
+            0.00015078335460971815,
+            0.00010372645200773523
+          ],
+          "clipped": false,
+          "tick": 35
+        },
+        {
+          "channel_residual_nm": [
+            0.0001442304676477768,
+            9.844387678592526e-05
+          ],
+          "clipped": false,
+          "tick": 36
+        },
+        {
+          "channel_residual_nm": [
+            0.00013700050169518363,
+            9.289121376621079e-05
+          ],
+          "clipped": false,
+          "tick": 37
+        },
+        {
+          "channel_residual_nm": [
+            0.0001293649143345732,
+            8.721553460411258e-05
+          ],
+          "clipped": false,
+          "tick": 38
+        },
+        {
+          "channel_residual_nm": [
+            0.00012153705100548251,
+            8.153143338318625e-05
+          ],
+          "clipped": false,
+          "tick": 39
+        },
+        {
+          "channel_residual_nm": [
+            0.0001136826829619686,
+            7.592690891711218e-05
+          ],
+          "clipped": false,
+          "tick": 40
+        },
+        {
+          "channel_residual_nm": [
+            0.0001059287632907413,
+            7.046826412582252e-05
+          ],
+          "clipped": false,
+          "tick": 41
+        },
+        {
+          "channel_residual_nm": [
+            9.837069234919227e-05,
+            6.520418057165411e-05
+          ],
+          "clipped": false,
+          "tick": 42
+        },
+        {
+          "channel_residual_nm": [
+            9.107833719568248e-05,
+            6.016910131967368e-05
+          ],
+          "clipped": false,
+          "tick": 43
+        },
+        {
+          "channel_residual_nm": [
+            8.410101015998706e-05,
+            5.53860342378254e-05
+          ],
+          "clipped": false,
+          "tick": 44
+        },
+        {
+          "channel_residual_nm": [
+            7.747157865267695e-05,
+            5.0868870093312424e-05
+          ],
+          "clipped": false,
+          "tick": 45
+        },
+        {
+          "channel_residual_nm": [
+            7.1209850438958e-05,
+            4.662429481228081e-05
+          ],
+          "clipped": false,
+          "tick": 46
+        },
+        {
+          "channel_residual_nm": [
+            6.532535524161887e-05,
+            4.2653362650857396e-05
+          ],
+          "clipped": false,
+          "tick": 47
+        },
+        {
+          "channel_residual_nm": [
+            5.9819623924983745e-05,
+            3.8952786352686175e-05
+          ],
+          "clipped": false,
+          "tick": 48
+        },
+        {
+          "channel_residual_nm": [
+            5.468804996988652e-05,
+            3.551599140350081e-05
+          ],
+          "clipped": false,
+          "tick": 49
+        },
+        {
+          "channel_residual_nm": [
+            4.992140416204549e-05,
+            3.233397392787829e-05
+          ],
+          "clipped": false,
+          "tick": 50
+        },
+        {
+          "channel_residual_nm": [
+            4.55070617579878e-05,
+            2.9395995390757435e-05
+          ],
+          "clipped": false,
+          "tick": 51
+        },
+        {
+          "channel_residual_nm": [
+            4.142999167777717e-05,
+            2.669014191347685e-05
+          ],
+          "clipped": false,
+          "tick": 52
+        },
+        {
+          "channel_residual_nm": [
+            3.7673549081240765e-05,
+            2.420377149869868e-05
+          ],
+          "clipped": false,
+          "tick": 53
+        },
+        {
+          "channel_residual_nm": [
+            3.4220105840532256e-05,
+            2.1923868637530042e-05
+          ],
+          "clipped": false,
+          "tick": 54
+        },
+        {
+          "channel_residual_nm": [
+            3.10515476784623e-05,
+            1.9837322619675746e-05
+          ],
+          "clipped": false,
+          "tick": 55
+        },
+        {
+          "channel_residual_nm": [
+            2.8149661945864324e-05,
+            1.7931143143634642e-05
+          ],
+          "clipped": false,
+          "tick": 56
+        },
+        {
+          "channel_residual_nm": [
+            2.5496435948735297e-05,
+            1.619262458507631e-05
+          ],
+          "clipped": false,
+          "tick": 57
+        },
+        {
+          "channel_residual_nm": [
+            2.307428241410392e-05,
+            1.4609468396487024e-05
+          ],
+          "clipped": false,
+          "tick": 58
+        },
+        {
+          "channel_residual_nm": [
+            2.086620581120968e-05,
+            1.3169871498019958e-05
+          ],
+          "clipped": false,
+          "tick": 59
+        },
+        {
+          "channel_residual_nm": [
+            1.885592094463817e-05,
+            1.1862587215305531e-05
+          ],
+          "clipped": false,
+          "tick": 60
+        },
+        {
+          "channel_residual_nm": [
+            1.7027933192359512e-05,
+            1.0676964176559167e-05
+          ],
+          "clipped": false,
+          "tick": 61
+        },
+        {
+          "channel_residual_nm": [
+            1.5367588221071316e-05,
+            9.60296766994162e-06
+          ],
+          "clipped": false,
+          "tick": 62
+        },
+        {
+          "channel_residual_nm": [
+            1.3861097523548693e-05,
+            8.631187156993292e-06
+          ],
+          "clipped": false,
+          "tick": 63
+        },
+        {
+          "channel_residual_nm": [
+            1.2495545057777946e-05,
+            7.752832996255066e-06
+          ],
+          "clipped": false,
+          "tick": 64
+        },
+        {
+          "channel_residual_nm": [
+            1.1258879311082381e-05,
+            6.959724898281117e-06
+          ],
+          "clipped": false,
+          "tick": 65
+        },
+        {
+          "channel_residual_nm": [
+            1.0139894275340566e-05,
+            6.24427413564721e-06
+          ],
+          "clipped": false,
+          "tick": 66
+        },
+        {
+          "channel_residual_nm": [
+            9.128202204333746e-06,
+            5.599461197935973e-06
+          ],
+          "clipped": false,
+          "tick": 67
+        },
+        {
+          "channel_residual_nm": [
+            8.214200466927224e-06,
+            5.018810240398075e-06
+          ],
+          "clipped": false,
+          "tick": 68
+        },
+        {
+          "channel_residual_nm": [
+            7.389034351934498e-06,
+            4.496361413419692e-06
+          ],
+          "clipped": false,
+          "tick": 69
+        },
+        {
+          "channel_residual_nm": [
+            6.644557314583466e-06,
+            4.026641948540188e-06
+          ],
+          "clipped": false,
+          "tick": 70
+        },
+        {
+          "channel_residual_nm": [
+            5.973289838312468e-06,
+            3.604636696352692e-06
+          ],
+          "clipped": false,
+          "tick": 71
+        }
+      ],
+      "first_end_ticks": {
+        "combined": 30,
+        "command": 30,
+        "kinematic": 22
+      },
+      "last_state": {
+        "q_rad": [
+          -0.08325371501193608,
+          0.07272205801782618,
+          1.1189569728936481,
+          -0.015432197948026421,
+          -0.168852030514393,
+          0.007703083628404506
+        ],
+        "v_rad_s": [
+          1.8214001228774242e-07,
+          -8.215457839614093e-06,
+          5.504931485340714e-06,
+          -2.488575953941327e-06,
+          -1.171328551812514e-05,
+          2.241607554755188e-06
+        ]
+      },
+      "original_hold_status": "confirmed",
+      "original_stop_tick": 22,
+      "poses": [
+        {
+          "position_error_m": 0.0009164353428700193,
+          "tcp_speed_m_s": 0.01345964099118147,
+          "tick": 0
+        },
+        {
+          "position_error_m": 0.0006682940551489856,
+          "tcp_speed_m_s": 0.010707549686386417,
+          "tick": 1
+        },
+        {
+          "position_error_m": 0.0004739272323462742,
+          "tcp_speed_m_s": 0.008452208205113802,
+          "tick": 2
+        },
+        {
+          "position_error_m": 0.00032505925865070913,
+          "tcp_speed_m_s": 0.006611006924125691,
+          "tick": 3
+        },
+        {
+          "position_error_m": 0.00021635786956014647,
+          "tcp_speed_m_s": 0.005114452557746403,
+          "tick": 4
+        },
+        {
+          "position_error_m": 0.00014657667355610487,
+          "tcp_speed_m_s": 0.0039042062482771704,
+          "tick": 5
+        },
+        {
+          "position_error_m": 0.0001169454320433789,
+          "tcp_speed_m_s": 0.0029314433903673918,
+          "tick": 6
+        },
+        {
+          "position_error_m": 0.00011855951018616815,
+          "tcp_speed_m_s": 0.002155520655856833,
+          "tick": 7
+        },
+        {
+          "position_error_m": 0.0001320662450545337,
+          "tcp_speed_m_s": 0.0015429835181267428,
+          "tick": 8
+        },
+        {
+          "position_error_m": 0.00014545042729608148,
+          "tcp_speed_m_s": 0.001067070696268819,
+          "tick": 9
+        },
+        {
+          "position_error_m": 0.00015488680557922268,
+          "tcp_speed_m_s": 0.0007082226364257119,
+          "tick": 10
+        },
+        {
+          "position_error_m": 0.00015984718604366915,
+          "tcp_speed_m_s": 0.000456912736740813,
+          "tick": 11
+        },
+        {
+          "position_error_m": 0.00016083621385952132,
+          "tcp_speed_m_s": 0.00031816938458222466,
+          "tick": 12
+        },
+        {
+          "position_error_m": 0.00015861642650868098,
+          "tcp_speed_m_s": 0.0002914673396402033,
+          "tick": 13
+        },
+        {
+          "position_error_m": 0.00015394764127783805,
+          "tcp_speed_m_s": 0.0003264899581372107,
+          "tick": 14
+        },
+        {
+          "position_error_m": 0.0001475021196776243,
+          "tcp_speed_m_s": 0.0003710864291523583,
+          "tick": 15
+        },
+        {
+          "position_error_m": 0.00013984334271504076,
+          "tcp_speed_m_s": 0.00040570063406064914,
+          "tick": 16
+        },
+        {
+          "position_error_m": 0.00013142858049879235,
+          "tcp_speed_m_s": 0.000426577926507441,
+          "tick": 17
+        },
+        {
+          "position_error_m": 0.00012262000990997707,
+          "tcp_speed_m_s": 0.00043476749677861577,
+          "tick": 18
+        },
+        {
+          "position_error_m": 0.00011369821265757298,
+          "tcp_speed_m_s": 0.0004325371298097585,
+          "tick": 19
+        },
+        {
+          "position_error_m": 0.00010487550769735862,
+          "tcp_speed_m_s": 0.00042225895958470044,
+          "tick": 20
+        },
+        {
+          "position_error_m": 9.63081067847423e-05,
+          "tcp_speed_m_s": 0.0004060625082619363,
+          "tick": 21
+        },
+        {
+          "position_error_m": 8.810675902650898e-05,
+          "tcp_speed_m_s": 0.0003857443657773841,
+          "tick": 22
+        },
+        {
+          "position_error_m": 8.034585320404731e-05,
+          "tcp_speed_m_s": 0.0003627688585728268,
+          "tick": 23
+        },
+        {
+          "position_error_m": 7.307107862492983e-05,
+          "tcp_speed_m_s": 0.0003383005404181527,
+          "tick": 24
+        },
+        {
+          "position_error_m": 6.630579665847646e-05,
+          "tcp_speed_m_s": 0.00031324576858243806,
+          "tick": 25
+        },
+        {
+          "position_error_m": 6.005628804435341e-05,
+          "tcp_speed_m_s": 0.00028829431227260895,
+          "tick": 26
+        },
+        {
+          "position_error_m": 5.43160358691253e-05,
+          "tcp_speed_m_s": 0.0002639574741145178,
+          "tick": 27
+        },
+        {
+          "position_error_m": 4.9069190893507064e-05,
+          "tcp_speed_m_s": 0.0002406015602102149,
+          "tick": 28
+        },
+        {
+          "position_error_m": 4.4293349755604406e-05,
+          "tcp_speed_m_s": 0.0002184765593724286,
+          "tick": 29
+        },
+        {
+          "position_error_m": 3.9961760028163274e-05,
+          "tcp_speed_m_s": 0.00019774033005368806,
+          "tick": 30
+        },
+        {
+          "position_error_m": 3.6045050396037825e-05,
+          "tcp_speed_m_s": 0.00017847876215881166,
+          "tick": 31
+        },
+        {
+          "position_error_m": 3.251256990005832e-05,
+          "tcp_speed_m_s": 0.0001607224238682864,
+          "tick": 32
+        },
+        {
+          "position_error_m": 2.933340745152148e-05,
+          "tcp_speed_m_s": 0.0001444601883717739,
+          "tick": 33
+        },
+        {
+          "position_error_m": 2.6477151656878737e-05,
+          "tcp_speed_m_s": 0.00012965029481500656,
+          "tick": 34
+        },
+        {
+          "position_error_m": 2.391444130766617e-05,
+          "tcp_speed_m_s": 0.00011622924798039386,
+          "tick": 35
+        },
+        {
+          "position_error_m": 2.1617348566101817e-05,
+          "tcp_speed_m_s": 0.00010411891024899174,
+          "tick": 36
+        },
+        {
+          "position_error_m": 1.9559629740371663e-05,
+          "tcp_speed_m_s": 9.323209104470023e-05,
+          "tick": 37
+        },
+        {
+          "position_error_m": 1.771687247434258e-05,
+          "tcp_speed_m_s": 8.347689493098331e-05,
+          "tick": 38
+        },
+        {
+          "position_error_m": 1.6066563020751862e-05,
+          "tcp_speed_m_s": 7.476005036500718e-05,
+          "tick": 39
+        },
+        {
+          "position_error_m": 1.4588092912421648e-05,
+          "tcp_speed_m_s": 6.698940682195047e-05,
+          "tick": 40
+        },
+        {
+          "position_error_m": 1.3262720678523661e-05,
+          "tcp_speed_m_s": 6.007575828290671e-05,
+          "tick": 41
+        },
+        {
+          "position_error_m": 1.2073501179572953e-05,
+          "tcp_speed_m_s": 5.3934125513735326e-05,
+          "tick": 42
+        },
+        {
+          "position_error_m": 1.1005192577493149e-05,
+          "tcp_speed_m_s": 4.8484607683835366e-05,
+          "tick": 43
+        },
+        {
+          "position_error_m": 1.0044148836721226e-05,
+          "tcp_speed_m_s": 4.3652895222090016e-05,
+          "tick": 44
+        },
+        {
+          "position_error_m": 9.178203907007867e-06,
+          "tcp_speed_m_s": 3.937051992787613e-05,
+          "tick": 45
+        },
+        {
+          "position_error_m": 8.396552321643547e-06,
+          "tcp_speed_m_s": 3.557490486880443e-05,
+          "tick": 46
+        },
+        {
+          "position_error_m": 7.689629789552798e-06,
+          "tcp_speed_m_s": 3.2209265133961155e-05,
+          "tick": 47
+        },
+        {
+          "position_error_m": 7.048996438554695e-06,
+          "tcp_speed_m_s": 2.9222400782692426e-05,
+          "tick": 48
+        },
+        {
+          "position_error_m": 6.467224626488026e-06,
+          "tcp_speed_m_s": 2.656841509755659e-05,
+          "tick": 49
+        },
+        {
+          "position_error_m": 5.937792656109697e-06,
+          "tcp_speed_m_s": 2.420638429753448e-05,
+          "tick": 50
+        },
+        {
+          "position_error_m": 5.454985267626169e-06,
+          "tcp_speed_m_s": 2.2099999063631686e-05,
+          "tick": 51
+        },
+        {
+          "position_error_m": 5.013801423873115e-06,
+          "tcp_speed_m_s": 2.0217193419505736e-05,
+          "tick": 52
+        },
+        {
+          "position_error_m": 4.6098696203246356e-06,
+          "tcp_speed_m_s": 1.8529772596864304e-05,
+          "tick": 53
+        },
+        {
+          "position_error_m": 4.239370742006652e-06,
+          "tcp_speed_m_s": 1.7013048379610317e-05,
+          "tick": 54
+        },
+        {
+          "position_error_m": 3.898968318530853e-06,
+          "tcp_speed_m_s": 1.5645487959998383e-05,
+          "tick": 55
+        },
+        {
+          "position_error_m": 3.585745908505412e-06,
+          "tcp_speed_m_s": 1.4408380444125903e-05,
+          "tick": 56
+        },
+        {
+          "position_error_m": 3.2971512596036383e-06,
+          "tcp_speed_m_s": 1.3285523700416573e-05,
+          "tick": 57
+        },
+        {
+          "position_error_m": 3.0309468207862398e-06,
+          "tcp_speed_m_s": 1.2262933165179583e-05,
+          "tick": 58
+        },
+        {
+          "position_error_m": 2.7851661531657575e-06,
+          "tcp_speed_m_s": 1.1328573405067134e-05,
+          "tick": 59
+        },
+        {
+          "position_error_m": 2.558075760914204e-06,
+          "tcp_speed_m_s": 1.0472112628012955e-05,
+          "tick": 60
+        },
+        {
+          "position_error_m": 2.3481418580878335e-06,
+          "tcp_speed_m_s": 9.684699868781792e-06,
+          "tick": 61
+        },
+        {
+          "position_error_m": 2.1540015952058714e-06,
+          "tcp_speed_m_s": 8.95876422115631e-06,
+          "tick": 62
+        },
+        {
+          "position_error_m": 1.9744382824337735e-06,
+          "tcp_speed_m_s": 8.287835215488156e-06,
+          "tick": 63
+        },
+        {
+          "position_error_m": 1.8083601693740175e-06,
+          "tcp_speed_m_s": 7.66638323629617e-06,
+          "tick": 64
+        },
+        {
+          "position_error_m": 1.6547823646985972e-06,
+          "tcp_speed_m_s": 7.089678725626598e-06,
+          "tick": 65
+        },
+        {
+          "position_error_m": 1.512811512292422e-06,
+          "tcp_speed_m_s": 6.553668816790814e-06,
+          "tick": 66
+        },
+        {
+          "position_error_m": 1.3816328675053758e-06,
+          "tcp_speed_m_s": 6.054869985714901e-06,
+          "tick": 67
+        },
+        {
+          "position_error_m": 1.2604994529801145e-06,
+          "tcp_speed_m_s": 5.590275289353265e-06,
+          "tick": 68
+        },
+        {
+          "position_error_m": 1.1487229994118196e-06,
+          "tcp_speed_m_s": 5.157274772246795e-06,
+          "tick": 69
+        },
+        {
+          "position_error_m": 1.0456664133401276e-06,
+          "tcp_speed_m_s": 4.753587658256201e-06,
+          "tick": 70
+        },
+        {
+          "position_error_m": 9.50737537403884e-07,
+          "tcp_speed_m_s": 4.377205009563388e-06,
+          "tick": 71
+        },
+        {
+          "position_error_m": 8.633840011081447e-07,
+          "tcp_speed_m_s": 4.026341603726455e-06,
+          "tick": 72
+        }
+      ],
+      "sensor_readings": null
+    },
+    "stale": {
+      "commands": [
+        {
+          "channel_residual_nm": [
+            -0.06529614187423549,
+            -0.03241788970949511
+          ],
+          "clipped": false,
+          "tick": 0
+        },
+        {
+          "channel_residual_nm": [
+            -0.05344164528330486,
+            -0.027144689517005993
+          ],
+          "clipped": false,
+          "tick": 1
+        },
+        {
+          "channel_residual_nm": [
+            -0.043678994320082154,
+            -0.02266851659399427
+          ],
+          "clipped": false,
+          "tick": 2
+        },
+        {
+          "channel_residual_nm": [
+            -0.03564627920889629,
+            -0.018879171502033665
+          ],
+          "clipped": false,
+          "tick": 3
+        },
+        {
+          "channel_residual_nm": [
+            -0.029042390489989245,
+            -0.015678534974875924
+          ],
+          "clipped": false,
+          "tick": 4
+        },
+        {
+          "channel_residual_nm": [
+            -0.023617481282692143,
+            -0.012980486517106149
+          ],
+          "clipped": false,
+          "tick": 5
+        },
+        {
+          "channel_residual_nm": [
+            -0.019164647617571084,
+            -0.010710185179980791
+          ],
+          "clipped": false,
+          "tick": 6
+        },
+        {
+          "channel_residual_nm": [
+            -0.01551279315509868,
+            -0.008803052192602467
+          ],
+          "clipped": false,
+          "tick": 7
+        },
+        {
+          "channel_residual_nm": [
+            -0.012520580389373315,
+            -0.007203651982627957
+          ],
+          "clipped": false,
+          "tick": 8
+        },
+        {
+          "channel_residual_nm": [
+            -0.010071344545677263,
+            -0.005864581535152014
+          ],
+          "clipped": false,
+          "tick": 9
+        },
+        {
+          "channel_residual_nm": [
+            -0.008068841681219574,
+            -0.004745426071405934
+          ],
+          "clipped": false,
+          "tick": 10
+        },
+        {
+          "channel_residual_nm": [
+            -0.006433708881420586,
+            -0.0038118082417065713
+          ],
+          "clipped": false,
+          "tick": 11
+        },
+        {
+          "channel_residual_nm": [
+            -0.005100526027994157,
+            -0.0030345401603341093
+          ],
+          "clipped": false,
+          "tick": 12
+        },
+        {
+          "channel_residual_nm": [
+            -0.0040153820544208685,
+            -0.002388877587171878
+          ],
+          "clipped": false,
+          "tick": 13
+        },
+        {
+          "channel_residual_nm": [
+            -0.003133862068551707,
+            -0.0018538702566653908
+          ],
+          "clipped": false,
+          "tick": 14
+        },
+        {
+          "channel_residual_nm": [
+            -0.0024193842773390095,
+            -0.0014117998530351894
+          ],
+          "clipped": false,
+          "tick": 15
+        },
+        {
+          "channel_residual_nm": [
+            -0.001841826880491837,
+            -0.0010476962584362592
+          ],
+          "clipped": false,
+          "tick": 16
+        },
+        {
+          "channel_residual_nm": [
+            -0.0013763948884717436,
+            -0.0007489227453189029
+          ],
+          "clipped": false,
+          "tick": 17
+        },
+        {
+          "channel_residual_nm": [
+            -0.001002685203735254,
+            -0.0005048213159003501
+          ],
+          "clipped": false,
+          "tick": 18
+        },
+        {
+          "channel_residual_nm": [
+            -0.0007039153986112545,
+            -0.0003064101550142029
+          ],
+          "clipped": false,
+          "tick": 19
+        },
+        {
+          "channel_residual_nm": [
+            -0.0004662875764664953,
+            -0.00014612600867813796
+          ],
+          "clipped": false,
+          "tick": 20
+        },
+        {
+          "channel_residual_nm": [
+            -0.0002784636691504083,
+            -1.7605145850363435e-05
+          ],
+          "clipped": false,
+          "tick": 21
+        },
+        {
+          "channel_residual_nm": [
+            -0.00013113264895814325,
+            8.450264011927722e-05
+          ],
+          "clipped": false,
+          "tick": 22
+        },
+        {
+          "channel_residual_nm": [
+            -1.6653550002576623e-05,
+            0.00016469180227540736
+          ],
+          "clipped": false,
+          "tick": 23
+        },
+        {
+          "channel_residual_nm": [
+            7.12389821750925e-05,
+            0.00022673473899204044
+          ],
+          "clipped": false,
+          "tick": 24
+        },
+        {
+          "channel_residual_nm": [
+            0.00013767756310389956,
+            0.0002737949967309694
+          ],
+          "clipped": false,
+          "tick": 25
+        },
+        {
+          "channel_residual_nm": [
+            0.00018686239222720502,
+            0.0003085230440093012
+          ],
+          "clipped": false,
+          "tick": 26
+        },
+        {
+          "channel_residual_nm": [
+            0.00022222647011549412,
+            0.0003331372418098333
+          ],
+          "clipped": false,
+          "tick": 27
+        },
+        {
+          "channel_residual_nm": [
+            0.0002465718486073243,
+            0.00034949225290559216
+          ],
+          "clipped": false,
+          "tick": 28
+        },
+        {
+          "channel_residual_nm": [
+            0.00026218197684046984,
+            0.0003591368025775976
+          ],
+          "clipped": false,
+          "tick": 29
+        },
+        {
+          "channel_residual_nm": [
+            0.0002709143197971997,
+            0.00036336241951318016
+          ],
+          "clipped": false,
+          "tick": 30
+        },
+        {
+          "channel_residual_nm": [
+            0.0002742766955261544,
+            0.00036324454238634285
+          ],
+          "clipped": false,
+          "tick": 31
+        },
+        {
+          "channel_residual_nm": [
+            0.0002734901750063301,
+            0.00035967716940221717
+          ],
+          "clipped": false,
+          "tick": 32
+        },
+        {
+          "channel_residual_nm": [
+            0.0002695408921411513,
+            0.0003534020501776425
+          ],
+          "clipped": false,
+          "tick": 33
+        },
+        {
+          "channel_residual_nm": [
+            0.000263222701827992,
+            0.0003450332675288825
+          ],
+          "clipped": false,
+          "tick": 34
+        },
+        {
+          "channel_residual_nm": [
+            0.00025517228616367404,
+            0.000335077927417049
+          ],
+          "clipped": false,
+          "tick": 35
+        },
+        {
+          "channel_residual_nm": [
+            0.0002458980300654723,
+            0.0003239535652087566
+          ],
+          "clipped": false,
+          "tick": 36
+        },
+        {
+          "channel_residual_nm": [
+            0.00023580375735665626,
+            0.0003120027828199534
+          ],
+          "clipped": false,
+          "tick": 37
+        },
+        {
+          "channel_residual_nm": [
+            0.00022520822842064803,
+            0.00029950555185054295
+          ],
+          "clipped": false,
+          "tick": 38
+        },
+        {
+          "channel_residual_nm": [
+            0.00021436114349482338,
+            0.0002866895503419453
+          ],
+          "clipped": false,
+          "tick": 39
+        },
+        {
+          "channel_residual_nm": [
+            0.0002034562661177297,
+            0.00027373884362014156
+          ],
+          "clipped": false,
+          "tick": 40
+        },
+        {
+          "channel_residual_nm": [
+            0.00019264217410563944,
+            0.0002608011712561531
+          ],
+          "clipped": false,
+          "tick": 41
+        },
+        {
+          "channel_residual_nm": [
+            0.0001820310570068706,
+            0.00024799406115427747
+          ],
+          "clipped": false,
+          "tick": 42
+        },
+        {
+          "channel_residual_nm": [
+            0.00017170590580484202,
+            0.00023540995710813473
+          ],
+          "clipped": false,
+          "tick": 43
+        },
+        {
+          "channel_residual_nm": [
+            0.0001617263803095348,
+            0.00022312051685102752
+          ],
+          "clipped": false,
+          "tick": 44
+        },
+        {
+          "channel_residual_nm": [
+            0.0001521335896916831,
+            0.0002111802128466067
+          ],
+          "clipped": false,
+          "tick": 45
+        },
+        {
+          "channel_residual_nm": [
+            0.00014295398040786722,
+            0.00019962934719242043
+          ],
+          "clipped": false,
+          "tick": 46
+        },
+        {
+          "channel_residual_nm": [
+            0.00013420249167461762,
+            0.0001884965743362832
+          ],
+          "clipped": false,
+          "tick": 47
+        },
+        {
+          "channel_residual_nm": [
+            0.0001258851104681824,
+            0.00017780101045383745
+          ],
+          "clipped": false,
+          "tick": 48
+        },
+        {
+          "channel_residual_nm": [
+            0.00011800093480740514,
+            0.00016755399580126173
+          ],
+          "clipped": false,
+          "tick": 49
+        },
+        {
+          "channel_residual_nm": [
+            0.00011054383485209485,
+            0.00015776056578964415
+          ],
+          "clipped": false,
+          "tick": 50
+        },
+        {
+          "channel_residual_nm": [
+            0.0001035037854588694,
+            0.00014842067763876088
+          ],
+          "clipped": false,
+          "tick": 51
+        },
+        {
+          "channel_residual_nm": [
+            9.686793081620237e-05,
+            0.00013953023199120285
+          ],
+          "clipped": false,
+          "tick": 52
+        },
+        {
+          "channel_residual_nm": [
+            9.06214308815656e-05,
+            0.00013108192256228168
+          ],
+          "clipped": false,
+          "tick": 53
+        },
+        {
+          "channel_residual_nm": [
+            8.474813054526464e-05,
+            0.0001230659416241453
+          ],
+          "clipped": false,
+          "tick": 54
+        },
+        {
+          "channel_residual_nm": [
+            7.923108496621367e-05,
+            0.00011547056464267236
+          ],
+          "clipped": false,
+          "tick": 55
+        },
+        {
+          "channel_residual_nm": [
+            7.405296860873989e-05,
+            0.0001082826336757936
+          ],
+          "clipped": false,
+          "tick": 56
+        },
+        {
+          "channel_residual_nm": [
+            6.919639040559034e-05,
+            0.00010148795597897387
+          ],
+          "clipped": false,
+          "tick": 57
+        },
+        {
+          "channel_residual_nm": [
+            6.464413343554298e-05,
+            9.507163162481014e-05
+          ],
+          "clipped": false,
+          "tick": 58
+        },
+        {
+          "channel_residual_nm": [
+            6.037933411207064e-05,
+            8.901832173091595e-05
+          ],
+          "clipped": false,
+          "tick": 59
+        },
+        {
+          "channel_residual_nm": [
+            5.6385613078191454e-05,
+            8.331246702864004e-05
+          ],
+          "clipped": false,
+          "tick": 60
+        },
+        {
+          "channel_residual_nm": [
+            5.264716776709477e-05,
+            7.793846493242551e-05
+          ],
+          "clipped": false,
+          "tick": 61
+        },
+        {
+          "channel_residual_nm": [
+            4.9148834681655984e-05,
+            7.288081196665797e-05
+          ],
+          "clipped": false,
+          "tick": 62
+        },
+        {
+          "channel_residual_nm": [
+            4.5876127924060484e-05,
+            6.812421730062468e-05
+          ],
+          "clipped": false,
+          "tick": 63
+        },
+        {
+          "channel_residual_nm": [
+            4.2815259261530514e-05,
+            6.36536922140607e-05
+          ],
+          "clipped": false,
+          "tick": 64
+        },
+        {
+          "channel_residual_nm": [
+            3.995314397187144e-05,
+            5.945461954648401e-05
+          ],
+          "clipped": false,
+          "tick": 65
+        },
+        {
+          "channel_residual_nm": [
+            3.727739589320933e-05,
+            5.55128065272692e-05
+          ],
+          "clipped": false,
+          "tick": 66
+        },
+        {
+          "channel_residual_nm": [
+            3.4776314398410335e-05,
+            5.181452383307139e-05
+          ],
+          "clipped": false,
+          "tick": 67
+        },
+        {
+          "channel_residual_nm": [
+            3.243886546799857e-05,
+            4.8346533265686276e-05
+          ],
+          "clipped": false,
+          "tick": 68
+        },
+        {
+          "channel_residual_nm": [
+            3.025465859884946e-05,
+            4.509610605940573e-05
+          ],
+          "clipped": false,
+          "tick": 69
+        },
+        {
+          "channel_residual_nm": [
+            2.8213920897801614e-05,
+            4.2051033494860945e-05
+          ],
+          "clipped": false,
+          "tick": 70
+        },
+        {
+          "channel_residual_nm": [
+            2.6307469408237694e-05,
+            3.919963122311909e-05
+          ],
+          "clipped": false,
+          "tick": 71
+        }
+      ],
+      "first_end_ticks": {
+        "combined": null,
+        "command": 31,
+        "kinematic": null
+      },
+      "last_state": {
+        "q_rad": [
+          -0.08297376934233447,
+          0.20793572007023575,
+          0.9925596829817863,
+          -0.013197577842067402,
+          -0.33503248683178377,
+          0.005340701636546783
+        ],
+        "v_rad_s": [
+          5.78465484610675e-06,
+          0.000231600180709576,
+          -0.00043278553288410006,
+          -3.2454459276430815e-05,
+          -8.196095602768212e-05,
+          3.0000752326902996e-05
+        ]
+      },
+      "original_hold_status": "budget_exhausted",
+      "original_stop_tick": 72,
+      "poses": [
+        {
+          "position_error_m": 0.018822204562405402,
+          "tcp_speed_m_s": 0.0060798775623665605,
+          "tick": 0
+        },
+        {
+          "position_error_m": 0.018830484556413243,
+          "tcp_speed_m_s": 0.0035112063330591976,
+          "tick": 1
+        },
+        {
+          "position_error_m": 0.018824718284795452,
+          "tcp_speed_m_s": 0.0016555941482965227,
+          "tick": 2
+        },
+        {
+          "position_error_m": 0.018809893958925655,
+          "tcp_speed_m_s": 0.0010354563334023788,
+          "tick": 3
+        },
+        {
+          "position_error_m": 0.018789839497876385,
+          "tcp_speed_m_s": 0.0017692740610330587,
+          "tick": 4
+        },
+        {
+          "position_error_m": 0.018767421062594505,
+          "tcp_speed_m_s": 0.0025572823062258096,
+          "tick": 5
+        },
+        {
+          "position_error_m": 0.01874472389091013,
+          "tcp_speed_m_s": 0.0031669567122029085,
+          "tick": 6
+        },
+        {
+          "position_error_m": 0.018723210584845836,
+          "tcp_speed_m_s": 0.0036037876244870647,
+          "tick": 7
+        },
+        {
+          "position_error_m": 0.018703855903592907,
+          "tcp_speed_m_s": 0.003896017250361601,
+          "tick": 8
+        },
+        {
+          "position_error_m": 0.018687259163863996,
+          "tcp_speed_m_s": 0.004071674950955158,
+          "tick": 9
+        },
+        {
+          "position_error_m": 0.01867373634976908,
+          "tcp_speed_m_s": 0.004155034359368414,
+          "tick": 10
+        },
+        {
+          "position_error_m": 0.018663394437251197,
+          "tcp_speed_m_s": 0.0041663264592567695,
+          "tick": 11
+        },
+        {
+          "position_error_m": 0.018656190501606135,
+          "tcp_speed_m_s": 0.004122148868555406,
+          "tick": 12
+        },
+        {
+          "position_error_m": 0.018651978052206915,
+          "tcp_speed_m_s": 0.004036000622209805,
+          "tick": 13
+        },
+        {
+          "position_error_m": 0.018650542817018924,
+          "tcp_speed_m_s": 0.003918792599503527,
+          "tick": 14
+        },
+        {
+          "position_error_m": 0.01865162993583119,
+          "tcp_speed_m_s": 0.003779295220437676,
+          "tick": 15
+        },
+        {
+          "position_error_m": 0.018654964248613855,
+          "tcp_speed_m_s": 0.0036245185311400566,
+          "tick": 16
+        },
+        {
+          "position_error_m": 0.0186602651036543,
+          "tcp_speed_m_s": 0.0034600301398406276,
+          "tick": 17
+        },
+        {
+          "position_error_m": 0.01866725687002154,
+          "tcp_speed_m_s": 0.0032902191778739036,
+          "tick": 18
+        },
+        {
+          "position_error_m": 0.018675676125654135,
+          "tcp_speed_m_s": 0.003118514540928229,
+          "tick": 19
+        },
+        {
+          "position_error_m": 0.018685276307580236,
+          "tcp_speed_m_s": 0.0029475648721711753,
+          "tick": 20
+        },
+        {
+          "position_error_m": 0.018695830453755738,
+          "tcp_speed_m_s": 0.0027793867324189935,
+          "tick": 21
+        },
+        {
+          "position_error_m": 0.018707132534751904,
+          "tcp_speed_m_s": 0.002615486406141576,
+          "tick": 22
+        },
+        {
+          "position_error_m": 0.018718997765357112,
+          "tcp_speed_m_s": 0.002456959899719389,
+          "tick": 23
+        },
+        {
+          "position_error_m": 0.018731262198095004,
+          "tcp_speed_m_s": 0.002304574920489537,
+          "tick": 24
+        },
+        {
+          "position_error_m": 0.018743781829798935,
+          "tcp_speed_m_s": 0.002158837977404802,
+          "tick": 25
+        },
+        {
+          "position_error_m": 0.01875643139591883,
+          "tcp_speed_m_s": 0.0020200492034117153,
+          "tick": 26
+        },
+        {
+          "position_error_m": 0.01876910298271674,
+          "tcp_speed_m_s": 0.0018883470507282366,
+          "tick": 27
+        },
+        {
+          "position_error_m": 0.018781704552713448,
+          "tcp_speed_m_s": 0.001763744638470018,
+          "tick": 28
+        },
+        {
+          "position_error_m": 0.018794158451838915,
+          "tcp_speed_m_s": 0.001646159224637859,
+          "tick": 29
+        },
+        {
+          "position_error_m": 0.018806399946110847,
+          "tcp_speed_m_s": 0.0015354360202618647,
+          "tick": 30
+        },
+        {
+          "position_error_m": 0.018818375820037092,
+          "tcp_speed_m_s": 0.001431367353246296,
+          "tick": 31
+        },
+        {
+          "position_error_m": 0.018830043057225965,
+          "tcp_speed_m_s": 0.0013337080154642443,
+          "tick": 32
+        },
+        {
+          "position_error_m": 0.018841367615027752,
+          "tcp_speed_m_s": 0.0012421874825852058,
+          "tick": 33
+        },
+        {
+          "position_error_m": 0.0188523232987336,
+          "tcp_speed_m_s": 0.0011565195767382728,
+          "tick": 34
+        },
+        {
+          "position_error_m": 0.01886289073637612,
+          "tcp_speed_m_s": 0.0010764100431551328,
+          "tick": 35
+        },
+        {
+          "position_error_m": 0.018873056452052034,
+          "tcp_speed_m_s": 0.0010015624298467254,
+          "tick": 36
+        },
+        {
+          "position_error_m": 0.01888281203361386,
+          "tcp_speed_m_s": 0.0009316825912648563,
+          "tick": 37
+        },
+        {
+          "position_error_m": 0.01889215338926082,
+          "tcp_speed_m_s": 0.0008664820803902599,
+          "tick": 38
+        },
+        {
+          "position_error_m": 0.01890108008680974,
+          "tcp_speed_m_s": 0.0008056806467939424,
+          "tick": 39
+        },
+        {
+          "position_error_m": 0.01890959476908765,
+          "tcp_speed_m_s": 0.0007490080193257466,
+          "tick": 40
+        },
+        {
+          "position_error_m": 0.01891770263883147,
+          "tcp_speed_m_s": 0.000696205119834848,
+          "tick": 41
+        },
+        {
+          "position_error_m": 0.01892541100662833,
+          "tcp_speed_m_s": 0.000647024827606187,
+          "tick": 42
+        },
+        {
+          "position_error_m": 0.01893272889570636,
+          "tcp_speed_m_s": 0.000601232392082299,
+          "tick": 43
+        },
+        {
+          "position_error_m": 0.01893966669774792,
+          "tcp_speed_m_s": 0.00055860557315831,
+          "tick": 44
+        },
+        {
+          "position_error_m": 0.018946235874296526,
+          "tcp_speed_m_s": 0.000518934573240776,
+          "tick": 45
+        },
+        {
+          "position_error_m": 0.018952448698767894,
+          "tcp_speed_m_s": 0.00048202181282981936,
+          "tick": 46
+        },
+        {
+          "position_error_m": 0.01895831803448959,
+          "tcp_speed_m_s": 0.0004476815911467525,
+          "tick": 47
+        },
+        {
+          "position_error_m": 0.01896385714462265,
+          "tcp_speed_m_s": 0.00041573966493976616,
+          "tick": 48
+        },
+        {
+          "position_error_m": 0.018969079530213862,
+          "tcp_speed_m_s": 0.0003860327717329119,
+          "tick": 49
+        },
+        {
+          "position_error_m": 0.01897399879300291,
+          "tcp_speed_m_s": 0.0003584081181701758,
+          "tick": 50
+        },
+        {
+          "position_error_m": 0.018978628519959927,
+          "tcp_speed_m_s": 0.0003327228495554212,
+          "tick": 51
+        },
+        {
+          "position_error_m": 0.018982982186849403,
+          "tcp_speed_m_s": 0.00030884351298816735,
+          "tick": 52
+        },
+        {
+          "position_error_m": 0.018987073078412523,
+          "tcp_speed_m_s": 0.00028664552351899506,
+          "tick": 53
+        },
+        {
+          "position_error_m": 0.018990914223025443,
+          "tcp_speed_m_s": 0.0002660126403500921,
+          "tick": 54
+        },
+        {
+          "position_error_m": 0.01899451833993551,
+          "tcp_speed_m_s": 0.00024683645819856867,
+          "tick": 55
+        },
+        {
+          "position_error_m": 0.01899789779739107,
+          "tcp_speed_m_s": 0.0002290159174189406,
+          "tick": 56
+        },
+        {
+          "position_error_m": 0.019001064580183545,
+          "tcp_speed_m_s": 0.00021245683529007588,
+          "tick": 57
+        },
+        {
+          "position_error_m": 0.019004030265287086,
+          "tcp_speed_m_s": 0.00019707145993180523,
+          "tick": 58
+        },
+        {
+          "position_error_m": 0.019006806004443814,
+          "tcp_speed_m_s": 0.00018277804760011222,
+          "tick": 59
+        },
+        {
+          "position_error_m": 0.019009402512680205,
+          "tcp_speed_m_s": 0.00016950046355620528,
+          "tick": 60
+        },
+        {
+          "position_error_m": 0.019011830061862228,
+          "tcp_speed_m_s": 0.00015716780628910508,
+          "tick": 61
+        },
+        {
+          "position_error_m": 0.019014098478510526,
+          "tcp_speed_m_s": 0.00014571405457014186,
+          "tick": 62
+        },
+        {
+          "position_error_m": 0.019016217145191312,
+          "tcp_speed_m_s": 0.00013507773659661277,
+          "tick": 63
+        },
+        {
+          "position_error_m": 0.019018195004889632,
+          "tcp_speed_m_s": 0.00012520162033551461,
+          "tick": 64
+        },
+        {
+          "position_error_m": 0.01902004056784035,
+          "tcp_speed_m_s": 0.00011603242407859497,
+          "tick": 65
+        },
+        {
+          "position_error_m": 0.01902176192037167,
+          "tcp_speed_m_s": 0.00010752054616940185,
+          "tick": 66
+        },
+        {
+          "position_error_m": 0.019023366735362097,
+          "tcp_speed_m_s": 9.961981283516666e-05,
+          "tick": 67
+        },
+        {
+          "position_error_m": 0.01902486228397758,
+          "tcp_speed_m_s": 9.22872430615557e-05,
+          "tick": 68
+        },
+        {
+          "position_error_m": 0.019026255448392565,
+          "tcp_speed_m_s": 8.548282946130805e-05,
+          "tick": 69
+        },
+        {
+          "position_error_m": 0.019027552735243487,
+          "tcp_speed_m_s": 7.91693341222444e-05,
+          "tick": 70
+        },
+        {
+          "position_error_m": 0.019028760289600093,
+          "tcp_speed_m_s": 7.331209845793415e-05,
+          "tick": 71
+        },
+        {
+          "position_error_m": 0.019029883909268488,
+          "tcp_speed_m_s": 6.78788661279276e-05,
+          "tick": 72
+        }
+      ],
+      "sensor_readings": null
+    }
+  },
+  "channels": [
+    "j2_shoulder",
+    "j3_elbow"
+  ],
+  "command_residual_limit_nm": 0.001,
+  "content_sha256": "359045555cb45f6287771a02cd8a19a3692afaf1f9d60661418fa3203d204190",
+  "control_hz": 48,
+  "plant_hz": 192,
+  "position_limit_m": 0.0005,
+  "schema": "daedalus.bc_combined_hold.v1",
+  "scope": "Full holds run through tick 72 regardless of early eligibility. Thirteen TCP observations and twelve pose-matched applied torque residuals form each 250 ms window. The command criterion is a simulated diagnostic. No torque readings or hardware qualification.",
+  "source_sha256": "1cdc37a1a691876c86f3665a368f689d765f7dc884551ae0d1ceee5b8af129a8",
+  "speed_limit_m_s": 0.001,
+  "window_ticks": 12
+}

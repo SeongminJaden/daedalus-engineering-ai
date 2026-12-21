@@ -323,3 +323,5 @@ The [grid-origin sweep](pai-2-compression.md#command-grid-origin-sensitivity) fo
 [Endpoint error limits](pai-2-compression.md#maximum-endpoint-error-under-bounded-travel) identify bushing-3-6 as the tightest of the four travel-limited WEB 400 sites. Its feasible radius falls below 0.441 µm.
 
 [Orientation subsets](pai-2-compression.md#restricting-the-required-jaw-directions) show why a two-direction acceptance test can miss the WEB 400 grasp failure. All three affected parts passed the 0° and 90° pair while retaining large diagonal errors.
+
+The [full orthogonal screen](pai-2-compression.md#orthogonal-closures-across-the-full-fixture) admits 34 or 35 returned sites per grid origin. The four-direction check admits 29. Retain both counts for WEB 400 follow-up.

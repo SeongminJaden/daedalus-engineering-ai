@@ -3516,3 +3516,5 @@ The [continuous ambiguity threshold](pai-4-demonstrations.md#when-two-wall-model
 [Static separation at the final poses](pai-4-demonstrations.md#static-predictions-at-the-simulated-hold-poses) survived the stale controller’s position failure. Keep position eligibility independent of predicted signal separation.
 
 The [250 ms hold replay](pai-4-demonstrations.md#torque-residuals-across-the-dwell-window) separates tool settling from command convergence. Compare both conditions over the same elapsed interval before selecting a calibration time.
+
+[Simultaneous dwell criteria](pai-4-demonstrations.md#simultaneous-motion-and-command-criteria) delay the matched decision by eight controller updates. Command convergence alone would admit the stale model at an incorrect pose.
