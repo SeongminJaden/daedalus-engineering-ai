@@ -927,3 +927,5 @@ On a future APP export, record both the guaranteed contact length and the unreso
 For future APP comparisons, use the measured contact bounds of each export in the [five-hit timing calculation](pai-2-compression.md#sampling-the-lane-2-sphere-contact). Record missing scheduled ticks separately from negative contact samples.
 
 Use the [split-contact timing control](pai-2-compression.md#timestamp-gaps-and-split-contacts) to test whether a future APP analysis merges separate contact runs. Label injected gaps separately from geometric clearance.
+
+Before applying the [three-way timing check](pai-2-compression.md#abstention-under-hidden-interruptions) to any future APP export, specify a minimum detectable break and report unknown traces separately from observed clearance.

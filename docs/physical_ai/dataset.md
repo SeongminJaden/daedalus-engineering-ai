@@ -1472,3 +1472,5 @@ Keep [sufficient angular radii](embodiment-behavior-clone-release-guarantee-v1.j
 The [independent encoder fits](embodiment-behavior-clone-encoder-box-v1.json) share the reported angles and six readings. Retain the two distinct possible true pose histories and fixed hypothetical loads as one ambiguous observation.
 
 The [fixed-bias examples](embodiment-behavior-clone-encoder-bias-v1.json) use one calibration vector and load per hypothesis across the full pose triple. Preserve them separately from independent pose errors.
+
+The [matched fit archive](embodiment-behavior-clone-matched-bias-v1.json) retains one fixed load per hypothesis. Compare the two error models within each trajectory and keep their shared fixed-bias controls in the same split.

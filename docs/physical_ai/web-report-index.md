@@ -391,3 +391,5 @@ WEB 400 · [Lane 2 contact boundaries](pai-2-compression.md#lane-2-contact-bound
 WEB 400 · [Sampling constraints](pai-2-compression.md#sampling-the-lane-2-sphere-contact) quantify a missed label after a lost tick. This is an offline timing model. No new report.
 
 WEB 400 · [Timestamp gaps](pai-2-compression.md#timestamp-gaps-and-split-contacts) tested a synthetic interruption and dropped ticks on the archived duration. No additional service report.
+
+WEB 400 · [Abstention under hidden interruptions](pai-2-compression.md#abstention-under-hidden-interruptions) tested synthetic gaps on the archived duration. No service submission.

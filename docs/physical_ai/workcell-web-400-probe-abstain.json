@@ -1,0 +1,113 @@
+{
+  "schema": "daedalus.probe_abstain.v1",
+  "parent_sha256": "66acc18f528e3c84f8fd431337c39c552d1316749d9a13f9486ec8c96c647e1a",
+  "cases": [
+    {
+      "hz": 250,
+      "synthetic_gap_ms": 0,
+      "complete": {
+        "unknown": 256
+      },
+      "single_loss": {
+        "unknown": 4864
+      },
+      "previous_complete_accepts": 256
+    },
+    {
+      "hz": 250,
+      "synthetic_gap_ms": 2,
+      "complete": {
+        "short": 128,
+        "unknown": 128
+      },
+      "single_loss": {
+        "short": 2304,
+        "unknown": 2560
+      },
+      "previous_complete_accepts": 128
+    },
+    {
+      "hz": 250,
+      "synthetic_gap_ms": 8,
+      "complete": {
+        "short": 256
+      },
+      "single_loss": {
+        "short": 4864
+      },
+      "previous_complete_accepts": 0
+    },
+    {
+      "hz": 600,
+      "synthetic_gap_ms": 0,
+      "complete": {
+        "dwell": 256
+      },
+      "single_loss": {
+        "dwell": 5415,
+        "unknown": 4569
+      },
+      "previous_complete_accepts": 256
+    },
+    {
+      "hz": 600,
+      "synthetic_gap_ms": 2,
+      "complete": {
+        "short": 256
+      },
+      "single_loss": {
+        "short": 9779,
+        "unknown": 205
+      },
+      "previous_complete_accepts": 0
+    },
+    {
+      "hz": 600,
+      "synthetic_gap_ms": 8,
+      "complete": {
+        "short": 256
+      },
+      "single_loss": {
+        "short": 9984
+      },
+      "previous_complete_accepts": 0
+    },
+    {
+      "hz": 1200,
+      "synthetic_gap_ms": 0,
+      "complete": {
+        "dwell": 256
+      },
+      "single_loss": {
+        "dwell": 18688
+      },
+      "previous_complete_accepts": 256
+    },
+    {
+      "hz": 1200,
+      "synthetic_gap_ms": 2,
+      "complete": {
+        "short": 256
+      },
+      "single_loss": {
+        "short": 18688
+      },
+      "previous_complete_accepts": 0
+    },
+    {
+      "hz": 1200,
+      "synthetic_gap_ms": 8,
+      "complete": {
+        "short": 256
+      },
+      "single_loss": {
+        "short": 18688
+      },
+      "previous_complete_accepts": 0
+    }
+  ],
+  "minimum_break_ms": 2.0,
+  "dwell_ms": 40.0,
+  "phases": 256,
+  "scope": "Ideal binary samples with two guard ticks per side. Every interruption lasts at least 2 ms by assumption. Short excludes 40 ms dwell inside the observed interval. Unknown includes near-equality and missing evidence."
+}

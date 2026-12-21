@@ -17766,3 +17766,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Fixed bias examples](pai-4-demonstrations.md#fixed-encoder-bias-across-poses) reproduce ambiguous readings with one offset vector per wall. Next jointly optimize loads in a matched comparison of fixed offsets and pose-dependent repeatability. Verify nonlinear readings and retain failed searches.
 
 [Timestamp trials](pai-2-compression.md#timestamp-gaps-and-split-contacts) rejected synthetic split runs but lost continuous events after a missing tick. Next distinguish indeterminate gaps from observed clearance using a three-way detector and test short hidden interruptions. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Matched load fits and uncertain dwell
+
+[Matched load optimization](pai-4-demonstrations.md#matched-encoder-and-load-fits) found pose-dependent overlap examples at 0.006174° and 0.008978°. Next screen additional archived calibration poses against those competing load pairs, accounting for bounded angle errors. Rank by worst-case discrimination and added motion cost. Preserve the distinction between rejecting these witnesses and all-load identification.
+
+[Three-way timing](pai-2-compression.md#abstention-under-hidden-interruptions) avoided false merges on synthetic 2 ms interruptions. Next test bounded timestamp jitter with a missing tick and determine when the assumed interruption can be hidden. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

@@ -15431,3 +15431,19 @@ At 250 mm/s the archived lane 2 inner contact interval spans 56.921 ms. We const
 With complete streams the detector accepted all continuous trials and rejected every split control. Measuring only the first-to-last hit span accepted every split control even with a missing tick. Resetting on long gaps prevents this false merge but loses some continuous events. These counts describe the specified clock and omission grid. They exclude jitter, physical sensor response and any estimate of field failure probability.
 
 Run `python -m scripts.workcell_probe_timestamps` for the [timestamp trials](workcell-web-400-probe-timestamps.json).
+
+### Abstention under hidden interruptions
+
+We tested a three-way classifier under the explicit assumption that every interruption lasts at least 2 ms. A sequence of hits spanning more than 40 ms establishes dwell only if adjacent timestamps differ by less than 2 ms. Negative samples bracketing the observation exclude dwell when every consecutive pair of negative readings is less than 40 ms apart. Other traces remain unknown.
+
+We replayed the 56.921 ms inner contact interval with two guard ticks on each side, 256 phases and centered synthetic interruptions of 2 or 8 ms. At 250 Hz the earlier detector accepted 128 of the 256 complete traces with a 2 ms interruption. The new classifier left those 128 unknown and excluded dwell on the other 128.
+
+| Rate | Unknown after one omission, continuous | Unknown after one omission, 2 ms interruption | Unknown after one omission, 8 ms interruption |
+| --- | ---: | ---: | ---: |
+| 250 Hz | 4,864 / 4,864 | 2,560 / 4,864 | 0 / 4,864 |
+| 600 Hz | 4,569 / 9,984 | 205 / 9,984 | 0 / 9,984 |
+| 1,200 Hz | 0 / 18,688 | 0 / 18,688 | 0 / 18,688 |
+
+Every definitive decision agreed with the constructed trace. At 1,200 Hz a single omission still leaves a gap below 2 ms on the ideal clock. The minimum interruption is a modeling assumption. Shorter breaks or timestamp error can invalidate this result.
+
+Run `python -m scripts.workcell_probe_abstain` for [three-way decisions](workcell-web-400-probe-abstain.json).

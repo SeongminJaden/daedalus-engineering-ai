@@ -3584,3 +3584,5 @@ The [sufficient release bounds](pai-4-demonstrations.md#sufficient-angle-bounds-
 [Independent fits to encoder readings](pai-4-demonstrations.md#independent-fits-to-encoder-readings) reduce the common sufficient per-joint radius to 0.001057°. Test whether a fixed calibration offset across stops changes the ambiguity examples.
 
 [Constant encoder offsets](pai-4-demonstrations.md#fixed-encoder-bias-across-poses) still admit ambiguous load fits. To compare calibration and repeatability, allow matched load freedom in both searches.
+
+[Matched load fitting](pai-4-demonstrations.md#matched-encoder-and-load-fits) exposed ambiguity at 0.006174° and 0.008978° with pose-dependent errors. Test additional observations against the same competing load pairs before extending the calibration route.

@@ -1351,3 +1351,16 @@ Each wall hypothesis now uses one six-joint bias vector across the start and bot
 A constant calibration error can therefore produce ambiguous readings even without independent perturbations at each pose. The independent search and fixed-bias search used different load proposals. Their examples establish existence and cannot quantify the improvement from calibration or the minimum bias for overlap.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_encoder_bias` for [fixed offsets and competing loads](embodiment-behavior-clone-encoder-bias-v1.json).
+
+### Matched encoder and load fits
+
+Both searches optimized one mass and one tool-frame first moment per wall across all six static readings. They used identical initialization, travel limits, a 1° search bound and up to five linear proposals followed by nonlinear replay. The fixed fit uses one six-joint error vector per wall. The other fit permits one vector per pose per wall.
+
+| Trajectory | Fixed example | Pose-dependent example | Earlier pose-dependent example with frozen loads | Largest error in new pose-dependent fit |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 0.195257° | 0.006174° | 0.026052° | 0.958 mN·m |
+| 3 mm | 0.304288° | 0.008978° | 0.038029° | 0.961 mN·m |
+
+Fixed fits reproduced the archived results exactly. Allowing the load to vary during optimization yielded pose-dependent overlap examples at substantially smaller errors. Each selected load remains constant across poses. The examples bound ambiguity from above. They do not measure encoder precision or prove the fixed offsets needed for ambiguity are larger.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_matched_bias` for [matched fits and nonlinear readings](embodiment-behavior-clone-matched-bias-v1.json).

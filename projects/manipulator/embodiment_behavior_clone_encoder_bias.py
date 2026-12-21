@@ -12,20 +12,23 @@ SEARCH_DEG=1.
 MAX_STEPS=5
 
 
-def search(arms,density,channels,row,threshold):
+def search(arms,density,channels,row,threshold,*,pose_dependent=False):
     reported=np.array(row["q_rad"])
     joints=arms[0].actuated_joints()
-    n=len(joints)
+    shape=reported.shape if pose_dependent else (len(joints),)
+    n=math.prod(shape)
     indices=[next(i for i,j in enumerate(joints) if j.name==name) for name in channels]
     max_bias=math.radians(SEARCH_DEG)
-    low=np.maximum(-max_bias,np.max(np.array([j.lower_limit for j in joints])-reported,axis=0))
-    high=np.minimum(max_bias,np.min(np.array([j.upper_limit for j in joints])-reported,axis=0))
+    low=np.maximum(-max_bias,np.array([j.lower_limit for j in joints])-reported)
+    high=np.minimum(max_bias,np.array([j.upper_limit for j in joints])-reported)
+    low=low.ravel() if pose_dependent else low.max(axis=0)
+    high=high.ravel() if pose_dependent else high.min(axis=0)
     models=[dict(wall_mm=m["wall_mm"],mass_kg=float(np.clip(m["mass_kg"],.2,.3)),
                  center_tool_m=np.clip(m["center_tool_m"],-.1,.1).tolist()) for m in row["witnesses"]]
     def predict(w,bias):
         a,m=arms[w],models[w]
         readings=[]
-        for q in reported+bias:
+        for q in reported+bias.reshape(shape):
             fk=forward_kinematics(a,q)
             pos=fk.tool_position()+fk.tool[:3,:3]@m["center_tool_m"]
             readings.extend(joint_torques(a,q,density)[indices]-[
@@ -42,7 +45,7 @@ def search(arms,density,channels,row,threshold):
                              max_bias_deg=float(np.rad2deg(np.max(abs(b))))))
         if gap<=threshold:
             for w,v in enumerate(b.reshape(2,n)):
-                models[w].update(true_minus_reported_rad=v.tolist(),torque_nm=torques[w].tolist())
+                models[w].update(true_minus_reported_rad=v.reshape(shape).tolist(),torque_nm=torques[w].tolist())
             return dict(status="overlap",iterations=attempts,models=models,reported_angles_rad=reported.tolist(),
                         minimum_tested_witness_radius_deg=math.ceil(np.rad2deg(np.max(abs(b)))*1e6)/1e6,
                         common_corrected_nm=torques.mean(axis=0).tolist(),max_required_noise_nm=gap/2)
