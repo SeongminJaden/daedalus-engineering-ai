@@ -226,3 +226,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Endpoint selection](embodiment.md#selecting-a-design-under-endpoint-limits) exposes the tradeoff between tracking and deflection at declared position and angle limits. A 100 µm and 1 mrad requirement admits only the 5.94 / 5.92 mm pair. Tightening position to 50 µm excludes every tested pair.
 
 The [interactive selector](https://seongminjaden.github.io/daedalus-engineering-ai/#endpoint-selector) exposes endpoint bounds and the objective. The browser compares unrounded measurements before displaying the table. Values equal to the limits qualify.
+
+[Translation bound](embodiment.md#common-translation-bound) identifies the 5.94 mm wall as a candidate for a controller calibration experiment. The geometric fit reduces the maximum residual to 9.583 µm on the same two observations. An independent replay must assess the changed command.

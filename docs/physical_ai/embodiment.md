@@ -3358,3 +3358,17 @@ python -m projects.manipulator.embodiment_riser_bracket_selector \
 ```
 
 The [interactive forearm selector](https://seongminjaden.github.io/daedalus-engineering-ai/#endpoint-selector) runs the same two-origin comparisons locally in the browser. Enter 500 µm and 7 mrad, then switch between transfer tracking and peak deflection to compare the chosen estimator. The controls read archived simulations and do not launch a new trajectory.
+
+### Common translation bound
+
+The [offline endpoint calculation](embodiment-riser-bracket-translation-v1.json) asks whether one translation per design could put both observed endpoint residuals within 50 µm while preserving the 1 mrad orientation limit. For residuals **a** and **b**, the triangle inequality bounds the larger translated norm below by half their separation. Adding −(**a** + **b**)/2 attains that bound. This operation leaves angular error unchanged.
+
+| Plant / estimator wall | Frozen worst position | Minimum worst position after translation | Worst angle |
+| --- | ---: | ---: | ---: |
+| 5.94 / 5.92 mm | 76.871 µm | 9.583 µm | 0.0843 mrad |
+| 5.96 / 5.92 mm | 438.515 µm | 137.621 µm | 6.1479 mrad |
+| 5.96 / 5.96 mm | 262.003 µm | 138.025 µm | 3.6720 mrad |
+
+Only the first pair meets both geometric limits after adding (+4.988, +67.146, +0.168) µm in base coordinates. Both points were used to fit the offset. The controller has yet to execute a changed command, and the interactive selector continues to score the original trajectories.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_translation`.

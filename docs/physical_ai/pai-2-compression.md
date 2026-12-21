@@ -14098,3 +14098,19 @@ The [local displacement controls](workcell-bore-translation-v1.json) move a sing
 Both zero controls passed and are excluded from the table. The X probes detected the 60 and 100 µm X shifts. All 16 interfering Z shifts passed the depth screen, including a 100 µm shift at the held-out site with −82.99 µm projected clearance. The four-ray screen can miss contact even on a closed mesh. These counts describe two placements of one synthetic part.
 
 Run `python -m scripts.workcell_bore_translation`. The experiment edits in-memory transforms only.
+
+### Probe layout under axial and diagonal motion
+
+The [layout comparison](workcell-bore-probe-layout-v1.json) preserves the two sites, five displacement magnitudes, both signs and 0.5 mm depth threshold. The diagonal controls use the same Euclidean distances along the two XZ diagonals. Each column contains 32 projected interferences and eight clear cases. The two zero controls are separate.
+
+| Layout | Rays | Axial misses | Diagonal misses |
+| --- | ---: | ---: | ---: |
+| Original X offsets | 4 | 24 | 24 |
+| Original offsets on X and Z | 8 | 16 | 24 |
+| Pin radius on X and Z | 4 | 0 | 8 |
+| Pin radius at 45° intervals | 8 | 0 | 8 |
+| Pin radius along source facet normals | 128 | 0 | 0 |
+
+No layout raised a false alarm on the 16 clear translations or the two zero controls. The octagon missed all eight diagonal 20 µm interferences. The dense layout uses the known normals of the 128-sided source bore and ideal vertical rays at 9.98 mm radius. Its observed agreement with the projected surface test is limited to this synthetic mesh and displacement set.
+
+Run `python -m scripts.workcell_bore_probe_layout`. The original X rays and gap values are checked against the previous archive before aggregation.

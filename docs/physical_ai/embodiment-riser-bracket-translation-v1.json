@@ -1,0 +1,202 @@
+{
+  "command_sha256": "b20c7e2e4d276dd38ae0cecbfa65fe64f7e1d13c8c84de36bfe095be1ebbf5d7",
+  "designs": [
+    {
+      "common_translation_base_um": [
+        4.987572009035324,
+        67.146142810795,
+        0.16810965398905697
+      ],
+      "design": "wall_594_estimator_592",
+      "frozen": {
+        "failure_reasons": [
+          "position"
+        ],
+        "qualifies": false,
+        "worst_orientation_mrad": 0.08426915474574487,
+        "worst_position_um": 76.87059868051679
+      },
+      "minimax_lower_bound_um": 9.583427730827253,
+      "origin_cases": [
+        {
+          "pose_sha256": "0e7e4dd2cc650bdace4c49886c0d5ea68592fd3d3409b7b0557511aa7bf4cd24",
+          "residual_base_um": [
+            -4.717740533066728,
+            -76.72521141310895,
+            -0.2716604083491392
+          ],
+          "source": "embodiment-riser-bracket-phase-v1.json",
+          "source_key": "zero",
+          "terminal_angle_mrad": 0.07697583150968022,
+          "translated_residual_base_um": [
+            0.269831475968596,
+            -9.579068602313953,
+            -0.10355075436008221
+          ],
+          "velocity_phase": 0.0
+        },
+        {
+          "pose_sha256": "b54bb8c0bf89ca72b46bf0b627a9fdc98f95edd302a51667a276f0f094f3d205",
+          "residual_base_um": [
+            -5.25740348500392,
+            -57.56707420848106,
+            -0.06455889962897476
+          ],
+          "source": "embodiment-riser-bracket-phase-v1.json",
+          "source_key": "half",
+          "terminal_angle_mrad": 0.08426915474574487,
+          "translated_residual_base_um": [
+            -0.269831475968596,
+            9.579068602313939,
+            0.10355075436008221
+          ],
+          "velocity_phase": 0.5
+        }
+      ],
+      "translated": {
+        "failure_reasons": [],
+        "qualifies": true,
+        "worst_orientation_mrad": 0.08426915474574487,
+        "worst_position_um": 9.58342773082726
+      }
+    },
+    {
+      "common_translation_base_um": [
+        59.249326709420735,
+        -296.36402954492934,
+        -6.749216364392018
+      ],
+      "design": "wall_596_estimator_592",
+      "frozen": {
+        "failure_reasons": [
+          "position",
+          "orientation"
+        ],
+        "qualifies": false,
+        "worst_orientation_mrad": 6.147936979804688,
+        "worst_position_um": 438.5148721959442
+      },
+      "minimax_lower_bound_um": 137.62052624612286,
+      "origin_cases": [
+        {
+          "pose_sha256": "ed4740ce9d41abc79ba6054095479052555a288a766128e1dd7a542e98c74aaf",
+          "residual_base_um": [
+            -55.80662344700782,
+            158.79311723651645,
+            5.407156329323426
+          ],
+          "source": "embodiment-riser-bracket-fixed-geometry-v1.json",
+          "source_key": "thick_zero",
+          "terminal_angle_mrad": 4.510665360670143,
+          "translated_residual_base_um": [
+            3.4427032624129126,
+            -137.5709123084129,
+            -1.3420600350685925
+          ],
+          "velocity_phase": 0.0
+        },
+        {
+          "pose_sha256": "d78dd6ce513743d7d3d0f11f6866d0a2054559e3618fc351417b74834e121c6b",
+          "residual_base_um": [
+            -62.69202997183365,
+            433.93494185334225,
+            8.091276399460611
+          ],
+          "source": "embodiment-riser-bracket-wall-v1.json",
+          "source_key": "contrast",
+          "terminal_angle_mrad": 6.147936979804688,
+          "translated_residual_base_um": [
+            -3.4427032624129126,
+            137.57091230841291,
+            1.3420600350685925
+          ],
+          "velocity_phase": 0.5
+        }
+      ],
+      "translated": {
+        "failure_reasons": [
+          "position",
+          "orientation"
+        ],
+        "qualifies": false,
+        "worst_orientation_mrad": 6.147936979804688,
+        "worst_position_um": 137.62052624612286
+      }
+    },
+    {
+      "common_translation_base_um": [
+        48.505464935927336,
+        120.1641298868017,
+        -2.654606115745639
+      ],
+      "design": "wall_596_estimator_596",
+      "frozen": {
+        "failure_reasons": [
+          "position",
+          "orientation"
+        ],
+        "qualifies": false,
+        "worst_orientation_mrad": 3.6720451675491446,
+        "worst_position_um": 262.00306684620034
+      },
+      "minimax_lower_bound_um": 138.02547388689095,
+      "origin_cases": [
+        {
+          "pose_sha256": "7173038cfb4722371a675b467df33b0c602b4173993fee28cced2a7c4621f586",
+          "residual_base_um": [
+            -44.8407896191938,
+            -258.13417496811655,
+            1.2877642142500312
+          ],
+          "source": "embodiment-riser-bracket-wall-phase-v1.json",
+          "source_key": "zero",
+          "terminal_angle_mrad": 2.036025395084338,
+          "translated_residual_base_um": [
+            3.664675316733536,
+            -137.97004508131485,
+            -1.366841901495608
+          ],
+          "velocity_phase": 0.0
+        },
+        {
+          "pose_sha256": "37b3cc3b1e6f17ded391242fbdfbb19bcbadc99afbb09c2a9a95872e2bf1975a",
+          "residual_base_um": [
+            -52.17014025266087,
+            17.805915194513133,
+            4.021448017241247
+          ],
+          "source": "embodiment-riser-bracket-wall-phase-v1.json",
+          "source_key": "half",
+          "terminal_angle_mrad": 3.6720451675491446,
+          "translated_residual_base_um": [
+            -3.664675316733536,
+            137.97004508131482,
+            1.366841901495608
+          ],
+          "velocity_phase": 0.5
+        }
+      ],
+      "translated": {
+        "failure_reasons": [
+          "position",
+          "orientation"
+        ],
+        "qualifies": false,
+        "worst_orientation_mrad": 3.6720451675491446,
+        "worst_position_um": 138.02547388689095
+      }
+    }
+  ],
+  "orientation_limit_mrad": 1,
+  "position_limit_um": 50,
+  "schema": "daedalus.riser_bracket_translation.v1",
+  "scope": "Offline fit on both 4 s endpoints of each design on one synthetic path. Residual is actual minus target. Add the reported base-frame shift to the actual tool endpoint. Half the separation bounds every common translation by the triangle inequality; the negative midpoint attains it. Orientation stays fixed. Archived feasibility describes the frozen traces. Closed-loop tracking, torque, dwell and structural response to a changed command remain untested.",
+  "source_sha256": {
+    "embodiment-riser-bracket-designs-v1.json": "da412c90d1a88fdddafb014020eb06cc557bf66afa8511fe2583740c0e23b2bd",
+    "embodiment-riser-bracket-fixed-geometry-v1.json": "320b7c3c2897d2d628ccb583c11b7d98ae4fe9f5db3b3cd7089056a9370afeaa",
+    "embodiment-riser-bracket-phase-v1.json": "b52151f8d73578ef04c9f4ade9f8e4b777e013391caea650388a651e5b9b7907",
+    "embodiment-riser-bracket-selector-v1.json": "c4e2f2786c6ceeac5f2b631a9b0cc8761cfc0bdcf9acb6f2a1a0cc46de81fada",
+    "embodiment-riser-bracket-wall-phase-v1.json": "c38f721f30fecc90f9b07c756c9440bb4628662948cd4856838f1d5ed88a9169",
+    "embodiment-riser-bracket-wall-v1.json": "548946948e8dba084c38e1452d33e5e01c4ef1be8c23c5a6a90907742e1e7dc0"
+  }
+}

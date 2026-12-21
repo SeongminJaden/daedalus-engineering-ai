@@ -1,0 +1,1050 @@
+{
+  "schema": "daedalus.workcell_bore_probe_layout.v1",
+  "parent_sha256": "1820a16ac0692ed663784eb79cf085565fda45d3c988267da9b5feeeaa8c5324",
+  "source_sha256": "ea5627500f0730ccdfc96921884e799edd52396a2098e110090acc2851062e75",
+  "depth_limit_mm": 0.5,
+  "pin_diameter_mm": 19.96,
+  "translated_counts": {
+    "axial": {
+      "edge_x": {
+        "detected": 8,
+        "missed": 24,
+        "clear": 8
+      },
+      "edge_xz": {
+        "detected": 16,
+        "missed": 16,
+        "clear": 8
+      },
+      "pin_axes": {
+        "detected": 32,
+        "clear": 8
+      },
+      "pin_octagon": {
+        "detected": 32,
+        "clear": 8
+      },
+      "pin_normals": {
+        "detected": 32,
+        "clear": 8
+      }
+    },
+    "diagonal": {
+      "edge_x": {
+        "detected": 8,
+        "missed": 24,
+        "clear": 8
+      },
+      "edge_xz": {
+        "detected": 8,
+        "missed": 24,
+        "clear": 8
+      },
+      "pin_axes": {
+        "detected": 24,
+        "missed": 8,
+        "clear": 8
+      },
+      "pin_octagon": {
+        "detected": 24,
+        "missed": 8,
+        "clear": 8
+      },
+      "pin_normals": {
+        "detected": 32,
+        "clear": 8
+      }
+    }
+  },
+  "cases": {
+    "bushing-0-1": [
+      {
+        "direction": "X",
+        "signed_distance_um": 0,
+        "gap_um": 16.966249854860962,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": -100,
+        "gap_um": -82.9820556860865,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": -60,
+        "gap_um": -42.99410349310057,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": -40,
+        "gap_um": -23.000127396600664,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": -20,
+        "gap_um": -3.006151300116375,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 1,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": -10,
+        "gap_um": 6.990836748139648,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": 10,
+        "gap_um": 6.990692772419413,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": 20,
+        "gap_um": -3.0062951317157833,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 1,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": 40,
+        "gap_um": -23.00027093996189,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": 60,
+        "gap_um": -42.994246748221876,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": 100,
+        "gap_um": -82.98219836472623,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": -100,
+        "gap_um": -82.98860839106581,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": -60,
+        "gap_um": -43.00064505574283,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": -40,
+        "gap_um": -23.006663388192365,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": -20,
+        "gap_um": -3.012681720532609,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 1,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": -10,
+        "gap_um": 6.984309113354515,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": 10,
+        "gap_um": 6.984309113354515,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": 20,
+        "gap_um": -3.012681720532609,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 1,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": 40,
+        "gap_um": -23.006663388192365,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": 60,
+        "gap_um": -43.00064505574283,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": 100,
+        "gap_um": -82.98860839106581,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": -100,
+        "gap_um": -82.97752842876226,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 4,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": -60,
+        "gap_um": -42.98958749543794,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": -40,
+        "gap_um": -22.99561702874195,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": -20,
+        "gap_um": -3.001646562127494,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": -10,
+        "gap_um": 6.995338671262133,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": 10,
+        "gap_um": 6.995900617357692,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": 20,
+        "gap_um": -3.001084535717707,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": 40,
+        "gap_um": -22.995054841707177,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": 60,
+        "gap_um": -42.98902514777991,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": 100,
+        "gap_um": -82.9769657598508,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 4,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": -100,
+        "gap_um": -82.97752842876226,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 4,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": -60,
+        "gap_um": -42.98958749543794,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": -40,
+        "gap_um": -22.99561702874195,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": -20,
+        "gap_um": -3.001646562127494,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": -10,
+        "gap_um": 6.995338671262133,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": 10,
+        "gap_um": 6.995900617357692,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": 20,
+        "gap_um": -3.001084535717707,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": 40,
+        "gap_um": -22.995054841707177,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": 60,
+        "gap_um": -42.98902514777991,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": 100,
+        "gap_um": -82.9769657598508,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 4,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      }
+    ],
+    "bushing-1-8": [
+      {
+        "direction": "X",
+        "signed_distance_um": 0,
+        "gap_um": 16.966249854860962,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": -100,
+        "gap_um": -82.98205568606394,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": -60,
+        "gap_um": -42.994103493093625,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": -40,
+        "gap_um": -23.00012739657985,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": -20,
+        "gap_um": -3.0061513001233138,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 1,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": -10,
+        "gap_um": 6.990836748134443,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": 10,
+        "gap_um": 6.990692772405535,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": 20,
+        "gap_um": -3.006295131729661,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 1,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": 40,
+        "gap_um": -23.000270939948013,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": 60,
+        "gap_um": -42.994246748221876,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "X",
+        "signed_distance_um": 100,
+        "gap_um": -82.98219836471235,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": -100,
+        "gap_um": -82.98860839106581,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": -60,
+        "gap_um": -43.00064505574283,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": -40,
+        "gap_um": -23.006663388192365,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": -20,
+        "gap_um": -3.012681720532609,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 1,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": -10,
+        "gap_um": 6.9843091132434925,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": 10,
+        "gap_um": 6.9843091132434925,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": 20,
+        "gap_um": -3.012681720532609,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 1,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": 40,
+        "gap_um": -23.006663388192365,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": 60,
+        "gap_um": -43.00064505574283,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "Z",
+        "signed_distance_um": 100,
+        "gap_um": -82.98860839106581,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 2,
+          "pin_axes": 1,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": -100,
+        "gap_um": -82.97752842867204,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 4,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": -60,
+        "gap_um": -42.98958749543794,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": -40,
+        "gap_um": -22.99561702874195,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": -20,
+        "gap_um": -3.001646562045962,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": -10,
+        "gap_um": 6.995338671243051,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": 10,
+        "gap_um": 6.99590061733861,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": 20,
+        "gap_um": -3.00108453563791,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": 40,
+        "gap_um": -22.995054841707177,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": 60,
+        "gap_um": -42.98902514777991,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "XZ",
+        "signed_distance_um": 100,
+        "gap_um": -82.97696575976059,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 4,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": -100,
+        "gap_um": -82.97752842867204,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 4,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": -60,
+        "gap_um": -42.98958749543794,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": -40,
+        "gap_um": -22.99561702874195,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": -20,
+        "gap_um": -3.001646562045962,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": -10,
+        "gap_um": 6.995338671243051,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": 10,
+        "gap_um": 6.99590061733861,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 0
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": 20,
+        "gap_um": -3.00108453563791,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 0,
+          "pin_octagon": 0,
+          "pin_normals": 22
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": 40,
+        "gap_um": -22.995054841707177,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 46
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": 60,
+        "gap_um": -42.98902514777991,
+        "failed_rays": {
+          "edge_x": 0,
+          "edge_xz": 0,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 52
+        }
+      },
+      {
+        "direction": "X-Z",
+        "signed_distance_um": 100,
+        "gap_um": -82.97696575976059,
+        "failed_rays": {
+          "edge_x": 2,
+          "edge_xz": 4,
+          "pin_axes": 2,
+          "pin_octagon": 3,
+          "pin_normals": 58
+        }
+      }
+    ]
+  },
+  "scope": "Local shared mesh only. Pin normals require the registered source bore. No camera noise."
+}

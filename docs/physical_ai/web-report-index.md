@@ -175,3 +175,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Job 400 across four trays](pai-2-compression.md#bore-ray-coverage-across-four-trays) found one site that passed both inner depth probes despite a negative projected gap. This analysis reuses the archived return.
 
 [Local translation sensitivity](pai-2-compression.md#translation-sensitivity-of-the-four-bore-rays) documents a limitation of the four-ray evaluator. No product report was filed for this local result.
+
+[Probe layout controls](pai-2-compression.md#probe-layout-under-axial-and-diagonal-motion) show eight missed diagonal interferences with eight evenly spaced pin-radius rays. This is an offline evaluator study.

@@ -1254,3 +1254,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Endpoint selection](embodiment.md#selecting-a-design-under-endpoint-limits) joins two design comparisons by design identity and checks for six unique pose hashes. The four example queries are derived decisions. They contribute no new trajectories to the dataset.
 
 The research page embeds the three design records from the [selector archive](embodiment-riser-bracket-selector-v1.json) after checking its digest. Browser queries do not add new samples.
+
+[Common endpoint translations](embodiment.md#common-translation-bound) are fitted on both observations in each pair. Keep the signed residuals and parent pose hashes together. These fitted values provide no independent validation episodes.
