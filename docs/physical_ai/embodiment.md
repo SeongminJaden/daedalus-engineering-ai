@@ -3496,3 +3496,5 @@ The [two-pose calibration](pai-4-demonstrations.md#estimating-payload-before-app
 [Loaded tracking after calibration](pai-4-demonstrations.md#loaded-tracking-after-calibration) met the four position limits at both estimated masses. The endpoint ranking reversed when comparing whole-path RMS, so a design comparison should retain both measures.
 
 [Section-specific calibration](pai-4-demonstrations.md#forearm-thickness-and-torque-calibration) recovered the simulated 250 g payload for both wall thicknesses. Using the wrong empty-arm torque model caused the two sensor channels to disagree under all tested error combinations.
+
+The [2 mm forearm replay](pai-4-demonstrations.md#dynamic-approach-with-a-thinner-forearm) gained 0.222 N·m of approach torque headroom at equal release time under matched compensation. Compare its subsequent task against the 3 mm arm using each design’s release state.

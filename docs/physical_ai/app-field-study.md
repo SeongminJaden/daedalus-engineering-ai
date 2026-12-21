@@ -837,3 +837,5 @@ For an encoder comparison, log missing pulses, short surviving pulses and signed
 For a desktop encoder comparison, freeze the optical settings and test 3156/3157 and 5934/5935 rpm on each mesh before scanning for new crossings. Record angular transition order and missing slots separately. The [WEB thresholds](encoder-web-615-speed.json) are simulated controls.
 
 At 6000 rpm evaluate the closest edge pair in addition to the regular phase grid. Recompute that phase on each export. Compare 4.38 and 4.39 µs against the [archived WEB clock control](encoder-web-615-clock.json).
+
+For future encoder exports, report the phase fraction with a count deficit alongside regular clock samples. The [WEB phase intervals](encoder-web-615-phase.json) illustrate how fixed offsets can miss both rare successes and rare failures.

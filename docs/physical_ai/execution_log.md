@@ -17496,3 +17496,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Wall comparison](pai-4-demonstrations.md#forearm-thickness-and-torque-calibration) detected inconsistent sensor estimates after switching the empty-arm model. Next simulate the thinner 2 mm forearm with matching dynamics at 192 Hz and exact 250 g compensation. Keep the original task and initial posture, verify geometry identity except for wall thickness and compare the approach and hold against the archived 3 mm control.
 
 [Clock margin](pai-2-compression.md#clock-margin-at-6000-rpm) exposed a sampling failure at 4.39 µs missed by all 64 regular phases. Next measure the exact phase fraction producing a count deficit by partitioning a sample interval at projected edge phases. Check representative counts against direct sampling. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Thin forearm approach and encoder phase coverage
+
+[Thin access](pai-4-demonstrations.md#dynamic-approach-with-a-thinner-forearm) met the release criterion at the same tick as the 3 mm control. Next continue the 2 mm release through all 72 loaded task updates with matched dynamics. Compare four pose checks, RMS, headroom and clearance against the exact 3 mm reference. Preserve the changed section hash.
+
+[Phase integration](pai-2-compression.md#fraction-of-clock-phases-with-count-loss) measured a 0.6685% deficit interval at 4.39 µs. Next quantify accumulated angle error over repeated revolutions for a fixed phase versus a small imposed phase drift, separating deterministic timing cases from measured hardware. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

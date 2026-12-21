@@ -14792,3 +14792,19 @@ We shortened the moving average in 0.01 µs steps with the 120 µm beam and 128 
 At 4.39 µs every regular offset passed. Centring a sample interval on the closest pair at a phase of 0.656550 cycles revealed four lost counts. The first continuous order failure on this grid occurred later at 5.27 µs. The source crossed neither threshold. A 4 µs average recovered both order and spacing on the export in this model. The calculation assumes overlapping integration windows and excludes jitter and detector noise.
 
 Run `python -m scripts.encoder_clock_margin returned.glb` for [edge spacing and explicit clock phases](encoder-web-615-clock.json).
+
+### Fraction of clock phases with count loss
+
+We partitioned one clock period using the fractional sample positions of edges that could share an interval. Moving an isolated edge to an adjacent empty interval preserves its contribution. Within each partition the decoder therefore has a constant signed count. We sampled an interior phase and weighted the result by interval length. Exact boundary ties have zero measure for a uniform initial phase.
+
+| Exposure at 6000 rpm | Deficit among 64 offsets | Fraction of phase with deficit |
+| --- | ---: | ---: |
+| 4.38 µs | 0/64 | 0% |
+| 4.39 µs | 0/64 | 0.6685% |
+| 5.00 µs | 42/64 | 65.9031% |
+| 5.26 µs | 64/64 | 99.9484% |
+| 5.27 µs | 64/64 | 100% |
+
+At 4.39 µs the deficit interval extends from approximately 0.653663 to 0.660348 of a sample period. At 5.26 µs the regular grid missed a small region with the full 2048 counts. The source produced the full count across all tested exposure settings. The fractions describe a fixed initial phase over one turn with no jitter. They are conditional on the synthetic detector model.
+
+Run `python -m scripts.encoder_phase_fraction returned.glb` for the [interval endpoints and count distributions](encoder-web-615-phase.json).

@@ -744,3 +744,16 @@ Using the wrong wall left a gap of about 20.183 g between the feasible shoulder 
 For each section we evaluated static loading at eight poses, the four waypoints of each calibrated trajectory recorded on the 3 mm arm. Thinning the wall reduced forearm mass from 268.638 to 182.234 g. Peak root normal stress rose from 0.158 to 0.220 MPa and peak tool displacement from 2.123 to 2.997 µm. Minimum static torque headroom rose from 6.372 to 6.541 N·m. This comparison holds the joint angles fixed and excludes dynamic tracking on the thinner arm.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_wall_tare` for [sensor estimates and static extrema](embodiment-behavior-clone-wall-tare-v1.json).
+
+### Dynamic approach with a thinner forearm
+
+We reduced the wall of the 50 × 70 mm forearm tube from 3 mm to 2 mm. Restoring that dimension reproduced the original arm model. Both controllers used the mass properties of their respective designs and a 250 g point load. The two-second approach, initial posture, 48 Hz controller and 192 Hz plant remained fixed.
+
+| Wall | Forearm mass | Minimum approach torque headroom | Approach error | Release error | Release speed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 mm | 268.638 g | 5.145 N·m | 1.502 mm | 0.0722 mm | 0.3188 mm/s |
+| 2 mm | 182.234 g | 5.367 N·m | 1.497 mm | 0.0724 mm | 0.3191 mm/s |
+
+Both arms qualified at hold tick 40 (0.833 s). The lighter design gained 0.222 N·m of approach torque headroom without changing release time. Its sampled clearance checks passed and torque never clipped. This rigid model excludes the larger elastic displacement predicted by the static screen.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_thin_access` for [section identifiers, approach traces and release state](embodiment-behavior-clone-thin-access-v1.json).
