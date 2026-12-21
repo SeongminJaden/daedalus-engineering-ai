@@ -1,0 +1,103 @@
+{
+  "schema": "daedalus.jaw_resolution.v1",
+  "parent_sha256": "0b5f646f644d7b4e028dba93cc6dccfb7fc6c3f0ee548a9ddb6cad7937825de8",
+  "rows": [
+    {
+      "name": "bushing-1-2",
+      "continuous_jaw_um": [
+        89.10999999999994,
+        -0.011920893129422556
+      ],
+      "continuous_pin_um": [
+        10.990428952299057,
+        -0.011920928918020131
+      ],
+      "lower_um": 88.11957001368789,
+      "upper_um": 88.11957204770088,
+      "fine_jaw_um": [
+        90,
+        -4
+      ],
+      "fine_pin_um": [
+        10,
+        -4
+      ],
+      "fine_travel_um": 90.0,
+      "fine_pass": false,
+      "continuous_pass": false
+    },
+    {
+      "name": "bushing-2-0",
+      "continuous_jaw_um": [
+        -75.09399999999998,
+        -61.78483616450677
+      ],
+      "continuous_pin_um": [
+        -8.544689906939348,
+        -6.894010300695361
+      ],
+      "lower_um": 96.26594499187802,
+      "upper_um": 96.26594699187798,
+      "fine_jaw_um": [
+        -76,
+        -63
+      ],
+      "fine_pin_um": [
+        -9,
+        -6
+      ],
+      "fine_travel_um": 97.96590248499699,
+      "fine_pass": false,
+      "continuous_pass": false
+    },
+    {
+      "name": "bushing-2-2",
+      "continuous_jaw_um": [
+        81.59925039920127,
+        -0.2649999999997893
+      ],
+      "continuous_pin_um": [
+        11.001157788359084,
+        -0.011920928953120996
+      ],
+      "lower_um": 80.59854522657076,
+      "upper_um": 80.59854722657079,
+      "fine_jaw_um": [
+        83,
+        -1
+      ],
+      "fine_pin_um": [
+        11,
+        0
+      ],
+      "fine_travel_um": 82.00694410957877,
+      "fine_pass": false,
+      "continuous_pass": false
+    },
+    {
+      "name": "bushing-3-6",
+      "continuous_jaw_um": [
+        25.831000000000024,
+        -103.26626360773888
+      ],
+      "continuous_pin_um": [
+        2.254530875234052,
+        -10.764409293173513
+      ],
+      "lower_um": 105.45911563127893,
+      "upper_um": 105.45911763127896,
+      "fine_jaw_um": [
+        26,
+        -104
+      ],
+      "fine_pin_um": [
+        4,
+        -10
+      ],
+      "fine_travel_um": 106.54014708917737,
+      "fine_pass": false,
+      "continuous_pass": false
+    }
+  ],
+  "scope": "5 \u00b5m independent endpoint errors, 80 \u00b5m travel limit. Continuous supporting bounds and 1 \u00b5m grid with zero origin. WEB jaws, source pin. Static endpoints."
+}

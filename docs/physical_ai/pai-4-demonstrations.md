@@ -856,3 +856,18 @@ Four pairs offered a trade-off between added time and the smallest error bound t
 The endpoint pair needs no interior stop. The tick 60 pair gives the greatest separation. For each segment of fractional joint distance d, a rest-to-rest quintic takes the ceiling of 96√d ticks to respect the original peak speed and acceleration. Timing includes 50 ms per simultaneous reading pair. Selection becomes available only after the second measurement. Earlier motion still depends on the initial controller. Loaded settling, clearance and dynamic torque on the revised paths remain unverified.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_pose_pairs` to reproduce the [pose rankings and static signals](embodiment-behavior-clone-pose-pairs-v1.json).
+
+### Reaching the selected calibration pose
+
+The strongest static pair starts at rest and takes its second reading at the reference pose from tick 60. A new quintic reached the end of its command after 82 updates at 48 Hz. We simulated a 250 g load on the 2 mm arm at 192 Hz. Neither controller met the position and speed limits at arrival.
+
+| Controller | Arrival error | Arrival speed | Final hold error | Final hold speed | Hold outcome |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Matched 2 mm | 0.916 mm | 13.460 mm/s | 0.088 mm | 0.386 mm/s | Qualified at tick 22 |
+| Stale 3 mm | 18.822 mm | 6.080 mm/s | 19.030 mm | 0.068 mm/s | Timed out at tick 72 |
+
+The matched run needed another 0.458 s to establish a 250 ms dwell. The stale model left the tool outside the 0.5 mm limit even after 1.5 s. Both runs passed sampled clearance checks without clipping. Minimum torque headroom was 5.333 N·m and 5.443 N·m respectively.
+
+A pose chosen for static identifiability can be inaccessible under the very model mismatch the experiment aims to detect. Treating the requested pose as the observed calibration pose would hide this failure. The dwell check covers tool position and speed only. Sensor settling, torque acquisition and the second leg remain open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_calibration_leg` to reproduce the [arrival and hold states](embodiment-behavior-clone-calibration-leg-v1.json).

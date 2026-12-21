@@ -317,3 +317,5 @@ The [separate command study](pai-2-compression.md#separating-jaw-and-pin-command
 The [grid command comparison](pai-2-compression.md#grid-commands-under-positioning-error) distinguishes sites without a feasible jaw position from those exceeding the travel budget. With 5 µm errors, the WEB 400 targets passed at 29 of 36 sites.
 
 The [grid-origin sweep](pai-2-compression.md#command-grid-origin-sensitivity) found two phase-sensitive sites at smaller errors. At 5 µm error, all 25 tested origins retained the same seven WEB 400 failures.
+
+[Continuous command bounds](pai-2-compression.md#travel-limits-with-continuous-commands) show that all four travel failures persist after removing quantization at 5 µm endpoint error. This extends the original WEB 400 report.

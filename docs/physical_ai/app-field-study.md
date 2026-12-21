@@ -853,3 +853,5 @@ On sites where a shared command fails despite feasible jaws, compare the require
 For a future workcell export, reuse the [bounded grid](workcell-web-400-jaw-grid.json) and separate jaw feasibility, pin clearance and travel failures. The reference contains source and WEB data only.
 
 For future grid comparisons retain the same origin across both commands. Record site identities alongside aggregate pass counts as in the [WEB phase sweep](workcell-web-400-jaw-origins.json).
+
+When a finer grid still exceeds the travel limit, compare the continuous lower bound against the same allowance before attributing failure to resolution. The [reference bounds](workcell-web-400-jaw-resolution.json) use WEB jaw targets and source pin facets.

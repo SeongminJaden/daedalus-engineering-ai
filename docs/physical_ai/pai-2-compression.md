@@ -14907,3 +14907,18 @@ We shifted the 5 µm command grid in 1 µm increments on each axis. Each of the 
 At 5 µm error the same three sites lacked a feasible jaw command and the same four exceeded the travel limit at every tested origin. These counts describe a discrete sweep. The analysis uses the source bore facets and does not model motion between commands.
 
 Run `python -m scripts.workcell_jaw_origins` for the [worst cases and failed origins](workcell-web-400-jaw-origins.json).
+
+### Travel limits with continuous commands
+
+Four WEB 400 sites exceeded the 80 µm travel allowance at all 25 tested grid origins. We removed quantization while retaining the 5 µm independent error disks. The jaw midpoint limit for the commanded pose becomes 95 µm. The source pin requires a 6 µm nominal gap. Opposite endpoint errors can add 10 µm to the commanded distance.
+
+| Site | Continuous lower bound on worst travel (µm) | Best 1 µm grid travel (µm) |
+| --- | ---: | ---: |
+| bushing-1-2 | 88.120 | 90.000 |
+| bushing-2-0 | 96.266 | 97.966 |
+| bushing-2-2 | 80.599 | 82.007 |
+| bushing-3-6 | 105.459 | 106.540 |
+
+Even the closest case exceeds the allowance by approximately 0.599 µm with continuous commands. Finer grid spacing alone cannot resolve any of these four cases under the stated error model. Each continuous solution lies within the original command radii. The source pin sweep passed for the limiting facet displacement of each continuous and fine-grid witness. The three separate jaw-only failures are excluded.
+
+Run `python -m scripts.workcell_jaw_resolution` to regenerate the [bounds and command pairs](workcell-web-400-jaw-resolution.json).

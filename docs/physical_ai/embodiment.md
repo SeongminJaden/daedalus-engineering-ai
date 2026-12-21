@@ -3510,3 +3510,5 @@ The [recovery comparison](pai-4-demonstrations.md#recovery-from-the-failed-hold)
 The [continuous ambiguity threshold](pai-4-demonstrations.md#when-two-wall-models-fit-the-same-readings) quantifies how well the two static poses distinguish forearm geometry under unknown payload and channel offsets. The threshold depends on the pose pair.
 
 [Calibration pose selection](pai-4-demonstrations.md#choosing-two-calibration-poses-along-the-approach) treats measurement location as a design variable. Compare separation with retiming cost and the point at which the controller can use the new estimate.
+
+[Dynamic access to the selected pose](pai-4-demonstrations.md#reaching-the-selected-calibration-pose) failed with the stale controller. Evaluate whether a candidate measurement is reachable before using its predicted separation to select an arm model.

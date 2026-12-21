@@ -17544,3 +17544,9 @@ The [ambiguity threshold](pai-4-demonstrations.md#when-two-wall-models-fit-the-s
 [Pose selection](pai-4-demonstrations.md#choosing-two-calibration-poses-along-the-approach) found four trade-offs among 36 static pairs. Next simulate the first leg to the strongest second pose (original tick 60, retimed to 82 ticks) with the stale and matched controllers on the loaded 2 mm plant. Check actual pose, speed and settling before treating any reading as static.
 
 [Grid offsets](pai-2-compression.md#command-grid-origin-sensitivity) left the same 29 WEB 400 sites passing at 5 µm error. Next quantify whether a finer grid can recover the four travel failures under the same endpoint errors using continuous lower bounds. All 17 reports remain New without replies, release 2.0.16. WEB pricing and APP eligibility and billing remain unverified. No new service run or cloud launch.
+
+### 2026-12-21 KST — Calibration access and workcell travel bounds
+
+[Calibration access](pai-4-demonstrations.md#reaching-the-selected-calibration-pose) required 22 extra hold updates with matched compensation. The stale model ended 19.030 mm off target. Next evaluate whether static model separation survives at the actual final joint configurations. Compare the rigid static torque prediction with the commanded hold torque before assuming a usable sensor reading. Preserve the failed position gate.
+
+[WEB 400 continuous bounds](pai-2-compression.md#travel-limits-with-continuous-commands) excluded all four travel failures even without quantization. Next quantify the largest admissible endpoint error per site at fixed 80 µm travel, with boundary witnesses. All 17 reports remain New without replies, release 2.0.16. No WEB run pending a verified quote. APP device eligibility and billing remain open. No provisioning.
