@@ -1380,3 +1380,5 @@ The [calibration bounds](embodiment-behavior-clone-payload-bounds-v1.json) link 
 The [calibrated approach archive](embodiment-behavior-clone-calibrated-access-v1.json) links each estimate to the earlier static torque experiment. Use the full-precision mass and its own release state together. The matched summary reuses the prior control.
 
 The [calibrated task archive](embodiment-behavior-clone-calibrated-task-v1.json) continues the low and high cases by label from the matching approach archive. Each continuation uses the same estimate and recorded release velocity. The exact-mass control is linked by digest.
+
+The [wall and tare comparison](embodiment-behavior-clone-wall-tare-v1.json) separates the physical wall from the wall assumed by calibration. Keep inconsistent cases as failed estimates. The eight fixed postures per section derive from the original 3 mm trajectories.

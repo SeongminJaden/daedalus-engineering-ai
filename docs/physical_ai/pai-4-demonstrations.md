@@ -727,3 +727,20 @@ Each trial continued from its own joint positions and velocities at release. The
 Both estimates passed all four 1 mm position limits, retained at least 6.360 N·m of torque headroom and passed sampled clearance checks. The lower estimate produced smaller errors at all four targets yet larger RMS error along the commanded path. Orientation relative to the original reference remains a diagnostic. These two simulated cases do not establish an error bound over the full calibration interval.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_calibrated_task` for the [paired traces and differences from exact compensation](embodiment-behavior-clone-calibrated-task-v1.json).
+
+### Forearm thickness and torque calibration
+
+A change in wall thickness changes the torque needed to hold the empty arm. We crossed two forearm designs with two sets of calculated empty-arm torques at the same stationary calibration poses. A 250 g point load was present throughout.
+
+| Physical wall | Wall used for tare | Shoulder estimate | Elbow estimate |
+| --- | --- | ---: | ---: |
+| 2 mm | 2 mm | 250.000 g | 250.000 g |
+| 2 mm | 3 mm | 212.938 g | 234.088 g |
+| 3 mm | 2 mm | 287.062 g | 265.912 g |
+| 3 mm | 3 mm | 250.000 g | 250.000 g |
+
+Using the wrong wall left a gap of about 20.183 g between the feasible shoulder and elbow intervals even after allowing adverse errors of ±0.001 N·m per reading. The discrepancy flags a model inconsistency. Other errors, including an incorrect payload centre, could also cause disagreement.
+
+For each section we evaluated static loading at eight poses, the four waypoints of each calibrated trajectory recorded on the 3 mm arm. Thinning the wall reduced forearm mass from 268.638 to 182.234 g. Peak root normal stress rose from 0.158 to 0.220 MPa and peak tool displacement from 2.123 to 2.997 µm. Minimum static torque headroom rose from 6.372 to 6.541 N·m. This comparison holds the joint angles fixed and excludes dynamic tracking on the thinner arm.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_wall_tare` for [sensor estimates and static extrema](embodiment-behavior-clone-wall-tare-v1.json).

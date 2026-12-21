@@ -17490,3 +17490,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Calibrated task](pai-4-demonstrations.md#loaded-tracking-after-calibration) met all four position limits for both estimated masses. Next compare the 2 mm and 3 mm wall designs at these task poses. Quantify how carrying the wrong forearm mass into the two-hold calibration changes the payload estimate and whether the two sensor channels expose the mismatch. Compare geometry-specific tare against a shared tare.
 
 [Encoder speed thresholds](pai-2-compression.md#encoder-speed-thresholds) separate first short pulse and first extinction. Next determine whether a shorter averaging interval restores edge order at 6000 rpm and how much clock sampling margin remains at 128 samples per pitch. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Wall-specific calibration and sampling margins
+
+[Wall comparison](pai-4-demonstrations.md#forearm-thickness-and-torque-calibration) detected inconsistent sensor estimates after switching the empty-arm model. Next simulate the thinner 2 mm forearm with matching dynamics at 192 Hz and exact 250 g compensation. Keep the original task and initial posture, verify geometry identity except for wall thickness and compare the approach and hold against the archived 3 mm control.
+
+[Clock margin](pai-2-compression.md#clock-margin-at-6000-rpm) exposed a sampling failure at 4.39 µs missed by all 64 regular phases. Next measure the exact phase fraction producing a count deficit by partitioning a sample interval at projected edge phases. Check representative counts against direct sampling. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

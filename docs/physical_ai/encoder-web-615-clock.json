@@ -1,0 +1,198 @@
+{
+  "schema": "daedalus.encoder_clock_margin.v1",
+  "parent_sha256": "a6d164e279ee8b53c336bc424bf9b36be81134c38e30098b39f7687e0e8ef8da",
+  "sample_ns": 152.587890625,
+  "results": {
+    "source": {
+      "first_failure_us": {
+        "order": null,
+        "spacing": null
+      },
+      "checks": [
+        {
+          "exposure_us": 0.0,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.5000817553336674,
+          "pair_count": 2048,
+          "min_separation_ns": 4882.775686883001,
+          "margin_ns": 4730.187796258001,
+          "signed_counts": {
+            "2048": 64
+          }
+        },
+        {
+          "exposure_us": 3.0,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.5000817553336674,
+          "pair_count": 2048,
+          "min_separation_ns": 4882.775686883001,
+          "margin_ns": 4730.187796258001,
+          "signed_counts": {
+            "2048": 64
+          }
+        },
+        {
+          "exposure_us": 4.0,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.5000817553336674,
+          "pair_count": 2048,
+          "min_separation_ns": 4882.775686883001,
+          "margin_ns": 4730.187796258001,
+          "signed_counts": {
+            "2048": 64
+          }
+        },
+        {
+          "exposure_us": 5.0,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.5000817553336674,
+          "pair_count": 2048,
+          "min_separation_ns": 4882.775686883001,
+          "margin_ns": 4730.187796258001,
+          "signed_counts": {
+            "2048": 64
+          }
+        },
+        {
+          "exposure_us": 10.0,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.5000817553336674,
+          "pair_count": 2048,
+          "min_separation_ns": 4882.775686883001,
+          "margin_ns": 4730.187796258001,
+          "signed_counts": {
+            "2048": 64
+          }
+        }
+      ]
+    },
+    "job_615": {
+      "first_failure_us": {
+        "order": 5.27,
+        "spacing": 4.39
+      },
+      "checks": [
+        {
+          "exposure_us": 0.0,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.6565495608228957,
+          "pair_count": 2048,
+          "min_separation_ns": 231.785730648304,
+          "margin_ns": 79.197840023304,
+          "signed_counts": {
+            "2048": 64
+          }
+        },
+        {
+          "exposure_us": 3.0,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.6565495608228957,
+          "pair_count": 2048,
+          "min_separation_ns": 231.7857306477489,
+          "margin_ns": 79.19784002274889,
+          "signed_counts": {
+            "2048": 64
+          }
+        },
+        {
+          "exposure_us": 4.0,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.6565495608228957,
+          "pair_count": 2048,
+          "min_separation_ns": 196.53602323921325,
+          "margin_ns": 43.94813261421325,
+          "signed_counts": {
+            "2048": 64
+          }
+        },
+        {
+          "exposure_us": 4.38,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.6565495608228957,
+          "pair_count": 2048,
+          "min_separation_ns": 153.0527333259979,
+          "margin_ns": 0.4648427009979059,
+          "signed_counts": {
+            "2048": 64
+          }
+        },
+        {
+          "exposure_us": 4.39,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.6565495608228957,
+          "pair_count": 2044,
+          "min_separation_ns": 151.7070664236453,
+          "margin_ns": -0.8808242013546987,
+          "signed_counts": {
+            "2048": 64
+          }
+        },
+        {
+          "exposure_us": 5.0,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.6565495608228957,
+          "pair_count": 2040,
+          "min_separation_ns": 52.164854162928265,
+          "margin_ns": -100.42303646207174,
+          "signed_counts": {
+            "2040": 16,
+            "2044": 26,
+            "2048": 22
+          }
+        },
+        {
+          "exposure_us": 5.26,
+          "missing": 0,
+          "continuous": 2048,
+          "pair_offset": 0.6565495608228957,
+          "pair_count": 2040,
+          "min_separation_ns": 0.2149261391082291,
+          "margin_ns": -152.37296448589177,
+          "signed_counts": {
+            "2036": 15,
+            "2040": 22,
+            "2044": 27
+          }
+        },
+        {
+          "exposure_us": 5.27,
+          "missing": 0,
+          "continuous": 2040,
+          "pair_offset": 0.6575771185016492,
+          "pair_count": 2040,
+          "min_separation_ns": 1.8458633377349543,
+          "margin_ns": -150.74202728726505,
+          "signed_counts": {
+            "2036": 15,
+            "2040": 23,
+            "2044": 26
+          }
+        },
+        {
+          "exposure_us": 10.0,
+          "missing": 4,
+          "continuous": 2024,
+          "pair_offset": 0.4940674673234753,
+          "pair_count": 2024,
+          "min_separation_ns": 886.9170136560633,
+          "margin_ns": 734.3291230310633,
+          "signed_counts": {
+            "2024": 64
+          }
+        }
+      ]
+    }
+  },
+  "scope": "6000 rpm, 120 \u00b5m beam, half power, 128 samples per pitch. Exposure grid 0.01 to 10 \u00b5s. Overlapping integration windows. No jitter."
+}

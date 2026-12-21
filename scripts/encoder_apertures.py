@@ -48,10 +48,12 @@ def openings(mesh):
     return np.column_stack((hi[:-1][gaps],lo[1:][gaps]))/PITCH
 
 
-def phase_counts(arcs, samples, phases=64):
+def phase_counts(arcs, samples, phases=64, *, offsets=None):
     counts = []
-    for k in range(phases):
-        t = (np.arange(SLOTS*samples)+(k+.5)/phases)/samples
+    if offsets is None:
+        offsets = (np.arange(phases)+.5)/phases
+    for offset in offsets:
+        t = (np.arange(SLOTS*samples)+offset)/samples
         t = (t+.25)%SLOTS-.25  # Match the seam inside the last tooth.
         a = np.searchsorted(arcs.ravel(), t, side="right") % 2
         b = np.roll(a, samples//4)

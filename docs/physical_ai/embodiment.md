@@ -3494,3 +3494,5 @@ The [two-pose calibration](pai-4-demonstrations.md#estimating-payload-before-app
 [Calibrated access](pai-4-demonstrations.md#approach-with-calibrated-payload-estimates) achieved release in 0.833 s at both estimates derived from bounded synthetic readings. The higher estimate left a 0.203 mm release error, compared with 0.072 mm under exact compensation.
 
 [Loaded tracking after calibration](pai-4-demonstrations.md#loaded-tracking-after-calibration) met the four position limits at both estimated masses. The endpoint ranking reversed when comparing whole-path RMS, so a design comparison should retain both measures.
+
+[Section-specific calibration](pai-4-demonstrations.md#forearm-thickness-and-torque-calibration) recovered the simulated 250 g payload for both wall thicknesses. Using the wrong empty-arm torque model caused the two sensor channels to disagree under all tested error combinations.

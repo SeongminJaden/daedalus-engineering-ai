@@ -14775,3 +14775,20 @@ We scanned integer speeds from 1 through 6600 rpm at 120 µm beam width and 10 �
 The export dropped from 2048 to 2040 signed counts at 3157 rpm, then to 2032 and 2024. All 512 optical pulses remained present through 5934 rpm. No source slot crossed either threshold on the grid. These speeds describe an ideal continuous detector on the archived geometry. Clock sampling can change counts at lower speeds.
 
 Run `python -m scripts.encoder_speed_limits returned.glb` for the [per-slot transitions and angular checks](encoder-web-615-speed.json).
+
+### Clock margin at 6000 rpm
+
+We shortened the moving average in 0.01 µs steps with the 120 µm beam and 128 samples per pitch. The sampling interval is 152.588 ns. We measured the minimum separation between successive edges of either channel around the entire disk, then subtracted one sample interval. Positive margin separates every pair on an ideal uniform clock. Continuous edge order must also be correct.
+
+| Averaging time | Margin (ns) | Continuous count | Offsets returning 2048 out of 64 | Count at closest-pair offset |
+| --- | ---: | ---: | ---: | ---: |
+| 4.00 µs | 43.948 | 2048 | 64 | 2048 |
+| 4.38 µs | 0.465 | 2048 | 64 | 2048 |
+| 4.39 µs | −0.881 | 2048 | 64 | 2044 |
+| 5.00 µs | −100.423 | 2048 | 22 | 2040 |
+| 5.27 µs | −150.742 | 2040 | 0 | 2040 |
+| 10.00 µs | 734.329 | 2024 | 0 | 2024 |
+
+At 4.39 µs every regular offset passed. Centring a sample interval on the closest pair at a phase of 0.656550 cycles revealed four lost counts. The first continuous order failure on this grid occurred later at 5.27 µs. The source crossed neither threshold. A 4 µs average recovered both order and spacing on the export in this model. The calculation assumes overlapping integration windows and excludes jitter and detector noise.
+
+Run `python -m scripts.encoder_clock_margin returned.glb` for [edge spacing and explicit clock phases](encoder-web-615-clock.json).

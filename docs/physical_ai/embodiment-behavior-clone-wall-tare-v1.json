@@ -1,0 +1,284 @@
+{
+  "calibration_cases": [
+    {
+      "channel_estimates_kg": [
+        0.24999999999999994,
+        0.24999999999999997
+      ],
+      "channel_half_widths_kg": [
+        0.00019914083795761318,
+        0.00028450073565003024
+      ],
+      "fit": {
+        "difference_nm_per_kg": [
+          -10.043143438141488,
+          -7.029858799592835
+        ],
+        "feasible_mass_interval_kg": [
+          0.24980085916204187,
+          0.250199140837958
+        ],
+        "maximum_estimate_error_kg": 0.00019914083795761318,
+        "rounding_allowance_nm": [
+          4.590549050332429e-15,
+          3.552713678800501e-15
+        ],
+        "status": "identified",
+        "strongest_channel": 0,
+        "strongest_channel_estimate_kg": 0.24999999999999994
+      },
+      "interval_gap_kg": -0.00048364157360761566,
+      "minimum_interval_gap_under_sensor_errors_kg": -0.0009672831472152591,
+      "physical_wall_mm": 2,
+      "sensor_nm": [
+        [
+          3.4554523542520132,
+          1.815897158447273
+        ],
+        [
+          -3.9540120646913897,
+          -2.1729629371708437
+        ]
+      ],
+      "tare_nm": [
+        [
+          2.236791181748086,
+          1.0206974967092801
+        ],
+        [
+          -2.661887377659945,
+          -1.2106978990106279
+        ]
+      ],
+      "tare_wall_mm": 2
+    },
+    {
+      "channel_estimates_kg": [
+        0.21293775096665196,
+        0.23408770689717054
+      ],
+      "channel_half_widths_kg": [
+        0.00019914083795761318,
+        0.00028450073565003024
+      ],
+      "fit": {
+        "status": "inconsistent"
+      },
+      "interval_gap_kg": 0.020666314356910933,
+      "minimum_interval_gap_under_sensor_errors_kg": 0.02018267278330329,
+      "physical_wall_mm": 2,
+      "sensor_nm": [
+        [
+          3.4554523542520132,
+          1.815897158447273
+        ],
+        [
+          -3.9540120646913897,
+          -2.1729629371708437
+        ]
+      ],
+      "tare_nm": [
+        [
+          2.405731012479851,
+          1.0709313225752368
+        ],
+        [
+          -2.8651690301102146,
+          -1.272325246835297
+        ]
+      ],
+      "tare_wall_mm": 3
+    },
+    {
+      "channel_estimates_kg": [
+        0.2870622490333479,
+        0.2659122931028294
+      ],
+      "channel_half_widths_kg": [
+        0.00019914083795761318,
+        0.00028450073565003024
+      ],
+      "fit": {
+        "status": "inconsistent"
+      },
+      "interval_gap_kg": 0.020666314356910905,
+      "minimum_interval_gap_under_sensor_errors_kg": 0.02018267278330326,
+      "physical_wall_mm": 3,
+      "sensor_nm": [
+        [
+          3.6243921849837784,
+          1.8661309843132294
+        ],
+        [
+          -4.157293717141659,
+          -2.234590284995513
+        ]
+      ],
+      "tare_nm": [
+        [
+          2.236791181748086,
+          1.0206974967092801
+        ],
+        [
+          -2.661887377659945,
+          -1.2106978990106279
+        ]
+      ],
+      "tare_wall_mm": 2
+    },
+    {
+      "channel_estimates_kg": [
+        0.24999999999999994,
+        0.24999999999999994
+      ],
+      "channel_half_widths_kg": [
+        0.00019914083795761318,
+        0.00028450073565003024
+      ],
+      "fit": {
+        "difference_nm_per_kg": [
+          -10.043143438141488,
+          -7.029858799592835
+        ],
+        "feasible_mass_interval_kg": [
+          0.24980085916204187,
+          0.250199140837958
+        ],
+        "maximum_estimate_error_kg": 0.00019914083795761318,
+        "rounding_allowance_nm": [
+          4.590549050332429e-15,
+          3.552713678800501e-15
+        ],
+        "status": "identified",
+        "strongest_channel": 0,
+        "strongest_channel_estimate_kg": 0.24999999999999994
+      },
+      "interval_gap_kg": -0.0004836415736076434,
+      "minimum_interval_gap_under_sensor_errors_kg": -0.0009672831472152868,
+      "physical_wall_mm": 3,
+      "sensor_nm": [
+        [
+          3.6243921849837784,
+          1.8661309843132294
+        ],
+        [
+          -4.157293717141659,
+          -2.234590284995513
+        ]
+      ],
+      "tare_nm": [
+        [
+          2.405731012479851,
+          1.0709313225752368
+        ],
+        [
+          -2.8651690301102146,
+          -1.272325246835297
+        ]
+      ],
+      "tare_wall_mm": 3
+    }
+  ],
+  "calibration_sha256": "51aeea42f49b9e8827c9fdb99e9d0ea9fd83e308c80a518da6da469b284d216c",
+  "channels": [
+    "j2_shoulder",
+    "j3_elbow"
+  ],
+  "content_sha256": "a484dc486a1a87f4f8a48f50d0162e544da297a34132955b89e86c1ec26cd616",
+  "per_reading_error_nm": 0.001,
+  "plant_payload_kg": 0.25,
+  "schema": "daedalus.bc_wall_tare.v1",
+  "scope": "Two fixed mirrored holds. Independent bounded readings and constant offsets per channel. Positive interval gap detects inconsistency. Minimum gap accounts for adverse sensor errors in the readings and the admissible error in the fit. At the four waypoint ticks each wall is evaluated statically at the same two tracked 3 mm trajectories with 250 g at the TCP. Beam displacement is one-way. No 2 mm closed-loop replay, material acceptance limit, contact or hardware measurement.",
+  "sections": {
+    "2": {
+      "forearm_mass_kg": 0.18223421538461557,
+      "static_extrema": {
+        "joint_headroom_nm": {
+          "controller_case": "low",
+          "q_rad": [
+            -0.05072107026090291,
+            -0.7992370032516118,
+            1.2757128203079897,
+            -0.009932735550238714,
+            -0.14372136307134767,
+            0.0053782342909251355
+          ],
+          "tick": 72,
+          "value": 6.541316735281173
+        },
+        "peak_root_normal_stress_pa": {
+          "controller_case": "low",
+          "q_rad": [
+            -0.08325123679289056,
+            -0.8934382840111167,
+            1.344900745153157,
+            -0.018203899162054,
+            -0.1243493871356701,
+            0.010526758056091897
+          ],
+          "tick": 0,
+          "value": 219757.97389473135
+        },
+        "tcp_displacement_norm_m": {
+          "controller_case": "low",
+          "q_rad": [
+            -0.08325123679289056,
+            -0.8934382840111167,
+            1.344900745153157,
+            -0.018203899162054,
+            -0.1243493871356701,
+            0.010526758056091897
+          ],
+          "tick": 0,
+          "value": 2.996792840249541e-06
+        }
+      }
+    },
+    "3": {
+      "forearm_mass_kg": 0.26863836923076934,
+      "static_extrema": {
+        "joint_headroom_nm": {
+          "controller_case": "high",
+          "q_rad": [
+            -0.05072723959347574,
+            -0.7990948889618342,
+            1.2752503509500048,
+            -0.009975182621932435,
+            -0.14109703686942293,
+            0.005422915551930534
+          ],
+          "tick": 72,
+          "value": 6.372482448562222
+        },
+        "peak_root_normal_stress_pa": {
+          "controller_case": "low",
+          "q_rad": [
+            -0.08325123679289056,
+            -0.8934382840111167,
+            1.344900745153157,
+            -0.018203899162054,
+            -0.1243493871356701,
+            0.010526758056091897
+          ],
+          "tick": 0,
+          "value": 158129.24868964867
+        },
+        "tcp_displacement_norm_m": {
+          "controller_case": "low",
+          "q_rad": [
+            -0.08325123679289056,
+            -0.8934382840111167,
+            1.344900745153157,
+            -0.018203899162054,
+            -0.1243493871356701,
+            0.010526758056091897
+          ],
+          "tick": 0,
+          "value": 2.123391178698774e-06
+        }
+      }
+    }
+  },
+  "static_samples_per_wall": 8,
+  "task_sha256": "4d752ad302de6c1b57fd4ead09548cb06ac1578c84ced25ab40164e3ba669e6c"
+}
