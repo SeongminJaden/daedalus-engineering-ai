@@ -17586,3 +17586,9 @@ The [ambiguity threshold](pai-4-demonstrations.md#when-two-wall-models-fit-the-s
 The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-wall-thicknesses) timed out with 9.789 and 9.414 mm error. Next evaluate bounded integral feedback during the hold from each original arrival state. Use identical gains and limits without wall labels. Retain the unmodified controls and report dwell, joint travel, torque clipping and sampled clearance.
 
 [WEB 400 witness selection](pai-2-compression.md#two-sites-expose-all-four-omissions) reduced directional regression to two sites across all 25 tested origins. Next replay those two locations using the source contact layer to isolate whether replacing only the affected jaw targets restores acceptance. Check the remaining fixture for residual failures. All 17 reports remain New without replies, release 2.0.16. No service run or provisioning. WEB pricing and APP device eligibility and billing remain unresolved.
+
+### 2026-12-21 KST — Integral holds and contact substitution
+
+[Integral feedback](pai-4-demonstrations.md#bounded-integral-feedback-at-the-calibration-stop) reduced terminal position error to 0.703 and 0.759 mm. Both arms exceeded the speed and position limits. Next continue each hold for at most 72 additional ticks without resetting joint or integral states. Preserve the first timeout. Check dwell, overshoot, clearance, clipping and the additional time required.
+
+[Two-site substitution](pai-2-compression.md#replacing-two-contact-targets) raised full-direction coverage from 29 to 31 sites at each tested origin. Next evaluate a source contact overlay for all seven failing sites and compare its size and coverage with the full collision layer. Keep visual geometry unchanged. All 17 reports remain New without replies, release 2.0.16. WEB pricing and APP eligibility and billing remain unverified. No new service run or cloud launch.

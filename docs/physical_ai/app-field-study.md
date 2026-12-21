@@ -867,3 +867,5 @@ Compare two-direction screens with the [six-pair reference](workcell-web-400-jaw
 Use [the four omission examples](workcell-web-400-jaw-minimum.json) for a small directional regression screen on future exports. Preserve the complete fixture as the reference for coverage.
 
 Evaluate bushing-2-0 and bushing-2-2 first within a future full workcell export. The [two-site reference](workcell-web-400-jaw-witnesses.json) covers four omissions on WEB 400. Verify the selection again before using it to summarize any desktop results.
+
+Measure the unmodified export before substituting contact targets. Compare the affected and untouched site lists against the [offline WEB substitution](workcell-web-400-jaw-patch.json).

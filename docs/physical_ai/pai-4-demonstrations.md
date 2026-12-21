@@ -952,3 +952,16 @@ We fixed the controller model at a 2.5 mm wall and varied only the simulated pla
 Both arms slowed below the speed limit. Neither reached the 0.5 mm position tolerance during the hold. Torque stayed within limits and sampled clearance checks passed. The position gate blocked both runs before sensing or model selection. The earlier matched route therefore remains a timing control for an arm whose geometry is already known.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_midwall` for the [paired failures and simulated terminal poses](embodiment-behavior-clone-midwall-v1.json).
+
+### Bounded integral feedback at the calibration stop
+
+We replayed the hold from each archived arrival state. Both arms used the same 2.5 mm controller model. At 48 Hz we integrated the observed joint error with gain 48 s⁻³ and limited each joint’s integral acceleration to ±3 rad/s². The integrator began at zero. The installed wall label remained unavailable to the controller.
+
+| Wall | Original error | Error after 1.5 s with integral action | Final speed | Torque headroom | Joint travel margin |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 9.789 mm | 0.703 mm | 2.483 mm/s | 6.958 N·m | 2.021 rad |
+| 3 mm | 9.414 mm | 0.759 mm | 2.135 mm/s | 6.782 N·m | 1.970 rad |
+
+Position error fell by more than 90% in both simulations. Both arms were still moving faster than 1 mm/s and remained outside the 0.5 mm position limit at timeout. Neither reached the integral cap or clipped torque. Both passed sampled clearance checks. The failed holds provide no calibration readings.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_midwall_integral` for the [integral states, commands and dwell histories](embodiment-behavior-clone-midwall-integral-v1.json).

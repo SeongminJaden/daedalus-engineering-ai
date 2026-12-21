@@ -1412,3 +1412,5 @@ The [second calibration leg](embodiment-behavior-clone-calibration-second-v1.jso
 The [stopped task](embodiment-behavior-clone-stopped-task-v1.json) links three completed simulations by plant and pose hashes. Retain the blocked stale branch and separate projected acquisition time from the simulated clock.
 
 The [midpoint controller pair](embodiment-behavior-clone-midwall-v1.json) shares a controller hash and target. Both failures are observed outcomes in simulation. Model selection and downstream task labels remain unavailable.
+
+The [integral hold pair](embodiment-behavior-clone-midwall-integral-v1.json) branches from the unchanged midpoint controller arrivals. Both terminal states retain their timeout labels and the final integral state in the last command record.

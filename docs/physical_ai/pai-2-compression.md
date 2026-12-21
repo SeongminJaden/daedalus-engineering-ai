@@ -15011,3 +15011,17 @@ The same two sites suffice at each of the 25 tested grid origins. We enumerated 
 No single trial among 155 candidates covered all four omissions. Both sites exceed the 100 µm limit with all directions required. Removing any one direction makes at least one site pass. We checked the selected pin commands against the source triangles at the limiting error displacement. The two sites form a compact regression test for this failure mechanism. Full coverage estimates still require all 36 sites.
 
 Run `python -m scripts.workcell_jaw_witnesses` for [commands, errors and minimum sets by origin](workcell-web-400-jaw-witnesses.json).
+
+### Replacing two contact targets
+
+We extracted four 24 mm jaw support midpoints at bushing-2-0 and bushing-2-2 from the decoded source collision layer. Their largest discrepancy from the original source midpoints was 0.015 µm. We substituted only those eight values in the WEB 400 command search. The source pin geometry, returned visual asset and all other jaw targets stayed fixed.
+
+| Jaw targets | Passing sites at each of 25 origins | No feasible jaw | Excess travel |
+| --- | ---: | ---: | ---: |
+| Source | 36 | 0 | 0 |
+| Returned | 29 | 3 | 4 |
+| Two replacements | 31 | 3 | 2 |
+
+Both selected sites recovered at every origin. Five other failures remained. The two-site regression covers the omission patterns, while repairs must also address the remaining sites.
+
+Run `python -m scripts.workcell_jaw_patch` for [measured targets and residual failures](workcell-web-400-jaw-patch.json).

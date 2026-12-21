@@ -331,3 +331,5 @@ The [full orthogonal screen](pai-2-compression.md#orthogonal-closures-across-the
 [Minimum direction set](pai-2-compression.md#minimum-direction-set-on-the-fixture) shows that omitting any one direction admits at least 25 additional WEB 400 cases. Three zero-origin sites supply examples for all four omissions.
 
 [Two-site regression](pai-2-compression.md#two-sites-expose-all-four-omissions) reduces the WEB 400 directional follow-up to bushing-2-0 and bushing-2-2. Keep the full workcell context when extracting contacts.
+
+[Two contact replacements](pai-2-compression.md#replacing-two-contact-targets) restored only the selected sites in offline WEB 400 replay. Five failures remained at each grid origin.
