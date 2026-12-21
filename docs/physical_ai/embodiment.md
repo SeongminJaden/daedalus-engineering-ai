@@ -3404,3 +3404,7 @@ The [192 and 384 Hz simulations](pai-4-demonstrations.md#endpoint-sensitivity-to
 ### Design effects under fixed feedback
 
 The [first matched length comparison](pai-4-demonstrations.md#forearm-length-and-policy-interaction) reduced final error by approximately 14 µm under each reference at 384 Hz. The interaction was 0.112 µm. Replicate the comparison at the second development origin before using this result to select a design.
+
+### Sensitivity to the task origin
+
+[Translating the sweep](pai-4-demonstrations.md#translating-the-development-sweep) increased the reference arm’s final error by 17.7 µm for the teacher and 19.6 µm for the clone at 384 Hz. Both changes exceed the approximately 14 µm benefit observed for shortening at the first origin. Compare lengths within each origin.

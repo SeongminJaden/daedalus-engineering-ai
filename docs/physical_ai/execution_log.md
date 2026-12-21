@@ -17268,3 +17268,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Shortening the forearm](pai-4-demonstrations.md#forearm-length-and-policy-interaction) reduced final error under both policies on one task. Next run midpoint feedback on the reference arm at the other development origin at 192 and 384 Hz, keeping the held-out family sealed. Then match the shorter arm on that task. Keep both comparisons separate until the refinement checks pass.
 
 [Positioning tolerance](pai-2-compression.md#lateral-positioning-error-after-correction) required additional motion in 22 of 32 cases under a synthetic 1 µm disk. Next test one shared radial command magnitude per displacement group and compare worst-case slack and excess travel against independent commands. WEB reports remain New (17, no replies), changelog 2.0.16. No upload, spending or provisioning. Await verified WEB pricing and APP eligibility.
+
+### Translated reference arm and shared corrections — 2026-12-21 KST
+
+[Reference-arm translation](pai-4-demonstrations.md#translating-the-development-sweep) increased both endpoint errors. Next match the 20 mm shorter arm at the translated origin, compare shortening effects and policy interactions across origins, and retain numerical checks at 192 and 384 Hz. Keep the held-out family sealed.
+
+[Shared magnitudes](pai-2-compression.md#shared-radial-commands-under-positioning-error) added 0.29 µm of travel over 32 local controls. Next use the archived job 400 visual axes and registered collision layer to compute feasible inward command intervals under the same disk. Test whether they overlap and find the minimum number of discrete magnitudes with triangle witnesses. No new service run. All 17 WEB reports remain New without replies, changelog 2.0.16. WEB quote and APP eligibility remain unverified. No upload, provisioning or spend.

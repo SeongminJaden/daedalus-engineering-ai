@@ -743,3 +743,7 @@ The [local command archive](workcell-diagonal-correction-v1.json) measures the r
 ### Positioning uncertainty control
 
 For a matched export, retain the [nominal and corrected commands](workcell-position-disk-v1.json) and recompute the limiting translation direction from the exported geometry. The 1 µm radius is a synthetic stress test. The present archive contains local geometry only.
+
+### Fixed correction magnitudes
+
+The [four grouped magnitudes](workcell-shared-command-v1.json) define an offline reference for replay. Use the same physical units, pin size, shift groups and error disk when comparing eligible exports. The archive contains no APP measurements.

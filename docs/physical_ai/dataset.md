@@ -1288,3 +1288,7 @@ The [midpoint records](embodiment-behavior-clone-midpoint-v1.json) retain the sa
 ### Paired length comparison
 
 The [short-arm replay](embodiment-behavior-clone-short-v1.json) links the reference run by file digest. Join on task, policy and integration rate while retaining the two design hashes and separate retargeted trajectories. The interaction is the short arm’s clone-minus-teacher endpoint distance difference less the corresponding reference-arm difference. A missing endpoint leaves dependent differences undefined.
+
+### Translation of the development sweep
+
+The [second-origin archive](embodiment-behavior-clone-origin-v1.json) links the reference arm at two base-frame starts by task family and checkpoint. All four Cartesian waypoints shift by (−25, −20, −20) mm. Keep the task IDs distinct and the relative motion fixed. Both are development instances from one family.

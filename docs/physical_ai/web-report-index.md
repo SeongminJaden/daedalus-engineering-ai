@@ -207,3 +207,7 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 ### Placement uncertainty
 
 The [1 µm error disk](pai-2-compression.md#lateral-positioning-error-after-correction) reduced the passing count from 32 to 10 before additional correction. This local control distinguishes nominal clearance from tolerance to positioning error. It adds no WEB incident.
+
+### Shared correction magnitudes
+
+The [local grouped-command comparison](pai-2-compression.md#shared-radial-commands-under-positioning-error) retains 32 placement-specific directions. Recheck those directions before transferring any radial command to an export. No new service observation follows from this control.

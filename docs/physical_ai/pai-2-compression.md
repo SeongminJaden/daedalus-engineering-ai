@@ -14237,3 +14237,17 @@ We selected a synthetic 1 µm error radius and repeated the inward command searc
 Of the 22 placements requiring further correction, six had passed without any initial adjustment. All 32 revised commands tolerated the disk. Each nonzero command has a preceding step with a verified contact. These results apply to the rigid mesh with a parallel pin and no angular error. The error radius is an experimental input, independent of measured robot repeatability.
 
 Run `python -m scripts.workcell_position_disk` to reproduce the [facet limits and contact witnesses](workcell-position-disk-v1.json).
+
+### Shared radial commands under positioning error
+
+We retained the 1 µm lateral error disk and the known inward direction at each placement. For each shift magnitude we selected the largest of its eight individual minimum commands. The four commands for 15, 16, 18 and 19 µm shifts were 0, 0.02, 2.02 and 3.02 µm. For each nonzero group, at least one placement contacted the pin one grid step below the selected command. A second control used 3.02 µm at every placement.
+
+| Magnitude selection | Sum of 32 commands (µm) | Minimum slack beyond disk (µm) | Worst-direction contacts |
+| --- | ---: | ---: | ---: |
+| Per placement | 40.19 | 0.000419 | 0 |
+| Per shift magnitude | 40.48 | 0.002430 | 0 |
+| Single magnitude | 96.64 | 0.002439 | 0 |
+
+Grouping added 0.29 µm of total commanded travel relative to per-placement correction. A single magnitude added another 56.16 µm. The sums weight each synthetic placement once. The remaining slack is a numerical property of the mesh and is too small to infer manufacturing reliability. All three rules assume exact knowledge of correction direction.
+
+Run `python -m scripts.workcell_shared_command` for [commands and triangle-sweep witnesses](workcell-shared-command-v1.json).

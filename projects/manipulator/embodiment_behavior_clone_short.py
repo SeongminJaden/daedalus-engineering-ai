@@ -24,7 +24,11 @@ def matched_pair():
 
 def run_short(name):
     _,pair,goal=matched_pair()
-    arm=fb.bc._changed_forearm_length(fb.bc.build_arm(),-.02)
+    return run_pair(pair,goal,name)
+
+
+def run_pair(pair,goal,name):
+    arm=fb.bc._changed_forearm_length(fb.bc.build_arm(),pair["forearm_change_m"])
     policy=pair["policies"][name]
     knots=policy["knots"]
     if fb.bc._digest(arm.model_dump(mode="json"))!=pair["design_sha256"] or (

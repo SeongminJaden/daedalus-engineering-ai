@@ -192,3 +192,16 @@ All four short-arm runs passed the tracking, travel, endpoint and torque checks.
 The shorter arm reduced simulated endpoint error under both references on this task. The interaction falls below our numerical tolerance, so this comparison does not establish a policy-specific benefit. The two integration rates share one task and provide no independent evidence of generalization.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_short` for the [paired traces and contrasts](embodiment-behavior-clone-short-v1.json).
+
+### Translating the development sweep
+
+We translated the four waypoints by (−25, −20, −20) mm to start at (450, 180, 20) mm in the base frame. We retained the reference arm, frozen checkpoint, 48 Hz controller and relative Cartesian motion. Each origin uses its own archived joint configuration.
+
+| Reference | Original endpoint error at 384 Hz | Translated endpoint error at 384 Hz | Change |
+| --- | ---: | ---: | ---: |
+| Teacher | 139.048 µm | 156.741 µm | +17.694 µm |
+| Frozen clone | 135.293 µm | 154.896 µm | +19.603 µm |
+
+All four translated runs passed without clipping. Minimum requested torque margin was 7.547 N·m. Doubling the plant rate from 192 to 384 Hz changed each translated endpoint error by less than 0.5 µm. The difference between the two translation effects was 1.909 µm at 384 Hz, below the 2 µm study tolerance. The larger absolute errors at the second origin support repeating the length comparison there before making a design recommendation.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_origin` for the [paired origin records](embodiment-behavior-clone-origin-v1.json).

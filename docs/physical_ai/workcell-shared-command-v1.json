@@ -1,0 +1,954 @@
+{
+  "schema": "daedalus.workcell_shared_command.v1",
+  "parent_sha256": "8e0d2dcb9494a2b03bdac84ef73a942050af4be9f01bb82e02defd930ede2de5",
+  "scope": "Local synthetic placements. Direction toward the individual bore centre remains known.",
+  "error_um": 1.0,
+  "step_um": 0.01,
+  "total": {
+    "count": 32,
+    "independent_total_um": 40.190000000000005,
+    "independent_min_slack_um": 0.0004190049055303735,
+    "grouped": {
+      "total_um": 40.48,
+      "min_slack_um": 0.002429730713990219,
+      "contacts": 0
+    },
+    "single": {
+      "total_um": 96.64,
+      "min_slack_um": 0.002438978776382328,
+      "contacts": 0
+    }
+  },
+  "groups": {
+    "15": {
+      "count": 8,
+      "independent_total_um": 0.0,
+      "independent_min_slack_um": 0.982134202406372,
+      "grouped": {
+        "total_um": 0.0,
+        "min_slack_um": 0.982134202406372,
+        "contacts": 0
+      },
+      "single": {
+        "total_um": 24.16,
+        "min_slack_um": 4.001235515051558,
+        "contacts": 0
+      }
+    },
+    "16": {
+      "count": 8,
+      "independent_total_um": 0.07,
+      "independent_min_slack_um": 0.00047897931534102156,
+      "grouped": {
+        "total_um": 0.16,
+        "min_slack_um": 0.002429730713990219,
+        "contacts": 0
+      },
+      "single": {
+        "total_um": 24.16,
+        "min_slack_um": 3.001536265468605,
+        "contacts": 0
+      }
+    },
+    "18": {
+      "count": 8,
+      "independent_total_um": 16.060000000000002,
+      "independent_min_slack_um": 0.0004367371233173767,
+      "grouped": {
+        "total_um": 16.16,
+        "min_slack_um": 0.002436237338747871,
+        "contacts": 0
+      },
+      "single": {
+        "total_um": 24.16,
+        "min_slack_um": 1.0021380100444062,
+        "contacts": 0
+      }
+    },
+    "19": {
+      "count": 8,
+      "independent_total_um": 24.060000000000002,
+      "independent_min_slack_um": 0.0004190049055303735,
+      "grouped": {
+        "total_um": 24.16,
+        "min_slack_um": 0.002438978776382328,
+        "contacts": 0
+      },
+      "single": {
+        "total_um": 24.16,
+        "min_slack_um": 0.002438978776382328,
+        "contacts": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -15,
+      "magnitude_um": 15,
+      "independent_um": 0.0,
+      "independent_slack_um": 0.9978621688182499,
+      "grouped": {
+        "command_um": 0.0,
+        "slack_um": 0.9978621688182499,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 4.016956853432772,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 15,
+      "magnitude_um": 15,
+      "independent_um": 0.0,
+      "independent_slack_um": 0.9963919269152968,
+      "grouped": {
+        "command_um": 0.0,
+        "slack_um": 0.9963919269152968,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 4.01547628505512,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -16,
+      "magnitude_um": 16,
+      "independent_um": 0.01,
+      "independent_slack_um": 0.008160646733232024,
+      "grouped": {
+        "command_um": 0.02,
+        "slack_um": 0.01815764793690655,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 3.0172580090405603,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 16,
+      "magnitude_um": 16,
+      "independent_um": 0.01,
+      "independent_slack_um": 0.006690380800020268,
+      "grouped": {
+        "command_um": 0.02,
+        "slack_um": 0.016687349942156038,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 3.0157780925827335,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -18,
+      "magnitude_um": 18,
+      "independent_um": 2.0100000000000002,
+      "independent_slack_um": 0.008163484530757659,
+      "grouped": {
+        "command_um": 2.02,
+        "slack_um": 0.018160483961944474,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 1.0178604270806413,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 18,
+      "magnitude_um": 18,
+      "independent_um": 2.0100000000000002,
+      "independent_slack_um": 0.006687536598685151,
+      "grouped": {
+        "command_um": 2.02,
+        "slack_um": 0.016684507521795844,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 1.0163815998330423,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -19,
+      "magnitude_um": 19,
+      "independent_um": 3.0100000000000002,
+      "independent_slack_um": 0.008164679595658475,
+      "grouped": {
+        "command_um": 3.02,
+        "slack_um": 0.01816167828038573,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 0.01816167828038573,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 19,
+      "magnitude_um": 19,
+      "independent_um": 3.0100000000000002,
+      "independent_slack_um": 0.006686339242902406,
+      "grouped": {
+        "command_um": 3.02,
+        "slack_um": 0.01668331091574915,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 0.01668331091574915,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -15,
+      "magnitude_um": 15,
+      "independent_um": 0.0,
+      "independent_slack_um": 0.9978621688182499,
+      "grouped": {
+        "command_um": 0.0,
+        "slack_um": 0.9978621688182499,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 4.016956853432772,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 15,
+      "magnitude_um": 15,
+      "independent_um": 0.0,
+      "independent_slack_um": 0.9963919269152968,
+      "grouped": {
+        "command_um": 0.0,
+        "slack_um": 0.9963919269152968,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 4.01547628505512,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -16,
+      "magnitude_um": 16,
+      "independent_um": 0.01,
+      "independent_slack_um": 0.008160646733232024,
+      "grouped": {
+        "command_um": 0.02,
+        "slack_um": 0.01815764793690655,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 3.0172580090405603,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 16,
+      "magnitude_um": 16,
+      "independent_um": 0.01,
+      "independent_slack_um": 0.006690380800020268,
+      "grouped": {
+        "command_um": 0.02,
+        "slack_um": 0.016687349942156038,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 3.0157780925827335,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -18,
+      "magnitude_um": 18,
+      "independent_um": 2.0100000000000002,
+      "independent_slack_um": 0.008163484530757659,
+      "grouped": {
+        "command_um": 2.02,
+        "slack_um": 0.018160483961944474,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 1.0178604270806413,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 18,
+      "magnitude_um": 18,
+      "independent_um": 2.0100000000000002,
+      "independent_slack_um": 0.006687536598685151,
+      "grouped": {
+        "command_um": 2.02,
+        "slack_um": 0.016684507521795844,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 1.0163815998330423,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -19,
+      "magnitude_um": 19,
+      "independent_um": 3.0100000000000002,
+      "independent_slack_um": 0.008164679595658475,
+      "grouped": {
+        "command_um": 3.02,
+        "slack_um": 0.01816167828038573,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 0.01816167828038573,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 19,
+      "magnitude_um": 19,
+      "independent_um": 3.0100000000000002,
+      "independent_slack_um": 0.006686339242902406,
+      "grouped": {
+        "command_um": 3.02,
+        "slack_um": 0.01668331091574915,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 0.01668331091574915,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -15,
+      "magnitude_um": 15,
+      "independent_um": 0.0,
+      "independent_slack_um": 0.9940766057500467,
+      "grouped": {
+        "command_um": 0.0,
+        "slack_um": 0.9940766057500467,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 4.013239816921275,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 15,
+      "magnitude_um": 15,
+      "independent_um": 0.0,
+      "independent_slack_um": 1.0001774945727533,
+      "grouped": {
+        "command_um": 0.0,
+        "slack_um": 1.0001774945727533,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 4.019190206908484,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -16,
+      "magnitude_um": 16,
+      "independent_um": 0.01,
+      "independent_slack_um": 0.004375296694667297,
+      "grouped": {
+        "command_um": 0.02,
+        "slack_um": 0.014372510927988635,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 3.013536780923701,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 16,
+      "magnitude_um": 16,
+      "independent_um": 0.0,
+      "independent_slack_um": 0.00047897931534102156,
+      "grouped": {
+        "command_um": 0.02,
+        "slack_um": 0.02047247338416769,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 3.0194965837078938,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -18,
+      "magnitude_um": 18,
+      "independent_um": 2.0100000000000002,
+      "independent_slack_um": 0.004416072720038855,
+      "grouped": {
+        "command_um": 2.02,
+        "slack_um": 0.014413261958830859,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 1.014132185837889,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 18,
+      "magnitude_um": 18,
+      "independent_um": 2.0,
+      "independent_slack_um": 0.0004367371233173767,
+      "grouped": {
+        "command_um": 2.02,
+        "slack_um": 0.020430285008155247,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 1.0201076792499628,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -19,
+      "magnitude_um": 19,
+      "independent_um": 3.0100000000000002,
+      "independent_slack_um": 0.004433295456191866,
+      "grouped": {
+        "command_um": 3.02,
+        "slack_um": 0.014430474137324456,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 0.014430474137324456,
+        "normal_xz": [
+          0.6895318302267502,
+          0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 19,
+      "magnitude_um": 19,
+      "independent_um": 3.0,
+      "independent_slack_um": 0.0004190049055303735,
+      "grouped": {
+        "command_um": 3.02,
+        "slack_um": 0.020412575382353193,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 0.020412575382353193,
+        "normal_xz": [
+          -0.6895315933268202,
+          -0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -15,
+      "magnitude_um": 15,
+      "independent_um": 0.0,
+      "independent_slack_um": 1.012119892297528,
+      "grouped": {
+        "command_um": 0.0,
+        "slack_um": 1.012119892297528,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 4.031197535383686,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 15,
+      "magnitude_um": 15,
+      "independent_um": 0.0,
+      "independent_slack_um": 0.982134202406372,
+      "grouped": {
+        "command_um": 0.0,
+        "slack_um": 0.982134202406372,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 4.001235515051558,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -16,
+      "magnitude_um": 16,
+      "independent_um": 0.0,
+      "independent_slack_um": 0.01242136900883084,
+      "grouped": {
+        "command_um": 0.02,
+        "slack_um": 0.032415265628991774,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 3.0314997586532675,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 16,
+      "magnitude_um": 16,
+      "independent_um": 0.02,
+      "independent_slack_um": 0.002429730713990219,
+      "grouped": {
+        "command_um": 0.02,
+        "slack_um": 0.002429730713990219,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 3.001536265468605,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "preceding": {
+        "command_um": 0.01,
+        "slack_um": -0.007567291068522497,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": [
+          0.9999778422861714,
+          0.9999834451238034
+        ]
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -18,
+      "magnitude_um": 18,
+      "independent_um": 1.99,
+      "independent_slack_um": 0.0024178552916596097,
+      "grouped": {
+        "command_um": 2.02,
+        "slack_um": 0.03240871257338096,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 1.032103955297524,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 18,
+      "magnitude_um": 18,
+      "independent_um": 2.02,
+      "independent_slack_um": 0.002436237338747871,
+      "grouped": {
+        "command_um": 2.02,
+        "slack_um": 0.002436237338747871,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 1.0021380100444062,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "preceding": {
+        "command_um": 2.0100000000000002,
+        "slack_um": -0.007560780388306543,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": [
+          0.9999778422861714,
+          0.9999834451238034
+        ]
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -19,
+      "magnitude_um": 19,
+      "independent_um": 2.99,
+      "independent_slack_um": 0.0024150927292099222,
+      "grouped": {
+        "command_um": 3.02,
+        "slack_um": 0.03240595520827805,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 0.03240595520827805,
+        "normal_xz": [
+          0.6895318302267502,
+          -0.7242553797550612
+        ],
+        "contact_mm": null
+      }
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 19,
+      "magnitude_um": 19,
+      "independent_um": 3.02,
+      "independent_slack_um": 0.002438978776382328,
+      "grouped": {
+        "command_um": 3.02,
+        "slack_um": 0.002438978776382328,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "single": {
+        "command_um": 3.02,
+        "slack_um": 0.002438978776382328,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": null
+      },
+      "preceding": {
+        "command_um": 3.0100000000000002,
+        "slack_um": -0.0075580372420270825,
+        "normal_xz": [
+          -0.6895315933268202,
+          0.7242556052970364
+        ],
+        "contact_mm": [
+          0.9999778422861714,
+          0.9999834451238034
+        ]
+      }
+    }
+  ]
+}
