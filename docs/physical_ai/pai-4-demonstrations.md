@@ -602,3 +602,19 @@ At a fixed entry time of 2.833 s, a 116-tick move followed by a 20-tick pause me
 At 384 Hz the remaining three errors for the intermediate schedule were 0.094, 0.124 and 0.128 mm. Torque never clipped. Minimum sampled clearance to ground was 18.220 mm. The position results describe one unloaded rigid simulation and cannot establish readiness for contact.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_access_split` for the [hold trace and paired schedules](embodiment-behavior-clone-access-split-v1.json).
+
+### Forearm wall thickness under static load
+
+We held the three entry postures from each of the two unloaded simulations stationary. At each posture we compared gravity alone with a 0.250 kg point mass at the tool centre. The 145.46 mm forearm has a 50 × 70 mm rectangular hollow section. The model assumes a uniform AlSi10Mg tube with density 2700 kg/m³ and axial modulus 70 GPa, clamped at the elbow. Forearm weight and distal link weights contribute to each case.
+
+| Wall | Forearm mass | Peak root normal stress | End deflection | Tool displacement | Minimum joint headroom |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4 mm reference | 351.90 g | 127.83 kPa | 0.428 µm | 1.693 µm | 6.353 N·m |
+| 3 mm replay | 268.64 g | 158.20 kPa | 0.536 µm | 2.125 µm | 6.506 N·m |
+| 2 mm reduced | 182.23 g | 219.86 kPa | 0.754 µm | 2.999 µm | 6.664 N·m |
+
+The 136-tick direct approach at 384 Hz supplied the limiting posture for every loaded column. Reducing the replay wall by 1 mm saved 86.4 g and raised peak normal stress by 39%. At the same posture, the 3 mm wall produced 1.116 µm of tool displacement under gravity alone. Bending slope contributes to the larger displacement at the tool than at the forearm end.
+
+Holding torque uses a 10 N·m limit. The comparison excludes joint compliance, torsion, dynamic payload forces and manufacturing defects. No material strength allowable was applied. Each section needs a loaded trajectory evaluation before comparing controller performance.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_entry_load` for [paired load cases and signed joint torques](embodiment-behavior-clone-entry-load-v1.json).

@@ -1362,3 +1362,5 @@ The [settling record](embodiment-behavior-clone-access-settling-v1.json) pairs i
 The [equal-time comparison](embodiment-behavior-clone-access-matched-v1.json) shares its development case with the settling record. Use the parent digest and plant rate to pair rows. Whole-cycle clearance and torque minima include access, while tracking RMS covers the task alone.
 
 The [fixed-pause record](embodiment-behavior-clone-access-split-v1.json) preserves a forced start after 20 stationary updates. Retain the negative dwell label even though every task knot passes. Treat all three schedules as paired outcomes on one development case.
+
+The [static entry archive](embodiment-behavior-clone-entry-load-v1.json) contains six posture hashes paired across three section choices and two gravity cases. Join on schedule, source plant rate and posture hash. The plant rate describes the source of the angles. Only the 3 mm section generated those trajectories. Keep static estimates separate from loaded episodes.

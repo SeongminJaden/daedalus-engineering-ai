@@ -1,0 +1,1179 @@
+{
+  "content_sha256": "b397ef4159449b22ba301d556d1f6e353ff7340464387cc9f2d6bb66f2f3ad69",
+  "density_kg_m3": 2700.0,
+  "gravity_world_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "loaded_worst": {
+    "2": {
+      "forearm_tip_deflection_m": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 7.537970018780866e-07
+      },
+      "joint_headroom_nm": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 6.664457335928374
+      },
+      "peak_root_normal_stress_pa": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 219855.75860037806
+      },
+      "tcp_displacement_norm_m": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 2.9987877636629563e-06
+      }
+    },
+    "3": {
+      "forearm_tip_deflection_m": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 5.358491272709293e-07
+      },
+      "joint_headroom_nm": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 6.505776224157211
+      },
+      "peak_root_normal_stress_pa": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 158201.16085295382
+      },
+      "tcp_displacement_norm_m": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 2.124831433630721e-06
+      }
+    },
+    "4": {
+      "forearm_tip_deflection_m": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 4.282322547346598e-07
+      },
+      "joint_headroom_nm": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 6.352865334632272
+      },
+      "peak_root_normal_stress_pa": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 127829.85096844396
+      },
+      "tcp_displacement_norm_m": {
+        "plant_hz": 384,
+        "schedule": "136+0",
+        "value": 1.692945568567647e-06
+      }
+    }
+  },
+  "matched_sha256": "d21dc11bbf7435f3b929dfdc8c212f064ea62943fa3dbfd95c39782fae03ebd5",
+  "original_reference_wall_mm": 4,
+  "payload_com_tool_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "payload_kg": 0.25,
+  "replay_wall_mm": 3,
+  "rows": [
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 4.279507591557835e-07,
+        "joint_headroom_nm": 6.3639567991616595,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 127762.93712240981,
+        "root_corner_stress_range_pa": [
+          -127762.93712240981,
+          117933.47255478226
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.63604320083834,
+          2.0877661977383166,
+          -0.0012087862046937174,
+          0.5671526227678843,
+          1.0632391234804971e-17
+        ],
+        "tcp_displacement_norm_m": 1.6916972980026336e-06,
+        "tcp_displacement_world_m": [
+          6.40839807330984e-07,
+          -1.5646677279379517e-06,
+          5.4580129707493263e-08
+        ],
+        "wrench_check_error_nm": 4.440892098500626e-16
+      },
+      "plant_hz": 192,
+      "schedule": "96+40",
+      "source_pose_sha256": "ac183e5a039b5c9e2bc721c23d64ae725388431908b9b51275b0b7c1fad01934",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.33592405551965e-07,
+        "joint_headroom_nm": 7.532754702857197,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 75240.0382044495,
+        "root_corner_stress_range_pa": [
+          -75240.0382044495,
+          67797.18775859465
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.4672452971428025,
+          1.2156092298646248,
+          -0.00041256953861523466,
+          0.19357426068495806,
+          -0.0
+        ],
+        "tcp_displacement_norm_m": 8.985924572127668e-07,
+        "tcp_displacement_world_m": [
+          3.408921569469925e-07,
+          -8.309212733703664e-07,
+          2.8823236325470347e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 4
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 5.355026270539025e-07,
+        "joint_headroom_nm": 6.516193973074659,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 158119.47357635378,
+        "root_corner_stress_range_pa": [
+          -158119.47357635378,
+          146284.6683896896
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.4838060269253406,
+          2.034324913276833,
+          -0.0012087862046937174,
+          0.5671526227678843,
+          1.0632391234804971e-17
+        ],
+        "tcp_displacement_norm_m": 2.1232847892338783e-06,
+        "tcp_displacement_world_m": [
+          8.04207149207592e-07,
+          -1.9638983975445168e-06,
+          6.849993779145525e-08
+        ],
+        "wrench_check_error_nm": 8.413408858487514e-17
+      },
+      "plant_hz": 192,
+      "schedule": "96+40",
+      "source_pose_sha256": "ac183e5a039b5c9e2bc721c23d64ae725388431908b9b51275b0b7c1fad01934",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.883791918446551e-07,
+        "joint_headroom_nm": 7.684991876770196,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 91291.89629384913,
+        "root_corner_stress_range_pa": [
+          -91291.89629384913,
+          82583.41603862992
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.3150081232298034,
+          1.162167945403141,
+          -0.00041256953861523466,
+          0.19357426068495806,
+          -0.0
+        ],
+        "tcp_displacement_norm_m": 1.1148650363249465e-06,
+        "tcp_displacement_world_m": [
+          4.2282869472387574e-07,
+          -1.030951629732435e-06,
+          3.5758653357809145e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 3
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 7.533182226143277e-07,
+        "joint_headroom_nm": 6.674175946003244,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 219743.66382214733,
+        "root_corner_stress_range_pa": [
+          -219743.66382214733,
+          203890.3491321437
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.3258240539967563,
+          1.9788669765715197,
+          -0.0012087862046937174,
+          0.5671526227678843,
+          1.0632391234804971e-17
+        ],
+        "tcp_displacement_norm_m": 2.9966351629171818e-06,
+        "tcp_displacement_world_m": [
+          1.1348055299897908e-06,
+          -2.771767270759451e-06,
+          9.666905131933134e-08
+        ],
+        "wrench_check_error_nm": 4.440892098500626e-16
+      },
+      "plant_hz": 192,
+      "schedule": "96+40",
+      "source_pose_sha256": "ac183e5a039b5c9e2bc721c23d64ae725388431908b9b51275b0b7c1fad01934",
+      "unloaded": {
+        "forearm_tip_deflection_m": 3.997648155443001e-07,
+        "joint_headroom_nm": 7.842973849698781,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 124067.598889016,
+        "root_corner_stress_range_pa": [
+          -124067.598889016,
+          112822.91836519414
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.157026150301219,
+          1.1067100086978279,
+          -0.00041256953861523466,
+          0.19357426068495806,
+          -0.0
+        ],
+        "tcp_displacement_norm_m": 1.5539138310737153e-06,
+        "tcp_displacement_world_m": [
+          5.891778750433119e-07,
+          -1.4370225283610871e-06,
+          4.98385287137082e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 2
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 4.2796257072055233e-07,
+        "joint_headroom_nm": 6.361413876364292,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 127765.64799115426,
+        "root_corner_stress_range_pa": [
+          -127765.64799115426,
+          117940.58258238397
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.6385861236357084,
+          2.0878550463712715,
+          -0.0012004216893573415,
+          0.5670820316943029,
+          7.976763543235399e-18
+        ],
+        "tcp_displacement_norm_m": 1.6917624350660277e-06,
+        "tcp_displacement_world_m": [
+          6.409808380736237e-07,
+          -1.5646802195568021e-06,
+          5.458491046661518e-08
+        ],
+        "wrench_check_error_nm": 4.440892098500626e-16
+      },
+      "plant_hz": 192,
+      "schedule": "116+20",
+      "source_pose_sha256": "f6c4f9820614b266df614e99ba331ec3c6640cab789e815b1c219d5ae35a60a4",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.3360563502447444e-07,
+        "joint_headroom_nm": 7.530687629054476,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 75243.15805492502,
+        "root_corner_stress_range_pa": [
+          -75243.15805492502,
+          67803.63864315012
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.469312370945523,
+          1.215692415945829,
+          -0.0004097146547493528,
+          0.19355016732043695,
+          1.5973288023524164e-18
+        ],
+        "tcp_displacement_norm_m": 8.986542055136156e-07,
+        "tcp_displacement_world_m": [
+          3.409749702587561e-07,
+          -8.309539081818862e-07,
+          2.8827993714397593e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 4
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 5.355167384196845e-07,
+        "joint_headroom_nm": 6.513813261125982,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 158122.65234508566,
+        "root_corner_stress_range_pa": [
+          -158122.65234508566,
+          146293.14380379856
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.4861867388740184,
+          2.034408146062746,
+          -0.0012004216893573415,
+          0.5670820316943029,
+          7.976763543235399e-18
+        ],
+        "tcp_displacement_norm_m": 2.1233642047800056e-06,
+        "tcp_displacement_world_m": [
+          8.043838543581039e-07,
+          -1.963911685054498e-06,
+          6.850587051798751e-08
+        ],
+        "wrench_check_error_nm": 6.938893903907228e-18
+      },
+      "plant_hz": 192,
+      "schedule": "116+20",
+      "source_pose_sha256": "f6c4f9820614b266df614e99ba331ec3c6640cab789e815b1c219d5ae35a60a4",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.8839510605039173e-07,
+        "joint_headroom_nm": 7.683087013816166,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 91295.6132758243,
+        "root_corner_stress_range_pa": [
+          -91295.6132758243,
+          82591.03048498726
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.316912986183833,
+          1.1622455156373035,
+          -0.0004097146547493528,
+          0.19355016732043695,
+          1.5973288023524164e-18
+        ],
+        "tcp_displacement_norm_m": 1.1149401435860745e-06,
+        "tcp_displacement_world_m": [
+          4.229313824710701e-07,
+          -1.0309905287275711e-06,
+          3.576449601055964e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 3
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 7.533370650380284e-07,
+        "joint_headroom_nm": 6.671963566067358,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 219747.83436746537,
+        "root_corner_stress_range_pa": [
+          -219747.83436746537,
+          203901.61479940414
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.3280364339326423,
+          1.978944381591635,
+          -0.0012004216893573415,
+          0.5670820316943029,
+          7.976763543235399e-18
+        ],
+        "tcp_displacement_norm_m": 2.996743725174769e-06,
+        "tcp_displacement_world_m": [
+          1.1350544586452571e-06,
+          -2.7717824277739833e-06,
+          9.667731568074878e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "plant_hz": 192,
+      "schedule": "116+20",
+      "source_pose_sha256": "f6c4f9820614b266df614e99ba331ec3c6640cab789e815b1c219d5ae35a60a4",
+      "unloaded": {
+        "forearm_tip_deflection_m": 3.9978623723862513e-07,
+        "joint_headroom_nm": 7.8412373187575435,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 124072.56654934704,
+        "root_corner_stress_range_pa": [
+          -124072.56654934704,
+          112832.91856169066
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.1587626812424565,
+          1.1067817511661922,
+          -0.0004097146547493528,
+          0.19355016732043695,
+          1.5973288023524164e-18
+        ],
+        "tcp_displacement_norm_m": 1.5540162302053901e-06,
+        "tcp_displacement_world_m": [
+          5.8932091595576e-07,
+          -1.4370743266489683e-06,
+          4.984657907269874e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 2
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 4.282317794335077e-07,
+        "joint_headroom_nm": 6.352883786084508,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 127829.74017105874,
+        "root_corner_stress_range_pa": [
+          -127829.74017105874,
+          118055.79943448759
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.647116213915492,
+          2.0894053008271367,
+          -0.0011640040887505266,
+          0.5667812047074335,
+          -1.0648858682349442e-18
+        ],
+        "tcp_displacement_norm_m": 1.6929437866860939e-06,
+        "tcp_displacement_world_m": [
+          6.406656822832701e-07,
+          -1.5660885244184186e-06,
+          5.4524142437117895e-08
+        ],
+        "wrench_check_error_nm": 8.881784197001252e-16
+      },
+      "plant_hz": 192,
+      "schedule": "136+0",
+      "source_pose_sha256": "360b83958c3086a179e26c834fef2de48f714ea3bcd8e6e7a2cc5106d14c575a",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.3380404015474107e-07,
+        "joint_headroom_nm": 7.523903788723374,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 75290.41194990906,
+        "root_corner_stress_range_pa": [
+          -75290.41194990906,
+          67889.60403525116
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.4760962112766256,
+          1.2168337167033252,
+          -0.00039728500207671514,
+          0.19344749238032447,
+          -1.0648858682349442e-18
+        ],
+        "tcp_displacement_norm_m": 8.99487735828961e-07,
+        "tcp_displacement_world_m": [
+          3.408695699036457e-07,
+          -8.318991504552287e-07,
+          2.880844827968243e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 4
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 5.358485306941525e-07,
+        "joint_headroom_nm": 6.505793592686627,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 158201.02227335225,
+        "root_corner_stress_range_pa": [
+          -158201.02227335225,
+          146433.06851274992
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.4942064073133734,
+          2.0358933635072987,
+          -0.0011640040887505266,
+          0.5667812047074335,
+          -1.0648858682349442e-18
+        ],
+        "tcp_displacement_norm_m": 2.124829190745721e-06,
+        "tcp_displacement_world_m": [
+          8.039855133867846e-07,
+          -1.9656611696394766e-06,
+          6.842916250304754e-08
+        ],
+        "wrench_check_error_nm": 6.852157730108388e-17
+      },
+      "plant_hz": 192,
+      "schedule": "136+0",
+      "source_pose_sha256": "360b83958c3086a179e26c834fef2de48f714ea3bcd8e6e7a2cc5106d14c575a",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.8863687270882073e-07,
+        "joint_headroom_nm": 7.676813595325493,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 91352.80093196327,
+        "root_corner_stress_range_pa": [
+          -91352.80093196327,
+          82693.51238837007
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.323186404674507,
+          1.1633217793834867,
+          -0.00039728500207671514,
+          0.19344749238032447,
+          -1.0648858682349442e-18
+        ],
+        "tcp_displacement_norm_m": 1.1159628842073956e-06,
+        "tcp_displacement_world_m": [
+          4.227997675299022e-07,
+          -1.03215123620215e-06,
+          3.5739909226562006e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 3
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 7.537961598925595e-07,
+        "joint_headroom_nm": 6.6644735806699575,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 219855.56356936204,
+        "root_corner_stress_range_pa": [
+          -219855.56356936204,
+          204091.79971506016
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.3355264193300425,
+          1.9803621077980322,
+          -0.0011640040887505266,
+          0.5667812047074335,
+          -1.0648858682349442e-18
+        ],
+        "tcp_displacement_norm_m": 2.9987845886156544e-06,
+        "tcp_displacement_world_m": [
+          1.1344880885832964e-06,
+          -2.7742242765249614e-06,
+          9.656836604671204e-08
+        ],
+        "wrench_check_error_nm": 4.440892098500626e-16
+      },
+      "plant_hz": 192,
+      "schedule": "136+0",
+      "source_pose_sha256": "360b83958c3086a179e26c834fef2de48f714ea3bcd8e6e7a2cc5106d14c575a",
+      "unloaded": {
+        "forearm_tip_deflection_m": 4.001165346243966e-07,
+        "joint_headroom_nm": 7.835493583308824,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 124150.3281302914,
+        "root_corner_stress_range_pa": [
+          -124150.3281302914,
+          112969.16558727028
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.164506416691176,
+          1.1077905236742205,
+          -0.00039728500207671514,
+          0.19344749238032447,
+          -1.0648858682349442e-18
+        ],
+        "tcp_displacement_norm_m": 1.5554243886490912e-06,
+        "tcp_displacement_world_m": [
+          5.891361814502893e-07,
+          -1.4386738249327902e-06,
+          4.9811785390874164e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 2
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 4.279507712871396e-07,
+        "joint_headroom_nm": 6.363955909484233,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 127762.93969409479,
+        "root_corner_stress_range_pa": [
+          -127762.93969409479,
+          117933.47412510039
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.636044090515767,
+          2.0877662358606406,
+          -0.0012087811519327263,
+          0.5671526985868675,
+          -3.1814836466692565e-18
+        ],
+        "tcp_displacement_norm_m": 1.691697331366036e-06,
+        "tcp_displacement_world_m": [
+          6.40839559196138e-07,
+          -1.5646678664937852e-06,
+          5.458010518544221e-08
+        ],
+        "wrench_check_error_nm": 4.440892098500626e-16
+      },
+      "plant_hz": 384,
+      "schedule": "96+40",
+      "source_pose_sha256": "05a4409db4158ab9367f2db7f15e2da803a0d1f29e53208b232a1efd845adbc7",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.3359240759830901e-07,
+        "joint_headroom_nm": 7.5327540134796145,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 75240.03858244141,
+        "root_corner_stress_range_pa": [
+          -75240.03858244141,
+          67797.18737835363
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.4672459865203855,
+          1.2156092308401467,
+          -0.0004125678140627286,
+          0.19357428656265488,
+          5.324429341174721e-18
+        ],
+        "tcp_displacement_norm_m": 8.985924566111654e-07,
+        "tcp_displacement_world_m": [
+          3.4089201983444894e-07,
+          -8.309213294088735e-07,
+          2.882322371056123e-08
+        ],
+        "wrench_check_error_nm": 8.836247705756861e-18
+      },
+      "wall_mm": 4
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 5.355026426852023e-07,
+        "joint_headroom_nm": 6.516193136456476,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 158119.4769099882,
+        "root_corner_stress_range_pa": [
+          -158119.4769099882,
+          146284.6705176651
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.4838068635435238,
+          2.034324952677829,
+          -0.0012087811519327263,
+          0.5671526985868675,
+          -3.1814836466692565e-18
+        ],
+        "tcp_displacement_norm_m": 2.123284832728078e-06,
+        "tcp_displacement_world_m": [
+          8.04206837956567e-07,
+          -1.9638985730985326e-06,
+          6.84999069966441e-08
+        ],
+        "wrench_check_error_nm": 4.440892098500626e-16
+      },
+      "plant_hz": 384,
+      "schedule": "96+40",
+      "source_pose_sha256": "05a4409db4158ab9367f2db7f15e2da803a0d1f29e53208b232a1efd845adbc7",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.883791946530254e-07,
+        "joint_headroom_nm": 7.684991240451858,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 91291.89683229396,
+        "root_corner_stress_range_pa": [
+          -91291.89683229396,
+          82583.41568990705
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.3150087595481423,
+          1.162167947657334,
+          -0.0004125678140627286,
+          0.19357428656265488,
+          5.324429341174721e-18
+        ],
+        "tcp_displacement_norm_m": 1.1148650366098473e-06,
+        "tcp_displacement_world_m": [
+          4.2282852463770837e-07,
+          -1.0309517003426194e-06,
+          3.575863767590892e-08
+        ],
+        "wrench_check_error_nm": 4.559070135301546e-17
+      },
+      "wall_mm": 3
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 7.533182452841967e-07,
+        "joint_headroom_nm": 6.67417516444654,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 219743.66868126462,
+        "root_corner_stress_range_pa": [
+          -219743.66868126462,
+          203890.35237622046
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.3258248355534605,
+          1.9788670172994383,
+          -0.0012087811519327263,
+          0.5671526985868675,
+          -3.1814836466692565e-18
+        ],
+        "tcp_displacement_norm_m": 2.9966352266218754e-06,
+        "tcp_displacement_world_m": [
+          1.1348050908965845e-06,
+          -2.771767520920454e-06,
+          9.666900784022214e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "plant_hz": 384,
+      "schedule": "96+40",
+      "source_pose_sha256": "05a4409db4158ab9367f2db7f15e2da803a0d1f29e53208b232a1efd845adbc7",
+      "unloaded": {
+        "forearm_tip_deflection_m": 3.9976481986871555e-07,
+        "joint_headroom_nm": 7.842973268441921,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 124067.59974041214,
+        "root_corner_stress_range_pa": [
+          -124067.59974041214,
+          112822.91807104973
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.157026731558079,
+          1.106710012278944,
+          -0.0004125678140627286,
+          0.19357428656265488,
+          5.324429341174721e-18
+        ],
+        "tcp_displacement_norm_m": 1.5539138330050807e-06,
+        "tcp_displacement_world_m": [
+          5.891776380106961e-07,
+          -1.4370226283921816e-06,
+          4.9838506814559036e-08
+        ],
+        "wrench_check_error_nm": 1.1058862159352145e-17
+      },
+      "wall_mm": 2
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 4.279626317715803e-07,
+        "joint_headroom_nm": 6.361410178999883,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 127765.66147095378,
+        "root_corner_stress_range_pa": [
+          -127765.66147095378,
+          117940.59024824045
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.6385898210001173,
+          2.087855230786991,
+          -0.0012004129512809543,
+          0.5670824317293126,
+          3.2934895088940523e-21
+        ],
+        "tcp_displacement_norm_m": 1.691762598950112e-06,
+        "tcp_displacement_world_m": [
+          6.409795353379266e-07,
+          -1.5646809344294077e-06,
+          5.458479566261554e-08
+        ],
+        "wrench_check_error_nm": 7.784571598445922e-17
+      },
+      "plant_hz": 384,
+      "schedule": "116+20",
+      "source_pose_sha256": "ab71b2f898d29687e59f35a6a0a4cb46c70e9b10ea0c5cdfd01704a62626c51d",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.3360564370919862e-07,
+        "joint_headroom_nm": 7.5306847960660654,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 75243.15975643562,
+        "root_corner_stress_range_pa": [
+          -75243.15975643562,
+          67803.63594235493
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.4693152039339346,
+          1.2156924090462409,
+          -0.0004097116723657643,
+          0.19355030385596222,
+          2.1297717364698883e-18
+        ],
+        "tcp_displacement_norm_m": 8.986541939397728e-07,
+        "tcp_displacement_world_m": [
+          3.4097425005708004e-07,
+          -8.309541933426701e-07,
+          2.882793176395282e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 4
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 5.355168172432202e-07,
+        "joint_headroom_nm": 6.513809780503712,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 158122.66984632294,
+        "root_corner_stress_range_pa": [
+          -158122.66984632294,
+          146293.1543049716
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.486190219496288,
+          2.0344083378983395,
+          -0.0012004129512809543,
+          0.5670824317293126,
+          3.2934895088940523e-21
+        ],
+        "tcp_displacement_norm_m": 2.123364418928773e-06,
+        "tcp_displacement_world_m": [
+          8.043822200543005e-07,
+          -1.963912590996486e-06,
+          6.850572646655007e-08
+        ],
+        "wrench_check_error_nm": 7.849623728795052e-17
+      },
+      "plant_hz": 384,
+      "schedule": "116+20",
+      "source_pose_sha256": "ab71b2f898d29687e59f35a6a0a4cb46c70e9b10ea0c5cdfd01704a62626c51d",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.8839511829103225e-07,
+        "joint_headroom_nm": 7.683084397569894,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 91295.61577198155,
+        "root_corner_stress_range_pa": [
+          -91295.61577198155,
+          82591.02783024254
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.316915602430105,
+          1.1622455161575893,
+          -0.0004097116723657643,
+          0.19355030385596222,
+          2.1297717364698883e-18
+        ],
+        "tcp_displacement_norm_m": 1.1149401346463323e-06,
+        "tcp_displacement_world_m": [
+          4.229304887970464e-07,
+          -1.0309908883288088e-06,
+          3.5764419106798506e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 3
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 7.533371795877836e-07,
+        "joint_headroom_nm": 6.671960310366177,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 219747.85991536855,
+        "root_corner_stress_range_pa": [
+          -219747.85991536855,
+          203901.63097037043
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.3280396896338234,
+          1.9789445811270976,
+          -0.0012004129512809543,
+          0.5670824317293126,
+          3.2934895088940523e-21
+        ],
+        "tcp_displacement_norm_m": 2.9967440401884463e-06,
+        "tcp_displacement_world_m": [
+          1.13505215343368e-06,
+          -2.7717837194352057e-06,
+          9.667711241279076e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "plant_hz": 384,
+      "schedule": "116+20",
+      "source_pose_sha256": "ab71b2f898d29687e59f35a6a0a4cb46c70e9b10ea0c5cdfd01704a62626c51d",
+      "unloaded": {
+        "forearm_tip_deflection_m": 3.997862565298667e-07,
+        "joint_headroom_nm": 7.841234927432359,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 124072.57058679606,
+        "root_corner_stress_range_pa": [
+          -124072.57058679606,
+          112832.91594812303
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.1587650725676406,
+          1.1067817593863472,
+          -0.0004097116723657643,
+          0.19355030385596222,
+          2.1297717364698883e-18
+        ],
+        "tcp_displacement_norm_m": 1.554016226074481e-06,
+        "tcp_displacement_world_m": [
+          5.893196703965486e-07,
+          -1.4370748366854258e-06,
+          4.984647181127677e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 2
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 4.282322547346598e-07,
+        "joint_headroom_nm": 6.352865334632272,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 127829.85096844396,
+        "root_corner_stress_range_pa": [
+          -127829.85096844396,
+          118055.94813344994
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.6471346653677283,
+          2.089407534463016,
+          -0.0011639624889442485,
+          0.5667820807973697,
+          3.727100538822305e-18
+        ],
+        "tcp_displacement_norm_m": 1.692945568567647e-06,
+        "tcp_displacement_world_m": [
+          6.406614314613535e-07,
+          -1.5660922031979219e-06,
+          5.4523751277790744e-08
+        ],
+        "wrench_check_error_nm": 1.5395670849294163e-17
+      },
+      "plant_hz": 384,
+      "schedule": "136+0",
+      "source_pose_sha256": "66153725048607bfb3df63967aa95cf0718d91ab84e00c68d0706395be88b6a1",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.3380428109600322e-07,
+        "joint_headroom_nm": 7.523889463400149,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 75290.46849478553,
+        "root_corner_stress_range_pa": [
+          -75290.46849478553,
+          67889.68927912421
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.4761105365998506,
+          1.2168349314501843,
+          -0.000397270803690912,
+          0.19344779139765222,
+          3.727100538822305e-18
+        ],
+        "tcp_displacement_norm_m": 8.994886082256823e-07,
+        "tcp_displacement_world_m": [
+          3.4086729355786716e-07,
+          -8.31901033421234e-07,
+          2.8808247135025944e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 4
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 5.358491272709293e-07,
+        "joint_headroom_nm": 6.505776224157211,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 158201.16085295382,
+        "root_corner_stress_range_pa": [
+          -158201.16085295382,
+          146433.252726351
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.4942237758427894,
+          2.0358955490827166,
+          -0.0011639624889442485,
+          0.5667820807973697,
+          3.727100538822305e-18
+        ],
+        "tcp_displacement_norm_m": 2.124831433630721e-06,
+        "tcp_displacement_world_m": [
+          8.039801777659505e-07,
+          -1.9656657935795963e-06,
+          6.842867129874808e-08
+        ],
+        "wrench_check_error_nm": 4.440892098500626e-16
+      },
+      "plant_hz": 384,
+      "schedule": "136+0",
+      "source_pose_sha256": "66153725048607bfb3df63967aa95cf0718d91ab84e00c68d0706395be88b6a1",
+      "unloaded": {
+        "forearm_tip_deflection_m": 2.8863717130083845e-07,
+        "joint_headroom_nm": 7.676800352925088,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 91352.87069521828,
+        "root_corner_stress_range_pa": [
+          -91352.87069521828,
+          82693.61573078229
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.3231996470749112,
+          1.1633229460698846,
+          -0.000397270803690912,
+          0.19344779139765222,
+          3.727100538822305e-18
+        ],
+        "tcp_displacement_norm_m": 1.115963970722502e-06,
+        "tcp_displacement_world_m": [
+          4.227969425119049e-07,
+          -1.0321535768020862e-06,
+          3.573965931535916e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 3
+    },
+    {
+      "loaded": {
+        "forearm_tip_deflection_m": 7.537970018780866e-07,
+        "joint_headroom_nm": 6.664457335928374,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.25,
+        "peak_root_normal_stress_pa": 219855.75860037806,
+        "root_corner_stress_range_pa": [
+          -219855.75860037806,
+          204092.05587510567
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          3.335542664071626,
+          1.9803642434993864,
+          -0.0011639624889442485,
+          0.5667820807973697,
+          3.727100538822305e-18
+        ],
+        "tcp_displacement_norm_m": 2.9987877636629563e-06,
+        "tcp_displacement_world_m": [
+          1.134480557829498e-06,
+          -2.7742308123246406e-06,
+          9.656767238630515e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "plant_hz": 384,
+      "schedule": "136+0",
+      "source_pose_sha256": "66153725048607bfb3df63967aa95cf0718d91ab84e00c68d0706395be88b6a1",
+      "unloaded": {
+        "forearm_tip_deflection_m": 4.0011695029043443e-07,
+        "joint_headroom_nm": 7.835481464696253,
+        "limiting_joint": "j2_shoulder",
+        "payload_kg": 0.0,
+        "peak_root_normal_stress_pa": 124150.42495230865,
+        "root_corner_stress_range_pa": [
+          -124150.42495230865,
+          112969.30576781667
+        ],
+        "signed_holding_nm": [
+          -0.0,
+          2.1645185353037477,
+          1.1077916404865544,
+          -0.000397270803690912,
+          0.19344779139765222,
+          3.727100538822305e-18
+        ],
+        "tcp_displacement_norm_m": 1.5554259092293996e-06,
+        "tcp_displacement_world_m": [
+          5.891322424900203e-07,
+          -1.4386770939844862e-06,
+          4.981143648941089e-08
+        ],
+        "wrench_check_error_nm": 2.220446049250313e-16
+      },
+      "wall_mm": 2
+    }
+  ],
+  "schema": "daedalus.bc_entry_load.v1",
+  "scope": "Six entry configurations were obtained from unloaded feedback. Assume each is held stationary with a point payload at the TCP. Include forearm distributed weight and distal rigid-link weights. Uniform tube is clamped at the elbow; signed axial plus biaxial root stress and transverse end bending/slope propagate one way to the tool. Upstream aligned yaw base does not load the forearm and its own vertical yaw gravity torque is zero. No strength allowable, torsion, joint compliance, loaded dynamics, feedback adaptation or hardware test.",
+  "sections": {
+    "2": {
+      "arm_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "forearm_mass_kg": 0.18223421538461557,
+      "geometry": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.002
+      },
+      "length_m": 0.14546153846153848,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "wall_mm": 2
+    },
+    "3": {
+      "arm_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "forearm_mass_kg": 0.26863836923076934,
+      "geometry": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.003
+      },
+      "length_m": 0.14546153846153848,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "wall_mm": 3
+    },
+    "4": {
+      "arm_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_mass_kg": 0.35190055384615393,
+      "geometry": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.004
+      },
+      "length_m": 0.14546153846153848,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "wall_mm": 4
+    }
+  },
+  "source_sha256": "f159b7eee88d225fe82ec282746d706e68d4a4a471e3125ed01f76794ac05b20",
+  "split": "development",
+  "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+  "thinned_wall_mm": 2
+}

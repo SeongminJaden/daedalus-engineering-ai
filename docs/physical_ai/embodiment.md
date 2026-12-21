@@ -3476,3 +3476,5 @@ The [uninterrupted approach](pai-4-demonstrations.md#entering-the-task-without-a
 [Feedback before task entry](pai-4-demonstrations.md#settling-before-the-first-task-pose) reduced the first pose error from 1.536 to 0.073 mm in the 384 Hz simulation. Both integration rates needed 0.833 s of additional time. At the [same elapsed time](pai-4-demonstrations.md#equal-time-before-task-entry), a single longer move improved cycle torque headroom but exceeded the first pose limit at both rates.
 
 The [intermediate schedule](pai-4-demonstrations.md#fixed-pause-and-entry-readiness) passed all four position checks at 384 Hz while entering at 1.376 mm/s. Keep the dwell requirement separate when comparing designs under load.
+
+The [entry load screen](pai-4-demonstrations.md#forearm-wall-thickness-under-static-load) links section choice to holding torque and elastic displacement at fixed postures. Under a 0.250 kg point load, reducing the replay wall from 3 to 2 mm saved 86.4 g while increasing peak tool displacement from 2.125 to 2.999 µm.

@@ -14634,3 +14634,20 @@ How often does an accepted marker slip lead to interference? We replayed all nin
 Every accepted slip occurred on tray 2. At 2048 px one phase overlapped the nine-site reference. The other 57 phases contributed 428 contacts. Doubling the resolution left two phases in which every commanded insertion interfered. Accepted rigid translations remained clear. The calibrated edge reference rejected all slips, at the cost of rejecting half the rigid placements. These simulations share a single archived export and synthetic camera phases. The counts do not estimate hardware failure rates.
 
 Run `python -m scripts.workcell_edge_contacts` to reproduce the [phase coordinates, contact indices and signed gaps](workcell-edge-contacts-400.json).
+
+### Separating translation and rotation
+
+We froze the accepted edge-reference slip phases before changing the commanded transform. Each replay used the same 19.960 mm pin and the nine native tray 2 bores. The table counts contacts by pin and phases with at least one contact.
+
+| Command | Contacts at 2048 px | Phases of 58 | Contacts at 4096 px | Phases of 2 |
+| --- | ---: | ---: | ---: | ---: |
+| Full transform | 431 | 58 | 18 | 2 |
+| Translation alone | 480 | 54 | 18 | 2 |
+| X alone | 471 | 53 | 18 | 2 |
+| Z alone | 0 | 0 | 0 | 0 |
+| Rotation alone | 0 | 0 | 0 | 0 |
+| Remove known 20 µm X slip | 0 | 0 | 0 | 0 |
+
+At 4096 px the X estimates of 18.981 and 18.124 µm each sufficed to cause contact in every bore. At 2048 px removing rotation cleared 14 pin contacts and introduced 63 others. This reduced the number of affected phases while increasing the total number of interfering insertions. Subtracting the simulated slip preserves estimation error and rotation but requires knowledge of the imposed displacement.
+
+Run `python -m scripts.workcell_edge_motion` for [per-phase counts and minimum radial gaps](workcell-edge-motion-400.json).

@@ -17436,3 +17436,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Fixed pause](pai-4-demonstrations.md#fixed-pause-and-entry-readiness) passed position checks without meeting the speed limit. Next screen all three archived entry poses under a common static payload using existing link stress and deflection models. Compare nominal and thinned sections, disclose assumptions and distinguish a static screen from loaded dynamics.
 
 [Edge contacts](pai-2-compression.md#contact-after-edge-registration) occurred in all 58 accepted slips at 2048 px and both at 4096 px. Next isolate the two 4096 px phases by replacing measured rotation with identity and separating lateral centre error from rotation on the native tray. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Static forearm load and marker motion components
+
+[Entry load cases](pai-4-demonstrations.md#forearm-wall-thickness-under-static-load) show a 39% increase in peak normal stress with a 1 mm wall reduction from 3 mm. Next verify the point payload contribution to joint inertia and gravity against independent energy and moment calculations before rerunning the frozen controller under load.
+
+[Motion decomposition](pai-2-compression.md#separating-translation-and-rotation) reproduces both 4096 px interference cases with X alone. Next test whether a directional gate fitted on 2048 px observations transfers to 4096 px, scoring contacts and retained rigid translations on all trays. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

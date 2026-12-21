@@ -281,3 +281,5 @@ Job 400 · [Threshold transfer between trays](pai-2-compression.md#does-a-tighte
 Job 400 · [Spatial calibration](pai-2-compression.md#calibration-across-bore-locations) explains tray 3 rejection and separates exact cancellation from transfer to other bore locations in a synthetic replay.
 
 Job 400 · [Edge registration and contact](pai-2-compression.md#contact-after-edge-registration) localizes every accepted simulated slip to tray 2. The two remaining phases at 4096 px each put all nine pins in contact with the source geometry.
+
+Job 400 · [Motion components](pai-2-compression.md#separating-translation-and-rotation) isolate X translation as sufficient for both 4096 px incidents. At 2048 px the phase and pin counts move in opposite directions when yaw is removed.
