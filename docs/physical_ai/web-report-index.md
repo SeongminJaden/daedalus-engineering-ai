@@ -223,3 +223,7 @@ The [11-magnitude travel optimum](pai-2-compression.md#minimum-travel-with-eleve
 ### Clearance under a fixed command budget
 
 The [job 400 replay](pai-2-compression.md#maximum-minimum-clearance-at-fixed-command-count) retained 0.884701 µm beyond the positioning disk with 11 magnitudes. The 12 disjoint intervals for strictly greater clearance are local evidence for the bound. No new service interaction was needed.
+
+### Heading sensitivity
+
+The [archived job 400 analysis](pai-2-compression.md#sensitivity-to-correction-heading) isolates one site that can contact at 1° of correction error. Preserve the original visual offsets and use the same correction vectors when comparing future exports. The heading perturbation is local and adds no service report.

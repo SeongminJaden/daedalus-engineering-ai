@@ -3420,3 +3420,7 @@ Across [two development origins](pai-4-demonstrations.md#forearm-length-at-two-o
 ### Mass and stiffness at two lengths
 
 [Wall screening](pai-4-demonstrations.md#wall-thickness-at-fixed-joint-states) found that the shorter 3 mm section weighed 268.64 g and shifted the tool by at most 1.019 µm under gravity. The 4 mm reference arm weighed 400.28 g at the forearm and reached 1.025 µm. The shorter variant increased peak root stress from 77.280 to 85.397 kPa. Dynamic replay is needed to assess its changed inertia.
+
+### Matched inertia on the short arm
+
+The [3 mm dynamic replay](pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall) removed 83.26 g of forearm mass and retained the 1 mm goal at one origin with a matching controller model. A controller that still assumes the original 4 mm section remains a separate transfer condition.

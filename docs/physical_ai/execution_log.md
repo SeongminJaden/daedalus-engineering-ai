@@ -17292,3 +17292,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Wall screening](pai-4-demonstrations.md#wall-thickness-at-fixed-joint-states) reproduced all eight 4 mm baselines. Next replay the short 3 mm variant on the initial development origin with the original short-arm joint references and updated mass and inertia in both controller and plant. Verify unchanged kinematics, retain the 192 and 384 Hz checks and compare with the short 4 mm baseline. Separate dynamic outcomes from the fixed-pose estimate.
 
 [Clearance optimization](pai-2-compression.md#maximum-minimum-clearance-at-fixed-command-count) reached 0.884701 µm slack with 11 magnitudes. End the command-count sweep. Next evaluate sensitivity to direction errors of ±1° and ±5° at the assigned commands, retaining the lateral disk and checking triangle witnesses. WEB reports remain New (17, no replies), changelog 2.0.16. No upload, provisioning or spend. Await verified WEB pricing and APP eligibility.
+
+### Matched wall replay and direction sensitivity — 2026-12-21 KST
+
+[Updated inertia](pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall) retained the endpoint criterion in four simulations. Next test transfer to the 3 mm plant with a controller that retains the 4 mm model. Preserve the initial origin, references, 48 Hz update rate and 192/384 Hz checks. Compare endpoint error, saturation and tracking against matched inertia and preserve all failures.
+
+[Correction heading](pai-2-compression.md#sensitivity-to-correction-heading) admitted contact at one site at ±1° and 16 sites at ±5°. Next determine whether those failures persist with individually chosen radial magnitudes. Separate unavoidable geometric failures from limitations of the shared commands. No new service execution. All 17 WEB reports remain New without replies, changelog 2.0.16. Await pricing and APP eligibility. No upload, provisioning or spending.

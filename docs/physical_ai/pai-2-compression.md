@@ -14290,3 +14290,17 @@ At the selected threshold, the interval cover admits 11 magnitudes. Requiring st
 The second assignment adds 31.72 µm over the travel minimum and improves both metrics relative to the earliest-endpoint assignment. This result assumes exact inward directions on the archived visual axes. It supplies no hardware guarantee.
 
 Run `python -m scripts.workcell_command_slack` for the [disjoint intervals and 36 sweep checks](workcell-command-slack-400.json).
+
+### Sensitivity to correction heading
+
+We held the eleven assigned magnitudes fixed and allowed each lateral correction to rotate in the XZ plane. The pin stayed vertical. For each bore facet we maximized the residual offset along its normal over the allowed arc. This tests the aligned direction when it lies inside the arc and the nearer endpoint otherwise. We then added the 1 µm positioning disk along the limiting normal and checked insertion against the triangles.
+
+| Heading uncertainty | Sites admitting contact out of 36 | Minimum slack (µm) |
+| --- | ---: | ---: |
+| 0° | 0 | +0.885 |
+| ±1° | 1 | −0.312 |
+| ±5° | 16 | −18.254 |
+
+At 1°, the only failing site was `bushing-3-7`, with a 344.61 µm correction. It also had the lowest slack at 5°. These counts describe worst-case geometric possibilities under synthetic direction errors. They provide no estimate of how frequently a robot would encounter them.
+
+Run `python -m scripts.workcell_command_heading` for the [108 cases and contact brackets](workcell-command-heading-400.json). All inputs derive from the existing job 400 archive.

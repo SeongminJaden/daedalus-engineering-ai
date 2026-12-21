@@ -759,3 +759,7 @@ For an eligible export, determine its minimum feasible command count before opti
 ### Clearance comparison
 
 For a future authorized export, compare the minimum slack at the same magnitude count before interpreting travel savings. Record any infeasible intervals. The [archived calculation](workcell-command-slack-400.json) uses WEB visual axes and a separate collision layer.
+
+### Direction perturbation control
+
+The [archived WEB heading study](workcell-command-heading-400.json) holds the pin vertical while varying lateral command direction. Retain zero, ±1° and ±5° conditions in a matched APP comparison. Keep heading errors separate from pin tilt.

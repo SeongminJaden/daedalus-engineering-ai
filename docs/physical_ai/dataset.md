@@ -1304,3 +1304,7 @@ The [gravity archive](embodiment-behavior-clone-gravity-v1.json) records the sou
 ### Fixed-pose section variants
 
 The [wall sweep](embodiment-behavior-clone-wall-v1.json) identifies six physical designs by digest and links each pose to its original dynamic arm and task. The 24 assessments reuse eight endpoint states. Group variants by source pose when comparing sections. They contribute no additional closed-loop episodes.
+
+### Replaying a changed section
+
+The [3 mm feedback records](embodiment-behavior-clone-wall-feedback-v1.json) retain the original short-arm joint-reference digests and identify the changed design separately. The 3 mm gravity estimate at the old pose and the estimate at the replayed pose have different conditioning states. Keep these fields distinct when measuring the effect of changed inertia.

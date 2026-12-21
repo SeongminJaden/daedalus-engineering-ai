@@ -252,3 +252,18 @@ We swept the 50 × 70 mm hollow forearm from 4 mm to 2 mm wall thickness. Each v
 Halving the wall removed 48.2% of the forearm mass at either length. The largest gravity-induced tool shift increased by about 72% on the reference arm and 73% on the shorter arm. Bending partly cancelled the rigid endpoint residual in these poses. A smaller corrected distance alone would therefore reward compliance. Keep stress, deflection and tracking as separate design criteria.
 
 The screen holds poses from the 4 mm dynamic simulation fixed. It excludes any shift in the trajectory from the altered inertia, as well as payload and strength qualification. Run `python -m projects.manipulator.embodiment_behavior_clone_wall` for the [24 fixed-pose records](embodiment-behavior-clone-wall-v1.json).
+
+### Dynamic replay with a 3 mm wall
+
+We reduced the wall of the 145.46 mm forearm from 4 to 3 mm at the initial development origin. Forearm mass fell from 351.90 to 268.64 g. The original joint references produced identical tool transforms at all knots. Both the controller and the simulated plant used the updated rigid mass and inertia. Feedback remained at 48 Hz.
+
+| Endpoint distance at 384 Hz | Teacher (µm) | Frozen clone (µm) |
+| --- | ---: | ---: |
+| 4 mm rigid baseline | 125.010 | 121.368 |
+| 3 mm rigid replay | 126.463 | 122.748 |
+| 3 mm bending at the original pose | 124.304 | 120.702 |
+| 3 mm bending at the replayed pose | 125.749 | 122.073 |
+
+The rigid endpoint changes were +1.453 and +1.380 µm. Both are smaller than the 2 µm refinement tolerance. Doubling the plant rate from 192 to 384 Hz changed either contrast by less than 0.004 µm. All four replays passed the 1 mm tracking and endpoint checks with at least 7.477 N·m of torque margin.
+
+The last two rows apply the same quasi-static gravity calculation to different final joint states. Feedback used rigid dynamics throughout. No external payload or contact was applied. Run `python -m projects.manipulator.embodiment_behavior_clone_wall_feedback` to reproduce the [section replay](embodiment-behavior-clone-wall-feedback-v1.json).
