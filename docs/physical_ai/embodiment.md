@@ -3580,3 +3580,5 @@ On the [two-stop simulation](pai-4-demonstrations.md#two-stop-calibration-time),
 The [release uncertainty study](pai-4-demonstrations.md#angle-uncertainty-at-release) admits both wall hypotheses within the tested joint-angle bounds. Require a conservative separation bound before assigning a wall from uncertain readings.
 
 The [sufficient release bounds](pai-4-demonstrations.md#sufficient-angle-bounds-at-release) assume both wall models share one true pose at each stop. Independent fits to the same uncertain encoder readings need a separate bound.
+
+[Independent fits to encoder readings](pai-4-demonstrations.md#independent-fits-to-encoder-readings) reduce the common sufficient per-joint radius to 0.001057°. Test whether a fixed calibration offset across stops changes the ambiguity examples.

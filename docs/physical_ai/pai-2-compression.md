@@ -15399,3 +15399,21 @@ The source remained clear. Nine export faces survived the initial box test. Afte
 The table rounds outward. Full-mesh distance checks at the four unrounded endpoints confirmed the sign changes. Each unresolved interval spans less than 0.525 µm. Multiple crossings inside either interval remain possible. The bounds concern nominal mesh geometry and exclude physical positioning error.
 
 Run `python -m scripts.workcell_probe_entry workcell_glb.low.glb` for the [continuous partition](workcell-web-400-probe-entry.json).
+
+### Sampling the lane 2 sphere contact
+
+At 250 mm/s the guaranteed contact lasts 56.921 ms, with an outer duration bound of 56.926 ms. We retained the illustrative requirement of five consecutive scheduled hits. A missing tick breaks the sequence. With one loss, ten scheduled hits guarantee a run of five, while losing the middle of nine leaves two runs of four.
+
+For independent timestamp errors up to ±0.5 ms we removed 1 ms from the guaranteed duration. The table gives the fraction of uniform clock phases for which the remaining interval suffices.
+
+| Frequency | Ideal five-hit phase coverage | With jitter | With jitter and one missing tick |
+| ---: | ---: | ---: | ---: |
+| 60 Hz | 0% | 0% | 0% |
+| 80 Hz | 55.36–55.41% | 47.37% | 0% |
+| 90 Hz | 100% | 100% | 0% |
+| 175 Hz | 100% | 100% | 78.62% |
+| 180 Hz | 100% | 100% | 100% |
+
+At 180 Hz with one loss, the sufficient speed ceiling is 251.615 mm/s. The source has no nominal contact. These labels describe ideal binary overlap and omit sensor response and probe deflection. A missed label cannot establish clearance.
+
+Run `python -m scripts.workcell_probe_sampling` for [phase and speed bounds](workcell-web-400-probe-sampling.json) at 125, 250 and 500 mm/s.

@@ -1468,3 +1468,5 @@ The [release-pose torque envelopes](embodiment-behavior-clone-release-envelope-v
 The [angle perturbations](embodiment-behavior-clone-release-uncertainty-v1.json) are paired counterexamples attached to each release trajectory. Preserve both competing loads and the identical synthetic readings. Label the observation ambiguous.
 
 Keep [sufficient angular radii](embodiment-behavior-clone-release-guarantee-v1.json) separate from the observed ambiguity examples. Intermediate radii have no guaranteed classification from this study.
+
+The [independent encoder fits](embodiment-behavior-clone-encoder-box-v1.json) share the reported angles and six readings. Retain the two distinct possible true pose histories and fixed hypothetical loads as one ambiguous observation.

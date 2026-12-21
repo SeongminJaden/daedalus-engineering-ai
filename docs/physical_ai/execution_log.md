@@ -17754,3 +17754,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Conservative separation](pai-4-demonstrations.md#sufficient-angle-bounds-at-release) holds at shared joint errors up to 0.003333° and 0.005192° respectively. Next allow each wall hypothesis to fit different true angles within the same encoder bounds. Compare sufficient radii and look for concrete overlap.
 
 [WEB 400 lane 2](pai-2-compression.md#lane-2-contact-boundaries) has at least 14.230 mm of nominal contact. Two intervals under 0.525 µm remain unresolved. Next translate the contact length into detection constraints for a moving inspection probe under discrete sampling and variable phase. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Independent angle fits and missed ticks
+
+[Independent encoder fits](pai-4-demonstrations.md#independent-fits-to-encoder-readings) give sufficient radii of 0.001057° and 0.001645°. Next constrain angle errors to one fixed bias vector per wall across all three poses. Check nonlinear overlap against the independent controls and preserve uncertainty if the search fails.
+
+[WEB 400 sampling](pai-2-compression.md#sampling-the-lane-2-sphere-contact) requires ten scheduled hits to guarantee five consecutive hits after one loss. Next test a timestamp-based detector against separated contact runs and missed ticks to avoid bridging genuine clearance. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

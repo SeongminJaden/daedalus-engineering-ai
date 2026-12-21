@@ -1325,3 +1325,16 @@ At each release triple we retained the linear projection separating the two wall
 We rounded the sufficient radii down to whole microdegrees after reserving a numerical margin. They cover arbitrary error directions at all three poses, with the same true poses for both hypotheses, calibrated offsets, ±1 mN·m reading errors and the registered fixed-load bounds. They do not establish separation if each hypothesis can fit different true joint poses. The gap between each sufficient bound and its ambiguity example remains unresolved.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_release_guarantee` for the [projection bounds and residual margins](embodiment-behavior-clone-release-guarantee-v1.json).
+
+### Independent fits to encoder readings
+
+A reported angle can correspond to different true configurations under competing wall hypotheses. We therefore summed derivative bounds for both arms without canceling common link gravity. Each hypothesis retains one load and one tool-frame center over the three poses. The torque allowance remains ±1 mN·m per reading.
+
+| Trajectory | Shared-pose sufficient radius | Independent sufficient radius | Independent overlap example within | Largest reading error |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 0.003333° | 0.001057° | 0.026052° | 0.95011 mN·m |
+| 3 mm | 0.005192° | 0.001645° | 0.038029° | 0.95024 mN·m |
+
+A linear program proposed angle changes for the two loads from the exact-pose comparison. Nonlinear gravity calculations at the resulting joint angles verified that both models could produce the same six readings. The overlap examples give upper bounds on the minimum error needed for ambiguity. The sufficient radii describe a static model with calibrated offsets. No encoder accuracy was measured.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_encoder_box` for [independent fits and torque predictions](embodiment-behavior-clone-encoder-box-v1.json).

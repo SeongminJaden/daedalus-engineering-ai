@@ -1,0 +1,821 @@
+{
+  "schema": "daedalus.probe_sampling.v1",
+  "parent_sha256": "1e64865e0cc5cdaab5a78776474ab701b862b8b05d8b6ba729912121ed889610",
+  "length_bounds_mm": [
+    14.23025131225586,
+    14.231300354003906
+  ],
+  "cases": [
+    {
+      "speed_mm_s": 125,
+      "hz": 60,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 125,
+          "hz": 60,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 6,
+          "guaranteed_run": 6,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 168.73815785283628
+        },
+        {
+          "speed_mm_s": 125,
+          "hz": 60,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 6,
+          "guaranteed_run": 3,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 84.87227422816616
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 125,
+      "hz": 80,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 125,
+          "hz": 80,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 9,
+          "guaranteed_run": 9,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 224.09844586229698
+        },
+        {
+          "speed_mm_s": 125,
+          "hz": 80,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 9,
+          "guaranteed_run": 4,
+          "sufficient_phase_fraction": 0.02736083984374993,
+          "all_phase_speed_limit_mm_s": 112.93850247822111
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 125,
+      "hz": 90,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 125,
+          "hz": 90,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 10,
+          "guaranteed_run": 10,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 251.6154455998089
+        },
+        {
+          "speed_mm_s": 125,
+          "hz": 90,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 10,
+          "guaranteed_run": 5,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 126.92989277532482
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 125,
+      "hz": 100,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 125,
+          "hz": 100,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 11,
+          "guaranteed_run": 11,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 279.0245355344286
+        },
+        {
+          "speed_mm_s": 125,
+          "hz": 100,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 11,
+          "guaranteed_run": 5,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 140.8935773490679
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 125,
+      "hz": 120,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 125,
+          "hz": 120,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 13,
+          "guaranteed_run": 13,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 333.5215151309967
+        },
+        {
+          "speed_mm_s": 125,
+          "hz": 120,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 13,
+          "guaranteed_run": 6,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 168.73815785283628
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 125,
+      "hz": 150,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 125,
+          "hz": 150,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 16,
+          "guaranteed_run": 16,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 414.4733391919182
+        },
+        {
+          "speed_mm_s": 125,
+          "hz": 150,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 16,
+          "guaranteed_run": 8,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 210.29928047668758
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 125,
+      "hz": 175,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 125,
+          "hz": 175,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 19,
+          "guaranteed_run": 19,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 481.21622795068123
+        },
+        {
+          "speed_mm_s": 125,
+          "hz": 175,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 19,
+          "guaranteed_run": 9,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 244.7463370658256
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 125,
+      "hz": 180,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 125,
+          "hz": 180,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 20,
+          "guaranteed_run": 20,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 494.4874973370762
+        },
+        {
+          "speed_mm_s": 125,
+          "hz": 180,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 20,
+          "guaranteed_run": 10,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 251.6154455998089
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 125,
+      "hz": 200,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 125,
+          "hz": 200,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 22,
+          "guaranteed_run": 22,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 547.3173581636869
+        },
+        {
+          "speed_mm_s": 125,
+          "hz": 200,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 22,
+          "guaranteed_run": 11,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 279.0245355344286
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 250,
+      "hz": 60,
+      "ideal_phase_bounds": [
+        0.0,
+        0.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 250,
+          "hz": 60,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 3,
+          "guaranteed_run": 3,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 168.73815785283628
+        },
+        {
+          "speed_mm_s": 250,
+          "hz": 60,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 3,
+          "guaranteed_run": 1,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 84.87227422816616
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 250,
+      "hz": 80,
+      "ideal_phase_bounds": [
+        0.553680419921875,
+        0.55401611328125
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 250,
+          "hz": 80,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 4,
+          "guaranteed_run": 4,
+          "sufficient_phase_fraction": 0.47368041992187493,
+          "all_phase_speed_limit_mm_s": 224.09844586229698
+        },
+        {
+          "speed_mm_s": 250,
+          "hz": 80,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 4,
+          "guaranteed_run": 2,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 112.93850247822111
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 250,
+      "hz": 90,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 250,
+          "hz": 90,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 5,
+          "guaranteed_run": 5,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 251.6154455998089
+        },
+        {
+          "speed_mm_s": 250,
+          "hz": 90,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 5,
+          "guaranteed_run": 2,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 126.92989277532482
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 250,
+      "hz": 100,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 250,
+          "hz": 100,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 5,
+          "guaranteed_run": 5,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 279.0245355344286
+        },
+        {
+          "speed_mm_s": 250,
+          "hz": 100,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 5,
+          "guaranteed_run": 2,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 140.8935773490679
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 250,
+      "hz": 120,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 250,
+          "hz": 120,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 6,
+          "guaranteed_run": 6,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 333.5215151309967
+        },
+        {
+          "speed_mm_s": 250,
+          "hz": 120,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 6,
+          "guaranteed_run": 3,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 168.73815785283628
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 250,
+      "hz": 150,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 250,
+          "hz": 150,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 8,
+          "guaranteed_run": 8,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 414.4733391919182
+        },
+        {
+          "speed_mm_s": 250,
+          "hz": 150,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 8,
+          "guaranteed_run": 4,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 210.29928047668758
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 250,
+      "hz": 175,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 250,
+          "hz": 175,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 9,
+          "guaranteed_run": 9,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 481.21622795068123
+        },
+        {
+          "speed_mm_s": 250,
+          "hz": 175,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 9,
+          "guaranteed_run": 4,
+          "sufficient_phase_fraction": 0.7861759185791009,
+          "all_phase_speed_limit_mm_s": 244.7463370658256
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 250,
+      "hz": 180,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 250,
+          "hz": 180,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 10,
+          "guaranteed_run": 10,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 494.4874973370762
+        },
+        {
+          "speed_mm_s": 250,
+          "hz": 180,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 10,
+          "guaranteed_run": 5,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 251.6154455998089
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 250,
+      "hz": 200,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 250,
+          "hz": 200,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 11,
+          "guaranteed_run": 11,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 547.3173581636869
+        },
+        {
+          "speed_mm_s": 250,
+          "hz": 200,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 11,
+          "guaranteed_run": 5,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 279.0245355344286
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 500,
+      "hz": 60,
+      "ideal_phase_bounds": [
+        0.0,
+        0.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 500,
+          "hz": 60,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 1,
+          "guaranteed_run": 1,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 168.73815785283628
+        },
+        {
+          "speed_mm_s": 500,
+          "hz": 60,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 1,
+          "guaranteed_run": 0,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 84.87227422816616
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 500,
+      "hz": 80,
+      "ideal_phase_bounds": [
+        0.0,
+        0.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 500,
+          "hz": 80,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 2,
+          "guaranteed_run": 2,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 224.09844586229698
+        },
+        {
+          "speed_mm_s": 500,
+          "hz": 80,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 2,
+          "guaranteed_run": 1,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 112.93850247822111
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 500,
+      "hz": 90,
+      "ideal_phase_bounds": [
+        0.0,
+        0.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 500,
+          "hz": 90,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 2,
+          "guaranteed_run": 2,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 251.6154455998089
+        },
+        {
+          "speed_mm_s": 500,
+          "hz": 90,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 2,
+          "guaranteed_run": 1,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 126.92989277532482
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 500,
+      "hz": 100,
+      "ideal_phase_bounds": [
+        0.0,
+        0.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 500,
+          "hz": 100,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 2,
+          "guaranteed_run": 2,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 279.0245355344286
+        },
+        {
+          "speed_mm_s": 500,
+          "hz": 100,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 2,
+          "guaranteed_run": 1,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 140.8935773490679
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 500,
+      "hz": 120,
+      "ideal_phase_bounds": [
+        0.0,
+        0.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 500,
+          "hz": 120,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 3,
+          "guaranteed_run": 3,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 333.5215151309967
+        },
+        {
+          "speed_mm_s": 500,
+          "hz": 120,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 3,
+          "guaranteed_run": 1,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 168.73815785283628
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 500,
+      "hz": 150,
+      "ideal_phase_bounds": [
+        0.2690753936767578,
+        0.2693901062011719
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 500,
+          "hz": 150,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 4,
+          "guaranteed_run": 4,
+          "sufficient_phase_fraction": 0.11907539367675746,
+          "all_phase_speed_limit_mm_s": 414.4733391919182
+        },
+        {
+          "speed_mm_s": 500,
+          "hz": 150,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 4,
+          "guaranteed_run": 2,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 210.29928047668758
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 500,
+      "hz": 175,
+      "ideal_phase_bounds": [
+        0.9805879592895508,
+        0.9809551239013672
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 500,
+          "hz": 175,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 4,
+          "guaranteed_run": 4,
+          "sufficient_phase_fraction": 0.805587959289551,
+          "all_phase_speed_limit_mm_s": 481.21622795068123
+        },
+        {
+          "speed_mm_s": 500,
+          "hz": 175,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 4,
+          "guaranteed_run": 2,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 244.7463370658256
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 500,
+      "hz": 180,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 500,
+          "hz": 180,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 4,
+          "guaranteed_run": 4,
+          "sufficient_phase_fraction": 0.9428904724121097,
+          "all_phase_speed_limit_mm_s": 494.4874973370762
+        },
+        {
+          "speed_mm_s": 500,
+          "hz": 180,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 4,
+          "guaranteed_run": 2,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 251.6154455998089
+        }
+      ]
+    },
+    {
+      "speed_mm_s": 500,
+      "hz": 200,
+      "ideal_phase_bounds": [
+        1.0,
+        1.0
+      ],
+      "jitter_cases": [
+        {
+          "speed_mm_s": 500,
+          "hz": 200,
+          "jitter_ms": 0.5,
+          "losses": 0,
+          "guaranteed_ticks_before_loss": 5,
+          "guaranteed_run": 5,
+          "sufficient_phase_fraction": 1.0,
+          "all_phase_speed_limit_mm_s": 547.3173581636869
+        },
+        {
+          "speed_mm_s": 500,
+          "hz": 200,
+          "jitter_ms": 0.5,
+          "losses": 1,
+          "guaranteed_ticks_before_loss": 5,
+          "guaranteed_run": 2,
+          "sufficient_phase_fraction": 0.0,
+          "all_phase_speed_limit_mm_s": 279.0245355344286
+        }
+      ]
+    }
+  ],
+  "scope": "Uniform clock phase at constant speed, ideal binary sphere overlap. At most one missing scheduled tick per pass breaks adjacency. Jitter fractions are sufficient phase coverage under all allowed shifts. No sensor dynamics."
+}

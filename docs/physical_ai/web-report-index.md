@@ -387,3 +387,5 @@ WEB 400 · [Eight-lane contact map](pai-2-compression.md#eight-lane-contact-map)
 WEB 400 · [Continuous clearance](pai-2-compression.md#continuous-bounds-on-the-seven-clear-lanes) remained positive on the seven other nominal scan legs. No new report was submitted.
 
 WEB 400 · [Lane 2 contact boundaries](pai-2-compression.md#lane-2-contact-boundaries) establish at least 14.230 mm of continuous nominal interference in the archived export. No new submission.
+
+WEB 400 · [Sampling constraints](pai-2-compression.md#sampling-the-lane-2-sphere-contact) quantify a missed label after a lost tick. This is an offline timing model. No new report.
