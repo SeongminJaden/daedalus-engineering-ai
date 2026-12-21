@@ -1,0 +1,238 @@
+{
+  "cases": {
+    "2mm": {
+      "applied_final_integral_at_target_minus_static_nm": [
+        0.0006460400994057025,
+        -0.025553172816238146,
+        -0.012175780178799833,
+        3.2662367969826626e-05,
+        -0.004369351499720009,
+        -8.274067844530053e-08
+      ],
+      "component_clipped_static_torque_error_nm": [
+        -0.00010459801879368391,
+        -0.006247696501730182,
+        -0.005082099207940338,
+        0.0,
+        -0.0019833933853734553,
+        2.9163610511353874e-20
+      ],
+      "exceeding_joints": [
+        "j5_wrist_pitch"
+      ],
+      "forward_equilibrium_residual_rad_s2": 8.132394441238192e-14,
+      "integral_cap_headroom_rad_s2": [
+        2.98514163390946,
+        1.1935302020223704,
+        2.8187313894241255,
+        2.879262118237742,
+        -0.22670096975116039,
+        2.868273493262886
+      ],
+      "inverse_torque_residual_nm": 3.2526065174565133e-19,
+      "last_minus_required_rad_s2": [
+        0.005068447914399733,
+        -0.2828442404005731,
+        0.24117903905770674,
+        0.021385300240463687,
+        -0.22670096975116039,
+        -0.025404093297832345
+      ],
+      "prior_end_ticks": {
+        "combined": null,
+        "command": null,
+        "kinematic": null
+      },
+      "prior_status": "budget_exhausted",
+      "recorded_capped_updates_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        24,
+        0
+      ],
+      "recorded_integral_max_rad_s2": [
+        -0.0072221961648629845,
+        -0.31972300703368434,
+        2.1188620010294095,
+        0.10030143803919706,
+        5.0,
+        0.10632241343928185
+      ],
+      "recorded_integral_min_rad_s2": [
+        -0.012988182790881597,
+        -2.1364313744503862,
+        0.42244764963358117,
+        -0.09935258152179449,
+        -4.203333713879342,
+        -0.09201311782988879
+      ],
+      "recorded_last_rad_s2": [
+        -0.00978991817614036,
+        -2.0893140383782027,
+        0.42244764963358117,
+        -0.09935258152179449,
+        5.0,
+        0.10632241343928185
+      ],
+      "required_rad_s2": [
+        -0.014858366090540094,
+        -1.8064697979776296,
+        0.18126861057587443,
+        -0.12073788176225818,
+        5.22670096975116,
+        0.1317265067371142
+      ],
+      "static_torque_nm": [
+        -0.0,
+        3.521155449343735,
+        1.6672557619912678,
+        -0.0010754802957114859,
+        0.49803333142247086,
+        -5.3178423621569325e-18
+      ],
+      "torque_headroom_nm": 6.478844550656265,
+      "worst_joint": "j5_wrist_pitch"
+    },
+    "3mm": {
+      "applied_final_integral_at_target_minus_static_nm": [
+        -0.00020205125452693682,
+        -0.0009158050418500707,
+        0.002167202589333783,
+        -4.446218378535791e-05,
+        0.0018207536062624374,
+        1.1797836481870639e-07
+      ],
+      "component_clipped_static_torque_error_nm": [
+        6.114652098924858e-05,
+        0.0036523149260698773,
+        0.0029709232495189752,
+        0.0,
+        0.001159463694124896,
+        -1.7060990085124157e-20
+      ],
+      "exceeding_joints": [
+        "j5_wrist_pitch"
+      ],
+      "forward_equilibrium_residual_rad_s2": 3.4871717084333794e-14,
+      "integral_cap_headroom_rad_s2": [
+        2.9854093522173972,
+        1.2260792073913411,
+        2.8219974905156486,
+        2.881437575566788,
+        -0.132526177503558,
+        2.8706469438347217
+      ],
+      "inverse_torque_residual_nm": 6.505213034913027e-19,
+      "last_minus_required_rad_s2": [
+        0.0006661893532302864,
+        -0.10149760779589934,
+        -0.08602678631624541,
+        -0.16009325337438035,
+        0.7482226414764188,
+        0.16075705728067877
+      ],
+      "prior_end_ticks": {
+        "combined": null,
+        "command": null,
+        "kinematic": null
+      },
+      "prior_status": "budget_exhausted",
+      "recorded_capped_updates_by_joint": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "recorded_integral_max_rad_s2": [
+        0.015256837135833215,
+        1.6724231848127595,
+        -0.26402929580059675,
+        -0.04153082894116836,
+        3.895180522817459,
+        0.09500515647117952
+      ],
+      "recorded_integral_min_rad_s2": [
+        0.006421277555202595,
+        0.2380559498534056,
+        -1.9002804693496769,
+        -0.10251713528975052,
+        -4.384303536027139,
+        0.03140400111540056
+      ],
+      "recorded_last_rad_s2": [
+        0.015256837135833215,
+        1.6724231848127595,
+        -0.26402929580059675,
+        -0.04153082894116836,
+        -4.384303536027139,
+        0.03140400111540056
+      ],
+      "required_rad_s2": [
+        0.014590647782602929,
+        1.7739207926086589,
+        -0.17800250948435134,
+        0.11856242443321201,
+        -5.132526177503558,
+        -0.1293530561652782
+      ],
+      "static_torque_nm": [
+        -0.0,
+        3.708197911858802,
+        1.7131881016331096,
+        -0.0010754802957114859,
+        0.49803333142247086,
+        -5.3178423621569325e-18
+      ],
+      "torque_headroom_nm": 6.291802088141198,
+      "worst_joint": "j5_wrist_pitch"
+    }
+  },
+  "content_sha256": "766f86259e7717b1eef9045f47c3878adde312a352ed8738ae7a49cf16939e91",
+  "controller_static_torque_nm": [
+    0.0,
+    3.6155268736127004,
+    1.6904307151741969,
+    -0.0010754802957114859,
+    0.4980333314224709,
+    -5.3178423621569325e-18
+  ],
+  "controller_wall_mm": 2.5,
+  "hold_archive_sha256": "fc57da5861da43d033384a8f107c4a105a33e9da490cf55beebd39105e4bbb69",
+  "inertia_verification_error_kg_m2": 6.83481049534862e-16,
+  "joint_names": [
+    "j1_base_yaw",
+    "j2_shoulder",
+    "j3_elbow",
+    "j4_wrist_roll",
+    "j5_wrist_pitch",
+    "j6_tool_roll"
+  ],
+  "minimum_travel_margin_rad": 1.8800095192913782,
+  "payload_kg": 0.25,
+  "per_axis_integral_cap_rad_s2": [
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    5.0,
+    3.0
+  ],
+  "reference_tick": 72,
+  "schema": "daedalus.bc_second_compensation.v1",
+  "scope": "Target equilibrium with zero position error, velocity and desired acceleration. The full coupled midpoint-controller inertia maps an additive integral term to torque. Recorded integrals are from evolving hold states. Component clipping is a diagnostic; it does not minimize torque error or predict performance after a gain or cap change.",
+  "settings_archive_sha256": "00cc11568e683bd69a585c2e72cea2f6c8f3716f829e3a28827d1849e817c110",
+  "target_archive_sha256": "01b33cb9a4b2521c3ee1f3975fd8b7174d4b70146fecfd5317201fcd17c675f5",
+  "target_q_rad": [
+    -0.08325366449301268,
+    -0.5302147944696474,
+    1.259990480708622,
+    -0.017225213856162755,
+    -0.1402601629152677,
+    0.009528515883920194
+  ],
+  "torque_limit_nm": 10.0
+}

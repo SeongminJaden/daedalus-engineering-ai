@@ -3568,3 +3568,5 @@ At the first calibration stop, [continuing the controller state](pai-4-demonstra
 During the [second calibration move](pai-4-demonstrations.md#second-calibration-move), a constant integral contribution preserved the handoff. Both arms arrived above the static limits. Resume integration from the saved bias for the next dwell.
 
 The [second calibration dwell](pai-4-demonstrations.md#second-calibration-dwell) failed for both variants. Only the 2 mm arm reached an integral cap. Evaluate equilibrium compensation separately for the two plants.
+
+[Second-stop equilibrium](pai-4-demonstrations.md#static-compensation-at-the-second-stop) requires more than 5 rad/s² of wrist correction for both variants. The 3 mm transient never engaged this limit during the 72 commands.

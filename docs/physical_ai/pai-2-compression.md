@@ -15304,3 +15304,19 @@ For each of the 131 nominal stations we intersected mesh triangles at fixed X wi
 The 64-ray screen passed both sampled shifts but misses at least one contact over 26.464% of the phase period. At X = 569 mm the narrowest interval spans 45.960 µm. Uniform pitch must fit this width, giving a minimum of 88 rays for arbitrary phase in this nominal model. At a shift of 0.041598 mm, direct ray evaluation at X = 569 mm gave a positive vertical gap of 0.00000143 mm with 87 rays and −0.00423 mm with 88. The 87-ray distinction is sensitive to geometric perturbations. The result covers floating-point mesh sections at fixed stations, without camera noise or physical validation.
 
 Run `python -m scripts.workcell_probe_sections workcell_glb.low.glb` on the archived export to reproduce [section intervals](workcell-web-400-probe-sections.json) and check every earlier discrete phase.
+
+### Height sensitivity at the limiting station
+
+At X = 569 mm we varied the height of the sphere center and compared the fixed-X section with the nearest point on the full mesh. Positive lift increases clearance. The source remained clear for all 14 samples from −10 to +10 µm.
+
+| Lift (µm) | WEB 400 sphere gap (µm) | Fraction of lateral shifts detected with 88 rays |
+| ---: | ---: | ---: |
+| 0 | −7.796 | 100% |
+| 1 | −6.796 | 83.3% |
+| 5 | −2.797 | 11.7% |
+| 6 | −1.797 | 0% |
+| 8 | +0.203 | 0% |
+
+Bisection on the archived mesh placed the loss of full phase coverage near 0.0625 µm of lift. The fixed-X row lost its last intersection near 5.651 µm, while the sphere remained in contact until 7.797 µm. At +6 µm the nearest point was 0.240 mm ahead along X. Increasing lateral density cannot recover that contact in the center row. These numerical thresholds describe one mesh section and carry no inference about physical sensor precision.
+
+Run `python -m scripts.workcell_probe_height workcell_glb.low.glb` for [sampled heights and transition brackets](workcell-web-400-probe-height.json).

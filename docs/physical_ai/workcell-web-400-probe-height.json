@@ -1,0 +1,270 @@
+{
+  "schema": "daedalus.probe_height.v1",
+  "parent_sha256": "e97483c5f08f41d70ff56660abebfc080f701f54b4268e96a4287718b268bcbe",
+  "cases": {
+    "source": {
+      "samples": [
+        {
+          "lift_um": -10,
+          "gap_um": 118.78589025008068,
+          "nearest_dx_mm": 0.06565342451540346,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": -5,
+          "gap_um": 123.7858321494194,
+          "nearest_dx_mm": 0.06567752822843431,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": -1,
+          "gap_um": 127.78578566900478,
+          "nearest_dx_mm": 0.06569681119901816,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 0,
+          "gap_um": 128.78577404887182,
+          "nearest_dx_mm": 0.06570163194157885,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 1,
+          "gap_um": 129.7857624287406,
+          "nearest_dx_mm": 0.06570645268425324,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 2,
+          "gap_um": 130.78575080860765,
+          "nearest_dx_mm": 0.06571127342681393,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 3,
+          "gap_um": 131.78573918859016,
+          "nearest_dx_mm": 0.06571609416948831,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 4,
+          "gap_um": 132.7857275684572,
+          "nearest_dx_mm": 0.06572091491204901,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 5,
+          "gap_um": 133.78571594832601,
+          "nearest_dx_mm": 0.0657257356547234,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 6,
+          "gap_um": 134.78570432819305,
+          "nearest_dx_mm": 0.06573055639728409,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 7,
+          "gap_um": 135.78569270794816,
+          "nearest_dx_mm": 0.06573537713995847,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 8,
+          "gap_um": 136.78568108792888,
+          "nearest_dx_mm": 0.06574019788263286,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 9,
+          "gap_um": 137.78566946779767,
+          "nearest_dx_mm": 0.06574501862519355,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 10,
+          "gap_um": 138.7856578476647,
+          "nearest_dx_mm": 0.06574983936786793,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        }
+      ]
+    },
+    "export": {
+      "samples": [
+        {
+          "lift_um": -10,
+          "gap_um": -17.794072954272266,
+          "nearest_dx_mm": 0.23981501430341723,
+          "windows_mm": [
+            [
+              -0.12919496584758874,
+              -0.0030294172607704672
+            ]
+          ],
+          "phase_fraction_88": 1.0
+        },
+        {
+          "lift_um": -5,
+          "gap_um": -12.79490880710199,
+          "nearest_dx_mm": 0.2399049453325688,
+          "windows_mm": [
+            [
+              -0.10142710486878416,
+              -0.015189475331059688
+            ]
+          ],
+          "phase_fraction_88": 1.0
+        },
+        {
+          "lift_um": -1,
+          "gap_um": -8.795577477002325,
+          "nearest_dx_mm": 0.23997689015584456,
+          "windows_mm": [
+            [
+              -0.0789809625817477,
+              -0.024936756061010618
+            ]
+          ],
+          "phase_fraction_88": 1.0
+        },
+        {
+          "lift_um": 0,
+          "gap_um": -7.795744642843161,
+          "nearest_dx_mm": 0.23999487636172034,
+          "windows_mm": [
+            [
+              -0.07333647135145901,
+              -0.02737625943755642
+            ]
+          ],
+          "phase_fraction_88": 1.0
+        },
+        {
+          "lift_um": 1,
+          "gap_um": -6.7959118078828595,
+          "nearest_dx_mm": 0.24001286256759613,
+          "windows_mm": [
+            [
+              -0.06767861104768723,
+              -0.029816838933584694
+            ]
+          ],
+          "phase_fraction_88": 0.8329589865102567
+        },
+        {
+          "lift_um": 2,
+          "gap_um": -5.796078972348795,
+          "nearest_dx_mm": 0.24003084877335823,
+          "windows_mm": [
+            [
+              -0.06200728631210038,
+              -0.03225849597570982
+            ]
+          ],
+          "phase_fraction_88": 0.6544733874005934
+        },
+        {
+          "lift_um": 3,
+          "gap_um": -4.796246135901683,
+          "nearest_dx_mm": 0.24004883497923402,
+          "windows_mm": [
+            [
+              -0.05632240063952186,
+              -0.03470123199405603
+            ]
+          ],
+          "phase_fraction_88": 0.47566571020024917
+        },
+        {
+          "lift_um": 4,
+          "gap_um": -3.7964132989962707,
+          "nearest_dx_mm": 0.24006682118499612,
+          "windows_mm": [
+            [
+              -0.05062385636107185,
+              -0.03714504842120378
+            ]
+          ],
+          "phase_fraction_88": 0.2965337746770984
+        },
+        {
+          "lift_um": 5,
+          "gap_um": -2.7965804612897216,
+          "nearest_dx_mm": 0.2400848073908719,
+          "windows_mm": [
+            [
+              -0.04491155462047014,
+              -0.03958994669383453
+            ]
+          ],
+          "phase_fraction_88": 0.11707537438598337
+        },
+        {
+          "lift_um": 6,
+          "gap_um": -1.796747622893946,
+          "nearest_dx_mm": 0.2401027935967477,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 7,
+          "gap_um": -0.79691478392796,
+          "nearest_dx_mm": 0.2401207798025098,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 8,
+          "gap_um": 0.20291805595284984,
+          "nearest_dx_mm": 0.24013876600838557,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 9,
+          "gap_um": 1.2027508962919597,
+          "nearest_dx_mm": 0.24015675221426136,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        },
+        {
+          "lift_um": 10,
+          "gap_um": 2.2025837374304302,
+          "nearest_dx_mm": 0.24017473842002346,
+          "windows_mm": [],
+          "phase_fraction_88": 0.0
+        }
+      ],
+      "loss_brackets_um": {
+        "full_phase_88": [
+          0.0624847412109375,
+          0.06249427795410156
+        ],
+        "any_row_hit": [
+          5.651388168334961,
+          5.651397705078125
+        ],
+        "sphere_contact": [
+          7.797040939331055,
+          7.797050476074219
+        ]
+      }
+    }
+  },
+  "scope": "Nominal X=569 mm, Z=85 mm. Positive lift moves the probe upward. Floating-point transition brackets describe this mesh only."
+}

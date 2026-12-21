@@ -1456,3 +1456,5 @@ The [extended wrist holds](embodiment-behavior-clone-wrist-extension-v1.json) in
 The [second calibration move](embodiment-behavior-clone-ranked-leg-v1.json) shares the release trial split. Keep the two reference indices separate from the 76 elapsed controller updates. Motion completion and static readiness are distinct outcomes.
 
 Store both [second-stop timeouts](embodiment-behavior-clone-ranked-second-hold-v1.json) with their final integrals and velocities. Neither trial supplied a valid second static observation.
+
+Link the [tick 72 equilibrium calculation](embodiment-behavior-clone-second-compensation-v1.json) to both failed holds as a model diagnostic. Keep solved corrections separate from applied commands and sensor observations.

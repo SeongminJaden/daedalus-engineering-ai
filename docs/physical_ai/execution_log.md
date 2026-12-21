@@ -17718,3 +17718,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Both second holds](pai-4-demonstrations.md#second-calibration-dwell) timed out. Next compute the static acceleration compensation at reference tick 72 for each plant, compare with caps and final integral terms, and retain the failures before changing feedback or time.
 
 [WEB 400 sections](pai-2-compression.md#continuous-lateral-phase) required 88 uniform rays for arbitrary lateral phase on 131 nominal stations. Next quantify sensitivity to probe height at X = 569 mm and distinguish nominal coverage from robust coverage. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Equilibrium at the second stop and off-row contact
+
+[Static wrist correction](pai-4-demonstrations.md#static-compensation-at-the-second-stop) exceeds the cap for both plants. Next test a shared 5.3 rad/s² wrist allowance at the second stop. Replay the 2 mm arrival and reuse the unchanged 3 mm prefix. Score at 72 commands and allow up to 48 extra commands with carried states and overlapping dwell windows.
+
+[WEB 400 height sensitivity](pai-2-compression.md#height-sensitivity-at-the-limiting-station) exposed a 2.146 µm interval where no center-row density detects sphere contact. Next test longitudinally offset rows with curvature correction at +6 and +7 µm against independent sphere distances. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

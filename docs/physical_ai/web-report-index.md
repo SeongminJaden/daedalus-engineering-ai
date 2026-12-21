@@ -375,3 +375,5 @@ WEB 400 · [Lateral sampling](pai-2-compression.md#lateral-ray-spacing) recovere
 WEB 400 · [Grid alignment](pai-2-compression.md#grid-alignment-on-cable-2) changed contact recall at fixed ray count. This is a sampling effect in the offline check. No additional service issue.
 
 WEB 400 · [Continuous lateral phase](pai-2-compression.md#continuous-lateral-phase) exposed missed contacts between both passing 64-ray shifts. This is an offline validation result for the existing case.
+
+WEB 400 · [Height sensitivity](pai-2-compression.md#height-sensitivity-at-the-limiting-station) identifies off-row contact at +6 µm. This extends the offline check without a new service report.

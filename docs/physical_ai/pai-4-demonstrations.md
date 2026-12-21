@@ -1246,3 +1246,16 @@ At reference tick 72 we resumed integral feedback from the final moving command 
 Both trials exceeded 0.5 mm and 1 mm/s at the deadline. Neither clipped actuator torque or exceeded joint travel. The 2 mm arm ended at the wrist pitch cap of 5 rad/s². The 3 mm arm missed the deadline without reaching any cap. Compare the modeled equilibrium corrections before extending the hold. These residuals use computed gravity and do not establish sensor performance.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_ranked_second_hold` for the [second dwell records](embodiment-behavior-clone-ranked-second-hold-v1.json).
+
+### Static compensation at the second stop
+
+At reference tick 72 we solved the coupled controller inertia equation for the integral acceleration that balances gravity at the exact target with zero velocity. Both models carry a 250 g point load. Only wrist pitch required more than its ±5 rad/s² allowance.
+
+| Wall | Required wrist term | Recorded final term | Commands at cap | Static torque headroom |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | +5.227 rad/s² | +5.000 rad/s² | 24/72 | 6.479 N·m |
+| 3 mm | −5.133 rad/s² | −4.384 rad/s² | 0/72 | 6.292 N·m |
+
+An independent reconstruction from unit acceleration commands verified the inertia map. Forward dynamics at the uncapped solutions returned residuals below 10⁻¹⁰ rad/s². Both original timeouts remain. Raising the cap alone cannot alter the first 72 commands for the 3 mm arm because its integral never reached the old bound. Exact equilibrium and the finite dwell tolerances are separate tests.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_second_compensation` for the [equilibrium calculations](embodiment-behavior-clone-second-compensation-v1.json).
