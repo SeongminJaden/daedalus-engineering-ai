@@ -15771,3 +15771,17 @@ We added a common 25 µm X translation to all 36 observed bounding box centers f
 Residual translations ranged from 7.67 to 11.77 µm. Bushing 3-5 still read late over 10.70% of phases, with a directly sampled lower error bound of 51.50 µm. Neither configuration produced early readings. The mean gives each placement equal weight. Known correspondences and full mesh bounds exclude occlusion, rotation and sensor noise. These fractions describe this synthetic translation only.
 
 Run `python -m scripts.workcell_bore_registration workcell_glb.low.glb` on the archived export to reproduce the [paired registration records](workcell-bore-registration-v1.json).
+
+### Partial visibility of the upper rim
+
+On WEB export 400 we replaced bounding box centers with algebraic circle fits to overhead first hits. Each of 64 spokes samples radii from 17.5 to 20.5 mm in 25 µm steps. We retain hits within 2 mm of the source top and interpolate the outer transition at the interval midpoint. This selects the upper shoulder and excludes the lower flange. Two masks separately hide a 120° sector around +X or −X during registration. The 512-ray depth check remains unmasked. All cases retain the prior 25 µm X translation and leave out the target when estimating translation.
+
+| Visible spokes | Hidden sector | Sites with late readings | Mean late phase fraction across 36 sites |
+|---:|---|---:|---:|
+| 64 | None | 3 | 3.27% |
+| 43 | +X | 2 | 2.30% |
+| 43 | −X | 1 | 0.59% |
+
+Neither mask produced early readings. Equal visible counts gave different errors. The lower fractions under masking apply to this mesh and sampling orientation only. We assume known identities, isolated components and ideal rays. The masks simulate missing observations without modeling other parts in front of the rim.
+
+Run `python -m scripts.workcell_bore_occlusion workcell_glb.low.glb` on the archived export for the [per-site estimates](workcell-bore-occlusion-v1.json).

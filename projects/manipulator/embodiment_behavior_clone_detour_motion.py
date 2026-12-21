@@ -27,7 +27,9 @@ def protocol():
     return start,target,25
 
 
-def run(wall):
+def run(wall, *, plant_payload_kg=.25):
+    if not np.isfinite(plant_payload_kg) or plant_payload_kg<0:
+        raise ValueError("Invalid plant payload")
     fb,access=hold.fb,hold.access
     archive=fb.dynamics.load(*SOURCE)
     control=fb.dynamics.load(*hold.SOURCE)["cases"][f"{wall}mm"]
@@ -46,7 +48,7 @@ def run(wall):
         if fb.bc._digest(arm.model_dump(mode="json"))!=control[key]:
             raise ValueError("Changed plant or controller")
     delta=access.loaded.model.yaw_delta(plant.link("base_column"),access.loaded.model.source.DENSITY)
-    solve=partial(access.loaded.payload.acceleration,delta=delta,payload_kg=.25)
+    solve=partial(access.loaded.payload.acceleration,delta=delta,payload_kg=plant_payload_kg)
     expected=access.loaded.payload.torque(ctrl,q,v,fb.KP*(start-q)-fb.KD*v+feedback,None,delta=delta,payload_kg=.25)
     first=[]
     applied_history=[]

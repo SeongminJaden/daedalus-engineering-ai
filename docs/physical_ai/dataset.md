@@ -1520,3 +1520,5 @@ The [revised destination record](embodiment-behavior-clone-detour-damped-destina
 The [destination gain pairs](embodiment-behavior-clone-detour-proportional-v1.json) share arrival states and simulation lineage. Keep each pair in the same split and preserve the 3 mm baseline timeout as censored duration.
 
 [Revised detour histories](embodiment-behavior-clone-detour-revised-structure-v1.json) index 192 Hz samples by half-open stage intervals. Keep the final state separate because the next applied torque is unknown. Preserve both walls and their archived command sources in the same split.
+
+The [payload trials](embodiment-behavior-clone-detour-payload-v1.json) distinguish the mass used for feedback from the simulated load. Keep all three masses per starting state together. A timeout censors the return trajectory and leaves downstream structural labels unavailable.

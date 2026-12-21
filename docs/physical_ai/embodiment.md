@@ -3632,3 +3632,5 @@ A [25% integral gain increase](pai-4-demonstrations.md#shared-integral-gain-at-t
 The [destination gain comparison](pai-4-demonstrations.md#destination-proportional-gain) recovers the 3 mm simulation within one tick of each deadline. Recompute stress and deflection before ranking the walls.
 
 The [revised structural screen](pai-4-demonstrations.md#revised-detour-structural-screen) selects the 3 mm wall under the illustrative 150 kPa constraint. The 2 mm stress peak occurs outbound, before the controller changes at either hold.
+
+The [payload comparison](pai-4-demonstrations.md#payload-mismatch-at-detour-entry) limits the earlier structural selection to the nominal load. Both walls failed the first hold under both 10% load perturbations.

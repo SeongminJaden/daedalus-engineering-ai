@@ -18,19 +18,13 @@ def estimate(displacements, held_out):
     return np.median(points,axis=0)
 
 
-def study(export):
+def geometry(export,pin,names):
     prior = offset.phase.prior
-    load = prior.pixels.archive
-    anchor = load("workcell-bore-offset-v1.json",PARENT)
-    parent = load("workcell-bore-phase-v1.json",anchor["parent_sha256"])
-    sampling = load("workcell-bore-sampling-v1.json",parent["parent_sha256"])
-    pin = load("workcell-pin-visibility-400.json",sampling["pin_sha256"])
     raw = export.read_bytes()
     src = (prior.pixels.labels.ROOT/"complex-workcell-001.glb").read_bytes()
     if sha256(raw).hexdigest()!=pin["candidate_sha256"] or sha256(src).hexdigest()!=pin["source_sha256"]:
         raise ValueError("Wrong workcell")
     source = prior.pixels.labels.load(src)
-    names = sorted(sampling["cases"])
     meshes = {}
     for mesh in prior.pixels.labels.load(raw).dump():
         name = prior.bushing_name(mesh)
@@ -39,6 +33,18 @@ def study(export):
                 raise ValueError("Duplicate bushing")
             meshes[name] = mesh
     boxes = {n:prior.bounds(source,n) for n in names}
+    return boxes,meshes
+
+
+def study(export):
+    prior = offset.phase.prior
+    load = prior.pixels.archive
+    anchor = load("workcell-bore-offset-v1.json",PARENT)
+    parent = load("workcell-bore-phase-v1.json",anchor["parent_sha256"])
+    sampling = load("workcell-bore-sampling-v1.json",parent["parent_sha256"])
+    pin = load("workcell-pin-visibility-400.json",sampling["pin_sha256"])
+    names = sorted(sampling["cases"])
+    boxes,meshes = geometry(export,pin,names)
     shift = np.array([25.,0.])
     observed = {n:shift+1e6*(meshes[n].bounds-boxes[n]).mean(axis=0)[[0,2]] for n in names}
     cases = {}

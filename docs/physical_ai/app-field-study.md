@@ -975,3 +975,5 @@ Apply the [continuous phase calculation](pai-2-compression.md#continuous-angular
 For a future approved APP export, compare centered and shifted 512-ray rings against that export’s own contact bracket. The [WEB offsets](pai-2-compression.md#optical-center-sensitivity) define a control protocol only.
 
 For an approved APP comparison, preserve named bushing correspondences and report missing or merged instances before applying the [35-neighbor registration control](pai-2-compression.md#registration-from-neighboring-bushings). Reject incomplete layouts rather than fitting against the test site.
+
+For a future authorized export, compare [opposite upper rim masks](pai-2-compression.md#partial-visibility-of-the-upper-rim) at equal visible counts. Record any unbracketed edge as unavailable before fitting. The WEB result supplies no APP measurement.

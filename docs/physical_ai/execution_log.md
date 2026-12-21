@@ -17910,3 +17910,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Structural replay](pai-4-demonstrations.md#revised-detour-structural-screen) covered 1,432 simulated substeps. The 3 mm wall now meets both original deadlines and the exploratory 150 kPa screen. Next test sensitivity to payload mismatch with the controller model held at 250 g. Preserve timeouts before ranking designs.
 
 [Registration correction](pai-2-compression.md#registration-from-neighboring-bushings) reduced affected sites from four to one. Next isolate occlusion by deriving landmarks from visible top surfaces instead of complete mesh bounds. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB pricing and APP eligibility and billing remain unresolved.
+
+### 2026-12-22 KST — Payload mismatch and partial visibility
+
+[Load perturbations](pai-4-demonstrations.md#payload-mismatch-at-detour-entry) caused four first-hold timeouts under fixed 250 g compensation. Next compare matched mass compensation on the same 225 g and 275 g plants before attempting online estimation. Retain the same starts and deadlines.
+
+[Upper rim fitting](pai-2-compression.md#partial-visibility-of-the-upper-rim) showed different errors for opposing masks. Next check whether a fit uncertainty indicator can flag unreliable estimates without using the known shift. Reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain unresolved.

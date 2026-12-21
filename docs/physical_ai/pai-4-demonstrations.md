@@ -1674,3 +1674,20 @@ We replayed the applied torques at 192 Hz under a 250 g payload through both mot
 Under the earlier exploratory limits of 300 g, 150 kPa, 0.65 µm and 4.2 s, only the 3 mm wall met every limit and both 72-update deadlines. Previously neither qualified without extending the holds. The change in outcome follows from the revised controller across both holds. The 2 mm wall reaches its maximum stress before either hold.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_revised_structure` to reproduce the [load histories](embodiment-behavior-clone-detour-revised-structure-v1.json). Each sample uses the instantaneous response of a clamped tube at the start of a plant step. The model excludes joint compliance, vibration and peaks between samples. The limits are illustrative and provide no hardware qualification.
+
+### Payload mismatch at detour entry
+
+The controller assumed a 250 g point load throughout the outbound motion and first hold. We varied the simulated load at detour entry, preserving each wall’s initial positions, velocities and integral state. Both 250 g trials exactly reproduced the archived motion and hold. The 225 g and 275 g trials completed the outbound commands but none qualified for return.
+
+| Wall | Payload | Arrival error (mm) | Final position error (mm) | First hold |
+|---|---:|---:|---:|---|
+| 2 mm | 225 g | 14.82 | 1.01 | Timeout at 72 |
+| 2 mm | 250 g | 0.60 | 0.33 | Released at 62 |
+| 2 mm | 275 g | 16.21 | 29.99 | Timeout at 72 |
+| 3 mm | 225 g | 14.15 | 17.90 | Timeout at 72 |
+| 3 mm | 250 g | 0.52 | 0.25 | Released at 71 |
+| 3 mm | 275 g | 15.10 | 0.92 | Timeout at 72 |
+
+The 3 mm arm at 225 g passed the command residual window at tick 53 while missing the motion criterion. The residual uses the actual simulated load for diagnostic scoring only. The failed trials have no downstream structural verdict. These two perturbations do not establish a maximum admissible mismatch. Pickup dynamics remain outside this model.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_payload` for the [six paired trials](embodiment-behavior-clone-detour-payload-v1.json).

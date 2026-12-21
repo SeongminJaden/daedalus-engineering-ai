@@ -439,3 +439,5 @@ WEB 400 [pin rim sampling](pai-2-compression.md#angular-sampling-around-the-pin-
 Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensitivity) isolates a registration error in the offline measurement. No new service defect or duplicate submission.
 
 [Job 400 landmark correction](pai-2-compression.md#registration-from-neighboring-bushings) reduced affected sites from four to one under a synthetic shift. This offline measurement control does not warrant a new report.
+
+[Upper rim masks](pai-2-compression.md#partial-visibility-of-the-upper-rim) on job 400 isolate orientation-dependent registration error in offline analysis. No new service submission.

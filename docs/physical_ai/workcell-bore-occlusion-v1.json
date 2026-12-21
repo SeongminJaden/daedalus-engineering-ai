@@ -1,0 +1,1772 @@
+{
+  "schema": "daedalus.bore_occlusion.v1",
+  "parent_sha256": "12f2e73d8800c9bd1c1b21901e941f5d5b5f69377fe6a8b44e77df0477cd7235",
+  "shift_um": [
+    25.0,
+    0.0
+  ],
+  "cases": {
+    "full": {
+      "spokes": 64,
+      "sites": {
+        "bushing-0-0": {
+          "observed_um": [
+            33.060135957716845,
+            21.192069825129085
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-1": {
+          "observed_um": [
+            3.2789135411597394,
+            -4.218816863726852
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-2": {
+          "observed_um": [
+            -0.8604529396743974,
+            25.124723926464483
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-3": {
+          "observed_um": [
+            11.21323838717402,
+            35.20677021494887
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-4": {
+          "observed_um": [
+            9.169246806625763,
+            -3.94741005224822
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-5": {
+          "observed_um": [
+            24.701114919815137,
+            17.310219099593564
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-6": {
+          "observed_um": [
+            40.596528108610194,
+            -0.38537634655960445
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-7": {
+          "observed_um": [
+            35.706481947830326,
+            29.33050952939218
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-8": {
+          "observed_um": [
+            54.97010180508063,
+            8.41059474962674
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-0": {
+          "observed_um": [
+            -15.043961069798565,
+            1.8062681447713107
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-1": {
+          "observed_um": [
+            13.292363130009688,
+            46.70995786592551
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-2": {
+          "observed_um": [
+            20.220823270167944,
+            -10.667699526048924
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-3": {
+          "observed_um": [
+            12.67447792469981,
+            5.814993336711091
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.13607269078106637,
+            "phase_deg": 0.22737570941899815,
+            "depth_mm": 0.5567168237208264,
+            "error_lower_mm": 0.05130636170024783
+          }
+        },
+        "bushing-1-4": {
+          "observed_um": [
+            42.03342494066989,
+            6.582044087297099
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-5": {
+          "observed_um": [
+            27.33221236031928,
+            -7.884326752041633
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-6": {
+          "observed_um": [
+            8.303691066497844,
+            -7.695684015905379
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-7": {
+          "observed_um": [
+            36.74631937399895,
+            -40.20481573497728
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-8": {
+          "observed_um": [
+            51.44113461252539,
+            -12.27165699102432
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-0": {
+          "observed_um": [
+            46.28965149807461,
+            -11.001325911505418
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-1": {
+          "observed_um": [
+            34.46721818276444,
+            -6.871782462702397
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-2": {
+          "observed_um": [
+            6.183074109078373,
+            -11.916593520543486
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-3": {
+          "observed_um": [
+            -19.18628852559767,
+            44.757429284957986
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-4": {
+          "observed_um": [
+            7.3134991504213875,
+            -16.926309170434614
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-5": {
+          "observed_um": [
+            27.268993400158067,
+            53.0625472367264
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-6": {
+          "observed_um": [
+            13.836219439209806,
+            48.45053426803855
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-7": {
+          "observed_um": [
+            19.139730453716496,
+            15.838093880894846
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-8": {
+          "observed_um": [
+            -25.640884094155627,
+            36.810281190671134
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-0": {
+          "observed_um": [
+            -9.356811984444999,
+            36.54829049656875
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-1": {
+          "observed_um": [
+            56.861049925208995,
+            -2.722291346376223
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-2": {
+          "observed_um": [
+            -0.737018110671797,
+            38.94851347598859
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-3": {
+          "observed_um": [
+            38.82575840680054,
+            21.81096850885196
+          ],
+          "estimated_um": [
+            12.67447792469981,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-4": {
+          "observed_um": [
+            -11.409902473477878,
+            27.56309408322165
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-5": {
+          "observed_um": [
+            -26.16191045328673,
+            -39.71458672823671
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            14.213173287595104
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.8036155893751739,
+            "phase_deg": 0.24357009623810524,
+            "depth_mm": 0.13697638308596272,
+            "error_lower_mm": 0.0625705091045714
+          }
+        },
+        "bushing-3-6": {
+          "observed_um": [
+            4.467022380011139,
+            14.213173287595104
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-7": {
+          "observed_um": [
+            8.926917932690039,
+            34.95124083121676
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-8": {
+          "observed_um": [
+            -46.126810173065614,
+            51.34706916392748
+          ],
+          "estimated_um": [
+            13.292363130009688,
+            8.41059474962674
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.2359955791540437,
+            "phase_deg": 0.6480479624761207,
+            "depth_mm": 0.7427730981638403,
+            "error_lower_mm": 0.05140795690843625
+          }
+        }
+      }
+    },
+    "hide_positive_x": {
+      "spokes": 43,
+      "sites": {
+        "bushing-0-0": {
+          "observed_um": [
+            2.834128659520099,
+            25.86143657088453
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-1": {
+          "observed_um": [
+            10.149172788046524,
+            1.0779583122877205
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-2": {
+          "observed_um": [
+            -26.132078749684304,
+            32.10930559539732
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-3": {
+          "observed_um": [
+            -11.142565909174676,
+            46.84160731187059
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-4": {
+          "observed_um": [
+            0.5235953789543711,
+            -8.000540732250816
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-5": {
+          "observed_um": [
+            36.074686135889245,
+            3.9108722304274965
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-6": {
+          "observed_um": [
+            71.05729590611377,
+            0.4280354406839862
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-7": {
+          "observed_um": [
+            5.571749452172474,
+            42.03331512730204
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-8": {
+          "observed_um": [
+            24.53613280312108,
+            8.755240765572212
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-0": {
+          "observed_um": [
+            -47.61761355653527,
+            -3.526237439061586
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-1": {
+          "observed_um": [
+            -25.494365490481716,
+            37.02008003467086
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-2": {
+          "observed_um": [
+            38.45287364139585,
+            -16.95385038518225
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-3": {
+          "observed_um": [
+            34.36695368285525,
+            -11.474581632824457
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-4": {
+          "observed_um": [
+            54.36027775869724,
+            -4.0920749161703664
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-5": {
+          "observed_um": [
+            -15.152174079543403,
+            7.797960194787982
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-6": {
+          "observed_um": [
+            -52.5801850840189,
+            6.764226842984286
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-7": {
+          "observed_um": [
+            14.733597998516883,
+            -25.749995390442283
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-8": {
+          "observed_um": [
+            17.961072215272925,
+            -27.774815707018668
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-0": {
+          "observed_um": [
+            19.24152193397641,
+            7.366854480694722
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-1": {
+          "observed_um": [
+            93.25422348927704,
+            -13.269142101936795
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-2": {
+          "observed_um": [
+            12.421348155405997,
+            -24.008223390022188
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-3": {
+          "observed_um": [
+            -58.305771790225116,
+            52.273005104129346
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-4": {
+          "observed_um": [
+            -47.2245180832911,
+            -24.169407797131424
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-5": {
+          "observed_um": [
+            -50.62716680410939,
+            64.79610611261063
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-6": {
+          "observed_um": [
+            25.184801094204264,
+            35.80103842432903
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-7": {
+          "observed_um": [
+            -5.275711532820397,
+            -1.860500704002231
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-8": {
+          "observed_um": [
+            -77.37325615139407,
+            33.512191416090786
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-0": {
+          "observed_um": [
+            -6.463459162175505,
+            43.69349741056776
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-1": {
+          "observed_um": [
+            28.53279692171986,
+            -13.588246394478201
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-2": {
+          "observed_um": [
+            14.783701842848341,
+            26.17989424964377
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-3": {
+          "observed_um": [
+            47.47890089964559,
+            19.468183826325337
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-4": {
+          "observed_um": [
+            18.91552014094748,
+            30.927926276785918
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-5": {
+          "observed_um": [
+            -90.5248344643582,
+            -60.75490510060139
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.5498431451285521,
+            "phase_deg": 0.24181132722608178,
+            "depth_mm": 0.13201461339840126,
+            "error_lower_mm": 0.057608739417009946
+          }
+        },
+        "bushing-3-6": {
+          "observed_um": [
+            47.91724738474148,
+            3.6760439855367557
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            7.366854480694722
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-7": {
+          "observed_um": [
+            21.729850979696558,
+            32.97828076078512
+          ],
+          "estimated_um": [
+            10.149172788046524,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-8": {
+          "observed_um": [
+            -78.92890523741079,
+            46.708412085348584
+          ],
+          "estimated_um": [
+            12.421348155405997,
+            6.764226842984286
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.27992178311442184,
+            "phase_deg": 0.6490265163645909,
+            "depth_mm": 0.742592300917666,
+            "error_lower_mm": 0.05122715966226199
+          }
+        }
+      }
+    },
+    "hide_negative_x": {
+      "spokes": 43,
+      "sites": {
+        "bushing-0-0": {
+          "observed_um": [
+            26.052637450636485,
+            23.05564218900601
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-1": {
+          "observed_um": [
+            28.489534140506247,
+            -10.759594238061277
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-2": {
+          "observed_um": [
+            0.4810027205710302,
+            21.64382784443906
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-3": {
+          "observed_um": [
+            23.07796103770309,
+            41.671031911424315
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-4": {
+          "observed_um": [
+            9.55414960810787,
+            6.847822418575181
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-5": {
+          "observed_um": [
+            2.91064925043086,
+            18.395989210657177
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-6": {
+          "observed_um": [
+            31.591691747444475,
+            -4.675531122459564
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-7": {
+          "observed_um": [
+            83.06484491522058,
+            37.22940244158523
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-0-8": {
+          "observed_um": [
+            98.17555978075262,
+            -4.291251379466057
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-0": {
+          "observed_um": [
+            -2.5594708939952677,
+            7.133046244343305
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-1": {
+          "observed_um": [
+            41.16485510367088,
+            41.710867031436386
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-2": {
+          "observed_um": [
+            35.955919487151,
+            -6.183846105579698
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-3": {
+          "observed_um": [
+            14.464174989342975,
+            13.006735926669123
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-4": {
+          "observed_um": [
+            -3.5851006561769254,
+            25.342165274517196
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-5": {
+          "observed_um": [
+            33.61488366505013,
+            -23.686608249496565
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-6": {
+          "observed_um": [
+            29.838480603001337,
+            6.154048908398582
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-7": {
+          "observed_um": [
+            60.19081968094828,
+            -56.536240237308306
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-1-8": {
+          "observed_um": [
+            68.27122224446941,
+            -15.588599433514913
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-0": {
+          "observed_um": [
+            72.23932178931103,
+            -6.812189358463866
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-1": {
+          "observed_um": [
+            -12.371758729262396,
+            -26.15760834535116
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-2": {
+          "observed_um": [
+            -12.086824110639526,
+            -7.876293055717968
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-3": {
+          "observed_um": [
+            -10.179182435743835,
+            51.04826920833258
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-4": {
+          "observed_um": [
+            31.148859980458393,
+            -9.113121304876369
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-5": {
+          "observed_um": [
+            69.87517716433541,
+            63.073205647325466
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-6": {
+          "observed_um": [
+            16.51062486295314,
+            53.13060716118875
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-7": {
+          "observed_um": [
+            59.74404938158509,
+            -8.369883104911322
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-2-8": {
+          "observed_um": [
+            -10.945639826223,
+            61.2588049998125
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-0": {
+          "observed_um": [
+            11.66457472726747,
+            41.79673995509687
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-1": {
+          "observed_um": [
+            73.90032332184167,
+            13.027778264423189
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-2": {
+          "observed_um": [
+            -27.099692309851026,
+            52.25006679657894
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-3": {
+          "observed_um": [
+            12.838462124375862,
+            25.248364614783355
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-4": {
+          "observed_um": [
+            -26.222640453505573,
+            15.979476579776403
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-5": {
+          "observed_um": [
+            -1.1967751965370634,
+            -47.61104106059309
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            15.979476579776403
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.21357857976363215,
+            "phase_deg": 0.17722141041426226,
+            "depth_mm": 0.12735967274501991,
+            "error_lower_mm": 0.0529537987636286
+          }
+        },
+        "bushing-3-6": {
+          "observed_um": [
+            21.097242749495123,
+            57.53993724673244
+          ],
+          "estimated_um": [
+            16.51062486295314,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-7": {
+          "observed_um": [
+            7.1889768401612635,
+            27.386807470869982
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        },
+        "bushing-3-8": {
+          "observed_um": [
+            12.569809493834406,
+            95.04571914207342
+          ],
+          "estimated_um": [
+            21.097242749495123,
+            13.027778264423189
+          ],
+          "early": {
+            "phase_fraction": 0.0
+          },
+          "late": {
+            "phase_fraction": 0.0
+          }
+        }
+      }
+    }
+  },
+  "scope": "Isolated upper surface first hits within 2 mm of source top. 64 radial lines from 17.5 to 20.5 mm at 25 um pitch. Masks exclude cos(theta)>=0.5 or <=-0.5 from registration only. Algebraic circle fits, leave-one-out median. Known identities."
+}

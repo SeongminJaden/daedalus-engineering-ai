@@ -12,7 +12,9 @@ SOURCE=("embodiment-behavior-clone-detour-motion-v1.json",
 hold=leg.hold
 
 
-def run(wall, *, integral_gain=None, damping=hold.fb.KD):
+def run(wall, *, integral_gain=None, damping=hold.fb.KD, arrival=None, plant_payload_kg=.25):
+    if not np.isfinite(plant_payload_kg) or plant_payload_kg<0:
+        raise ValueError("Invalid plant payload")
     if not np.isfinite(damping) or damping < 0:
         raise ValueError("Expected finite nonnegative damping")
     parent=hold.fb.dynamics.load(*SOURCE)
@@ -20,7 +22,7 @@ def run(wall, *, integral_gain=None, damping=hold.fb.KD):
     gain=src["ki_s3"] if integral_gain is None else integral_gain
     if not np.isfinite(gain) or gain<0:
         raise ValueError("Expected finite nonnegative integral gain")
-    old=parent["cases"][f"{wall}mm"]
+    old=parent["cases"][f"{wall}mm"] if arrival is None else arrival
     control=hold.fb.dynamics.load(*hold.SOURCE)["cases"][f"{wall}mm"]
     if old["status"]!="complete":
         return dict(status="unreached", release_eligible=False,release_state=None)
@@ -41,7 +43,7 @@ def run(wall, *, integral_gain=None, damping=hold.fb.KD):
     target=np.array(parent["target_q_rad"])
     density=access.loaded.model.source.DENSITY
     delta=access.loaded.model.yaw_delta(ctrl.link("base_column"),density)
-    solve=partial(access.loaded.payload.acceleration,delta=delta,payload_kg=src["payload_kg"])
+    solve=partial(access.loaded.payload.acceleration,delta=delta,payload_kg=plant_payload_kg)
     joints=plant.actuated_joints()
     lo=np.array([j.lower_limit for j in joints])
     hi=np.array([j.upper_limit for j in joints])
@@ -54,7 +56,7 @@ def run(wall, *, integral_gain=None, damping=hold.fb.KD):
         request=access.loaded.payload.torque(ctrl,q,v,fb.KP*(target-q)-damping*v+feedback,
                                              None,delta=delta,payload_kg=src["payload_kg"])
         applied=np.clip(request,-10.,10.)
-        static=joint_torques(plant,q,density,tip_force_n=src["payload_kg"]*gravity_vector())
+        static=joint_torques(plant,q,density,tip_force_n=plant_payload_kg*gravity_vector())
         commands.append(dict(tick=tick,integral_rad_s2=feedback.tolist(),requested_nm=request.tolist(),
                              applied_nm=applied.tolist(),channel_residual_nm=(applied-static)[1:3].tolist()))
         for sub in range(4):
