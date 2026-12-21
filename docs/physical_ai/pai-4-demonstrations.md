@@ -1168,3 +1168,16 @@ We tested the first move of the 0, 36, 72 sequence with a centered 250 g load. B
 The 2 mm arm arrived within the 0.5 mm position tolerance, then drifted outside it. Neither arm sustained the required dwell. No torque command clipped, and sampled clearance exceeded 71 mm. Both trials stopped before the second move. This experiment holds mass and load position fixed. It does not test motion over the wider load envelope.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_ranked_stop` for the [approach and failed holds](embodiment-behavior-clone-ranked-stop-v1.json).
+
+### Integral feedback at reference tick 36
+
+We restarted from each actual arrival state with zero accumulated error. The shared controller used an integral gain of 48 s⁻³ with a per-joint acceleration cap of 3 rad/s². Both 250 g simulations ran for the original 72 updates.
+
+| Wall | PD final error | Integral final error | Integral final speed | Updates at cap | Peak residual in final 12 commands |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 3.539 mm | 6.011 mm | 4.269 mm/s | 46 | 2.907 mN·m |
+| 3 mm | 3.549 mm | 3.968 mm | 4.172 mm/s | 38 | 2.399 mN·m |
+
+Neither arm achieved the required motion or command window. Both finished farther from the target than under PD alone. The integral acceleration reached its cap while the actuator torque stayed below saturation. All sampled clearance checks passed. Residuals compare applied commands with simulated static torques at the issuing postures. No sensor readings or subsequent moves were generated.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_ranked_hold` for [the failed holds and command traces](embodiment-behavior-clone-ranked-hold-v1.json).

@@ -1,0 +1,1161 @@
+{
+  "schema": "daedalus.probe_route.v1",
+  "parent_sha256": "59cfea133a94e160e6f0f2494ff600d60e41efcf156fb52ab931e45baa2852af",
+  "lift_mm": 50.0,
+  "length_mm": 9663.0,
+  "cases": {
+    "source": {
+      "legs": [
+        {
+          "lane": 0,
+          "phase": "approach",
+          "start_mm": [
+            25,
+            833.6,
+            103
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            103
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 0,
+          "phase": "scan",
+          "start_mm": [
+            25,
+            783.6,
+            103
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            103
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.05001907348639634,
+            "upper_mm": 0.19573002599568667
+          }
+        },
+        {
+          "lane": 0,
+          "phase": "retract",
+          "start_mm": [
+            1125,
+            783.6,
+            103
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            103
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 0,
+          "phase": "transfer",
+          "start_mm": [
+            1125,
+            833.6,
+            103
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            94
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 49.969316394866496
+          }
+        },
+        {
+          "lane": 1,
+          "phase": "approach",
+          "start_mm": [
+            1125,
+            833.6,
+            94
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            94
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 1,
+          "phase": "scan",
+          "start_mm": [
+            1125,
+            783.6,
+            94
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            94
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.05001907348639634,
+            "upper_mm": 0.19573025230320518
+          }
+        },
+        {
+          "lane": 1,
+          "phase": "retract",
+          "start_mm": [
+            25,
+            783.6,
+            94
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            94
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 1,
+          "phase": "transfer",
+          "start_mm": [
+            25,
+            833.6,
+            94
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            85
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 49.9693255981355
+          }
+        },
+        {
+          "lane": 2,
+          "phase": "approach",
+          "start_mm": [
+            25,
+            833.6,
+            85
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            85
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 2,
+          "phase": "scan",
+          "start_mm": [
+            25,
+            783.6,
+            85
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            85
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.05001907348639634,
+            "upper_mm": 0.19573008257249924
+          }
+        },
+        {
+          "lane": 2,
+          "phase": "retract",
+          "start_mm": [
+            1125,
+            783.6,
+            85
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            85
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 2,
+          "phase": "transfer",
+          "start_mm": [
+            1125,
+            833.6,
+            85
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            76
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 46.712969224685395
+          }
+        },
+        {
+          "lane": 3,
+          "phase": "approach",
+          "start_mm": [
+            1125,
+            833.6,
+            76
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            76
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 3,
+          "phase": "scan",
+          "start_mm": [
+            1125,
+            783.6,
+            76
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            76
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.05001907348639634,
+            "upper_mm": 0.19573019572625938
+          }
+        },
+        {
+          "lane": 3,
+          "phase": "retract",
+          "start_mm": [
+            25,
+            783.6,
+            76
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            76
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 3,
+          "phase": "transfer",
+          "start_mm": [
+            25,
+            833.6,
+            76
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            67
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 39.47736940957368
+          }
+        },
+        {
+          "lane": 4,
+          "phase": "approach",
+          "start_mm": [
+            25,
+            833.6,
+            67
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            67
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 4,
+          "phase": "scan",
+          "start_mm": [
+            25,
+            783.6,
+            67
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            67
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.05001907348639634,
+            "upper_mm": 0.19573013914935977
+          }
+        },
+        {
+          "lane": 4,
+          "phase": "retract",
+          "start_mm": [
+            1125,
+            783.6,
+            67
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            67
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 4,
+          "phase": "transfer",
+          "start_mm": [
+            1125,
+            833.6,
+            67
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            58
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 32.863797043209864
+          }
+        },
+        {
+          "lane": 5,
+          "phase": "approach",
+          "start_mm": [
+            1125,
+            833.6,
+            58
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            58
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 5,
+          "phase": "scan",
+          "start_mm": [
+            1125,
+            783.6,
+            58
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            58
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.05001907348639634,
+            "upper_mm": 0.19573013914935977
+          }
+        },
+        {
+          "lane": 5,
+          "phase": "retract",
+          "start_mm": [
+            25,
+            783.6,
+            58
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            58
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 5,
+          "phase": "transfer",
+          "start_mm": [
+            25,
+            833.6,
+            58
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            49
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 27.176795387167346
+          }
+        },
+        {
+          "lane": 6,
+          "phase": "approach",
+          "start_mm": [
+            25,
+            833.6,
+            49
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            49
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 6,
+          "phase": "scan",
+          "start_mm": [
+            25,
+            783.6,
+            49
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            49
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.05001907348639634,
+            "upper_mm": 0.1957301108609233
+          }
+        },
+        {
+          "lane": 6,
+          "phase": "retract",
+          "start_mm": [
+            1125,
+            783.6,
+            49
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            49
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 6,
+          "phase": "transfer",
+          "start_mm": [
+            1125,
+            833.6,
+            49
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            40
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 22.85384009530494
+          }
+        },
+        {
+          "lane": 7,
+          "phase": "approach",
+          "start_mm": [
+            1125,
+            833.6,
+            40
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            40
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        },
+        {
+          "lane": 7,
+          "phase": "scan",
+          "start_mm": [
+            1125,
+            783.6,
+            40
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            40
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.05001907348639634,
+            "upper_mm": 0.19573008257249924
+          }
+        },
+        {
+          "lane": 7,
+          "phase": "retract",
+          "start_mm": [
+            25,
+            783.6,
+            40
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            40
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.22346858978278306
+          }
+        }
+      ],
+      "support_lower": {
+        "stem_mm": 10.127611880164253,
+        "flange_mm": 131.96673663221645
+      }
+    },
+    "export": {
+      "legs": [
+        {
+          "lane": 0,
+          "phase": "approach",
+          "start_mm": [
+            25,
+            833.6,
+            103
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            103
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.35388355255133774
+          }
+        },
+        {
+          "lane": 0,
+          "phase": "scan",
+          "start_mm": [
+            25,
+            783.6,
+            103
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            103
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.031601238250800634,
+            "upper_mm": 0.25802874059738556
+          }
+        },
+        {
+          "lane": 0,
+          "phase": "retract",
+          "start_mm": [
+            1125,
+            783.6,
+            103
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            103
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.35388355255133774
+          }
+        },
+        {
+          "lane": 0,
+          "phase": "transfer",
+          "start_mm": [
+            1125,
+            833.6,
+            103
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            94
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 49.95692833563194
+          }
+        },
+        {
+          "lane": 1,
+          "phase": "approach",
+          "start_mm": [
+            1125,
+            833.6,
+            94
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            94
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.19277219772345688
+          }
+        },
+        {
+          "lane": 1,
+          "phase": "scan",
+          "start_mm": [
+            1125,
+            783.6,
+            94
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            94
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.031601238250800634,
+            "upper_mm": 0.30875285602115277
+          }
+        },
+        {
+          "lane": 1,
+          "phase": "retract",
+          "start_mm": [
+            25,
+            783.6,
+            94
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            94
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.273357677459785
+          }
+        },
+        {
+          "lane": 1,
+          "phase": "transfer",
+          "start_mm": [
+            25,
+            833.6,
+            94
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            85
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 49.95304030111475
+          }
+        },
+        {
+          "lane": 2,
+          "phase": "approach",
+          "start_mm": [
+            25,
+            833.6,
+            85
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            85
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.515054512023994
+          }
+        },
+        {
+          "lane": 2,
+          "phase": "scan",
+          "start_mm": [
+            25,
+            783.6,
+            85
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            85
+          ],
+          "ball": {
+            "status": "contact",
+            "upper_mm": -0.004709403037265858,
+            "vertex_mm": [
+              577.5430202484131,
+              770.2600955963135,
+              84.3927264213562
+            ]
+          }
+        },
+        {
+          "lane": 2,
+          "phase": "retract",
+          "start_mm": [
+            1125,
+            783.6,
+            85
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            85
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.35388355255133774
+          }
+        },
+        {
+          "lane": 2,
+          "phase": "transfer",
+          "start_mm": [
+            1125,
+            833.6,
+            85
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            76
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 46.70830552105822
+          }
+        },
+        {
+          "lane": 3,
+          "phase": "approach",
+          "start_mm": [
+            1125,
+            833.6,
+            76
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            76
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.11218671798712876
+          }
+        },
+        {
+          "lane": 3,
+          "phase": "scan",
+          "start_mm": [
+            1125,
+            783.6,
+            76
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            76
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.031601238250800634,
+            "upper_mm": 0.22263546178711557
+          }
+        },
+        {
+          "lane": 3,
+          "phase": "retract",
+          "start_mm": [
+            25,
+            783.6,
+            76
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            76
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.19277219772345688
+          }
+        },
+        {
+          "lane": 3,
+          "phase": "transfer",
+          "start_mm": [
+            25,
+            833.6,
+            76
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            67
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 39.47406965221406
+          }
+        },
+        {
+          "lane": 4,
+          "phase": "approach",
+          "start_mm": [
+            25,
+            833.6,
+            67
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            67
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.273357677459785
+          }
+        },
+        {
+          "lane": 4,
+          "phase": "scan",
+          "start_mm": [
+            25,
+            783.6,
+            67
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            67
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.031601238250800634,
+            "upper_mm": 0.17815561400533042
+          }
+        },
+        {
+          "lane": 4,
+          "phase": "retract",
+          "start_mm": [
+            1125,
+            783.6,
+            67
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            67
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.19277219772345688
+          }
+        },
+        {
+          "lane": 4,
+          "phase": "transfer",
+          "start_mm": [
+            1125,
+            833.6,
+            67
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            58
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 32.862312898712936
+          }
+        },
+        {
+          "lane": 5,
+          "phase": "approach",
+          "start_mm": [
+            1125,
+            833.6,
+            58
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            58
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.35388355255133774
+          }
+        },
+        {
+          "lane": 5,
+          "phase": "scan",
+          "start_mm": [
+            1125,
+            783.6,
+            58
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            58
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.11218671798712876,
+            "upper_mm": 0.2602494973464715
+          }
+        },
+        {
+          "lane": 5,
+          "phase": "retract",
+          "start_mm": [
+            25,
+            783.6,
+            58
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            58
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.19277219772345688
+          }
+        },
+        {
+          "lane": 5,
+          "phase": "transfer",
+          "start_mm": [
+            25,
+            833.6,
+            58
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            49
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 27.17770961003952
+          }
+        },
+        {
+          "lane": 6,
+          "phase": "approach",
+          "start_mm": [
+            25,
+            833.6,
+            49
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            49
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.19277219772345688
+          }
+        },
+        {
+          "lane": 6,
+          "phase": "scan",
+          "start_mm": [
+            25,
+            783.6,
+            49
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            49
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.02138117056066413,
+            "upper_mm": 0.25930468481704416
+          }
+        },
+        {
+          "lane": 6,
+          "phase": "retract",
+          "start_mm": [
+            1125,
+            783.6,
+            49
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            49
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.02138117056066413
+          }
+        },
+        {
+          "lane": 6,
+          "phase": "transfer",
+          "start_mm": [
+            1125,
+            833.6,
+            49
+          ],
+          "end_mm": [
+            1125,
+            833.6,
+            40
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 22.857778547640102
+          }
+        },
+        {
+          "lane": 7,
+          "phase": "approach",
+          "start_mm": [
+            1125,
+            833.6,
+            40
+          ],
+          "end_mm": [
+            1125,
+            783.6,
+            40
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.35388355255133774
+          }
+        },
+        {
+          "lane": 7,
+          "phase": "scan",
+          "start_mm": [
+            1125,
+            783.6,
+            40
+          ],
+          "end_mm": [
+            25,
+            783.6,
+            40
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.11218671798712876,
+            "upper_mm": 0.25783699604952126
+          }
+        },
+        {
+          "lane": 7,
+          "phase": "retract",
+          "start_mm": [
+            25,
+            783.6,
+            40
+          ],
+          "end_mm": [
+            25,
+            833.6,
+            40
+          ],
+          "ball": {
+            "status": "clear",
+            "lower_mm": 0.43446903228766587
+          }
+        }
+      ],
+      "support_lower": {
+        "stem_mm": 10.115834374885665,
+        "flange_mm": 131.97591574751186
+      }
+    }
+  },
+  "scope": "Prescribed rigid path at +100 \u00b5m. Reuse archived horizontal sweeps. Continuous segment bounds include translations and 2.5 degree support tilt. Motion continues through modeled contact. No robot reach or force model."
+}

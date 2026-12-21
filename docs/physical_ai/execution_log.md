@@ -17682,3 +17682,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [First ranked stop](pai-4-demonstrations.md#reaching-the-first-ranked-stop) failed both holds at reference tick 36 despite low terminal speed. Next replay a bounded integral hold from both actual arrival states using the previous 48 s⁻³ gain. Check motion and residual windows and retain the original deadline.
 
 [Mount study](pai-2-compression.md#probe-mount-and-rail-interference) confirmed rail contact on both geometries at 15 mm. Next assess a complete inspection path with approach and retract segments at each end, preserving the original 150 mm stem and keeping all three probe parts separate. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain unresolved.
+
+### 2026-12-21 KST — Ranked integral hold and inspection path
+
+[Integral holds](pai-4-demonstrations.md#integral-feedback-at-reference-tick-36) reached the cap on 46 and 38 updates and missed both windows. Next calculate the joint acceleration bias required for static equilibrium at the target with the shared controller. Compare it against the cap and actual accumulated terms before another dynamic run.
+
+[Complete path](pai-2-compression.md#complete-inspection-path) isolated a single lane 2 contact on the returned scene. Next derive a bounded local height correction for that scan and check all connecting segments. Preserve nominal collision evidence separately. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

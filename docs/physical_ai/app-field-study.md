@@ -899,3 +899,5 @@ The [sphere offset cases](workcell-web-400-sphere-offsets.json) show that six WE
 The [rigid support control](workcell-web-400-probe-stem.json) adds a 150 mm stem to the ball without altering its path. Preserve separate ball and stem results for any APP return.
 
 The [flange control](workcell-web-400-probe-mount.json) identifies rail contact with the short 15 mm stem on both models. Use the original 150 mm support for paired cable sweeps and keep this contact control separate.
+
+Use the same [31-segment inspection path](workcell-web-400-probe-route.json) on future APP geometry. Report transitions separately from horizontal scans and separate ball contact from stem or mount interference.

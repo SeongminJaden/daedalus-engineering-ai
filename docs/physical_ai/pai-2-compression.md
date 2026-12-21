@@ -15216,3 +15216,19 @@ We placed a cylindrical flange of radius 25 mm and height 20 mm at the upper end
 At X = 575 mm, a point on rail 0 lies inside the vertical 15 mm configuration on both lanes 6 and 7 at +100 µm ball clearance. This contact occurs in both meshes. A 20 mm stem was the shortest tested configuration with a clearance bound above 2 mm. The lower bounds concern the flange only and exclude the rest of the robot.
 
 Run `python -m scripts.workcell_probe_mount workcell_glb.low.glb` with job 400 for [the rail points and lane bounds](workcell-web-400-probe-mount.json).
+
+### Complete inspection path
+
+We connected the eight +100 µm scans in alternating directions. Each starts with a 50 mm vertical approach and ends with a 50 mm retraction. Seven 9 mm transfers connect adjacent lanes at the raised height. The 31 segments total 9,663 mm. The tool retains the 13.5 mm ball radius, 150 mm stem and 25 mm flange radius.
+
+| Segment or component | Source clearance bound | WEB 400 clearance bound |
+| --- | ---: | ---: |
+| Ball during approach | ≥0.223 mm | ≥0.112 mm |
+| Ball during retraction | ≥0.223 mm | ≥0.021 mm |
+| Ball during transfer | ≥22.853 mm | ≥22.857 mm |
+| Stem throughout | ≥10.127 mm | ≥10.115 mm |
+| Flange throughout | ≥131.966 mm | ≥131.975 mm |
+
+We reused the horizontal sweep results because reversing direction preserves the swept volume. All 31 source segments cleared. On the export, only the horizontal scan of lane 2 intersected the ball. The bounds include the registration envelope and support tilt up to 2.5°. The prescribed path continues through that contact for comparison. Robot reach, contact forces and stopping behavior remain untested.
+
+Run `python -m scripts.workcell_probe_route workcell_glb.low.glb` with job 400 for [the route and component bounds](workcell-web-400-probe-route.json).
