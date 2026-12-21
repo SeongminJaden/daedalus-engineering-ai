@@ -789,3 +789,5 @@ Keep the [20 µm visual agreement rule](pai-2-compression.md#can-visual-agreemen
 For future comparisons, preserve tray identities and coordinate frames. The [registration control](pai-2-compression.md#registration-at-the-cell-or-tray-centroid) assumes independent tray datums. Missing transforms would prevent direct reuse of the control without an external mapping.
 
 For a later camera trial, use the [140 mm reference spacing](pai-2-compression.md#two-fiducials-per-tray) as the first synthetic control. Measure localization error before applying the 5 µm assumption to any rendered or physical observation.
+
+The [synthetic camera control](pai-2-compression.md#pixel-sampling-of-paired-tray-marks) identifies a 2048 px noise-sensitive case and a 4096 px comparison. Record field width, noise, spot profile and detection failures separately when testing rendered marks.

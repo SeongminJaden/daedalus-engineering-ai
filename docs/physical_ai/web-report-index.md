@@ -253,3 +253,5 @@ Job 400 · The [visual agreement screen](pai-2-compression.md#can-visual-agreeme
 Job 400 · [Cell and tray registration](pai-2-compression.md#registration-at-the-cell-or-tray-centroid) is a synthetic control for an external positioning system. No service retest.
 
 Job 400 · The [two-point registration control](pai-2-compression.md#two-fiducials-per-tray) uses hypothetical fiducials on the source layout. It adds no WEB observation.
+
+Job 400 · [Paired spot sampling](pai-2-compression.md#pixel-sampling-of-paired-tray-marks) tests a hypothetical external camera using the source tray dimensions. It uses no WEB image output.

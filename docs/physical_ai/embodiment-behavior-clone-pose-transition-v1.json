@@ -1,0 +1,164 @@
+{
+  "cases": {
+    "mirrored_positive": {
+      "end_q_rad": [
+        -0.08325366449304543,
+        2.6179938779914944,
+        0.5235987755982988,
+        -0.007866302358000819,
+        -0.2895759806784855,
+        -3.08001334538303e-19
+      ],
+      "end_shoulder_sensitivity_nm_per_kg": -2.352683793561837,
+      "first_failed_samples": {
+        "ground_m": {
+          "link": "upper_arm",
+          "margin": -0.011836147724744839,
+          "tick": 0,
+          "time_s": 0.0
+        },
+        "self_stock_m": {
+          "margin": -0.02418348069236261,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "envelope_overlap",
+          "tick": 0,
+          "time_s": 0.0
+        }
+      },
+      "minimum_continuous_travel_margin_rad": 0.5220061220085057,
+      "passes_primary": false,
+      "start_q_rad": [
+        -0.08325366449304543,
+        -0.7587051692492058,
+        1.3765612013418929,
+        -0.007866302358000819,
+        -0.2895759806784855,
+        -3.08001334538303e-19
+      ],
+      "travel_limiting_joint": "j2_shoulder",
+      "worst": {
+        "ground_m": {
+          "link": "upper_arm",
+          "margin": -0.011836147724744839,
+          "tick": 0,
+          "time_s": 0.0
+        },
+        "self_pedestal_m": {
+          "margin": 0.07336135286260788,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "separated",
+          "tick": 112,
+          "time_s": 1.1666666666666667
+        },
+        "self_stock_m": {
+          "margin": -0.02418348069236261,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "envelope_overlap",
+          "tick": 0,
+          "time_s": 0.0
+        },
+        "torque_nm": {
+          "joint": "j2_shoulder",
+          "margin": 6.7911336691115505,
+          "signed_nm": -3.2088663308884495,
+          "tick": 167,
+          "time_s": 1.7395833333333333
+        }
+      }
+    },
+    "selected_negative": {
+      "end_q_rad": [
+        -0.08325366449304543,
+        -2.6179938779914944,
+        -0.5235987755982988,
+        -0.007866302358000819,
+        -0.2895759806784855,
+        -3.08001334538303e-19
+      ],
+      "end_shoulder_sensitivity_nm_per_kg": -2.352683793561837,
+      "first_failed_samples": {
+        "ground_m": {
+          "link": "upper_arm",
+          "margin": -0.011836147724744839,
+          "tick": 0,
+          "time_s": 0.0
+        },
+        "self_stock_m": {
+          "margin": -0.02418348069236261,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "envelope_overlap",
+          "tick": 0,
+          "time_s": 0.0
+        }
+      },
+      "minimum_continuous_travel_margin_rad": 0.5220061220085057,
+      "passes_primary": false,
+      "start_q_rad": [
+        -0.08325366449304543,
+        -0.7587051692492058,
+        1.3765612013418929,
+        -0.007866302358000819,
+        -0.2895759806784855,
+        -3.08001334538303e-19
+      ],
+      "travel_limiting_joint": "j2_shoulder",
+      "worst": {
+        "ground_m": {
+          "link": "tool_flange",
+          "margin": -0.4251750772779676,
+          "tick": 101,
+          "time_s": 1.0520833333333333
+        },
+        "self_pedestal_m": {
+          "margin": 0.014858793063821025,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "separated",
+          "tick": 81,
+          "time_s": 0.84375
+        },
+        "self_stock_m": {
+          "margin": -0.059721066741166486,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "envelope_overlap",
+          "tick": 59,
+          "time_s": 0.6145833333333334
+        },
+        "torque_nm": {
+          "joint": "j2_shoulder",
+          "margin": 7.134830969889785,
+          "signed_nm": -2.8651690301102146,
+          "tick": 192,
+          "time_s": 2.0
+        }
+      }
+    }
+  },
+  "content_sha256": "5b5389a9713c3a3764a4345add990d3e7fb140dc1d07238f76868475a2571222",
+  "duration_s": 2.0,
+  "payload_kg": 0.0,
+  "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+  "sample_count": 193,
+  "schema": "daedalus.bc_pose_transition.v1",
+  "scope": "Direct unwrapped rest-to-rest joint quintics. Joint travel extrema occur at endpoints. Sampled rigid torque includes link inertia and gravity. Moving links are solid outer stock boxes along local +X. Compare a 90 mm square vertical pedestal from base to shoulder with the model's local +X base box for self-clearance. Adjacent joints and mounting contact with ground excluded. World Y=0 plane; positive signed gap required. Guarded separating-axis margins certify sampled box separation only. Geometry contact and negative ground margin describe synthetic envelopes. No continuous clearance or torque certificate, detailed joint solids, cables or hardware.",
+  "source_sha256": "bc3f46f3e35afbb44c63e232a4e8ef2f16bfa77c297bc86319966865a072865c",
+  "split": "development",
+  "torque_limit_nm": 10.0
+}

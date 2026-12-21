@@ -14419,3 +14419,17 @@ The negative bound for the shorter pair leaves 16 sites unresolved if translatio
 Subtracting this bound from each centred clearance leaves positive clearance at all 36 sites for both spacings. Only the 140 mm pair meets the separate yaw specification. This analysis assumes exact nominal mark locations and rigid planar motion. Actual camera precision, mark visibility and robot positioning error remain unmeasured.
 
 Run `python -m scripts.workcell_fiducial_budget` for [site bounds and attainable yaw examples](workcell-fiducial-budget-400.json).
+
+### Pixel sampling of paired tray marks
+
+We simulated two bright Gaussian spots 140 mm apart across a 180 mm orthographic field. Each spot has a 60 µm standard deviation and a peak intensity of 220 counts. We integrated the profile over square pixels, added Gaussian read noise, rounded to 8 bits and computed the intensity centroid of pixels at or above 10 counts. A 17 × 17 window was centred on the known nearest pixel. This isolates localization from detection.
+
+| Image width | Pixel pitch | Pairs within 5 µm without noise | Pairs within 5 µm with noise | Largest noisy point error |
+| --- | ---: | ---: | ---: | ---: |
+| 1024 px | 175.78 µm | 68/256 | 46/256 | 25.65 µm |
+| 2048 px | 87.89 µm | 256/256 | 237/256 | 6.53 µm |
+| 4096 px | 43.95 µm | 256/256 | 256/256 | 2.59 µm |
+
+Both marks must meet the radial error limit at each of 16 × 16 subpixel translations. The noisy cases use a standard deviation of two counts and one realization per mark per translation. Only the 4096 px case passed at every sampled phase with noise. The finite sweep cannot establish a worst-case bound. Scale, lens distortion, background and occlusion are absent.
+
+Run `python -m scripts.workcell_mark_sampling` for the [phase counts and worst sampled offsets](workcell-mark-sampling-400.json).

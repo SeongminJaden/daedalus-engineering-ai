@@ -17352,3 +17352,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Pose selection](pai-4-demonstrations.md#designing-the-second-calibration-pose) reduced both signed endpoint errors below 0.22 mm. The mirrored +150°/+30° candidate has identical shoulder mass sensitivity and raises the forearm origin from 53.5 to 246.5 mm. Next screen both calibration transitions with link geometry, base plane, self-clearance and torque checks. Preserve failures and distinguish sampled clearances from continuous guarantees.
 
 [Paired fiducials](pai-2-compression.md#two-fiducials-per-tray) at 140 mm met the assumed yaw bound under 5 µm localization error. Next relate this requirement to image sampling, field of view and marker localization with a synthetic camera before claiming feasibility. WEB remains at 17 New reports without replies, changelog 2.0.16. No service run or provisioning pending verified pricing and APP eligibility.
+
+### Calibration access and marker sampling — 2026-12-21 KST
+
+[Both calibration transitions](pai-4-demonstrations.md#clearance-during-calibration-motion) failed the ground envelope at the shared start. Next reconcile the base and pedestal representation with the CAD and kinematic frames. Evaluate a raised support on the mirrored path and frozen trajectory, explicitly separating translated task coordinates from fixed world targets. Preserve the original failures.
+
+[Marker sampling](pai-2-compression.md#pixel-sampling-of-paired-tray-marks) met the 5 µm limit for 237/256 noisy pairs at 2048 px and 256/256 at 4096 px. Next propagate actual paired image errors to tray poses and insertion clearance, distinguishing failed localization thresholds from actual contacts. WEB reports remain New (17, no replies), release 2.0.16. No credit use or provisioning pending pricing and APP eligibility.

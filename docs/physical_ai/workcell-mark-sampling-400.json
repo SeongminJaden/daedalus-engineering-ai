@@ -1,0 +1,156 @@
+{
+  "schema": "daedalus.workcell_mark_sampling.v1",
+  "parent_sha256": "9e79633a5c330578cbf21c034391ef75b5cd2a989ea648cce38b3fea5e4e3763",
+  "span_um": 140000.0,
+  "tolerance_um": 5.0,
+  "field_um": 180000,
+  "sigma_um": 60,
+  "seed": 400,
+  "cases": [
+    {
+      "width_px": 1024,
+      "pitch_um": 175.78125,
+      "read_noise_counts": 0,
+      "phase_count": 256,
+      "pass_pairs": 68,
+      "peak_error_um": 16.479542422119934,
+      "peak_abs_yaw_mrad": 0.13951436122643557,
+      "worst_phase_index": 54,
+      "worst_phase_px": [
+        -0.28125,
+        -0.09375
+      ],
+      "worst_errors_um": [
+        [
+          -0.04069010416607455,
+          16.4794921875
+        ],
+        [
+          -5.4931640625,
+          -3.051757812499999
+        ]
+      ]
+    },
+    {
+      "width_px": 1024,
+      "pitch_um": 175.78125,
+      "read_noise_counts": 2,
+      "phase_count": 256,
+      "pass_pairs": 46,
+      "peak_error_um": 25.650727237479447,
+      "peak_abs_yaw_mrad": 0.13078965408755722,
+      "worst_phase_index": 81,
+      "worst_phase_px": [
+        -0.15625,
+        -0.40625
+      ],
+      "worst_errors_um": [
+        [
+          0.4771839488648677,
+          1.098632812499996
+        ],
+        [
+          -24.840472495717414,
+          6.396149935787675
+        ]
+      ]
+    },
+    {
+      "width_px": 2048,
+      "pitch_um": 87.890625,
+      "read_noise_counts": 0,
+      "phase_count": 256,
+      "pass_pairs": 256,
+      "peak_error_um": 4.9534886138847245,
+      "peak_abs_yaw_mrad": 0.030425179665190323,
+      "worst_phase_index": 68,
+      "worst_phase_px": [
+        -0.21875,
+        -0.21875
+      ],
+      "worst_errors_um": [
+        [
+          -2.480686301046253,
+          4.287568649443069
+        ],
+        [
+          -1.6030384230636407,
+          1.2775835380368712
+        ]
+      ]
+    },
+    {
+      "width_px": 2048,
+      "pitch_um": 87.890625,
+      "read_noise_counts": 2,
+      "phase_count": 256,
+      "pass_pairs": 237,
+      "peak_error_um": 6.532977896937037,
+      "peak_abs_yaw_mrad": 0.06413085823966141,
+      "worst_phase_index": 196,
+      "worst_phase_px": [
+        0.28125,
+        -0.21875
+      ],
+      "worst_errors_um": [
+        [
+          3.3388342063922494,
+          5.615334927151978
+        ],
+        [
+          -0.35400390624884537,
+          2.2338867187500004
+        ]
+      ]
+    },
+    {
+      "width_px": 4096,
+      "pitch_um": 43.9453125,
+      "read_noise_counts": 0,
+      "phase_count": 256,
+      "pass_pairs": 256,
+      "peak_error_um": 1.2776287764900667,
+      "peak_abs_yaw_mrad": 0.006903473355711344,
+      "worst_phase_index": 1,
+      "worst_phase_px": [
+        -0.46875,
+        -0.40625
+      ],
+      "worst_errors_um": [
+        [
+          0.439812155335062,
+          0.8706485523897052
+        ],
+        [
+          -0.9388203523585936,
+          0.8665746572066314
+        ]
+      ]
+    },
+    {
+      "width_px": 4096,
+      "pitch_um": 43.9453125,
+      "read_noise_counts": 2,
+      "phase_count": 256,
+      "pass_pairs": 256,
+      "peak_error_um": 2.5905017856004964,
+      "peak_abs_yaw_mrad": 0.023871618435173013,
+      "worst_phase_index": 0,
+      "worst_phase_px": [
+        -0.46875,
+        -0.46875
+      ],
+      "worst_errors_um": [
+        [
+          1.0621726633841533,
+          -2.3627290861118153
+        ],
+        [
+          0.07601379618749071,
+          0.1238259136895648
+        ]
+      ]
+    }
+  ],
+  "scope": "Synthetic orthographic image patches with known nearest-pixel windows. One seeded Gaussian noise draw per phase and mark. No lens error, occlusion, background or scale uncertainty. Sample maxima only."
+}

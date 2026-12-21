@@ -391,3 +391,20 @@ Sensitivity separation rose from 0.248607 to 4.307912 N·m/kg. With a 1 mN·m er
 Both revised cases met both 1 mm limits at 192 and 384 Hz without clipping. The table uses 384 Hz. The clean endpoint error was 0.123 mm. An error in one direction partly cancels the residual on this trajectory. These two trials do not establish general tracking robustness. Calibration transitions, collision clearance and hardware performance remain unverified.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_pose_design` for the [pose selection and paired traces](embodiment-behavior-clone-pose-design-v1.json).
+
+### Clearance during calibration motion
+
+The earlier tracking test began after calibration. Can the arm move from the first measurement to the second? We compared the selected shoulder and elbow angles of −150° and −30° with their positive mirror. Both give the same static shoulder mass sensitivity. Each transition used a direct two-second rest-to-rest quintic in joint space.
+
+**Both transitions fail the ground check at the first pose.** The upper arm stock envelope extends 11.836 mm below the assumed Y = 0 mounting plane before motion starts. The negative route also carries the tool flange through that plane.
+
+| Second hold | Minimum sampled ground gap | Minimum nonadjacent separating margin with vertical pedestal | Peak requested torque |
+| --- | ---: | ---: | ---: |
+| −150°, −30° | −425.175 mm | 14.859 mm | 2.865 N·m |
+| +150°, +30° | −11.836 mm | 73.361 mm | 3.209 N·m |
+
+The minimum joint travel margin is 0.522 rad throughout both monotone paths. Torque and box separation were checked at 193 samples per path. The model uses solid outer link boxes, excludes adjacent pairs and assumes a vertical 90 mm square pedestal. Substituting the stock base box along local X produces nonadjacent overlaps on both paths. The base representation needs resolution before either path can qualify for a physical trial.
+
+The tracking result remains conditional on acquiring the two measurements. These sampled checks do not establish continuous clearance or physical collision.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_pose_transition` for the [first failures and limiting samples](embodiment-behavior-clone-pose-transition-v1.json).

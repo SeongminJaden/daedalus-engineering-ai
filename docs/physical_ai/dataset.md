@@ -1334,3 +1334,5 @@ The [paired sensor record](embodiment-behavior-clone-elbow-calibration-v1.json) 
 The [calibration replay](embodiment-behavior-clone-calibration-replay-v1.json) keeps the clean reference and both signed perturbations linked to one plant, checkpoint and trajectory. Both failures remain in the development set.
 
 The [pose design record](embodiment-behavior-clone-pose-design-v1.json) links both original failures to revised replays under the same trajectory hash and reading error signs. The calibration grid is synthetic.
+
+The [transition record](embodiment-behavior-clone-pose-transition-v1.json) retains both rejected paths, their first failing samples and the limiting link or joint under two base representations.

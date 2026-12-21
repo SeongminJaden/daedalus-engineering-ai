@@ -3450,3 +3450,5 @@ The [paired sensor comparison](pai-4-demonstrations.md#does-the-elbow-improve-lo
 The [closed-loop calibration experiment](pai-4-demonstrations.md#calibration-error-in-closed-loop) tests whether a controller identified from two noisy holds still tracks the same learned motion on the unloaded arm.
 
 The [second-pose design](pai-4-demonstrations.md#designing-the-second-calibration-pose) changes the calibration procedure while holding the learned reference and physical design fixed. Both signed errors passed on the unloaded development trajectory.
+
+The [calibration transition check](pai-4-demonstrations.md#clearance-during-calibration-motion) rejects both tested paths at the common initial pose under the assumed mounting plane. Tracking success alone leaves calibration access unresolved.
