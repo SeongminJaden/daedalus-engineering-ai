@@ -3285,3 +3285,17 @@ Run `python -m projects.manipulator.embodiment_riser_bracket_wall_mass`. The rep
 | Reference fit | 8.3561 mm | 154.71 µm | 2.693 mrad | 0.95962 µm |
 
 Both runs met the sampled criteria and confirmed dwell at 2.25 s. At 4 s, signed Y error changed from +433.93 to −147.11 µm. The smaller endpoint norm therefore includes a reversal of the dominant error component. Transfer RMS moved closer to the 8.42 mm limit. The original 5.94 mm reference still had the smallest final position error at 57.81 µm.
+
+### Estimator geometry on the thicker forearm
+
+The [estimator experiment](embodiment-riser-bracket-wall-estimator-v1.json) supplies the simulated wall thickness to the payload fit. It reproduces the original 48 observation intervals and update at tick 49. The plant and beam model use 5.96 mm throughout. Torque compensation retains 5.94 mm and prediction retains 5.92 mm.
+
+| Estimation rule | Applied mass | Transfer RMS | Final Y error | Final position norm | Final angle error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5.92 mm model | 551.518 g | 8.271 mm | +433.93 µm | 438.51 µm | 6.148 mrad |
+| Fixed reference | 550.045 g | 8.356 mm | −147.11 µm | 154.71 µm | 2.693 mrad |
+| 5.96 mm model | 550.462 g | 8.330 mm | +17.81 µm | 55.27 µm | 3.672 mrad |
+
+All three runs met the dwell criterion at 2.25 s without clipping. Using the known wall in the fit reduced terminal position error by 87.4% relative to the original estimate. The fixed reference retained the smallest angular error and the original fit had the lowest transfer RMS. The new run reached 0.9601 µm peak modeled displacement.
+
+Run `python -m projects.manipulator.embodiment_riser_bracket_wall_estimator`. This comparison assumes exact knowledge of the simulated section on one trajectory. Real measurements would introduce uncertainty in wall thickness.

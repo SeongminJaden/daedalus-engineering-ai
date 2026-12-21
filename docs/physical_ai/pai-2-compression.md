@@ -14017,3 +14017,18 @@ At 40 µm the origin alone reversed every clearance decision. All 36 bushings re
 For pitch *p* in metres, each projected vertex moves by at most √2 × (*p*/2 + 2⁻²⁴) m including float32 storage below 2 m. The same bound applies to corresponding points on each triangle by convex combination, and hence to the minimum distance from a fixed axis. At 20 µm the bound is 14.227 µm, below every source gap. At 40 µm it cannot guarantee a positive gap. This bound assumes preserved face correspondence.
 
 Run `python -m scripts.workcell_position_grid`. The experiment models planar rounding locally. It makes no inference about the service encoder or dynamic insertion.
+
+### Rounding before or after placement
+
+In the [paired workcell experiment](workcell-instance-grid-v1.json), a 19.96 mm pin is checked on each original axis. The [shared scene](workcell-reuse-001.glb) stores one bushing at the first site and translates it to 35 more sites. We round the stored coordinates once, export the scene and verify all decoded transforms, mesh bindings and triangle indices. The comparison rounds each [original placement](complex-workcell-001.glb) in world coordinates. A third calculation applies each translation to the identical prototype in float64 before rounding and converting to float32. This isolates the operation order from small differences in the original vertices.
+
+The 70 mm spacing spans whole grid steps at 20, 40 and 80 µm. The two orders agreed at both tested origins for those pitches. At 36 µm, a 70 mm translation spans 1,944 and 4/9 steps, changing the grid phase.
+
+| 36 µm grid origin | World clear | Shared clear | World minimum gap | Shared minimum gap |
+| --- | ---: | ---: | ---: | ---: |
+| Zero | 16/36 | 36/36 | −3.617 µm | +1.903 µm |
+| Half step | 0/36 | 0/36 | −3.871 µm | −3.862 µm |
+
+All 36 bushings remained closed in the decoded shared scenes. The third calculation reproduced every world-space pass and failure across the eight conditions. The half-step control shows the risk of repeating a single unfavorable rounded profile at every site. These are local projected distances. The service encoder and physical insertion remain untested by this comparison.
+
+Run `python -m scripts.workcell_instance_grid`. The six earlier world controls are linked by archive digest.

@@ -1242,3 +1242,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Wall contrast](embodiment.md#bracket-wall-contrast) pairs a stored half-step reference with one new plant simulation. The command hash identifies the shared input. Preserve the parent hash and split assignment across the pair. The two section records carry simulated forearm mass and bending properties. Score the forearm mass cap separately from tracking and structural limits.
 
 [Fixed payload estimate](embodiment.md#fixed-payload-estimate) records the live simulated fit and the mass supplied to the adaptation ramp in separate fields. The intervention shares its initial observations with the 5.96 mm control. Group both with the original wall pair in all data splits and count the archived trajectories once.
+
+[Estimator geometry](embodiment.md#estimator-geometry-on-the-thicker-forearm) records the section used by each model, the common pre-update observation digest and the signed base-frame Y error. The known wall is privileged simulation information. Keep the three cases together and count only the geometry-corrected replay as new.

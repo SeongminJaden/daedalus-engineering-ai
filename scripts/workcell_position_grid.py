@@ -22,6 +22,13 @@ def trial(raw, centers, baseline, pitch_um, phase):
     decoded = load(blob)
     if set(decoded.geometry) != set(scene.geometry):
         raise ValueError("Changed geometry roster")
+    if set(decoded.graph.nodes_geometry) != set(scene.graph.nodes_geometry):
+        raise ValueError("Changed node roster")
+    for node in scene.graph.nodes_geometry:
+        pose, key = scene.graph[node]
+        after, decoded_key = decoded.graph[node]
+        if key != decoded_key or not np.array_equal(pose, after):
+            raise ValueError("Changed instance transform or mesh binding")
     for name, mesh in scene.geometry.items():
         out = decoded.geometry[name]
         if (np.abs(mesh.vertices).max() >= 2 or not np.array_equal(mesh.faces, out.faces)

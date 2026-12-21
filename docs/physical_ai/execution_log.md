@@ -17164,3 +17164,11 @@ The [protocol](embodiment.md#frozen-transfer-protocol) fixes 12 conditions per f
 [Fixed payload estimate](embodiment.md#fixed-payload-estimate) reduced the 5.96 mm plant endpoint error to 154.71 µm with 63.88 µm transfer RMS margin. Next test an estimator that accounts for the actual 5.96 mm section using the original observation window. Keep torque and predictor geometry unchanged, compare against both archived 5.96 mm cases and retain the signed Y residual.
 
 [Workcell position grid](pai-2-compression.md#workcell-position-grid) reversed all 36 projected pin decisions at 40 µm by shifting the grid origin. Next compare world-space rounding with local rounding of the shared bushing prototype at the same pitches. Preserve instance transforms and check decoded axes against the same source. No new organizer email, uploads or spending. Live replies and APP eligibility remain unverified.
+
+### Estimator geometry and instance placement — 2026-12-21 KST
+
+[Estimator geometry](embodiment.md#estimator-geometry-on-the-thicker-forearm) reduced terminal position error from 438.51 to 55.27 µm. Next evaluate the 5.96 mm estimator with a zero-origin velocity grid, matching the existing 5.94 mm grid study. Preserve the half-step result as the reference and test whether the orientation tradeoff persists.
+
+[Placement order](pai-2-compression.md#rounding-before-or-after-placement) changed 20 projected insertion decisions at 36 µm. The signed-in WEB check confirmed 23 completed jobs through 619, no queued work, 16 New reports without replies and changelog 2.0.16. Guide refresh through the document connector and public fetch was unavailable. No submission or spending. APP eligibility remains unverified.
+
+Next open both guides interactively and check whether the shared workcell qualifies for a distinct WEB test against job 400. Verify the source digest against submission history, inspect the quote and compare mesh reuse, registration, clearance and label depth after decoding any new result. Keep the APP comparator separate.

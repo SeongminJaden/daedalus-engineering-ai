@@ -699,3 +699,5 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 [Single gate edge transition](pai-2-compression.md#single-gate-edge-transition) separates fixed-path failure from infeasibility after replanning on two local GLBs.
 
 [Workcell position grid](pai-2-compression.md#workcell-position-grid) supplies a local positive control and a failure control at the same pitch for a future APP clearance check. Record closure and signed clearance separately. These local variants have no APP observations.
+
+[Placement order](pai-2-compression.md#rounding-before-or-after-placement) provides a local control for future APP testing. Record shared mesh bindings, instance transforms and each fixed-axis gap. Compare the decoded asset with the original axes even if its mesh count changes. No APP run has taken place.

@@ -1,6 +1,6 @@
 # WEB issue evidence index
 
-The [execution log](execution_log.md) records 16 manual submissions through 18 December 2026. All 16 were last observed as New without replies. Current status is unverified. This table groups observations by reported mechanism. Automatic attachments, local controls and additional measurements do not count as submissions.
+The [execution log](execution_log.md) records 16 manual submissions through 18 December 2026. On 21 December 2026 all 16 were still New with empty reply fields. This table groups observations by reported mechanism. Automatic attachments, local controls and additional measurements do not count as submissions.
 
 | Job | Reported observation | Follow-up criterion |
 |---|---|---|
@@ -164,3 +164,5 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 [Single gate edge transition](pai-2-compression.md#single-gate-edge-transition) separates fixed-path failure from infeasibility after replanning on two local GLBs.
 
 [Workcell position grid](pai-2-compression.md#workcell-position-grid) uses the job 400 source locally. A half-pitch origin change at 40 µm reverses 36 projected clearance decisions with no loss of closure. This control does not identify a WEB failure mechanism.
+
+[Placement order](pai-2-compression.md#rounding-before-or-after-placement) changed 20 of 36 projected insertion outcomes in a local control. No additional report was submitted.

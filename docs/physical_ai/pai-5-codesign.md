@@ -214,3 +214,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Wall contrast](embodiment.md#bracket-wall-contrast) shows why endpoint precision needs a separate score. Adding 2.454 g to the simulated forearm reduced transfer RMS and peak elastic displacement while final position error rose from 57.81 to 438.51 µm. Both cases satisfied the registered criteria.
 
 [Fixed payload estimate](embodiment.md#fixed-payload-estimate) reduced terminal position error on the same thicker plant while consuming 85.35 µm of transfer RMS margin. The signed Y residual crossed zero. Compare both metrics before selecting a geometry correction.
+
+[Estimator geometry](embodiment.md#estimator-geometry-on-the-thicker-forearm) gave the lowest terminal position error among three simulated 5.96 mm cases. The other two led on transfer RMS and endpoint orientation respectively. Preserve all three objectives in design comparisons.
