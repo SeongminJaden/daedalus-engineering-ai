@@ -1470,3 +1470,5 @@ The [angle perturbations](embodiment-behavior-clone-release-uncertainty-v1.json)
 Keep [sufficient angular radii](embodiment-behavior-clone-release-guarantee-v1.json) separate from the observed ambiguity examples. Intermediate radii have no guaranteed classification from this study.
 
 The [independent encoder fits](embodiment-behavior-clone-encoder-box-v1.json) share the reported angles and six readings. Retain the two distinct possible true pose histories and fixed hypothetical loads as one ambiguous observation.
+
+The [fixed-bias examples](embodiment-behavior-clone-encoder-bias-v1.json) use one calibration vector and load per hypothesis across the full pose triple. Preserve them separately from independent pose errors.

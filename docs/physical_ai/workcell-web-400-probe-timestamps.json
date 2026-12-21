@@ -1,0 +1,89 @@
+{
+  "schema": "daedalus.probe_timestamps.v1",
+  "parent_sha256": "9822c894f479b2a62537323b5479a0200ed986a41265c3a9c8f3634e26179fc1",
+  "duration_ms": 56.92100524902344,
+  "threshold_ms": 40.0,
+  "max_interval_ms": 7.0,
+  "phase_count": 256,
+  "cases": [
+    {
+      "hz": 180,
+      "clear_gap_ms": 0,
+      "clean_passes": {
+        "span": 256,
+        "contiguous": 256
+      },
+      "loss_passes": {
+        "span": 3328,
+        "contiguous": 1343
+      },
+      "loss_trials": 3328
+    },
+    {
+      "hz": 180,
+      "clear_gap_ms": 8,
+      "clean_passes": {
+        "span": 256,
+        "contiguous": 0
+      },
+      "loss_passes": {
+        "span": 3328,
+        "contiguous": 0
+      },
+      "loss_trials": 3328
+    },
+    {
+      "hz": 200,
+      "clear_gap_ms": 0,
+      "clean_passes": {
+        "span": 256,
+        "contiguous": 256
+      },
+      "loss_passes": {
+        "span": 3584,
+        "contiguous": 1890
+      },
+      "loss_trials": 3584
+    },
+    {
+      "hz": 200,
+      "clear_gap_ms": 8,
+      "clean_passes": {
+        "span": 256,
+        "contiguous": 0
+      },
+      "loss_passes": {
+        "span": 3584,
+        "contiguous": 0
+      },
+      "loss_trials": 3584
+    },
+    {
+      "hz": 250,
+      "clear_gap_ms": 0,
+      "clean_passes": {
+        "span": 256,
+        "contiguous": 256
+      },
+      "loss_passes": {
+        "span": 4352,
+        "contiguous": 2363
+      },
+      "loss_trials": 4352
+    },
+    {
+      "hz": 250,
+      "clear_gap_ms": 8,
+      "clean_passes": {
+        "span": 256,
+        "contiguous": 0
+      },
+      "loss_passes": {
+        "span": 4352,
+        "contiguous": 0
+      },
+      "loss_trials": 4352
+    }
+  ],
+  "scope": "Geometric inner duration at 250 mm/s and synthetic split control. Uniform phase midpoints. Ideal clock, each single omission including guard ticks. Counts are deterministic trial totals, not failure probabilities."
+}

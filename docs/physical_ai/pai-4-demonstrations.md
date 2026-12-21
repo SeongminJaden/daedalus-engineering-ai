@@ -1338,3 +1338,16 @@ A reported angle can correspond to different true configurations under competing
 A linear program proposed angle changes for the two loads from the exact-pose comparison. Nonlinear gravity calculations at the resulting joint angles verified that both models could produce the same six readings. The overlap examples give upper bounds on the minimum error needed for ambiguity. The sufficient radii describe a static model with calibrated offsets. No encoder accuracy was measured.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_encoder_box` for [independent fits and torque predictions](embodiment-behavior-clone-encoder-box-v1.json).
+
+### Fixed encoder bias across poses
+
+Each wall hypothesis now uses one six-joint bias vector across the start and both simulated releases. A linear program jointly proposed constant angle offsets, mass and tool-frame first moments. Nonlinear replay checked each proposed load and bias against the six common torque readings. The fixed load stays within 200–300 g and ±100 mm per tool axis.
+
+| Trajectory | Sufficient radius inherited from independent fits | Pose-dependent example | Fixed-bias example | Largest reading error in fixed fit |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 0.001057° | 0.026052° | 0.195257° | 0.972 mN·m |
+| 3 mm | 0.001645° | 0.038029° | 0.304288° | 0.987 mN·m |
+
+A constant calibration error can therefore produce ambiguous readings even without independent perturbations at each pose. The independent search and fixed-bias search used different load proposals. Their examples establish existence and cannot quantify the improvement from calibration or the minimum bias for overlap.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_encoder_bias` for [fixed offsets and competing loads](embodiment-behavior-clone-encoder-bias-v1.json).

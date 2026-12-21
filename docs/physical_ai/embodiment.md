@@ -3582,3 +3582,5 @@ The [release uncertainty study](pai-4-demonstrations.md#angle-uncertainty-at-rel
 The [sufficient release bounds](pai-4-demonstrations.md#sufficient-angle-bounds-at-release) assume both wall models share one true pose at each stop. Independent fits to the same uncertain encoder readings need a separate bound.
 
 [Independent fits to encoder readings](pai-4-demonstrations.md#independent-fits-to-encoder-readings) reduce the common sufficient per-joint radius to 0.001057°. Test whether a fixed calibration offset across stops changes the ambiguity examples.
+
+[Constant encoder offsets](pai-4-demonstrations.md#fixed-encoder-bias-across-poses) still admit ambiguous load fits. To compare calibration and repeatability, allow matched load freedom in both searches.

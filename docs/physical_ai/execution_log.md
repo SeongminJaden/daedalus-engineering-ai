@@ -17760,3 +17760,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Independent encoder fits](pai-4-demonstrations.md#independent-fits-to-encoder-readings) give sufficient radii of 0.001057° and 0.001645°. Next constrain angle errors to one fixed bias vector per wall across all three poses. Check nonlinear overlap against the independent controls and preserve uncertainty if the search fails.
 
 [WEB 400 sampling](pai-2-compression.md#sampling-the-lane-2-sphere-contact) requires ten scheduled hits to guarantee five consecutive hits after one loss. Next test a timestamp-based detector against separated contact runs and missed ticks to avoid bridging genuine clearance. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Fixed encoder bias and split contact controls
+
+[Fixed bias examples](pai-4-demonstrations.md#fixed-encoder-bias-across-poses) reproduce ambiguous readings with one offset vector per wall. Next jointly optimize loads in a matched comparison of fixed offsets and pose-dependent repeatability. Verify nonlinear readings and retain failed searches.
+
+[Timestamp trials](pai-2-compression.md#timestamp-gaps-and-split-contacts) rejected synthetic split runs but lost continuous events after a missing tick. Next distinguish indeterminate gaps from observed clearance using a three-way detector and test short hidden interruptions. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

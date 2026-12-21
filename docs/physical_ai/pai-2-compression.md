@@ -15417,3 +15417,17 @@ For independent timestamp errors up to ±0.5 ms we removed 1 ms from the guarant
 At 180 Hz with one loss, the sufficient speed ceiling is 251.615 mm/s. The source has no nominal contact. These labels describe ideal binary overlap and omit sensor response and probe deflection. A missed label cannot establish clearance.
 
 Run `python -m scripts.workcell_probe_sampling` for [phase and speed bounds](workcell-web-400-probe-sampling.json) at 125, 250 and 500 mm/s.
+
+### Timestamp gaps and split contacts
+
+At 250 mm/s the archived lane 2 inner contact interval spans 56.921 ms. We constructed a separate synthetic control by inserting 8 ms of clearance at its midpoint. An illustrative detector requires 40 ms of recorded contact and restarts after either a negative reading or a timestamp gap exceeding 7 ms. We tested 256 clock phases per rate, first with complete streams and then removing each scheduled sample in turn, including guard samples.
+
+| Rate | Continuous interval accepted after one omission | Split control accepted after one omission |
+| --- | ---: | ---: |
+| 180 Hz | 1,343 / 3,328 | 0 / 3,328 |
+| 200 Hz | 1,890 / 3,584 | 0 / 3,584 |
+| 250 Hz | 2,363 / 4,352 | 0 / 4,352 |
+
+With complete streams the detector accepted all continuous trials and rejected every split control. Measuring only the first-to-last hit span accepted every split control even with a missing tick. Resetting on long gaps prevents this false merge but loses some continuous events. These counts describe the specified clock and omission grid. They exclude jitter, physical sensor response and any estimate of field failure probability.
+
+Run `python -m scripts.workcell_probe_timestamps` for the [timestamp trials](workcell-web-400-probe-timestamps.json).

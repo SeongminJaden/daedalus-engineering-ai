@@ -925,3 +925,5 @@ For any future APP mesh, recompute [continuous scan bounds](pai-2-compression.md
 On a future APP export, record both the guaranteed contact length and the unresolved boundary intervals using the [lane 2 protocol](pai-2-compression.md#lane-2-contact-boundaries). Recompute face candidates from the new mesh.
 
 For future APP comparisons, use the measured contact bounds of each export in the [five-hit timing calculation](pai-2-compression.md#sampling-the-lane-2-sphere-contact). Record missing scheduled ticks separately from negative contact samples.
+
+Use the [split-contact timing control](pai-2-compression.md#timestamp-gaps-and-split-contacts) to test whether a future APP analysis merges separate contact runs. Label injected gaps separately from geometric clearance.
