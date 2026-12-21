@@ -15272,3 +15272,19 @@ We sampled the lower surface of a 13.5 mm radius sphere along the same 131 stati
 For the original route on the archived WEB 400 export, 65 rays in one row detected all sampled contacts. Five rows of 33 rays still missed one. No configuration reported contact on the source or either corrected route. Results depend on grid alignment and cannot certify continuous clearance or predict camera performance.
 
 Run `python -m scripts.workcell_probe_rays workcell_glb.low.glb` with job 400 for the [ray screens](workcell-web-400-probe-rays.json).
+
+### Grid alignment on cable 2
+
+We shifted each single-row grid in 0.03125 mm increments over one pitch. Offsets include −2 mm and exclude +2 mm at zero shift, keeping ray count fixed across shifts. Removing the positive endpoint preserved every aligned result.
+
+| Pitch (mm) | Rays | Tested shifts | Misses at half pitch | Fewest to most misses among 14 contacts |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 4 | 32 | 5 | 3–14 |
+| 0.5 | 8 | 16 | 3 | 1–5 |
+| 0.25 | 16 | 8 | 1 | 1–3 |
+| 0.125 | 32 | 4 | 0 | 0–1 |
+| 0.0625 | 64 | 2 | 0 | 0–0 |
+
+At 0.125 mm the half-pitch shift detected all contacts while the aligned grid missed one. Both tested 64-ray grids detected all 14. The source and corrected paths remained clear in every screen. The finite sweep leaves intermediate shifts unresolved.
+
+Run `python -m scripts.workcell_probe_phase workcell_glb.low.glb` with the archived WEB 400 export for [station-level misses](workcell-web-400-probe-phase.json).

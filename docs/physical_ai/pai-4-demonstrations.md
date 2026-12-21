@@ -1220,3 +1220,16 @@ We resumed each simulated arm at update 72 with its recorded joint positions, ve
 The 3 mm arm accumulated six qualifying intervals before the deadline. Resetting the window at 72 would overestimate its additional dwell by 125 ms. Both original trials remain timeouts. Neither extension clipped torque, reached the integral cap or exceeded joint travel. These results concern the first calibration stop only. Hardware release and the second move remain untested.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_wrist_extension` for the [continuation traces](embodiment-behavior-clone-wrist-extension-v1.json).
+
+### Second calibration move
+
+We carried both release states, including nonzero velocity, into a quintic move between reference ticks 36 and 72. The shared 2.5 mm controller froze the final integral acceleration during all 76 updates (1.583 s). The simulated payload remained 250 g.
+
+| Wall | TCP RMS | Peak error | Arrival error | Arrival speed | Torque headroom | Minimum sampled clearance |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 5.981 mm | 9.632 mm | 6.893 mm | 14.13 mm/s | 5.837 N·m | 70.33 mm |
+| 3 mm | 5.936 mm | 8.952 mm | 6.864 mm | 10.53 mm/s | 5.667 N·m | 61.81 mm |
+
+Both arms completed the move within joint travel and torque limits. Arrival exceeded the 0.5 mm and 1 mm/s static limits in both trials. The 77 sampled poses cannot establish continuous clearance. Neither a second dwell nor a sensor reading is included.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_ranked_leg` to reproduce the [motion records](embodiment-behavior-clone-ranked-leg-v1.json).

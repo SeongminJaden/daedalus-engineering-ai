@@ -907,3 +907,5 @@ Retain the original path and the [0.25 mm lift](workcell-web-400-probe-correctio
 Compare axial standoff and full sphere distance at identical stations. The [WEB control](workcell-web-400-probe-standoff.json) shows why an axial ray alone cannot certify a finite probe.
 
 For a future authorized APP export, compare center rays and a 65-ray lateral row against independent sphere distances on cable 2. The [WEB reference](pai-2-compression.md#lateral-ray-spacing) provides an offline control only.
+
+For the same future control, offset the 32-ray row by 0.0625 mm at fixed count. [Offline WEB results](pai-2-compression.md#grid-alignment-on-cable-2) changed with alignment. Record both grids before comparing devices.

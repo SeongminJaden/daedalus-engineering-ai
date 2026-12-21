@@ -1452,3 +1452,5 @@ The [static compensation archive](embodiment-behavior-clone-static-compensation-
 [Wrist cap trials](embodiment-behavior-clone-wrist-cap-v1.json) remain failed holds. Retain the passing final samples separately from sustained release decisions.
 
 The [extended wrist holds](embodiment-behavior-clone-wrist-extension-v1.json) inherit the parent trial and split. Preserve tick 72 as a timeout and store later qualifying windows as conditional observations of the same trajectory.
+
+The [second calibration move](embodiment-behavior-clone-ranked-leg-v1.json) shares the release trial split. Keep the two reference indices separate from the 76 elapsed controller updates. Motion completion and static readiness are distinct outcomes.

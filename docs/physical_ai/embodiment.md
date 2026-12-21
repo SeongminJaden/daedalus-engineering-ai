@@ -3564,3 +3564,5 @@ The [release-pose selector](pai-4-demonstrations.md#selecting-a-model-at-the-obs
 [Increasing the wrist pitch limit](pai-4-demonstrations.md#raising-the-wrist-pitch-cap) brought both arms within the final motion limits but left the 250 ms dwell incomplete.
 
 At the first calibration stop, [continuing the controller state](pai-4-demonstrations.md#dwell-across-the-deadline) required 250 ms extra for the 2 mm wall and 125 ms for the 3 mm wall. Carry the simulated release velocities into the second move.
+
+During the [second calibration move](pai-4-demonstrations.md#second-calibration-move), a constant integral contribution preserved the handoff. Both arms arrived above the static limits. Resume integration from the saved bias for the next dwell.

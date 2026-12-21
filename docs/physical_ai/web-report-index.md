@@ -371,3 +371,5 @@ Job 400 — [local correction](pai-2-compression.md#local-height-correction-on-c
 Job 400 — [axial standoff](pai-2-compression.md#axial-standoff-can-miss-ball-contact) stayed positive at all 14 stations with off-axis sphere contact. This is a geometric replay of the archived return.
 
 WEB 400 · [Lateral sampling](pai-2-compression.md#lateral-ray-spacing) recovered 14 contacts on the archived export at 0.0625 mm pitch. This refines the existing case. No additional report.
+
+WEB 400 · [Grid alignment](pai-2-compression.md#grid-alignment-on-cable-2) changed contact recall at fixed ray count. This is a sampling effect in the offline check. No additional service issue.

@@ -11,7 +11,7 @@ PARENT = "885e4fd869ac66a9018a5c1871ab31d4bb024d346c5597b7c1211e80ad9ac595"
 Z = np.arange(-32, 33)/16
 
 
-def rays(tri):
+def rays(tri, offsets=Z):
     low, high = tri.min(axis=1), tri.max(axis=1)
     keep = (low[:,1] <= 783.6) & (high[:,1] >= 763.6) & (low[:,2] <= 87) & (high[:,2] >= 83)
     tri = tri[keep]
@@ -19,14 +19,16 @@ def rays(tri):
     lines = []
     for x in range(508,643):
         candidates = tri[(lo <= x) & (hi >= x)]
-        lines.append([axial_hit(candidates, np.array([x,783.6,85+z])) for z in Z])
+        lines.append([axial_hit(candidates, np.array([x,783.6,85+z])) for z in offsets])
     return np.array(lines)
 
 
-def screen(lines, rows, stride, reach):
+def screen(lines, rows, stride, reach, *, offsets=Z):
     dx = np.arange(-reach,reach+1)
-    columns = np.array([32]) if not stride else np.arange(0,len(Z),stride)
-    dz = Z[columns]
+    columns = np.flatnonzero(offsets == 0) if not stride else np.arange(0,len(offsets),stride)
+    if not len(columns):
+        raise ValueError("Grid lacks the requested center ray")
+    dz = offsets[columns]
     sag = RADIUS-np.sqrt(RADIUS**2-dx[:,None]**2-dz**2)
     result = {}
     for path in ("original","corrected"):
@@ -46,7 +48,7 @@ def screen(lines, rows, stride, reach):
                 raise ValueError("Ray hit contradicts full sphere clearance")
         result[path] = dict(missed_x_mm=missed, hits_x_dx_dz_vertical_gap_mm=detected)
     return dict(rays_per_row=len(columns), x_reach_mm=reach,
-                pitch_mm=stride/16 if stride else None, **result)
+                pitch_mm=float(dz[1]-dz[0]) if len(dz)>1 else None, **result)
 
 
 def study(export):

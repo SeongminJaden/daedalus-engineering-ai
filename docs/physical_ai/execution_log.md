@@ -17706,3 +17706,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Continued holds](pai-4-demonstrations.md#dwell-across-the-deadline) qualified at 84 and 78 updates while retaining both 72-update failures. Next simulate the second leg from reference tick 36 to 72 from both actual release states. Specify how integral compensation transfers and check torque, tracking and clearance.
 
 [WEB 400 lateral sampling](pai-2-compression.md#lateral-ray-spacing) recovered all 14 contacts at 65 rays per row. Next shift the lateral grid by half a pitch to test alignment sensitivity. All 17 reports remain New without replies on 2.0.16. No new service job or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-21 KST — Second calibration move and lateral alignment
+
+[Both simulated arms](pai-4-demonstrations.md#second-calibration-move) completed 76 updates with frozen integral compensation but exceeded static limits at arrival. Next hold reference tick 72 from each actual arrival, resume integral feedback and score combined 250 ms dwell within 72 commands.
+
+[WEB 400 grid alignment](pai-2-compression.md#grid-alignment-on-cable-2) changed recall at 32 rays. Next intersect cable triangles with fixed-X sphere sections to bound lateral coverage between tested phases. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.
