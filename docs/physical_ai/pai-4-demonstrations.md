@@ -991,3 +991,16 @@ We generated synthetic shoulder and elbow torques at the common start and each s
 We separately compared the final 12 actuator commands with static gravity at their issuing poses. Both windows stayed within the 1 mN·m reference. This consistency check supports the static approximation during those simulated intervals. Sensor accuracy and switching transients remain unmeasured.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_release_selection` for the [synthetic readings and command windows](embodiment-behavior-clone-release-selection-v1.json).
+
+### Switching controllers during loaded motion
+
+At the calibration release we retained joint positions and velocities, cleared the midpoint controller’s integral and switched to computed torque with the selected wall model. Both simulated arms carried 250 g through 51 updates at 48 Hz and qualified for release after another 41 updates. Neither trajectory clipped a command or failed a sampled clearance check.
+
+| Wall | Largest command change at switch | Final position error | Final speed |
+| --- | ---: | ---: | ---: |
+| 2 mm | 0.842 mN·m | 0.0765 mm | 0.335 mm/s |
+| 3 mm | 2.428 mN·m | 0.0762 mm | 0.334 mm/s |
+
+The shoulder had the largest change on both arms. The difference between consecutive commands includes one interval of state evolution. Selection and switching consumed zero simulated time. Sensor latency and subsequent policy performance remain open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_selected_leg` for [states and applied commands](embodiment-behavior-clone-selected-leg-v1.json).

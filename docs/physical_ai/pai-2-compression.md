@@ -15055,3 +15055,11 @@ We froze the seven sites chosen at 5 µm and increased the independent endpoint 
 At 8 and 10 µm, bushing-3-2 exceeded the travel limit at every origin with the selective layer. At 12 µm, seven sites outside the original selection accounted for 78 failures. The full layer retained every pass through 12 µm. At 14 µm its 567 failures all lacked a feasible pin command. Changing jaw targets alone cannot resolve those cases. This comparison varies positioning assumptions on the original fixture.
 
 Run `python -m scripts.workcell_jaw_transfer` for the [site and origin breakdown](workcell-web-400-jaw-transfer.json).
+
+### Source pin resolution
+
+At 14 µm radial positioning error the 5 µm command grid reproduced all 567 pin failures from the full contact layer. Halving the pitch while keeping the same 25 physical origins restored pin feasibility for all 900 site and origin pairs. The weakest sampled command tolerated 14.551 µm while retaining 1 µm clearance.
+
+For each source bore we maximized the minimum signed distance to its facets after subtracting the pin radius and clearance floor. The lowest continuous capacity was 15.961 µm. A nearest grid node lies within 2.5/√2 µm of the optimum and within the 20 µm command radius at every site. Unit facet normals bound the resulting loss by that distance, giving at least 14.193 µm capacity for any grid origin. A triangle sweep at each site's weakest sampled origin found no collision after displacement toward its limiting facet.
+
+This offline control isolates the source pin. Jaw alignment and travel still require a coupled check. Run `python -m scripts.workcell_pin_resolution` for the [per-site bounds and witnesses](workcell-web-400-pin-resolution.json).

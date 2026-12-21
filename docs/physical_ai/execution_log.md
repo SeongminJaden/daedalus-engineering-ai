@@ -17604,3 +17604,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Synthetic selection](pai-4-demonstrations.md#selecting-a-model-at-the-observed-release-pose) chose the correct wall at 32 of 32 corners. Next switch to the selected model on each release and simulate the 51-update second leg with the original nonzero joint velocities. Define the integrator handoff, measure the command jump and verify final eligibility. Keep sensor latency separate.
 
 [Fixed overlay transfer](pai-2-compression.md#transferring-the-seven-site-overlay-to-larger-errors) retained 822 of 900 cases at 12 µm against 900 for the full layer. Next isolate 14 µm source-pin failures with continuous facet limits and a finer grid. All 17 reports remain New without replies, release 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain unresolved.
+
+### 2026-12-21 KST — Selected controller and pin resolution
+
+[Selected controllers](pai-4-demonstrations.md#switching-controllers-during-loaded-motion) reached both final release gates. Next replay the frozen 72-update clone from each actual release against matched controls, tracking total elapsed time and feasibility.
+
+[Source pin resolution](pai-2-compression.md#source-pin-resolution) recovered all 567 failures at 2.5 µm pitch. Next couple jaw and pin grids at this pitch for export, seven-site and full corrections under 14 µm error. All 17 reports remain New without replies on 2.0.16. No new WEB job or APP launch. Quote, APP eligibility and billing remain unresolved.

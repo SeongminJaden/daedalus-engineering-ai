@@ -1418,3 +1418,5 @@ The [integral hold pair](embodiment-behavior-clone-midwall-integral-v1.json) bra
 The [extended holds](embodiment-behavior-clone-integral-extension-v1.json) inherit their parent’s integral state. Preserve both time budgets and count the shared tick 72 observation once when reconstructing a trajectory.
 
 [Release-pose decisions](embodiment-behavior-clone-release-selection-v1.json) retain the simulated joint configurations and generated static torque readings separately from the applied commands. The 32 corner decisions derive from two trajectories.
+
+The [selected controller traces](embodiment-behavior-clone-selected-leg-v1.json) contain two synthetic continuations. Group each with its parent calibration trajectory when partitioning data.
