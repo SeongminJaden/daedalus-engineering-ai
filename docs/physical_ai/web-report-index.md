@@ -471,3 +471,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 WEB 400 · [Redundant deck observations](pai-2-compression.md#redundant-deck-observations) isolate shared reference error in local replay. No additional issue filed.
 
 WEB 400 · [Staggered references](pai-2-compression.md#staggered-deck-observations) rejected all eight harmful fourth-corner survivors under a common interior bias in offline replay. No new service issue.
+
+WEB 400 · [Finite staggered windows](pai-2-compression.md#finite-staggered-reference-windows) support a nominal 2 mm footprint in local replay. No new service issue.

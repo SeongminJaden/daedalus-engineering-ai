@@ -1905,3 +1905,17 @@ For a 200 g forearm, subtract the mass of the remaining 107.162 mm of tube to ob
 The 1.4 mm section retains 9.097 g more at the thick endpoint. Use unrounded values for comparisons. Thinning the wall may compromise stiffness and local bearing capacity. The trimmed assembly still requires a load path, mounting geometry and dynamic replay.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_adapter_budget` for the [mass sensitivity archive](embodiment-behavior-clone-detour-adapter-budget-v1.json).
+
+### Paired channel inserts
+
+Four of nine tube and channel pairings satisfied the 200 g cap and the bore checks across three tube wall cases. Each U-channel sits against an inner flat and extends 12 mm into the tube. The elbow and wrist blanks measure 50.2 and 12.1 mm along the tube. The mass calculation includes four assumed 3 g fastener sets and takes no credit for drilled holes. Required clearance is 0.25 mm at each side and above the blank.
+
+| Channel width × height × wall (mm) | Pair with hardware (g) | Thick-wall outcome |
+| --- | ---: | --- |
+| 56 × 18 × 1.5 | 34.456 | All three tubes pass with at least 11.490 g remaining |
+| 66 × 18 × 2.3 | 49.682 | Only 70 × 100 × 1.4 passes. Both alternatives exceed the mass cap and the 60 mm tube also lacks side clearance |
+| 56 × 24 × 3 | 61.454 | All exceed the mass cap |
+
+These blanks extend back into the joint regions cleared by the stock cuts. The earlier tube clearances cannot qualify the assembly. Joint engagement, protruding hardware, hole placement, corner radii and load transfer remain unresolved.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_adapter_pair` for the [nine combinations](embodiment-behavior-clone-detour-adapter-pair-v1.json).

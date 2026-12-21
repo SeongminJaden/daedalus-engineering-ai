@@ -1552,3 +1552,5 @@ The [candidate clearance records](embodiment-behavior-clone-detour-section-clear
 The [forearm setback archive](embodiment-behavior-clone-detour-setback-v1.json) links end cuts and failing neighboring grid steps to frozen pose hashes. The cuts introduce no new policy episodes.
 
 The [adapter allowance table](embodiment-behavior-clone-detour-adapter-budget-v1.json) joins each surviving section to its cut length by design hash. Wall variants are analytical sensitivity cases.
+
+The [channel insert screen](embodiment-behavior-clone-detour-adapter-pair-v1.json) retains all nine pairings and three wall cases per pairing, with separate clearance and mass failures.

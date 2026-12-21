@@ -1,0 +1,622 @@
+{
+  "assumed_mass_per_set_g": 3.0,
+  "budget_source_sha256": "e8255c59a9718ef6d5e65ae0d97f47c85c27c044ea3de597d48466e7988c0c17",
+  "candidates": [
+    {
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "profiles": [
+        {
+          "cases": {
+            "nominal": {
+              "assembled_mass_g": 179.63334355384615,
+              "bore_mm": [
+                56.8,
+                96.8
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 20.36665644615384,
+                "side_clearance_mm": 0.14999999999999858,
+                "top_clearance_mm": 78.55
+              }
+            },
+            "thick": {
+              "assembled_mass_g": 188.51017675384617,
+              "bore_mm": [
+                56.6,
+                96.6
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 11.489823246153847,
+                "side_clearance_mm": 0.05000000000000071,
+                "top_clearance_mm": 78.35
+              }
+            },
+            "thin": {
+              "assembled_mass_g": 170.73336346153843,
+              "bore_mm": [
+                57.0,
+                97.0
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 29.266636538461555,
+                "side_clearance_mm": 0.25,
+                "top_clearance_mm": 78.75
+              }
+            }
+          },
+          "channel_width_height_wall_mm": [
+            56.0,
+            18.0,
+            1.5
+          ],
+          "combined_added_mass_g": 34.456035,
+          "elbow_wrist_body_masses_g": [
+            18.094590000000004,
+            4.361445
+          ],
+          "elbow_wrist_lengths_mm": [
+            50.2,
+            12.1
+          ],
+          "fastener_mass_g": 12.0,
+          "passes_all": true
+        },
+        {
+          "cases": {
+            "nominal": {
+              "assembled_mass_g": 194.85971275384617,
+              "bore_mm": [
+                56.8,
+                96.8
+              ],
+              "failed": [
+                "side_clearance_mm"
+              ],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 5.1402872461538465,
+                "side_clearance_mm": -4.850000000000001,
+                "top_clearance_mm": 78.55
+              }
+            },
+            "thick": {
+              "assembled_mass_g": 203.73654595384613,
+              "bore_mm": [
+                56.6,
+                96.6
+              ],
+              "failed": [
+                "mass_g",
+                "side_clearance_mm"
+              ],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": -3.7365459538461465,
+                "side_clearance_mm": -4.949999999999999,
+                "top_clearance_mm": 78.35
+              }
+            },
+            "thin": {
+              "assembled_mass_g": 185.95973266153845,
+              "bore_mm": [
+                57.0,
+                97.0
+              ],
+              "failed": [
+                "side_clearance_mm"
+              ],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 14.040267338461561,
+                "side_clearance_mm": -4.75,
+                "top_clearance_mm": 78.75
+              }
+            }
+          },
+          "channel_width_height_wall_mm": [
+            66.0,
+            18.0,
+            2.3
+          ],
+          "combined_added_mass_g": 49.68240419999999,
+          "elbow_wrist_body_masses_g": [
+            30.363670799999998,
+            7.318733399999999
+          ],
+          "elbow_wrist_lengths_mm": [
+            50.2,
+            12.1
+          ],
+          "fastener_mass_g": 12.0,
+          "passes_all": false
+        },
+        {
+          "cases": {
+            "nominal": {
+              "assembled_mass_g": 206.63104855384614,
+              "bore_mm": [
+                56.8,
+                96.8
+              ],
+              "failed": [
+                "mass_g"
+              ],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": -6.631048553846156,
+                "side_clearance_mm": 0.14999999999999858,
+                "top_clearance_mm": 72.55
+              }
+            },
+            "thick": {
+              "assembled_mass_g": 215.50788175384616,
+              "bore_mm": [
+                56.6,
+                96.6
+              ],
+              "failed": [
+                "mass_g"
+              ],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": -15.50788175384615,
+                "side_clearance_mm": 0.05000000000000071,
+                "top_clearance_mm": 72.35
+              }
+            },
+            "thin": {
+              "assembled_mass_g": 197.73106846153843,
+              "bore_mm": [
+                57.0,
+                97.0
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 2.2689315384615583,
+                "side_clearance_mm": 0.25,
+                "top_clearance_mm": 72.75
+              }
+            }
+          },
+          "channel_width_height_wall_mm": [
+            56.0,
+            24.0,
+            3.0
+          ],
+          "combined_added_mass_g": 61.453739999999996,
+          "elbow_wrist_body_masses_g": [
+            39.84876,
+            9.60498
+          ],
+          "elbow_wrist_lengths_mm": [
+            50.2,
+            12.1
+          ],
+          "fastener_mass_g": 12.0,
+          "passes_all": false
+        }
+      ]
+    },
+    {
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "profiles": [
+        {
+          "cases": {
+            "nominal": {
+              "assembled_mass_g": 179.63334355384615,
+              "bore_mm": [
+                66.8,
+                86.8
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 20.36665644615384,
+                "side_clearance_mm": 5.149999999999999,
+                "top_clearance_mm": 68.55
+              }
+            },
+            "thick": {
+              "assembled_mass_g": 188.51017675384617,
+              "bore_mm": [
+                66.6,
+                86.6
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 11.489823246153847,
+                "side_clearance_mm": 5.049999999999997,
+                "top_clearance_mm": 68.35
+              }
+            },
+            "thin": {
+              "assembled_mass_g": 170.73336346153843,
+              "bore_mm": [
+                67.0,
+                87.0
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 29.266636538461555,
+                "side_clearance_mm": 5.25,
+                "top_clearance_mm": 68.75
+              }
+            }
+          },
+          "channel_width_height_wall_mm": [
+            56.0,
+            18.0,
+            1.5
+          ],
+          "combined_added_mass_g": 34.456035,
+          "elbow_wrist_body_masses_g": [
+            18.094590000000004,
+            4.361445
+          ],
+          "elbow_wrist_lengths_mm": [
+            50.2,
+            12.1
+          ],
+          "fastener_mass_g": 12.0,
+          "passes_all": true
+        },
+        {
+          "cases": {
+            "nominal": {
+              "assembled_mass_g": 194.85971275384617,
+              "bore_mm": [
+                66.8,
+                86.8
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 5.1402872461538465,
+                "side_clearance_mm": 0.14999999999999858,
+                "top_clearance_mm": 68.55
+              }
+            },
+            "thick": {
+              "assembled_mass_g": 203.73654595384613,
+              "bore_mm": [
+                66.6,
+                86.6
+              ],
+              "failed": [
+                "mass_g"
+              ],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": -3.7365459538461465,
+                "side_clearance_mm": 0.04999999999999716,
+                "top_clearance_mm": 68.35
+              }
+            },
+            "thin": {
+              "assembled_mass_g": 185.95973266153845,
+              "bore_mm": [
+                67.0,
+                87.0
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 14.040267338461561,
+                "side_clearance_mm": 0.25,
+                "top_clearance_mm": 68.75
+              }
+            }
+          },
+          "channel_width_height_wall_mm": [
+            66.0,
+            18.0,
+            2.3
+          ],
+          "combined_added_mass_g": 49.68240419999999,
+          "elbow_wrist_body_masses_g": [
+            30.363670799999998,
+            7.318733399999999
+          ],
+          "elbow_wrist_lengths_mm": [
+            50.2,
+            12.1
+          ],
+          "fastener_mass_g": 12.0,
+          "passes_all": false
+        },
+        {
+          "cases": {
+            "nominal": {
+              "assembled_mass_g": 206.63104855384614,
+              "bore_mm": [
+                66.8,
+                86.8
+              ],
+              "failed": [
+                "mass_g"
+              ],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": -6.631048553846156,
+                "side_clearance_mm": 5.149999999999999,
+                "top_clearance_mm": 62.55
+              }
+            },
+            "thick": {
+              "assembled_mass_g": 215.50788175384616,
+              "bore_mm": [
+                66.6,
+                86.6
+              ],
+              "failed": [
+                "mass_g"
+              ],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": -15.50788175384615,
+                "side_clearance_mm": 5.049999999999997,
+                "top_clearance_mm": 62.349999999999994
+              }
+            },
+            "thin": {
+              "assembled_mass_g": 197.73106846153843,
+              "bore_mm": [
+                67.0,
+                87.0
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 2.2689315384615583,
+                "side_clearance_mm": 5.25,
+                "top_clearance_mm": 62.75
+              }
+            }
+          },
+          "channel_width_height_wall_mm": [
+            56.0,
+            24.0,
+            3.0
+          ],
+          "combined_added_mass_g": 61.453739999999996,
+          "elbow_wrist_body_masses_g": [
+            39.84876,
+            9.60498
+          ],
+          "elbow_wrist_lengths_mm": [
+            50.2,
+            12.1
+          ],
+          "fastener_mass_g": 12.0,
+          "passes_all": false
+        }
+      ]
+    },
+    {
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "profiles": [
+        {
+          "cases": {
+            "nominal": {
+              "assembled_mass_g": 169.91164878461535,
+              "bore_mm": [
+                67.2,
+                97.2
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 30.088351215384662,
+                "side_clearance_mm": 5.350000000000001,
+                "top_clearance_mm": 78.95
+              }
+            },
+            "thick": {
+              "assembled_mass_g": 179.4134480769231,
+              "bore_mm": [
+                67.0,
+                97.0
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 20.586551923076925,
+                "side_clearance_mm": 5.25,
+                "top_clearance_mm": 78.75
+              }
+            },
+            "thin": {
+              "assembled_mass_g": 160.38670259999998,
+              "bore_mm": [
+                67.4,
+                97.4
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 39.61329740000002,
+                "side_clearance_mm": 5.450000000000003,
+                "top_clearance_mm": 79.15
+              }
+            }
+          },
+          "channel_width_height_wall_mm": [
+            56.0,
+            18.0,
+            1.5
+          ],
+          "combined_added_mass_g": 34.456035,
+          "elbow_wrist_body_masses_g": [
+            18.094590000000004,
+            4.361445
+          ],
+          "elbow_wrist_lengths_mm": [
+            50.2,
+            12.1
+          ],
+          "fastener_mass_g": 12.0,
+          "passes_all": true
+        },
+        {
+          "cases": {
+            "nominal": {
+              "assembled_mass_g": 185.13801798461532,
+              "bore_mm": [
+                67.2,
+                97.2
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 14.861982015384669,
+                "side_clearance_mm": 0.3500000000000014,
+                "top_clearance_mm": 78.95
+              }
+            },
+            "thick": {
+              "assembled_mass_g": 194.63981727692305,
+              "bore_mm": [
+                67.0,
+                97.0
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 5.360182723076932,
+                "side_clearance_mm": 0.25,
+                "top_clearance_mm": 78.75
+              }
+            },
+            "thin": {
+              "assembled_mass_g": 175.61307179999997,
+              "bore_mm": [
+                67.4,
+                97.4
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 24.38692820000003,
+                "side_clearance_mm": 0.45000000000000284,
+                "top_clearance_mm": 79.15
+              }
+            }
+          },
+          "channel_width_height_wall_mm": [
+            66.0,
+            18.0,
+            2.3
+          ],
+          "combined_added_mass_g": 49.68240419999999,
+          "elbow_wrist_body_masses_g": [
+            30.363670799999998,
+            7.318733399999999
+          ],
+          "elbow_wrist_lengths_mm": [
+            50.2,
+            12.1
+          ],
+          "fastener_mass_g": 12.0,
+          "passes_all": true
+        },
+        {
+          "cases": {
+            "nominal": {
+              "assembled_mass_g": 196.90935378461535,
+              "bore_mm": [
+                67.2,
+                97.2
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 3.090646215384666,
+                "side_clearance_mm": 5.350000000000001,
+                "top_clearance_mm": 72.95
+              }
+            },
+            "thick": {
+              "assembled_mass_g": 206.41115307692309,
+              "bore_mm": [
+                67.0,
+                97.0
+              ],
+              "failed": [
+                "mass_g"
+              ],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": -6.411153076923071,
+                "side_clearance_mm": 5.25,
+                "top_clearance_mm": 72.75
+              }
+            },
+            "thin": {
+              "assembled_mass_g": 187.38440759999997,
+              "bore_mm": [
+                67.4,
+                97.4
+              ],
+              "failed": [],
+              "margins": {
+                "axial_clearance_mm": 83.16153846153846,
+                "mass_g": 12.615592400000025,
+                "side_clearance_mm": 5.450000000000003,
+                "top_clearance_mm": 73.15
+              }
+            }
+          },
+          "channel_width_height_wall_mm": [
+            56.0,
+            24.0,
+            3.0
+          ],
+          "combined_added_mass_g": 61.453739999999996,
+          "elbow_wrist_body_masses_g": [
+            39.84876,
+            9.60498
+          ],
+          "elbow_wrist_lengths_mm": [
+            50.2,
+            12.1
+          ],
+          "fastener_mass_g": 12.0,
+          "passes_all": false
+        }
+      ]
+    }
+  ],
+  "cap_g": 200.0,
+  "content_sha256": "88d1d4e231e15ede6eea3cc8368fe7485581d4bc24d50f99bdad1a82538bf23c",
+  "density_kg_m3": 2700.0,
+  "engagement_per_end_mm": 12.0,
+  "required_side_and_top_clearance_mm": 0.25,
+  "schema": "daedalus.bc_detour_adapter_pair.v1",
+  "scope": "Two constant-section rectangular U-channel blanks, base against an inside flat, centered across width. Each spans its setback to the original end plane plus an illustrative 12 mm insertion. Gross solid area includes future holes; one assumed 3 g screw/nut/washer set for tube and one for joint at each end. Fit checks cover ideal sharp-corner channel blanks only. Fastener protrusion, hole patterns, joint engagement, corner radii, tool access, assembled swept clearance, stiffness, strength and motion remain unverified. Only tube wall varies. Hardware masses and engagement lengths require physical confirmation.",
+  "setback_source_sha256": "1013022858b502f714c3aaa3642c9dd8656556fdb4d9111d4c5ba36d5bd9619d",
+  "synthetic_fastener_sets_per_end": 2
+}

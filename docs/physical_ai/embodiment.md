@@ -3664,3 +3664,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Forearm end setbacks](pai-4-demonstrations.md#forearm-end-setbacks) bound the stock available for joint mounting on the sampled trajectories.
 
 [Combined adapter mass allowance](pai-4-demonstrations.md#combined-adapter-mass-allowance) constrains mounting geometry before coupled replay.
+
+[Paired channel inserts](pai-4-demonstrations.md#paired-channel-inserts) supply four candidates for joint-region clearance replay.

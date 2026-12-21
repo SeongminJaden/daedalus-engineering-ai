@@ -15992,3 +15992,17 @@ We retained the three gap X coordinates and moved the rays from Z = −200 mm to
 Eight harmful fits survived the fourth corner. With aligned sites, four admitted a shared interior offset near +5 or −5 mm. With staggered sites, all 24 harmful fit and omission combinations had empty intersections. The unbiased plane retained the full [−1, 1] mm interval for every omission. This result covers a single additive offset on the interior points under the archived corner faults. Finite footprints and spatially varying errors remain open.
 
 Run `python -m scripts.workcell_pin_stagger artifacts/beta/complex-workcell-001` for the [paired intervals](workcell-pin-stagger-v1.json).
+
+### Finite staggered reference windows
+
+A rigid three-site layout permits only one X correction across the source and WEB 400 export. We intersected the roller openings after clipping their triangles over the full translated Z span at each staggered position. Each square footprint allows ±3.5 mm translation in X and Z.
+
+| Square side (mm) | Nominal margin (mm) | Best common margin (mm) |
+| ---: | ---: | ---: |
+| 2.00 | 0.460167 | 0.480084 |
+| 2.95 | −0.014833 | 0.005084 |
+| 3.00 | −0.039833 | −0.019916 |
+
+Use the nominal 2 mm footprint for the next control. At 2.95 mm a −19.917 µm shift leaves only 5.084 µm of clearance. Even with a known omission and a new correction, no pair provides strict separation at 3 mm in these meshes. These geometric margins exclude rotation and optical blur.
+
+Run `python -m scripts.workcell_pin_stagger_window artifacts/beta/complex-workcell-001` for the [mesh edges and shared intervals](workcell-pin-stagger-window-v1.json).
