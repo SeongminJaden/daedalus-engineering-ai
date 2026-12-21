@@ -3482,3 +3482,5 @@ The [entry load screen](pai-4-demonstrations.md#forearm-wall-thickness-under-sta
 [Point payload dynamics](pai-4-demonstrations.md#point-payload-dynamics-at-task-entry) add up to 1.171 N·m of holding torque at the six archived states. The forward and inverse calculations accept independent payload settings for the plant and controller.
 
 [Unmodeled payload](pai-4-demonstrations.md#unmodeled-payload-during-approach) caused a wrist travel violation in the 192 Hz approach despite 5.254 N·m of torque headroom. Joint travel, sampled clearance and torque saturation require separate checks before assessing task execution.
+
+[Payload compensation](pai-4-demonstrations.md#payload-compensation-before-task-entry) restored approach completion and settling in the 192 Hz model. Both rates reproduced the wrist violation when the controller omitted the mass. Retain the same policy and release velocity for loaded task evaluation.

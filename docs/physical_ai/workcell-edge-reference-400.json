@@ -1,0 +1,137 @@
+{
+  "schema": "daedalus.workcell_edge_reference.v1",
+  "parent_sha256": "96e9baca27ccf53a23ff26b402c805c433f07edd49d57d3952bebefbd3527418",
+  "rings_sha256": "4e0aa6025e0f85a17a56a7b9848025e8b8310e2c88ccc03d9001e22c8a11a221",
+  "limit_um": 7,
+  "rows": [
+    {
+      "tray": 0,
+      "source_bias_um": [
+        0.0006714762652154649,
+        0.003846912566274341
+      ],
+      "export_bias_um": [
+        1.0920883164950226,
+        -4.463625250472614
+      ],
+      "scores": {
+        "source": {
+          "rigid": 6144,
+          "slip": 0,
+          "contacts": 0,
+          "contact_phases": 0
+        },
+        "export": {
+          "rigid": 6144,
+          "slip": 0,
+          "contacts": 0,
+          "contact_phases": 0
+        },
+        "ideal_centre_export": {
+          "rigid": 6144,
+          "slip": 0,
+          "contacts": 0,
+          "contact_phases": 0
+        }
+      }
+    },
+    {
+      "tray": 1,
+      "source_bias_um": [
+        0.0018729177653220574,
+        0.003846904184090505
+      ],
+      "export_bias_um": [
+        -8.000944554276135,
+        -4.258335481233111
+      ],
+      "scores": {
+        "source": {
+          "rigid": 6144,
+          "slip": 0,
+          "contacts": 0,
+          "contact_phases": 0
+        },
+        "export": {
+          "rigid": 0,
+          "slip": 11,
+          "contacts": 1,
+          "contact_phases": 1
+        },
+        "ideal_centre_export": {
+          "rigid": 0,
+          "slip": 0,
+          "contacts": 0,
+          "contact_phases": 0
+        }
+      }
+    },
+    {
+      "tray": 2,
+      "source_bias_um": [
+        0.002292519507562929,
+        0.0038468757068699233
+      ],
+      "export_bias_um": [
+        9.79616220686541,
+        4.5713627028765025
+      ],
+      "scores": {
+        "source": {
+          "rigid": 6144,
+          "slip": 0,
+          "contacts": 0,
+          "contact_phases": 0
+        },
+        "export": {
+          "rigid": 0,
+          "slip": 459,
+          "contacts": 1721,
+          "contact_phases": 341
+        },
+        "ideal_centre_export": {
+          "rigid": 0,
+          "slip": 512,
+          "contacts": 2296,
+          "contact_phases": 405
+        }
+      }
+    },
+    {
+      "tray": 3,
+      "source_bias_um": [
+        -0.003846978124943945,
+        0.003846978124943945
+      ],
+      "export_bias_um": [
+        -32.7914265240703,
+        -7.610902989785284
+      ],
+      "scores": {
+        "source": {
+          "rigid": 6144,
+          "slip": 0,
+          "contacts": 0,
+          "contact_phases": 0
+        },
+        "export": {
+          "rigid": 0,
+          "slip": 0,
+          "contacts": 0,
+          "contact_phases": 0
+        },
+        "ideal_centre_export": {
+          "rigid": 0,
+          "slip": 0,
+          "contacts": 0,
+          "contact_phases": 0
+        }
+      }
+    }
+  ],
+  "minimum_source_decision_margin_um": {
+    "rigid": 5.089974240795318,
+    "slip": 8.11535583360225
+  },
+  "scope": "17 \u00b5m shift, 24 angles, 256 phases, 4096 px. Source inner fits and export inner fits use four edge midpoints. Ideal centre replaces the camera estimate only in the agreement test. All commands and contacts use the same simulated observations."
+}

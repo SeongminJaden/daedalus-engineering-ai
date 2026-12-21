@@ -1368,3 +1368,5 @@ The [static entry archive](embodiment-behavior-clone-entry-load-v1.json) contain
 The [point mass archive](embodiment-behavior-clone-payload-terms-v1.json) hashes position and velocity together. Join on schedule and source rate within the 3 mm development arm. These rows verify model terms at unloaded states and do not count as loaded episodes.
 
 The [loaded approach](embodiment-behavior-clone-loaded-access-v1.json) records separate plant and controller payloads. The failed substep follows the final valid tick. The null hold denotes an unreached phase. Exclude this case from conditional dwell statistics and retain it in approach failure counts.
+
+The [compensated comparison](embodiment-behavior-clone-compensated-access-v1.json) embeds the prior 192 Hz failure as a paired control. Count it once. Only the matched 192 Hz trial supplies release positions and velocities. A confirmed hold establishes eligibility to start the task.

@@ -17454,3 +17454,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Loaded access](pai-4-demonstrations.md#unmodeled-payload-during-approach) crossed wrist travel at 1.500 s before the hold. Next repeat the unloaded-controller case at 384 Hz and compare compensated control at 192 Hz. Preserve the same plant mass, initial state and clearance checks. Distinguish sampled overlap from physical contact.
 
 [Displacement sensitivity](pai-2-compression.md#slip-magnitude-and-tray-coverage) exposed 1722 contacts at 17 µm with the frozen radial rule. Next compare tray-specific acceptance on native reference centres and exported edge centres at that shift to isolate reference bias from camera error. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Compensated entry and source reference control
+
+[Compensation](pai-4-demonstrations.md#payload-compensation-before-task-entry) completed the loaded approach at 192 Hz. The mismatch failed at 1.500 s at both rates. Next carry the archived compensated release state through the 72-tick frozen task at 192 Hz with the same plant and controller mass. Compare four pose errors, aggregate tracking, actuator headroom and sampled clearance with the unloaded control.
+
+[Source reference control](pai-2-compression.md#source-and-export-reference-centres) retained all 24,576 genuine translations and rejected all slips at 17 µm. Next evaluate a compact source-centre sidecar with bounded coordinate rounding. Test the resulting registrations against the full source and export controls. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

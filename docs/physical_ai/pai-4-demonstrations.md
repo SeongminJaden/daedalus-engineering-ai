@@ -648,3 +648,17 @@ A rigid 250 g point mass was present at the tool from the initial stationary pos
 The controller retained 5.254 N·m of requested torque headroom without clipping. The joint travel violation prevented the hold and task from starting. Box overlap is a clearance warning. The simulation has no contact response, so the subsequent trajectory describes unconstrained motion. The result concerns one development case and one integration rate.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_loaded_access` for the [loaded trace, failure state and unloaded control](embodiment-behavior-clone-loaded-access-v1.json).
+
+### Payload compensation before task entry
+
+We repeated the failed approach with twice as many midpoint integration steps per command. In a second comparison at the original 192 Hz, the controller included the tool mass in inertia, gravity and velocity terms. All three simulations used the same 250 g load, initial state, 48 Hz controller, gains and reference trajectory.
+
+| Plant rate | Controller mass | Approach outcome | First sampled overlap | Approach torque headroom |
+| --- | ---: | --- | --- | ---: |
+| 192 Hz | 0 g | Wrist travel at 1.500 s | 1.396 s | 5.254 N·m |
+| 384 Hz | 0 g | Wrist travel at 1.500 s | 1.396 s | 5.254 N·m |
+| 192 Hz | 250 g | Completed at 2.000 s | None observed | 5.145 N·m |
+
+No actuator saturated. The compensated approach ended with 1.502 mm tool error. After a further 0.833 s at the stationary reference, the tool met the dwell rule with 0.072 mm error and 0.319 mm/s speed. The hold retained 6.509 N·m of torque headroom. Doubling the integration rate reproduced the failure with omitted mass. The successful trial assumes exact mass knowledge. Clearance checks sample bounding boxes at controller ticks and exclude contact forces.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_compensated_access` for the [comparison and release state](embodiment-behavior-clone-compensated-access-v1.json). The subsequent loaded task remains untested.

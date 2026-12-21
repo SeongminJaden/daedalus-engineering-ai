@@ -14681,3 +14681,17 @@ The smallest nominal radial gap on tray 2 was about 17 µm. We therefore include
 At 17 µm the radial rule admitted one interfering pin on tray 1 and 1721 on tray 2. Neither tray retained a single genuine translation. For comparison, the original 10 µm rule admitted 8426 contacts at 17 µm and 1728 at 24 µm. All 1728 at the larger shift were on tray 3. The clean 20 µm result concealed both a displacement dependence and almost complete exclusion of three trays.
 
 Run `python -m scripts.workcell_edge_magnitude` for the [three rules and tray counts](workcell-edge-magnitude-400.json).
+
+### Source and export reference centres
+
+We kept all native insertion commands and collision labels fixed at 17 µm displacement. Only the reference used to admit a command changed. Each reference uses the median X and Z coordinates of four fitted inner rings at the edge midpoints. We retained the 7 µm radial limit across 24 directions, 256 synthetic phases and four trays at 4096 px.
+
+| Ring geometry | Centre supplied to agreement check | Rigid placements accepted | Slips accepted | Pin contacts |
+| --- | --- | ---: | ---: | ---: |
+| Source | Simulated camera | 24,576 | 0 | 0 |
+| Export | Simulated camera | 6,144 | 470 | 1,722 |
+| Export | Exact synthetic marker position | 6,144 | 512 | 2,296 |
+
+With source rings the closest valid phase lay 5.09 µm inside the limit and the closest slip lay 8.12 µm outside. An exact marker position alone did not restore the exported reference. Tray 2 retained a bias of (9.80, 4.57) µm and accounted for all 2296 contacts in that control. Its insertion commands still used the original noisy observations. These margins describe this sampled scene and require independent validation on a different export.
+
+Run `python -m scripts.workcell_edge_reference` for [per-tray offsets, margins and decisions](workcell-edge-reference-400.json).

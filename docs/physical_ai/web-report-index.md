@@ -287,3 +287,5 @@ Job 400 · [Motion components](pai-2-compression.md#separating-translation-and-r
 Job 400 · [Direction sweep](pai-2-compression.md#directional-transfer-of-the-edge-check) reproduces a 45° failure missed by cardinal directions under an X-only secondary limit. All motion and camera observations are synthetic.
 
 Job 400 · [Displacement and coverage](pai-2-compression.md#slip-magnitude-and-tray-coverage) shows that the same 7 µm radial threshold admitted 1722 simulated pin contacts at 17 µm slip. All retained rigid motions at this displacement came from tray 0.
+
+Job 400 · [Reference centres](pai-2-compression.md#source-and-export-reference-centres) isolates the effect of swapping source and exported rings in the agreement check. The exact synthetic marker control leaves interference on tray 2.

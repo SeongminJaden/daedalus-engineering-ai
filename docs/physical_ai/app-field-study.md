@@ -823,3 +823,5 @@ After identifying accepted slip phases, freeze their indices and compare full co
 Include 45° alongside the four cardinal directions in the desktop comparison. Freeze limits before scoring, and report retained rigid phases alongside pin contacts. The [WEB replay](workcell-edge-direction-400.json) shows why a clean cardinal sweep alone is insufficient.
 
 Include a shift close to the minimum measured radial gap and tabulate retained rigid placements by tray. A clean result for a larger shift can coexist with interference near the clearance limit, as in the [offline displacement sweep](workcell-edge-magnitude-400.json).
+
+Retain a source-derived reference alongside any desktop export and evaluate both on identical commands. Change only the reference during the comparison. The [offline source control](workcell-edge-reference-400.json) documents the decision margins at 17 µm.

@@ -13,7 +13,10 @@ SOURCE_SHA = "3ecd05bce2037129f0f74b8a8122ba5874241dd39fb2fb1dd1bb59ca17d60e4a"
 STEPS = 4
 
 
-def simulate(arm,state,refs,delta,solve,stand_start,hold=False):
+def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,controller_payload_kg=0.):
+    if steps not in (4,8) or not np.isfinite(controller_payload_kg) or controller_payload_kg<0:
+        raise ValueError("Unsupported integration rate or controller mass")
+    torque=(partial(payload.torque,payload_kg=controller_payload_kg) if controller_payload_kg else model.torque)
     q,v=state
     states,commands,trace=[],[],[]
     peak=0.
@@ -31,7 +34,7 @@ def simulate(arm,state,refs,delta,solve,stand_start,hold=False):
             break
         if i==len(refs)-1:
             break
-        request=model.torque(arm,q,v,accel+fb.KP*(goal-q)+fb.KD*(speed-v),None,delta=delta)
+        request=torque(arm,q,v,accel+fb.KP*(goal-q)+fb.KD*(speed-v),None,delta=delta)
         if not np.isfinite(request).all():
             status="nonfinite_request"
             failure=dict(tick=i)
@@ -39,8 +42,8 @@ def simulate(arm,state,refs,delta,solve,stand_start,hold=False):
         peak=max(peak,float(np.max(abs(request))))
         applied=np.clip(request,-10.,10.)
         clips+=int(np.any(request!=applied))
-        for substep in range(1,STEPS+1):
-            q,v=fb.midpoint_step(arm,q,v,applied,1/(fb.HZ*STEPS),plant_acceleration=solve)
+        for substep in range(1,steps+1):
+            q,v=fb.midpoint_step(arm,q,v,applied,1/(fb.HZ*steps),plant_acceleration=solve)
             if not np.isfinite([q,v]).all():
                 status="nonfinite_state"
                 failure=dict(tick=i,substep=substep)
@@ -60,6 +63,22 @@ def simulate(arm,state,refs,delta,solve,stand_start,hold=False):
     return (q,v),result
 
 
+def run_loaded(arm,start,end,stand_start,plant_payload_kg,*,steps=STEPS,controller_payload_kg=0.):
+    delta=model.yaw_delta(arm.link("base_column"),model.source.DENSITY)
+    solve=partial(payload.acceleration,delta=delta,payload_kg=plant_payload_kg)
+    refs=[fb.dynamics.quintic(start,end,i/96,2.) for i in range(97)]
+    options=dict(steps=steps,controller_payload_kg=controller_payload_kg)
+    state,approach=simulate(arm,(start,np.zeros(arm.dof)),refs,delta,solve,stand_start,**options)
+    row=dict(approach=approach,hold=None)
+    if approach["termination"]=="complete":
+        zeros=np.zeros(arm.dof)
+        row["entry"]=dict(q_rad=state[0].tolist(),v_rad_s=state[1].tolist())
+        state,row["hold"]=simulate(arm,state,[(end,zeros,zeros)]*(settle.MAX_HOLD_TICKS+1),delta,solve,stand_start,True,**options)
+        if row["hold"]["termination"]=="confirmed":
+            row["release_state"]=dict(q_rad=state[0].tolist(),v_rad_s=state[1].tolist())
+    return row
+
+
 def study():
     src=fb.dynamics.load(SOURCE,SOURCE_SHA)
     access=fb.dynamics.load(settle.replay.SOURCE,settle.replay.SOURCE_SHA)
@@ -74,16 +93,8 @@ def study():
     old=settled["rates_hz"]["192"]
     if old["handoff_sha256"]!=fb.bc._digest(control["handoff"]):
         raise ValueError("Unloaded dwell does not continue the control approach")
-    delta=model.yaw_delta(arm.link("base_column"),model.source.DENSITY)
-    solve=partial(payload.acceleration,delta=delta,payload_kg=src["payload_kg"])
-    refs=[fb.dynamics.quintic(start,end,i/96,2.) for i in range(97)]
     stand_start=np.array(pair["policies"]["learned"]["knots"][0]["q_rad"])
-    state,approach=simulate(arm,(start,np.zeros(arm.dof)),refs,delta,solve,stand_start)
-    row=dict(approach=approach,hold=None)
-    if approach["termination"]=="complete":
-        zeros=np.zeros(arm.dof)
-        row["entry"]=dict(q_rad=state[0].tolist(),v_rad_s=state[1].tolist())
-        _,row["hold"]=simulate(arm,state,[(end,zeros,zeros)]*(settle.MAX_HOLD_TICKS+1),delta,solve,stand_start,True)
+    row=run_loaded(arm,start,end,stand_start,src["payload_kg"])
     return fb.bc.seal(dict(schema="daedalus.bc_loaded_access.v1",payload_terms_sha256=SOURCE_SHA,
         access_sha256=settle.replay.SOURCE_SHA,zero_access_sha256=settle.SOURCE_SHA,zero_hold_sha256=matched.SOURCE_SHA,
         plant_sha256=key,plant_hz=192,controller_hz=48,controller_payload_kg=0.,plant_payload_kg=src["payload_kg"],
