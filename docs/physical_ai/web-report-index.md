@@ -203,3 +203,7 @@ The [camera-relative depth comparison](pai-2-compression.md#camera-relative-dept
 ### Corrective motion control
 
 [Radial correction](pai-2-compression.md#radial-correction-for-full-passage) restored full passage in all 16 synthetic interference cases. Retain the preceding contact bracket as a witness when quantifying any future export error. This local control adds no service report.
+
+### Placement uncertainty
+
+The [1 µm error disk](pai-2-compression.md#lateral-positioning-error-after-correction) reduced the passing count from 32 to 10 before additional correction. This local control distinguishes nominal clearance from tolerance to positioning error. It adds no WEB incident.

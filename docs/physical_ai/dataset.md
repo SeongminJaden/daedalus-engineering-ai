@@ -1284,3 +1284,7 @@ The [refinement archive](embodiment-behavior-clone-refinement-v1.json) joins the
 ### Integration method
 
 The [midpoint records](embodiment-behavior-clone-midpoint-v1.json) retain the same task, design, policy and trajectory identifiers as the Euler refinement. Use integrator and plant rate as numerical conditions within the pair. Keep the Euler disagreement visible alongside the midpoint result.
+
+### Paired length comparison
+
+The [short-arm replay](embodiment-behavior-clone-short-v1.json) links the reference run by file digest. Join on task, policy and integration rate while retaining the two design hashes and separate retargeted trajectories. The interaction is the short arm’s clone-minus-teacher endpoint distance difference less the corresponding reference-arm difference. A missing endpoint leaves dependent differences undefined.

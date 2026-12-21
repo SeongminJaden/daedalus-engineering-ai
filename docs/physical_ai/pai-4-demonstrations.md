@@ -177,3 +177,18 @@ We repeated the two finest grids on the same development pair using explicit mid
 All three successive changes fell within 2 µm. All four simulations met the 1 mm tracking and endpoint criteria without saturation or joint travel violations. The smallest torque margin was 7.269 N·m. At 384 Hz the two methods still differ by about 21 µm for the teacher and 19 µm for the clone. The midpoint result establishes consistency across these steps for one task and design. Generalization and hardware accuracy remain open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_midpoint` for the [paired trajectories and method comparison](embodiment-behavior-clone-midpoint-v1.json).
+
+### Forearm length and policy interaction
+
+We shortened the forearm by 20 mm and replayed the same development task with the original checkpoint. Each design tracked its own retargeted joint positions. The Cartesian goal, 48 Hz feedback law and explicit midpoint integration rates were common to both designs.
+
+| Endpoint error at 384 Hz | Reference | Short | Short minus reference |
+| --- | ---: | ---: | ---: |
+| Teacher | 139.048 µm | 125.010 µm | −14.038 µm |
+| Frozen clone | 135.293 µm | 121.368 µm | −13.925 µm |
+
+All four short-arm runs passed the tracking, travel, endpoint and torque checks. The minimum short-arm torque margin was 7.305 N·m. The difference between the two design effects was +0.112 µm, changing by +0.004 µm from 192 to 384 Hz. All endpoint and contrast changes met the 2 µm refinement criterion.
+
+The shorter arm reduced simulated endpoint error under both references on this task. The interaction falls below our numerical tolerance, so this comparison does not establish a policy-specific benefit. The two integration rates share one task and provide no independent evidence of generalization.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_short` for the [paired traces and contrasts](embodiment-behavior-clone-short-v1.json).

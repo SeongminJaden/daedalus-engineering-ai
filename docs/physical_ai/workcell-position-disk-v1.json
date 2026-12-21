@@ -1,0 +1,683 @@
+{
+  "schema": "daedalus.workcell_position_disk.v1",
+  "parent_sha256": "15f0b3a1bb738457eaad64b7e49f608a15b6d987557ff38410ac2045ac7dbb09",
+  "error_um": 1.0,
+  "step_um": 0.01,
+  "rows": [
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -15,
+      "command_um": 0.0,
+      "disk_limit_um": 1.9978621688182499,
+      "normal_xz": [
+        0.6895318302267502,
+        0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.0,
+      "robust_disk_limit_um": 1.9978621688182499,
+      "previous_worst_contact_mm": null
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 15,
+      "command_um": 0.0,
+      "disk_limit_um": 1.9963919269152968,
+      "normal_xz": [
+        -0.6895315933268202,
+        -0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.0,
+      "robust_disk_limit_um": 1.9963919269152968,
+      "previous_worst_contact_mm": null
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -16,
+      "command_um": 0.0,
+      "disk_limit_um": 0.9981636455295508,
+      "normal_xz": [
+        0.6895318302267502,
+        0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.01,
+      "robust_disk_limit_um": 1.008160646733232,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 16,
+      "command_um": 0.0,
+      "disk_limit_um": 0.9966934116578846,
+      "normal_xz": [
+        -0.6895315933268202,
+        -0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.01,
+      "robust_disk_limit_um": 1.0066903808000203,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -18,
+      "command_um": 1.01,
+      "disk_limit_um": 0.008463541412059286,
+      "normal_xz": [
+        0.6895318302267502,
+        0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 2.0100000000000002,
+      "robust_disk_limit_um": 1.0081634845307577,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 18,
+      "command_um": 1.01,
+      "disk_limit_um": 0.006990444287440374,
+      "normal_xz": [
+        -0.6895315933268202,
+        -0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 2.0100000000000002,
+      "robust_disk_limit_um": 1.0066875365986852,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": -19,
+      "command_um": 2.0100000000000002,
+      "disk_limit_um": 0.008464811123039522,
+      "normal_xz": [
+        0.6895318302267502,
+        0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 3.0100000000000002,
+      "robust_disk_limit_um": 1.0081646795956585,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "XZ",
+      "signed_distance_um": 19,
+      "command_um": 2.0100000000000002,
+      "disk_limit_um": 0.006989171957972978,
+      "normal_xz": [
+        -0.6895315933268202,
+        -0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 3.0100000000000002,
+      "robust_disk_limit_um": 1.0066863392429024,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -15,
+      "command_um": 0.0,
+      "disk_limit_um": 1.9978621688182499,
+      "normal_xz": [
+        0.6895318302267502,
+        -0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.0,
+      "robust_disk_limit_um": 1.9978621688182499,
+      "previous_worst_contact_mm": null
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 15,
+      "command_um": 0.0,
+      "disk_limit_um": 1.9963919269152968,
+      "normal_xz": [
+        -0.6895315933268202,
+        0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.0,
+      "robust_disk_limit_um": 1.9963919269152968,
+      "previous_worst_contact_mm": null
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -16,
+      "command_um": 0.0,
+      "disk_limit_um": 0.9981636455295508,
+      "normal_xz": [
+        0.6895318302267502,
+        -0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.01,
+      "robust_disk_limit_um": 1.008160646733232,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 16,
+      "command_um": 0.0,
+      "disk_limit_um": 0.9966934116578846,
+      "normal_xz": [
+        -0.6895315933268202,
+        0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.01,
+      "robust_disk_limit_um": 1.0066903808000203,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -18,
+      "command_um": 1.01,
+      "disk_limit_um": 0.008463541412059286,
+      "normal_xz": [
+        0.6895318302267502,
+        -0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 2.0100000000000002,
+      "robust_disk_limit_um": 1.0081634845307577,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 18,
+      "command_um": 1.01,
+      "disk_limit_um": 0.006990444287440374,
+      "normal_xz": [
+        -0.6895315933268202,
+        0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 2.0100000000000002,
+      "robust_disk_limit_um": 1.0066875365986852,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": -19,
+      "command_um": 2.0100000000000002,
+      "disk_limit_um": 0.008464811123039522,
+      "normal_xz": [
+        0.6895318302267502,
+        -0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 3.0100000000000002,
+      "robust_disk_limit_um": 1.0081646795956585,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "direction": "X-Z",
+      "signed_distance_um": 19,
+      "command_um": 2.0100000000000002,
+      "disk_limit_um": 0.006989171957972978,
+      "normal_xz": [
+        -0.6895315933268202,
+        0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 3.0100000000000002,
+      "robust_disk_limit_um": 1.0066863392429024,
+      "previous_worst_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -15,
+      "command_um": 0.0,
+      "disk_limit_um": 1.9940766057500467,
+      "normal_xz": [
+        0.6895318302267502,
+        0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.0,
+      "robust_disk_limit_um": 1.9940766057500467,
+      "previous_worst_contact_mm": null
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 15,
+      "command_um": 0.0,
+      "disk_limit_um": 2.0001774945727533,
+      "normal_xz": [
+        -0.6895315933268202,
+        -0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.0,
+      "robust_disk_limit_um": 2.0001774945727533,
+      "previous_worst_contact_mm": null
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -16,
+      "command_um": 0.0,
+      "disk_limit_um": 0.9943780824613493,
+      "normal_xz": [
+        0.6895318302267502,
+        0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.01,
+      "robust_disk_limit_um": 1.0043752966946673,
+      "previous_worst_contact_mm": [
+        0.9999778422861714,
+        0.9999834451238034
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 16,
+      "command_um": 0.0,
+      "disk_limit_um": 1.000478979315341,
+      "normal_xz": [
+        -0.6895315933268202,
+        -0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.0,
+      "robust_disk_limit_um": 1.000478979315341,
+      "previous_worst_contact_mm": null
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -18,
+      "command_um": 1.01,
+      "disk_limit_um": 0.004697148840980434,
+      "normal_xz": [
+        0.6895318302267502,
+        0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 2.0100000000000002,
+      "robust_disk_limit_um": 1.0044160727200389,
+      "previous_worst_contact_mm": [
+        0.9999778422861714,
+        0.9999834451238034
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 18,
+      "command_um": 1.0,
+      "disk_limit_um": 0.0007593428815082042,
+      "normal_xz": [
+        -0.6895315933268202,
+        -0.7242556052970364
+      ],
+      "witness_delta_um": 0.0003796714407541021,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 2.0,
+      "robust_disk_limit_um": 1.0004367371233174,
+      "previous_worst_contact_mm": [
+        0.9999722394485393,
+        0.9999778422861714
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": -19,
+      "command_um": 2.0100000000000002,
+      "disk_limit_um": 0.004715427342651389,
+      "normal_xz": [
+        0.6895318302267502,
+        0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 3.0100000000000002,
+      "robust_disk_limit_um": 1.0044332954561919,
+      "previous_worst_contact_mm": [
+        0.9999778422861714,
+        0.9999834451238034
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "XZ",
+      "signed_distance_um": 19,
+      "command_um": 2.0,
+      "disk_limit_um": 0.0007404810644520503,
+      "normal_xz": [
+        -0.6895315933268202,
+        -0.7242556052970364
+      ],
+      "witness_delta_um": 0.00037024053222602517,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 3.0,
+      "robust_disk_limit_um": 1.0004190049055304,
+      "previous_worst_contact_mm": [
+        0.9999722394485393,
+        0.9999778422861714
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -15,
+      "command_um": 0.0,
+      "disk_limit_um": 2.012119892297528,
+      "normal_xz": [
+        0.6895318302267502,
+        -0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.0,
+      "robust_disk_limit_um": 2.012119892297528,
+      "previous_worst_contact_mm": null
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 15,
+      "command_um": 0.0,
+      "disk_limit_um": 1.982134202406372,
+      "normal_xz": [
+        -0.6895315933268202,
+        0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.0,
+      "robust_disk_limit_um": 1.982134202406372,
+      "previous_worst_contact_mm": null
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -16,
+      "command_um": 0.0,
+      "disk_limit_um": 1.0124213690088308,
+      "normal_xz": [
+        0.6895318302267502,
+        -0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.0,
+      "robust_disk_limit_um": 1.0124213690088308,
+      "previous_worst_contact_mm": null
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 16,
+      "command_um": 0.0,
+      "disk_limit_um": 0.982435687148958,
+      "normal_xz": [
+        -0.6895315933268202,
+        0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 0.02,
+      "robust_disk_limit_um": 1.0024297307139902,
+      "previous_worst_contact_mm": [
+        0.9999778422861714,
+        0.9999834451238034
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -18,
+      "command_um": 0.99,
+      "disk_limit_um": 0.002722612567518281,
+      "normal_xz": [
+        0.6895318302267502,
+        -0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 1.99,
+      "robust_disk_limit_um": 1.0024178552916596,
+      "previous_worst_contact_mm": [
+        0.9999778422861714,
+        0.9999834451238034
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 18,
+      "command_um": 1.02,
+      "disk_limit_um": 0.0027344646330881668,
+      "normal_xz": [
+        -0.6895315933268202,
+        0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 2.02,
+      "robust_disk_limit_um": 1.0024362373387479,
+      "previous_worst_contact_mm": [
+        0.9999778422861714,
+        0.9999834451238034
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": -19,
+      "command_um": 1.99,
+      "disk_limit_um": 0.002719676760216944,
+      "normal_xz": [
+        0.6895318302267502,
+        -0.7242553797550612
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 2.99,
+      "robust_disk_limit_um": 1.00241509272921,
+      "previous_worst_contact_mm": [
+        0.9999778422861714,
+        0.9999834451238034
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "direction": "X-Z",
+      "signed_distance_um": 19,
+      "command_um": 2.02,
+      "disk_limit_um": 0.0027373769351676193,
+      "normal_xz": [
+        -0.6895315933268202,
+        0.7242556052970364
+      ],
+      "witness_delta_um": 0.001,
+      "outside_contact_mm": [
+        0.9999834451238034,
+        0.999989047961436
+      ],
+      "robust_command_um": 3.02,
+      "robust_disk_limit_um": 1.0024389787763823,
+      "previous_worst_contact_mm": [
+        0.9999778422861714,
+        0.9999834451238034
+      ]
+    }
+  ],
+  "scope": "Synthetic lateral disk. Strict clearance excludes tangency."
+}

@@ -739,3 +739,7 @@ The [32-placement fixture](workcell-diagonal-entry-v1.json) separates shallow en
 ### Corrective motion reference
 
 The [local command archive](workcell-diagonal-correction-v1.json) measures the radial motion required for full insertion. Use the same 19.96 mm gauge and world axes on a future eligible APP export. Record any changes in the zero-command controls separately.
+
+### Positioning uncertainty control
+
+For a matched export, retain the [nominal and corrected commands](workcell-position-disk-v1.json) and recompute the limiting translation direction from the exported geometry. The 1 µm radius is a synthetic stress test. The present archive contains local geometry only.

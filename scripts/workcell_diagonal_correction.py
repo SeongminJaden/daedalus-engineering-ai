@@ -23,11 +23,9 @@ def radial_limit(offset, normals, support, radius):
     return float(np.linalg.norm(offset) * np.max(1 - allowance[active] / projections[active]))
 
 
-def study():
-    parent = json.loads(read("workcell-diagonal-entry-v1.json", ENTRY))
+def placements(parent):
     source = load(read("complex-workcell-001.glb", parent["source_sha256"]))
     shared = load(read("workcell-reuse-001.glb", parent["shared_sha256"]))
-    rows = []
     for case in parent["rows"]:
         node = case["node"]
         pose, key = shared.graph[node]
@@ -38,6 +36,13 @@ def study():
         center, normals, support = planes(mesh)
         offset = bounds(source, node).mean(axis=0)[[0, 2]] - center
         radius = parent["diameter_mm"] / 2000
+        yield case, mesh, offset, normals, support, radius
+
+
+def study():
+    parent = json.loads(read("workcell-diagonal-entry-v1.json", ENTRY))
+    rows = []
+    for case, mesh, offset, normals, support, radius in placements(parent):
         limit = radial_limit(offset, normals, support, radius) * 1e6
         blocked = case["first_contact_mm"] is not None
         steps = math.floor(limit / STEP_UM) + 1 if blocked else 0
@@ -49,7 +54,7 @@ def study():
         after = sweep(steps)
         if after is not None or (steps and before is None):
             raise ValueError("Full insertion disagrees with facet prediction")
-        rows.append(dict(node=node, direction=case["direction"], signed_distance_um=case["signed_distance_um"],
+        rows.append(dict(node=case["node"], direction=case["direction"], signed_distance_um=case["signed_distance_um"],
                          gap_um=case["gap_um"], boundary_um=limit, first_clear_um=steps * STEP_UM,
                          previous_contact_mm=before, excess_over_penetration_um=limit-max(0., -case["gap_um"])))
     return dict(schema="daedalus.workcell_diagonal_correction.v1", parent_sha256=ENTRY,

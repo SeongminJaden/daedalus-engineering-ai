@@ -3400,3 +3400,7 @@ The [192 and 384 Hz simulations](pai-4-demonstrations.md#endpoint-sensitivity-to
 ### Numerical control for design transfer
 
 [Explicit midpoint replay](pai-4-demonstrations.md#explicit-midpoint-replay) stabilized the paired difference on one reference arm. Repeat the same step comparison on the 20 mm shorter arm before attributing changes in endpoint error to forearm length.
+
+### Design effects under fixed feedback
+
+The [first matched length comparison](pai-4-demonstrations.md#forearm-length-and-policy-interaction) reduced final error by approximately 14 µm under each reference at 384 Hz. The interaction was 0.112 µm. Replicate the comparison at the second development origin before using this result to select a design.

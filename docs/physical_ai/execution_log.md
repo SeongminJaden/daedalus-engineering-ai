@@ -17262,3 +17262,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Midpoint refinement](pai-4-demonstrations.md#explicit-midpoint-replay) met the 2 µm criterion on one pair. Next evaluate the matching 20 mm shorter forearm on this same task at 192 and 384 Hz with 48 Hz feedback. Compare design differences per policy and their interaction, retaining failed simulations and numerical disagreement.
 
 [Radial correction](pai-2-compression.md#radial-correction-for-full-passage) cleared all 16 synthetic blocks with 0.99 to 2.02 µm inward travel. Next test whether the corrections tolerate bounded lateral positioning error. Determine the largest error disk from the facets and verify a worst-direction witness with a triangle sweep. All 17 WEB reports remain New without replies, changelog 2.0.16. Await WEB pricing and APP eligibility. No upload, spending or provisioning.
+
+### Forearm comparison and positioning tolerance — 2026-12-21 KST
+
+[Shortening the forearm](pai-4-demonstrations.md#forearm-length-and-policy-interaction) reduced final error under both policies on one task. Next run midpoint feedback on the reference arm at the other development origin at 192 and 384 Hz, keeping the held-out family sealed. Then match the shorter arm on that task. Keep both comparisons separate until the refinement checks pass.
+
+[Positioning tolerance](pai-2-compression.md#lateral-positioning-error-after-correction) required additional motion in 22 of 32 cases under a synthetic 1 µm disk. Next test one shared radial command magnitude per displacement group and compare worst-case slack and excess travel against independent commands. WEB reports remain New (17, no replies), changelog 2.0.16. No upload, spending or provisioning. Await verified WEB pricing and APP eligibility.

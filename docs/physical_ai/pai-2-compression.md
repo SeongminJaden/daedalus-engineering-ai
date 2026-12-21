@@ -14220,3 +14220,20 @@ For each of the 32 diagonal offsets we moved the pin axis toward the translated 
 The computed tangency distance exceeded the projected penetration by less than 0.001 µm on the blocked cases. This comparison characterizes the mesh geometry. The command grid is a numerical choice and does not imply robot positioning accuracy.
 
 Run `python -m scripts.workcell_diagonal_correction` for the [correction and preceding contact brackets](workcell-diagonal-correction-v1.json).
+
+### Lateral positioning error after correction
+
+A pin can clear the bore on its nominal axis and still touch a wall under a small placement error. We defined the error limit as the minimum distance from the corrected axis to any of the 128 facet planes inset by the pin radius. A disk must have radius strictly below that limit because tangency counts as contact. Full triangle sweeps along the limiting normal verified passage just inside and contact just outside the boundary.
+
+We selected a synthetic 1 µm error radius and repeated the inward command search on the original 0.01 µm grid. Each row contains eight placements.
+
+| Shift (µm) | Nominal commands tolerating the disk | First command tolerating the disk (µm) |
+| ---: | ---: | ---: |
+| 15 | 8/8 | 0 |
+| 16 | 2/8 | 0 to 0.02 |
+| 18 | 0/8 | 1.99 to 2.02 |
+| 19 | 0/8 | 2.99 to 3.02 |
+
+Of the 22 placements requiring further correction, six had passed without any initial adjustment. All 32 revised commands tolerated the disk. Each nonzero command has a preceding step with a verified contact. These results apply to the rigid mesh with a parallel pin and no angular error. The error radius is an experimental input, independent of measured robot repeatability.
+
+Run `python -m scripts.workcell_position_disk` to reproduce the [facet limits and contact witnesses](workcell-position-disk-v1.json).
