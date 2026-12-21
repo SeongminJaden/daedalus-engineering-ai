@@ -1374,3 +1374,5 @@ The [compensated comparison](embodiment-behavior-clone-compensated-access-v1.jso
 The [loaded task record](embodiment-behavior-clone-loaded-task-v1.json) continues the confirmed approach at the recorded joint positions and velocities. The first of 73 observations is the final hold sample. Count it once when joining traces. The paired zero-load control shares the development split.
 
 The [payload estimate comparison](embodiment-behavior-clone-payload-bracket-v1.json) varies controller mass with the same plant. The 250 g row reuses the earlier control. Both biased estimates have a final hold state and an unreached task. Retain their timeouts when counting end-to-end outcomes.
+
+The [calibration bounds](embodiment-behavior-clone-payload-bounds-v1.json) link two stationary poses and synthetic readings to proposed controller masses. Retain the perturbation matrix with each estimate. These are development inputs and do not add trajectory episodes.

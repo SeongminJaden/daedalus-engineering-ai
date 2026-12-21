@@ -1,0 +1,284 @@
+{
+  "schema": "daedalus.workcell_withheld_pose.v1",
+  "parent_sha256": "1b2c62cff64ada06d91cc7d4c8e840401216c9a176e663cec504296f66b39bcb",
+  "width_px": 2048,
+  "shift_um": 20,
+  "event": {
+    "angle_deg": 75,
+    "phase_px": [
+      0.21875,
+      -0.34375
+    ]
+  },
+  "mismatch_um": 12.42015843429462,
+  "limit_um": 12.071067811865476,
+  "rows": [
+    {
+      "candidate": "baseline",
+      "mode": "slip",
+      "unchecked_contacts": 36,
+      "min_gap_um": -7.392092433585276,
+      "decisions": {
+        "source": {
+          "accepted_trays": [],
+          "contacts": 0,
+          "distance_um": [
+            22.22193625989616,
+            22.221408512383285,
+            22.221224232617033,
+            22.22392148359789
+          ]
+        },
+        "export": {
+          "accepted_trays": [],
+          "contacts": 0,
+          "distance_um": [
+            25.923414982770012,
+            30.039968565256626,
+            15.395492964390662,
+            50.70869099010969
+          ]
+        },
+        "corrected": {
+          "accepted_trays": [],
+          "contacts": 0,
+          "distance_um": [
+            22.603557383140288,
+            22.458464416218767,
+            22.70029616296839,
+            21.784526426003474
+          ]
+        }
+      }
+    },
+    {
+      "candidate": "baseline",
+      "mode": "rigid",
+      "unchecked_contacts": 0,
+      "min_gap_um": 10.405887573719156,
+      "decisions": {
+        "source": {
+          "accepted_trays": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "contacts": 0,
+          "distance_um": [
+            4.630558973802249,
+            4.629369229063771,
+            4.6289537173796855,
+            4.635033487588299
+          ]
+        },
+        "export": {
+          "accepted_trays": [
+            0,
+            2
+          ],
+          "contacts": 0,
+          "distance_um": [
+            6.191960803775383,
+            13.509642106269641,
+            6.5218455769442585,
+            38.279222090981136
+          ]
+        },
+        "corrected": {
+          "accepted_trays": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "contacts": 0,
+          "distance_um": [
+            4.629590802830444,
+            4.675849549708544,
+            4.909575205713876,
+            4.3852591158675525
+          ]
+        }
+      }
+    },
+    {
+      "candidate": "omit_1",
+      "mode": "slip",
+      "unchecked_contacts": 24,
+      "min_gap_um": -3.673274413435138,
+      "decisions": {
+        "source": {
+          "accepted_trays": [],
+          "contacts": 0,
+          "distance_um": [
+            18.050560213303967,
+            18.05036002963177,
+            18.050290159279108,
+            18.051313738701364
+          ]
+        },
+        "export": {
+          "accepted_trays": [],
+          "contacts": 0,
+          "distance_um": [
+            22.347948798249124,
+            24.655115077027116,
+            14.86993458714813,
+            43.90308857935825
+          ]
+        },
+        "corrected": {
+          "accepted_trays": [],
+          "contacts": 0,
+          "distance_um": [
+            18.49702255460352,
+            18.30939361911504,
+            18.511532716507737,
+            17.636611235505637
+          ]
+        }
+      }
+    },
+    {
+      "candidate": "omit_1",
+      "mode": "rigid",
+      "unchecked_contacts": 0,
+      "min_gap_um": 11.272273477863564,
+      "decisions": {
+        "source": {
+          "accepted_trays": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "contacts": 0,
+          "distance_um": [
+            2.6480666492708957,
+            2.649050410620052,
+            2.649394015517699,
+            2.644368489614429
+          ]
+        },
+        "export": {
+          "accepted_trays": [
+            0,
+            1
+          ],
+          "contacts": 0,
+          "distance_um": [
+            4.3942755272793566,
+            6.44572149516509,
+            13.423491663232234,
+            31.2245191550022
+          ]
+        },
+        "corrected": {
+          "accepted_trays": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "contacts": 0,
+          "distance_um": [
+            2.4928007758630844,
+            2.5053437829031737,
+            2.2448238287926556,
+            3.0457953763040977
+          ]
+        }
+      }
+    },
+    {
+      "candidate": "omit_2",
+      "mode": "slip",
+      "unchecked_contacts": 36,
+      "min_gap_um": -7.431136664879887,
+      "decisions": {
+        "source": {
+          "accepted_trays": [],
+          "contacts": 0,
+          "distance_um": [
+            20.917350113176038,
+            20.91684738198412,
+            20.91667184044587,
+            20.919241293937056
+          ]
+        },
+        "export": {
+          "accepted_trays": [],
+          "contacts": 0,
+          "distance_um": [
+            24.684451680616604,
+            28.666224349567575,
+            14.467848764665106,
+            49.33807253946556
+          ]
+        },
+        "corrected": {
+          "accepted_trays": [],
+          "contacts": 0,
+          "distance_um": [
+            21.30548971843213,
+            21.15642537620045,
+            21.39572703869975,
+            20.48047203437431
+          ]
+        }
+      }
+    },
+    {
+      "candidate": "omit_2",
+      "mode": "rigid",
+      "unchecked_contacts": 0,
+      "min_gap_um": 10.132227030297145,
+      "decisions": {
+        "source": {
+          "accepted_trays": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "contacts": 0,
+          "distance_um": [
+            3.5912548033126988,
+            3.590058163895984,
+            3.5896402377475187,
+            3.5957552294421493
+          ]
+        },
+        "export": {
+          "accepted_trays": [
+            0
+          ],
+          "contacts": 0,
+          "distance_um": [
+            4.834567098866257,
+            12.230988796159805,
+            7.909858660196454,
+            37.09321843550314
+          ]
+        },
+        "corrected": {
+          "accepted_trays": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "contacts": 0,
+          "distance_um": [
+            3.4885737494156297,
+            3.578998436691724,
+            3.7830633569620464,
+            3.4421781901874504
+          ]
+        }
+      }
+    }
+  ],
+  "scope": "Original decision withholds all four trays. Counterfactual commands on native bores use the baseline or each viable three-marker fit. Marker order left, right, lower, upper."
+}

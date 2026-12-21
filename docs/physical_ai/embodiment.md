@@ -3488,3 +3488,5 @@ The [entry load screen](pai-4-demonstrations.md#forearm-wall-thickness-under-sta
 The [250 g task replay](pai-4-demonstrations.md#loaded-task-after-compensated-entry) reached all four targets under exact compensation. Task torque headroom fell by 1.205 N·m. The next design comparison should retain the state at release and test uncertainty in the controller mass.
 
 [Payload estimation errors](pai-4-demonstrations.md#sensitivity-to-payload-estimation) of ±25 g prevented release for a 250 g point load. Terminal tool speed alone would have admitted both failed cases. Position and speed must remain separate eligibility checks in this experiment.
+
+The [two-pose calibration](pai-4-demonstrations.md#estimating-payload-before-approach) supplies trial estimates from static observations. The assumed sensor bound limits mass estimation error to 0.199141 g in this model. Tracking and release outcomes remain independent evaluation targets.

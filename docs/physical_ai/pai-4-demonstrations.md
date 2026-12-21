@@ -689,3 +689,13 @@ We changed the controller estimate by 10% in either direction while holding the 
 Both biased controllers slowed the tool below 1 mm/s but left it outside the 0.5 mm position limit. The final vertical residual changed sign from −21.490 mm to +17.103 mm. Neither trial entered the task. Three estimates on one development case cannot establish a permissible mass tolerance.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_payload_bracket` for [paired traces and terminal states](embodiment-behavior-clone-payload-bracket-v1.json).
+
+### Estimating payload before approach
+
+Two archived calibration postures provide different gravitational moment arms for a point mass at the tool. We computed static shoulder and elbow torques at each posture, subtracted the known arm weight contribution and differenced the two readings per joint. This cancels a constant sensor offset on each channel. The synthetic load was 250 g.
+
+For an independent error bound of 0.001 N·m per reading, each torque difference can deviate by 0.002 N·m. Dividing by the absolute change in sensitivity gives the mass error bound. The shoulder sensitivity changed by 10.043 N·m/kg and the elbow by 7.030 N·m/kg. The shoulder therefore limits the estimate error to 0.199141 g under these assumptions.
+
+The two-channel feasible interval contained the true mass at all 16 corners of the reading-error range. Explicit error patterns yielded shoulder estimates of 249.800859 and 250.199141 g. We selected these inputs before measuring tracking. Both static poses were within joint travel and retained at least 5.792 N·m of holding torque headroom. The calculation assumes exact arm weights, a known tool centre and stable channel offsets. Loaded motion between the calibration poses remains unverified.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_payload_bounds` for [synthetic observations, sensitivity and error bounds](embodiment-behavior-clone-payload-bounds-v1.json).

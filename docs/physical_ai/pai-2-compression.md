@@ -14728,3 +14728,17 @@ We decoded the original 1 and 7 µm packets without fitting any new offsets. At 
 At 2048 px and 20 µm, the initial marker check withheld one observation at 75° for all four trays in each motion class. We excluded it from the reference comparison and kept it in the denominator. The 1 µm packet matched every source decision. Its rounding bound of 0.707 µm remained below the smallest sampled margin of 0.962 µm. The 7 µm packet rejected 457 additional valid placements at the lower resolution. The raw export admitted 97 and 54 simulated pin contacts at that resolution for the two shifts respectively.
 
 Run `python -m scripts.workcell_sidecar_transfer` for [decision counts and the withheld phase](workcell-sidecar-transfer-400.json).
+
+### The withheld observation at 75 degrees
+
+The 2048 px replay withheld one phase at a 20 µm shift and 75°. The third marker missed its prediction by 12.420 µm, exceeding the 12.071 µm limit. Two competing three-marker fits passed the residual check. We replayed the baseline and both alternatives on the native bores to assess the cost of withholding.
+
+| Candidate | Minimum rigid gap | Pin contacts under slip before screening | Rigid trays admitted by raw export |
+| --- | ---: | ---: | ---: |
+| Baseline | 10.406 µm | 36 of 36 | 2 |
+| Omit right marker | 11.272 µm | 24 of 36 | 2 |
+| Omit lower marker | 10.132 µm | 36 of 36 | 1 |
+
+The original decision withheld four valid tray placements under genuine motion. Under marker slip, accepting any candidate without the subsequent agreement check would have admitted at least 24 interfering pins. For each candidate, the source and corrected references accepted all four rigid trays and rejected every slip. This single observation cannot justify a general change to the rejection rule.
+
+Run `python -m scripts.workcell_withheld_pose` for the [phase, hypotheses and tray decisions](workcell-withheld-pose-400.json).

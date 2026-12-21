@@ -1,0 +1,152 @@
+{
+  "channels": [
+    "j2_shoulder",
+    "j3_elbow"
+  ],
+  "content_sha256": "4a01349ac6f753ba38b331f93c8f4783053a1ce25fcb1e016186b848203be64b",
+  "extreme_readings": [
+    {
+      "fit": {
+        "difference_nm_per_kg": [
+          -10.043143438141488,
+          -7.029858799592835
+        ],
+        "feasible_mass_interval_kg": [
+          0.2496017183240843,
+          0.25000000000000044
+        ],
+        "maximum_estimate_error_kg": 0.00019914083795761318,
+        "rounding_allowance_nm": [
+          4.586996336653629e-15,
+          3.552713678800501e-15
+        ],
+        "status": "identified",
+        "strongest_channel": 0,
+        "strongest_channel_estimate_kg": 0.24980085916204237
+      },
+      "sensor_errors_nm": [
+        [
+          -0.001,
+          -0.0006999659860373089
+        ],
+        [
+          0.001,
+          0.0006999659860373089
+        ]
+      ]
+    },
+    {
+      "fit": {
+        "difference_nm_per_kg": [
+          -10.043143438141488,
+          -7.029858799592835
+        ],
+        "feasible_mass_interval_kg": [
+          0.24999999999999947,
+          0.2503982816759156
+        ],
+        "maximum_estimate_error_kg": 0.00019914083795761318,
+        "rounding_allowance_nm": [
+          4.594101764011229e-15,
+          3.552713678800501e-15
+        ],
+        "status": "identified",
+        "strongest_channel": 0,
+        "strongest_channel_estimate_kg": 0.2501991408379575
+      },
+      "sensor_errors_nm": [
+        [
+          0.001,
+          0.0006999659860373089
+        ],
+        [
+          -0.001,
+          -0.0006999659860373089
+        ]
+      ]
+    }
+  ],
+  "fit": {
+    "difference_nm_per_kg": [
+      -10.043143438141488,
+      -7.029858799592835
+    ],
+    "feasible_mass_interval_kg": [
+      0.24980085916204187,
+      0.250199140837958
+    ],
+    "maximum_estimate_error_kg": 0.00019914083795761318,
+    "rounding_allowance_nm": [
+      4.590549050332429e-15,
+      3.552713678800501e-15
+    ],
+    "status": "identified",
+    "strongest_channel": 0,
+    "strongest_channel_estimate_kg": 0.24999999999999994
+  },
+  "holds": [
+    {
+      "min_static_joint_headroom_nm": 6.425607815016221,
+      "q_rad": [
+        -0.08325366449304543,
+        -0.7587051692492058,
+        1.3765612013418929,
+        -0.007866302358000819,
+        -0.2895759806784855,
+        -3.08001334538303e-19
+      ],
+      "sensitivity_nm_per_kg": [
+        4.674644690015709,
+        3.300798646951971
+      ],
+      "sensor_nm": [
+        3.6243921849837784,
+        1.8661309843132294
+      ],
+      "within_travel": true,
+      "zero_load_torque_nm": [
+        2.405731012479851,
+        1.0709313225752368
+      ]
+    },
+    {
+      "min_static_joint_headroom_nm": 5.792706282858341,
+      "q_rad": [
+        -0.08325366449304543,
+        2.6179938779914944,
+        0.5235987755982988,
+        -0.007866302358000819,
+        -0.2895759806784855,
+        -3.08001334538303e-19
+      ],
+      "sensitivity_nm_per_kg": [
+        -5.368498748125779,
+        -3.7290601526408644
+      ],
+      "sensor_nm": [
+        -4.157293717141659,
+        -2.234590284995513
+      ],
+      "within_travel": true,
+      "zero_load_torque_nm": [
+        -2.8651690301102146,
+        -1.272325246835297
+      ]
+    }
+  ],
+  "independent_per_reading_error_nm": 0.001,
+  "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+  "proposed_controller_masses_kg": [
+    0.24980085916204237,
+    0.2501991408379575
+  ],
+  "schema": "daedalus.bc_payload_bounds.v1",
+  "scope": "Fixed mirrored calibration endpoints precede approach. Known arm weights and TCP, stationary Y-up gravity, independent constant unknown offset per joint. Differencing cancels offsets; each reading has a bounded additive error. Mass interval intersects both joint constraints and nonnegative mass. Proposed extremes are forward estimator witnesses. Loaded travel between holds, hardware bias drift, tracking and dwell with these estimates are untested.",
+  "source_sha256": {
+    "bracket": "084f8afe1ab43aef146a1822eadd040bd8ec9c16ed6d468d1643674b61995939",
+    "sensors": "93636d77c3fb4427fc6f82393a266cdf741599936aa708e1e0aae7f19a03b258",
+    "transition": "7fedc2aa2b669ef2d52aed506de06e93e8e78b96cdbb9ec1266a5a28c42857be"
+  },
+  "split": "development",
+  "synthetic_payload_kg": 0.25
+}

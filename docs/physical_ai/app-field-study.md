@@ -829,3 +829,5 @@ Retain a source-derived reference alongside any desktop export and evaluate both
 Generate a new correction packet for each desktop source and export pair. Verify both identifiers and the checksum before use. Record coordinate overflow as a failure and retain the raw comparison. The [Job 400 prototype](workcell-edge-sidecar-400.json) applies only to its archived pair.
 
 Freeze a single packet per asset pair across views. Record initial marker rejections before comparing the source and corrected references. The [offline transfer experiment](workcell-sidecar-transfer-400.json) includes a rejected marker observation affecting four trays.
+
+Preserve ambiguous observations separately from accepted commands. The [75° example](workcell-withheld-pose-400.json) records the cost of withholding and the consequences of accepting each competing fit on the native geometry.

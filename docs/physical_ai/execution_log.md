@@ -17472,3 +17472,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Payload estimates](pai-4-demonstrations.md#sensitivity-to-payload-estimation) of 225 and 275 g both timed out on the 250 g plant. Next assess whether existing calibration poses can identify the payload from synthetic static torques before approach. Carry sensor error bounds through to the estimated mass without selecting on tracking success.
 
 [Packet transfer](pai-2-compression.md#transferring-the-correction-packet) preserved all source decisions at 1 µm. Next isolate the withheld 75° marker case at 2048 px and quantify the cost of withholding versus accepting it on the native geometry. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
+
+### 2026-12-21 KST — Bounded mass estimates and ambiguous marker fits
+
+[Calibration](pai-4-demonstrations.md#estimating-payload-before-approach) supplied two estimates independent of tracking outcomes. Next replay the archived full-precision estimates on the same 250 g plant using the 192 Hz approach and dwell protocol. Preserve release velocities or failed holds.
+
+[Ambiguous marker fits](pai-2-compression.md#the-withheld-observation-at-75-degrees) cost four valid placements on the archived Job 400 sweep. Next revisit Job 615 encoder apertures with finite exposure and rotational speed. Compare with the existing beam model and separate optical losses from sampling effects. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.
