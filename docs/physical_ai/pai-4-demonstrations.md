@@ -923,3 +923,19 @@ The matched controller resumed from the simulated tick 30 state, including nonze
 The stop added 68 controller ticks (1.417 s) before any sensor acquisition. Final error was 0.0765 mm at 0.335 mm/s. The second leg and final hold retained at least 5.981 N·m of torque headroom without clipping. Sampled clearance checks passed. This matched run assumes the correct model from the start. It provides a timing control for a future identification experiment.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_calibration_second` for the [handoff, motion and release traces](embodiment-behavior-clone-calibration-second-v1.json).
+
+### Full cycle with a calibration stop
+
+The frozen task started from the final qualified state of the two-leg route. We preserved joint velocity across the transition and ran 72 updates on the 2 mm arm with a 250 g load. The stale controller failed the intermediate gate and has no downstream task result.
+
+| Route | Cycle time | Task tracking RMS | Minimum task torque headroom |
+| --- | ---: | ---: | ---: |
+| Direct matched | 4.333 s | 0.1426 mm | 6.529 N·m |
+| Matched with stop | 5.750 s | 0.1425 mm | 6.529 N·m |
+| Reactive correction | 6.375 s | 0.1425 mm | 6.529 N·m |
+
+Each completed run passed all four 1 mm waypoint checks without clipping. The stopped route retained 18.091 mm of minimum sampled clearance during the task. Its largest waypoint error was 0.1280 mm.
+
+The stopped route assumes the correct arm model from the start. Its time advantage over reactive correction disappears if acquisition adds 0.625 s. Two hypothetical 50 ms readings would bring the cycle to 5.850 s. These costs are additive estimates without a simulated state change. The experiment leaves identification during motion unverified.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_stopped_task` for the [task trace and timing comparison](embodiment-behavior-clone-stopped-task-v1.json).

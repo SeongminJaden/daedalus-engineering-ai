@@ -14983,3 +14983,18 @@ We ranked each pair of closure directions by the minimum number of passing sites
 All pairs missed at least 75 failures of the four-direction screen. The 45° and 135° pair had the smallest worst omitted peak among the three pairs with 34 guaranteed sites on this grid. That peak still exceeded 100 µm. The 900 cases reuse one fixture and represent a deterministic sweep.
 
 Run `python -m scripts.workcell_jaw_pairs` for [rankings, failed origins and worst omitted directions](workcell-web-400-jaw-pairs.json).
+
+### Minimum direction set on the fixture
+
+We enumerated all 15 nonempty subsets of the four jaw directions. A site passes only when a single reachable jaw command satisfies every selected direction. The 36 sites and 25 grid origins give 900 decisions per surface under the same 5 µm error radius and 80 µm travel limit.
+
+| Direction omitted | Extra WEB 400 acceptances versus all four | Example site | Lowest possible error on the omitted direction at the example’s zero origin |
+| --- | ---: | --- | ---: |
+| 0° | 77 | bushing-1-2 | 109.110 µm |
+| 45° | 75 | bushing-2-2 | 108.015 µm |
+| 90° | 25 | bushing-2-2 | 110.265 µm |
+| 135° | 55 | bushing-1-7 | 303.792 µm |
+
+Every reduced set admitted at least one placement that failed the full test. All source checks passed. Even the closest three-direction approximation missed bushing-2-2 at every origin. These examples establish the need for all four directions on this fixture under the stated limits. Other fixtures may require different directions.
+
+Run `python -m scripts.workcell_jaw_minimum` for the [complete subset counts and example commands](workcell-web-400-jaw-minimum.json).

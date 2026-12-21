@@ -17574,3 +17574,9 @@ The [ambiguity threshold](pai-4-demonstrations.md#when-two-wall-models-fit-the-s
 [Two-leg access](pai-4-demonstrations.md#completing-the-approach-after-a-calibration-stop) took 4.250 s versus 2.833 s direct before acquisition. Next run the frozen task from the final qualified state and compare total cycle time, task tracking and torque with matched direct and reactive cases. Retain the stale failure and separate assumed acquisition latency.
 
 [All six WEB 400 jaw pairs](pai-2-compression.md#comparing-all-two-direction-screens) missed four-direction failures. Next test the four possible three-direction screens and identify the smallest set that reproduces full acceptance decisions on the fixture. All 17 reports remain New without replies, release 2.0.16. WEB pricing and APP eligibility and billing remain unverified. No service job or provisioning.
+
+### 2026-12-21 KST — Stopped task and minimum direction set
+
+[Matched calibration stop](pai-4-demonstrations.md#full-cycle-with-a-calibration-stop) completed the task in 5.750 s, leaving 0.625 s before the reactive cycle time. Next test a common initial controller without access to the installed wall label. Simulate a midpoint model on both arms at the calibration stop and retain failed dwell cases. Separate actual posture from the commanded pose.
+
+[All 15 WEB 400 direction sets](pai-2-compression.md#minimum-direction-set-on-the-fixture) showed that each direction matters. Next derive a minimum set of witness sites and origins for all four omissions and verify with direct command and pin enumeration. All 17 reports remain New without replies, release 2.0.16. WEB quote and APP eligibility and billing remain unverified. No service run or provisioning.

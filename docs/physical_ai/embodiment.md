@@ -3520,3 +3520,5 @@ The [250 ms hold replay](pai-4-demonstrations.md#torque-residuals-across-the-dwe
 [Simultaneous dwell criteria](pai-4-demonstrations.md#simultaneous-motion-and-command-criteria) delay the matched decision by eight controller updates. Command convergence alone would admit the stale model at an incorrect pose.
 
 The [two-leg simulation](pai-4-demonstrations.md#completing-the-approach-after-a-calibration-stop) added 1.417 s to matched access before acquisition. The stale controller remained blocked at the intermediate pose.
+
+The [full cycle comparison](pai-4-demonstrations.md#full-cycle-with-a-calibration-stop) establishes a 0.625 s acquisition budget relative to reactive correction when the correct controller is already installed. Selection from an unknown initial model remains open.

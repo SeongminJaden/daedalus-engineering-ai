@@ -1408,3 +1408,5 @@ The [hold window](embodiment-behavior-clone-hold-window-v1.json) records 12 actu
 The [equal-duration holds](embodiment-behavior-clone-combined-hold-v1.json) retain the original stopping ticks alongside the first joint decision. The extended matched trajectory is a simulated continuation of the same trial.
 
 The [second calibration leg](embodiment-behavior-clone-calibration-second-v1.json) branches at the first simultaneous pass at tick 30. The remainder of the 72-tick hold is a separate continuation. Exclude that remainder from route time.
+
+The [stopped task](embodiment-behavior-clone-stopped-task-v1.json) links three completed simulations by plant and pose hashes. Retain the blocked stale branch and separate projected acquisition time from the simulated clock.
