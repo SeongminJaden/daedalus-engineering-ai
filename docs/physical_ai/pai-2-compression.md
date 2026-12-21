@@ -15549,3 +15549,17 @@ For the same 500 mm/s scan at 48 Hz, X advances while Y retains its most recent 
 Both baselines and all 210 omission cases retained at least 39.90 µm export clearance at the aligned clock phase. The largest command errors occur on the ramps. Clearance alone therefore misses large changes in lift tracking. The jumps describe command envelopes. A physical actuator has finite slew and may lag the command.
 
 Run `python -m scripts.workcell_probe_hold workcell_glb.low.glb` with the archived WEB 400 export for the [held command results](workcell-web-400-probe-hold.json).
+
+### Finite lift rate and probe contact
+
+The causal controller now moves Y toward the last received target at a bounded rate. Unfinished travel carries over to the next update. X advances at 500 mm/s. We tested the intact and worst held-error sequences for each ramp at 48 Hz. The geometry check includes each slope change and the full registration box.
+
+| Y rate | Source, four paths | WEB 400 export, four paths |
+| --- | --- | --- |
+| 1 mm/s | Clear | Possible contact on all four |
+| 2 mm/s | Clear | Possible contact on quintic omission 48, three unresolved |
+| 4, 8 and 16 mm/s | Clear | Clear at all three tested rates |
+
+At 2 mm/s with tick 48 omitted, a constant registration shift of (0.459687, −0.050000, −0.607274) mm places an export vertex 36.43 µm inside the sphere at commanded X = 577.083 mm. The source retains at least 140.34 µm clearance over all allowed shifts. This witness establishes contact for one admissible alignment. A negative enclosure alone cannot establish contact. The model permits instantaneous changes in velocity and excludes tracking dynamics.
+
+Run `python -m scripts.workcell_probe_slew workcell_glb.low.glb` with the archived WEB 400 export for [paths and witnesses](workcell-web-400-probe-slew.json).

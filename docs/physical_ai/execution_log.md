@@ -17814,3 +17814,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Extended hold](pai-4-demonstrations.md#deadline-sensitivity-after-wrist-roll) released the 3 mm arm at tick 73 with the original timeout preserved. Next substitute both achieved fourth poses into the nominal detour refit and compare admissible loads under matched uncertainty. Retain the distinction between simulated gravity and applied commands.
 
 [Held Y commands](pai-2-compression.md#causal-lift-commands) raised peak error to 236.01 µm while preserving aligned clearance. Next bound finite slew at the two worst omissions, carrying unfinished motion across updates. All 17 reports remain New without replies on 2.0.16. No new service run or cloud launch. WEB pricing and APP eligibility and billing remain unresolved.
+
+### 2026-12-22 KST — Achieved release fits and rate-limited inspection
+
+[Achieved refits](pai-4-demonstrations.md#load-discrimination-at-the-achieved-poses) retain exact-angle separation. All original encoder budgets remain unresolved. Next simulate a return from the two achieved releases to the pre-detour target with matched timing and carried integrals. Check torque, travel, sampled clearance and arrival state before attempting a hold.
+
+[Finite lift rate](pai-2-compression.md#finite-lift-rate-and-probe-contact) exposed five possible contacts and three unresolved export paths. Next refine those three 2 mm/s paths with tighter segment and triangle bounds. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB quote and APP eligibility and billing remain pending.

@@ -1461,3 +1461,16 @@ We extended the 3 mm simulation by at most 24 commands, carrying the final state
 The original 1.50 s trial remains a timeout. Under the extended deadline the 3 mm arm required 13 more commands than the archived 2 mm release at update 60. A controller that discards its window at the deadline would answer a different question. The comparison uses simulated signals from one load and trajectory.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_extension` for the [continuation and paired release states](embodiment-behavior-clone-detour-extension-v1.json).
+
+### Load discrimination at the achieved poses
+
+We replaced the nominal +5° fourth pose with each simulated release under the extended deadline. For each trajectory the two wall models could fit different loads of 200–300 g with center offsets up to ±100 mm per axis. Each model retained one load across four poses and two torque channels. Each reading allowed 1 mN·m error.
+
+| Trajectory | Nominal margin (mN·m) | Achieved margin (mN·m) | Sufficient fixed bias radius | Sufficient pose-dependent radius |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 0.512514 | 0.512542 | 0.093792° | 0.004927° |
+| 3 mm | 0.800600 | 0.800649 | 0.132010° | 0.007775° |
+
+Exact angles preserve separation on both trajectories. At the original larger encoder budgets all four comparisons remain unresolved. The search found no overlapping pair of loads and the conservative bound could not exclude one. The radii above are sufficient conditions. The final command precedes release by one update, so its residual uses the gravity prediction at command issue. No physical torque observations enter the fit.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_achieved` for the [paired load fits](embodiment-behavior-clone-detour-achieved-v1.json).

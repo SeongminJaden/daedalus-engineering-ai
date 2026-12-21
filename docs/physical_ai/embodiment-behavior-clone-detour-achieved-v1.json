@@ -1,0 +1,467 @@
+{
+  "cases": {
+    "2mm": {
+      "bounded": {
+        "fixed": {
+          "budget_deg": 0.195257,
+          "certified_margin_nm": -0.0009281005062767734,
+          "cut_count": 192,
+          "nominal_status": "unresolved",
+          "nominal_sufficient_radius_deg": 0.093789,
+          "projection_weights": [
+            [
+              0.024557241624016884,
+              0.37919528503043004
+            ],
+            [
+              0.013293518035166617,
+              -0.3242139401953304
+            ],
+            [
+              0.0,
+              0.2570333253476877
+            ],
+            [
+              0.0,
+              0.0017066897673680644
+            ]
+          ],
+          "searches": [
+            {
+              "iterations": [
+                {
+                  "iteration": 0,
+                  "max_bias_deg": 0.0,
+                  "max_difference_nm": 0.0025125418881817296
+                }
+              ],
+              "reason": "No nonlinear witness within bounded local search",
+              "status": "unresolved"
+            },
+            {
+              "iterations": [
+                {
+                  "iteration": 0,
+                  "max_bias_deg": 0.0,
+                  "max_difference_nm": 0.0025125418881817296
+                }
+              ],
+              "reason": "No nonlinear witness within bounded local search",
+              "status": "unresolved"
+            }
+          ],
+          "status": "unresolved",
+          "sufficient_radius_deg": 0.093792
+        },
+        "pose_dependent": {
+          "budget_deg": 0.006174,
+          "certified_margin_nm": -0.00010825559467808957,
+          "cut_count": 192,
+          "nominal_status": "unresolved",
+          "nominal_sufficient_radius_deg": 0.004927,
+          "projection_weights": [
+            [
+              0.28070678609162864,
+              0.1339836475349354
+            ],
+            [
+              0.0,
+              -0.31938464199274835
+            ],
+            [
+              0.25283490045161905,
+              0.011321222107666723
+            ],
+            [
+              0.0017688018214018168,
+              0.0
+            ]
+          ],
+          "searches": [
+            {
+              "iterations": [
+                {
+                  "iteration": 0,
+                  "max_bias_deg": 0.0,
+                  "max_difference_nm": 0.0025125418881817296
+                }
+              ],
+              "reason": "No nonlinear witness within bounded local search",
+              "status": "unresolved"
+            },
+            {
+              "iterations": [
+                {
+                  "iteration": 0,
+                  "max_bias_deg": 0.0,
+                  "max_difference_nm": 0.0025125418881817296
+                }
+              ],
+              "reason": "No nonlinear witness within bounded local search",
+              "status": "unresolved"
+            }
+          ],
+          "status": "unresolved",
+          "sufficient_radius_deg": 0.004927
+        }
+      },
+      "exact": {
+        "certified_gap_lower_nm": 0.002512541887180786,
+        "decision": "separated",
+        "direct_witness_gap_nm": 0.0025125418881817296,
+        "margin_nm": 0.0005125418871807859,
+        "projection_weights": [
+          0.02615604498228011,
+          0.3886243838078394,
+          0.0,
+          -0.3194134969185045,
+          0.0,
+          0.2640533041624095,
+          0.0,
+          0.0017527701289663028
+        ],
+        "ticks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "witnesses": [
+          {
+            "center_tool_m": [
+              -0.02520466461903117,
+              -0.009077778893045835,
+              0.0
+            ],
+            "mass_kg": 0.28640415384615353,
+            "torque_nm": [
+              -4.1243232479698,
+              -2.2035917455978993,
+              -1.6985159554342677,
+              -1.5207223791462599,
+              3.6438596241066445,
+              1.7312843454002338,
+              3.643842956342223,
+              1.7304359800479592
+            ],
+            "wall_mm": 2
+          },
+          {
+            "center_tool_m": [
+              0.09999999999999981,
+              0.0,
+              -0.0004875561012722674
+            ],
+            "mass_kg": 0.2,
+            "torque_nm": [
+              -4.1268357898579815,
+              -2.2061042874860806,
+              -1.6960034135460864,
+              -1.5182098372580786,
+              3.6413470822184637,
+              1.728771803512053,
+              3.6413304144540426,
+              1.727923438159778
+            ],
+            "wall_mm": 3
+          }
+        ]
+      },
+      "last_issue_applied_nm": [
+        3.521179713937582,
+        1.6672258793511712
+      ],
+      "last_issue_gravity_250g_nm": [
+        3.5212056647284227,
+        1.667251210767522
+      ],
+      "last_issue_residual_nm": [
+        -2.5950790840667537e-05,
+        -2.533141635074898e-05
+      ],
+      "last_issue_tick": 59,
+      "margin_change_nm": 2.784449162906988e-08,
+      "nominal_margin_nm": 0.0005125140426891568,
+      "q_rad": [
+        [
+          -0.08325366449304543,
+          2.6179938779914944,
+          0.5235987755982988,
+          -0.007866302358000819,
+          -0.2895759806784855,
+          -3.08001334538303e-19
+        ],
+        [
+          -0.0833584095097969,
+          1.6510465572292392,
+          0.7506501732104252,
+          -0.010294185393504574,
+          -0.24525551923014918,
+          0.002553910285147432
+        ],
+        [
+          -0.08324497243268719,
+          -0.5309075859895912,
+          1.2599969095414965,
+          -0.017085695401781467,
+          -0.13970994556059294,
+          0.009385483331086056
+        ],
+        [
+          -0.08382863555142904,
+          -0.5301664774702061,
+          1.2598134834186254,
+          0.06731895355635861,
+          -0.14004958339933626,
+          0.01271142798784472
+        ]
+      ],
+      "release_gravity_250g_nm": [
+        3.5211972202295714,
+        1.6672450257522193
+      ],
+      "release_tick": 60,
+      "sensor_readings": null
+    },
+    "3mm": {
+      "bounded": {
+        "fixed": {
+          "budget_deg": 0.304288,
+          "certified_margin_nm": -0.002150724301869728,
+          "cut_count": 192,
+          "nominal_status": "unresolved",
+          "nominal_sufficient_radius_deg": 0.132003,
+          "projection_weights": [
+            [
+              0.027988367118556033,
+              0.3766581002622529
+            ],
+            [
+              0.01107117010150392,
+              -0.3236019261528016
+            ],
+            [
+              0.0,
+              0.2579327772442254
+            ],
+            [
+              0.0,
+              0.002747659120659261
+            ]
+          ],
+          "searches": [
+            {
+              "iterations": [
+                {
+                  "iteration": 0,
+                  "max_bias_deg": 0.0,
+                  "max_difference_nm": 0.0028006491458612004
+                }
+              ],
+              "reason": "No nonlinear witness within bounded local search",
+              "status": "unresolved"
+            },
+            {
+              "iterations": [
+                {
+                  "iteration": 0,
+                  "max_bias_deg": 0.0,
+                  "max_difference_nm": 0.0028006491458612004
+                }
+              ],
+              "reason": "No nonlinear witness within bounded local search",
+              "status": "unresolved"
+            }
+          ],
+          "status": "unresolved",
+          "sufficient_radius_deg": 0.13201
+        },
+        "pose_dependent": {
+          "budget_deg": 0.008978,
+          "certified_margin_nm": -0.00010492954393807766,
+          "cut_count": 192,
+          "nominal_status": "unresolved",
+          "nominal_sufficient_radius_deg": 0.007774,
+          "projection_weights": [
+            [
+              0.2851388825853233,
+              0.12853856946606823
+            ],
+            [
+              0.0,
+              -0.3195686215168309
+            ],
+            [
+              0.2528628212375789,
+              0.011064191390641315
+            ],
+            [
+              0.002670510328802279,
+              0.0001564034747551107
+            ]
+          ],
+          "searches": [
+            {
+              "iterations": [
+                {
+                  "iteration": 0,
+                  "max_bias_deg": 0.0,
+                  "max_difference_nm": 0.0028006491458612004
+                }
+              ],
+              "reason": "No nonlinear witness within bounded local search",
+              "status": "unresolved"
+            },
+            {
+              "iterations": [
+                {
+                  "iteration": 0,
+                  "max_bias_deg": 0.0,
+                  "max_difference_nm": 0.0028006491458612004
+                }
+              ],
+              "reason": "No nonlinear witness within bounded local search",
+              "status": "unresolved"
+            }
+          ],
+          "status": "unresolved",
+          "sufficient_radius_deg": 0.007775
+        }
+      },
+      "exact": {
+        "certified_gap_lower_nm": 0.0028006491448607563,
+        "decision": "separated",
+        "direct_witness_gap_nm": 0.0028006491458612004,
+        "margin_nm": 0.0008006491448607563,
+        "projection_weights": [
+          0.02915529702541822,
+          0.38465402404975435,
+          0.0,
+          -0.31960912612330716,
+          0.0,
+          0.26378017542533566,
+          0.0,
+          0.00280137737618455
+        ],
+        "ticks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "witnesses": [
+          {
+            "center_tool_m": [
+              -0.02528105075650577,
+              -0.009180642194496276,
+              0.0
+            ],
+            "mass_kg": 0.2864041538461535,
+            "torque_nm": [
+              -4.12403514071212,
+              -2.20330363834022,
+              -1.6983796278757972,
+              -1.5207987860794292,
+              3.6431345490186553,
+              1.7302897028047952,
+              3.6435335226210994,
+              1.7302424050848937
+            ],
+            "wall_mm": 2
+          },
+          {
+            "center_tool_m": [
+              0.09999999999999996,
+              0.0,
+              -0.003481022137010125
+            ],
+            "mass_kg": 0.2,
+            "torque_nm": [
+              -4.1268357898579815,
+              -2.206104287486081,
+              -1.695578978729936,
+              -1.517998136933568,
+              3.640333899872795,
+              1.727489053658934,
+              3.6407328734752396,
+              1.7274417559390334
+            ],
+            "wall_mm": 3
+          }
+        ]
+      },
+      "last_issue_applied_nm": [
+        3.707968843757798,
+        1.7130244233006124
+      ],
+      "last_issue_gravity_250g_nm": [
+        3.707944442336868,
+        1.7130015326290045
+      ],
+      "last_issue_residual_nm": [
+        2.44014209300758e-05,
+        2.2890671607989077e-05
+      ],
+      "last_issue_tick": 72,
+      "margin_change_nm": 4.8981989936303094e-08,
+      "nominal_margin_nm": 0.00080060016287082,
+      "q_rad": [
+        [
+          -0.08325366449304543,
+          2.6179938779914944,
+          0.5235987755982988,
+          -0.007866302358000819,
+          -0.2895759806784855,
+          -3.08001334538303e-19
+        ],
+        [
+          -0.08334839228369177,
+          1.6509503295181227,
+          0.7531098062700776,
+          -0.0105156869655895,
+          -0.25197124381791075,
+          0.0027586478632113023
+        ],
+        [
+          -0.0832335063056602,
+          -0.5306674824836709,
+          1.2596596903047175,
+          -0.018889895312520773,
+          -0.13606512498356402,
+          0.011187140570959238
+        ],
+        [
+          -0.08311440020366367,
+          -0.530269772969409,
+          1.260044729079757,
+          0.07498475142605239,
+          -0.1401597895923149,
+          0.0045241368097078795
+        ]
+      ],
+      "release_gravity_250g_nm": [
+        3.7079526551602333,
+        1.7130071445291626
+      ],
+      "release_tick": 73,
+      "sensor_readings": null
+    }
+  },
+  "center_half_width_m": 0.1,
+  "channels": [
+    "j2_shoulder",
+    "j3_elbow"
+  ],
+  "content_sha256": "f3e9f356fc3b53a58a99653555b2ab5304bce0829320214c7514bd39d8096cb7",
+  "hold_sha256": "947c5816717b1d861cc1b9bba2c249bafb5f91e7a23c91508582c4dfeb27dfa0",
+  "mass_limits_kg": [
+    0.2,
+    0.3
+  ],
+  "nominal_local_sha256": "f7df2852953d50db6504e3a11ea2f8f54b0315c2db2a8cc742168ea114d6a278",
+  "nominal_refit_sha256": "b7d23eb1fc34b32306533ed6730c09b79077755a43c292685dac44e7687ae7f8",
+  "reading_error_nm": 0.001,
+  "schema": "daedalus.bc_detour_achieved.v1",
+  "scope": "Only the nominal fourth pose changes to the attained release state. Refit one load per wall over all eight static readings using the original bounds, angle models and search budgets. Simulated 250 g gravity predictions at release are separate from the preceding applied commands. Local guarantees cover all admissible loads. Unresolved searches do not prove separation.",
+  "source_sha256": "c8a55a82bdc5ac883a7375bbde6ed47837cd7a65524b2333dd174aa13d857f89"
+}

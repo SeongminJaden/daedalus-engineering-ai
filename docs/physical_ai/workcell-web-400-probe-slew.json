@@ -1,0 +1,416 @@
+{
+  "schema": "daedalus.probe_slew.v1",
+  "parent_sha256": "33a6436ede43691e68fc63a2ffba1d3fe098fc13b153c628a2204afb07264d24",
+  "sha256": {
+    "source": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "export": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1"
+  },
+  "xyz_error_mm": [
+    0.5,
+    0.05,
+    1.0
+  ],
+  "cases": [
+    {
+      "ramp_mm": 30,
+      "omitted_tick": null,
+      "rate_mm_s": 1,
+      "lift_at_540_mm": 0.03699681799168174,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.11951589147804498,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": -0.11585919498838848,
+          "status": "possible_contact",
+          "center_mm": [
+            577.0833333333333,
+            783.7111634846584,
+            85.0
+          ],
+          "shift_mm": [
+            0.4596869150798284,
+            -0.05,
+            -0.6072735786437988
+          ],
+          "vertex_mm": [
+            577.5430202484131,
+            770.2600955963135,
+            84.3927264213562
+          ],
+          "upper_mm": -0.09893211165506344
+        }
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "omitted_tick": null,
+      "rate_mm_s": 2,
+      "lift_at_540_mm": 0.06699681799168196,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.18201589147804498,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": -0.028619611655017252,
+          "status": "unresolved"
+        }
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "omitted_tick": null,
+      "rate_mm_s": 4,
+      "lift_at_540_mm": 0.12699681799168241,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.22346858978278306,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "omitted_tick": null,
+      "rate_mm_s": 8,
+      "lift_at_540_mm": 0.19833333333333447,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.22346858978278306,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "omitted_tick": null,
+      "rate_mm_s": 16,
+      "lift_at_540_mm": 0.24300318200831764,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.22346858978278306,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "omitted_tick": 48,
+      "rate_mm_s": 1,
+      "lift_at_540_mm": 0.01616348465834848,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.09868255814478744,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": -0.1366925283217597,
+          "status": "possible_contact",
+          "center_mm": [
+            577.0833333333333,
+            783.690330151325,
+            85.0
+          ],
+          "shift_mm": [
+            0.4596869150798284,
+            -0.05,
+            -0.6072735786437988
+          ],
+          "vertex_mm": [
+            577.5430202484131,
+            770.2600955963135,
+            84.3927264213562
+          ],
+          "upper_mm": -0.11976544498843467
+        }
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "omitted_tick": 48,
+      "rate_mm_s": 2,
+      "lift_at_540_mm": 0.02533015132501545,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.1403492248114162,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": -0.07028627832175971,
+          "status": "possible_contact",
+          "center_mm": [
+            577.0833333333333,
+            783.7736634846584,
+            85.0
+          ],
+          "shift_mm": [
+            0.4596869150798284,
+            -0.05,
+            -0.6072735786437988
+          ],
+          "vertex_mm": [
+            577.5430202484131,
+            770.2600955963135,
+            84.3927264213562
+          ],
+          "upper_mm": -0.03643211165506344
+        }
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "omitted_tick": 48,
+      "rate_mm_s": 4,
+      "lift_at_540_mm": 0.0436634846583494,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.18562932040101643,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "omitted_tick": 48,
+      "rate_mm_s": 8,
+      "lift_at_540_mm": 0.08033015132501727,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.22346858978278306,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "ramp_mm": 30,
+      "omitted_tick": 48,
+      "rate_mm_s": 16,
+      "lift_at_540_mm": 0.15366348465835233,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.22346858978278306,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": null,
+      "rate_mm_s": 1,
+      "lift_at_540_mm": 0.05083333333333348,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.13335240681976757,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": -0.10202267964677958,
+          "status": "possible_contact",
+          "center_mm": [
+            577.0833333333333,
+            783.725,
+            85.0
+          ],
+          "shift_mm": [
+            0.4596869150798284,
+            -0.05,
+            -0.6072735786437988
+          ],
+          "vertex_mm": [
+            577.5430202484131,
+            770.2600955963135,
+            84.3927264213562
+          ],
+          "upper_mm": -0.08509559631345454
+        }
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": null,
+      "rate_mm_s": 2,
+      "lift_at_540_mm": 0.08365978006166642,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.1986788535480173,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": -0.011956649585044943,
+          "status": "unresolved"
+        }
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": null,
+      "rate_mm_s": 4,
+      "lift_at_540_mm": 0.14365978006166688,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.22346858978278306,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": null,
+      "rate_mm_s": 8,
+      "lift_at_540_mm": 0.23660835358121368,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.22346858978278306,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": null,
+      "rate_mm_s": 16,
+      "lift_at_540_mm": 0.24815061946160993,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.22346858978278306,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": 58,
+      "rate_mm_s": 1,
+      "lift_at_540_mm": 0.05083333333333348,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.13335240681976757,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": -0.10202267964677958,
+          "status": "possible_contact",
+          "center_mm": [
+            577.0833333333333,
+            783.725,
+            85.0
+          ],
+          "shift_mm": [
+            0.4596869150798284,
+            -0.05,
+            -0.6072735786437988
+          ],
+          "vertex_mm": [
+            577.5430202484131,
+            770.2600955963135,
+            84.3927264213562
+          ],
+          "upper_mm": -0.08509559631345454
+        }
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": 58,
+      "rate_mm_s": 2,
+      "lift_at_540_mm": 0.08365978006166642,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.1986788535480173,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": -0.011956649585044943,
+          "status": "unresolved"
+        }
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": 58,
+      "rate_mm_s": 4,
+      "lift_at_540_mm": 0.14365978006166688,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.22346858978278306,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": 58,
+      "rate_mm_s": 8,
+      "lift_at_540_mm": 0.23660835358121368,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.22346858978278306,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    },
+    {
+      "ramp_mm": 35,
+      "omitted_tick": 58,
+      "rate_mm_s": 16,
+      "lift_at_540_mm": 0.24815061946160993,
+      "geometry": {
+        "source": {
+          "lower_mm": 0.22346858978278306,
+          "status": "clear"
+        },
+        "export": {
+          "lower_mm": 0.03990440368659165,
+          "status": "clear"
+        }
+      }
+    }
+  ],
+  "scope": "Aligned X at 500 mm/s, Y follows the latest 48 Hz target at bounded rate. Instantaneous velocity changes. A negative vertex witness uses one admissible constant registration offset. No hardware observations."
+}

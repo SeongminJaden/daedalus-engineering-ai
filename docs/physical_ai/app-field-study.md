@@ -943,3 +943,5 @@ For future APP paths, record the interpolation rule and command frequency. Apply
 Future offline comparison on an eligible APP export can reuse the [buffered waypoint omissions](pai-2-compression.md#one-missing-buffered-waypoint) with a separately verified mesh hash. No APP observation is available for this control.
 
 For future APP geometry, distinguish the [causal hold](pai-2-compression.md#causal-lift-commands) from buffered interpolation. Include missing updates 48 and 58 plus intact baselines. These indices come from an offline WEB control.
+
+Future APP control for a verified export can compare the 2 and 4 mm/s [finite lift rates](pai-2-compression.md#finite-lift-rate-and-probe-contact) with quintic tick 48 missing. Recompute the nearest vertex and validate the coordinate frame before comparing. The current evidence covers WEB only.

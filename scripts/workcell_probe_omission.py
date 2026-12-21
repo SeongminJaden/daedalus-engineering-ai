@@ -16,7 +16,7 @@ def omitted_bounds(adjacent, bridges):
     return [min(adjacent[:i]+[gap]+adjacent[i+2:]) for i, gap in enumerate(bridges)]
 
 
-def edge_bounds(tri, error, points, segment):
+def make_edge(tri, error):
     lo, hi = tri.min(1), tri.max(1)
 
     def edge(a, b):
@@ -33,6 +33,11 @@ def edge_bounds(tri, error, points, segment):
         return min(cap, min(lower_gap(local, np.minimum(u,v)-error, np.maximum(u,v)+error)
                             for u,v in zip(parts,parts[1:])))
 
+    return edge
+
+
+def edge_bounds(tri, error, points, segment):
+    edge = make_edge(tri,error)
     return [[segment(edge,a,b) for a,b in zip(points, points[j:])] for j in (1,2)]
 
 
