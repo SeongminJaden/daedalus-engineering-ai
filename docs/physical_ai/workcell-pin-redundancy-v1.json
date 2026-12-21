@@ -1,0 +1,291 @@
+{
+  "schema": "daedalus.pin_redundancy.v1",
+  "backup_sha256": "5311c048ec2d6921d50218f41d232f4f264487e430411ff74e1d1d86173e8118",
+  "fault_sha256": "746aee8c14a25ecda95d5417d40add3226d14fc5676f9b968e3e702885bbc8c6",
+  "sites_xz_m": [
+    [
+      0.225,
+      -0.2
+    ],
+    [
+      0.575,
+      -0.2
+    ],
+    [
+      1.025,
+      -0.2
+    ]
+  ],
+  "heights_mm": [
+    [
+      740.0000095367432,
+      740.0000095367432,
+      740.0000095367432
+    ],
+    [
+      740.0000095367432,
+      740.0000095367432,
+      740.0000095367432
+    ],
+    [
+      739.9653196334839,
+      739.9653196334839,
+      739.9653196334839
+    ]
+  ],
+  "cases": [
+    {
+      "parent_index": 0,
+      "failed_layouts": 0,
+      "clean": true,
+      "blocked": [
+        true,
+        true,
+        true
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 1,
+      "failed_layouts": 552,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 2,
+      "failed_layouts": 552,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 3,
+      "failed_layouts": 192,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 4,
+      "failed_layouts": 360,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 5,
+      "failed_layouts": 192,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 6,
+      "failed_layouts": 360,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 7,
+      "failed_layouts": 0,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 8,
+      "failed_layouts": 0,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 9,
+      "failed_layouts": 192,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 10,
+      "failed_layouts": 360,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 11,
+      "failed_layouts": 216,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": true,
+      "plus5": false
+    },
+    {
+      "parent_index": 12,
+      "failed_layouts": 360,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": true
+    },
+    {
+      "parent_index": 13,
+      "failed_layouts": 552,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 14,
+      "failed_layouts": 552,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 15,
+      "failed_layouts": 192,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 16,
+      "failed_layouts": 360,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 17,
+      "failed_layouts": 192,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": true,
+      "plus5": false
+    },
+    {
+      "parent_index": 18,
+      "failed_layouts": 360,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": true
+    },
+    {
+      "parent_index": 19,
+      "failed_layouts": 192,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    },
+    {
+      "parent_index": 20,
+      "failed_layouts": 360,
+      "clean": false,
+      "blocked": [
+        false,
+        false,
+        false
+      ],
+      "minus5": false,
+      "plus5": false
+    }
+  ],
+  "scope": "Require fourth corner and two interior sites within 1 mm on all assets. Blocked flags omit one site in order. Signed 5 mm offsets affect all three interior point readings only. Layout failures inherit the unchanged parent plane and inspection."
+}

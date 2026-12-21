@@ -3660,3 +3660,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Preliminary sizing](pai-4-demonstrations.md#rectangular-forearm-section-search) identifies three candidates outside the original section envelope. Check packaging along the archived trajectories before simulating the new mass distribution.
 
 [Candidate packaging](pai-4-demonstrations.md#packaging-of-the-candidate-forearms) retained positive external clearances at sampled poses. Overlapping elbow stock and unresolved wrist contact prevent a mounting verdict.
+
+[Forearm end setbacks](pai-4-demonstrations.md#forearm-end-setbacks) bound the stock available for joint mounting on the sampled trajectories.

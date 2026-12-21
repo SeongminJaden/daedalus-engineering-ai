@@ -467,3 +467,5 @@ Job 400 [optical center sensitivity](pai-2-compression.md#optical-center-sensiti
 [Common reference centering](pai-2-compression.md#common-center-for-the-bench-reference) found no placement for a 3 mm square under ±3.5 mm translation across both job 400 geometries. No separate service report.
 
 [Alternative reference gaps](pai-2-compression.md#alternative-bench-reference-locations) on job 400 identified two geometrically separate backups for the 2.95 mm footprint. No additional service report.
+
+WEB 400 · [Redundant deck observations](pai-2-compression.md#redundant-deck-observations) isolate shared reference error in local replay. No additional issue filed.

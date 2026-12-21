@@ -1003,3 +1003,5 @@ For a future approved APP export, apply the [finite footprint check](pai-2-compr
 Use the [shared opening calculation](pai-2-compression.md#common-center-for-the-bench-reference) on each future source and APP export pair. Recompute both edges before choosing a footprint.
 
 For a future approved APP comparison, verify [backup gaps](pai-2-compression.md#alternative-bench-reference-locations) against local roller edges. Record whether backup rays share rollers with the original reference before testing faults.
+
+Future APP control only · Replay [one missing deck ray and common offsets](pai-2-compression.md#redundant-deck-observations) after checking first-hit ownership on the APP export.

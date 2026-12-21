@@ -1883,3 +1883,11 @@ We replayed the four archived detours at 48 Hz, including endpoints and counting
 All three candidates remained separated from the ground, stand and nonadjacent links at every sampled pose. The elbow boxes overlapped at every sample, including the original geometry. The wrist boxes were in contact or numerically unresolved. These measurements describe stock envelopes. Establishing actual joint fit requires the mounting faces, cutouts and hardware. The archived poses exclude trajectory changes from redesigned inertia and provide no bound between samples.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_section_clearance` for the [per-path margins and interface classifications](embodiment-behavior-clone-detour-section-clearance-v1.json).
+
+### Forearm end setbacks
+
+Holding joint frames fixed, we shortened the local X extent of each forearm box independently at either end. All four sections required 38.2 mm at the elbow and 0.1 mm at the wrist for positive guarded separation on a 0.1 mm grid. Each preceding step failed. The limiting elbow pose occurred at tick 10 of the 2 mm wall, 275 g history.
+
+With both cuts, 107.162 mm of stock remained. Minimum guarded projection gaps across 711 samples per section were approximately 0.0644 mm and 0.1000 mm respectively. These values describe sampled box geometry at 48 Hz. Mounts must bridge the cut regions. Their mass, load transfer, manufacturing allowance and between-sample clearance remain open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_setback` for the [boundary witnesses](embodiment-behavior-clone-detour-setback-v1.json).

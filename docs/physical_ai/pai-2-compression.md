@@ -15976,3 +15976,11 @@ We checked all 23 gaps between the 24 rollers at Z = −200 mm. Each gap used a 
 The 10 µm column illustrates sensitivity to a small reserve. At 3 mm width, the sole positive centered margin was 0.0027 µm on the decoded meshes. At 2.95 mm width the gaps between rollers 04 and 05 and between 20 and 21 each provided approximately 25 µm after centering. They share no roller with the original 11–12 gap. Separate locations can still share calibration bias.
 
 Run `python -m scripts.workcell_pin_backup artifacts/beta/complex-workcell-001` for the [edge coordinates and feasible intervals](workcell-pin-backup-v1.json).
+
+### Redundant deck observations
+
+At gaps 04–05, 11–12 and 20–21, require two common interior sites and the fourth corner to agree with the fitted plane within 1 mm across all three assets. The unbiased case passed with any one site missing. All 20 biased corner cases were rejected in each omission trial, including the two that affected only the withheld corner and caused no inspection failures.
+
+All three points lie on the same Z coordinate. Shifting their readings together by −5 or +5 mm admitted four erroneous planes across 42 trials. Their respective inspection failures were 216, 360, 192 and 360 out of 3,600 layouts in parent index order. Occlusion tolerance therefore leaves a correlated error mode. This offline WEB 400 replay perturbs point observations only.
+
+Run `python -m scripts.workcell_pin_redundancy artifacts/beta/complex-workcell-001` for the [paired decisions](workcell-pin-redundancy-v1.json).

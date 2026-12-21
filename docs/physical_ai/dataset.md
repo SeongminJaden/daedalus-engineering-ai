@@ -1548,3 +1548,5 @@ The [four structural replays](embodiment-behavior-clone-detour-two-structure-v1.
 The [rectangular section grid](embodiment-behavior-clone-detour-section-grid-v1.json) links each design to eight archived load witnesses. Preserve the failed candidates. These frozen-load responses are design inputs and do not label a new closed-loop episode.
 
 The [candidate clearance records](embodiment-behavior-clone-detour-section-clearance-v1.json) link each candidate hash to four archived joint histories. Keep adjacent joint classifications separate from external clearance and retain the original 50 × 70 mm envelope as a control.
+
+The [forearm setback archive](embodiment-behavior-clone-detour-setback-v1.json) links end cuts and failing neighboring grid steps to frozen pose hashes. The cuts introduce no new policy episodes.

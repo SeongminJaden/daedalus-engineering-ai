@@ -17994,3 +17994,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Candidate packaging](pai-4-demonstrations.md#packaging-of-the-candidate-forearms) retained sampled external clearance across 711 poses per design. Elbow and wrist fit remain unresolved. Next quantify the axial setback needed to separate the forearm tube stock from the neighboring links along archived poses, including the original section as a control. Keep hardware and redesign dynamics unqualified.
 
 [Reference alternatives](pai-2-compression.md#alternative-bench-reference-locations) identified gaps 04–05 and 20–21 as separate backup sites. Next compare redundant checks against one obstructed interior reference and a shared bias. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Stock length and correlated reference errors
+
+[End setbacks](pai-4-demonstrations.md#forearm-end-setbacks) left 107.162 mm on all four sections. Next estimate adapter mass allowances under the 200 g budget using trimmed tube volume, retaining attachment and load-path uncertainty.
+
+[Redundant observations](pai-2-compression.md#redundant-deck-observations) tolerated a missing site but accepted four harmful fits under shared offsets. Next test Z-separated bench references against these cases. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
