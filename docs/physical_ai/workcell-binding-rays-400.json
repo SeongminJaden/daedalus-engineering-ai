@@ -1,0 +1,171 @@
+{
+  "schema": "daedalus.workcell_binding_rays.v1",
+  "node": "bushing-0-1",
+  "edge_x_mm": [
+    -10.05,
+    -9.95,
+    9.95,
+    10.05
+  ],
+  "depth_limit_mm": 0.5,
+  "face_pitch_mm": 1,
+  "cases": {
+    "identity": {
+      "sha256": "ea5627500f0730ccdfc96921884e799edd52396a2098e110090acc2851062e75",
+      "face": {
+        "rays": 9,
+        "matched_names": 9,
+        "matched_depth": 9,
+        "missing_hits": 0,
+        "depth_failures": [],
+        "owners": [
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1"
+        ],
+        "height_change_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "edge": {
+        "rays": 4,
+        "matched_names": 4,
+        "matched_depth": 4,
+        "missing_hits": 0,
+        "depth_failures": [],
+        "owners": [
+          "bushing-0-1",
+          "bin-0",
+          "bin-0",
+          "bushing-0-1"
+        ],
+        "height_change_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "job_400_input": {
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "face": {
+        "rays": 9,
+        "matched_names": 9,
+        "matched_depth": 9,
+        "missing_hits": 0,
+        "depth_failures": [],
+        "owners": [
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1"
+        ],
+        "height_change_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "edge": {
+        "rays": 4,
+        "matched_names": 4,
+        "matched_depth": 4,
+        "missing_hits": 0,
+        "depth_failures": [],
+        "owners": [
+          "bushing-0-1",
+          "bin-0",
+          "bin-0",
+          "bushing-0-1"
+        ],
+        "height_change_mm": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    },
+    "job_400_output": {
+      "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+      "face": {
+        "rays": 9,
+        "matched_names": 9,
+        "matched_depth": 9,
+        "missing_hits": 0,
+        "depth_failures": [],
+        "owners": [
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1"
+        ],
+        "height_change_mm": [
+          0.018895,
+          0.018895,
+          0.017422,
+          0.018895,
+          0.018895,
+          0.018895,
+          0.018895,
+          0.018895,
+          0.018895
+        ]
+      },
+      "edge": {
+        "rays": 4,
+        "matched_names": 2,
+        "matched_depth": 2,
+        "missing_hits": 0,
+        "depth_failures": [
+          1,
+          2
+        ],
+        "owners": [
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1",
+          "bushing-0-1"
+        ],
+        "height_change_mm": [
+          0.183439,
+          40.166708,
+          17.001867,
+          0.087449
+        ]
+      }
+    }
+  },
+  "scope": "Orthographic overhead first hits in source coordinates. Exact names. No sensor noise."
+}

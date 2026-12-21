@@ -220,3 +220,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 [Velocity grid on the thicker forearm](embodiment.md#velocity-grid-on-the-thicker-forearm) shows a reversal of signed Y error under a half-step change in sensor origin. Compare terminal position, orientation and transfer limits jointly across sensor settings.
 
 [Two-origin design comparison](embodiment.md#two-origin-design-comparison) retains both feasible candidates. The 5.94 mm pair has lower observed worst position, angle and tracking errors. The 5.96 mm pair has lower modeled peak displacement. Ranking uses no scalar weights.
+
+[Matched estimator comparison](embodiment.md#wall-comparison-with-fixed-estimator-geometry) ranks the 5.96 mm forearm first on transfer RMS and deflection across the two sampled origins. The thinner forearm leads on both endpoint measures. Both designs remain nondominated.

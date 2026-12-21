@@ -17188,3 +17188,11 @@ Reuse the existing asset without uploading again. Check for a documented quote-o
 [Design ranking](embodiment.md#two-origin-design-comparison) kept both designs. Next run the missing zero-origin case for a 5.96 mm plant with the original 5.92 mm estimator. Combine it with the archived half-step case to compare thickness at fixed estimator geometry. Preserve the existing torque and prediction models and all feasibility failures.
 
 [Binding audit](pai-2-compression.md#shared-mesh-binding-audit) distinguished expansion, deletion and a single 100 µm offset. Next check whether overhead label and depth probes can distinguish a renamed instance from removal or misregistration at the same site. WEB still showed 17 New reports without replies and changelog 2.0.16. Reuse the uploaded asset only after verifying a quote. No upload, run or spending this cycle. APP eligibility remains unverified.
+
+### Overhead instance controls — 2026-12-21 KST
+
+[Matched rays](pai-2-compression.md#overhead-rays-at-the-shared-bore) distinguished renaming, removal and translation. In the earlier WEB 400 return the two inner probes hit the bushing instead of the bin. Next extend the registered four-ray comparison to all 36 sites, check source equivalence and compare with each fixed-axis gap. No new submission or spending. The 17 WEB reports still showed New without replies and the latest changelog listed 2.0.16. Reuse the existing upload only after a quote is verified. APP entitlement remains unverified.
+
+### Fixed estimator geometry — 2026-12-21 KST
+
+[Matched comparison](embodiment.md#wall-comparison-with-fixed-estimator-geometry) reversed the earlier tracking ranking. Next combine the six unique traces for three plant and estimator pairs into a design selector with explicit bounds on endpoint position and orientation. Return infeasibility with reasons when no pair qualifies. Show how a declared precision requirement changes the selected design without rerunning archived trajectories.

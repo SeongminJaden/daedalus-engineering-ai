@@ -3325,3 +3325,16 @@ The [paired design ranking](embodiment-riser-bracket-designs-v1.json) reuses fou
 Both designs remain on the Pareto frontier. The thinner pair leads on three error measures. The thicker pair reduces modeled peak displacement by 3.25 nm. For both pairs, zero origin governed position and tracking, and half step governed angle and displacement. The table combines extrema from different runs. The comparison changes estimator geometry along with the forearm, so it cannot isolate a thickness effect.
 
 Run `python -m projects.manipulator.embodiment_riser_bracket_designs`. This ranks two candidate pairs on one synthetic trajectory. The extrema cover only the sampled origins.
+
+### Wall comparison with fixed estimator geometry
+
+The [matched comparison](embodiment-riser-bracket-fixed-geometry-v1.json) holds estimator and predictor geometry at 5.92 mm and torque compensation at 5.94 mm. The plant and structural model use each candidate wall. One new replay completes the four combinations of two walls and two velocity grid origins. Each entry below is the larger observed value for its objective.
+
+| Plant wall | Terminal position | Terminal angle | Transfer RMS | Peak displacement |
+| --- | ---: | ---: | ---: | ---: |
+| 5.94 mm | 76.87 µm | 0.0843 mrad | 8.3249 mm | 0.96332 µm |
+| 5.96 mm | 438.51 µm | 6.1479 mrad | 8.3087 mm | 0.96121 µm |
+
+Both candidates passed the sampled constraints. The thicker wall reduced the maximum observed transfer RMS by 0.0162 mm and peak displacement by 0.00211 µm. The thinner wall retained lower endpoint errors. The tracking ranking reversed relative to the [comparison with different estimators](#two-origin-design-comparison). This result illustrates why the controller model must accompany a mechanical design ranking.
+
+The new 5.96 mm zero-origin replay fitted 550.820 g, reached 168.40 µm final position error and confirmed dwell at 2.25 s without clipping. Run `python -m projects.manipulator.embodiment_riser_bracket_fixed_geometry`. These are observations on one simulated trajectory.

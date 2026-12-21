@@ -14055,3 +14055,19 @@ The [decoded controls](workcell-binding-audit-v1.json) compare each named placem
 Expansion split 11 groups without exceeding the bounds thresholds. Moving one instance retained sharing and reversed the 19.96 mm pin decision on the original axis. A missing name in an unknown export could also reflect renaming. Matching bounds cannot establish surface or orientation fidelity.
 
 Run `python -m scripts.workcell_binding_audit` for the controls. Add `--candidate result.glb` for a decoded candidate. Keep the input digest and compare camera rays independently.
+
+### Overhead rays at the shared bore
+
+The [local controls](workcell-binding-rays-v1.json) use the same placement as the [binding audit](#shared-mesh-binding-audit). Nine vertical rays sample a 1 mm grid on the top face of `bushing-0-1`. Four additional rays cross the bore at X offsets −10.05, −9.95, +9.95 and +10.05 mm from its reference center. A depth match allows 0.5 mm. Labels use the exact first-hit name.
+
+| Condition | Face names correct | Face depths correct | Edge offsets failing depth (mm) |
+| --- | ---: | ---: | --- |
+| Shared reference | 9/9 | 9/9 | None |
+| Rename only | 0/9 | 9/9 | None |
+| Remove instance | 0/9 | 0/9 | −10.05, +10.05 |
+| Shift +100 µm in X | 9/9 | 9/9 | −9.95, +10.05 |
+| Archived WEB 400 export | 9/9 | 9/9 | −9.95, +9.95 |
+
+The [job 400 replay](workcell-binding-rays-400.json) checks the original expanded source against the shared control before measuring the returned file. All 13 baseline observations agree. In the export the two inner rays hit the bushing 40.167 and 17.002 mm above the original bin surface. An independent barycentric calculation over all projected triangles reproduced the four height changes within 0.000001 mm. The inner pair distinguishes this observation from the tested translation. Four rays cannot identify the deformation mechanism or certify insertion.
+
+Run `python -m scripts.workcell_binding_rays` for the controls. Add `--candidate result.glb` to measure a decoded asset. The archived WEB comparison is identified by its export digest. The shared upload has no service output yet.

@@ -7,7 +7,7 @@ PARENT = "embodiment-riser-bracket-phase-v1.json"
 PARENT_SHA = "b52151f8d73578ef04c9f4ade9f8e4b777e013391caea650388a651e5b9b7907"
 
 
-def study(*, select_update_mass=None):
+def study(*, select_update_mass=None, select_fit=None):
     comp = estimator.previous
     structure = comp.structure
     dyn = structure.tracking.adapter.prior
@@ -22,7 +22,9 @@ def study(*, select_update_mass=None):
             raise ValueError("Expected one half-step estimator update using the 5.92 mm wall")
         def known(model,q,v,a):
             return dyn.increment(model,q,v,a,bracket).sum(axis=0)
-        fit.update(estimator.fit_first(arm,history,intervals=48,velocity_phase=phase,known_torque=known))
+        def fit_at(origin):
+            return estimator.fit_first(arm,history,intervals=48,velocity_phase=origin,known_torque=known)
+        fit.update(fit_at(phase) if select_fit is None else select_fit(fit_at,history,phase))
         return fit if select_update_mass is None else dict(fit, mass_kg=select_update_mass(fit))
     def torque(arm,q,v):
         if arm.link("forearm").genome.section.wall_thickness_m != 5.94/1000:

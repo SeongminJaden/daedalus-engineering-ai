@@ -1248,3 +1248,5 @@ The [endpoint study](embodiment.md#static-endpoint-feasibility) records the task
 [Velocity grid on the thicker forearm](embodiment.md#velocity-grid-on-the-thicker-forearm) retains one raw observation digest and two quantized digests. Reuse the earlier half-step case within its existing split. The zero-origin case contributes one additional simulation.
 
 [Two-origin design comparison](embodiment.md#two-origin-design-comparison) is a derived ranking of four archived trajectories. It adds zero episodes. Keep the parent hashes, pose digests, governing phases, feasibility failures and both geometry assignments when exporting the ranking.
+
+[Fixed estimator geometry](embodiment.md#wall-comparison-with-fixed-estimator-geometry) adds one 5.96 mm zero-origin trajectory. Three other trajectories are references. Keep the applied estimator wall distinct from the physical wall and preserve both the raw and quantized observation hashes.
