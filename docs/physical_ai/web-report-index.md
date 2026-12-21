@@ -383,3 +383,5 @@ WEB 400 · [Offset rows](pai-2-compression.md#longitudinal-sampling-at-the-limit
 WEB 400 · [Nearest-surface fallback](pai-2-compression.md#bounded-nearest-surface-queries) reproduced all 530 archived distance checks across both meshes. No new service issue.
 
 WEB 400 · [Eight-lane contact map](pai-2-compression.md#eight-lane-contact-map) localized the existing 14 contacts to lane 2 among 8,808 nominal stations. No duplicate report.
+
+WEB 400 · [Continuous clearance](pai-2-compression.md#continuous-bounds-on-the-seven-clear-lanes) remained positive on the seven other nominal scan legs. No new report was submitted.

@@ -17742,3 +17742,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Static torque margins](pai-4-demonstrations.md#torque-separation-at-simulated-release-poses) remained positive at both achieved triples with exact angles. Next test whether bounded joint angle error admits overlapping load hypotheses on either release trajectory. Preserve the exact-angle controls.
 
 [WEB 400 scan map](pai-2-compression.md#eight-lane-contact-map) found one contact run in lane 2. Next bound clearance between sampled stations on the other seven lanes using adaptive segment subdivision. Report unresolved intervals separately. All 17 reports remain New without replies on 2.0.16. No service run or cloud launch. WEB quote and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Angle ambiguity and continuous scan clearance
+
+[Joint-angle perturbations](pai-4-demonstrations.md#angle-uncertainty-at-release) admitted both wall hypotheses within 0.05° and 0.10° on the respective trajectories. Next derive conservative separation radii for every permitted angle direction and load, keeping the ambiguity witnesses as upper limits.
+
+[WEB 400 continuous bounds](pai-2-compression.md#continuous-bounds-on-the-seven-clear-lanes) resolved all seven other nominal lanes. Next isolate lane 2 entry and exit with bounded interval refinement and classify unresolved portions separately. All 17 reports remain New without replies on 2.0.16. No cloud launch or service job. WEB quote and APP eligibility and billing remain pending.

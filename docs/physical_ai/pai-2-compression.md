@@ -15366,3 +15366,21 @@ We evaluated the nominal 13.5 mm sphere along eight alternating scan legs at 1 m
 Only lane 2 on the export produced contact, at 14 consecutive stations from X = 569 through 582 mm. All 8,808 source stations remained clear. We checked the 16 sampled minima against all triangles at their recorded positions. The bounded queries used 504,947 source and 118,443 export face evaluations including seeds, excluding box tests. These discrete checks omit transfers and cannot exclude contact between stations.
 
 Run `python -m scripts.workcell_probe_lanes workcell_glb.low.glb` for the [lane summaries](workcell-web-400-probe-lanes.json).
+
+### Continuous bounds on the seven clear lanes
+
+We bounded the minimum nominal sphere gap over each 1,100 mm scan, excluding the known contact on lane 2. The best sampled station supplied an upper bound. For each remaining interval we used the greater of the triangle-box lower bound and the midpoint gap minus half the interval length. The latter follows because point-to-surface distance changes by at most the displacement of the center. Intervals were bisected until the bounds agreed within 1 µm or the depth reached 21.
+
+| Lane | WEB 400 lower bound (µm) | Upper bound (µm) | Bisections |
+| ---: | ---: | ---: | ---: |
+| 0 | 104.758 | 105.756 | 1,178 |
+| 1 | 128.981 | 129.979 | 1,017 |
+| 3 | 89.686 | 90.682 | 651 |
+| 4 | 81.601 | 82.228 | 0 |
+| 5 | 162.186 | 162.248 | 0 |
+| 6 | 162.186 | 162.222 | 38 |
+| 7 | 162.186 | 162.192 | 0 |
+
+All seven source minima lay between 100.019 and 100.020 µm. No intervals remained unresolved on either mesh. The smallest export lower bound was 81.601 µm on lane 4. These floating-point bounds apply to nominal sphere translations and exclude mounting error, support geometry and transfers.
+
+Run `python -m scripts.workcell_probe_continuous workcell_glb.low.glb` for the [bounds and witness positions](workcell-web-400-probe-continuous.json).

@@ -1299,3 +1299,16 @@ For each trajectory we evaluated both wall hypotheses at the same three joint co
 Both achieved triples preserved separation. Independent Jacobian calculations reproduced the closest competing torque vectors. The test assumes exact joint angles and calibrated offsets. Static predictions at the achieved poses exclude residual motion effects and sensor acquisition. The simulated movements used a centered 250 g load.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_release_envelope` for the [observed poses and competing loads](embodiment-behavior-clone-release-envelope-v1.json).
+
+### Angle uncertainty at release
+
+Each competing wall model used the same perturbed joint configurations at the start and both releases. Errors could vary by axis and pose within joint travel limits. Each wall retained one fixed load and tool-frame center across the six static readings.
+
+| Simulated trajectory | Exact separation | Tested angle bound per joint | Separation for competing loads | Largest required reading error |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 2.461 mN·m | ±0.05° | 1.987 mN·m | 0.994 mN·m |
+| 3 mm | 2.719 mN·m | ±0.10° | 1.768 mN·m | 0.884 mN·m |
+
+Both hypotheses can explain identical synthetic readings within ±1 mN·m at the indicated perturbations. An independent Jacobian calculation reproduced the competing torque vectors. Each example establishes an upper bound on the smallest error that can cause ambiguity. Smaller perturbations in other directions remain possible. A selector must abstain when both explanations fit.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_release_uncertainty` for the [joint perturbations and common readings](embodiment-behavior-clone-release-uncertainty-v1.json).

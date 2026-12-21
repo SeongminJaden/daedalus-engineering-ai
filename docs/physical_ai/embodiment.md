@@ -3576,3 +3576,5 @@ At the [higher wrist cap](pai-4-demonstrations.md#second-stop-with-a-higher-wris
 On the [two-stop simulation](pai-4-demonstrations.md#two-stop-calibration-time), the 3 mm arm saved 0.500 s through shorter holds. Compare synthetic readings at the recorded release poses before using this cycle to select a design.
 
 [Static separation at the simulated releases](pai-4-demonstrations.md#torque-separation-at-simulated-release-poses) survives the achieved pose changes when angles are known exactly. The smaller margin is 0.461 mN·m. Evaluate angle uncertainty before using this discriminator.
+
+The [release uncertainty study](pai-4-demonstrations.md#angle-uncertainty-at-release) admits both wall hypotheses within the tested joint-angle bounds. Require a conservative separation bound before assigning a wall from uncertain readings.

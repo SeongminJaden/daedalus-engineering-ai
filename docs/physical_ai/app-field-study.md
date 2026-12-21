@@ -919,3 +919,5 @@ Use [curvature-corrected offset rows](pai-2-compression.md#longitudinal-sampling
 For future APP comparisons, record [bounded nearest-surface queries](pai-2-compression.md#bounded-nearest-surface-queries) and full-mesh spot checks per export. Report box tests separately from face evaluations.
 
 For future authorized APP exports, preserve all eight lane minima and contact runs in scan order. The [WEB map](pai-2-compression.md#eight-lane-contact-map) supplies an offline comparison with seven clear lanes.
+
+For any future APP mesh, recompute [continuous scan bounds](pai-2-compression.md#continuous-bounds-on-the-seven-clear-lanes) using its own sampled witnesses. Retain unresolved intervals when the depth budget expires.

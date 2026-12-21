@@ -1,0 +1,138 @@
+{
+  "schema": "daedalus.probe_continuous.v1",
+  "parent_sha256": "3d2c4f9135ee8027ef9005c5d797319ebbf0b8c1de9aef6201b05cac0bed005f",
+  "cases": {
+    "source": [
+      {
+        "lane": 0,
+        "lower_mm": 0.10001907348635086,
+        "upper_mm": 0.10001907349157513,
+        "witness_x_mm": 575,
+        "splits": 0,
+        "face_evaluations": 24,
+        "unresolved": []
+      },
+      {
+        "lane": 1,
+        "lower_mm": 0.10001907348635086,
+        "upper_mm": 0.10001907349195527,
+        "witness_x_mm": 575,
+        "splits": 0,
+        "face_evaluations": 24,
+        "unresolved": []
+      },
+      {
+        "lane": 3,
+        "lower_mm": 0.10001907348635086,
+        "upper_mm": 0.10001907349179362,
+        "witness_x_mm": 575,
+        "splits": 0,
+        "face_evaluations": 24,
+        "unresolved": []
+      },
+      {
+        "lane": 4,
+        "lower_mm": 0.10001907348635086,
+        "upper_mm": 0.10001907349167816,
+        "witness_x_mm": 575,
+        "splits": 0,
+        "face_evaluations": 24,
+        "unresolved": []
+      },
+      {
+        "lane": 5,
+        "lower_mm": 0.10001907348635086,
+        "upper_mm": 0.10001907349167816,
+        "witness_x_mm": 575,
+        "splits": 0,
+        "face_evaluations": 24,
+        "unresolved": []
+      },
+      {
+        "lane": 6,
+        "lower_mm": 0.10001907348635086,
+        "upper_mm": 0.10001907349163552,
+        "witness_x_mm": 575,
+        "splits": 0,
+        "face_evaluations": 24,
+        "unresolved": []
+      },
+      {
+        "lane": 7,
+        "lower_mm": 0.10001907348635086,
+        "upper_mm": 0.10001907349160355,
+        "witness_x_mm": 575,
+        "splits": 0,
+        "face_evaluations": 24,
+        "unresolved": []
+      }
+    ],
+    "export": [
+      {
+        "lane": 0,
+        "lower_mm": 0.1047583629600588,
+        "upper_mm": 0.10575583058992066,
+        "witness_x_mm": 576.0925769805908,
+        "splits": 1178,
+        "face_evaluations": 8579,
+        "unresolved": []
+      },
+      {
+        "lane": 1,
+        "lower_mm": 0.12898167806637595,
+        "upper_mm": 0.12997797080672235,
+        "witness_x_mm": 573.433780670166,
+        "splits": 1017,
+        "face_evaluations": 8753,
+        "unresolved": []
+      },
+      {
+        "lane": 3,
+        "lower_mm": 0.08968655126613534,
+        "upper_mm": 0.09068148654706398,
+        "witness_x_mm": 566.6658878326416,
+        "splits": 651,
+        "face_evaluations": 3731,
+        "unresolved": []
+      },
+      {
+        "lane": 4,
+        "lower_mm": 0.08160123825075516,
+        "upper_mm": 0.08222766347961752,
+        "witness_x_mm": 573,
+        "splits": 0,
+        "face_evaluations": 13,
+        "unresolved": []
+      },
+      {
+        "lane": 5,
+        "lower_mm": 0.16218671798708328,
+        "upper_mm": 0.16224726944612122,
+        "witness_x_mm": 566,
+        "splits": 0,
+        "face_evaluations": 15,
+        "unresolved": []
+      },
+      {
+        "lane": 6,
+        "lower_mm": 0.16218671798708328,
+        "upper_mm": 0.16222109880811786,
+        "witness_x_mm": 566,
+        "splits": 38,
+        "face_evaluations": 229,
+        "unresolved": []
+      },
+      {
+        "lane": 7,
+        "lower_mm": 0.16218671798708328,
+        "upper_mm": 0.16219151664585674,
+        "witness_x_mm": 584,
+        "splits": 0,
+        "face_evaluations": 15,
+        "unresolved": []
+      }
+    ]
+  },
+  "tolerance_mm": 0.001,
+  "scope": "Floating-point nominal sphere scans except lane 2. No transfers, supports, positioning error or physical measurements."
+}
