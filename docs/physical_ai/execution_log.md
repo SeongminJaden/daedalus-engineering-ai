@@ -17412,3 +17412,9 @@ The [forearm selector](embodiment.md#selecting-a-design-under-endpoint-limits) r
 [Access motion](pai-4-demonstrations.md#access-from-the-calibration-hold) passed the prescribed geometry and torque screens for both routes. Next replay the direct two-second approach under aligned feedback. Carry the resulting position and velocity into the full-pose task without resetting state. Compare tracking, angular error, torque and clearance with the previous ideal-start baseline.
 
 [Native triangles](pai-2-compression.md#native-source-triangles-at-the-limiting-phase) preserved all nine contact decisions. Next quantify sensitivity to actual pin dimensions by solving the allowable radius per native source site and comparing against the correctly registered tray under the same phase. WEB reports remain New (17, no replies), release 2.0.16. No upload or provisioning pending pricing and APP eligibility.
+
+### Continuous approach and native diameter limits — 2026-12-21 KST
+
+[Uninterrupted tracking](pai-4-demonstrations.md#entering-the-task-without-a-reset) entered the task with a 1.536 mm miss despite a final 0.125 mm error. Next compare a short hold at the first pose with immediate entry. Keep the full handoff state, use a bounded settling trace to select a dwell before task replay and check all four knot errors separately from the inherited endpoint and RMS checks.
+
+[Native diameter limits](pai-2-compression.md#pin-diameter-limits-on-the-native-tray) show 2192/2304 contacts under marker slip before screening versus zero under genuine motion. Next quantify whether a tighter agreement threshold using the same archived visual offsets trades fewer accepted contacts for rejected valid placements on other trays. Separate threshold selection from evaluation by tray. WEB reports remain New (17, no replies), release 2.0.16. No service runs or provisioning pending verified pricing and APP eligibility.

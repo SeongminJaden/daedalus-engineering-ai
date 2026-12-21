@@ -1,0 +1,237 @@
+{
+  "schema": "daedalus.workcell_pin_limits.v1",
+  "parent_sha256": "1555db4582aa0558efc2f75806f82eca8a2a93854689c37d0654aa3302146cf9",
+  "rows": [
+    {
+      "name": "bushing-2-0",
+      "slip_um": 19958.88826545858,
+      "rigid_um": 19987.02790630044,
+      "slip_min_um": 19940.263842447763,
+      "rigid_min_um": 19976.61710427865,
+      "slip_worst_phase": [
+        0.09375,
+        -0.28125
+      ],
+      "rigid_worst_phase": [
+        0.09375,
+        -0.28125
+      ],
+      "slip_worst_command_m": [
+        0.530026174872334,
+        -0.5499939258126884
+      ],
+      "rigid_worst_command_m": [
+        0.530006174872334,
+        -0.5499939258126884
+      ],
+      "slip_contacts": 239,
+      "rigid_contacts": 0
+    },
+    {
+      "name": "bushing-2-1",
+      "slip_um": 19959.04859487097,
+      "rigid_um": 19987.790856268643,
+      "slip_min_um": 19941.163049323448,
+      "rigid_min_um": 19979.662753218818,
+      "slip_worst_phase": [
+        0.09375,
+        -0.28125
+      ],
+      "rigid_worst_phase": [
+        0.09375,
+        -0.28125
+      ],
+      "slip_worst_command_m": [
+        0.6000261676763428,
+        -0.5499963917313069
+      ],
+      "rigid_worst_command_m": [
+        0.6000061676763427,
+        -0.5499963917313069
+      ],
+      "slip_contacts": 238,
+      "rigid_contacts": 0
+    },
+    {
+      "name": "bushing-2-2",
+      "slip_um": 19959.09100739859,
+      "rigid_um": 19988.45247473583,
+      "slip_min_um": 19941.574261167338,
+      "rigid_min_um": 19980.965071035196,
+      "slip_worst_phase": [
+        0.09375,
+        -0.28125
+      ],
+      "rigid_worst_phase": [
+        0.09375,
+        0.34375
+      ],
+      "slip_worst_command_m": [
+        0.6700261902826739,
+        -0.5499988576509752
+      ],
+      "rigid_worst_command_m": [
+        0.6700048245616287,
+        -0.550004364638067
+      ],
+      "slip_contacts": 241,
+      "rigid_contacts": 0
+    },
+    {
+      "name": "bushing-2-3",
+      "slip_um": 19960.18802887382,
+      "rigid_um": 19986.004737352137,
+      "slip_min_um": 19945.02131638377,
+      "rigid_min_um": 19979.758110894432,
+      "slip_worst_phase": [
+        0.09375,
+        -0.28125
+      ],
+      "rigid_worst_phase": [
+        0.09375,
+        -0.28125
+      ],
+      "slip_worst_command_m": [
+        0.5300237089537155,
+        -0.6199939186166971
+      ],
+      "rigid_worst_command_m": [
+        0.5300037089537155,
+        -0.6199939186166971
+      ],
+      "slip_contacts": 251,
+      "rigid_contacts": 0
+    },
+    {
+      "name": "bushing-2-4",
+      "slip_um": 19960.34835828621,
+      "rigid_um": 19986.651379899235,
+      "slip_min_um": 19946.03602750037,
+      "rigid_min_um": 19983.59782186839,
+      "slip_worst_phase": [
+        0.09375,
+        -0.28125
+      ],
+      "rigid_worst_phase": [
+        0.09375,
+        -0.28125
+      ],
+      "slip_worst_command_m": [
+        0.6000237017577242,
+        -0.6199963845353156
+      ],
+      "rigid_worst_command_m": [
+        0.6000037017577242,
+        -0.6199963845353156
+      ],
+      "slip_contacts": 251,
+      "rigid_contacts": 0
+    },
+    {
+      "name": "bushing-2-5",
+      "slip_um": 19960.39707109607,
+      "rigid_um": 19987.20895451927,
+      "slip_min_um": 19946.42118517063,
+      "rigid_min_um": 19983.322362137304,
+      "slip_worst_phase": [
+        -0.15625,
+        0.09375
+      ],
+      "rigid_worst_phase": [
+        0.09375,
+        0.34375
+      ],
+      "slip_worst_command_m": [
+        0.6700237698095752,
+        -0.6200010075036793
+      ],
+      "rigid_worst_command_m": [
+        0.6700030452273293,
+        -0.6200043574628952
+      ],
+      "slip_contacts": 252,
+      "rigid_contacts": 0
+    },
+    {
+      "name": "bushing-2-6",
+      "slip_um": 19961.48481660001,
+      "rigid_um": 19984.918178215044,
+      "slip_min_um": 19943.69066050144,
+      "rigid_min_um": 19981.07833343663,
+      "slip_worst_phase": [
+        0.09375,
+        -0.15625
+      ],
+      "rigid_worst_phase": [
+        0.46875,
+        -0.21875
+      ],
+      "slip_worst_command_m": [
+        0.5300250264757251,
+        -0.6900026041665057
+      ],
+      "rigid_worst_command_m": [
+        0.5299962058445634,
+        -0.6899947916252399
+      ],
+      "slip_contacts": 241,
+      "rigid_contacts": 0
+    },
+    {
+      "name": "bushing-2-7",
+      "slip_um": 19961.64812170123,
+      "rigid_um": 19985.498048338166,
+      "slip_min_um": 19943.95654550589,
+      "rigid_min_um": 19983.46623771583,
+      "slip_worst_phase": [
+        0.09375,
+        -0.15625
+      ],
+      "rigid_worst_phase": [
+        0.46875,
+        -0.21875
+      ],
+      "slip_worst_command_m": [
+        0.6000250192491898,
+        -0.6899993859522956
+      ],
+      "rigid_worst_command_m": [
+        0.599996198673856,
+        -0.6899963856773121
+      ],
+      "slip_contacts": 239,
+      "rigid_contacts": 0
+    },
+    {
+      "name": "bushing-2-8",
+      "slip_um": 19961.70313479333,
+      "rigid_um": 19985.965434302914,
+      "slip_min_um": 19943.309573914205,
+      "rigid_min_um": 19981.30663936793,
+      "slip_worst_phase": [
+        0.09375,
+        -0.15625
+      ],
+      "rigid_worst_phase": [
+        0.09375,
+        -0.15625
+      ],
+      "slip_worst_command_m": [
+        0.670025041824977,
+        -0.6899961677367155
+      ],
+      "rigid_worst_command_m": [
+        0.670005041824977,
+        -0.6899961677367155
+      ],
+      "slip_contacts": 240,
+      "rigid_contacts": 0
+    }
+  ],
+  "phase_px": [
+    0.40625,
+    -0.28125
+  ],
+  "phase_count": 256,
+  "scope": "Strict upper diameter in micrometres for a vertical pin. Same 20 micrometre marker translation, source bores stationary or moving with the fixture. All phases evaluated before registration rejection. No hardware tolerance claim."
+}

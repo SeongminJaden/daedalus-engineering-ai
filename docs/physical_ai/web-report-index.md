@@ -273,3 +273,5 @@ Job 400 · The [independent fixture reference](pai-2-compression.md#distinguishi
 Job 400 · [Visual bore registration](pai-2-compression.md#using-visual-bores-as-the-fixture-reference) records one false acceptance using the exported median at 2048 px. Three contacts were confirmed in a simulated sweep. This extends the archived geometry analysis without a new submission.
 
 Job 400 · [Native source replay](pai-2-compression.md#native-source-triangles-at-the-limiting-phase) preserved all nine simulated decisions from the limiting phase. The smallest positive source gap was 0.094 µm. No new service report.
+
+Job 400 · [Native pin limits](pai-2-compression.md#pin-diameter-limits-on-the-native-tray) distinguish the single accepted slip phase from the complete phase sweep. Both motion controls reuse the original geometry and the archived registration case.

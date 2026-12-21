@@ -809,3 +809,5 @@ Preserve a matched true-motion control when testing shared mark shifts. The [bor
 Keep correct fixture motion and mark-only slip as separate controls in the [visual bore comparison](pai-2-compression.md#using-visual-bores-as-the-fixture-reference). Preserve each tray and image phase when collecting near-contact examples.
 
 Retain individual source instances for near-contact checks. The [native triangle control](pai-2-compression.md#native-source-triangles-at-the-limiting-phase) quantifies how prototype replication changes the smallest simulated gap.
+
+When comparing registration methods, retain [diameter limits](pai-2-compression.md#pin-diameter-limits-on-the-native-tray) for all phases and report the accepted subset separately. A single limiting phase cannot establish a tolerance for the entire trajectory.

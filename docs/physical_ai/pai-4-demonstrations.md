@@ -542,3 +542,21 @@ The direct path reduced peak sampled torque by 1.289 N·m. All 193 sampled poses
 The continuous joint travel margin was 0.522 rad. Speed and acceleration extrema follow analytically from the prescribed quintics. No motor speed or acceleration limits were specified. Feedback errors, between-sample collisions and hardware feasibility remain untested for these access paths.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_fixed_access` for the [knots, limiting pairs and torque samples](embodiment-behavior-clone-fixed-access-v1.json).
+
+### Entering the task without a reset
+
+The previous feedback trial began at rest at the first task pose. We now start at the mirrored calibration hold, execute the two-second direct approach and pass both joint positions and velocities into the task. The controller applies 96 approach updates followed immediately by 72 task updates.
+
+| Task metric at 384 Hz | Ideal start | After direct approach |
+| --- | ---: | ---: |
+| RMS tracking error (mm) | 0.147 | 0.558 |
+| Peak rotation error against original path (mrad) | 0.229 | 4.583 |
+| Final rotation error (mrad) | 0.167 | 0.169 |
+| Final position error (mm) | 0.128 | 0.125 |
+| Torque headroom (N·m) | 7.565 | 7.565 |
+
+At the transition the tool was 1.536 mm from its target and the largest residual joint speed was 0.0477 rad/s. Errors at the next three task knots were 0.284, 0.107 and 0.125 mm. The established 1 mm limits apply to task RMS and endpoint error. Both passed at both integration rates, but requiring 1 mm at every knot would reject the first pose at both rates. Endpoint accuracy alone conceals this transient.
+
+Neither phase clipped torque. The smallest floor clearance at the 48 Hz observations was 18.882 mm on approach and 18.888 mm during the task at the finer integration rate. Between-tick clearance remains open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_access_replay` to reproduce the [transition state and paired task metrics](embodiment-behavior-clone-access-replay-v1.json).

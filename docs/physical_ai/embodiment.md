@@ -3470,3 +3470,5 @@ The [full-pose feedback comparison](pai-4-demonstrations.md#closed-loop-tracking
 The [tracked clearance comparison](pai-4-demonstrations.md#clearance-at-the-observed-controller-ticks) evaluates each link pair at the same time in the command and simulation. Global extrema alone missed a 0.211 mm local reduction in stand margin.
 
 The [access comparison](pai-4-demonstrations.md#access-from-the-calibration-hold) connects calibration to the full-pose start and tests the cost of an intermediate stop at fixed duration.
+
+The [uninterrupted approach](pai-4-demonstrations.md#entering-the-task-without-a-reset) carries the simulated terminal velocity into the task. The first task position exceeds 1 mm even though the endpoint and RMS checks pass.

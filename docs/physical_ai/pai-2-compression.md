@@ -14574,3 +14574,16 @@ The largest change from the translated prototype was 0.01545 µm or less. Each c
 The smallest positive gap, at bushing-2-3, increased from 0.07857 to 0.09401 µm. Increasing the simulated pin radius by 0.08 µm retained clearance. Increasing it by 0.11 µm produced contact. The classification survived the mesh substitution but remains sensitive to pin size.
 
 Run `python -m scripts.workcell_instance_precision` for the [native gaps and contact brackets](workcell-instance-precision-400.json). Manufacturing and positioning errors are outside this comparison.
+
+### Pin diameter limits on the native tray
+
+For each of the nine native bores in tray 2 we computed twice the smallest perpendicular distance from the pin axis to a bore facet. A vertical rigid pin must have a diameter strictly below that value to pass with positive clearance. The two scenarios use identical 2048 px marker measurements. The bores remain stationary under marker slip and translate 20 µm with the markers under rigid motion.
+
+| Scenario | Smallest limiting diameter at the accepted phase | Smallest over 256 phases | Contacts at 19.960 mm before screening |
+| --- | ---: | ---: | ---: |
+| Marker slip | 19.958888 mm | 19.940264 mm | 2192 / 2304 |
+| Rigid motion | 19.984918 mm | 19.976617 mm | 0 / 2304 |
+
+A pin sized just below the limit at the accepted phase can still contact the bore at another phase. The full sweep includes phases rejected by the registration check. Its counts describe sensitivity before screening. They are not observed failure rates. For each site's limiting phase, triangle sweeps confirmed passage 0.04 µm below the calculated diameter and contact 0.04 µm above it.
+
+Run `python -m scripts.workcell_pin_limits` for the [individual limits, phases and pin commands](workcell-pin-limits-400.json). This rigid calculation excludes manufacturing variability, compliance and actuator error.

@@ -1354,3 +1354,5 @@ The [full-pose feedback record](embodiment-behavior-clone-fixed-pose-replay-v1.j
 The [clearance record](embodiment-behavior-clone-fixed-clearance-v1.json) retains joint-state hashes for each rate, matched sample counts, limiting link pairs and failure records. Incomplete traces cannot qualify as complete passes.
 
 The [access record](embodiment-behavior-clone-fixed-access-v1.json) links both motion alternatives to the mirrored calibration hold, full-pose start and aligned arm. Analytic motion extrema and sampled inverse dynamics are separate fields.
+
+The [approach replay](embodiment-behavior-clone-access-replay-v1.json) records the boundary joint positions and velocities. The last approach observation and first task observation correspond to the same instant.

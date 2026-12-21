@@ -1,0 +1,692 @@
+{
+  "content_sha256": "a3189ce24394ca07a4338cacf97a2d43fb1f78f8bc58f43da21438b4bf8967f2",
+  "control_hz": 48,
+  "ideal_replay_sha256": "826b9a2285f09f48a1631d23e71b7c5dccb2d96fca8874e7b9c03065808e3d52",
+  "rates_hz": {
+    "192": {
+      "approach": {
+        "clearance": {
+          "complete": true,
+          "failed": [],
+          "minima": {
+            "observed": {
+              "ground": {
+                "margin_m": 0.01887990598793262,
+                "observed_margin_m": 0.01887990598793262,
+                "pair": [
+                  "floor",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.018051849347985822,
+                "tick": 95,
+                "time_s": 1.9791666666666667
+              },
+              "nonadjacent": {
+                "margin_m": 0.06199803022534706,
+                "observed_margin_m": 0.06199803022534706,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.060675507452004805,
+                "tick": 96,
+                "time_s": 2.0
+              },
+              "stand": {
+                "margin_m": 0.02000604651355181,
+                "observed_margin_m": 0.02000604651355181,
+                "pair": [
+                  "stand",
+                  "upper_arm"
+                ],
+                "prescribed_margin_m": 0.018902245047386013,
+                "tick": 96,
+                "time_s": 2.0
+              }
+            },
+            "observed_minus_prescribed": {
+              "ground": {
+                "margin_m": -0.0074225750672407,
+                "observed_margin_m": 0.3626125193142281,
+                "pair": [
+                  "floor",
+                  "wrist_roll_body"
+                ],
+                "prescribed_margin_m": 0.3700350943814688,
+                "tick": 58,
+                "time_s": 1.2083333333333333
+              },
+              "nonadjacent": {
+                "margin_m": -0.006253353855082716,
+                "observed_margin_m": 0.24601771548229237,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "prescribed_margin_m": 0.2522710693373751,
+                "tick": 52,
+                "time_s": 1.0833333333333333
+              },
+              "stand": {
+                "margin_m": -0.006253353855082688,
+                "observed_margin_m": 0.39601771548229525,
+                "pair": [
+                  "stand",
+                  "wrist_roll_body"
+                ],
+                "prescribed_margin_m": 0.40227106933737794,
+                "tick": 52,
+                "time_s": 1.0833333333333333
+              }
+            },
+            "prescribed": {
+              "ground": {
+                "margin_m": 0.018046666586760768,
+                "observed_margin_m": 0.018886589698515754,
+                "pair": [
+                  "floor",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.018046666586760768,
+                "tick": 96,
+                "time_s": 2.0
+              },
+              "nonadjacent": {
+                "margin_m": 0.060675507452004805,
+                "observed_margin_m": 0.06199803022534706,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.060675507452004805,
+                "tick": 96,
+                "time_s": 2.0
+              },
+              "stand": {
+                "margin_m": 0.018902245047386013,
+                "observed_margin_m": 0.02000604651355181,
+                "pair": [
+                  "stand",
+                  "upper_arm"
+                ],
+                "prescribed_margin_m": 0.018902245047386013,
+                "tick": 96,
+                "time_s": 2.0
+              }
+            }
+          },
+          "observed_sampled_pass": true,
+          "sample_count": 97
+        },
+        "clipped_updates": 0,
+        "commanded_path_tracking_rms_m": 0.00378221008811179,
+        "final_command_position_error_m": 0.0015335280641647511,
+        "max_angle_vs_command_rad": 0.01823010372077944,
+        "peak_command_position_error_m": 0.006857530203551939,
+        "requested_headroom_nm": 6.763653200532701,
+        "sample_count": 97,
+        "termination": "complete"
+      },
+      "handoff": {
+        "joint_error_rad": [
+          -2.0423570725500162e-05,
+          0.007622039722884666,
+          -0.013305605820592259,
+          -1.0034271590436683e-05,
+          0.010273291372193988,
+          3.775404191173545e-05
+        ],
+        "max_joint_speed_rad_s": 0.0476762819760067,
+        "q_rad": [
+          -0.0832740880637344,
+          -0.8861114032008816,
+          1.3317148539094832,
+          -0.018315906753902607,
+          -0.11274561153991347,
+          0.010666512500663673
+        ],
+        "time_s": 2.0,
+        "v_rad_s": [
+          7.756390459639551e-05,
+          0.00039297259554623765,
+          0.040331485058027784,
+          0.0010611362089611599,
+          -0.0476762819760067,
+          -0.0011730520977339535
+        ]
+      },
+      "task": {
+        "checks": {
+          "actuator": true,
+          "clearance": true,
+          "completed": true,
+          "endpoint": true,
+          "tracking": true
+        },
+        "clearance": {
+          "complete": true,
+          "failed": [],
+          "minima": {
+            "observed": {
+              "ground": {
+                "margin_m": 0.018886589698515754,
+                "observed_margin_m": 0.018886589698515754,
+                "pair": [
+                  "floor",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.018046666586760768,
+                "tick": 0,
+                "time_s": 0.0
+              },
+              "nonadjacent": {
+                "margin_m": 0.06191073193875472,
+                "observed_margin_m": 0.06191073193875472,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.06074578775819039,
+                "tick": 3,
+                "time_s": 0.0625
+              },
+              "stand": {
+                "margin_m": 0.019985430200286227,
+                "observed_margin_m": 0.019985430200286227,
+                "pair": [
+                  "stand",
+                  "upper_arm"
+                ],
+                "prescribed_margin_m": 0.018970189659050275,
+                "tick": 3,
+                "time_s": 0.0625
+              }
+            },
+            "observed_minus_prescribed": {
+              "ground": {
+                "margin_m": -0.00019879357036109435,
+                "observed_margin_m": 0.1262253590720482,
+                "pair": [
+                  "floor",
+                  "wrist_pitch_body"
+                ],
+                "prescribed_margin_m": 0.1264241526424093,
+                "tick": 0,
+                "time_s": 0.0
+              },
+              "nonadjacent": {
+                "margin_m": -0.00016145304053954979,
+                "observed_margin_m": 0.2041746863461577,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "prescribed_margin_m": 0.20433613938669726,
+                "tick": 56,
+                "time_s": 1.1666666666666667
+              },
+              "stand": {
+                "margin_m": -0.00019399957226247377,
+                "observed_margin_m": 0.07975580929239758,
+                "pair": [
+                  "stand",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.07994980886466005,
+                "tick": 56,
+                "time_s": 1.1666666666666667
+              }
+            },
+            "prescribed": {
+              "ground": {
+                "margin_m": 0.018046666586760768,
+                "observed_margin_m": 0.018886589698515754,
+                "pair": [
+                  "floor",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.018046666586760768,
+                "tick": 0,
+                "time_s": 0.0
+              },
+              "nonadjacent": {
+                "margin_m": 0.060675507452004805,
+                "observed_margin_m": 0.06199803022534706,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.060675507452004805,
+                "tick": 0,
+                "time_s": 0.0
+              },
+              "stand": {
+                "margin_m": 0.018902245047386013,
+                "observed_margin_m": 0.02000604651355181,
+                "pair": [
+                  "stand",
+                  "upper_arm"
+                ],
+                "prescribed_margin_m": 0.018902245047386013,
+                "tick": 0,
+                "time_s": 0.0
+              }
+            }
+          },
+          "observed_sampled_pass": true,
+          "sample_count": 73
+        },
+        "clearance_minus_ideal_minima_m": {
+          "ground": 0.0008399231117549866,
+          "nonadjacent": 0.0012352244867499182,
+          "stand": 0.0010831851529002137
+        },
+        "clipped_updates": 0,
+        "commanded_path_tracking_rms_m": 0.0005574895818812197,
+        "final_angle_vs_original_reference_rad": 0.0001683042797309871,
+        "final_command_position_error_m": 0.00012493005273145975,
+        "fixed_goal_error_m": 0.0001246837374811014,
+        "knot_errors": [
+          {
+            "task_error_m": 0.0015335280641646618,
+            "task_residual_world_m": [
+              0.0014569787420919411,
+              0.0004675907686395586,
+              0.00010139103390274101
+            ],
+            "time_s": 0.0
+          },
+          {
+            "task_error_m": 0.0002846051653347823,
+            "task_residual_world_m": [
+              0.00013263275949282338,
+              0.00024679744012737204,
+              -4.999674780557101e-05
+            ],
+            "time_s": 0.5
+          },
+          {
+            "task_error_m": 0.00010627157794569144,
+            "task_residual_world_m": [
+              -8.657868821732029e-05,
+              2.584000191904745e-05,
+              -5.594705824669283e-05
+            ],
+            "time_s": 1.0
+          },
+          {
+            "task_error_m": 0.0001246837374811014,
+            "task_residual_world_m": [
+              -0.0001119126038154894,
+              2.900263634558753e-06,
+              -5.489254931539955e-05
+            ],
+            "time_s": 1.5
+          }
+        ],
+        "max_angle_vs_command_rad": 0.004591097324496013,
+        "max_angle_vs_original_reference_rad": 0.004591097324495987,
+        "minus_ideal_start": {
+          "clipped_updates": 0,
+          "commanded_path_tracking_rms_m": 0.0004110517065184221,
+          "final_angle_vs_original_reference_rad": 1.8432661121970187e-06,
+          "fixed_goal_error_m": -2.7588792775784575e-06,
+          "max_angle_vs_command_rad": 0.004364698460629897,
+          "max_angle_vs_original_reference_rad": 0.004362690206112951,
+          "original_world_reference_rms_m": 0.00040961912424283185,
+          "requested_headroom_nm": -0.00023627495249023411
+        },
+        "original_world_reference_rms_m": 0.0005573099058267468,
+        "passes": true,
+        "peak_command_position_error_m": 0.0015335280641647511,
+        "requested_headroom_nm": 7.564987252803643,
+        "sample_count": 73,
+        "termination": "complete"
+      }
+    },
+    "384": {
+      "approach": {
+        "clearance": {
+          "complete": true,
+          "failed": [],
+          "minima": {
+            "observed": {
+              "ground": {
+                "margin_m": 0.018881635654566332,
+                "observed_margin_m": 0.018881635654566332,
+                "pair": [
+                  "floor",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.018051849347985822,
+                "tick": 95,
+                "time_s": 1.9791666666666667
+              },
+              "nonadjacent": {
+                "margin_m": 0.06200011025173988,
+                "observed_margin_m": 0.06200011025173988,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.060675507452004805,
+                "tick": 96,
+                "time_s": 2.0
+              },
+              "stand": {
+                "margin_m": 0.020007939591870163,
+                "observed_margin_m": 0.020007939591870163,
+                "pair": [
+                  "stand",
+                  "upper_arm"
+                ],
+                "prescribed_margin_m": 0.018902245047386013,
+                "tick": 96,
+                "time_s": 2.0
+              }
+            },
+            "observed_minus_prescribed": {
+              "ground": {
+                "margin_m": -0.007445028204858928,
+                "observed_margin_m": 0.3625900661766099,
+                "pair": [
+                  "floor",
+                  "wrist_roll_body"
+                ],
+                "prescribed_margin_m": 0.3700350943814688,
+                "tick": 58,
+                "time_s": 1.2083333333333333
+              },
+              "nonadjacent": {
+                "margin_m": -0.0062671077437298495,
+                "observed_margin_m": 0.24600396159364524,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "prescribed_margin_m": 0.2522710693373751,
+                "tick": 52,
+                "time_s": 1.0833333333333333
+              },
+              "stand": {
+                "margin_m": -0.006267107743729794,
+                "observed_margin_m": 0.39600396159364815,
+                "pair": [
+                  "stand",
+                  "wrist_roll_body"
+                ],
+                "prescribed_margin_m": 0.40227106933737794,
+                "tick": 52,
+                "time_s": 1.0833333333333333
+              }
+            },
+            "prescribed": {
+              "ground": {
+                "margin_m": 0.018046666586760768,
+                "observed_margin_m": 0.018888128972846377,
+                "pair": [
+                  "floor",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.018046666586760768,
+                "tick": 96,
+                "time_s": 2.0
+              },
+              "nonadjacent": {
+                "margin_m": 0.060675507452004805,
+                "observed_margin_m": 0.06200011025173988,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.060675507452004805,
+                "tick": 96,
+                "time_s": 2.0
+              },
+              "stand": {
+                "margin_m": 0.018902245047386013,
+                "observed_margin_m": 0.020007939591870163,
+                "pair": [
+                  "stand",
+                  "upper_arm"
+                ],
+                "prescribed_margin_m": 0.018902245047386013,
+                "tick": 96,
+                "time_s": 2.0
+              }
+            }
+          },
+          "observed_sampled_pass": true,
+          "sample_count": 97
+        },
+        "clipped_updates": 0,
+        "commanded_path_tracking_rms_m": 0.0037939674567532217,
+        "final_command_position_error_m": 0.001536028911652813,
+        "max_angle_vs_command_rad": 0.018356948595036327,
+        "peak_command_position_error_m": 0.006877999598609473,
+        "requested_headroom_nm": 6.763690146969226,
+        "sample_count": 97,
+        "termination": "complete"
+      },
+      "handoff": {
+        "joint_error_rad": [
+          -2.043469257231867e-05,
+          0.0076351286266814755,
+          -0.013322584187716258,
+          -7.598163889187964e-06,
+          0.010269088572600504,
+          3.523350950314884e-05
+        ],
+        "max_joint_speed_rad_s": 0.04773451105165524,
+        "q_rad": [
+          -0.08327409918558122,
+          -0.8860983142970847,
+          1.3316978755423592,
+          -0.018313470646201358,
+          -0.11274981433950695,
+          0.010663991968255087
+        ],
+        "time_s": 2.0,
+        "v_rad_s": [
+          7.76910901614388e-05,
+          0.0003155147189062049,
+          0.04046314709806774,
+          0.0010561643202296265,
+          -0.04773451105165524,
+          -0.0011678183927058793
+        ]
+      },
+      "task": {
+        "checks": {
+          "actuator": true,
+          "clearance": true,
+          "completed": true,
+          "endpoint": true,
+          "tracking": true
+        },
+        "clearance": {
+          "complete": true,
+          "failed": [],
+          "minima": {
+            "observed": {
+              "ground": {
+                "margin_m": 0.018888128972846377,
+                "observed_margin_m": 0.018888128972846377,
+                "pair": [
+                  "floor",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.018046666586760768,
+                "tick": 0,
+                "time_s": 0.0
+              },
+              "nonadjacent": {
+                "margin_m": 0.061912134470098565,
+                "observed_margin_m": 0.061912134470098565,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.06074578775819039,
+                "tick": 3,
+                "time_s": 0.0625
+              },
+              "stand": {
+                "margin_m": 0.019986753096855655,
+                "observed_margin_m": 0.019986753096855655,
+                "pair": [
+                  "stand",
+                  "upper_arm"
+                ],
+                "prescribed_margin_m": 0.018970189659050275,
+                "tick": 3,
+                "time_s": 0.0625
+              }
+            },
+            "observed_minus_prescribed": {
+              "ground": {
+                "margin_m": -0.00019800029841737787,
+                "observed_margin_m": 0.12622615234399193,
+                "pair": [
+                  "floor",
+                  "wrist_pitch_body"
+                ],
+                "prescribed_margin_m": 0.1264241526424093,
+                "tick": 0,
+                "time_s": 0.0
+              },
+              "nonadjacent": {
+                "margin_m": -0.00016187122701247225,
+                "observed_margin_m": 0.20417426815968479,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "prescribed_margin_m": 0.20433613938669726,
+                "tick": 56,
+                "time_s": 1.1666666666666667
+              },
+              "stand": {
+                "margin_m": -0.00019446296586994594,
+                "observed_margin_m": 0.0797553458987901,
+                "pair": [
+                  "stand",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.07994980886466005,
+                "tick": 56,
+                "time_s": 1.1666666666666667
+              }
+            },
+            "prescribed": {
+              "ground": {
+                "margin_m": 0.018046666586760768,
+                "observed_margin_m": 0.018888128972846377,
+                "pair": [
+                  "floor",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.018046666586760768,
+                "tick": 0,
+                "time_s": 0.0
+              },
+              "nonadjacent": {
+                "margin_m": 0.060675507452004805,
+                "observed_margin_m": 0.06200011025173988,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "prescribed_margin_m": 0.060675507452004805,
+                "tick": 0,
+                "time_s": 0.0
+              },
+              "stand": {
+                "margin_m": 0.018902245047386013,
+                "observed_margin_m": 0.020007939591870163,
+                "pair": [
+                  "stand",
+                  "upper_arm"
+                ],
+                "prescribed_margin_m": 0.018902245047386013,
+                "tick": 0,
+                "time_s": 0.0
+              }
+            }
+          },
+          "observed_sampled_pass": true,
+          "sample_count": 73
+        },
+        "clearance_minus_ideal_minima_m": {
+          "ground": 0.0008414623860856091,
+          "nonadjacent": 0.0012366270180937597,
+          "stand": 0.0010845080494696416
+        },
+        "clipped_updates": 0,
+        "commanded_path_tracking_rms_m": 0.0005579039395161205,
+        "final_angle_vs_original_reference_rad": 0.00016852443569050342,
+        "final_command_position_error_m": 0.0001253138730764985,
+        "fixed_goal_error_m": 0.0001251108794614835,
+        "knot_errors": [
+          {
+            "task_error_m": 0.0015360289116527232,
+            "task_residual_world_m": [
+              0.0014597333590118389,
+              0.0004671636987765293,
+              0.00010159437271077543
+            ],
+            "time_s": 0.0
+          },
+          {
+            "task_error_m": 0.00028435930017528825,
+            "task_residual_world_m": [
+              0.00013249806762316574,
+              0.00024658458699941543,
+              -5.0005151001016046e-05
+            ],
+            "time_s": 0.5
+          },
+          {
+            "task_error_m": 0.00010659635360307715,
+            "task_residual_world_m": [
+              -8.701177532527415e-05,
+              2.5674711728290722e-05,
+              -5.5969123040167795e-05
+            ],
+            "time_s": 1.0
+          },
+          {
+            "task_error_m": 0.0001251108794614835,
+            "task_residual_world_m": [
+              -0.00011238354948051033,
+              2.7245578431978057e-06,
+              -5.4911262509130254e-05
+            ],
+            "time_s": 1.5
+          }
+        ],
+        "max_angle_vs_command_rad": 0.00458301269743965,
+        "max_angle_vs_original_reference_rad": 0.004583012697439626,
+        "minus_ideal_start": {
+          "clipped_updates": 0,
+          "commanded_path_tracking_rms_m": 0.0004110393709645349,
+          "final_angle_vs_original_reference_rad": 1.8520638875265576e-06,
+          "fixed_goal_error_m": -2.7688634342787983e-06,
+          "max_angle_vs_command_rad": 0.004356423693996484,
+          "max_angle_vs_original_reference_rad": 0.0043544161388600665,
+          "original_world_reference_rms_m": 0.00040960524920885777,
+          "requested_headroom_nm": -0.0002365906858674549
+        },
+        "original_world_reference_rms_m": 0.0005577250261126481,
+        "passes": true,
+        "peak_command_position_error_m": 0.001536028911652813,
+        "requested_headroom_nm": 7.564988723539493,
+        "sample_count": 73,
+        "termination": "complete"
+      }
+    }
+  },
+  "schema": "daedalus.bc_access_replay.v1",
+  "scope": "Start at rest at the mirrored hold, apply 96 approach and 72 task feedback updates. Joint positions and velocities carry through the 2 s boundary. The actuator holds clipped torque on each control interval. Geometry uses recorded 48 Hz states including the shared handoff. Position task and tracking limits apply on the task phase. Approach errors and rotations are diagnostic. Direct rigid simulation only; swept contacts and hardware are unassessed.",
+  "source_sha256": "8a14f04d2ae8fdedc1bc47d9d1a85a9c1c19a86faacb31d3a5f7f4f748742d1e"
+}
