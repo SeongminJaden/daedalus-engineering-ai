@@ -1,4 +1,5 @@
 """Paired sampled-data tracking of frozen policy-generated joint references."""
+from functools import partial
 import json
 import math
 
@@ -22,10 +23,11 @@ def reference(knots, tick):
     return dynamics.quintic(knots[seg],knots[seg+1],(tick-24*seg)/24,.5)
 
 
-def midpoint_step(arm, q, v, applied, dt):
-    a0 = forward_dynamics(arm, q, v, applied, 2700.)
+def midpoint_step(arm, q, v, applied, dt, *, plant_acceleration=None):
+    solve = forward_dynamics if plant_acceleration is None else plant_acceleration
+    a0 = solve(arm, q, v, applied, 2700.)
     v_mid = v + .5*dt*a0
-    a_mid = forward_dynamics(arm, q + .5*dt*v, v_mid, applied, 2700.)
+    a_mid = solve(arm, q + .5*dt*v, v_mid, applied, 2700.)
     return q + dt*v_mid, v + dt*a_mid
 
 
@@ -37,12 +39,15 @@ def requested_torque(model, q, v, acceleration, gravity_model=None):
 
 
 def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM, integrator="semi_implicit_euler",
-             controller_arm=None, gravity_model=None):
+             controller_arm=None, gravity_model=None, plant_acceleration=None, controller_torque=None):
     if integrator not in ("semi_implicit_euler", "explicit_midpoint"):
         raise ValueError("Unknown plant integrator")
     if substeps not in (1,2,4,8) or not math.isfinite(limit_nm) or limit_nm <= 0:
         raise ValueError("Invalid integration settings")
     model = arm if controller_arm is None else controller_arm
+    torque_fn = requested_torque if controller_torque is None else controller_torque
+    solve = forward_dynamics if plant_acceleration is None else plant_acceleration
+    step_midpoint = midpoint_step if plant_acceleration is None else partial(midpoint_step, plant_acceleration=solve)
     dt = 1/(HZ*substeps)
     q, v = knots[0].copy(), np.zeros(arm.dof)
     clipped=0
@@ -57,7 +62,7 @@ def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM, integrat
         samples.append(dict(time_s=tick/HZ, tracking_error_m=miss))
         if tick==72:
             break
-        request = requested_torque(model,q,v,accel+KP*(target-q)+KD*(speed-v),gravity_model)
+        request = torque_fn(model,q,v,accel+KP*(target-q)+KD*(speed-v),gravity_model)
         if not np.isfinite(request).all():
             termination="nonfinite_request"
             break
@@ -66,9 +71,9 @@ def simulate(arm, knots, goal, substeps, *, limit_nm=dynamics.LIMIT_NM, integrat
         peak=max(peak,float(np.max(abs(request))))
         for step in range(substeps):
             if integrator == "explicit_midpoint":
-                q,v = midpoint_step(arm,q,v,applied,dt)
+                q,v = step_midpoint(arm,q,v,applied,dt)
             else:
-                acceleration = forward_dynamics(arm,q,v,applied,2700.)
+                acceleration = solve(arm,q,v,applied,2700.)
                 v=v+acceleration*dt
                 q=q+v*dt
             elapsed=(tick+(step+1)/substeps)/HZ

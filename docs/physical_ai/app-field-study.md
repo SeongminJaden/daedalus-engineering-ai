@@ -795,3 +795,5 @@ The [synthetic camera control](pai-2-compression.md#pixel-sampling-of-paired-tra
 Use the [camera-to-contact replay](pai-2-compression.md#from-paired-image-errors-to-pin-contact) to report failed localization limits and simulated contacts separately. Preserve point pairs from the same frame to retain translation and yaw coupling.
 
 Record the optical origin and physical mark spacing before interpreting an off-axis insertion comparison. The [synthetic scale control](pai-2-compression.md#image-scale-and-off-axis-insertion) assumes exact reference dimensions.
+
+The [mark spacing control](pai-2-compression.md#mark-spacing-as-a-calibration-error-source) separates magnification from fiducial placement. Preserve a calibrated-scale comparison before attributing any contact to a compressed export.

@@ -40,3 +40,23 @@ def test_both_arms_of_policy_comparison_share_clock():
         a,b=result["coarse"],result["fine"]
         for k,v in result["fine_minus_coarse"].items():
             assert v==b[k]-a[k]
+
+
+def test_custom_dynamics_receive_clipped_hold_at_each_stage():
+    arm = m.bc.build_arm()
+    knots = np.tile(m.bc.SEED,(4,1))
+    goal = m.forward_kinematics(arm,knots[0]).tool_position()
+    for method, stages in (("semi_implicit_euler",1), ("explicit_midpoint",2)):
+        calls = []
+        def controller(model,q,v,a,gravity_model):
+            calls.append("command")
+            return np.full(arm.dof,2.)
+        def plant(model,q,v,tau,density):
+            calls.append("solve")
+            np.testing.assert_array_equal(tau,np.ones(arm.dof))
+            return np.zeros(arm.dof)
+        run = m.simulate(arm,knots,goal,2,limit_nm=1.,integrator=method,
+                         plant_acceleration=plant,controller_torque=controller)
+        assert calls == (["command"]+["solve"]*(2*stages))*72
+        assert run["clipped_updates"] == 72 and not run["checks"]["actuator"]
+        assert run["endpoint_goal_error_m"] == 0.

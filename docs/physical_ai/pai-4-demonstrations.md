@@ -433,3 +433,17 @@ The analytical model rotates the centroidal inertia tensor with the stock and ap
 This design-specific comparison leaves the default exporter and controller unchanged. The earlier tracking runs still use the original inertia. A controller replay with aligned geometry is required before assessing the fixed world goal.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_base_alignment` for the [transforms, CAD measurements and inertial comparison](embodiment-behavior-clone-base-alignment-v1.json). The CAD measurements require an installed kernel.
+
+### Tracking with aligned base inertia
+
+We integrated the squared distance to the yaw axis over the hollow stock and recovered a change of −0.0043318125 kg·m². The root rotates about vertical Y. Its contribution to yaw inertia is constant, so this correction leaves the gravity and velocity terms unchanged. The aligned simulation updates the plant mass matrix. The matched controller applies the same correction in inverse dynamics. A second controller retains the original stock model.
+
+| Plant | Controller model | Endpoint error (mm) | Tracking RMS (mm) |
+| --- | --- | ---: | ---: |
+| Original | Original | 0.122748 | 0.139893 |
+| Aligned | Aligned | 0.122770 | 0.139896 |
+| Aligned | Original | 0.118096 | 0.140308 |
+
+At 384 Hz the controller with the original inertia finished slightly closer to the goal on this single motion but had higher RMS tracking error. Both aligned runs met the 1 mm limits without torque clipping at 192 and 384 Hz. Endpoint variation between integration rates stayed below 0.37 µm. The controller ran at 48 Hz. The task goal moved up 50 mm with the base. A fixed workpiece still requires retargeting.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_base_replay` for the [paired trajectories and goal scores](embodiment-behavior-clone-base-replay-v1.json). This is an unloaded simulation with known state and no contact model.

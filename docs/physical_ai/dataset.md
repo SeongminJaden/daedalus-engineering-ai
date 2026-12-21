@@ -1340,3 +1340,5 @@ The [transition record](embodiment-behavior-clone-pose-transition-v1.json) retai
 The [support record](embodiment-behavior-clone-pose-support-v1.json) preserves both base models, command and tracked endpoints, and scores for fixed and translated goals. Path samples follow prescribed joint references.
 
 The [base alignment record](embodiment-behavior-clone-base-alignment-v1.json) stores original and aligned transforms, independent CAD properties and four joint-space inertia comparisons. The frozen controller traces retain their original model identity.
+
+The [aligned replay record](embodiment-behavior-clone-base-replay-v1.json) pairs both controller models with the original run by trajectory hash. Translated and fixed world goal scores are distinct fields.

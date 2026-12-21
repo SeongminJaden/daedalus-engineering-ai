@@ -14467,3 +14467,19 @@ A uniform scale error leaves the mark direction unchanged but shifts the measure
 Each column uses 9,216 correlated site decisions per row. The correction cancels uniform scale algebraically when the optical origin and mark spacing are exact. It also introduces sensitivity to errors in the measured distance. At 2048 px with correct supplied scale the minimum gap decreased from 9.55 to 9.44 µm. These are synthetic coordinate conversions with fixed image residuals. Optical distortion and physical mark tolerances remain open.
 
 Run `python -m scripts.workcell_mark_scale` for the [limiting sites and paired results](workcell-mark-scale-400.json).
+
+### Mark spacing as a calibration error source
+
+The previous scale correction assumed a precisely known 140 mm baseline. We held the optical scale exact and varied the physical spacing symmetrically about the same midpoint. Each spacing generated new noisy spot samples at the same 256 phases. The estimator still assumed 140 mm. Each condition includes 9,216 correlated pin placements.
+
+| Actual spacing | Contacts after scale estimation at 2048 px | Contacts after scale estimation at 4096 px |
+| --- | ---: | ---: |
+| 139.860 mm | 1504 | 48 |
+| 139.930 mm | 0 | 0 |
+| 140.000 mm | 0 | 0 |
+| 140.070 mm | 0 | 0 |
+| 140.140 mm | 1319 | 44 |
+
+Keeping the correct supplied scale gave zero contacts across all ten conditions. The estimated scale confounds a baseline error with magnification. At 15 mm off axis a 0.1% spacing error contributes about 15 µm of midpoint displacement before centroid noise. Both signs produced contact at both resolutions. The intermediate cases establish results for the sampled phases only.
+
+Run `python -m scripts.workcell_mark_spacing` for [limiting sites and signed gaps](workcell-mark-spacing-400.json). The zero spacing error cases reproduce the earlier controls. Each limiting placement was checked with a triangle sweep.

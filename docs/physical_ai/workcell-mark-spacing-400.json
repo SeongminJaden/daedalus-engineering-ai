@@ -1,0 +1,348 @@
+{
+  "schema": "daedalus.workcell_mark_spacing.v1",
+  "parent_sha256": "bfeaf74cd2baba2961fea2e9c5785ac859a678213a7e17abb8023ff7cf605ece",
+  "decisions_per_case": 9216,
+  "cases": [
+    {
+      "width_px": 2048,
+      "spacing_error_um": -140,
+      "estimate_scale": false,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 9.214045086931161,
+      "site": "bushing-3-0",
+      "phase": [
+        0.15625,
+        0.15625
+      ],
+      "offset_m": [
+        5.558154568110702e-06,
+        5.444375658705793e-06
+      ]
+    },
+    {
+      "width_px": 2048,
+      "spacing_error_um": -140,
+      "estimate_scale": true,
+      "contacts": 1504,
+      "affected_phases": 80,
+      "worst_gap_um": -4.385797361264668,
+      "site": "bushing-3-0",
+      "phase": [
+        0.28125,
+        -0.21875
+      ],
+      "offset_m": [
+        3.1423209427387948e-06,
+        2.1131334230953e-05
+      ]
+    },
+    {
+      "width_px": 2048,
+      "spacing_error_um": -70,
+      "estimate_scale": false,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 9.520216646097603,
+      "site": "bushing-1-2",
+      "phase": [
+        0.21875,
+        -0.28125
+      ],
+      "offset_m": [
+        -6.147622728068446e-06,
+        4.242031569109936e-06
+      ]
+    },
+    {
+      "width_px": 2048,
+      "spacing_error_um": -70,
+      "estimate_scale": true,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 2.8686369533022225,
+      "site": "bushing-2-8",
+      "phase": [
+        -0.09375,
+        -0.34375
+      ],
+      "offset_m": [
+        3.606294634535444e-06,
+        1.3646592473072337e-05
+      ]
+    },
+    {
+      "width_px": 2048,
+      "spacing_error_um": 0,
+      "estimate_scale": false,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 9.550808258377424,
+      "site": "bushing-1-6",
+      "phase": [
+        0.09375,
+        -0.28125
+      ],
+      "offset_m": [
+        -4.9681960705248365e-06,
+        5.545486055105237e-06
+      ]
+    },
+    {
+      "width_px": 2048,
+      "spacing_error_um": 0,
+      "estimate_scale": true,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 9.441787065782997,
+      "site": "bushing-1-6",
+      "phase": [
+        0.09375,
+        -0.28125
+      ],
+      "offset_m": [
+        -4.968200745654373e-06,
+        5.692506700585139e-06
+      ]
+    },
+    {
+      "width_px": 2048,
+      "spacing_error_um": 70,
+      "estimate_scale": false,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 8.82129058484525,
+      "site": "bushing-3-0",
+      "phase": [
+        -0.40625,
+        -0.28125
+      ],
+      "offset_m": [
+        6.829676491538577e-06,
+        4.469432375270313e-06
+      ]
+    },
+    {
+      "width_px": 2048,
+      "spacing_error_um": 70,
+      "estimate_scale": true,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 3.539487754992965,
+      "site": "bushing-1-0",
+      "phase": [
+        0.40625,
+        -0.09375
+      ],
+      "offset_m": [
+        -4.668849392995987e-06,
+        -1.2609186203300894e-05
+      ]
+    },
+    {
+      "width_px": 2048,
+      "spacing_error_um": 140,
+      "estimate_scale": false,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 9.387158035318796,
+      "site": "bushing-3-0",
+      "phase": [
+        0.09375,
+        -0.28125
+      ],
+      "offset_m": [
+        4.2705717493561995e-06,
+        6.309215946842839e-06
+      ]
+    },
+    {
+      "width_px": 2048,
+      "spacing_error_um": 140,
+      "estimate_scale": true,
+      "contacts": 1319,
+      "affected_phases": 84,
+      "worst_gap_um": -3.6076144528263825,
+      "site": "bushing-1-0",
+      "phase": [
+        0.46875,
+        0.34375
+      ],
+      "offset_m": [
+        -5.565533400397834e-06,
+        -1.9824199510808e-05
+      ]
+    },
+    {
+      "width_px": 4096,
+      "spacing_error_um": -140,
+      "estimate_scale": false,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 14.02581980045059,
+      "site": "bushing-1-0",
+      "phase": [
+        -0.09375,
+        0.46875
+      ],
+      "offset_m": [
+        -2.279177215080621e-06,
+        -1.8800085980310006e-06
+      ]
+    },
+    {
+      "width_px": 4096,
+      "spacing_error_um": -140,
+      "estimate_scale": true,
+      "contacts": 48,
+      "affected_phases": 4,
+      "worst_gap_um": -0.407478048544338,
+      "site": "bushing-1-2",
+      "phase": [
+        0.34375,
+        0.40625
+      ],
+      "offset_m": [
+        -1.52146629669745e-06,
+        1.731988461205503e-05
+      ]
+    },
+    {
+      "width_px": 4096,
+      "spacing_error_um": -70,
+      "estimate_scale": false,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 13.762770505564362,
+      "site": "bushing-2-2",
+      "phase": [
+        0.03125,
+        0.34375
+      ],
+      "offset_m": [
+        1.8721779570578903e-06,
+        -2.6153790099415614e-06
+      ]
+    },
+    {
+      "width_px": 4096,
+      "spacing_error_um": -70,
+      "estimate_scale": true,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 7.111489656673465,
+      "site": "bushing-1-6",
+      "phase": [
+        0.28125,
+        0.46875
+      ],
+      "offset_m": [
+        -1.0637857605827825e-06,
+        9.803346464673678e-06
+      ]
+    },
+    {
+      "width_px": 4096,
+      "spacing_error_um": 0,
+      "estimate_scale": false,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 13.877813280967558,
+      "site": "bushing-2-2",
+      "phase": [
+        0.03125,
+        0.34375
+      ],
+      "offset_m": [
+        1.7333444624784096e-06,
+        -2.570772107732351e-06
+      ]
+    },
+    {
+      "width_px": 4096,
+      "spacing_error_um": 0,
+      "estimate_scale": true,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 13.911908688499578,
+      "site": "bushing-2-2",
+      "phase": [
+        0.03125,
+        0.34375
+      ],
+      "offset_m": [
+        1.7333445906954305e-06,
+        -2.5304141955784425e-06
+      ]
+    },
+    {
+      "width_px": 4096,
+      "spacing_error_um": 70,
+      "estimate_scale": false,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 13.997368015395903,
+      "site": "bushing-2-2",
+      "phase": [
+        0.03125,
+        0.34375
+      ],
+      "offset_m": [
+        1.920594862492307e-06,
+        -2.274884852928818e-06
+      ]
+    },
+    {
+      "width_px": 4096,
+      "spacing_error_um": 70,
+      "estimate_scale": true,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 6.913749354787307,
+      "site": "bushing-2-2",
+      "phase": [
+        0.03125,
+        0.34375
+      ],
+      "offset_m": [
+        1.920207158645155e-06,
+        -9.869516277428059e-06
+      ]
+    },
+    {
+      "width_px": 4096,
+      "spacing_error_um": 140,
+      "estimate_scale": false,
+      "contacts": 0,
+      "affected_phases": 0,
+      "worst_gap_um": 13.808297748408096,
+      "site": "bushing-1-0",
+      "phase": [
+        -0.09375,
+        0.46875
+      ],
+      "offset_m": [
+        -2.2198729726291476e-06,
+        -2.2668394885277694e-06
+      ]
+    },
+    {
+      "width_px": 4096,
+      "spacing_error_um": 140,
+      "estimate_scale": true,
+      "contacts": 44,
+      "affected_phases": 5,
+      "worst_gap_um": -0.35435397850031025,
+      "site": "bushing-1-0",
+      "phase": [
+        -0.09375,
+        0.46875
+      ],
+      "offset_m": [
+        -2.2188305433643345e-06,
+        -1.718330135158564e-05
+      ]
+    }
+  ],
+  "scope": "Exact image scale. Perturb two marks symmetrically at fixed midpoint, resample spots at actual spacing, retain nominal 140 mm in the estimator. Source bores unchanged. Sampled scenarios only."
+}

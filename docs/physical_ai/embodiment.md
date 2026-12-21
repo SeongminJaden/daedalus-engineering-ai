@@ -3456,3 +3456,5 @@ The [calibration transition check](pai-4-demonstrations.md#clearance-during-cali
 The [raised support comparison](pai-4-demonstrations.md#raised-support-and-task-coordinates) separates mount geometry from target placement. The stock base and vertical pedestal disagree even after a rigid lift.
 
 The [base alignment experiment](pai-4-demonstrations.md#aligning-base-stock-and-inertia) compares link-local stock transforms while holding all joint frames fixed. The yaw inertia changes even though mass is preserved.
+
+The [aligned base replay](pai-4-demonstrations.md#tracking-with-aligned-base-inertia) separates controller and plant inertia on the same unloaded trajectory. Endpoint and tracking RMS rank the two controllers differently.
