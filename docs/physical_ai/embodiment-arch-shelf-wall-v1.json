@@ -1,0 +1,341 @@
+{
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "clamp_nm": 10,
+  "control_hz": 40,
+  "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+  "gains": [
+    36,
+    12
+  ],
+  "goal_tolerance_m": 0.001,
+  "payload_kg": 0,
+  "plant_hz": 800,
+  "policy": "frozen_clone",
+  "schema": "daedalus.arch_shelf_wall.v1",
+  "scope": "Three reused synthetic tasks from two families. Matched zero-phase position-targeted feedforward, individual 2x torque-bound segment durations, no aggregation across differing route lengths. Shelf archive has peak requested torque but lacks the complete 3 mm command history for RMS. Sampled structural estimates without allowables.",
+  "sources": {
+    "embodiment-arch-middle-wall-v1.json": "7ddd22513078eb75f307a5a37eb49a032987fbb4059f1e8cdd3ee4eb4fcf2be9",
+    "embodiment-arch-origin-wall-v1.json": "5c3e39415b0ea8b416261c7e7e884d460ba171e69aa7045c778246495a318576",
+    "embodiment-cartesian-shelf-wall-v1.json": "352b7e694e5a5a2a788fe81fb55fb72a27c02064cb50b839cc1997b5c7443261"
+  },
+  "split": "held_out",
+  "tasks": [
+    {
+      "clipped_commands": 0,
+      "failure": null,
+      "family": "arch",
+      "feedback_sha256": "a081670cd32f6710b027cb70809486665a979cb472fd582668f314ec18504292",
+      "joint_rms_nm": {
+        "j1_base_yaw": 0.8024727975708605,
+        "j2_shoulder": 2.549591516552799,
+        "j3_elbow": 1.360025685064571,
+        "j4_wrist_roll": 0.0364796031814284,
+        "j5_wrist_pitch": 0.20900165335577464,
+        "j6_tool_roll": 0.00019501278883597662
+      },
+      "origin_m": [
+        0.475,
+        0.18,
+        0.03
+      ],
+      "passes_all": false,
+      "passing_post_start": 2,
+      "peak_requested_nm": 3.484166206258865,
+      "peaks": {
+        "peak_stress_pa": {
+          "corner_stress_pa": [
+            -119183.10738635497,
+            -212325.61280685055,
+            204534.4986537758,
+            111391.99323328023
+          ],
+          "peak_stress_pa": 212325.61280685055,
+          "side": "right",
+          "time_s": 0.2,
+          "tip_displacement_m": 9.269029739743396e-07,
+          "tip_local_m": [
+            0.0,
+            -8.581468888711783e-07,
+            3.503327565089981e-07
+          ]
+        },
+        "tip_displacement_m": {
+          "corner_stress_pa": [
+            -119183.10738635497,
+            -212325.61280685055,
+            204534.4986537758,
+            111391.99323328023
+          ],
+          "peak_stress_pa": 212325.61280685055,
+          "side": "right",
+          "time_s": 0.2,
+          "tip_displacement_m": 9.269029739743396e-07,
+          "tip_local_m": [
+            0.0,
+            -8.581468888711783e-07,
+            3.503327565089981e-07
+          ]
+        }
+      },
+      "record_id": "6601043aa3a94c258b359c001ea75d01f36ec02ac8d2b5c74d55702de74e19df",
+      "reference_sha256": "6ab05b6d2c6b4a3a9bdad7d5223ce4a022a32975720d07e982b1e9cdca614a00",
+      "scheduled_post_start": 3,
+      "segment_s": 0.07362501071079322,
+      "sites": [
+        {
+          "error_m": 0.00017478500216408494,
+          "passes": true,
+          "site": 0,
+          "time_s": 0.0
+        },
+        {
+          "error_m": 0.0006025658705292536,
+          "passes": true,
+          "site": 1,
+          "time_s": 0.07362501071079322
+        },
+        {
+          "error_m": 0.0009345245856255584,
+          "passes": true,
+          "site": 2,
+          "time_s": 0.14725002142158644
+        },
+        {
+          "error_m": 0.0010038598391851014,
+          "passes": false,
+          "site": 3,
+          "time_s": 0.22087503213237966
+        }
+      ],
+      "task_id": "f61b54f2509be9b03159edcc7e3dbac86b70c8b0852af4d48ff892fd688c4ab1"
+    },
+    {
+      "clipped_commands": 0,
+      "failure": null,
+      "family": "arch",
+      "feedback_sha256": "efbeaed8464da6872acb27319a9b63ef33a74c96ced34bbda4836245fffd971f",
+      "joint_rms_nm": {
+        "j1_base_yaw": 0.8108528049691417,
+        "j2_shoulder": 2.383827784143237,
+        "j3_elbow": 1.3076168185557,
+        "j4_wrist_roll": 0.03829125824119306,
+        "j5_wrist_pitch": 0.20509207556061212,
+        "j6_tool_roll": 0.00027419543774903903
+      },
+      "origin_m": [
+        0.45,
+        0.2,
+        0.03
+      ],
+      "passes_all": true,
+      "passing_post_start": 3,
+      "peak_requested_nm": 3.3502355593338473,
+      "peaks": {
+        "peak_stress_pa": {
+          "corner_stress_pa": [
+            -116922.86009409477,
+            -200972.83959219558,
+            190178.38258985837,
+            106128.40309175756
+          ],
+          "peak_stress_pa": 200972.83959219558,
+          "side": "right",
+          "time_s": 0.2,
+          "tip_displacement_m": 8.740549800269895e-07,
+          "tip_local_m": [
+            0.0,
+            -8.147349291280037e-07,
+            3.1651082662172536e-07
+          ]
+        },
+        "tip_displacement_m": {
+          "corner_stress_pa": [
+            -116922.86009409477,
+            -200972.83959219558,
+            190178.38258985837,
+            106128.40309175756
+          ],
+          "peak_stress_pa": 200972.83959219558,
+          "side": "right",
+          "time_s": 0.2,
+          "tip_displacement_m": 8.740549800269895e-07,
+          "tip_local_m": [
+            0.0,
+            -8.147349291280037e-07,
+            3.1651082662172536e-07
+          ]
+        }
+      },
+      "record_id": "2297fa835bcdff8d8ab0e29c29efde06c0ba4eb06beb5276318f3812a1be5c3c",
+      "reference_sha256": "47d41f7ea36e122181d6db585d9e87c2c659d6e2504f6c9b54622cc3ab6ed5c5",
+      "scheduled_post_start": 3,
+      "segment_s": 0.07051919457369803,
+      "sites": [
+        {
+          "error_m": 0.000473862041115797,
+          "passes": true,
+          "site": 0,
+          "time_s": 0.0
+        },
+        {
+          "error_m": 0.0008192493860834729,
+          "passes": true,
+          "site": 1,
+          "time_s": 0.07051919457369803
+        },
+        {
+          "error_m": 0.0007861537985285549,
+          "passes": true,
+          "site": 2,
+          "time_s": 0.14103838914739605
+        },
+        {
+          "error_m": 0.000550083041630253,
+          "passes": true,
+          "site": 3,
+          "time_s": 0.21155758372109407
+        }
+      ],
+      "task_id": "fc3f187891723d2fd407f5eac4ee4b774dcf6cb7299bb749ab1bd59c3d8e2161"
+    },
+    {
+      "clipped_commands": 0,
+      "failure": null,
+      "family": "shelf_lift",
+      "feedback_sha256": "6a3ad77caee9f06b47de266d40652e9e5650da5d1d32305994057dea15298ee1",
+      "joint_rms_nm": null,
+      "origin_m": null,
+      "passes_all": false,
+      "passing_post_start": 0,
+      "peak_requested_nm": 4.165204376904886,
+      "peaks": {
+        "peak_stress_pa": {
+          "applied_nm": [
+            0.014115412606968957,
+            4.165204376904886,
+            2.166527278188327,
+            0.001735892649151443,
+            0.38035706583434836,
+            -7.930206183921696e-07
+          ],
+          "corner_stress_pa": [
+            -173236.44504816027,
+            -174865.99567860208,
+            150836.16928171698,
+            149206.61865127517
+          ],
+          "peak_stress_pa": 174865.99567860208,
+          "q_rad": [
+            0.0811230948650578,
+            -0.9966562749623212,
+            1.6019803002633963,
+            0.009018674223785831,
+            -0.4012809689064437,
+            -3.010373497596934e-07
+          ],
+          "qd_rad_s": [
+            0.0018395202737689525,
+            0.2494516742896431,
+            -0.06908251393880925,
+            0.00016948919925574904,
+            0.04232621635927728,
+            -4.84273753374545e-05
+          ],
+          "qdd_rad_s2": [
+            0.185329896701664,
+            25.190741341251847,
+            -7.031292975439494,
+            0.011820741720753742,
+            4.110469729428486,
+            0.0005919658486416435
+          ],
+          "side": "right",
+          "time_s": 0.025,
+          "tip_displacement_m": 8.66625841935596e-07,
+          "tip_local_m": [
+            0.0,
+            -8.666054610226679e-07,
+            5.943470052920634e-09
+          ]
+        },
+        "tip_displacement_m": {
+          "applied_nm": [
+            0.014115412606968957,
+            4.165204376904886,
+            2.166527278188327,
+            0.001735892649151443,
+            0.38035706583434836,
+            -7.930206183921696e-07
+          ],
+          "corner_stress_pa": [
+            -173236.44504816027,
+            -174865.99567860208,
+            150836.16928171698,
+            149206.61865127517
+          ],
+          "peak_stress_pa": 174865.99567860208,
+          "q_rad": [
+            0.0811230948650578,
+            -0.9966562749623212,
+            1.6019803002633963,
+            0.009018674223785831,
+            -0.4012809689064437,
+            -3.010373497596934e-07
+          ],
+          "qd_rad_s": [
+            0.0018395202737689525,
+            0.2494516742896431,
+            -0.06908251393880925,
+            0.00016948919925574904,
+            0.04232621635927728,
+            -4.84273753374545e-05
+          ],
+          "qdd_rad_s2": [
+            0.185329896701664,
+            25.190741341251847,
+            -7.031292975439494,
+            0.011820741720753742,
+            4.110469729428486,
+            0.0005919658486416435
+          ],
+          "side": "right",
+          "time_s": 0.025,
+          "tip_displacement_m": 8.66625841935596e-07,
+          "tip_local_m": [
+            0.0,
+            -8.666054610226679e-07,
+            5.943470052920634e-09
+          ]
+        }
+      },
+      "record_id": "cb63294331d817d0d661725c4f39eccf9722e73ab26cd7052cb3129764a55e68",
+      "reference_sha256": "8bc45ebffb42d89f6b6dcaa3bf67b13d140760556d458d6f3d9565350b4fef83",
+      "scheduled_post_start": 2,
+      "segment_s": 0.16878798409710638,
+      "sites": [
+        {
+          "error_m": 0.0009174639117916184,
+          "passes": true,
+          "site": 0,
+          "time_s": 0.0,
+          "tracking_error_m": 0.0
+        },
+        {
+          "error_m": 0.0014676126671613352,
+          "passes": false,
+          "site": 1,
+          "time_s": 0.16878798409710638,
+          "tracking_error_m": 0.0015168050146855425
+        },
+        {
+          "error_m": 0.0010170734737327462,
+          "passes": false,
+          "site": 2,
+          "time_s": 0.33757596819421276,
+          "tracking_error_m": 0.0007777604541566571
+        }
+      ],
+      "task_id": "c1194cc2c72de9258a170cad7c37a88b5c46285f08413eb8fb23ccc83d342087"
+    }
+  ]
+}
