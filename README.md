@@ -147,6 +147,8 @@ Uniform rest-to-rest retiming of those teacher and clone routes puts the sampled
 
 A matched 40 Hz computed-torque tracker on the panel route missed both later 1 mm deadlines by 13.2–17.9 mm on the short arm and 13.8–15.9 mm on the long arm at those durations. Both long-arm runs missed without torque clipping. This shows that the open-loop torque boundary did not establish closed-loop task success in the rigid model; feedback and tracking need their own feasibility checks.
 
+Uniformly doubling and quadrupling those segment times recovered the intermediate 1 mm goal at 2× in all four short/long teacher/clone cases, but none met both later deadlines. At 4×, all four missed the intermediate goal again; the long-arm worst error increased from 2× to 4× at both tested integration rates. No tested scale brackets a passing route. The [bounded retiming replay](docs/physical_ai/embodiment-cartesian-feedback-slowing-v1.json) records these finite observations; it does not establish a global feasible-time threshold.
+
 **Example design decision.** Can a six-axis arm hold 3 kg in both an
 extended and a bent pose? Run the following static screen with illustrative
 joint output limits in N·m, ordered from the base to the tool.

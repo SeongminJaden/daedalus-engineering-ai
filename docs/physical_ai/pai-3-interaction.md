@@ -523,3 +523,11 @@ The open-loop torque screen admitted segment durations between 75.901 and 78.268
 Both long-arm runs missed without clipping. All runs finished within sampled joint travel limits. Refining the plant from 400 to 800 Hz with the same controller changed the recorded goal errors by at most 0.014 mm and preserved every verdict. The runs begin at rest at their first accepted poses and exclude approach, collision, real actuator dynamics and hardware validation. [Commands, exact deadlines and feedback errors](embodiment-cartesian-retime-feedback-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_retime_feedback`.
+
+### Uniform slowing under the unchanged panel controller
+
+Each short/long and teacher/clone reference starts from its own pinned failed torque-bound replay. The experiment doubles both segment durations together, stopping at the first scale where both 400 and 800 Hz plant integrations meet every original 1 mm deadline, or at four times baseline. The 40 Hz command clock, gains, torque limits and initial pose stay fixed. The midpoint of an observed fail/pass interval is tested once only when the worst post-start error decreases across three successive scales at both rates. The controller carries state and torque across each intermediate deadline. [Search trials and original control runs](embodiment-cartesian-feedback-slowing-v1.json)
+
+None of the four cases met both post-start deadlines at 1×, 2× or 4× at either integration rate. At 800 Hz the short teacher’s worst error fell from 4.687 mm at 2× to 2.169 mm at 4×, and the short clone’s from 4.531 to 2.118 mm. On the long arm the same change increased worst error from 1.720 to 1.820 mm for the teacher and from 1.443 to 1.755 mm for the clone. All four cases reached the second goal at 2× and missed it at 4×. Neither slower scale clipped any commands. Both plant rates reproduced these reversals. No sampled failure/success bracket exists; feasibility at other scales remains unresolved.
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_feedback_slowing`.
