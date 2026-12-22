@@ -167,6 +167,18 @@ The [wall sweep archive](embodiment-development-wall-screen-v1.json) keeps the s
 
 Reducing the wall from 4 to 2 mm lowers link mass by 48.2% at each length. Recomputed peak torque also falls on these fixed unloaded motions, while root stress and bending displacement rise. All assessed torque values remain below the illustrative 10 N·m cap, but that cap is not a structural allowable. The archive leaves motion-dependent endpoint response null and supplies no fatigue, buckling, vibration or manufacturing tolerance study. Controller adaptation, deflection feedback, payload, and closed-loop path tracking for the thinner designs remain open. Reproduce with `python -m projects.manipulator.embodiment_development_wall_screen` and check with `python -m pytest -q tests/test_embodiment_development_wall_screen.py`.
 
+### Task replay with thinner walls
+
+The [section-specific replay archive](embodiment-development-wall-replay-v1.json) reruns all nine combinations of forearm length and wall thickness through the same synthetic 50 ms acceleration-limited task controller. The 4 mm baseline reproduces exactly. All nine variants pass the 5 mm tolerance at all 28 sampled waypoints. Within each length, the position error trace is identical across wall thicknesses because the synthetic controller computes kinematic motion from the common outer geometry and commanded Cartesian path. Each design's torque and structural response are recomputed and linked to matching geometry, pose and derivative digests.
+
+| Forearm length | Peak sampled position error, 4/3/2 mm wall | Terminal error | Peak interior torque, 4/3/2 mm wall |
+| ---: | ---: | ---: | ---: |
+| 145.46 mm | 4.807 / 4.807 / 4.807 mm | 1.685 mm | 2.634 / 2.472 / 2.303 N·m |
+| 165.46 mm | 4.827 / 4.827 / 4.827 mm | 1.219 mm | 2.662 / 2.484 / 2.300 N·m |
+| 185.46 mm | 4.840 / 4.840 / 4.840 mm | 0.944 mm | 2.688 / 2.496 / 2.298 N·m |
+
+All 234 interior torque estimates across the nine variants meet the illustrative 10 N·m bound; the 18 endpoint dynamic responses remain unassessed. The kinematic integrator does not use torque or beam deflection to update pose, and there is no motor model, link compliance, structural allowable or hardware trial. This verifies dataset and calculation continuity for the thinner sections; it does not validate real thin-wall task tracking. Reproduce with `python -m projects.manipulator.embodiment_development_wall_replay` and check with `python -m pytest -q tests/test_embodiment_development_wall_replay.py`.
+
 ## Independent Cartesian targets
 
 ```sh

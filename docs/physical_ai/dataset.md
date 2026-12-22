@@ -56,6 +56,8 @@ The [forearm structure archive](embodiment-development-task-structure-v1.json) j
 
 The [wall-thickness sweep](embodiment-development-wall-screen-v1.json) applies 4, 3 and 2 mm sections to the same selected task states and recomputes section mass and inertia. Pair each candidate by `design_sha256`, keep the 4 mm control byte-for-byte reproducible, and treat thinner-wall outcomes as frozen-trajectory loads until retuned replay is available. Endpoint motion-dependent values remain null.
 
+The [wall replay archive](embodiment-development-wall-replay-v1.json) evaluates the nine section-specific runs on the same demonstration and preserves task rows, dynamics and structural row matches. Require 28 samples per design and verify that selected poses, policy, target and sample pairing agree before transferring a beam response. These are kinematic replays: torque and deflection do not feed back into commanded motion.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

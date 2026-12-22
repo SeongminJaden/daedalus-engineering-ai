@@ -47,6 +47,8 @@ The [paired forearm stress and deflection screen](docs/physical_ai/embodiment.md
 
 A [frozen-motion wall sweep](docs/physical_ai/embodiment.md#wall-thickness-tradeoff-on-the-frozen-task) compares 4, 3 and 2 mm walls. The 2 mm case cuts forearm mass by 48.2% but increases modeled peak stress and deflection; the longest link reaches 180.8 kPa and 0.859 µm. Torque demand falls under the unchanged poses because the arm carries less mass. Tracking after redesign is still untested.
 
+The [section-specific task replay](docs/physical_ai/embodiment.md#task-replay-with-thinner-walls) confirms the same 28 sampled points stay within 5 mm for all nine length-and-wall combinations. This is kinematic command replay with recomputed torque, not deformation-coupled motion or hardware evidence.
+
 A [closed-loop simulation](docs/physical_ai/pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) tracks both references on [two forearm lengths](docs/physical_ai/pai-4-demonstrations.md#forearm-length-and-policy-interaction) under a common Cartesian goal. Across [two starting positions](docs/physical_ai/pai-4-demonstrations.md#forearm-length-at-two-origins), shortening the forearm by 20 mm reduced simulated endpoint error by 13.4 to 14.2 µm for both references.
 
 A [gravity calculation](docs/physical_ai/pai-4-demonstrations.md#gravity-at-the-simulated-endpoint) estimates forearm stress and tool displacement at all eight endpoints. A [wall thickness study](docs/physical_ai/pai-4-demonstrations.md#wall-thickness-at-fixed-joint-states) compares six forearm designs at fixed poses, followed by a [dynamic replay with a 3 mm wall](docs/physical_ai/pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall).
