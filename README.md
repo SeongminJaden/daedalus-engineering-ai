@@ -1822,3 +1822,6 @@ on them.
 `SeongminJaden/daedalus-engineering-ai`
 
 A follow-up [housing placement and inertia sensitivity](docs/physical_ai/embodiment.md#housing-centre-and-inertia-sensitivity) shows that shifting those assumed masses by 10 mm along parent links changes terminal error by 18.86 mm. The result strengthens the case for measured mount frames and mass properties before comparing hardware-realistic designs.
+
+
+Transferred the unchanged 40 Hz position-targeted controller to the registered held-out shelf route at twice each policy’s torque-bound segment duration. It reduced both waypoint errors in all four design/policy pairs, but every case still missed both 1 mm deadlines at 400 and 800 Hz. The long clone came closest at 1.004 mm final error; no torque clipping or joint travel stop occurred. This single unloaded rigid simulation does not certify collision clearance or hardware tracking. See the [paired shelf feedback replay](docs/physical_ai/embodiment-cartesian-shelf-feedback-v1.json).

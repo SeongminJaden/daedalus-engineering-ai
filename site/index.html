@@ -189,6 +189,9 @@
 <h3>Can one acceleration blend improve the three-phase result?</h3>
 <p>Across 24 phase/design/policy/integration trials, equal weighting of position and velocity targets minimized the worst error at 1.256 mm but produced no complete passes. A 0.75 position weight yielded the most passes, 12 of 24; every 10 ms case still missed the intermediate goal. No weight passed all phases.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-cartesian-feedforward-blend-v1.json">Inspect all 120 blend trials and score witnesses</a></p>
+<h3>Does position-targeted feedforward transfer to a held-out shelf route?</h3>
+<p>At twice each registered torque-bound duration, position targeting reduced both waypoint errors for all four arm/policy pairs. None met either 1 mm deadline at 400 or 800 Hz; the closest final error was 1.004 mm. No torque clipping or travel stop occurred. This is one synthetic unloaded rigid route.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-cartesian-shelf-feedback-v1.json">Inspect held-out shelf commands and errors</a></p>
 <h3>Does the alternative posture survive feedback tracking?</h3>
 <p>In one exploratory replay, branch 1 → 4 met the tracking, torque, dwell and support criteria with the original support. Peak deformation increased from 0.876 µm under prescribed motion to 0.962 µm under feedback. The original trial also used a different command correction. Hardware performance remains unverified.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#closed-loop-branch-replay">Read the closed-loop comparison</a></p>

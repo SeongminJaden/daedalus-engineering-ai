@@ -585,3 +585,18 @@ For each hold, a fixed scalar α weights the position-targeted acceleration by �
 The equal blend minimized worst error. Its limiting sample was the long clone’s final waypoint at 20 ms and 400 Hz. The 0.75 weight gave the most passes: both short arms also passed at 20 ms, while both long-arm policies passed only at zero phase. No tested weight passed both deadlines for any pair at 10 ms. Both integration rates gave the same trial-level verdicts, with zero torque clipping and zero travel stops. Selection and scoring used the same unloaded development route and three sampled clock phases. [All 120 trials, endpoint controls, and limiting witnesses](embodiment-cartesian-feedforward-blend-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_feedforward_blend`.
+
+### Frozen position-targeted controller on the held-out shelf route
+
+The shelf lift had already been evaluated for IK and sampled open-loop torque. It retained all three knots for both policies on both arm lengths. This closed-loop comparison transferred the two panel controllers unchanged to those archived knots. Each policy/design pair used twice its own registered torque-bound segment duration, with 40 Hz commands at zero phase, the same feedback gains and ±10 N·m limits, and no reset at the intermediate deadline. Both shelf baselines and position-targeted runs started from rest at the accepted first knot.
+
+| Forearm / policy | Segment duration (ms) | Instantaneous intermediate / final (mm) | Position-targeted intermediate / final (mm) |
+|---|---:|---:|---:|
+| Short / teacher | 167.626 | 1.961 / 2.210 | 1.483 / 1.134 |
+| Short / clone | 167.361 | 1.885 / 2.185 | 1.419 / 1.141 |
+| Long / teacher | 169.109 | 2.018 / 2.107 | 1.521 / 1.010 |
+| Long / clone | 168.788 | 1.942 / 2.082 | 1.460 / 1.004 |
+
+At 800 Hz, position-targeted feedforward reduced every post-start error. The closest result, the long clone’s final waypoint, missed by 4.20 µm. Both controllers missed both deadlines on every pair at both integration rates, without torque clipping or joint travel stops. The three zero-phase panel successes thus did not recur on this shelf route. The result covers one previously registered synthetic held-out path, one clock phase and an unloaded rigid plant. [Frozen identities, exact errors and command traces](embodiment-cartesian-shelf-feedback-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_feedback`.
