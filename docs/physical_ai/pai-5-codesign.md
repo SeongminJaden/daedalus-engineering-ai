@@ -44,6 +44,10 @@ Building a new physics engine or a universal foundation model for all robots is 
 
 ## Verification log
 
+### Known-load closed-loop check against the inverse-capacity screen
+
+At a common 1.520 kg TCP payload, replayed the frozen teacher and clone paths on the 145.46 and 185.46 mm arms. The short design is inside its prior 41-sample inverse-torque envelope and the long design is outside. All four design/policy pairs passed only the initial 1 mm waypoint and missed each of the three motion deadlines at both 200 and 400 Hz plant rates. Torque clamping began at 1.20 s, after the first two misses; the last three commands clipped per run. The final 200-to-400 Hz error change was at most 3.986 µm, with the same failure verdict. Thus the short-arm inverse screen did not predict 1 mm closed-loop success under this sampled controller. This result isolates one development path and a known, matched load; it neither tests policy adaptation nor resolves collision, structural strength or hardware capability. Reproduce with [`embodiment_development_policy_loaded_replay.py`](../../projects/manipulator/embodiment_development_policy_loaded_replay.py); results and limitations are in [`embodiment-development-policy-loaded-replay-v1.json`](embodiment-development-policy-loaded-replay-v1.json), with regressions in [`test_embodiment_development_policy_loaded_replay.py`](../../tests/test_embodiment_development_policy_loaded_replay.py).
+
 The [intermediate wall pilot](embodiment.md#intermediate-wall-pilot) compares two controller schedules at one station against frozen endpoint designs. These preliminary simulations leave the equal-budget comparison and held-out evaluation open.
 
 ## Initial discrete search
