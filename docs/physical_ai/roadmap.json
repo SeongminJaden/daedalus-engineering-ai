@@ -65,7 +65,7 @@
         "PAI-3",
         "PAI-4"
       ],
-      "summary": "Use policy trajectories to propose feasible links, joints and drives. Compare design-only, policy-only and joint search at equal computational budgets."
+      "summary": "Use policy trajectories to propose feasible links, joints and drives. Initial hash-linked loaded-trajectory output torque, speed and acceleration screens use illustrative scalar motor/gearbox archetypes; real actuator selection still needs torque-speed, thermal, mounting and installed-mass models. Compare design-only, policy-only and joint search at equal computational budgets."
     },
     {
       "id": "PAI-6",

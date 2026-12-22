@@ -240,6 +240,12 @@ The [feedback geometry archive](embodiment-development-feedback-geometry-v1.json
 
 This checks discrete rigid configurations, not swept-volume clearance between them. Adjacent components, the payload's solid shape, cables, deformation and hardware are omitted. Reproduce with `python -m projects.manipulator.embodiment_development_feedback_geometry` and check with `python -m pytest -q tests/test_embodiment_development_feedback_geometry.py`.
 
+### Illustrative actuator demand on loaded feedback paths
+
+The [drive screen archive](embodiment-development-drive-screen-v1.json) derives output torque, speed and interval-mean acceleration from the same three hash-verified 400 Hz feedback traces. Across the 1.35 s move, the shoulder is the highest-torque joint: peak/RMS torque is 3.787/3.131 N·m at 2 mm, 3.970/3.272 N·m at 3 mm and 4.147/3.407 N·m at 4 mm. Shoulder peak speed is about 0.528 rad/s. The largest sampled interval-mean acceleration is at the elbow, about 9.05 rad/s². The archive records locations and all joint demands.
+
+Scalar checks against the repository's generic motor and gearbox archetypes pass 28/26/27/28/28/28 combinations at joints 1–6 for the 2 mm candidate; counts are the same for all three candidates. These are screening results from illustrative archetypes, not component recommendations. The scalar checks do not assess torque-speed curves, continuous thermal duty, backlash, mounting, real ratings or installed-drive mass and inertia. The RMS value covers one move only and does not establish a repeated-cycle thermal rating. Reproduce with `python -m projects.manipulator.embodiment_development_drive_screen` and check with `python -m pytest -q tests/test_embodiment_development_drive_screen.py`.
+
 ## Independent Cartesian targets
 
 ```sh
