@@ -314,3 +314,9 @@ The first two Cartesian goals of the held-out bench transfer were reachable for 
 Including its third reachable goal raises the long arm’s teacher peaks to 266.53 kPa and 1.461 µm. Under the frozen clone its common-site peaks are 231.59 kPa and 1.239 µm. The short, nominal and long arms retain that ascending order for both metrics at every wall thickness under each policy. This exploratory comparison reuses the registered 250 g static evaluations and each design’s own IK pose. Unreachable goals retain null responses. Material allowables and motion remain unassessed. [Paired site archive](embodiment-heldout-common-sites-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_heldout_common_sites`.
+
+### How design preference changes with objective weights
+
+On the reused bench transfer, all six short- and long-arm frontier designs win outright for at least one mix of mass, root stress, tip deflection and policy-specific reach weights. No design wins for every nonnegative weight mix. Mass alone favors the short 2 mm tube, while reach alone ties all three long tubes. Teacher and clone have identical reach counts on these sites, so moving weight between those two objectives leaves every score unchanged.
+
+The comparison ranks all nine designs from best (0) to worst (1) within each objective using equally spaced ranks for distinct values. Across 495 weight mixes at one-eighth increments, the long 4 mm tube wins outright 137 times using each design’s full accepted-site peaks, or 179 times using only the two common sites for structural peaks. Both scopes keep the full reach counts. These frequencies describe the chosen grid. They supply neither preference probabilities nor physical limits. The [archive](embodiment-heldout-rank-weights-v1.json) retains every distinct winning set, including ties, and a reproducible weight witness for each. Reproduce with `python -m projects.manipulator.embodiment_heldout_rank_weights`.

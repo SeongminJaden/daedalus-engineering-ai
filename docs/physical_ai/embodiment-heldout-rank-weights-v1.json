@@ -1,0 +1,598 @@
+{
+  "common_sites_sha256": "e8b763582232c42fdc1b93a3da2e45a1847b8a61c60ef8934fd3e9a4a2dc493d",
+  "default_selection": null,
+  "designs": {
+    "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135": {
+      "length_m": 0.18546153846153846,
+      "wall_mm": 3
+    },
+    "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9": {
+      "length_m": 0.16546153846153847,
+      "wall_mm": 2
+    },
+    "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2": {
+      "length_m": 0.18546153846153846,
+      "wall_mm": 2
+    },
+    "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d": {
+      "length_m": 0.14546153846153848,
+      "wall_mm": 3
+    },
+    "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323": {
+      "length_m": 0.14546153846153848,
+      "wall_mm": 2
+    },
+    "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e": {
+      "length_m": 0.14546153846153848,
+      "wall_mm": 4
+    },
+    "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06": {
+      "length_m": 0.16546153846153847,
+      "wall_mm": 3
+    },
+    "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd": {
+      "length_m": 0.16546153846153847,
+      "wall_mm": 4
+    },
+    "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468": {
+      "length_m": 0.18546153846153846,
+      "wall_mm": 4
+    }
+  },
+  "interpretation": "Dense ranks span zero (best) to one (worst) within each objective. Equal values share rank; a constant objective is zero. Minimize the weighted sum. Static peaks take the larger response across policies within each site scope. Full-path site pass counts are retained in both scopes. Grid counts are descriptive, not probabilities. Reused synthetic held-out evidence; no acceptability thresholds.",
+  "objectives": [
+    "forearm_mass_kg",
+    "peak_root_normal_stress_pa",
+    "peak_transverse_deflection_m",
+    "teacher_sites_passed",
+    "clone_sites_passed"
+  ],
+  "pareto_sha256": "8c65cb58e9338bded13992f343b26aa13ba3db0dd802096329bf8ed72e897c37",
+  "schema": "daedalus.heldout_rank_weights.v1",
+  "scopes": {
+    "all_accepted_peaks": {
+      "grid_points": 495,
+      "grid_winner_sets": [
+        {
+          "count": 14,
+          "designs": [
+            "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135"
+          ],
+          "example_weight_numerators": [
+            1,
+            2,
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "count": 15,
+          "designs": [
+            "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+            "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+          ],
+          "example_weight_numerators": [
+            1,
+            1,
+            0,
+            0,
+            6
+          ]
+        },
+        {
+          "count": 9,
+          "designs": [
+            "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+            "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+            "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+          ],
+          "example_weight_numerators": [
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "count": 11,
+          "designs": [
+            "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+            "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+          ],
+          "example_weight_numerators": [
+            1,
+            1,
+            1,
+            0,
+            5
+          ]
+        },
+        {
+          "count": 112,
+          "designs": [
+            "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+          ],
+          "example_weight_numerators": [
+            1,
+            0,
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "count": 3,
+          "designs": [
+            "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+            "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d"
+          ],
+          "example_weight_numerators": [
+            3,
+            2,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "count": 3,
+          "designs": [
+            "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+            "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+          ],
+          "example_weight_numerators": [
+            4,
+            0,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "count": 6,
+          "designs": [
+            "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+            "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+          ],
+          "example_weight_numerators": [
+            1,
+            0,
+            2,
+            0,
+            5
+          ]
+        },
+        {
+          "count": 29,
+          "designs": [
+            "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d"
+          ],
+          "example_weight_numerators": [
+            2,
+            0,
+            4,
+            0,
+            2
+          ]
+        },
+        {
+          "count": 6,
+          "designs": [
+            "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+            "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+          ],
+          "example_weight_numerators": [
+            3,
+            0,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "count": 7,
+          "designs": [
+            "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+            "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+          ],
+          "example_weight_numerators": [
+            2,
+            0,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "count": 28,
+          "designs": [
+            "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+          ],
+          "example_weight_numerators": [
+            4,
+            0,
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "count": 111,
+          "designs": [
+            "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+          ],
+          "example_weight_numerators": [
+            0,
+            0,
+            5,
+            0,
+            3
+          ]
+        },
+        {
+          "count": 4,
+          "designs": [
+            "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+            "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+          ],
+          "example_weight_numerators": [
+            0,
+            1,
+            4,
+            0,
+            3
+          ]
+        },
+        {
+          "count": 137,
+          "designs": [
+            "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+          ],
+          "example_weight_numerators": [
+            0,
+            0,
+            1,
+            0,
+            7
+          ]
+        }
+      ],
+      "normalized_ranks": {
+        "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135": [
+          "5/8",
+          "5/8",
+          "7/8",
+          "0",
+          "0"
+        ],
+        "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9": [
+          "1/8",
+          "7/8",
+          "3/4",
+          "1",
+          "1"
+        ],
+        "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2": [
+          "1/4",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d": [
+          "3/8",
+          "1/4",
+          "1/8",
+          "1",
+          "1"
+        ],
+        "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323": [
+          "0",
+          "3/4",
+          "1/2",
+          "1",
+          "1"
+        ],
+        "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e": [
+          "3/4",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06": [
+          "1/2",
+          "3/8",
+          "3/8",
+          "1",
+          "1"
+        ],
+        "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd": [
+          "7/8",
+          "1/8",
+          "1/4",
+          "1",
+          "1"
+        ],
+        "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468": [
+          "1",
+          "1/2",
+          "5/8",
+          "0",
+          "0"
+        ]
+      },
+      "weight_denominator": 8,
+      "winners_on_entire_closed_simplex": []
+    },
+    "common_peaks": {
+      "grid_points": 495,
+      "grid_winner_sets": [
+        {
+          "count": 10,
+          "designs": [
+            "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135"
+          ],
+          "example_weight_numerators": [
+            1,
+            0,
+            2,
+            0,
+            5
+          ]
+        },
+        {
+          "count": 4,
+          "designs": [
+            "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+            "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+          ],
+          "example_weight_numerators": [
+            2,
+            0,
+            3,
+            0,
+            3
+          ]
+        },
+        {
+          "count": 24,
+          "designs": [
+            "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+            "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+            "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+          ],
+          "example_weight_numerators": [
+            0,
+            0,
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "count": 5,
+          "designs": [
+            "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+            "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+          ],
+          "example_weight_numerators": [
+            1,
+            0,
+            3,
+            0,
+            4
+          ]
+        },
+        {
+          "count": 107,
+          "designs": [
+            "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+          ],
+          "example_weight_numerators": [
+            1,
+            0,
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "count": 3,
+          "designs": [
+            "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+            "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+            "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+          ],
+          "example_weight_numerators": [
+            3,
+            1,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "count": 3,
+          "designs": [
+            "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+            "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+          ],
+          "example_weight_numerators": [
+            4,
+            0,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "count": 13,
+          "designs": [
+            "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d"
+          ],
+          "example_weight_numerators": [
+            2,
+            0,
+            4,
+            0,
+            2
+          ]
+        },
+        {
+          "count": 7,
+          "designs": [
+            "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+            "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+          ],
+          "example_weight_numerators": [
+            3,
+            0,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "count": 1,
+          "designs": [
+            "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+            "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+            "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+          ],
+          "example_weight_numerators": [
+            4,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "count": 5,
+          "designs": [
+            "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+            "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+          ],
+          "example_weight_numerators": [
+            2,
+            0,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "count": 30,
+          "designs": [
+            "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+          ],
+          "example_weight_numerators": [
+            4,
+            0,
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "count": 104,
+          "designs": [
+            "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+          ],
+          "example_weight_numerators": [
+            0,
+            0,
+            5,
+            0,
+            3
+          ]
+        },
+        {
+          "count": 179,
+          "designs": [
+            "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+          ],
+          "example_weight_numerators": [
+            0,
+            0,
+            1,
+            0,
+            7
+          ]
+        }
+      ],
+      "normalized_ranks": {
+        "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135": [
+          "5/8",
+          "5/8",
+          "3/4",
+          "0",
+          "0"
+        ],
+        "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9": [
+          "1/8",
+          "7/8",
+          "7/8",
+          "1",
+          "1"
+        ],
+        "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2": [
+          "1/4",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d": [
+          "3/8",
+          "3/8",
+          "1/8",
+          "1",
+          "1"
+        ],
+        "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323": [
+          "0",
+          "3/4",
+          "1/2",
+          "1",
+          "1"
+        ],
+        "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e": [
+          "3/4",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06": [
+          "1/2",
+          "1/2",
+          "3/8",
+          "1",
+          "1"
+        ],
+        "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd": [
+          "7/8",
+          "1/8",
+          "1/4",
+          "1",
+          "1"
+        ],
+        "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468": [
+          "1",
+          "1/4",
+          "5/8",
+          "0",
+          "0"
+        ]
+      },
+      "weight_denominator": 8,
+      "winners_on_entire_closed_simplex": []
+    }
+  },
+  "split": "held_out",
+  "trajectory_group_id": "4a46fcd7811d5cd1bb3713dcec85921c2a3c6248022c370d756cc03db13c442c"
+}
