@@ -615,3 +615,17 @@ This is an exploratory follow-up on the same registered held-out shelf path afte
 No design/policy pair meets both post-start 1 mm deadlines at any tested multiplier. At 4×, both short-arm cases pass the intermediate deadline but miss the final one. Final errors are non-monotonic: every case worsens at 3× versus 2×, then improves at 4× without matching its 2× final error. The torque figures are sampled prescribed inverse-dynamics demands, distinct from clipped feedback commands; closed-loop runs report no clipping or travel stops. This is one exploratory synthetic path in an unloaded rigid model. It does not certify between-sample torque, collision clearance, actuator feasibility or hardware performance. [Full samples, traces and exact controls](embodiment-cartesian-shelf-slowing-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_slowing`.
+
+### What structural demand appears during held-out shelf tracking?
+
+Applied the existing unloaded forearm section and distributed-beam model to every reconstructed rigid-plant state from the 2×/3×/4× closed-loop study. Applied joint torques and Cartesian deadline errors were checked against the source traces, with both sides of each held-command boundary retained. All 24 runs reconstructed exactly at the waypoint checks; maximum projected-elbow-moment residual was 6.77×10⁻¹² N·m.
+
+| Duration multiplier | Peak root-corner normal stress | Peak forearm-tip transverse deflection |
+|---|---:|---:|
+| 2× | 144.478 kPa | 0.70303 µm |
+| 3× | 113.234 kPa | 0.54752 µm |
+| 4× | 101.822 kPa | 0.49081 µm |
+
+Both peaks occurred for the long forearm with the clone policy, immediately after the 25 ms command update. Stress and deflection fell with longer holds in each design/policy pair, but this did not recover both task deadlines. These are instantaneous clamped-beam equilibria at 7,805 sampled states, driven by reconstructed rigid motion and archived commands. No vibration or deformation feedback is modeled, and there is no material allowable, continuous-time bound or hardware measurement. [Full time series and peak witnesses](embodiment-cartesian-shelf-structure-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_structure`.
