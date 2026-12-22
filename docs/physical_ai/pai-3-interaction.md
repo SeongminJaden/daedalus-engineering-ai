@@ -709,3 +709,11 @@ Replayed the preselected 2 mm opposite-corner pair that had the largest frozen-l
 All eight policy replays miss both 1 mm deadlines; there is no torque clipping or travel stop. The clone governs the structural maxima in all comparisons. This validates only two preselected opposite corners and two matched controls on one synthetic path. It does not estimate manufacturing probability or establish allowable strength, fit, other interior dimensions or another task. [Replay traces and matched witnesses](embodiment-cartesian-shelf-corner-replay-v1.json).
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_corner_replay`.
+
+### Does a panel-selected gain change transfer to the held-out shelf?
+
+Selected 40 Hz computed-torque gains using the development panel only for each long-arm 2 mm tube. The predeclared grid was `(Kp, Kd) = (36,12), (36,15), (45,12), (45,15)`; the lexicographic objective minimized incomplete runs, maximized policies meeting both post-start 1 mm deadlines, minimized worst panel waypoint error, then used grid order. Each geometry was scored on its own frozen teacher and clone routes. Both selected the existing `(36,12)`: only the clone reached both panel deadlines at this setting; the teacher missed. Each alternative missed both deadlines for both policies. Worst panel errors at `(36,12)/(36,15)/(45,12)/(45,15)` were 1.037615/1.143762/1.069932/1.173250 mm for 50 × 70 × 2 mm and 1.036631/1.142931/1.068956/1.172433 mm for 40 × 80 × 2 mm.
+
+The design-specific selections therefore made no controller change. Both locked settings were evaluated on the separate held-out shelf and exactly reproduced their existing `(36,12)` baseline hashes. At 50 × 70, teacher/clone intermediate and final errors were 1.539258/1.041073 and 1.477541/1.034515 mm; at 40 × 80 they were 1.539369/1.041046 and 1.477651/1.034488 mm. All miss both shelf deadlines. This is a small gain grid, one development panel and one previously studied shelf route. It shows no held-out adaptation benefit; it does not show gains cannot help outside these candidates. [All development trials, locked decisions and holdout baselines](embodiment-cartesian-shape-gain-transfer-v1.json).
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_shape_gain_transfer`.
