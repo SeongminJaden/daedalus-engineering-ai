@@ -53,7 +53,7 @@
       "depends_on": [
         "PAI-3"
       ],
-      "summary": "Import licensed demonstrations, freeze a versioned policy and compare direct replay, adapter-only transfer and fine-tuning under matched conditions."
+      "summary": "Import licensed demonstrations, freeze a versioned policy and compare direct replay, adapter-only transfer and fine-tuning under matched conditions. On one inspection-stair development group, both the frozen synthetic teacher and clone pass all 18 design/site transitions within 1 mm on one call; a conditional second query is unused. This does not measure latency or held-out performance."
     },
     {
       "id": "PAI-5",

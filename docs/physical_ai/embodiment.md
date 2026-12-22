@@ -3584,6 +3584,10 @@ The [behavior cloning experiment](pai-4-demonstrations.md#cartesian-behavior-clo
 
 [Signed error decomposition](pai-4-demonstrations.md#separating-prediction-and-inverse-kinematics-errors) attributes most of the clone’s 18.33 µm development RMS error to the predicted displacement. The archived joint samples retain each controller’s separate path for dynamic replay.
 
+### Policy-call budget on the inspection stair
+
+The [policy-budget archive](embodiment-development-policy-budget-v1.json) compares a frozen synthetic teacher and its frozen behavior clone on the same four-site inspection-stair development demonstration and three forearm lengths. Both begin from their registered clear IK entry; weights, IK settings, joint and static-torque screens, and the 1 mm goal tolerance stay fixed. Every one of the 18 policy/design/site transitions passes on its first call. A second call, permitted only after a successful IK screen misses tolerance and recomputed from achieved FK, is therefore never used and produces identical archived outcomes. Peak final position errors are 0.00195–0.00322 mm for the teacher and 0.04636–0.04691 mm for the clone. This shows no benefit from the extra discrete correction budget on this one development group. Demo timestamps are labels, not measured policy latency or physical timing; there is no held-out inference, dynamic simulation, collision check or hardware evidence. Reproduce with `python -m projects.manipulator.embodiment_development_policy_budget` and check with `python -m pytest -q tests/test_embodiment_development_policy_budget.py`.
+
 ### Actuator screening after retargeting
 
 [Prescribed motion inverse dynamics](pai-4-demonstrations.md#prescribed-motion-inverse-dynamics) identified the shoulder as the limiting joint in all eight development paths. Both policies passed at the registered cadence. A shorter move duration can test where the designs diverge under the same torque bound.

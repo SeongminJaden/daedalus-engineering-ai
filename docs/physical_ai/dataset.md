@@ -10,6 +10,8 @@ The [Cartesian control](embodiment-cartesian-v1.jsonl) groups three designs by `
 
 The [multi-waypoint path-transfer archive](embodiment-cartesian-path-transfer-v1.json) groups each independently authored base-frame path by `task_id`. Pair the unchanged reference-joint replay and sequential IK retargeting within each `design_sha256` and `forearm_delta_m`; keep all design variants inside the task split. The negative-control path retains its reachable prefix and unreachable final target. This JSON archive is synthetic static knot evidence, not a demonstration corpus or continuous robot episode.
 
+The [policy-call budget archive](embodiment-development-policy-budget-v1.json) compares teacher and frozen-clone replays on the same development demonstration and forearm variants. Group by `trajectory_group_id` and keep both policy budgets and designs together. Per-site records preserve each policy observation, action, IK screen and achieved FK. The second call is conditional on the first screened attempt missing the 1 mm goal tolerance; do not count its zero uses as extra episodes. The four demo timestamps are labels, not measured latency. This archive is synthetic development evidence, not held-out performance or a timed physical rollout.
+
 ### Synthetic Cartesian demonstration v1
 
 The [input](embodiment-demo-v1.json) specifies one complete trajectory with 1–1,000 positions in metres in the arm base frame. Timestamps in seconds must increase strictly from a nonnegative start. The loader requires synthetic provenance, a declared creator and method, and permission for static evaluation. Review provenance and rights independently before accepting external data. A matching digest checks integrity only.
