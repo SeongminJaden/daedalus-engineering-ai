@@ -195,6 +195,18 @@ The [payload-feedback archive](embodiment-development-payload-feedback-v1.json) 
 
 The [mismatch archive](embodiment-development-payload-mismatch-v1.json) keeps the same 250 g plant, longest 4 mm-wall forearm, frozen 28-point reference, initial state, gains and 20 Hz controller. It varies only the controller's assumed point mass and repeats at 200 and 400 Hz plant integration. The 250 g model passes all 28 samples; 125 g passes 2, while 0, 375 and 500 g each pass only 1. Every run completes without torque clipping, and all pass counts and terminal errors agree across plant integration rates within 0.002 mm. The exact-match peak error is 4.199–4.200 mm, leaving less than 0.801 mm sample tolerance margin. This is a sensitivity result at five discrete synthetic mass settings; it does not establish a continuous acceptable estimation interval. Do not describe the exact-load case as payload estimation, robustness to uncertain loads, or learned-policy transfer. Reproduce with `python -m projects.manipulator.embodiment_development_payload_mismatch` and check with `python -m pytest -q tests/test_embodiment_development_payload_mismatch.py`.
 
+### Loaded forearm design tradeoff
+
+The [loaded Pareto archive](embodiment-development-loaded-pareto-v1.json) applies the 250 g point load at the tool origin to all nine length and wall combinations, recomputing each candidate's torque and beam response from exact matched pose, derivative and structural inputs. The four minimized objectives are forearm mass, peak joint torque, peak root normal stress and peak tip deflection. The nondominated set contains the three 145.46 mm designs, one at each wall thickness; longer variants are dominated by their same-wall shorter counterpart. No objective weights or structural pass thresholds were chosen.
+
+| 145.46 mm wall | Mass | Peak joint torque | Peak root stress | Peak tip deflection |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 182.2 g | 3.556 N·m | 270.4 kPa | 0.853 µm |
+| 3 mm | 268.6 g | 3.723 N·m | 194.4 kPa | 0.606 µm |
+| 4 mm | 351.9 g | 3.883 N·m | 157.0 kPa | 0.485 µm |
+
+Reducing wall thickness lowers mass and torque while raising stress and deflection; the three candidates remain incomparable under the four-objective screen. These values are conditioned on frozen unloaded kinematic trajectories, with motion-dependent loads at 26 interior samples per design and 18 endpoint dynamics unassessed. They do not measure loaded tracking, define a qualified structural allowable, or prove a best physical design. Reproduce with `python -m projects.manipulator.embodiment_development_loaded_pareto` and check with `python -m pytest -q tests/test_embodiment_development_loaded_pareto.py`.
+
 ## Independent Cartesian targets
 
 ```sh

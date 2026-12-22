@@ -57,6 +57,8 @@ A [payload-aware controller diagnostic](docs/physical_ai/embodiment.md#known-pay
 
 A [payload-model mismatch sweep](docs/physical_ai/embodiment.md#payload-model-error-sweep) tests five discrete controller mass estimates against the same 250 g plant. Only the exact 250 g estimate passes all 28 samples; tolerance to a range of payload errors is not established.
 
+A [loaded design comparison](docs/physical_ai/embodiment.md#loaded-forearm-design-tradeoff) applies the 250 g point load to all nine length and wall variants. It retains three 145.46 mm Pareto designs across the mass, torque, stress and deflection objectives without choosing subjective weights.
+
 A [closed-loop simulation](docs/physical_ai/pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) tracks both references on [two forearm lengths](docs/physical_ai/pai-4-demonstrations.md#forearm-length-and-policy-interaction) under a common Cartesian goal. Across [two starting positions](docs/physical_ai/pai-4-demonstrations.md#forearm-length-at-two-origins), shortening the forearm by 20 mm reduced simulated endpoint error by 13.4 to 14.2 µm for both references.
 
 A [gravity calculation](docs/physical_ai/pai-4-demonstrations.md#gravity-at-the-simulated-endpoint) estimates forearm stress and tool displacement at all eight endpoints. A [wall thickness study](docs/physical_ai/pai-4-demonstrations.md#wall-thickness-at-fixed-joint-states) compares six forearm designs at fixed poses, followed by a [dynamic replay with a 3 mm wall](docs/physical_ai/pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall).
