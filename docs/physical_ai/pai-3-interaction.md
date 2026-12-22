@@ -771,3 +771,9 @@ On each of the four held-out arch translations, kept the long-arm geometry, init
 The four rigid controls reproduce their archived clone rows exactly. In a remote-knot negative control, all four routes reject the unreachable point, retain the previously accepted joint state, and pass the final target; the rejected knot remains an explicit failure. Negative controls are excluded from task success counts. These are static position knots and reused synthetic origins: interpolation, velocity, collision, orientation, dynamic tracking and hardware behavior are unassessed. [All target edits, paired rows and failure witnesses](embodiment-cartesian-arch-waypoints-v1.json).
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_arch_waypoints`.
+
+### Can a policy-call example preserve provenance and failed commands?
+
+The versioned arch trace example exports four ordered static calls from one held-out synthetic task record and one frozen clone checkpoint. It records commanded and observed TCP positions, accepted joint state, IK success and each waypoint verdict. The third unreachable command remains failed with the preceding joint state retained; the fourth call is still present and passes. Validation regenerates the source projection from pinned source files and rejects altered actions or lineage, even when a changed record is rehashed. This is a reproducibility and schema exercise, not a human demonstration, continuous motion trace or added training sample. [Inspect the example record](embodiment-arch-trace-demo-v1.json).
+
+Validate with `python -m projects.manipulator.embodiment_arch_trace_demo validate docs/physical_ai/embodiment-arch-trace-demo-v1.json`.

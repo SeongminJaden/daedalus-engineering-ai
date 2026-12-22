@@ -1,0 +1,163 @@
+{
+  "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "content_sha256": "44c3280154722605e11d4d4f1bbf2523f05f1919c2e03f409dc523cb6b4af84c",
+  "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+  "family_group": "arch",
+  "frame": "arm_base",
+  "negative_control": true,
+  "permitted_use": [
+    "offline_static_evaluation"
+  ],
+  "sample_axis": "ordered_static_knot",
+  "samples": [
+    {
+      "achieved_tool_m": [
+        0.4495890289498075,
+        0.1807486785276775,
+        0.029603013991866
+      ],
+      "commanded_tool_m": [
+        0.45018943943678463,
+        0.1800398453323519,
+        0.0299269808839467
+      ],
+      "goal_m": [
+        0.45,
+        0.18,
+        0.03
+      ],
+      "goal_pass": true,
+      "ik_success": true,
+      "knot": 0,
+      "observed_tool_m": [
+        0.6057308015651859,
+        0.16804145795179137,
+        0.0
+      ],
+      "retained_q_rad": [
+        -0.06469882021008475,
+        -1.1171327558174626,
+        1.7751332200904897,
+        -0.007614165870940024,
+        -0.39655811030510973,
+        1.3355583516566926e-19
+      ]
+    },
+    {
+      "achieved_tool_m": [
+        0.45481874410281453,
+        0.18612721237456423,
+        0.03908491018417555
+      ],
+      "commanded_tool_m": [
+        0.45499212548675305,
+        0.18599104914598577,
+        0.03898096224166298
+      ],
+      "goal_m": [
+        0.455,
+        0.186,
+        0.039
+      ],
+      "goal_pass": true,
+      "ik_success": true,
+      "knot": 1,
+      "observed_tool_m": [
+        0.4495890289498075,
+        0.1807486785276775,
+        0.029603013991866
+      ],
+      "retained_q_rad": [
+        -0.08433056092549816,
+        -1.077062793624052,
+        1.7392900909607036,
+        -0.010281160507088168,
+        -0.3946006899516448,
+        -2.521617519786843e-19
+      ]
+    },
+    {
+      "achieved_tool_m": [
+        0.45481874410281453,
+        0.18612721237456423,
+        0.03908491018417555
+      ],
+      "commanded_tool_m": [
+        1.4587635747530965,
+        0.1856485664018585,
+        0.04605213690344445
+      ],
+      "goal_m": [
+        1.46,
+        0.186,
+        0.046
+      ],
+      "goal_pass": false,
+      "ik_success": false,
+      "knot": 2,
+      "observed_tool_m": [
+        0.45481874410281453,
+        0.18612721237456423,
+        0.03908491018417555
+      ],
+      "retained_q_rad": [
+        -0.08433056092549816,
+        -1.077062793624052,
+        1.7392900909607036,
+        -0.010281160507088168,
+        -0.3946006899516448,
+        -2.521617519786843e-19
+      ]
+    },
+    {
+      "achieved_tool_m": [
+        0.46465443531396267,
+        0.1800504343506727,
+        0.05120623625242749
+      ],
+      "commanded_tool_m": [
+        0.4649904152836667,
+        0.1800080321671265,
+        0.05097419575592445
+      ],
+      "goal_m": [
+        0.465,
+        0.18,
+        0.051
+      ],
+      "goal_pass": true,
+      "ik_success": true,
+      "knot": 3,
+      "observed_tool_m": [
+        0.45481874410281453,
+        0.18612721237456423,
+        0.03908491018417555
+      ],
+      "retained_q_rad": [
+        -0.10797345519228507,
+        -1.0417108517743612,
+        1.6796199490819934,
+        -0.01339389581334096,
+        -0.3976832503625173,
+        -1.2079276560057565e-19
+      ]
+    }
+  ],
+  "schema": "daedalus.synthetic_arch_trace_demo.v1",
+  "source_files": {
+    "embodiment-cartesian-arch-origins-v1.json": "00307296be9b45286b4e9e7159922f78319ff809d518abaec59798504fb77f2e",
+    "embodiment-cartesian-arch-waypoints-v1.json": "9bd31852d411e9df0a8b9ddb900740eabcd7041e20d36ed04c3db0e4894d689a"
+  },
+  "source_kind": "synthetic_frozen_policy_calls",
+  "source_record_id": "45f2f115c55ab519e41e0bba5116c9ef48a7d252aa8d089f2c55f7c5036f1734",
+  "source_task_id": "e32ad00699d04ca0ec9f5827d31dac27e173c0d3033a2977fd62b73ed684b5cb",
+  "split": "held_out",
+  "target_sha256": "17bab1966b021543f9c7cd623f7a607bd2338c96b2219af81b49d70819b27ee7",
+  "trace_rows_sha256": "ba3eedbf4a23e8a5ecbee007da6530d27f9a1139052b51dbe7d06a9d2e12b3ee",
+  "units": {
+    "cartesian": "m",
+    "joint": "rad"
+  },
+  "variant": "unreachable_control"
+}
