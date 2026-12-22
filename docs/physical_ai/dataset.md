@@ -68,6 +68,8 @@ The [payload-mismatch archive](embodiment-development-payload-mismatch-v1.json) 
 
 The [loaded Pareto archive](embodiment-development-loaded-pareto-v1.json) applies one point payload to the nine length/wall candidates and retains four independently minimized design metrics. Preserve the objective units, 252 matched states and exact source digests. The nondominated set is task-conditioned; its ranking does not incorporate qualified material limits or loaded-controller tracking.
 
+The [wall-corner archive](embodiment-development-wall-corners-v1.json) perturbs the three nominal Pareto designs at deterministic ±0.1 mm endpoints and recomputes the same loaded objectives from matched states. Preserve the nominal parent digest and each changed-design digest. Eight joint endpoint combinations are discrete sensitivity cases, not a probability distribution or manufacturing certificate.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

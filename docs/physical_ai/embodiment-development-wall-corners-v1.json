@@ -1,0 +1,3734 @@
+{
+  "cases": [
+    [
+      {
+        "design_sha256": "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "mass_kg": 0.3437157240000001,
+        "nominal_wall_mm": 4,
+        "offset_mm": -0.1,
+        "parent_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+        "peak_stress_pa": 159856.92105815292,
+        "peak_tip_displacement_m": 4.941285795215536e-07,
+        "peak_torque_nm": 3.8675119773878417,
+        "samples": [
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 134580.3513613098,
+              "peak_tip_displacement_m": 4.596211133290054e-07,
+              "peak_torque_nm": 3.1001784466164386
+            },
+            "source_row_id": "677172643cb069d3f0e505bd3704b4818ba1b87370e2d3d1b4e8a03d27bd203e",
+            "step": 0
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 145343.51718030122,
+              "peak_tip_displacement_m": 4.52933529260316e-07,
+              "peak_torque_nm": 2.840248922813616
+            },
+            "gravity": {
+              "peak_stress_pa": 134580.3513613098,
+              "peak_tip_displacement_m": 4.596211133290054e-07,
+              "peak_torque_nm": 3.1001784466164386
+            },
+            "source_row_id": "0f022a4dbe36040ca45f4ed588601e566418554ce56b111ffb28e9e81dede2b9",
+            "step": 1
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 141186.47480480155,
+              "peak_tip_displacement_m": 4.381899308517844e-07,
+              "peak_torque_nm": 2.7467750467338226
+            },
+            "gravity": {
+              "peak_stress_pa": 134599.21772099673,
+              "peak_tip_displacement_m": 4.5960700509908397e-07,
+              "peak_torque_nm": 3.122754859349452
+            },
+            "source_row_id": "d6805bcc74978d5057936e0c20e17238ad1aea39e8edf48b77e85cc5bafc0bbb",
+            "step": 2
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 150689.0095089902,
+              "peak_tip_displacement_m": 4.639852024165197e-07,
+              "peak_torque_nm": 3.3125498960527384
+            },
+            "gravity": {
+              "peak_stress_pa": 134595.48421508772,
+              "peak_tip_displacement_m": 4.593373752636463e-07,
+              "peak_torque_nm": 3.171695217096005
+            },
+            "source_row_id": "0a87e1f1d3f4ac7085895467cf2111188428ac3d968e12d2571d9f1a72d4f949",
+            "step": 3
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 159856.92105815292,
+              "peak_tip_displacement_m": 4.941285795215536e-07,
+              "peak_torque_nm": 3.5811701544291275
+            },
+            "gravity": {
+              "peak_stress_pa": 134525.95469373744,
+              "peak_tip_displacement_m": 4.588122400920466e-07,
+              "peak_torque_nm": 3.20191317984344
+            },
+            "source_row_id": "ae82c69fd861aa5f77f16164f52ca8b94e68a8508c5d666646f7e41964dc7efe",
+            "step": 4
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 151218.60752641776,
+              "peak_tip_displacement_m": 4.739684127467143e-07,
+              "peak_torque_nm": 3.104274937348416
+            },
+            "gravity": {
+              "peak_stress_pa": 134480.02143309027,
+              "peak_tip_displacement_m": 4.5854522666195263e-07,
+              "peak_torque_nm": 3.2058315102573713
+            },
+            "source_row_id": "ad4a9beecf463d78cc5d4f61cf72a259dcb190f32b6c43525c8571077cee0fa1",
+            "step": 5
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 143117.23439760035,
+              "peak_tip_displacement_m": 4.4532087609460455e-07,
+              "peak_torque_nm": 2.9031160806115404
+            },
+            "gravity": {
+              "peak_stress_pa": 134524.9131453953,
+              "peak_tip_displacement_m": 4.5869047551077793e-07,
+              "peak_torque_nm": 3.2286228022346144
+            },
+            "source_row_id": "44a2a409b65d8bd1bf0af1c933d23f0749c3d9d28b42b1611bcc5e9a2a75a5c3",
+            "step": 6
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 148931.07636820053,
+              "peak_tip_displacement_m": 4.584849062765543e-07,
+              "peak_torque_nm": 3.4011046240712925
+            },
+            "gravity": {
+              "peak_stress_pa": 134573.2905870868,
+              "peak_tip_displacement_m": 4.5874775872049175e-07,
+              "peak_torque_nm": 3.2768738680108775
+            },
+            "source_row_id": "de0032dd62bb9570ce790e03d30ec983f96062f5124d0db67ebcad44dff8f859",
+            "step": 7
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 157144.60175751333,
+              "peak_tip_displacement_m": 4.852096378176239e-07,
+              "peak_torque_nm": 3.6338351826206092
+            },
+            "gravity": {
+              "peak_stress_pa": 134537.37285145948,
+              "peak_tip_displacement_m": 4.584394664759754e-07,
+              "peak_torque_nm": 3.305288264086661
+            },
+            "source_row_id": "ad91fe72b3f5f70f517a73e7fdcfb73edd22ca0154a3b7b8523627dadc633ef4",
+            "step": 8
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 138161.26865491903,
+              "peak_tip_displacement_m": 4.708256490415568e-07,
+              "peak_torque_nm": 3.4071460778290494
+            },
+            "gravity": {
+              "peak_stress_pa": 134498.27795584186,
+              "peak_tip_displacement_m": 4.5821943218494254e-07,
+              "peak_torque_nm": 3.3082910310184515
+            },
+            "source_row_id": "9bbe7a6fe2129f52b51dcc26ac641b43ca6e513963770bfa984b2955c438be18",
+            "step": 9
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 149086.76310552133,
+              "peak_tip_displacement_m": 4.644637546496803e-07,
+              "peak_torque_nm": 3.1147610849554104
+            },
+            "gravity": {
+              "peak_stress_pa": 134498.27795584186,
+              "peak_tip_displacement_m": 4.5821943218494254e-07,
+              "peak_torque_nm": 3.3082910310184515
+            },
+            "source_row_id": "7d1ebe4c65cc50b004785aab31380d449b354781aea058f7d4d395b890390d10",
+            "step": 10
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 139504.63063483976,
+              "peak_tip_displacement_m": 4.3601246828335984e-07,
+              "peak_torque_nm": 2.9505611025093956
+            },
+            "gravity": {
+              "peak_stress_pa": 134566.7847611645,
+              "peak_tip_displacement_m": 4.5849596237250783e-07,
+              "peak_torque_nm": 3.3311507236672493
+            },
+            "source_row_id": "d0fca63732716f379a501cb7b8e1ca5b4f8b3bf854abc24a9b734e5bcf8ba3c8",
+            "step": 11
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 146797.11848412894,
+              "peak_tip_displacement_m": 4.4836004738343057e-07,
+              "peak_torque_nm": 3.431372851048572
+            },
+            "gravity": {
+              "peak_stress_pa": 134611.82311645034,
+              "peak_tip_displacement_m": 4.5855003952423057e-07,
+              "peak_torque_nm": 3.379811405529532
+            },
+            "source_row_id": "4468e0761ff43c8669c760342d891ac0ce0a3de96316cac4300696b2a4e870d6",
+            "step": 12
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 158002.7961060766,
+              "peak_tip_displacement_m": 4.916465568635453e-07,
+              "peak_torque_nm": 3.7937833771042766
+            },
+            "gravity": {
+              "peak_stress_pa": 134529.67513052476,
+              "peak_tip_displacement_m": 4.5800962651703757e-07,
+              "peak_torque_nm": 3.4095518437916015
+            },
+            "source_row_id": "0c34653874efb1621133640b8ede51ab0447c0ac717a91c3850aa6823fd456c3",
+            "step": 13
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 139723.87353364236,
+              "peak_tip_displacement_m": 4.757940721599103e-07,
+              "peak_torque_nm": 3.5559476243348316
+            },
+            "gravity": {
+              "peak_stress_pa": 134471.33151794,
+              "peak_tip_displacement_m": 4.5769115920938605e-07,
+              "peak_torque_nm": 3.4135601963423285
+            },
+            "source_row_id": "2efe4aca168a74d828e8d59be72c2485db272b88e4151ac52ef1bca644717569",
+            "step": 14
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 149362.77021561787,
+              "peak_tip_displacement_m": 4.66976939675672e-07,
+              "peak_torque_nm": 3.241806928343248
+            },
+            "gravity": {
+              "peak_stress_pa": 134471.33151794,
+              "peak_tip_displacement_m": 4.5769115920938605e-07,
+              "peak_torque_nm": 3.4135601963423285
+            },
+            "source_row_id": "81bc9f6da74d732fc2f108316c4065dc4fad7b8e3805c0422c9c0f4ea2138681",
+            "step": 15
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 138776.42829408505,
+              "peak_tip_displacement_m": 4.370095659278452e-07,
+              "peak_torque_nm": 3.0815570946704764
+            },
+            "gravity": {
+              "peak_stress_pa": 134557.7055345321,
+              "peak_tip_displacement_m": 4.5806623812449016e-07,
+              "peak_torque_nm": 3.4362760218567763
+            },
+            "source_row_id": "2b10fab12595fccad2010ddd9a66c017a79fafd350d33c7d2585f01d11114893",
+            "step": 16
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 146411.63285199003,
+              "peak_tip_displacement_m": 4.482845968915979e-07,
+              "peak_torque_nm": 3.546416566954456
+            },
+            "gravity": {
+              "peak_stress_pa": 134626.38358703424,
+              "peak_tip_displacement_m": 4.582696307062315e-07,
+              "peak_torque_nm": 3.482863134835932
+            },
+            "source_row_id": "d2314f858a9fe0744e8ef998d0ddd79d3c4bca42fb4b44c1ae642ab11bcfb4b2",
+            "step": 17
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 155696.4670993845,
+              "peak_tip_displacement_m": 4.878647294254193e-07,
+              "peak_torque_nm": 3.8675119773878417
+            },
+            "gravity": {
+              "peak_stress_pa": 134563.9214765461,
+              "peak_tip_displacement_m": 4.5786000134337387e-07,
+              "peak_torque_nm": 3.5095166638203077
+            },
+            "source_row_id": "a5151af1044a9b1cc744f4d559a50014e54ee0291671bb69d68ec17432b3d798",
+            "step": 18
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 138500.89684809645,
+              "peak_tip_displacement_m": 4.713632689647709e-07,
+              "peak_torque_nm": 3.620763183173289
+            },
+            "gravity": {
+              "peak_stress_pa": 134518.99740640915,
+              "peak_tip_displacement_m": 4.57619724784641e-07,
+              "peak_torque_nm": 3.5123480162832252
+            },
+            "source_row_id": "92b5d77f5a9ae6b862de7e2b25180d6bdb75bd325d79745317cbd9076903dce8",
+            "step": 19
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 140687.16205686698,
+              "peak_tip_displacement_m": 4.472283078640578e-07,
+              "peak_torque_nm": 3.2537520629337955
+            },
+            "gravity": {
+              "peak_stress_pa": 134518.99740640915,
+              "peak_tip_displacement_m": 4.57619724784641e-07,
+              "peak_torque_nm": 3.5123480162832252
+            },
+            "source_row_id": "808df0c0b048335a6cef4373dde56f59ad804af6ff71f12bc0529d816eca5bff",
+            "step": 20
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 139174.43212395423,
+              "peak_tip_displacement_m": 4.436381657670001e-07,
+              "peak_torque_nm": 3.2649821135060537
+            },
+            "gravity": {
+              "peak_stress_pa": 134535.70357626083,
+              "peak_tip_displacement_m": 4.576441842655659e-07,
+              "peak_torque_nm": 3.5329169839155505
+            },
+            "source_row_id": "f505ecea5a4c76c73aaadbd7cddc1ac3e54b044c26157f1dd179f5d3737855be",
+            "step": 21
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 150797.26851242245,
+              "peak_tip_displacement_m": 4.750050420824138e-07,
+              "peak_torque_nm": 3.8326196154145156
+            },
+            "gravity": {
+              "peak_stress_pa": 134555.04647412736,
+              "peak_tip_displacement_m": 4.57627367333446e-07,
+              "peak_torque_nm": 3.5726797573702243
+            },
+            "source_row_id": "e44e0e02372750c46c3d777d635ca7d0f74972ca3819ed62a549f80e76b024aa",
+            "step": 22
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 150877.27077913983,
+              "peak_tip_displacement_m": 4.776453751981766e-07,
+              "peak_torque_nm": 3.861024598052494
+            },
+            "gravity": {
+              "peak_stress_pa": 134557.6719358284,
+              "peak_tip_displacement_m": 4.575862053957177e-07,
+              "peak_torque_nm": 3.591878586791021
+            },
+            "source_row_id": "c0bf76bbbbe3c41bc6f85a8e7e4e2480f28ca6359a8fdee34fc4f5dd0002fc15",
+            "step": 23
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 134557.6719358284,
+              "peak_tip_displacement_m": 4.575862053957177e-07,
+              "peak_torque_nm": 3.591878586791021
+            },
+            "gravity": {
+              "peak_stress_pa": 134557.6719358284,
+              "peak_tip_displacement_m": 4.575862053957177e-07,
+              "peak_torque_nm": 3.591878586791021
+            },
+            "source_row_id": "2d598e4c99f93feb3a608530034e6b033e45c9bd0f6705dc5852932c3d2b5f9e",
+            "step": 24
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 146021.08890762017,
+              "peak_tip_displacement_m": 4.6056546924631943e-07,
+              "peak_torque_nm": 3.4006423847139007
+            },
+            "gravity": {
+              "peak_stress_pa": 134557.6719358284,
+              "peak_tip_displacement_m": 4.575862053957177e-07,
+              "peak_torque_nm": 3.591878586791021
+            },
+            "source_row_id": "b0607648b2a8333a6d2c4921ee7dd48ce0dcf37532d6c4bf4d96cbdefedd5b65",
+            "step": 25
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 136581.72702596287,
+              "peak_tip_displacement_m": 4.3231478404001243e-07,
+              "peak_torque_nm": 3.2323641668466725
+            },
+            "gravity": {
+              "peak_stress_pa": 134629.69750409815,
+              "peak_tip_displacement_m": 4.5789484770900177e-07,
+              "peak_torque_nm": 3.613181824480489
+            },
+            "source_row_id": "93d0696eda4886a87723ca5bd4c2e58e439128bc24aeb0c139bed3737f95c577",
+            "step": 26
+          },
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 134674.93917038848,
+              "peak_tip_displacement_m": 4.5800382893043e-07,
+              "peak_torque_nm": 3.65749653746311
+            },
+            "source_row_id": "b2bfa8a5f78bb4f251f3de2f992565ac0544ef37f0f8a1175434e262a933d29d",
+            "step": 27
+          }
+        ],
+        "wall_mm": 3.9
+      },
+      {
+        "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+        "mass_kg": 0.35190055384615393,
+        "nominal_wall_mm": 4,
+        "offset_mm": 0.0,
+        "parent_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+        "peak_stress_pa": 157005.6555892946,
+        "peak_tip_displacement_m": 4.848507631264209e-07,
+        "peak_torque_nm": 3.883277926452769,
+        "samples": [
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 132189.48692392203,
+              "peak_tip_displacement_m": 4.5100065805606263e-07,
+              "peak_torque_nm": 3.111554390779962
+            },
+            "source_row_id": "677172643cb069d3f0e505bd3704b4818ba1b87370e2d3d1b4e8a03d27bd203e",
+            "step": 0
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 142751.0585432976,
+              "peak_tip_displacement_m": 4.444366803358098e-07,
+              "peak_torque_nm": 2.8501927836956766
+            },
+            "gravity": {
+              "peak_stress_pa": 132189.48692392203,
+              "peak_tip_displacement_m": 4.5100065805606263e-07,
+              "peak_torque_nm": 3.111554390779962
+            },
+            "source_row_id": "0f022a4dbe36040ca45f4ed588601e566418554ce56b111ffb28e9e81dede2b9",
+            "step": 1
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 138673.32930944915,
+              "peak_tip_displacement_m": 4.2998130561720354e-07,
+              "peak_torque_nm": 2.7564763989196477
+            },
+            "gravity": {
+              "peak_stress_pa": 132207.98212661356,
+              "peak_tip_displacement_m": 4.5098648666396525e-07,
+              "peak_torque_nm": 3.134272223650619
+            },
+            "source_row_id": "d6805bcc74978d5057936e0c20e17238ad1aea39e8edf48b77e85cc5bafc0bbb",
+            "step": 2
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 148010.77064709808,
+              "peak_tip_displacement_m": 4.5529737099731893e-07,
+              "peak_torque_nm": 3.325431902280398
+            },
+            "gravity": {
+              "peak_stress_pa": 132204.34259668738,
+              "peak_tip_displacement_m": 4.5072137313583836e-07,
+              "peak_torque_nm": 3.183524102093985
+            },
+            "source_row_id": "0a87e1f1d3f4ac7085895467cf2111188428ac3d968e12d2571d9f1a72d4f949",
+            "step": 3
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 157005.6555892946,
+              "peak_tip_displacement_m": 4.848507631264209e-07,
+              "peak_torque_nm": 3.5950267665618663
+            },
+            "gravity": {
+              "peak_stress_pa": 132136.22419476055,
+              "peak_tip_displacement_m": 4.5020601090131446e-07,
+              "peak_torque_nm": 3.2139418577858523
+            },
+            "source_row_id": "ae82c69fd861aa5f77f16164f52ca8b94e68a8508c5d666646f7e41964dc7efe",
+            "step": 4
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 148513.05251493974,
+              "peak_tip_displacement_m": 4.6505451337842124e-07,
+              "peak_torque_nm": 3.115319015290046
+            },
+            "gravity": {
+              "peak_stress_pa": 132091.22107506057,
+              "peak_tip_displacement_m": 4.4994414727184466e-07,
+              "peak_torque_nm": 3.2178902610388054
+            },
+            "source_row_id": "ad4a9beecf463d78cc5d4f61cf72a259dcb190f32b6c43525c8571077cee0fa1",
+            "step": 5
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 140566.29857841317,
+              "peak_tip_displacement_m": 4.369683432875884e-07,
+              "peak_torque_nm": 2.9135908142717053
+            },
+            "gravity": {
+              "peak_stress_pa": 132135.1926551791,
+              "peak_tip_displacement_m": 4.500862053570504e-07,
+              "peak_torque_nm": 3.2408209217311024
+            },
+            "source_row_id": "44a2a409b65d8bd1bf0af1c933d23f0749c3d9d28b42b1611bcc5e9a2a75a5c3",
+            "step": 6
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 146287.9075163373,
+              "peak_tip_displacement_m": 4.499056326740108e-07,
+              "peak_torque_nm": 3.414697489004416
+            },
+            "gravity": {
+              "peak_stress_pa": 132182.559853299,
+              "peak_tip_displacement_m": 4.501415968127624e-07,
+              "peak_torque_nm": 3.2893721992158955
+            },
+            "source_row_id": "de0032dd62bb9570ce790e03d30ec983f96062f5124d0db67ebcad44dff8f859",
+            "step": 7
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 154346.3503110451,
+              "peak_tip_displacement_m": 4.761073256575403e-07,
+              "peak_torque_nm": 3.6482520053949785
+            },
+            "gravity": {
+              "peak_stress_pa": 132147.3379056738,
+              "peak_tip_displacement_m": 4.4983883472921264e-07,
+              "peak_torque_nm": 3.317970419927856
+            },
+            "source_row_id": "ad91fe72b3f5f70f517a73e7fdcfb73edd22ca0154a3b7b8523627dadc633ef4",
+            "step": 8
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 135702.33026478742,
+              "peak_tip_displacement_m": 4.619821224764985e-07,
+              "peak_torque_nm": 3.4201661430854515
+            },
+            "gravity": {
+              "peak_stress_pa": 132109.0252474288,
+              "peak_tip_displacement_m": 4.496230310759635e-07,
+              "peak_torque_nm": 3.32099648750226
+            },
+            "source_row_id": "9bbe7a6fe2129f52b51dcc26ac641b43ca6e513963770bfa984b2955c438be18",
+            "step": 9
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 146421.42995660275,
+              "peak_tip_displacement_m": 4.5573316473617715e-07,
+              "peak_torque_nm": 3.126083372847314
+            },
+            "gravity": {
+              "peak_stress_pa": 132109.0252474288,
+              "peak_tip_displacement_m": 4.496230310759635e-07,
+              "peak_torque_nm": 3.32099648750226
+            },
+            "source_row_id": "7d1ebe4c65cc50b004785aab31380d449b354781aea058f7d4d395b890390d10",
+            "step": 10
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 137021.45427665528,
+              "peak_tip_displacement_m": 4.2783927935987325e-07,
+              "peak_torque_nm": 2.9615249405419983
+            },
+            "gravity": {
+              "peak_stress_pa": 132176.12924922103,
+              "peak_tip_displacement_m": 4.498938064687605e-07,
+              "peak_torque_nm": 3.343993224503565
+            },
+            "source_row_id": "d0fca63732716f379a501cb7b8e1ca5b4f8b3bf854abc24a9b734e5bcf8ba3c8",
+            "step": 11
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 144196.77577244566,
+              "peak_tip_displacement_m": 4.399806600167058e-07,
+              "peak_torque_nm": 3.4454583972636863
+            },
+            "gravity": {
+              "peak_stress_pa": 132220.19882836903,
+              "peak_tip_displacement_m": 4.499460111648955e-07,
+              "peak_torque_nm": 3.3929565939841804
+            },
+            "source_row_id": "4468e0761ff43c8669c760342d891ac0ce0a3de96316cac4300696b2a4e870d6",
+            "step": 12
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 155187.47663740782,
+              "peak_tip_displacement_m": 4.824157737455173e-07,
+              "peak_torque_nm": 3.80901611083792
+            },
+            "gravity": {
+              "peak_stress_pa": 132139.6412032345,
+              "peak_tip_displacement_m": 4.494155647845068e-07,
+              "peak_torque_nm": 3.422893703812143
+            },
+            "source_row_id": "0c34653874efb1621133640b8ede51ab0447c0ac717a91c3850aa6823fd456c3",
+            "step": 13
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 137235.1226929707,
+              "peak_tip_displacement_m": 4.668514026202919e-07,
+              "peak_torque_nm": 3.5697698941692764
+            },
+            "gravity": {
+              "peak_stress_pa": 132082.45199861642,
+              "peak_tip_displacement_m": 4.4910320226730474e-07,
+              "peak_torque_nm": 3.4269335735502127
+            },
+            "source_row_id": "2efe4aca168a74d828e8d59be72c2485db272b88e4151ac52ef1bca644717569",
+            "step": 14
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 146690.85144469296,
+              "peak_tip_displacement_m": 4.5819288300147556e-07,
+              "peak_torque_nm": 3.2538115248889294
+            },
+            "gravity": {
+              "peak_stress_pa": 132082.45199861642,
+              "peak_tip_displacement_m": 4.4910320226730474e-07,
+              "peak_torque_nm": 3.4269335735502127
+            },
+            "source_row_id": "81bc9f6da74d732fc2f108316c4065dc4fad7b8e3805c0422c9c0f4ea2138681",
+            "step": 15
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 136305.80745452526,
+              "peak_tip_displacement_m": 4.2881334743946574e-07,
+              "peak_torque_nm": 3.09327816015943
+            },
+            "gravity": {
+              "peak_stress_pa": 132167.06508667234,
+              "peak_tip_displacement_m": 4.4947062633401903e-07,
+              "peak_torque_nm": 3.4497835672346264
+            },
+            "source_row_id": "2b10fab12595fccad2010ddd9a66c017a79fafd350d33c7d2585f01d11114893",
+            "step": 16
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 143819.41679072357,
+              "peak_tip_displacement_m": 4.3990646916548957e-07,
+              "peak_torque_nm": 3.5612459650360493
+            },
+            "gravity": {
+              "peak_stress_pa": 132234.28636327878,
+              "peak_tip_displacement_m": 4.4966927375264604e-07,
+              "peak_torque_nm": 3.496657322156218
+            },
+            "source_row_id": "d2314f858a9fe0744e8ef998d0ddd79d3c4bca42fb4b44c1ae642ab11bcfb4b2",
+            "step": 17
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 152924.1067426394,
+              "peak_tip_displacement_m": 4.787059739943625e-07,
+              "peak_torque_nm": 3.883277926452769
+            },
+            "gravity": {
+              "peak_stress_pa": 132173.00283686654,
+              "peak_tip_displacement_m": 4.492670921664783e-07,
+              "peak_torque_nm": 3.5234854365690045
+            },
+            "source_row_id": "a5151af1044a9b1cc744f4d559a50014e54ee0291671bb69d68ec17432b3d798",
+            "step": 18
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 136035.1916742731,
+              "peak_tip_displacement_m": 4.625057917360352e-07,
+              "peak_torque_nm": 3.635093177061324
+            },
+            "gravity": {
+              "peak_stress_pa": 132128.96049598028,
+              "peak_tip_displacement_m": 4.490314096233297e-07,
+              "peak_torque_nm": 3.526339301973683
+            },
+            "source_row_id": "92b5d77f5a9ae6b862de7e2b25180d6bdb75bd325d79745317cbd9076903dce8",
+            "step": 19
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 138179.16385429294,
+              "peak_tip_displacement_m": 4.3883010014435793e-07,
+              "peak_torque_nm": 3.266277421840578
+            },
+            "gravity": {
+              "peak_stress_pa": 132128.96049598028,
+              "peak_tip_displacement_m": 4.490314096233297e-07,
+              "peak_torque_nm": 3.526339301973683
+            },
+            "source_row_id": "808df0c0b048335a6cef4373dde56f59ad804af6ff71f12bc0529d816eca5bff",
+            "step": 20
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 136695.3172013358,
+              "peak_tip_displacement_m": 4.353102199908877e-07,
+              "peak_torque_nm": 3.277661683940509
+            },
+            "gravity": {
+              "peak_stress_pa": 132145.28779354016,
+              "peak_tip_displacement_m": 4.4905503518936926e-07,
+              "peak_torque_nm": 3.5470361370820274
+            },
+            "source_row_id": "f505ecea5a4c76c73aaadbd7cddc1ac3e54b044c26157f1dd179f5d3737855be",
+            "step": 21
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 148116.39394278228,
+              "peak_tip_displacement_m": 4.660954607898908e-07,
+              "peak_torque_nm": 3.8484586311541285
+            },
+            "gravity": {
+              "peak_stress_pa": 132164.14933596645,
+              "peak_tip_displacement_m": 4.4903783525274546e-07,
+              "peak_torque_nm": 3.5870473490630195
+            },
+            "source_row_id": "e44e0e02372750c46c3d777d635ca7d0f74972ca3819ed62a549f80e76b024aa",
+            "step": 22
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 148193.94461233128,
+              "peak_tip_displacement_m": 4.6868267521358825e-07,
+              "peak_torque_nm": 3.876957350281088
+            },
+            "gravity": {
+              "peak_stress_pa": 132166.67212114672,
+              "peak_tip_displacement_m": 4.489971210235293e-07,
+              "peak_torque_nm": 3.606366774892724
+            },
+            "source_row_id": "c0bf76bbbbe3c41bc6f85a8e7e4e2480f28ca6359a8fdee34fc4f5dd0002fc15",
+            "step": 23
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 132166.67212114672,
+              "peak_tip_displacement_m": 4.489971210235293e-07,
+              "peak_torque_nm": 3.606366774892724
+            },
+            "gravity": {
+              "peak_stress_pa": 132166.67212114672,
+              "peak_tip_displacement_m": 4.489971210235293e-07,
+              "peak_torque_nm": 3.606366774892724
+            },
+            "source_row_id": "2d598e4c99f93feb3a608530034e6b033e45c9bd0f6705dc5852932c3d2b5f9e",
+            "step": 24
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 143410.88618618326,
+              "peak_tip_displacement_m": 4.519017796870675e-07,
+              "peak_torque_nm": 3.413727094300355
+            },
+            "gravity": {
+              "peak_stress_pa": 132166.67212114672,
+              "peak_tip_displacement_m": 4.489971210235293e-07,
+              "peak_torque_nm": 3.606366774892724
+            },
+            "source_row_id": "b0607648b2a8333a6d2c4921ee7dd48ce0dcf37532d6c4bf4d96cbdefedd5b65",
+            "step": 25
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 134150.88242343243,
+              "peak_tip_displacement_m": 4.242047031680954e-07,
+              "peak_torque_nm": 3.24510010291449
+            },
+            "gravity": {
+              "peak_stress_pa": 132237.2252992122,
+              "peak_tip_displacement_m": 4.4929943653951594e-07,
+              "peak_torque_nm": 3.6277967835357403
+            },
+            "source_row_id": "93d0696eda4886a87723ca5bd4c2e58e439128bc24aeb0c139bed3737f95c577",
+            "step": 26
+          },
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 132281.45656409653,
+              "peak_tip_displacement_m": 4.4940552180876506e-07,
+              "peak_torque_nm": 3.67238579817609
+            },
+            "source_row_id": "b2bfa8a5f78bb4f251f3de2f992565ac0544ef37f0f8a1175434e262a933d29d",
+            "step": 27
+          }
+        ],
+        "wall_mm": 4.0
+      },
+      {
+        "design_sha256": "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "mass_kg": 0.360053964,
+        "nominal_wall_mm": 4,
+        "offset_mm": 0.1,
+        "parent_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+        "peak_stress_pa": 154299.3446336563,
+        "peak_tip_displacement_m": 4.760412867941418e-07,
+        "peak_torque_nm": 3.898983303055609,
+        "samples": [
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 129920.20313113343,
+              "peak_tip_displacement_m": 4.4281537272842693e-07,
+              "peak_torque_nm": 3.122886665292186
+            },
+            "source_row_id": "677172643cb069d3f0e505bd3704b4818ba1b87370e2d3d1b4e8a03d27bd203e",
+            "step": 0
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 140290.49779894954,
+              "peak_tip_displacement_m": 4.3636883018751793e-07,
+              "peak_torque_nm": 2.860098513293678
+            },
+            "gravity": {
+              "peak_stress_pa": 129920.20313113343,
+              "peak_tip_displacement_m": 4.4281537272842693e-07,
+              "peak_torque_nm": 3.122886665292186
+            },
+            "source_row_id": "0f022a4dbe36040ca45f4ed588601e566418554ce56b111ffb28e9e81dede2b9",
+            "step": 1
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 136288.09869766035,
+              "peak_tip_displacement_m": 4.221872238025337e-07,
+              "peak_torque_nm": 2.766140578015624
+            },
+            "gravity": {
+              "peak_stress_pa": 129938.34412810489,
+              "peak_tip_displacement_m": 4.4280113898809e-07,
+              "peak_torque_nm": 3.1457453754208795
+            },
+            "source_row_id": "d6805bcc74978d5057936e0c20e17238ad1aea39e8edf48b77e85cc5bafc0bbb",
+            "step": 2
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 145468.781731729,
+              "peak_tip_displacement_m": 4.4704828587323495e-07,
+              "peak_torque_nm": 3.338264445864863
+            },
+            "gravity": {
+              "peak_stress_pa": 129934.7895812064,
+              "peak_tip_displacement_m": 4.425403098616405e-07,
+              "peak_torque_nm": 3.1953075787042566
+            },
+            "source_row_id": "0a87e1f1d3f4ac7085895467cf2111188428ac3d968e12d2571d9f1a72d4f949",
+            "step": 3
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 154299.3446336563,
+              "peak_tip_displacement_m": 4.760412867941418e-07,
+              "peak_torque_nm": 3.608830117946076
+            },
+            "gravity": {
+              "peak_stress_pa": 129868.00788765287,
+              "peak_tip_displacement_m": 4.420342266631565e-07,
+              "peak_torque_nm": 3.225924360381077
+            },
+            "source_row_id": "ae82c69fd861aa5f77f16164f52ca8b94e68a8508c5d666646f7e41964dc7efe",
+            "step": 4
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 145945.05775242773,
+              "peak_tip_displacement_m": 4.565904873195142e-07,
+              "peak_torque_nm": 3.1263206920926017
+            },
+            "gravity": {
+              "peak_stress_pa": 129823.88726163973,
+              "peak_tip_displacement_m": 4.4177725389414954e-07,
+              "peak_torque_nm": 3.2299027210302906
+            },
+            "source_row_id": "ad4a9beecf463d78cc5d4f61cf72a259dcb190f32b6c43525c8571077cee0fa1",
+            "step": 5
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 138145.1585591922,
+              "peak_tip_displacement_m": 4.290375371110837e-07,
+              "peak_torque_nm": 2.9240253865458365
+            },
+            "gravity": {
+              "peak_stress_pa": 129866.98361450342,
+              "peak_tip_displacement_m": 4.419162789090731e-07,
+              "peak_torque_nm": 3.252972215432978
+            },
+            "source_row_id": "44a2a409b65d8bd1bf0af1c933d23f0749c3d9d28b42b1611bcc5e9a2a75a5c3",
+            "step": 6
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 143779.2211158366,
+              "peak_tip_displacement_m": 4.4175966231270916e-07,
+              "peak_torque_nm": 3.4282381733428364
+            },
+            "gravity": {
+              "peak_stress_pa": 129913.38787112807,
+              "peak_tip_displacement_m": 4.4196986818705026e-07,
+              "peak_torque_nm": 3.301822552182122
+            },
+            "source_row_id": "de0032dd62bb9570ce790e03d30ec983f96062f5124d0db67ebcad44dff8f859",
+            "step": 7
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 151690.3865908299,
+              "peak_tip_displacement_m": 4.674645548787369e-07,
+              "peak_torque_nm": 3.662613436359648
+            },
+            "gravity": {
+              "peak_stress_pa": 129878.82382697341,
+              "peak_tip_displacement_m": 4.41672355270047e-07,
+              "peak_torque_nm": 3.330603891869469
+            },
+            "source_row_id": "ad91fe72b3f5f70f517a73e7fdcfb73edd22ca0154a3b7b8523627dadc633ef4",
+            "step": 8
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 133368.3746833418,
+              "peak_tip_displacement_m": 4.535849291889045e-07,
+              "peak_torque_nm": 3.4331362036589463
+            },
+            "gravity": {
+              "peak_stress_pa": 129841.25332411577,
+              "peak_tip_displacement_m": 4.414605694391563e-07,
+              "peak_torque_nm": 3.3336531706406407
+            },
+            "source_row_id": "9bbe7a6fe2129f52b51dcc26ac641b43ca6e513963770bfa984b2955c438be18",
+            "step": 9
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 143891.63651860354,
+              "peak_tip_displacement_m": 4.474432436123894e-07,
+              "peak_torque_nm": 3.137362209100649
+            },
+            "gravity": {
+              "peak_stress_pa": 129841.25332411577,
+              "peak_tip_displacement_m": 4.414605694391563e-07,
+              "peak_torque_nm": 3.3336531706406407
+            },
+            "source_row_id": "7d1ebe4c65cc50b004785aab31380d449b354781aea058f7d4d395b890390d10",
+            "step": 10
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 134664.64118239796,
+              "peak_tip_displacement_m": 4.20078788761114e-07,
+              "peak_torque_nm": 2.9724467506343637
+            },
+            "gravity": {
+              "peak_stress_pa": 129907.02399235635,
+              "peak_tip_displacement_m": 4.417258764282908e-07,
+              "peak_torque_nm": 3.3567864259124853
+            },
+            "source_row_id": "d0fca63732716f379a501cb7b8e1ca5b4f8b3bf854abc24a9b734e5bcf8ba3c8",
+            "step": 11
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 141728.77734790326,
+              "peak_tip_displacement_m": 4.320245716316114e-07,
+              "peak_torque_nm": 3.459489893188799
+            },
+            "gravity": {
+              "peak_stress_pa": 129950.16990159317,
+              "peak_tip_displacement_m": 4.417762969750944e-07,
+              "peak_torque_nm": 3.4060513210628036
+            },
+            "source_row_id": "4468e0761ff43c8669c760342d891ac0ce0a3de96316cac4300696b2a4e870d6",
+            "step": 12
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 152515.28036097693,
+              "peak_tip_displacement_m": 4.7365094708851045e-07,
+              "peak_torque_nm": 3.8241903096549192
+            },
+            "gravity": {
+              "peak_stress_pa": 129871.11897884289,
+              "peak_tip_displacement_m": 4.41255312870118e-07,
+              "peak_torque_nm": 3.436184347479437
+            },
+            "source_row_id": "0c34653874efb1621133640b8ede51ab0447c0ac717a91c3850aa6823fd456c3",
+            "step": 13
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 134872.8441334022,
+              "peak_tip_displacement_m": 4.583600264661472e-07,
+              "peak_torque_nm": 3.583539070330133
+            },
+            "gravity": {
+              "peak_stress_pa": 129815.02501528601,
+              "peak_tip_displacement_m": 4.4094874792141874e-07,
+              "peak_torque_nm": 3.440255613417566
+            },
+            "source_row_id": "2efe4aca168a74d828e8d59be72c2485db272b88e4151ac52ef1bca644717569",
+            "step": 14
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 144154.78152046914,
+              "peak_tip_displacement_m": 4.4985213992596895e-07,
+              "peak_torque_nm": 3.265770040403523
+            },
+            "gravity": {
+              "peak_stress_pa": 129815.02501528601,
+              "peak_tip_displacement_m": 4.4094874792141874e-07,
+              "peak_torque_nm": 3.440255613417566
+            },
+            "source_row_id": "81bc9f6da74d732fc2f108316c4065dc4fad7b8e3805c0422c9c0f4ea2138681",
+            "step": 15
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 133960.88739499432,
+              "peak_tip_displacement_m": 4.210309439162326e-07,
+              "peak_torque_nm": 3.104954281559429
+            },
+            "gravity": {
+              "peak_stress_pa": 129897.96496574575,
+              "peak_tip_displacement_m": 4.4130889907296607e-07,
+              "peak_torque_nm": 3.4632392602309885
+            },
+            "source_row_id": "2b10fab12595fccad2010ddd9a66c017a79fafd350d33c7d2585f01d11114893",
+            "step": 16
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 141359.1285722238,
+              "peak_tip_displacement_m": 4.3195156965932947e-07,
+              "peak_torque_nm": 3.5760184589737327
+            },
+            "gravity": {
+              "peak_stress_pa": 129963.79967450559,
+              "peak_tip_displacement_m": 4.4150303412900007e-07,
+              "peak_torque_nm": 3.5103985567420697
+            },
+            "source_row_id": "d2314f858a9fe0744e8ef998d0ddd79d3c4bca42fb4b44c1ae642ab11bcfb4b2",
+            "step": 17
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 150292.68711541634,
+              "peak_tip_displacement_m": 4.7000953739143894e-07,
+              "peak_torque_nm": 3.898983303055609
+            },
+            "gravity": {
+              "peak_stress_pa": 129903.63227883822,
+              "peak_tip_displacement_m": 4.411079226448004e-07,
+              "peak_torque_nm": 3.537400586389683
+            },
+            "source_row_id": "a5151af1044a9b1cc744f4d559a50014e54ee0291671bb69d68ec17432b3d798",
+            "step": 18
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 133694.79321628012,
+              "peak_tip_displacement_m": 4.5409532385609974e-07,
+              "peak_torque_nm": 3.649368136806806
+            },
+            "gravity": {
+              "peak_stress_pa": 129860.42645874995,
+              "peak_tip_displacement_m": 4.4087660284018e-07,
+              "peak_torque_nm": 3.5402768783140814
+            },
+            "source_row_id": "92b5d77f5a9ae6b862de7e2b25180d6bdb75bd325d79745317cbd9076903dce8",
+            "step": 19
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 135798.7178209102,
+              "peak_tip_displacement_m": 4.3085581304349555e-07,
+              "peak_torque_nm": 3.2787547264022634
+            },
+            "gravity": {
+              "peak_stress_pa": 129860.42645874995,
+              "peak_tip_displacement_m": 4.4087660284018e-07,
+              "peak_torque_nm": 3.5402768783140814
+            },
+            "source_row_id": "808df0c0b048335a6cef4373dde56f59ad804af6ff71f12bc0529d816eca5bff",
+            "step": 20
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 134342.29341403817,
+              "peak_tip_displacement_m": 4.274026653639803e-07,
+              "peak_torque_nm": 3.290292611416534
+            },
+            "gravity": {
+              "peak_stress_pa": 129876.39242688865,
+              "peak_tip_displacement_m": 4.408994338703773e-07,
+              "peak_torque_nm": 3.56110109004441
+            },
+            "source_row_id": "f505ecea5a4c76c73aaadbd7cddc1ac3e54b044c26157f1dd179f5d3737855be",
+            "step": 21
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 145571.83428473,
+              "peak_tip_displacement_m": 4.576356726136328e-07,
+              "peak_torque_nm": 3.8642368167773062
+            },
+            "gravity": {
+              "peak_stress_pa": 129894.79370192908,
+              "peak_tip_displacement_m": 4.4088186520403484e-07,
+              "peak_torque_nm": 3.6013597868529628
+            },
+            "source_row_id": "e44e0e02372750c46c3d777d635ca7d0f74972ca3819ed62a549f80e76b024aa",
+            "step": 22
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 145647.04654252276,
+              "peak_tip_displacement_m": 4.6017241855988106e-07,
+              "peak_torque_nm": 3.8928289091886983
+            },
+            "gravity": {
+              "peak_stress_pa": 129897.21736273938,
+              "peak_tip_displacement_m": 4.408415737330652e-07,
+              "peak_torque_nm": 3.6207993461495076
+            },
+            "source_row_id": "c0bf76bbbbe3c41bc6f85a8e7e4e2480f28ca6359a8fdee34fc4f5dd0002fc15",
+            "step": 23
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 129897.21736273938,
+              "peak_tip_displacement_m": 4.408415737330652e-07,
+              "peak_torque_nm": 3.6207993461495076
+            },
+            "gravity": {
+              "peak_stress_pa": 129897.21736273938,
+              "peak_tip_displacement_m": 4.408415737330652e-07,
+              "peak_torque_nm": 3.6207993461495076
+            },
+            "source_row_id": "2d598e4c99f93feb3a608530034e6b033e45c9bd0f6705dc5852932c3d2b5f9e",
+            "step": 24
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 140933.38561969335,
+              "peak_tip_displacement_m": 4.436753111874553e-07,
+              "peak_torque_nm": 3.4267615782799608
+            },
+            "gravity": {
+              "peak_stress_pa": 129897.21736273938,
+              "peak_tip_displacement_m": 4.408415737330652e-07,
+              "peak_torque_nm": 3.6207993461495076
+            },
+            "source_row_id": "b0607648b2a8333a6d2c4921ee7dd48ce0dcf37532d6c4bf4d96cbdefedd5b65",
+            "step": 25
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 131843.70285533904,
+              "peak_tip_displacement_m": 4.165040661214913e-07,
+              "peak_torque_nm": 3.257787198146359
+            },
+            "gravity": {
+              "peak_stress_pa": 129966.3714498287,
+              "peak_tip_displacement_m": 4.411378779375397e-07,
+              "peak_torque_nm": 3.642355639101336
+            },
+            "source_row_id": "93d0696eda4886a87723ca5bd4c2e58e439128bc24aeb0c139bed3737f95c577",
+            "step": 26
+          },
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 130009.64001735288,
+              "peak_tip_displacement_m": 4.4124120727346187e-07,
+              "peak_torque_nm": 3.687217902418003
+            },
+            "source_row_id": "b2bfa8a5f78bb4f251f3de2f992565ac0544ef37f0f8a1175434e262a933d29d",
+            "step": 27
+          }
+        ],
+        "wall_mm": 4.1
+      }
+    ],
+    [
+      {
+        "design_sha256": "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "mass_kg": 0.2601393424615384,
+        "nominal_wall_mm": 3,
+        "offset_mm": -0.1,
+        "parent_design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+        "peak_stress_pa": 199634.1198779597,
+        "peak_tip_displacement_m": 6.233055919778518e-07,
+        "peak_torque_nm": 3.7065208770793396,
+        "samples": [
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 167937.25968975527,
+              "peak_tip_displacement_m": 5.796466843694775e-07,
+              "peak_torque_nm": 2.984017174159728
+            },
+            "source_row_id": "86b69f479d127b4ed6471ed83100854395f715c299ad0f7ec0b18c6f006dbb99",
+            "step": 0
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 181517.89046554276,
+              "peak_tip_displacement_m": 5.712432084365274e-07,
+              "peak_torque_nm": 2.7387131938921523
+            },
+            "gravity": {
+              "peak_stress_pa": 167937.25968975527,
+              "peak_tip_displacement_m": 5.796466843694775e-07,
+              "peak_torque_nm": 2.984017174159728
+            },
+            "source_row_id": "1cedc94ab969d302730c6c422a6d443600a39d779be30d795c2067bdf67b15a6",
+            "step": 1
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 176258.13524706796,
+              "peak_tip_displacement_m": 5.524938128097983e-07,
+              "peak_torque_nm": 2.647717172408719
+            },
+            "gravity": {
+              "peak_stress_pa": 167961.15687797783,
+              "peak_tip_displacement_m": 5.796332733667006e-07,
+              "peak_torque_nm": 3.0051495271379176
+            },
+            "source_row_id": "1be440baf4c01eef305b7f86d6ef8d0da7b9b83d18924e973e498c8dd60e1883",
+            "step": 2
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 188059.40639061012,
+              "peak_tip_displacement_m": 5.849621788347469e-07,
+              "peak_torque_nm": 3.181009360010008
+            },
+            "gravity": {
+              "peak_stress_pa": 167955.78903009644,
+              "peak_tip_displacement_m": 5.793004608320973e-07,
+              "peak_torque_nm": 3.0509089057922516
+            },
+            "source_row_id": "8810ff76914219625582a3894b35c2986aed34d78441ed1871dc0694207771d8",
+            "step": 3
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 199634.1198779597,
+              "peak_tip_displacement_m": 6.233055919778518e-07,
+              "peak_torque_nm": 3.4396745239793383
+            },
+            "gravity": {
+              "peak_stress_pa": 167866.36841254364,
+              "peak_tip_displacement_m": 5.786392112898303e-07,
+              "peak_torque_nm": 3.0790867563239894
+            },
+            "source_row_id": "37bd2d0c8bb32fe856fa58e150ec908f142db8f6d4fc7d6ef72956cc2082fe77",
+            "step": 4
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 188964.06938612755,
+              "peak_tip_displacement_m": 5.980711340376294e-07,
+              "peak_torque_nm": 2.9915020819056286
+            },
+            "gravity": {
+              "peak_stress_pa": 167807.43135692386,
+              "peak_tip_displacement_m": 5.783005742406975e-07,
+              "peak_torque_nm": 3.082698008995897
+            },
+            "source_row_id": "d6cfadcfb370dbdabc0caf81086b296062f2771d6660b9f814f120ac7cecd802",
+            "step": 5
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 178713.01096594796,
+              "peak_tip_displacement_m": 5.616221931035021e-07,
+              "peak_torque_nm": 2.796159987454411
+            },
+            "gravity": {
+              "peak_stress_pa": 167865.01592678553,
+              "peak_tip_displacement_m": 5.784899898512348e-07,
+              "peak_torque_nm": 3.1040661885660628
+            },
+            "source_row_id": "20f1038744c5c7387396afdef959be7af1f27e2aed8bfececf09083b3ba612bc",
+            "step": 6
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 185813.40699655484,
+              "peak_tip_displacement_m": 5.779532452139835e-07,
+              "peak_torque_nm": 3.262306040326915
+            },
+            "gravity": {
+              "peak_stress_pa": 167927.1758358205,
+              "peak_tip_displacement_m": 5.785731582409282e-07,
+              "peak_torque_nm": 3.1492517528272
+            },
+            "source_row_id": "8c04373838ad3b2588dba08843f1a0a58efeda0ee6b3ed967880084519cf37a4",
+            "step": 7
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 196184.39378548256,
+              "peak_tip_displacement_m": 6.119477254938865e-07,
+              "peak_torque_nm": 3.486620285185442
+            },
+            "gravity": {
+              "peak_stress_pa": 167881.3586882018,
+              "peak_tip_displacement_m": 5.78187727556835e-07,
+              "peak_torque_nm": 3.1757890911976805
+            },
+            "source_row_id": "a6a898aabf1dfe251f9efc0ac7099f76cd3f649f01bf602d0abc96dd1306207f",
+            "step": 8
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 172463.36433023695,
+              "peak_tip_displacement_m": 5.939496335932946e-07,
+              "peak_torque_nm": 3.2741951096747424
+            },
+            "gravity": {
+              "peak_stress_pa": 167831.32689591296,
+              "peak_tip_displacement_m": 5.779088463207242e-07,
+              "peak_torque_nm": 3.1785539321818685
+            },
+            "source_row_id": "1b526fa8a2afc3873032a1b10c70faf4f59bba53439d1ce83b36ea2a9114c416",
+            "step": 9
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 186272.95040396112,
+              "peak_tip_displacement_m": 5.860179464593676e-07,
+              "peak_torque_nm": 2.9991483954850917
+            },
+            "gravity": {
+              "peak_stress_pa": 167831.32689591296,
+              "peak_tip_displacement_m": 5.779088463207242e-07,
+              "peak_torque_nm": 3.1785539321818685
+            },
+            "source_row_id": "f196aa8df39968ee0810bb7c00baeaa8a53d7f16ce549fdc9668f994b53ffbb1",
+            "step": 10
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 174156.06590862002,
+              "peak_tip_displacement_m": 5.498186709562844e-07,
+              "peak_torque_nm": 2.8386113321780893
+            },
+            "gravity": {
+              "peak_stress_pa": 167919.26223528368,
+              "peak_tip_displacement_m": 5.782651865855067e-07,
+              "peak_torque_nm": 3.2000142467973856
+            },
+            "source_row_id": "40e7f3716f13a6e8c23e85e752c734e47144457b409f8cf85cf4b7301ee4c864",
+            "step": 11
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 183084.97604372108,
+              "peak_tip_displacement_m": 5.650518979136398e-07,
+              "peak_torque_nm": 3.287544674300235
+            },
+            "gravity": {
+              "peak_stress_pa": 167977.4978229088,
+              "peak_tip_displacement_m": 5.783448575213455e-07,
+              "peak_torque_nm": 3.2455841453016423
+            },
+            "source_row_id": "c185da29333a8765ed110bd0cd9285d44148c9fad9164a11002770ee5dd67e75",
+            "step": 12
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 197278.24148228602,
+              "peak_tip_displacement_m": 6.201680200962497e-07,
+              "peak_torque_nm": 3.6382364721502523
+            },
+            "gravity": {
+              "peak_stress_pa": 167872.94782231093,
+              "peak_tip_displacement_m": 5.776655817187494e-07,
+              "peak_torque_nm": 3.2733163441576725
+            },
+            "source_row_id": "0c2a8703343ad369743b85838529553ccfa042fa90ef43b5143faa1520bd643b",
+            "step": 13
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 174439.86984162207,
+              "peak_tip_displacement_m": 6.002950258254823e-07,
+              "peak_torque_nm": 3.4148046925530027
+            },
+            "gravity": {
+              "peak_stress_pa": 167798.46264907275,
+              "peak_tip_displacement_m": 5.772621885487194e-07,
+              "peak_torque_nm": 3.2770028705343837
+            },
+            "source_row_id": "95dacac9240fd990795b7fce3985292849bdf935ac364dcecbbbac6a66cd71c7",
+            "step": 14
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 186638.86984878217,
+              "peak_tip_displacement_m": 5.892714165201198e-07,
+              "peak_torque_nm": 3.1192265107775032
+            },
+            "gravity": {
+              "peak_stress_pa": 167798.46264907275,
+              "peak_tip_displacement_m": 5.772621885487194e-07,
+              "peak_torque_nm": 3.2770028705343837
+            },
+            "source_row_id": "033436825191f8ae204bf522e87025d47e90062c4b185dbfe66be9c1b838dede",
+            "step": 15
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 173250.86667822197,
+              "peak_tip_displacement_m": 5.511329181407841e-07,
+              "peak_torque_nm": 2.9618746386853125
+            },
+            "gravity": {
+              "peak_stress_pa": 167909.2700862521,
+              "peak_tip_displacement_m": 5.777435038952975e-07,
+              "peak_torque_nm": 3.2983486870963814
+            },
+            "source_row_id": "823437faaf981aa56733ca8bde5718e3a0444ba6bc6ad7731e432632806e362e",
+            "step": 16
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 182585.87110763657,
+              "peak_tip_displacement_m": 5.649583690574102e-07,
+              "peak_torque_nm": 3.3949929135591526
+            },
+            "gravity": {
+              "peak_stress_pa": 167997.97577384775,
+              "peak_tip_displacement_m": 5.780124478183011e-07,
+              "peak_torque_nm": 3.3420088612391456
+            },
+            "source_row_id": "f8212063ddf82305c46921146f85ad8f3a023d13ed498538447e64a1fc1989ca",
+            "step": 17
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 194372.73331525407,
+              "peak_tip_displacement_m": 6.153832249029024e-07,
+              "peak_torque_nm": 3.7065208770793396
+            },
+            "gravity": {
+              "peak_stress_pa": 167918.87702096577,
+              "peak_tip_displacement_m": 5.774989898305781e-07,
+              "peak_torque_nm": 3.3668796752923495
+            },
+            "source_row_id": "86d06219656fccf065ba68b6925af00213f0f4c47a71e53c3686d8dc9928ac58",
+            "step": 18
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 172895.85211271935,
+              "peak_tip_displacement_m": 5.946793316578638e-07,
+              "peak_torque_nm": 3.4744363061063277
+            },
+            "gravity": {
+              "peak_stress_pa": 167861.62281533208,
+              "peak_tip_displacement_m": 5.771947978439035e-07,
+              "peak_torque_nm": 3.369481145125383
+            },
+            "source_row_id": "b2d31e24cb515d7d7d8feb6abbfaea02ef3133b141f62a3ae6c790fdef3e0aee",
+            "step": 19
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 175679.3162765318,
+              "peak_tip_displacement_m": 5.641570682835e-07,
+              "peak_torque_nm": 3.125855552792253
+            },
+            "gravity": {
+              "peak_stress_pa": 167861.62281533208,
+              "peak_tip_displacement_m": 5.771947978439035e-07,
+              "peak_torque_nm": 3.369481145125383
+            },
+            "source_row_id": "eb3d0bc97d475c3bca2c83f32a54cb03bdc503196d6e2783106c2fa51b0626dd",
+            "step": 20
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 173764.21385143037,
+              "peak_tip_displacement_m": 5.595899906143392e-07,
+              "peak_torque_nm": 3.135511122630773
+            },
+            "gravity": {
+              "peak_stress_pa": 167883.48272682523,
+              "peak_tip_displacement_m": 5.772306596639438e-07,
+              "peak_torque_nm": 3.388744441025615
+            },
+            "source_row_id": "d40edc5fa976555681be062c34316bcfc18198315411d1f31bfb002c6dc66f9b",
+            "step": 21
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 188199.1869587691,
+              "peak_tip_displacement_m": 5.990582743980653e-07,
+              "peak_torque_nm": 3.6708837334558564
+            },
+            "gravity": {
+              "peak_stress_pa": 167909.28137676758,
+              "peak_tip_displacement_m": 5.77218787201303e-07,
+              "peak_torque_nm": 3.425970375785444
+            },
+            "source_row_id": "3cb145e4fd8c54b3bc9ed2dc7d7a88b42cdef7298b6be705a623419052728f74",
+            "step": 22
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 188312.52016621624,
+              "peak_tip_displacement_m": 6.024358061542512e-07,
+              "peak_torque_nm": 3.6983313666654993
+            },
+            "gravity": {
+              "peak_stress_pa": 167913.21132687686,
+              "peak_tip_displacement_m": 5.771712113883045e-07,
+              "peak_torque_nm": 3.443937779303376
+            },
+            "source_row_id": "0cada4087570743940442cbfeef50b0aa700ef05938e16530ffdde4f79cd8ecb",
+            "step": 23
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 167913.21132687686,
+              "peak_tip_displacement_m": 5.771712113883045e-07,
+              "peak_torque_nm": 3.443937779303376
+            },
+            "gravity": {
+              "peak_stress_pa": 167913.21132687686,
+              "peak_tip_displacement_m": 5.771712113883045e-07,
+              "peak_torque_nm": 3.443937779303376
+            },
+            "source_row_id": "33d7502cd993cc38064773ace76789ff31ea4e09dc514ef06ff8b0d7ae4cc847",
+            "step": 24
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 182435.52535950864,
+              "peak_tip_displacement_m": 5.811828179316584e-07,
+              "peak_torque_nm": 3.2670328893261766
+            },
+            "gravity": {
+              "peak_stress_pa": 167913.21132687686,
+              "peak_tip_displacement_m": 5.771712113883045e-07,
+              "peak_torque_nm": 3.443937779303376
+            },
+            "source_row_id": "8bfcae2e7cd223a40ed21593021df3797b058bc97a392b73ddab9d261f7c3043",
+            "step": 25
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 170500.22794212287,
+              "peak_tip_displacement_m": 5.452370779102769e-07,
+              "peak_torque_nm": 3.102318681811966
+            },
+            "gravity": {
+              "peak_stress_pa": 168005.65857528485,
+              "peak_tip_displacement_m": 5.775676447996938e-07,
+              "peak_torque_nm": 3.4639465419969238
+            },
+            "source_row_id": "1bacd636f95187bd0b12e7c611e4ac1448abc9e8ec6696aa3f497afcb716955a",
+            "step": 26
+          },
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 168064.71510830263,
+              "peak_tip_displacement_m": 5.777164737829115e-07,
+              "peak_torque_nm": 3.505460324424617
+            },
+            "source_row_id": "ea18711ee3a61f198f5e1efab80f8c635d77fb769a253ba9f7571128e5dec7b8",
+            "step": 27
+          }
+        ],
+        "wall_mm": 2.9
+      },
+      {
+        "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+        "mass_kg": 0.26863836923076934,
+        "nominal_wall_mm": 3,
+        "offset_mm": 0.0,
+        "parent_design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+        "peak_stress_pa": 194428.00135487787,
+        "peak_tip_displacement_m": 6.064183458742057e-07,
+        "peak_torque_nm": 3.722892581907268,
+        "samples": [
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 163571.22744758643,
+              "peak_tip_displacement_m": 5.639557051311051e-07,
+              "peak_torque_nm": 2.9958298148362474
+            },
+            "source_row_id": "86b69f479d127b4ed6471ed83100854395f715c299ad0f7ec0b18c6f006dbb99",
+            "step": 0
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 176782.72153034038,
+              "peak_tip_displacement_m": 5.557761610105174e-07,
+              "peak_torque_nm": 2.74903834241864
+            },
+            "gravity": {
+              "peak_stress_pa": 163571.22744758643,
+              "peak_tip_displacement_m": 5.639557051311051e-07,
+              "peak_torque_nm": 2.9958298148362474
+            },
+            "source_row_id": "1cedc94ab969d302730c6c422a6d443600a39d779be30d795c2067bdf67b15a6",
+            "step": 1
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 171667.0013567837,
+              "peak_tip_displacement_m": 5.375498842431813e-07,
+              "peak_torque_nm": 2.6577902135150873
+            },
+            "gravity": {
+              "peak_stress_pa": 163594.47755616443,
+              "peak_tip_displacement_m": 5.639422170930302e-07,
+              "peak_torque_nm": 3.017109016748151
+            },
+            "source_row_id": "1be440baf4c01eef305b7f86d6ef8d0da7b9b83d18924e973e498c8dd60e1883",
+            "step": 2
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 183167.75077164598,
+              "peak_tip_displacement_m": 5.691458004331852e-07,
+              "peak_torque_nm": 3.194385999786702
+            },
+            "gravity": {
+              "peak_stress_pa": 163589.34860000384,
+              "peak_tip_displacement_m": 5.636176877360615e-07,
+              "peak_torque_nm": 3.0631918746673144
+            },
+            "source_row_id": "8810ff76914219625582a3894b35c2986aed34d78441ed1871dc0694207771d8",
+            "step": 3
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 194428.00135487787,
+              "peak_tip_displacement_m": 6.064183458742057e-07,
+              "peak_torque_nm": 3.454063785695082
+            },
+            "gravity": {
+              "peak_stress_pa": 163502.5472126778,
+              "peak_tip_displacement_m": 5.629742357508559e-07,
+              "peak_torque_nm": 3.09157718773828
+            },
+            "source_row_id": "37bd2d0c8bb32fe856fa58e150ec908f142db8f6d4fc7d6ef72956cc2082fe77",
+            "step": 4
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 184023.78939438896,
+              "peak_tip_displacement_m": 5.818478205450672e-07,
+              "peak_torque_nm": 3.0029701745910624
+            },
+            "gravity": {
+              "peak_stress_pa": 163445.3142598789,
+              "peak_tip_displacement_m": 5.626449559728645e-07,
+              "peak_torque_nm": 3.0952196676768104
+            },
+            "source_row_id": "d6cfadcfb370dbdabc0caf81086b296062f2771d6660b9f814f120ac7cecd802",
+            "step": 5
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 174053.51791246075,
+              "peak_tip_displacement_m": 5.4641762216676e-07,
+              "peak_torque_nm": 2.807036304977985
+            },
+            "gravity": {
+              "peak_stress_pa": 163501.24866210565,
+              "peak_tip_displacement_m": 5.628286177378889e-07,
+              "peak_torque_nm": 3.1167325660086727
+            },
+            "source_row_id": "20f1038744c5c7387396afdef959be7af1f27e2aed8bfececf09083b3ba612bc",
+            "step": 6
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 180985.53862856596,
+              "peak_tip_displacement_m": 5.623338702122092e-07,
+              "peak_torque_nm": 3.27642071163395
+            },
+            "gravity": {
+              "peak_stress_pa": 163561.62873848647,
+              "peak_tip_displacement_m": 5.62908437345348e-07,
+              "peak_torque_nm": 3.1622298664201276
+            },
+            "source_row_id": "8c04373838ad3b2588dba08843f1a0a58efeda0ee6b3ed967880084519cf37a4",
+            "step": 7
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 191074.62025698466,
+              "peak_tip_displacement_m": 5.95378957925371e-07,
+              "peak_torque_nm": 3.5015910561744925
+            },
+            "gravity": {
+              "peak_stress_pa": 163517.1221376531,
+              "peak_tip_displacement_m": 5.625331018451519e-07,
+              "peak_torque_nm": 3.1889580860346998
+            },
+            "source_row_id": "a6a898aabf1dfe251f9efc0ac7099f76cd3f649f01bf602d0abc96dd1306207f",
+            "step": 8
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 167973.97111194464,
+              "peak_tip_displacement_m": 5.778541776102491e-07,
+              "peak_torque_nm": 3.2877152363056292
+            },
+            "gravity": {
+              "peak_stress_pa": 163468.5236547312,
+              "peak_tip_displacement_m": 5.622619092197982e-07,
+              "peak_torque_nm": 3.19174712211995
+            },
+            "source_row_id": "1b526fa8a2afc3873032a1b10c70faf4f59bba53439d1ce83b36ea2a9114c416",
+            "step": 9
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 181405.72736442857,
+              "peak_tip_displacement_m": 5.701275137084945e-07,
+              "peak_torque_nm": 3.0109051923509864
+            },
+            "gravity": {
+              "peak_stress_pa": 163468.5236547312,
+              "peak_tip_displacement_m": 5.622619092197982e-07,
+              "peak_torque_nm": 3.19174712211995
+            },
+            "source_row_id": "f196aa8df39968ee0810bb7c00baeaa8a53d7f16ce549fdc9668f994b53ffbb1",
+            "step": 10
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 169620.09581087335,
+              "peak_tip_displacement_m": 5.34940134427571e-07,
+              "peak_torque_nm": 2.849995412840555
+            },
+            "gravity": {
+              "peak_stress_pa": 163553.927086948,
+              "peak_tip_displacement_m": 5.626078403599077e-07,
+              "peak_torque_nm": 3.213349741907648
+            },
+            "source_row_id": "40e7f3716f13a6e8c23e85e752c734e47144457b409f8cf85cf4b7301ee4c864",
+            "step": 11
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 178334.6839129497,
+              "peak_tip_displacement_m": 5.497949843529805e-07,
+              "peak_torque_nm": 3.3021707105441043
+            },
+            "gravity": {
+              "peak_stress_pa": 163610.45995961942,
+              "peak_tip_displacement_m": 5.626842023659319e-07,
+              "peak_torque_nm": 3.259233947516546
+            },
+            "source_row_id": "c185da29333a8765ed110bd0cd9285d44148c9fad9164a11002770ee5dd67e75",
+            "step": 12
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 192137.81406966684,
+              "peak_tip_displacement_m": 6.033665257742991e-07,
+              "peak_torque_nm": 3.6540545919467635
+            },
+            "gravity": {
+              "peak_stress_pa": 163508.8586262441,
+              "peak_tip_displacement_m": 5.620230874209829e-07,
+              "peak_torque_nm": 3.2871703677106723
+            },
+            "source_row_id": "0c2a8703343ad369743b85838529553ccfa042fa90ef43b5143faa1520bd643b",
+            "step": 13
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 169896.45929906156,
+              "peak_tip_displacement_m": 5.84019824152188e-07,
+              "peak_torque_nm": 3.4291579195238713
+            },
+            "gravity": {
+              "peak_stress_pa": 163436.48893540728,
+              "peak_tip_displacement_m": 5.616307909614534e-07,
+              "peak_torque_nm": 3.29088962114756
+            },
+            "source_row_id": "95dacac9240fd990795b7fce3985292849bdf935ac364dcecbbbac6a66cd71c7",
+            "step": 14
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 181760.0300526369,
+              "peak_tip_displacement_m": 5.732845268558122e-07,
+              "peak_torque_nm": 3.1316919164808708
+            },
+            "gravity": {
+              "peak_stress_pa": 163436.48893540728,
+              "peak_tip_displacement_m": 5.616307909614534e-07,
+              "peak_torque_nm": 3.29088962114756
+            },
+            "source_row_id": "033436825191f8ae204bf522e87025d47e90062c4b185dbfe66be9c1b838dede",
+            "step": 15
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 168738.20328456946,
+              "peak_tip_displacement_m": 5.362131899830608e-07,
+              "peak_torque_nm": 2.9740451140335735
+            },
+            "gravity": {
+              "peak_stress_pa": 163544.1087360364,
+              "peak_tip_displacement_m": 5.620982446848562e-07,
+              "peak_torque_nm": 3.3123747562891204
+            },
+            "source_row_id": "823437faaf981aa56733ca8bde5718e3a0444ba6bc6ad7731e432632806e362e",
+            "step": 16
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 177850.46835103937,
+              "peak_tip_displacement_m": 5.497038600141938e-07,
+              "peak_torque_nm": 3.410391339210188
+            },
+            "gravity": {
+              "peak_stress_pa": 163630.21599547667,
+              "peak_tip_displacement_m": 5.623586591237843e-07,
+              "peak_torque_nm": 3.3563325759037816
+            },
+            "source_row_id": "f8212063ddf82305c46921146f85ad8f3a023d13ed498538447e64a1fc1989ca",
+            "step": 17
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 189310.71653486814,
+              "peak_tip_displacement_m": 5.987128553128681e-07,
+              "peak_torque_nm": 3.722892581907268
+            },
+            "gravity": {
+              "peak_stress_pa": 163553.30971869544,
+              "peak_tip_displacement_m": 5.618587848047653e-07,
+              "peak_torque_nm": 3.3813846773212264
+            },
+            "source_row_id": "86d06219656fccf065ba68b6925af00213f0f4c47a71e53c3686d8dc9928ac58",
+            "step": 18
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 168394.42438839105,
+              "peak_tip_displacement_m": 5.785589326920821e-07,
+              "peak_torque_nm": 3.489316656545762
+            },
+            "gravity": {
+              "peak_stress_pa": 163497.67157892024,
+              "peak_tip_displacement_m": 5.615629447340444e-07,
+              "peak_torque_nm": 3.3840095243164345
+            },
+            "source_row_id": "b2d31e24cb515d7d7d8feb6abbfaea02ef3133b141f62a3ae6c790fdef3e0aee",
+            "step": 19
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 171099.17978079212,
+              "peak_tip_displacement_m": 5.488711256234487e-07,
+              "peak_torque_nm": 3.138861438129177
+            },
+            "gravity": {
+              "peak_stress_pa": 163497.67157892024,
+              "peak_tip_displacement_m": 5.615629447340444e-07,
+              "peak_torque_nm": 3.3840095243164345
+            },
+            "source_row_id": "eb3d0bc97d475c3bca2c83f32a54cb03bdc503196d6e2783106c2fa51b0626dd",
+            "step": 20
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 169236.69621416347,
+              "peak_tip_displacement_m": 5.444316582465658e-07,
+              "peak_torque_nm": 3.148677103554196
+            },
+            "gravity": {
+              "peak_stress_pa": 163518.86714360237,
+              "peak_tip_displacement_m": 5.615973320768578e-07,
+              "peak_torque_nm": 3.403405596233032
+            },
+            "source_row_id": "d40edc5fa976555681be062c34316bcfc18198315411d1f31bfb002c6dc66f9b",
+            "step": 21
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 183303.80825336126,
+              "peak_tip_displacement_m": 5.828406029454477e-07,
+              "peak_torque_nm": 3.6873310674444055
+            },
+            "gravity": {
+              "peak_stress_pa": 163543.8409064841,
+              "peak_tip_displacement_m": 5.615848432950277e-07,
+              "peak_torque_nm": 3.4408895065067537
+            },
+            "source_row_id": "3cb145e4fd8c54b3bc9ed2dc7d7a88b42cdef7298b6be705a623419052728f74",
+            "step": 22
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 183412.84581047224,
+              "peak_tip_displacement_m": 5.861219451601533e-07,
+              "peak_torque_nm": 3.714876071265486
+            },
+            "gravity": {
+              "peak_stress_pa": 163547.61000900518,
+              "peak_tip_displacement_m": 5.6153811993409e-07,
+              "peak_torque_nm": 3.458982135854281
+            },
+            "source_row_id": "0cada4087570743940442cbfeef50b0aa700ef05938e16530ffdde4f79cd8ecb",
+            "step": 23
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 163547.61000900518,
+              "peak_tip_displacement_m": 5.6153811993409e-07,
+              "peak_torque_nm": 3.458982135854281
+            },
+            "gravity": {
+              "peak_stress_pa": 163547.61000900518,
+              "peak_tip_displacement_m": 5.6153811993409e-07,
+              "peak_torque_nm": 3.458982135854281
+            },
+            "source_row_id": "33d7502cd993cc38064773ace76789ff31ea4e09dc514ef06ff8b0d7ae4cc847",
+            "step": 24
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 177669.51294175736,
+              "peak_tip_displacement_m": 5.654152716444659e-07,
+              "peak_torque_nm": 3.2806198527619648
+            },
+            "gravity": {
+              "peak_stress_pa": 163547.61000900518,
+              "peak_tip_displacement_m": 5.6153811993409e-07,
+              "peak_torque_nm": 3.458982135854281
+            },
+            "source_row_id": "8bfcae2e7cd223a40ed21593021df3797b058bc97a392b73ddab9d261f7c3043",
+            "step": 25
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 166060.40565722602,
+              "peak_tip_displacement_m": 5.304744977501457e-07,
+              "peak_torque_nm": 3.1155429957552214
+            },
+            "gravity": {
+              "peak_stress_pa": 163637.3936371468,
+              "peak_tip_displacement_m": 5.619230995556807e-07,
+              "peak_torque_nm": 3.47912253594873
+            },
+            "source_row_id": "1bacd636f95187bd0b12e7c611e4ac1448abc9e8ec6696aa3f497afcb716955a",
+            "step": 26
+          },
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 163694.66376445655,
+              "peak_tip_displacement_m": 5.620667559125718e-07,
+              "peak_torque_nm": 3.520921149848269
+            },
+            "source_row_id": "ea18711ee3a61f198f5e1efab80f8c635d77fb769a253ba9f7571128e5dec7b8",
+            "step": 27
+          }
+        ],
+        "wall_mm": 3.0
+      },
+      {
+        "design_sha256": "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "mass_kg": 0.2771059763076922,
+        "nominal_wall_mm": 3,
+        "offset_mm": 0.1,
+        "parent_design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+        "peak_stress_pa": 189565.22624050232,
+        "peak_tip_displacement_m": 5.906406505253673e-07,
+        "peak_torque_nm": 3.7392037085814516,
+        "samples": [
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 159493.18204568466,
+              "peak_tip_displacement_m": 5.492956996494077e-07,
+              "peak_torque_nm": 3.0075987858614663
+            },
+            "source_row_id": "86b69f479d127b4ed6471ed83100854395f715c299ad0f7ec0b18c6f006dbb99",
+            "step": 0
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 172359.96267794917,
+              "peak_tip_displacement_m": 5.413254543279187e-07,
+              "peak_torque_nm": 2.7593253642660223
+            },
+            "gravity": {
+              "peak_stress_pa": 159493.18204568466,
+              "peak_tip_displacement_m": 5.492956996494077e-07,
+              "peak_torque_nm": 3.0075987858614663
+            },
+            "source_row_id": "1cedc94ab969d302730c6c422a6d443600a39d779be30d795c2067bdf67b15a6",
+            "step": 1
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 167378.8397338438,
+              "peak_tip_displacement_m": 5.235880435408762e-07,
+              "peak_torque_nm": 2.6678260892037775
+            },
+            "gravity": {
+              "peak_stress_pa": 159515.82534539033,
+              "peak_tip_displacement_m": 5.492821366475936e-07,
+              "peak_torque_nm": 3.0290242938274767
+            },
+            "source_row_id": "1be440baf4c01eef305b7f86d6ef8d0da7b9b83d18924e973e498c8dd60e1883",
+            "step": 2
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 178598.81480528446,
+              "peak_tip_displacement_m": 5.54368850029647e-07,
+              "peak_torque_nm": 3.2077131756191486
+            },
+            "gravity": {
+              "peak_stress_pa": 159510.91424022274,
+              "peak_tip_displacement_m": 5.489653412902008e-07,
+              "peak_torque_nm": 3.0754294351546676
+            },
+            "source_row_id": "8810ff76914219625582a3894b35c2986aed34d78441ed1871dc0694207771d8",
+            "step": 3
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 189565.22624050232,
+              "peak_tip_displacement_m": 5.906406505253673e-07,
+              "peak_torque_nm": 3.4683997789683643
+            },
+            "gravity": {
+              "peak_stress_pa": 159426.5559923568,
+              "peak_tip_displacement_m": 5.483385167800991e-07,
+              "peak_torque_nm": 3.1040214438053813
+            },
+            "source_row_id": "37bd2d0c8bb32fe856fa58e150ec908f142db8f6d4fc7d6ef72956cc2082fe77",
+            "step": 4
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 179409.33748180993,
+              "peak_tip_displacement_m": 5.66690313700971e-07,
+              "peak_torque_nm": 3.014395865524609
+            },
+            "gravity": {
+              "peak_stress_pa": 159370.9143035533,
+              "peak_tip_displacement_m": 5.480179807486196e-07,
+              "peak_torque_nm": 3.107695035567775
+            },
+            "source_row_id": "d6cfadcfb370dbdabc0caf81086b296062f2771d6660b9f814f120ac7cecd802",
+            "step": 5
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 169701.455073489,
+              "peak_tip_displacement_m": 5.322121623285826e-07,
+              "peak_torque_nm": 2.817872466597854
+            },
+            "gravity": {
+              "peak_stress_pa": 159425.30501915133,
+              "peak_tip_displacement_m": 5.481962624678772e-07,
+              "peak_torque_nm": 3.12935211765667
+            },
+            "source_row_id": "20f1038744c5c7387396afdef959be7af1f27e2aed8bfececf09083b3ba612bc",
+            "step": 6
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 176476.20260723922,
+              "peak_tip_displacement_m": 5.477410260720806e-07,
+              "peak_torque_nm": 3.2904832022682378
+            },
+            "gravity": {
+              "peak_stress_pa": 159484.01755668767,
+              "peak_tip_displacement_m": 5.482729458680354e-07,
+              "peak_torque_nm": 3.1751600017742625
+            },
+            "source_row_id": "8c04373838ad3b2588dba08843f1a0a58efeda0ee6b3ed967880084519cf37a4",
+            "step": 7
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 186301.87179011106,
+              "peak_tip_displacement_m": 5.79898892431503e-07,
+              "peak_torque_nm": 3.516506429849455
+            },
+            "gravity": {
+              "peak_stress_pa": 159440.7319212189,
+              "peak_tip_displacement_m": 5.479070399498361e-07,
+              "peak_torque_nm": 3.2020783969721354
+            },
+            "source_row_id": "a6a898aabf1dfe251f9efc0ac7099f76cd3f649f01bf602d0abc96dd1306207f",
+            "step": 8
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 163780.62701433935,
+              "peak_tip_displacement_m": 5.628161486426362e-07,
+              "peak_torque_nm": 3.301185355595237
+            },
+            "gravity": {
+              "peak_stress_pa": 159393.47182562744,
+              "peak_tip_displacement_m": 5.476430317026863e-07,
+              "peak_torque_nm": 3.2048915387126033
+            },
+            "source_row_id": "1b526fa8a2afc3873032a1b10c70faf4f59bba53439d1ce83b36ea2a9114c416",
+            "step": 9
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 176859.5441846283,
+              "peak_tip_displacement_m": 5.552810767856596e-07,
+              "peak_torque_nm": 3.0226185389328992
+            },
+            "gravity": {
+              "peak_stress_pa": 159393.47182562744,
+              "peak_tip_displacement_m": 5.476430317026863e-07,
+              "peak_torque_nm": 3.2048915387126033
+            },
+            "source_row_id": "f196aa8df39968ee0810bb7c00baeaa8a53d7f16ce549fdc9668f994b53ffbb1",
+            "step": 10
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 165383.4254398787,
+              "peak_tip_displacement_m": 5.210393195323212e-07,
+              "peak_torque_nm": 2.861337472283522
+            },
+            "gravity": {
+              "peak_stress_pa": 159476.5080166508,
+              "peak_tip_displacement_m": 5.479792324639656e-07,
+              "peak_torque_nm": 3.226635937590516
+            },
+            "source_row_id": "40e7f3716f13a6e8c23e85e752c734e47144457b409f8cf85cf4b7301ee4c864",
+            "step": 11
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 173897.8563877304,
+              "peak_tip_displacement_m": 5.355408939466595e-07,
+              "peak_torque_nm": 3.3167426988505726
+            },
+            "gravity": {
+              "peak_stress_pa": 159531.44527196058,
+              "peak_tip_displacement_m": 5.480524951241334e-07,
+              "peak_torque_nm": 3.2728332883554243
+            },
+            "source_row_id": "c185da29333a8765ed110bd0cd9285d44148c9fad9164a11002770ee5dd67e75",
+            "step": 12
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 187336.39356388297,
+              "peak_tip_displacement_m": 5.876689372553064e-07,
+              "peak_torque_nm": 3.66981417008332
+            },
+            "gravity": {
+              "peak_stress_pa": 159432.59461855856,
+              "peak_tip_displacement_m": 5.474083462372092e-07,
+              "peak_torque_nm": 3.3009731749104247
+            },
+            "source_row_id": "0c2a8703343ad369743b85838529553ccfa042fa90ef43b5143faa1520bd643b",
+            "step": 13
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 165652.62758494736,
+              "peak_tip_displacement_m": 5.688138033288856e-07,
+              "peak_torque_nm": 3.4434580490926763
+            },
+            "gravity": {
+              "peak_stress_pa": 159362.200292031,
+              "peak_tip_displacement_m": 5.470264185821658e-07,
+              "peak_torque_nm": 3.3047250344202066
+            },
+            "source_row_id": "95dacac9240fd990795b7fce3985292849bdf935ac364dcecbbbac6a66cd71c7",
+            "step": 14
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 177202.96434636536,
+              "peak_tip_displacement_m": 5.583479028842687e-07,
+              "peak_torque_nm": 3.144111241363893
+            },
+            "gravity": {
+              "peak_stress_pa": 159362.200292031,
+              "peak_tip_displacement_m": 5.470264185821658e-07,
+              "peak_torque_nm": 3.3047250344202066
+            },
+            "source_row_id": "033436825191f8ae204bf522e87025d47e90062c4b185dbfe66be9c1b838dede",
+            "step": 15
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 164523.27289871773,
+              "peak_tip_displacement_m": 5.222738331482315e-07,
+              "peak_torque_nm": 2.9861706509640404
+            },
+            "gravity": {
+              "peak_stress_pa": 159466.84051142316,
+              "peak_tip_displacement_m": 5.474809158024402e-07,
+              "peak_torque_nm": 3.3263489731003713
+            },
+            "source_row_id": "823437faaf981aa56733ca8bde5718e3a0444ba6bc6ad7731e432632806e362e",
+            "step": 16
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 173427.5443711678,
+              "peak_tip_displacement_m": 5.354520075444899e-07,
+              "peak_torque_nm": 3.4257328632518234
+            },
+            "gravity": {
+              "peak_stress_pa": 159550.51588014507,
+              "peak_tip_displacement_m": 5.477333526983663e-07,
+              "peak_torque_nm": 3.370603337833982
+            },
+            "source_row_id": "f8212063ddf82305c46921146f85ad8f3a023d13ed498538447e64a1fc1989ca",
+            "step": 17
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 184582.53800481485,
+              "peak_tip_displacement_m": 5.831377748680786e-07,
+              "peak_torque_nm": 3.7392037085814516
+            },
+            "gravity": {
+              "peak_stress_pa": 159475.6543033095,
+              "peak_tip_displacement_m": 5.472461673906186e-07,
+              "peak_torque_nm": 3.3958360564220853
+            },
+            "source_row_id": "86d06219656fccf065ba68b6925af00213f0f4c47a71e53c3686d8dc9928ac58",
+            "step": 18
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 164189.8142589506,
+              "peak_tip_displacement_m": 5.634975641414359e-07,
+              "peak_torque_nm": 3.504141970078186
+            },
+            "gravity": {
+              "peak_stress_pa": 159421.5251684638,
+              "peak_tip_displacement_m": 5.469581312724255e-07,
+              "peak_torque_nm": 3.398484194157426
+            },
+            "source_row_id": "b2d31e24cb515d7d7d8feb6abbfaea02ef3133b141f62a3ae6c790fdef3e0aee",
+            "step": 19
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 166821.1657467771,
+              "peak_tip_displacement_m": 5.345895027901814e-07,
+              "peak_torque_nm": 3.1518192722317613
+            },
+            "gravity": {
+              "peak_stress_pa": 159421.5251684638,
+              "peak_tip_displacement_m": 5.469581312724255e-07,
+              "peak_torque_nm": 3.398484194157426
+            },
+            "source_row_id": "eb3d0bc97d475c3bca2c83f32a54cb03bdc503196d6e2783106c2fa51b0626dd",
+            "step": 20
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 165007.8402991634,
+              "peak_tip_displacement_m": 5.302692833843465e-07,
+              "peak_torque_nm": 3.161794445009043
+            },
+            "gravity": {
+              "peak_stress_pa": 159442.09804539476,
+              "peak_tip_displacement_m": 5.469911375959943e-07,
+              "peak_torque_nm": 3.418012551236354
+            },
+            "source_row_id": "d40edc5fa976555681be062c34316bcfc18198315411d1f31bfb002c6dc66f9b",
+            "step": 21
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 178731.31012229685,
+              "peak_tip_displacement_m": 5.67688543477108e-07,
+              "peak_torque_nm": 3.7037175681939294
+            },
+            "gravity": {
+              "peak_stress_pa": 159466.2970799255,
+              "peak_tip_displacement_m": 5.469780666189936e-07,
+              "peak_torque_nm": 3.4557534833252115
+            },
+            "source_row_id": "3cb145e4fd8c54b3bc9ed2dc7d7a88b42cdef7298b6be705a623419052728f74",
+            "step": 22
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 178836.32129112215,
+              "peak_tip_displacement_m": 5.708799772479363e-07,
+              "peak_torque_nm": 3.7313595790424445
+            },
+            "gravity": {
+              "peak_stress_pa": 159469.9138511833,
+              "peak_tip_displacement_m": 5.469321367414403e-07,
+              "peak_torque_nm": 3.473970875560266
+            },
+            "source_row_id": "0cada4087570743940442cbfeef50b0aa700ef05938e16530ffdde4f79cd8ecb",
+            "step": 23
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 159469.9138511833,
+              "peak_tip_displacement_m": 5.469321367414403e-07,
+              "peak_torque_nm": 3.473970875560266
+            },
+            "gravity": {
+              "peak_stress_pa": 159469.9138511833,
+              "peak_tip_displacement_m": 5.469321367414403e-07,
+              "peak_torque_nm": 3.473970875560266
+            },
+            "source_row_id": "33d7502cd993cc38064773ace76789ff31ea4e09dc514ef06ff8b0d7ae4cc847",
+            "step": 24
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 173217.8230562032,
+              "peak_tip_displacement_m": 5.506835600379859e-07,
+              "peak_torque_nm": 3.2941565909964696
+            },
+            "gravity": {
+              "peak_stress_pa": 159469.9138511833,
+              "peak_tip_displacement_m": 5.469321367414403e-07,
+              "peak_torque_nm": 3.473970875560266
+            },
+            "source_row_id": "8bfcae2e7cd223a40ed21593021df3797b058bc97a392b73ddab9d261f7c3043",
+            "step": 25
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 161913.4959417768,
+              "peak_tip_displacement_m": 5.166819354765767e-07,
+              "peak_torque_nm": 3.1287184744339043
+            },
+            "gravity": {
+              "peak_stress_pa": 159557.20757710168,
+              "peak_tip_displacement_m": 5.473064102348925e-07,
+              "peak_torque_nm": 3.4942424264108802
+            },
+            "source_row_id": "1bacd636f95187bd0b12e7c611e4ac1448abc9e8ec6696aa3f497afcb716955a",
+            "step": 26
+          },
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 159612.80451926967,
+              "peak_tip_displacement_m": 5.474452260604895e-07,
+              "peak_torque_nm": 3.5363248188008525
+            },
+            "source_row_id": "ea18711ee3a61f198f5e1efab80f8c635d77fb769a253ba9f7571128e5dec7b8",
+            "step": 27
+          }
+        ],
+        "wall_mm": 3.1
+      }
+    ],
+    [
+      {
+        "design_sha256": "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809",
+        "mass_kg": 0.1734209916923076,
+        "nominal_wall_mm": 2,
+        "offset_mm": -0.1,
+        "parent_design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+        "peak_stress_pa": 282494.96158909705,
+        "peak_tip_displacement_m": 8.917164364674583e-07,
+        "peak_torque_nm": 3.53947190178125,
+        "samples": [
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 237431.6559590477,
+              "peak_tip_displacement_m": 8.290458420238225e-07,
+              "peak_torque_nm": 2.863488936573067
+            },
+            "source_row_id": "cd3ca278458cbc51b16b2ca5eadd69369d500de1c0bb75c5f0362e26fbd7064b",
+            "step": 0
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 256894.17318706017,
+              "peak_tip_displacement_m": 8.170899880177578e-07,
+              "peak_torque_nm": 2.6333648452929346
+            },
+            "gravity": {
+              "peak_stress_pa": 237431.6559590477,
+              "peak_tip_displacement_m": 8.290458420238225e-07,
+              "peak_torque_nm": 2.863488936573067
+            },
+            "source_row_id": "be984d54139c97a6f6bfb2435934c85cf5dfe7dc1b806661cbedf8d80c459c1b",
+            "step": 1
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 249347.35379283247,
+              "peak_tip_displacement_m": 7.900363884015419e-07,
+              "peak_torque_nm": 2.544942836660926
+            },
+            "gravity": {
+              "peak_stress_pa": 237465.63961028605,
+              "peak_tip_displacement_m": 8.290333910330481e-07,
+              "peak_torque_nm": 2.8831229418357243
+            },
+            "source_row_id": "2dffe1cfc2c5e2d9c994cad48f83e5aec54ada90433c08a1d40dfa27d8ccf0da",
+            "step": 2
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 265925.40683378547,
+              "peak_tip_displacement_m": 8.363732841476576e-07,
+              "peak_torque_nm": 3.044522415928358
+            },
+            "gravity": {
+              "peak_stress_pa": 237456.00229432053,
+              "peak_tip_displacement_m": 8.285684858795763e-07,
+              "peak_torque_nm": 2.9255817557176815
+            },
+            "source_row_id": "9427486303d2bea1cb09c793712a6947cdc94ff5dc72fc7e3d0a34809613bdce",
+            "step": 3
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 282494.96158909705,
+              "peak_tip_displacement_m": 8.917164364674583e-07,
+              "peak_torque_nm": 3.292851968698324
+            },
+            "gravity": {
+              "peak_stress_pa": 237324.5974188712,
+              "peak_tip_displacement_m": 8.276242927974515e-07,
+              "peak_torque_nm": 2.9516427980857634
+            },
+            "source_row_id": "251cd1a94ed9b19f06ef7a4f86b016e1d217e5e1d547bab212cd889c228f4e54",
+            "step": 4
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 267595.2836899552,
+              "peak_tip_displacement_m": 8.559184983191294e-07,
+              "peak_torque_nm": 2.8744890448549905
+            },
+            "gravity": {
+              "peak_stress_pa": 237238.49764315662,
+              "peak_tip_displacement_m": 8.271370416682174e-07,
+              "peak_torque_nm": 2.954935428739631
+            },
+            "source_row_id": "42e58b64abb96c907b73c2dc2f17b7a54f65d1214b00bdb10d7fe2e016057ae8",
+            "step": 5
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 252885.79472317413,
+              "peak_tip_displacement_m": 8.032984984809226e-07,
+              "peak_torque_nm": 2.685188361349372
+            },
+            "gravity": {
+              "peak_stress_pa": 237322.1389104836,
+              "peak_tip_displacement_m": 8.274175350009072e-07,
+              "peak_torque_nm": 2.9748269954362874
+            },
+            "source_row_id": "e5945450188874b6f3ec977cc2e0d9dd0ca4f809b0bb9174479cb3f0769e88cb",
+            "step": 6
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 262665.8915940001,
+              "peak_tip_displacement_m": 8.262372558028895e-07,
+              "peak_torque_nm": 3.1182893885091953
+            },
+            "gravity": {
+              "peak_stress_pa": 237412.17718720977,
+              "peak_tip_displacement_m": 8.275532709778448e-07,
+              "peak_torque_nm": 3.0168318137644388
+            },
+            "source_row_id": "7ba33229b60018e02ca05b8f12c51fe1d0f05018f3bedf8b708715217d18c22b",
+            "step": 7
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 277514.95181341324,
+              "peak_tip_displacement_m": 8.75303342400036e-07,
+              "peak_torque_nm": 3.3338655986878805
+            },
+            "gravity": {
+              "peak_stress_pa": 237345.22272418014,
+              "peak_tip_displacement_m": 8.270071797860683e-07,
+              "peak_torque_nm": 3.041421528350468
+            },
+            "source_row_id": "72655935bd9b7875102a14aa48ad13ec8ff01abdc8d3f83b5fd9a93994fc553f",
+            "step": 8
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 243914.6992849707,
+              "peak_tip_displacement_m": 8.497668555931809e-07,
+              "peak_torque_nm": 3.1362433795484637
+            },
+            "gravity": {
+              "peak_stress_pa": 237272.3433067267,
+              "peak_tip_displacement_m": 8.266061761842417e-07,
+              "peak_torque_nm": 3.043939498802557
+            },
+            "source_row_id": "742f1360f30903570efbc0680a38c96182f0ac1ecac278710c6a9daa825b369f",
+            "step": 9
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 263744.0071444142,
+              "peak_tip_displacement_m": 8.385797319291902e-07,
+              "peak_torque_nm": 2.8791906918025965
+            },
+            "gravity": {
+              "peak_stress_pa": 237272.3433067267,
+              "peak_tip_displacement_m": 8.266061761842417e-07,
+              "peak_torque_nm": 3.043939498802557
+            },
+            "source_row_id": "504aeaf9b95fa0983fe38c4f6c0e66f59a882368a2a7d406fbb6c99815961af3",
+            "step": 10
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 246364.27062186776,
+              "peak_tip_displacement_m": 7.863157596939283e-07,
+              "peak_torque_nm": 2.7224595102813587
+            },
+            "gravity": {
+              "peak_stress_pa": 237400.3722126356,
+              "peak_tip_displacement_m": 8.271275050725338e-07,
+              "peak_torque_nm": 3.063947827188054
+            },
+            "source_row_id": "b0b6f7019326376391bfb7588b3fe2b1caaab321d9d9248172f96ce3c8ef031e",
+            "step": 11
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 258707.01149789407,
+              "peak_tip_displacement_m": 8.075842930566913e-07,
+              "peak_torque_nm": 3.1383117284157764
+            },
+            "gravity": {
+              "peak_stress_pa": 237485.2489959201,
+              "peak_tip_displacement_m": 8.272590772245296e-07,
+              "peak_torque_nm": 3.1063107474712006
+            },
+            "source_row_id": "d3c05c12459158a414bded763216de1135ecee13202fd4fb06417150aecf8226",
+            "step": 12
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 279093.1967525455,
+              "peak_tip_displacement_m": 8.872149874923524e-07,
+              "peak_torque_nm": 3.476835330570115
+            },
+            "gravity": {
+              "peak_stress_pa": 237333.456332124,
+              "peak_tip_displacement_m": 8.262910085191248e-07,
+              "peak_torque_nm": 3.1319592091991595
+            },
+            "source_row_id": "dcfc290c9bb86f1dc4e619fe52f91f1fb2ce23c34b3584cceb9e75e4912c31f9",
+            "step": 13
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 246748.05594413003,
+              "peak_tip_displacement_m": 8.589642212486448e-07,
+              "peak_torque_nm": 3.268351981512339
+            },
+            "gravity": {
+              "peak_stress_pa": 237225.24772702885,
+              "peak_tip_displacement_m": 8.257113457598221e-07,
+              "peak_torque_nm": 3.1353118106735076
+            },
+            "source_row_id": "598549a4cc7fe0f453e770b09b1d97a59f77caf1d73fb40cfb960dbc0cc218ac",
+            "step": 14
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 264292.01105440623,
+              "peak_tip_displacement_m": 8.433603495148011e-07,
+              "peak_torque_nm": 2.99203801338654
+            },
+            "gravity": {
+              "peak_stress_pa": 237225.24772702885,
+              "peak_tip_displacement_m": 8.257113457598221e-07,
+              "peak_torque_nm": 3.1353118106735076
+            },
+            "source_row_id": "5daa07f30dadbfe799adf50c94868dbb7ccd11b0dfd8b2fe89d5aadef8b178a3",
+            "step": 15
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 245085.52566418872,
+              "peak_tip_displacement_m": 7.882797383900735e-07,
+              "peak_torque_nm": 2.837698400335641
+            },
+            "gravity": {
+              "peak_stress_pa": 237386.5981064614,
+              "peak_tip_displacement_m": 8.264124835029609e-07,
+              "peak_torque_nm": 3.1552361141870993
+            },
+            "source_row_id": "422a639329d01068ed884b13b3d5ba6c105742c0da2573dc48d4255743411f2b",
+            "step": 16
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 257970.59369643568,
+              "peak_tip_displacement_m": 8.07451802044979e-07,
+              "peak_torque_nm": 3.23787912580964
+            },
+            "gravity": {
+              "peak_stress_pa": 237516.23372703308,
+              "peak_tip_displacement_m": 8.268162481183501e-07,
+              "peak_torque_nm": 3.195859314198872
+            },
+            "source_row_id": "d06a41e9fe041bf0fe0b290f7d9fc92a3314081d7a2a472c6b5a96139c96a619",
+            "step": 17
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 274939.9470424921,
+              "peak_tip_displacement_m": 8.80345972581664e-07,
+              "peak_torque_nm": 3.53947190178125
+            },
+            "gravity": {
+              "peak_stress_pa": 237401.9579932135,
+              "peak_tip_displacement_m": 8.260866958475863e-07,
+              "peak_torque_nm": 3.2188803939625883
+            },
+            "source_row_id": "0ce0452db8d33ce8340a377c73a62b87e666dfdc8b6bfddbc489909c7620643b",
+            "step": 18
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 244536.5016011772,
+              "peak_tip_displacement_m": 8.508898708761883e-07,
+              "peak_torque_nm": 3.3226057093831227
+            },
+            "gravity": {
+              "peak_stress_pa": 237318.93977867533,
+              "peak_tip_displacement_m": 8.256498255061888e-07,
+              "peak_torque_nm": 3.2212433389616075
+            },
+            "source_row_id": "14384b1d01e84213b23ff6ffb15dc53bad05cd9e5a7fb64c1c239942dfd143d0",
+            "step": 19
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 248582.57264336527,
+              "peak_tip_displacement_m": 8.071146516038689e-07,
+              "peak_torque_nm": 2.9931539518011916
+            },
+            "gravity": {
+              "peak_stress_pa": 237318.93977867533,
+              "peak_tip_displacement_m": 8.256498255061888e-07,
+              "peak_torque_nm": 3.2212433389616075
+            },
+            "source_row_id": "be80d4bcefe8ed93c5c03d707a7c708762b7b38f24337c52f6284770e54ad848",
+            "step": 20
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 245830.8326455541,
+              "peak_tip_displacement_m": 8.005212657421245e-07,
+              "peak_torque_nm": 3.001176221457518
+            },
+            "gravity": {
+              "peak_stress_pa": 237351.18301887315,
+              "peak_tip_displacement_m": 8.257088206485359e-07,
+              "peak_torque_nm": 3.239151877726284
+            },
+            "source_row_id": "3eecca2af8bbbe3554c5a2ddaa716ca10e7607d1f08304f2c5a65ce821831b58",
+            "step": 21
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 266117.0372208598,
+              "peak_tip_displacement_m": 8.568316232485684e-07,
+              "peak_torque_nm": 3.503064494892247
+            },
+            "gravity": {
+              "peak_stress_pa": 237389.73558396785,
+              "peak_tip_displacement_m": 8.257061808024866e-07,
+              "peak_torque_nm": 3.273745603915522
+            },
+            "source_row_id": "e73d9fd554b18b274f134015f5692b11a94a9d22a0b3e8ad5503fe9afff544d4",
+            "step": 22
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 266297.51154136803,
+              "peak_tip_displacement_m": 8.617345949016044e-07,
+              "peak_torque_nm": 3.529518416295951
+            },
+            "gravity": {
+              "peak_stress_pa": 237396.04069440276,
+              "peak_tip_displacement_m": 8.256447941260625e-07,
+              "peak_torque_nm": 3.290435287323714
+            },
+            "source_row_id": "f0cb36cc32ae0cf3336566a48b8e54d35b605af10fb049f23f1b971a5e85169b",
+            "step": 23
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 237396.04069440276,
+              "peak_tip_displacement_m": 8.256447941260625e-07,
+              "peak_torque_nm": 3.290435287323714
+            },
+            "gravity": {
+              "peak_stress_pa": 237396.04069440276,
+              "peak_tip_displacement_m": 8.256447941260625e-07,
+              "peak_torque_nm": 3.290435287323714
+            },
+            "source_row_id": "42bb49f45c25d623503ccb3ccb8a09f09221e09f9b425cd15061999621b4dffd",
+            "step": 24
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 258291.99574900264,
+              "peak_tip_displacement_m": 8.317837772057415e-07,
+              "peak_torque_nm": 3.1284008780599972
+            },
+            "gravity": {
+              "peak_stress_pa": 237396.04069440276,
+              "peak_tip_displacement_m": 8.256447941260625e-07,
+              "peak_torque_nm": 3.290435287323714
+            },
+            "source_row_id": "47e9bfe33db71c56c9381cc37dbe183854220600b8226225aafa023797798bd6",
+            "step": 25
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 241174.09652487727,
+              "peak_tip_displacement_m": 7.798836652324479e-07,
+              "peak_torque_nm": 2.9673897286632243
+            },
+            "gravity": {
+              "peak_stress_pa": 237530.71018098283,
+              "peak_tip_displacement_m": 8.262228449448248e-07,
+              "peak_torque_nm": 3.3091009105478113
+            },
+            "source_row_id": "60bed4c9431fa59df53bbb79178f72eb10287dcba5594e8b83fb0a5a92a0d2f0",
+            "step": 26
+          },
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 237617.79327657455,
+              "peak_tip_displacement_m": 8.264532025891663e-07,
+              "peak_torque_nm": 3.3477084642794144
+            },
+            "source_row_id": "1327b08197878d6830bc4317cac26ec1ba33e50b29185af3d5671080745018e2",
+            "step": 27
+          }
+        ],
+        "wall_mm": 1.9
+      },
+      {
+        "design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+        "mass_kg": 0.18223421538461557,
+        "nominal_wall_mm": 2,
+        "offset_mm": 0.0,
+        "parent_design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+        "peak_stress_pa": 270429.6295473537,
+        "peak_tip_displacement_m": 8.526611779857939e-07,
+        "peak_torque_nm": 3.5564494203683146,
+        "samples": [
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 227312.25464189675,
+              "peak_tip_displacement_m": 7.927567138722462e-07,
+              "peak_torque_nm": 2.8757382737625816
+            },
+            "source_row_id": "cd3ca278458cbc51b16b2ca5eadd69369d500de1c0bb75c5f0362e26fbd7064b",
+            "step": 0
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 245917.82116677443,
+              "peak_tip_displacement_m": 7.813172418097192e-07,
+              "peak_torque_nm": 2.6440712345408444
+            },
+            "gravity": {
+              "peak_stress_pa": 227312.25464189675,
+              "peak_tip_displacement_m": 7.927567138722462e-07,
+              "peak_torque_nm": 2.8757382737625816
+            },
+            "source_row_id": "be984d54139c97a6f6bfb2435934c85cf5dfe7dc1b806661cbedf8d80c459c1b",
+            "step": 1
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 238703.60965503324,
+              "peak_tip_displacement_m": 7.554711579482663e-07,
+              "peak_torque_nm": 2.555387488512252
+            },
+            "gravity": {
+              "peak_stress_pa": 227344.78578123587,
+              "peak_tip_displacement_m": 7.927441433568732e-07,
+              "peak_torque_nm": 2.8955245567550234
+            },
+            "source_row_id": "2dffe1cfc2c5e2d9c994cad48f83e5aec54ada90433c08a1d40dfa27d8ccf0da",
+            "step": 2
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 254586.59800229088,
+              "peak_tip_displacement_m": 7.997899848859446e-07,
+              "peak_torque_nm": 3.0583937025119186
+            },
+            "gravity": {
+              "peak_stress_pa": 227335.80571048622,
+              "peak_tip_displacement_m": 7.922984917657792e-07,
+              "peak_torque_nm": 2.938318808469826
+            },
+            "source_row_id": "9427486303d2bea1cb09c793712a6947cdc94ff5dc72fc7e3d0a34809613bdce",
+            "step": 3
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 270429.6295473537,
+              "peak_tip_displacement_m": 8.526611779857939e-07,
+              "peak_torque_nm": 3.3077739583952415
+            },
+            "gravity": {
+              "peak_stress_pa": 227210.53671941388,
+              "peak_tip_displacement_m": 7.91395473419924e-07,
+              "peak_torque_nm": 2.9645949829719314
+            },
+            "source_row_id": "251cd1a94ed9b19f06ef7a4f86b016e1d217e5e1d547bab212cd889c228f4e54",
+            "step": 4
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 256145.71422575208,
+              "peak_tip_displacement_m": 8.184011036427122e-07,
+              "peak_torque_nm": 2.886381158528632
+            },
+            "gravity": {
+              "peak_stress_pa": 227128.395155467,
+              "peak_tip_displacement_m": 7.909298378396976e-07,
+              "peak_torque_nm": 2.967919995320024
+            },
+            "source_row_id": "42e58b64abb96c907b73c2dc2f17b7a54f65d1214b00bdb10d7fe2e016057ae8",
+            "step": 5
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 242084.61083820055,
+              "peak_tip_displacement_m": 7.681324727474759e-07,
+              "peak_torque_nm": 2.6964662068735423
+            },
+            "gravity": {
+              "peak_stress_pa": 227208.25810628425,
+              "peak_tip_displacement_m": 7.9119710749709e-07,
+              "peak_torque_nm": 2.9879616308250205
+            },
+            "source_row_id": "e5945450188874b6f3ec977cc2e0d9dd0ca4f809b0bb9174479cb3f0769e88cb",
+            "step": 6
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 251474.528728243,
+              "peak_tip_displacement_m": 7.901086502455058e-07,
+              "peak_torque_nm": 3.1329258669822346
+            },
+            "gravity": {
+              "peak_stress_pa": 227294.2712423941,
+              "peak_tip_displacement_m": 7.913252448447831e-07,
+              "peak_torque_nm": 3.030289709745274
+            },
+            "source_row_id": "7ba33229b60018e02ca05b8f12c51fe1d0f05018f3bedf8b708715217d18c22b",
+            "step": 7
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 265672.20403456915,
+              "peak_tip_displacement_m": 8.369831315545911e-07,
+              "peak_torque_nm": 3.349390373979175
+            },
+            "gravity": {
+              "peak_stress_pa": 227230.41578601144,
+              "peak_tip_displacement_m": 7.908025462600096e-07,
+              "peak_torque_nm": 3.0550773621833107
+            },
+            "source_row_id": "72655935bd9b7875102a14aa48ad13ec8ff01abdc8d3f83b5fd9a93994fc553f",
+            "step": 8
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 233510.84195341097,
+              "peak_tip_displacement_m": 8.12544687491939e-07,
+              "peak_torque_nm": 3.1502635946417232
+            },
+            "gravity": {
+              "peak_stress_pa": 227160.86586985982,
+              "peak_tip_displacement_m": 7.904193058382545e-07,
+              "peak_torque_nm": 3.057620422194911
+            },
+            "source_row_id": "742f1360f30903570efbc0680a38c96182f0ac1ecac278710c6a9daa825b369f",
+            "step": 9
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 252463.16963191197,
+              "peak_tip_displacement_m": 8.018310142366082e-07,
+              "peak_torque_nm": 2.8913819838400916
+            },
+            "gravity": {
+              "peak_stress_pa": 227160.86586985982,
+              "peak_tip_displacement_m": 7.904193058382545e-07,
+              "peak_torque_nm": 3.057620422194911
+            },
+            "source_row_id": "504aeaf9b95fa0983fe38c4f6c0e66f59a882368a2a7d406fbb6c99815961af3",
+            "step": 10
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 235849.03913595935,
+              "peak_tip_displacement_m": 7.519031178456011e-07,
+              "peak_torque_nm": 2.734263765092789
+            },
+            "gravity": {
+              "peak_stress_pa": 227283.07232176425,
+              "peak_tip_displacement_m": 7.909166628162601e-07,
+              "peak_torque_nm": 3.0777763165722636
+            },
+            "source_row_id": "b0b6f7019326376391bfb7588b3fe2b1caaab321d9d9248172f96ce3c8ef031e",
+            "step": 11
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 247694.4910506691,
+              "peak_tip_displacement_m": 7.722918605824215e-07,
+              "peak_torque_nm": 3.153478230720944
+            },
+            "gravity": {
+              "peak_stress_pa": 227364.10485249863,
+              "peak_tip_displacement_m": 7.910407358119302e-07,
+              "peak_torque_nm": 3.12046516344636
+            },
+            "source_row_id": "d3c05c12459158a414bded763216de1135ecee13202fd4fb06417150aecf8226",
+            "step": 12
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 267180.1802664667,
+              "peak_tip_displacement_m": 8.48358247774855e-07,
+              "peak_torque_nm": 3.493238905141458
+            },
+            "gravity": {
+              "peak_stress_pa": 227219.21489645378,
+              "peak_tip_displacement_m": 7.901146986734821e-07,
+              "peak_torque_nm": 3.1463253962846176
+            },
+            "source_row_id": "dcfc290c9bb86f1dc4e619fe52f91f1fb2ce23c34b3584cceb9e75e4912c31f9",
+            "step": 13
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 236219.65282610795,
+              "peak_tip_displacement_m": 8.213274531574897e-07,
+              "peak_torque_nm": 3.2832362036115015
+            },
+            "gravity": {
+              "peak_stress_pa": 227115.92080981677,
+              "peak_tip_displacement_m": 7.895606761304176e-07,
+              "peak_torque_nm": 3.149711934691978
+            },
+            "source_row_id": "598549a4cc7fe0f453e770b09b1d97a59f77caf1d73fb40cfb960dbc0cc218ac",
+            "step": 14
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 252984.87336828627,
+              "peak_tip_displacement_m": 8.063898772030876e-07,
+              "peak_torque_nm": 3.0049642261000096
+            },
+            "gravity": {
+              "peak_stress_pa": 227115.92080981677,
+              "peak_tip_displacement_m": 7.895606761304176e-07,
+              "peak_torque_nm": 3.149711934691978
+            },
+            "source_row_id": "5daa07f30dadbfe799adf50c94868dbb7ccd11b0dfd8b2fe89d5aadef8b178a3",
+            "step": 15
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 234624.88191153572,
+              "peak_tip_displacement_m": 7.537729343471016e-07,
+              "peak_torque_nm": 2.8503182277538133
+            },
+            "gravity": {
+              "peak_stress_pa": 227269.92623362102,
+              "peak_tip_displacement_m": 7.902298664896487e-07,
+              "peak_torque_nm": 3.169780707194728
+            },
+            "source_row_id": "422a639329d01068ed884b13b3d5ba6c105742c0da2573dc48d4255743411f2b",
+            "step": 16
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 246992.65297873254,
+              "peak_tip_displacement_m": 7.721650944723346e-07,
+              "peak_torque_nm": 3.253846553200821
+            },
+            "gravity": {
+              "peak_stress_pa": 227393.63454708818,
+              "peak_tip_displacement_m": 7.906140710914182e-07,
+              "peak_torque_nm": 3.2107125562078567
+            },
+            "source_row_id": "d06a41e9fe041bf0fe0b290f7d9fc92a3314081d7a2a472c6b5a96139c96a619",
+            "step": 17
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 263208.59344888723,
+              "peak_tip_displacement_m": 8.417925027906082e-07,
+              "peak_torque_nm": 3.5564494203683146
+            },
+            "gravity": {
+              "peak_stress_pa": 227284.50234864192,
+              "peak_tip_displacement_m": 7.899159763420266e-07,
+              "peak_torque_nm": 3.233921625271646
+            },
+            "source_row_id": "0ce0452db8d33ce8340a377c73a62b87e666dfdc8b6bfddbc489909c7620643b",
+            "step": 18
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 234105.24777961947,
+              "peak_tip_displacement_m": 8.136107119025508e-07,
+              "peak_torque_nm": 3.33803644454281
+            },
+            "gravity": {
+              "peak_stress_pa": 227205.23886975492,
+              "peak_tip_displacement_m": 7.894984061440717e-07,
+              "peak_torque_nm": 3.236308811653253
+            },
+            "source_row_id": "14384b1d01e84213b23ff6ffb15dc53bad05cd9e5a7fb64c1c239942dfd143d0",
+            "step": 19
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 237966.73291483644,
+              "peak_tip_displacement_m": 7.717631061553457e-07,
+              "peak_torque_nm": 3.0066403318706425
+            },
+            "gravity": {
+              "peak_stress_pa": 227205.23886975492,
+              "peak_tip_displacement_m": 7.894984061440717e-07,
+              "peak_torque_nm": 3.236308811653253
+            },
+            "source_row_id": "be80d4bcefe8ed93c5c03d707a7c708762b7b38f24337c52f6284770e54ad848",
+            "step": 20
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 235336.75028369014,
+              "peak_tip_displacement_m": 7.654644085733256e-07,
+              "peak_torque_nm": 3.014828577309031
+            },
+            "gravity": {
+              "peak_stress_pa": 227235.98469476803,
+              "peak_tip_displacement_m": 7.895540583226058e-07,
+              "peak_torque_nm": 3.2543550349746404
+            },
+            "source_row_id": "3eecca2af8bbbe3554c5a2ddaa716ca10e7607d1f08304f2c5a65ce821831b58",
+            "step": 21
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 254771.23765232155,
+              "peak_tip_displacement_m": 8.193237979616867e-07,
+              "peak_torque_nm": 3.520120178948644
+            },
+            "gravity": {
+              "peak_stress_pa": 227272.70871618763,
+              "peak_tip_displacement_m": 7.895501180369153e-07,
+              "peak_torque_nm": 3.289216273665346
+            },
+            "source_row_id": "e73d9fd554b18b274f134015f5692b11a94a9d22a0b3e8ad5503fe9afff544d4",
+            "step": 22
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 254942.0283258419,
+              "peak_tip_displacement_m": 8.24005069935376e-07,
+              "peak_torque_nm": 3.54667510895187
+            },
+            "gravity": {
+              "peak_stress_pa": 227278.68205632493,
+              "peak_tip_displacement_m": 7.894907608769403e-07,
+              "peak_torque_nm": 3.3060358123238216
+            },
+            "source_row_id": "f0cb36cc32ae0cf3336566a48b8e54d35b605af10fb049f23f1b971a5e85169b",
+            "step": 23
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 227278.68205632493,
+              "peak_tip_displacement_m": 7.894907608769403e-07,
+              "peak_torque_nm": 3.3060358123238216
+            },
+            "gravity": {
+              "peak_stress_pa": 227278.68205632493,
+              "peak_tip_displacement_m": 7.894907608769403e-07,
+              "peak_torque_nm": 3.3060358123238216
+            },
+            "source_row_id": "42bb49f45c25d623503ccb3ccb8a09f09221e09f9b425cd15061999621b4dffd",
+            "step": 24
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 247246.5373216878,
+              "peak_tip_displacement_m": 7.953209481480461e-07,
+              "peak_torque_nm": 3.1424900912123617
+            },
+            "gravity": {
+              "peak_stress_pa": 227278.68205632493,
+              "peak_tip_displacement_m": 7.894907608769403e-07,
+              "peak_torque_nm": 3.3060358123238216
+            },
+            "source_row_id": "47e9bfe33db71c56c9381cc37dbe183854220600b8226225aafa023797798bd6",
+            "step": 25
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 230882.5840676495,
+              "peak_tip_displacement_m": 7.457408462149694e-07,
+              "peak_torque_nm": 2.9811023637137244
+            },
+            "gravity": {
+              "peak_stress_pa": 227407.2166736053,
+              "peak_tip_displacement_m": 7.90042418331231e-07,
+              "peak_torque_nm": 3.3248379393961724
+            },
+            "source_row_id": "60bed4c9431fa59df53bbb79178f72eb10287dcba5594e8b83fb0a5a92a0d2f0",
+            "step": 26
+          },
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 227490.249734278,
+              "peak_tip_displacement_m": 7.902609654564906e-07,
+              "peak_torque_nm": 3.363740854413737
+            },
+            "source_row_id": "1327b08197878d6830bc4317cac26ec1ba33e50b29185af3d5671080745018e2",
+            "step": 27
+          }
+        ],
+        "wall_mm": 2.0
+      },
+      {
+        "design_sha256": "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289",
+        "mass_kg": 0.19101601938461538,
+        "nominal_wall_mm": 2,
+        "offset_mm": 0.1,
+        "parent_design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+        "peak_stress_pa": 259523.9459841672,
+        "peak_tip_displacement_m": 8.173538617258856e-07,
+        "peak_torque_nm": 3.573366354913694,
+        "samples": [
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 218165.54652096692,
+              "peak_tip_displacement_m": 7.599501145980439e-07,
+              "peak_torque_nm": 2.8879439413007955
+            },
+            "source_row_id": "cd3ca278458cbc51b16b2ca5eadd69369d500de1c0bb75c5f0362e26fbd7064b",
+            "step": 0
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 235996.62696036696,
+              "peak_tip_displacement_m": 7.489775735698759e-07,
+              "peak_torque_nm": 2.6547395018733986
+            },
+            "gravity": {
+              "peak_stress_pa": 218165.54652096692,
+              "peak_tip_displacement_m": 7.599501145980439e-07,
+              "peak_torque_nm": 2.8879439413007955
+            },
+            "source_row_id": "be984d54139c97a6f6bfb2435934c85cf5dfe7dc1b806661cbedf8d80c459c1b",
+            "step": 1
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 229083.14050120197,
+              "peak_tip_displacement_m": 7.242232911312766e-07,
+              "peak_torque_nm": 2.5657949828824567
+            },
+            "gravity": {
+              "peak_stress_pa": 218196.76138249823,
+              "peak_tip_displacement_m": 7.599374318191421e-07,
+              "peak_torque_nm": 2.9078819591434155
+            },
+            "source_row_id": "2dffe1cfc2c5e2d9c994cad48f83e5aec54ada90433c08a1d40dfa27d8ccf0da",
+            "step": 2
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 244337.7697830471,
+              "peak_tip_displacement_m": 7.667177392038068e-07,
+              "peak_torque_nm": 3.0722155238052986
+            },
+            "gravity": {
+              "peak_stress_pa": 218188.36796815656,
+              "peak_tip_displacement_m": 7.595091791552632e-07,
+              "peak_torque_nm": 2.951010452834261
+            },
+            "source_row_id": "9427486303d2bea1cb09c793712a6947cdc94ff5dc72fc7e3d0a34809613bdce",
+            "step": 3
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 259523.9459841672,
+              "peak_tip_displacement_m": 8.173538617258856e-07,
+              "peak_torque_nm": 3.3226426716905406
+            },
+            "gravity": {
+              "peak_stress_pa": 218068.64040735646,
+              "peak_tip_displacement_m": 7.586433831841817e-07,
+              "peak_torque_nm": 2.977500992510911
+            },
+            "source_row_id": "251cd1a94ed9b19f06ef7a4f86b016e1d217e5e1d547bab212cd889c228f4e54",
+            "step": 4
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 245796.6330049515,
+              "peak_tip_displacement_m": 7.844838988812088e-07,
+              "peak_torque_nm": 2.898230869816405
+            },
+            "gravity": {
+              "peak_stress_pa": 217990.075976384,
+              "peak_tip_displacement_m": 7.581972906125292e-07,
+              "peak_torque_nm": 2.980858271110468
+            },
+            "source_row_id": "42e58b64abb96c907b73c2dc2f17b7a54f65d1214b00bdb10d7fe2e016057ae8",
+            "step": 5
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 232321.76376261198,
+              "peak_tip_displacement_m": 7.36341323130848e-07,
+              "peak_torque_nm": 2.7077039021652056
+            },
+            "gravity": {
+              "peak_stress_pa": 218066.52046817308,
+              "peak_tip_displacement_m": 7.584525996288627e-07,
+              "peak_torque_nm": 3.0010494404191403
+            },
+            "source_row_id": "e5945450188874b6f3ec977cc2e0d9dd0ca4f809b0bb9174479cb3f0769e88cb",
+            "step": 6
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 241359.00234845903,
+              "peak_tip_displacement_m": 7.574475295540848e-07,
+              "peak_torque_nm": 3.1475101647021875
+            },
+            "gravity": {
+              "peak_stress_pa": 218148.88820107927,
+              "peak_tip_displacement_m": 7.585738570619378e-07,
+              "peak_torque_nm": 3.0436996274873183
+            },
+            "source_row_id": "7ba33229b60018e02ca05b8f12c51fe1d0f05018f3bedf8b708715217d18c22b",
+            "step": 7
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 254967.76124752307,
+              "peak_tip_displacement_m": 8.023404317116661e-07,
+              "peak_torque_nm": 3.3648597462621814
+            },
+            "gravity": {
+              "peak_stress_pa": 218087.8294687977,
+              "peak_tip_displacement_m": 7.580723029484646e-07,
+              "peak_torque_nm": 3.06868451211657
+            },
+            "source_row_id": "72655935bd9b7875102a14aa48ad13ec8ff01abdc8d3f83b5fd9a93994fc553f",
+            "step": 8
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 224106.91529284802,
+              "peak_tip_displacement_m": 7.788944156248596e-07,
+              "peak_torque_nm": 3.164233799643665
+            },
+            "gravity": {
+              "peak_stress_pa": 218021.28848480666,
+              "peak_tip_displacement_m": 7.577051223749196e-07,
+              "peak_torque_nm": 3.0712525722418373
+            },
+            "source_row_id": "742f1360f30903570efbc0680a38c96182f0ac1ecac278710c6a9daa825b369f",
+            "step": 9
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 242266.64392210077,
+              "peak_tip_displacement_m": 7.686088042309191e-07,
+              "peak_torque_nm": 2.9035298269948515
+            },
+            "gravity": {
+              "peak_stress_pa": 218021.28848480666,
+              "peak_tip_displacement_m": 7.577051223749196e-07,
+              "peak_torque_nm": 3.0712525722418373
+            },
+            "source_row_id": "504aeaf9b95fa0983fe38c4f6c0e66f59a882368a2a7d406fbb6c99815961af3",
+            "step": 10
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 226344.68335588783,
+              "peak_tip_displacement_m": 7.207930999362991e-07,
+              "peak_torque_nm": 2.7460260056369576
+            },
+            "gravity": {
+              "peak_stress_pa": 218138.2288599707,
+              "peak_tip_displacement_m": 7.58180800636906e-07,
+              "peak_torque_nm": 3.091555506529078
+            },
+            "source_row_id": "b0b6f7019326376391bfb7588b3fe2b1caaab321d9d9248172f96ce3c8ef031e",
+            "step": 11
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 237740.68488866504,
+              "peak_tip_displacement_m": 7.403868192020127e-07,
+              "peak_torque_nm": 3.168590687521649
+            },
+            "gravity": {
+              "peak_stress_pa": 218215.7793343846,
+              "peak_tip_displacement_m": 7.582980831204817e-07,
+              "peak_torque_nm": 3.1345691180454933
+            },
+            "source_row_id": "d3c05c12459158a414bded763216de1135ecee13202fd4fb06417150aecf8226",
+            "step": 12
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 256412.16776776983,
+              "peak_tip_displacement_m": 8.1323038581589e-07,
+              "peak_torque_nm": 3.509583931077031
+            },
+            "gravity": {
+              "peak_stress_pa": 218077.1236894348,
+              "peak_tip_displacement_m": 7.574100417682916e-07,
+              "peak_torque_nm": 3.1606403670168293
+            },
+            "source_row_id": "dcfc290c9bb86f1dc4e619fe52f91f1fb2ce23c34b3584cceb9e75e4912c31f9",
+            "step": 13
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 226703.10513980233,
+              "peak_tip_displacement_m": 7.873022895734206e-07,
+              "peak_torque_nm": 3.2980673244515577
+            },
+            "gravity": {
+              "peak_stress_pa": 217978.2709182378,
+              "peak_tip_displacement_m": 7.568792005399486e-07,
+              "peak_torque_nm": 3.1640607213699177
+            },
+            "source_row_id": "598549a4cc7fe0f453e770b09b1d97a59f77caf1d73fb40cfb960dbc0cc218ac",
+            "step": 14
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 242764.53098901588,
+              "peak_tip_displacement_m": 7.729670987656121e-07,
+              "peak_torque_nm": 3.0178443582111965
+            },
+            "gravity": {
+              "peak_stress_pa": 217978.2709182378,
+              "peak_tip_displacement_m": 7.568792005399486e-07,
+              "peak_torque_nm": 3.1640607213699177
+            },
+            "source_row_id": "5daa07f30dadbfe799adf50c94868dbb7ccd11b0dfd8b2fe89d5aadef8b178a3",
+            "step": 15
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 225169.8266398805,
+              "peak_tip_displacement_m": 7.225777121732313e-07,
+              "peak_torque_nm": 2.862893122621266
+            },
+            "gravity": {
+              "peak_stress_pa": 218125.63430062393,
+              "peak_tip_displacement_m": 7.575195014211201e-07,
+              "peak_torque_nm": 3.1842734478208667
+            },
+            "source_row_id": "422a639329d01068ed884b13b3d5ba6c105742c0da2573dc48d4255743411f2b",
+            "step": 16
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 237070.0979028777,
+              "peak_tip_displacement_m": 7.402652171530891e-07,
+              "peak_torque_nm": 3.26975708160515
+            },
+            "gravity": {
+              "peak_stress_pa": 218243.97823115776,
+              "peak_tip_displacement_m": 7.578860111605342e-07,
+              "peak_torque_nm": 3.225512845482406
+            },
+            "source_row_id": "d06a41e9fe041bf0fe0b290f7d9fc92a3314081d7a2a472c6b5a96139c96a619",
+            "step": 17
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 252604.78795149297,
+              "peak_tip_displacement_m": 8.069388068341819e-07,
+              "peak_torque_nm": 3.573366354913694
+            },
+            "gravity": {
+              "peak_stress_pa": 218139.49073129467,
+              "peak_tip_displacement_m": 7.572163520558913e-07,
+              "peak_torque_nm": 3.2489092336526846
+            },
+            "source_row_id": "0ce0452db8d33ce8340a377c73a62b87e666dfdc8b6bfddbc489909c7620643b",
+            "step": 18
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 224676.52246914263,
+              "peak_tip_displacement_m": 7.79908868417902e-07,
+              "peak_torque_nm": 3.353412139935705
+            },
+            "gravity": {
+              "peak_stress_pa": 218063.6204266232,
+              "peak_tip_displacement_m": 7.56816230963981e-07,
+              "peak_torque_nm": 3.2513205749948377
+            },
+            "source_row_id": "14384b1d01e84213b23ff6ffb15dc53bad05cd9e5a7fb64c1c239942dfd143d0",
+            "step": 19
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 228371.31468666714,
+              "peak_tip_displacement_m": 7.398040507631999e-07,
+              "peak_torque_nm": 3.0200786639238046
+            },
+            "gravity": {
+              "peak_stress_pa": 218063.6204266232,
+              "peak_tip_displacement_m": 7.56816230963981e-07,
+              "peak_torque_nm": 3.2513205749948377
+            },
+            "source_row_id": "be80d4bcefe8ed93c5c03d707a7c708762b7b38f24337c52f6284770e54ad848",
+            "step": 20
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 225851.40049935092,
+              "peak_tip_displacement_m": 7.337717932595657e-07,
+              "peak_torque_nm": 3.0284322973023556
+            },
+            "gravity": {
+              "peak_stress_pa": 218093.0097359132,
+              "peak_tip_displacement_m": 7.568688561723097e-07,
+              "peak_torque_nm": 3.269503992018902
+            },
+            "source_row_id": "3eecca2af8bbbe3554c5a2ddaa716ca10e7607d1f08304f2c5a65ce821831b58",
+            "step": 21
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 244515.97481520553,
+              "peak_tip_displacement_m": 7.854154958572248e-07,
+              "peak_torque_nm": 3.537115026535661
+            },
+            "gravity": {
+              "peak_stress_pa": 218128.0750086219,
+              "peak_tip_displacement_m": 7.568637312761492e-07,
+              "peak_torque_nm": 3.3046317895123174
+            },
+            "source_row_id": "e73d9fd554b18b274f134015f5692b11a94a9d22a0b3e8ad5503fe9afff544d4",
+            "step": 22
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 244677.99336971273,
+              "peak_tip_displacement_m": 7.898962894146287e-07,
+              "peak_torque_nm": 3.563770601161969
+            },
+            "gravity": {
+              "peak_stress_pa": 218133.74553060438,
+              "peak_tip_displacement_m": 7.568062047029415e-07,
+              "peak_torque_nm": 3.3215807204790084
+            },
+            "source_row_id": "f0cb36cc32ae0cf3336566a48b8e54d35b605af10fb049f23f1b971a5e85169b",
+            "step": 23
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 218133.74553060438,
+              "peak_tip_displacement_m": 7.568062047029415e-07,
+              "peak_torque_nm": 3.3215807204790084
+            },
+            "gravity": {
+              "peak_stress_pa": 218133.74553060438,
+              "peak_tip_displacement_m": 7.568062047029415e-07,
+              "peak_torque_nm": 3.3215807204790084
+            },
+            "source_row_id": "42bb49f45c25d623503ccb3ccb8a09f09221e09f9b425cd15061999621b4dffd",
+            "step": 24
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 237262.70956300152,
+              "peak_tip_displacement_m": 7.62357071610636e-07,
+              "peak_torque_nm": 3.156529079583024
+            },
+            "gravity": {
+              "peak_stress_pa": 218133.74553060438,
+              "peak_tip_displacement_m": 7.568062047029415e-07,
+              "peak_torque_nm": 3.3215807204790084
+            },
+            "source_row_id": "47e9bfe33db71c56c9381cc37dbe183854220600b8226225aafa023797798bd6",
+            "step": 25
+          },
+          {
+            "effective": {
+              "peak_stress_pa": 221580.38162613483,
+              "peak_tip_displacement_m": 7.148746403485234e-07,
+              "peak_torque_nm": 2.994766169262785
+            },
+            "gravity": {
+              "peak_stress_pa": 218256.7321964812,
+              "peak_tip_displacement_m": 7.573339947535926e-07,
+              "peak_torque_nm": 3.340518864754878
+            },
+            "source_row_id": "60bed4c9431fa59df53bbb79178f72eb10287dcba5594e8b83fb0a5a92a0d2f0",
+            "step": 26
+          },
+          {
+            "effective": null,
+            "gravity": {
+              "peak_stress_pa": 218336.09804357315,
+              "peak_tip_displacement_m": 7.57541853829435e-07,
+              "peak_torque_nm": 3.379716088076992
+            },
+            "source_row_id": "1327b08197878d6830bc4317cac26ec1ba33e50b29185af3d5671080745018e2",
+            "step": 27
+          }
+        ],
+        "wall_mm": 2.1
+      }
+    ]
+  ],
+  "content_sha256": "cc5aa031aac31c2f2b10ce45f2d5132b23ce3c42c0761b7b0f788c961b5919b2",
+  "motion_sha256": "20a94b4fc335884f0a492c41c4acbe68dd0c1d9c6f74d007f5237f1f45020059",
+  "scenarios": [
+    {
+      "corner_designs": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ],
+      "frontier_among_three": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ],
+      "frontier_with_six_unchanged": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ]
+    },
+    {
+      "corner_designs": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289"
+      ],
+      "frontier_among_three": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289"
+      ],
+      "frontier_with_six_unchanged": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289",
+        "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9",
+        "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+      ]
+    },
+    {
+      "corner_designs": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ],
+      "frontier_among_three": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ],
+      "frontier_with_six_unchanged": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ]
+    },
+    {
+      "corner_designs": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289"
+      ],
+      "frontier_among_three": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289"
+      ],
+      "frontier_with_six_unchanged": [
+        "cc307b4b12d4d9abd140381464b8b4d08e1e76620b21610fc1860f0788c97ea4",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289",
+        "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9",
+        "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+      ]
+    },
+    {
+      "corner_designs": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ],
+      "frontier_among_three": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ],
+      "frontier_with_six_unchanged": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ]
+    },
+    {
+      "corner_designs": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289"
+      ],
+      "frontier_among_three": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289"
+      ],
+      "frontier_with_six_unchanged": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "4409623d9b028b8a04055e7cd42ade2ab2c5b2cb3afe6e57b28684e7060720d8",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289",
+        "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9",
+        "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+      ]
+    },
+    {
+      "corner_designs": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ],
+      "frontier_among_three": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ],
+      "frontier_with_six_unchanged": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "fc70389dc3e4d30cf4599e722f60c2a4b1ebd769d0d4b68b100d8d8eae869809"
+      ]
+    },
+    {
+      "corner_designs": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289"
+      ],
+      "frontier_among_three": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289"
+      ],
+      "frontier_with_six_unchanged": [
+        "ba1b2682c2547b34842b5d15e21582db0dfe98fda4ccfd002490c28511919a38",
+        "bc3daa4abd6065621e5f0f7a8d47893347804d7447a66970f70b5791e556e06d",
+        "b137a06a1b77a8fb6937184aa3aef5e7f1f8b1c9da3f98ca87a86ca3144ab289",
+        "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9",
+        "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+      ]
+    }
+  ],
+  "schema": "daedalus.inspection_wall_corners.v1",
+  "scope": "Illustrative independent wall endpoints, fixed outer dimensions, frozen unloaded motions and 250 g TCP point load. Six longer nominal alternatives unchanged. No probability, supplier tolerance, inter-corner bound, loaded tracking, allowable or hardware qualification.",
+  "source_sha256": "f29031d4d35e47c573e78b17229021584aa07a362945684ec939237d4071713c"
+}

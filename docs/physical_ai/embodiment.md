@@ -207,6 +207,21 @@ The [loaded Pareto archive](embodiment-development-loaded-pareto-v1.json) applie
 
 Reducing wall thickness lowers mass and torque while raising stress and deflection; the three candidates remain incomparable under the four-objective screen. These values are conditioned on frozen unloaded kinematic trajectories, with motion-dependent loads at 26 interior samples per design and 18 endpoint dynamics unassessed. They do not measure loaded tracking, define a qualified structural allowable, or prove a best physical design. Reproduce with `python -m projects.manipulator.embodiment_development_loaded_pareto` and check with `python -m pytest -q tests/test_embodiment_development_loaded_pareto.py`.
 
+### Wall-corner sensitivity of the Pareto set
+
+The [wall-corner archive](embodiment-development-wall-corners-v1.json) perturbs only each of the three short Pareto arms by −0.1, 0 and +0.1 mm, then recomputes its section, mass, inverse dynamics and loaded beam response using the exact nominal task poses. These endpoints are illustrative test values, not a supplier tolerance or probability model.
+
+| Nominal wall | Wall tested | Mass | Peak torque | Peak root stress | Peak tip deflection |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 1.9 mm | 173.4 g | 3.539 N·m | 282.5 kPa | 0.892 µm |
+| 2 mm | 2.1 mm | 191.0 g | 3.573 N·m | 259.5 kPa | 0.817 µm |
+| 3 mm | 2.9 mm | 260.1 g | 3.707 N·m | 199.6 kPa | 0.623 µm |
+| 3 mm | 3.1 mm | 277.1 g | 3.739 N·m | 189.6 kPa | 0.591 µm |
+| 4 mm | 3.9 mm | 343.7 g | 3.868 N·m | 159.9 kPa | 0.494 µm |
+| 4 mm | 4.1 mm | 360.1 g | 3.899 N·m | 154.3 kPa | 0.476 µm |
+
+The three short arms remain Pareto-optimal in all eight combinations of low/high wall endpoints. In four combinations where the short 2 mm design is evaluated at 2.1 mm, the unchanged 165.46 and 185.46 mm 2 mm candidates also enter the broader frontier: each demands slightly less peak torque, but has higher mass, stress and deflection. Thus the nominal frontier's design membership depends on section dimensions. The study keeps the other six candidate geometries at nominal values and does not establish a continuous tolerance band, loaded tracking or structural qualification. Reproduce with `python -m projects.manipulator.embodiment_development_wall_corners` and check with `python -m pytest -q tests/test_embodiment_development_wall_corners.py`.
+
 ## Independent Cartesian targets
 
 ```sh
