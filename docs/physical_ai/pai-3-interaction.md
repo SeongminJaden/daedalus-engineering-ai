@@ -471,3 +471,11 @@ Only the long arm reached the third site; its goal errors there were 0.006 mm fo
 The short arm’s first retargeted panel-zigzag segment still exceeds the historical exploratory 1 mm screen on every nested grid. Reusing the original knots and one-second quintic, peak timed errors at 25, 50, 100, 200, 400 and 800 intervals are respectively 1.022649, 1.022649, 1.023177, 1.023377, 1.023393 and 1.023413 mm. The 800-interval peak cross-track distance is 1.010371 mm. The difference between the original 100-interval timed maximum and the finest sampled value is 0.236 µm, the largest such difference among all 16 assessed segments. All copied and retargeted classifications are unchanged, and four segments with unsolved endpoint IK remain unassessed. Grid differences measure sampling sensitivity; the continuous maximum remains unknown. [Nested-grid archive](embodiment-segment-convergence-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_segment_convergence`.
+
+### Local joint displacement toward the next bench goal
+
+The least Euclidean joint displacement needed per metre of infinitesimal TCP translation depends on the forearm length **and the target direction**. At the first accepted teacher pose, the short, nominal and long arms require 7.189, 7.248 and 7.323 rad/m toward the second goal. At the second pose the length ordering reverses: 6.337, 5.859 and 5.532 rad/m toward the third goal. The frozen clone gives the same ordering at both poses. Thus the longer arm reduces local joint motion on the second departure but increases it on the first.
+
+The calculation uses the position Jacobian at each frozen pose, leaves tool rotation free and imposes no travel time. Fourteen accepted poses have a local solution; ten rejected starts retain null results. Although all three lengths admit infinitesimal motion toward the third goal, only the long arm reached it in the archived IK run. No continuous path, actuation effort or tracking performance follows from this derivative. [Signed joint displacements and source hashes](embodiment-heldout-directional-motion-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_heldout_directional_motion`.

@@ -1,0 +1,753 @@
+{
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "records": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.14546153846153848,
+      "next_site_pass": true,
+      "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+      "parent_row_sha256": "5ee29f58818bfc4371822765baff006df861cc315085855daf5c81b55715a241",
+      "policy": "clone",
+      "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+      "sample": 0,
+      "solution": {
+        "direction_base": [
+          0.8955334711889902,
+          0.3980148760839958,
+          0.1990074380419979
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          -0.3284022513657875,
+          5.282922436428573,
+          -4.781422853827441,
+          -0.027191180285897936,
+          -0.8946320178322429,
+          -1.952433583898344e-18
+        ],
+        "norm_rad_per_m": 7.188896147722668,
+        "residual": 9.375470263503235e-16
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.14546153846153848,
+      "next_site_pass": false,
+      "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+      "parent_row_sha256": "442eaffb4da19ddfc0f4310bc6039bd6e32d22fead8dab6fe4fb97f3ff059a90",
+      "policy": "clone",
+      "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+      "sample": 1,
+      "solution": {
+        "direction_base": [
+          0.8846517369293828,
+          -0.4423258684646914,
+          -0.14744195615489716
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          0.4881238401328186,
+          3.064723037334729,
+          -5.477660287384767,
+          0.05830625083991945,
+          -0.6896108917147336,
+          1.2210573910696657e-17
+        ],
+        "norm_rad_per_m": 6.333602229673645,
+        "residual": 1.6738706291391072e-15
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.14546153846153848,
+      "next_site_pass": false,
+      "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+      "parent_row_sha256": "bbddaa4c4df2666f3e01d379a238d5b604a5f07ccee5fa2b8bf24a5a796b8960",
+      "policy": "clone",
+      "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+      "sample": 2,
+      "solution": null,
+      "source_status": "outside_reach_bound",
+      "status": "start_not_accepted"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.14546153846153848,
+      "next_site_pass": null,
+      "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+      "parent_row_sha256": "359eca9d1c4223c5f58b81d4e82ddbfb5900458130afc881b538130d01270c0b",
+      "policy": "clone",
+      "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+      "sample": 3,
+      "solution": null,
+      "source_status": "outside_reach_bound",
+      "status": "start_not_accepted"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.14546153846153848,
+      "next_site_pass": true,
+      "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+      "parent_row_sha256": "8638ccddeab20e6e31c52ef029ca95aeab91b7facdc8134a896de361a4fd4334",
+      "policy": "teacher",
+      "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+      "sample": 0,
+      "solution": {
+        "direction_base": [
+          0.8955334711889902,
+          0.3980148760839958,
+          0.1990074380419979
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          -0.3280487431364088,
+          5.28419535240338,
+          -4.779831516208627,
+          -0.02714438265132522,
+          -0.894891552202768,
+          2.851528573777998e-17
+        ],
+        "norm_rad_per_m": 7.188789434340772,
+        "residual": 7.065416064076988e-16
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.14546153846153848,
+      "next_site_pass": false,
+      "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+      "parent_row_sha256": "7f36de8955959c60770dff93e5ef3129b2840c7e1ff1f67581413a90a36bea83",
+      "policy": "teacher",
+      "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+      "sample": 1,
+      "solution": {
+        "direction_base": [
+          0.8846517369293828,
+          -0.4423258684646914,
+          -0.14744195615489716
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          0.48805601815959376,
+          3.0662836037107453,
+          -5.481343144532227,
+          0.058321139604939926,
+          -0.6883421849291724,
+          -1.640754818922595e-17
+        ],
+        "norm_rad_per_m": 6.3373995299519725,
+        "residual": 4.47545209131181e-16
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.14546153846153848,
+      "next_site_pass": false,
+      "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+      "parent_row_sha256": "85979c7378c8d23830f195b2b72d3b69c1452eae3b823d3c345b002248b058ee",
+      "policy": "teacher",
+      "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+      "sample": 2,
+      "solution": null,
+      "source_status": "outside_reach_bound",
+      "status": "start_not_accepted"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.14546153846153848,
+      "next_site_pass": null,
+      "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+      "parent_row_sha256": "ec211098907761e325c0044362a8c8c8c34d9779142cd2da97a0004fb15a9186",
+      "policy": "teacher",
+      "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+      "sample": 3,
+      "solution": null,
+      "source_status": "outside_reach_bound",
+      "status": "start_not_accepted"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.16546153846153847,
+      "next_site_pass": true,
+      "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+      "parent_row_sha256": "5dd3b3b727aac4d289d4416c815cbeecc62f14c8e7ee3d250de7b83d1e46c8d4",
+      "policy": "clone",
+      "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+      "sample": 0,
+      "solution": {
+        "direction_base": [
+          0.8955334711889902,
+          0.3980148760839958,
+          0.1990074380419979
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          -0.32897484715533015,
+          5.3650768060858445,
+          -4.84636122401131,
+          -0.03567897577661629,
+          -0.37685360165759035,
+          9.792955523916534e-18
+        ],
+        "norm_rad_per_m": 7.247260332377769,
+        "residual": 1.1311886911788323e-15
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.16546153846153847,
+      "next_site_pass": false,
+      "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+      "parent_row_sha256": "6d63a13284b1d2464e3cc8a46dd58baef059df0ad360d13391ce221626f7d400",
+      "policy": "clone",
+      "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+      "sample": 1,
+      "solution": {
+        "direction_base": [
+          0.8846517369293828,
+          -0.4423258684646914,
+          -0.14744195615489716
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          0.4859651634760595,
+          2.8502929614821997,
+          -5.072047476395323,
+          0.06350139839801813,
+          -0.45319639861262334,
+          -2.2562669144382625e-17
+        ],
+        "norm_rad_per_m": 5.856228915651214,
+        "residual": 1.0605390551611693e-15
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.16546153846153847,
+      "next_site_pass": false,
+      "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+      "parent_row_sha256": "86ef69d1f30b0a7c0283c3c494bedae9118da57514b59c40211f9b73fe69f6b6",
+      "policy": "clone",
+      "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+      "sample": 2,
+      "solution": null,
+      "source_status": "outside_reach_bound",
+      "status": "start_not_accepted"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.16546153846153847,
+      "next_site_pass": null,
+      "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+      "parent_row_sha256": "703333c63a1d391fdcb030c7a7b7ebdef1c56a778cb04eb13a40f5403f85c02f",
+      "policy": "clone",
+      "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+      "sample": 3,
+      "solution": null,
+      "source_status": "outside_reach_bound",
+      "status": "start_not_accepted"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.16546153846153847,
+      "next_site_pass": true,
+      "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+      "parent_row_sha256": "93cb15445fd099aa28b7dd8457ebf47a979ffa5c6f1eadf493a4fd06b520b499",
+      "policy": "teacher",
+      "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+      "sample": 0,
+      "solution": {
+        "direction_base": [
+          0.8955334711889902,
+          0.3980148760839958,
+          0.1990074380419979
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          -0.3286431205774956,
+          5.367157651799367,
+          -4.845346653597039,
+          -0.035637325456891286,
+          -0.3765828338813538,
+          -8.334149938817247e-18
+        ],
+        "norm_rad_per_m": 7.2480932943247405,
+        "residual": 7.952832160537328e-16
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.16546153846153847,
+      "next_site_pass": false,
+      "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+      "parent_row_sha256": "52d9182fedf028dfea444c30f373bafeecfd48b4ca4abd674c9534f7424e4bbb",
+      "policy": "teacher",
+      "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+      "sample": 1,
+      "solution": {
+        "direction_base": [
+          0.8846517369293828,
+          -0.4423258684646914,
+          -0.14744195615489716
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          0.48590235117569425,
+          2.85110186692595,
+          -5.074399359832234,
+          0.06350094558787447,
+          -0.45239593064184647,
+          -1.9820081074426595e-17
+        ],
+        "norm_rad_per_m": 5.858592515415657,
+        "residual": 6.162737906427329e-16
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.16546153846153847,
+      "next_site_pass": false,
+      "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+      "parent_row_sha256": "9f09bbc365928d04a63c737baaf24ee61e270c2110d386dd8ffa666672592e8a",
+      "policy": "teacher",
+      "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+      "sample": 2,
+      "solution": null,
+      "source_status": "outside_reach_bound",
+      "status": "start_not_accepted"
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.16546153846153847,
+      "next_site_pass": null,
+      "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+      "parent_row_sha256": "115a3abb120a5c568e6c0a8f7b924fb03124da8ad2b8c2e4d15a0cc1d2a3482b",
+      "policy": "teacher",
+      "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+      "sample": 3,
+      "solution": null,
+      "source_status": "outside_reach_bound",
+      "status": "start_not_accepted"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.18546153846153846,
+      "next_site_pass": true,
+      "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+      "parent_row_sha256": "85776907da91ed1350f04bd81b28baa689875abcf0477c55df659c9f0c991a2b",
+      "policy": "clone",
+      "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+      "sample": 0,
+      "solution": {
+        "direction_base": [
+          0.8955334711889902,
+          0.3980148760839958,
+          0.1990074380419979
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          -0.32942590203469213,
+          5.401967092232937,
+          -4.924023132392985,
+          -0.045532855563560945,
+          0.2595506922954128,
+          -1.849515958288774e-17
+        ],
+        "norm_rad_per_m": 7.321558133460866,
+        "residual": 1.5752358999046824e-15
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.18546153846153846,
+      "next_site_pass": true,
+      "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+      "parent_row_sha256": "6f8e7302abc99c8b4081a5de90de2e2142003f223809d745e4cfd298dd0449f5",
+      "policy": "clone",
+      "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+      "sample": 1,
+      "solution": {
+        "direction_base": [
+          0.8846517369293828,
+          -0.4423258684646914,
+          -0.14744195615489716
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          0.4828644031745894,
+          2.7089891793240826,
+          -4.79319148855172,
+          0.07038383614290075,
+          -0.20228033793746775,
+          -2.7915648031838714e-17
+        ],
+        "norm_rad_per_m": 5.531033924229634,
+        "residual": 1.5632082117998628e-15
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.18546153846153846,
+      "next_site_pass": false,
+      "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+      "parent_row_sha256": "c7c44c27643654658d76b8ff85f8932bff0ce09ce7b5da9ef878eb029c4233e4",
+      "policy": "clone",
+      "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+      "sample": 2,
+      "solution": {
+        "direction_base": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          0.07366098218612849,
+          9.433616934860543,
+          -15.617018583444272,
+          0.019137447826470557,
+          5.221806001462613,
+          -3.1628639262076355e-17
+        ],
+        "norm_rad_per_m": 18.977814626780614,
+        "residual": 2.0433233008933724e-15
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.18546153846153846,
+      "next_site_pass": null,
+      "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+      "parent_row_sha256": "a619acc471ba4ebf372a728031d0f6e3a6bd49b20730d8bf6d2016c6e37a194b",
+      "policy": "clone",
+      "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+      "sample": 3,
+      "solution": null,
+      "source_status": "outside_reach_bound",
+      "status": "start_not_accepted"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.18546153846153846,
+      "next_site_pass": true,
+      "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+      "parent_row_sha256": "4565968d0ad2f200a3e7dcfd57a7764ff5312968d01e73cf2367f1a27eb69301",
+      "policy": "teacher",
+      "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+      "sample": 0,
+      "solution": {
+        "direction_base": [
+          0.8955334711889902,
+          0.3980148760839958,
+          0.1990074380419979
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          -0.32909689082906385,
+          5.404640308603559,
+          -4.923649571361374,
+          -0.0454999704157176,
+          0.26105350687275664,
+          -9.725585435265718e-18
+        ],
+        "norm_rad_per_m": 7.323317957815377,
+        "residual": 1.0011263372118013e-15
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.18546153846153846,
+      "next_site_pass": true,
+      "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+      "parent_row_sha256": "b2391682461d6f49d34454973559f7d44a2dc091706bf1ae886d753b6ef96fad",
+      "policy": "teacher",
+      "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+      "sample": 1,
+      "solution": {
+        "direction_base": [
+          0.8846517369293828,
+          -0.4423258684646914,
+          -0.14744195615489716
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          0.4828075038331972,
+          2.709316963140613,
+          -4.794684070252076,
+          0.0703671970644247,
+          -0.20188030532986165,
+          -7.93312699912464e-18
+        ],
+        "norm_rad_per_m": 5.532468167658166,
+        "residual": 5.802176783577771e-16
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.18546153846153846,
+      "next_site_pass": false,
+      "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+      "parent_row_sha256": "f114ef9d61a543f478ee87011eddc2df1ef2edf625913c9ab9babc5b2341f7be",
+      "policy": "teacher",
+      "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+      "sample": 2,
+      "solution": {
+        "direction_base": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "jacobian_rank": 3,
+        "joint_rad_per_m": [
+          0.0734783226634492,
+          9.458067251380463,
+          -15.667073764788025,
+          0.019116967849244416,
+          5.258555909110369,
+          -3.3292949317321695e-17
+        ],
+        "norm_rad_per_m": 19.041281765011135,
+        "residual": 2.1820961385023314e-15
+      },
+      "source_status": "reached",
+      "status": "assessed"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "length_m": 0.18546153846153846,
+      "next_site_pass": null,
+      "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+      "parent_row_sha256": "fd0fa5654cdb63dda6cd7107a1508471a218bf5946350cd3bd503ccdbe4c3b5e",
+      "policy": "teacher",
+      "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+      "sample": 3,
+      "solution": null,
+      "source_status": "outside_reach_bound",
+      "status": "start_not_accepted"
+    }
+  ],
+  "retarget_sha256": "8f19981260af151fc2bf06a6d1ec8fbc66273a8572be1c09f5bfbff35201178e",
+  "schema": "daedalus.heldout_directional_motion.v1",
+  "scope": "Local least Euclidean joint displacement per metre of infinitesimal TCP translation along the registered goal-to-goal chord. Tool rotation free; no time law, trajectory execution, finite-step viability or reach inference. Exploratory reused held-out static poses.",
+  "split": "held_out",
+  "teacher_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+  "trajectory_group_id": "4a46fcd7811d5cd1bb3713dcec85921c2a3c6248022c370d756cc03db13c442c"
+}

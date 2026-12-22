@@ -137,6 +137,8 @@ python -m projects.manipulator.embodiment_behavior_clone_detour_selection --dead
 
 Both arms passed all four [frozen task waypoints](docs/physical_ai/pai-4-demonstrations.md#frozen-task-after-model-selection). With known geometry the simulated cycle took 4.333 s directly and 5.750 s with a stop. [Model selection on the same route](docs/physical_ai/pai-4-demonstrations.md#separating-route-and-controller-costs) brought the totals to 7.625 s for the 2 mm arm and 7.271 s for the 3 mm arm. Pretrained policy transfer and hardware trials remain open.
 
+At each accepted frozen bench pose, a [local Jacobian calculation](docs/physical_ai/pai-3-interaction.md#local-joint-displacement-toward-the-next-bench-goal) estimates the minimum Euclidean joint displacement per metre toward the next target. Short, nominal and long forearms rank 7.189, 7.248 and 7.323 rad/m on the first chord, then reverse to 6.337, 5.859 and 5.532 rad/m on the second. This is an infinitesimal, orientation-free derivative—not a timed path or evidence that a finite route is feasible.
+
 **Example design decision.** Can a six-axis arm hold 3 kg in both an
 extended and a bent pose? Run the following static screen with illustrative
 joint output limits in N·m, ordered from the base to the tool.
