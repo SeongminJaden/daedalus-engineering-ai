@@ -12,6 +12,8 @@ The [multi-waypoint path-transfer archive](embodiment-cartesian-path-transfer-v1
 
 The [policy-call budget archive](embodiment-development-policy-budget-v1.json) compares teacher and frozen-clone replays on the same development demonstration and forearm variants. Group by `trajectory_group_id` and keep both policy budgets and designs together. Per-site records preserve each policy observation, action, IK screen and achieved FK. The second call is conditional on the first screened attempt missing the 1 mm goal tolerance; do not count its zero uses as extra episodes. The four demo timestamps are labels, not measured latency. This archive is synthetic development evidence, not held-out performance or a timed physical rollout.
 
+The [static payload capacity archive](embodiment-development-policy-capacity-v1.json) joins those exact policy positions to their forearm designs and computes signed gravity torque intervals for a point mass at the tool. Keep policy, design and all four sampled holds together. Capacity is the upper endpoint of the feasible mass interval; retain its lower endpoint and boundary witnesses because gravity can oppose payload torque at some poses. These are static samples, not loaded controller episodes or hardware payload ratings.
+
 ### Synthetic Cartesian demonstration v1
 
 The [input](embodiment-demo-v1.json) specifies one complete trajectory with 1–1,000 positions in metres in the arm base frame. Timestamps in seconds must increase strictly from a nonnegative start. The loader requires synthetic provenance, a declared creator and method, and permission for static evaluation. Review provenance and rights independently before accepting external data. A matching digest checks integrity only.
