@@ -4,7 +4,7 @@
 
 ## Research objective
 
-Use demonstrations and pretrained manipulation policies to guide the joint design of robot bodies and controllers. The [Daedalus-Embodiment protocol](embodiment.md) defines the primary experiment, dataset lineage and release gates. The first control varies forearm length under fixed synthetic commands. Next, quantify how much retargeting recovers task accuracy and what it costs in joint travel and torque.
+Use demonstrations and pretrained manipulation policies to guide the joint design of robot bodies and controllers. The [Daedalus-Embodiment protocol](embodiment.md) defines the primary experiment, dataset lineage and release gates. Fixed synthetic commands and an [independently authored held-out Cartesian path](pai-3-interaction.md#retargeting-an-independent-cartesian-waypoint-path) now compare copied joint commands with sequential IK across ±20 mm forearm variants. Next, add path continuity, collision and dynamic feasibility checks before treating these waypoint successes as executable motions.
 
 The [six-axis design example](../../core/assembly/README.md#static-payload-across-poses) supplies a static engineering screen. Eligibility for policy evaluation also requires collision checks, actuator limits and manufacturing tolerances. Assembly and mesh fidelity studies support those checks.
 

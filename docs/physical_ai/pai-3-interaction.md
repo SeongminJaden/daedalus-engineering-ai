@@ -439,3 +439,9 @@ The [interactive design query](embodiment.md#interactive-design-query) reports s
 The [infeasible example](embodiment.md#minimal-changes-to-infeasible-limits) has three minimal proposals. Independent enumeration over all combinations of candidate thresholds reproduced the set. Lowering any changed cap by one floating-point step leaves no qualifying design with the other caps fixed.
 
 [Immutable requirements](embodiment.md#immutable-requirements) can preclude every controller adjustment. At the example mass and stiffness caps the two admissible design sets are disjoint. A new physical design would need independent evaluation before extending this conclusion.
+
+### Retargeting an independent Cartesian waypoint path
+
+A synthetic shelf-lift family tests three base-frame waypoints held out from the development panel zigzag. Both forearm variants use the same initial joint angles, solver budget, 1 mm position tolerance and 10 N·m per-joint static limit. Each successful waypoint supplies the starting angles for the next solve. Copying the reference arm’s joint angles to a forearm shortened or lengthened by 20 mm produced held-out position errors of 19.847–20.159 mm. Retargeting reached all three points on each arm; the largest residual was 0.609 mm on the shorter arm and 0.969 mm on the longer arm. A separate unreachable final waypoint failed the geometric reach bound on both variants. These checks cover unloaded static poses. Motion between waypoints, tool orientation and hardware performance remain unassessed. [Waypoint records and protocol](embodiment-cartesian-path-transfer-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_path_transfer`.

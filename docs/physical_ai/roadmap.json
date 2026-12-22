@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "phases": [
     {
       "id": "PAI-0",
@@ -37,12 +37,12 @@
       "title": "Interaction evaluation",
       "title_en": "Interaction evaluation",
       "path": "pai-3-interaction.md",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "PAI-1",
         "PAI-2"
       ],
-      "summary": "Retarget common Cartesian tasks across arm designs. Check joint travel, torque, interference and outcomes on held-out task instances."
+      "summary": "Compare copied joint commands and sequential IK on independently authored development and held-out Cartesian waypoint paths across forearm variants. Expand the current static knot checks with path continuity, collision and dynamic feasibility evidence."
     },
     {
       "id": "PAI-4",

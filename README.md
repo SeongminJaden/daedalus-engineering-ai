@@ -27,6 +27,8 @@ behind each result.
 
 **Research objective.** Can demonstrations and pretrained policies guide the design of an arm that needs less adaptation to perform a task? [Daedalus-Embodiment](docs/physical_ai/embodiment.md) pairs robot designs under identical task conditions. The first executable control replays a synthetic command sequence. A [frozen behavior clone](docs/physical_ai/pai-4-demonstrations.md#cartesian-behavior-cloning) now runs on two arm designs with [matched Cartesian starts](docs/physical_ai/pai-4-demonstrations.md#matched-cartesian-starts), [signed error traces](docs/physical_ai/embodiment-behavior-clone-residuals-v1.json) and [actuator margins at four move durations](docs/physical_ai/pai-4-demonstrations.md#time-scaling-with-fixed-joint-knots).
 
+An [independently authored held-out shelf path](docs/physical_ai/pai-3-interaction.md#retargeting-an-independent-cartesian-waypoint-path) changes forearm length by ±20 mm. Reusing the reference joint angles misses the Cartesian points by about 20 mm; sequential IK reaches all three within the 1 mm knot limit and the illustrative 10 N·m static screen. Unreachable targets remain explicit failures. Motion continuity, collision and dynamic feasibility are still open.
+
 A [closed-loop simulation](docs/physical_ai/pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) tracks both references on [two forearm lengths](docs/physical_ai/pai-4-demonstrations.md#forearm-length-and-policy-interaction) under a common Cartesian goal. Across [two starting positions](docs/physical_ai/pai-4-demonstrations.md#forearm-length-at-two-origins), shortening the forearm by 20 mm reduced simulated endpoint error by 13.4 to 14.2 µm for both references.
 
 A [gravity calculation](docs/physical_ai/pai-4-demonstrations.md#gravity-at-the-simulated-endpoint) estimates forearm stress and tool displacement at all eight endpoints. A [wall thickness study](docs/physical_ai/pai-4-demonstrations.md#wall-thickness-at-fixed-joint-states) compares six forearm designs at fixed poses, followed by a [dynamic replay with a 3 mm wall](docs/physical_ai/pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall).
@@ -1557,7 +1559,7 @@ Physical assembly performance awaits measurement.
 | [PAI-0](docs/physical_ai/pai-0-baseline.md) | Reproducible baseline | in progress |
 | [PAI-1](docs/physical_ai/pai-1-assets.md) | Simulation asset contract | planned |
 | [PAI-2](docs/physical_ai/pai-2-compression.md) | Compression & fidelity | in progress |
-| [PAI-3](docs/physical_ai/pai-3-interaction.md) | Interaction evaluation | planned |
+| [PAI-3](docs/physical_ai/pai-3-interaction.md) | Interaction evaluation | in progress |
 | [PAI-4](docs/physical_ai/pai-4-demonstrations.md) | Demonstrations & learning | in progress |
 | [PAI-5](docs/physical_ai/pai-5-codesign.md) | Design–control co-design | in progress |
 | [PAI-6](docs/physical_ai/pai-6-measurement.md) | Measurement & real-world checks | planned |

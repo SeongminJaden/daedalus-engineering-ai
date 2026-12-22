@@ -67,6 +67,10 @@ The longer arm recovered the targets with residuals of 0.42–4.12 mm. For the s
 
 These targets come from reference kinematics. Orientation, path continuity, collisions and dynamic loads remain untested.
 
+### Multi-waypoint path transfer
+
+The synthetic [path-transfer benchmark](embodiment-cartesian-path-transfer-v1.json) adds a development zigzag, a held-out shelf lift and an unreachable negative-control family. Targets are independently authored in the arm base frame. Each path starts from the same seed and carries the successful joint solution forward between waypoint IK solves. Pair by `task_id`, `design_sha256` and `forearm_delta_m`; keep every design variant in the task's split. `copied_position_error_m` measures unchanged reference joint angles on the changed design; the `reference` and `retarget` arrays preserve each waypoint decision and static torque screen. The held-out task uses the same frozen solver protocol, without policy training or task-specific tuning. These are discrete, unloaded knot checks, not a continuous trajectory, collision or dynamic feasibility result.
+
 ## Independent Cartesian targets
 
 ```sh
