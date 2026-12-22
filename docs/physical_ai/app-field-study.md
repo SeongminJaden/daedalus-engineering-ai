@@ -1017,3 +1017,5 @@ Future APP control only · Compare [area estimates](pai-2-compression.md#area-sa
 Future APP control only · Use [±0.27°](pai-2-compression.md#yaw-and-reference-acceptance) with 256² and 512² midpoint grids, recording all three sites and each omission independently.
 
 Future APP control only · Freeze the [deck protocol](pai-2-compression.md#deck-reference-decision-protocol) before evaluating any APP export. Record vetoes and abstentions separately.
+
+Future APP control only · Compare the [24 roller axes](pai-2-compression.md#roller-pivots-in-shared-geometry) with original stationary pin centers after decoding node transforms. Keep injected pivot faults separate.

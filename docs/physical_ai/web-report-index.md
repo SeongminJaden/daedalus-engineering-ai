@@ -481,3 +481,5 @@ WEB 400 · [Area sampling](pai-2-compression.md#area-sampling-under-yaw) found m
 WEB 400 · [Yaw acceptance](pai-2-compression.md#yaw-and-reference-acceptance) diverged at ±0.27° with one clear site omitted. Full votes agreed. Offline control only.
 
 WEB 400 · [Deck protocol](pai-2-compression.md#deck-reference-decision-protocol) closes the offline reference study. No harmful archived fit was accepted. Two harmless withheld-corner faults were also rejected.
+
+Shared workcell · [Roller pivots](pai-2-compression.md#roller-pivots-in-shared-geometry) establish an offline transform control for a future export. No service failure observed or reported.

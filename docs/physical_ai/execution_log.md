@@ -18036,3 +18036,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Stepped geometry](pai-4-demonstrations.md#stepped-wrist-rib) cleared 6,399 outside-hub checks with 2.500 mm minimum guarded margin. Next evaluate transfer of the archived load cases through the stepped section, bounding bending and shear under explicit support assumptions before coupled replay.
 
 [Deck protocol](pai-2-compression.md#deck-reference-decision-protocol) accepted all 448 clean controls and no harmful plane in the archived cases. Close the reference study. Next audit existing shared-workcell coverage for a distinct offline instance-transform or camera control using the authorized source. Reuse the existing upload only after pricing is verified. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Rib stresses and roller pivots
+
+[Stepped rib loading](pai-4-demonstrations.md#stepped-rib-load-transfer) exceeded the illustrative normal stress threshold at 275 g on all three designs. Next screen wider rib sections against stress, mass, hub bounds and channel fit. Preserve the 12 mm failure and recheck clearance before coupled replay.
+
+[Shared roller pivots](pai-2-compression.md#roller-pivots-in-shared-geometry) exposed an injected frame error missed by the prototype alone. Next assess whether the existing overhead camera can distinguish wrong pivot motion from correct rotation using shared and flat source meshes. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

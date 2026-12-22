@@ -1,0 +1,1841 @@
+{
+  "content_sha256": "64fbaec8d43e6c3eb388654ad8759aa9a6c8623bfe637a2ddd2c7b615dfe5c31",
+  "illustrative_limits_pa": {
+    "normal_pa": 50000000.0,
+    "transverse_shear_pa": 250000.0
+  },
+  "load_source_sha256": "83a4eecfb455e556186c307902b7bbabfbdd021ee5b43a9799da4439ed9f6b38",
+  "rows": [
+    {
+      "cases": {
+        "nominal": {
+          "passes_all_cases": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "site": 3,
+              "value": 51357273.03404894
+            },
+            "torsion_nm": {
+              "cut": "outer_bottom",
+              "site": 7,
+              "value": 0.004184066384476587
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "site": 3,
+              "value": 217646.27267286732
+            }
+          },
+          "trials": [
+            {
+              "failed": [],
+              "site": 0,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47416672.852865316
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0012185397435410458
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206526.975882343
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 1,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47418784.13705582
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.001216410857489853
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206528.65703692072
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 2,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51351196.69283732
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004110840814672967
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217641.72222229475
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 3,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51357273.03404894
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004134237554552758
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 4,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47367530.23147254
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013332914498139427
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206631.8065795831
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 5,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47369538.966892175
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013209338343789664
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206636.148344123
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 6,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51258710.70576855
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004155719998644739
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217530.77423174973
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 7,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51265749.60532133
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004184066384476587
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217545.56149754862
+                }
+              }
+            }
+          ]
+        },
+        "thick": {
+          "passes_all_cases": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "site": 3,
+              "value": 51357273.03404894
+            },
+            "torsion_nm": {
+              "cut": "outer_bottom",
+              "site": 7,
+              "value": 0.004184066384476587
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "site": 3,
+              "value": 217646.27267286732
+            }
+          },
+          "trials": [
+            {
+              "failed": [],
+              "site": 0,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47416672.852865316
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0012185397435410458
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206526.975882343
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 1,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47418784.13705582
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.001216410857489853
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206528.65703692072
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 2,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51351196.69283732
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004110840814672967
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217641.72222229475
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 3,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51357273.03404894
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004134237554552758
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 4,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47367530.23147254
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013332914498139427
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206631.8065795831
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 5,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47369538.966892175
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013209338343789664
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206636.148344123
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 6,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51258710.70576855
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004155719998644739
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217530.77423174973
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 7,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51265749.60532133
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004184066384476587
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217545.56149754862
+                }
+              }
+            }
+          ]
+        },
+        "thin": {
+          "passes_all_cases": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "site": 3,
+              "value": 51357273.03404894
+            },
+            "torsion_nm": {
+              "cut": "outer_bottom",
+              "site": 7,
+              "value": 0.004184066384476587
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "site": 3,
+              "value": 217646.27267286732
+            }
+          },
+          "trials": [
+            {
+              "failed": [],
+              "site": 0,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47416672.852865316
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0012185397435410458
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206526.975882343
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 1,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47418784.13705582
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.001216410857489853
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206528.65703692072
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 2,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51351196.69283732
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004110840814672967
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217641.72222229475
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 3,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51357273.03404894
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004134237554552758
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 4,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47367530.23147254
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013332914498139427
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206631.8065795831
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 5,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47369538.966892175
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013209338343789664
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206636.148344123
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 6,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51258710.70576855
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004155719998644739
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217530.77423174973
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 7,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51265749.60532133
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004184066384476587
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217545.56149754862
+                }
+              }
+            }
+          ]
+        }
+      },
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "side_clearance_mm"
+        ],
+        "thick": [
+          "mass_g",
+          "side_clearance_mm"
+        ],
+        "thin": [
+          "side_clearance_mm"
+        ]
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    },
+    {
+      "cases": {
+        "nominal": {
+          "passes_all_cases": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "site": 3,
+              "value": 51357273.03404894
+            },
+            "torsion_nm": {
+              "cut": "outer_bottom",
+              "site": 7,
+              "value": 0.004184066384476587
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "site": 3,
+              "value": 217646.27267286732
+            }
+          },
+          "trials": [
+            {
+              "failed": [],
+              "site": 0,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47416672.852865316
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0012185397435410458
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206526.975882343
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 1,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47418784.13705582
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.001216410857489853
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206528.65703692072
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 2,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51351196.69283732
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004110840814672967
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217641.72222229475
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 3,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51357273.03404894
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004134237554552758
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 4,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47367530.23147254
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013332914498139427
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206631.8065795831
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 5,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47369538.966892175
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013209338343789664
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206636.148344123
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 6,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51258710.70576855
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004155719998644739
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217530.77423174973
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 7,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51265749.60532133
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004184066384476587
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217545.56149754862
+                }
+              }
+            }
+          ]
+        },
+        "thick": {
+          "passes_all_cases": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "site": 3,
+              "value": 51357273.03404894
+            },
+            "torsion_nm": {
+              "cut": "outer_bottom",
+              "site": 7,
+              "value": 0.004184066384476587
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "site": 3,
+              "value": 217646.27267286732
+            }
+          },
+          "trials": [
+            {
+              "failed": [],
+              "site": 0,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47416672.852865316
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0012185397435410458
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206526.975882343
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 1,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47418784.13705582
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.001216410857489853
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206528.65703692072
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 2,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51351196.69283732
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004110840814672967
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217641.72222229475
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 3,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51357273.03404894
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004134237554552758
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 4,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47367530.23147254
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013332914498139427
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206631.8065795831
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 5,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47369538.966892175
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013209338343789664
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206636.148344123
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 6,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51258710.70576855
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004155719998644739
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217530.77423174973
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 7,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51265749.60532133
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004184066384476587
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217545.56149754862
+                }
+              }
+            }
+          ]
+        },
+        "thin": {
+          "passes_all_cases": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "site": 3,
+              "value": 51357273.03404894
+            },
+            "torsion_nm": {
+              "cut": "outer_bottom",
+              "site": 7,
+              "value": 0.004184066384476587
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "site": 3,
+              "value": 217646.27267286732
+            }
+          },
+          "trials": [
+            {
+              "failed": [],
+              "site": 0,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47416672.852865316
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0012185397435410458
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206526.975882343
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 1,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47418784.13705582
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.001216410857489853
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206528.65703692072
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 2,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51351196.69283732
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004110840814672967
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217641.72222229475
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 3,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51357273.03404894
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004134237554552758
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 4,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47367530.23147254
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013332914498139427
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206631.8065795831
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 5,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47369538.966892175
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013209338343789664
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206636.148344123
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 6,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51258710.70576855
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004155719998644739
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217530.77423174973
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 7,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51265749.60532133
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004184066384476587
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217545.56149754862
+                }
+              }
+            }
+          ]
+        }
+      },
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    },
+    {
+      "cases": {
+        "nominal": {
+          "passes_all_cases": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "site": 3,
+              "value": 51357273.03404894
+            },
+            "torsion_nm": {
+              "cut": "outer_bottom",
+              "site": 7,
+              "value": 0.004184066384476587
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "site": 3,
+              "value": 217646.27267286732
+            }
+          },
+          "trials": [
+            {
+              "failed": [],
+              "site": 0,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47416672.852865316
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0012185397435410458
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206526.975882343
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 1,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47418784.13705582
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.001216410857489853
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206528.65703692072
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 2,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51351196.69283732
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004110840814672967
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217641.72222229475
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 3,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51357273.03404894
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004134237554552758
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 4,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47367530.23147254
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013332914498139427
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206631.8065795831
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 5,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47369538.966892175
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013209338343789664
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206636.148344123
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 6,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51258710.70576855
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004155719998644739
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217530.77423174973
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 7,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51265749.60532133
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004184066384476587
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217545.56149754862
+                }
+              }
+            }
+          ]
+        },
+        "thick": {
+          "passes_all_cases": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "site": 3,
+              "value": 51357273.03404894
+            },
+            "torsion_nm": {
+              "cut": "outer_bottom",
+              "site": 7,
+              "value": 0.004184066384476587
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "site": 3,
+              "value": 217646.27267286732
+            }
+          },
+          "trials": [
+            {
+              "failed": [],
+              "site": 0,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47416672.852865316
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0012185397435410458
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206526.975882343
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 1,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47418784.13705582
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.001216410857489853
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206528.65703692072
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 2,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51351196.69283732
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004110840814672967
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217641.72222229475
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 3,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51357273.03404894
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004134237554552758
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 4,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47367530.23147254
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013332914498139427
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206631.8065795831
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 5,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47369538.966892175
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013209338343789664
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206636.148344123
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 6,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51258710.70576855
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004155719998644739
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217530.77423174973
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 7,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51265749.60532133
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004184066384476587
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217545.56149754862
+                }
+              }
+            }
+          ]
+        },
+        "thin": {
+          "passes_all_cases": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "site": 3,
+              "value": 51357273.03404894
+            },
+            "torsion_nm": {
+              "cut": "outer_bottom",
+              "site": 7,
+              "value": 0.004184066384476587
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "site": 3,
+              "value": 217646.27267286732
+            }
+          },
+          "trials": [
+            {
+              "failed": [],
+              "site": 0,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47416672.852865316
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0012185397435410458
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206526.975882343
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 1,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47418784.13705582
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.001216410857489853
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206528.65703692072
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 2,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51351196.69283732
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004110840814672967
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217641.72222229475
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 3,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51357273.03404894
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004134237554552758
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 4,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47367530.23147254
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013332914498139427
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206631.8065795831
+                }
+              }
+            },
+            {
+              "failed": [],
+              "site": 5,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 47369538.966892175
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.0013209338343789664
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 206636.148344123
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 6,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51258710.70576855
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004155719998644739
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217530.77423174973
+                }
+              }
+            },
+            {
+              "failed": [
+                "normal_pa"
+              ],
+              "site": 7,
+              "worst": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "value": 51265749.60532133
+                },
+                "torsion_nm": {
+                  "cut": "outer_bottom",
+                  "value": 0.004184066384476587
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "value": 217545.56149754862
+                }
+              }
+            }
+          ]
+        }
+      },
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "previous_mass_failures": [
+        "thick"
+      ],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      }
+    },
+    {
+      "cases": null,
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      }
+    }
+  ],
+  "schema": "daedalus.bc_detour_rib_load.v1",
+  "scope": "Single wrist rib clamped rigidly across its entire web seat, free elsewhere. Apply complete distal wrist force and couple in forearm axes at the wrist origin, including modeled TCP load. No parallel load path. Transport moment to each cut. Endpoint checks bound nominal section stress on constant-section segments because moment is affine along the segment. Absolute axial plus biaxial corner bending; transverse shear uses 1.5 times each rectangular-section mean component combined in quadrature. Torsion reported separately. Exploratory stress limits only. Excludes torsional shear, corner concentrations, bearing/contact, local web bending, rib self-load, vibration and strength validation. Eight original forearm response witnesses; maxima over an entire redesigned trajectory may occur elsewhere.",
+  "sites": [
+    {
+      "metric": "peak_stress_pa",
+      "physical_payload_g": 225,
+      "source_trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338",
+      "substep": 0,
+      "wall_mm": 2
+    },
+    {
+      "metric": "tip_displacement_m",
+      "physical_payload_g": 225,
+      "source_trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338",
+      "substep": 3,
+      "wall_mm": 2
+    },
+    {
+      "metric": "peak_stress_pa",
+      "physical_payload_g": 275,
+      "source_trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f",
+      "substep": 10,
+      "wall_mm": 2
+    },
+    {
+      "metric": "tip_displacement_m",
+      "physical_payload_g": 275,
+      "source_trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f",
+      "substep": 8,
+      "wall_mm": 2
+    },
+    {
+      "metric": "peak_stress_pa",
+      "physical_payload_g": 225,
+      "source_trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c",
+      "substep": 0,
+      "wall_mm": 3
+    },
+    {
+      "metric": "tip_displacement_m",
+      "physical_payload_g": 225,
+      "source_trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c",
+      "substep": 3,
+      "wall_mm": 3
+    },
+    {
+      "metric": "peak_stress_pa",
+      "physical_payload_g": 275,
+      "source_trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3",
+      "substep": 10,
+      "wall_mm": 3
+    },
+    {
+      "metric": "tip_displacement_m",
+      "physical_payload_g": 275,
+      "source_trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3",
+      "substep": 8,
+      "wall_mm": 3
+    }
+  ],
+  "source_sha256": "f3203dd56e52fed3d7c026f2675944a563aa0eb556efe378e255f440bb11147d"
+}

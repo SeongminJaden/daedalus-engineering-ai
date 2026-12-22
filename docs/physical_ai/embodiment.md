@@ -3674,3 +3674,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Rib interference](pai-4-demonstrations.md#rib-interference-outside-the-hub) excludes centered wrist ribs from the current stock model despite acceptable mass.
 
 [Stepped wrist geometry](pai-4-demonstrations.md#stepped-wrist-rib) restores sampled clearance outside the assumed hub. The joint interior remains unresolved.
+
+[Stepped rib load transfer](pai-4-demonstrations.md#stepped-rib-load-transfer) identifies the wrist-axis section as the governing cut under the archived 275 g witnesses.

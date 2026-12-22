@@ -1562,3 +1562,5 @@ The [bridge screen](embodiment-behavior-clone-detour-bridge-v1.json) retains fiv
 The [hub replay](embodiment-behavior-clone-detour-hub-v1.json) retains six excluded combinations and separates internal engagement regions from external stock conflicts for the remaining three.
 
 The [stepped wrist comparison](embodiment-behavior-clone-detour-stepped-rib-v1.json) retains baseline overlaps, altered masses and frozen pose hashes. It adds no training trajectories.
+
+The [rib load archive](embodiment-behavior-clone-detour-rib-load-v1.json) links eight historical response witnesses to section stresses. These are conditional calculations on existing loads.

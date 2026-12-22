@@ -1958,3 +1958,13 @@ Moving the 3 × 12 mm outer leg 4 mm toward the elbow changed all 6,399 outside-
 The step adds 0.389 g. At the thick-wall endpoint the 60 × 100, 70 × 90 and 70 × 100 mm tubes retain 2.003, 2.975 and 11.061 g respectively under the 200 g cap. The connector and axis leg still overlap wrist stock inside the cube. Bearing geometry, load transfer, fastener access and motion between samples remain open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_stepped_rib` for the [paired outcomes](embodiment-behavior-clone-detour-stepped-rib-v1.json).
+
+### Stepped rib load transfer
+
+Assume a rigid clamp at the web seat and transfer the entire archived wrist force and couple through one rib. At each section, transport the applied moment from the wrist origin and combine axial loading with biaxial corner bending. The transverse shear estimate uses 1.5 times the mean components of the rectangular cut.
+
+Across three tube designs and all three wall cases, the four 225 g witnesses passed both illustrative limits. All four 275 g witnesses exceeded the 50 MPa normal stress threshold. Peak normal stress reached 51.357 MPa at the wrist-axis end. Transverse shear peaked at 0.218 MPa in the horizontal ligament against a 0.250 MPa threshold. The same 3 × 12 mm section and archived loads govern each design at the axis.
+
+The eight samples were selected for forearm response. Full motion could produce larger rib loads. These screening thresholds are design assumptions. Torsional shear, stress concentrations, web compliance and bearing contact remain unassessed.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_rib_load` for [section witnesses](embodiment-behavior-clone-detour-rib-load-v1.json).

@@ -16052,3 +16052,11 @@ A failed fourth corner vetoes the plane. Otherwise require two site means within
 Each plane received 448 checks across 28 signed angles, two assets, two grid resolutions and four visibility patterns. For the unperturbed plane, 248 checks accepted the means and 200 used the median fallback. Among the 18 corner faults associated with downstream layout failures, the veto rejected 4,480 checks and the protocol abstained on 3,584. The veto also rejected all 896 checks where only the withheld corner was corrupted and the fitted plane remained correct.
 
 This replay closes the reference study on the archived scene. The same observations informed protocol design and evaluation. Counts describe correlated synthetic controls and cannot establish field reliability. Run `python -m scripts.workcell_pin_protocol` for the [per-fault counts](workcell-pin-protocol-v1.json).
+
+### Roller pivots in shared geometry
+
+We drove the 24 roller meshes around the axes defined by their stationary pin centers. Each shared roller requires the world pivot minus its instance translation before rotating local vertices. At 0.05°, 1° and 90°, corresponding XY vertices differed from the flat scene by at most 0.068 µm with this conversion.
+
+As a negative control we passed the world pivot directly to the local rotation. At 0.05° this displaced 21 of 24 roller axes beyond an illustrative 0.1 mm alignment limit, with a maximum of 1.004 mm. At 1° and 90°, 23 axes exceeded the limit. The unshifted prototype alone cannot reveal this error. The expected displacement follows the chord of the instance translation vector. This fault was injected locally and provides a control for later export comparisons.
+
+Run `python -m scripts.workcell_roller_pivot` for the [72 paired measurements](workcell-roller-pivot-v1.json).
