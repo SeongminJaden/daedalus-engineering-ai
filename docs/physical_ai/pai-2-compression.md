@@ -16247,3 +16247,18 @@ We froze the three five-column sets before fitting the remaining 20 rollers in W
 All three subsets missed rollers 2, 9 and 10. The minimal sets selected on rollers 13, 17 and 23 lost sensitivity even within the same scene. Keep all 21 rays for the primary decision. The full fit supplies a geometric reference, without independent physical validation.
 
 Run `python -m scripts.workcell_roller_transfer artifacts/beta/complex-workcell-001` for [full and reduced fits](workcell-roller-transfer-v1.json).
+
+### Fixed contact height
+
+For a horizontal tool descending along negative Y, we compared the maximum source and export heights across the same 21 sampled locations. We also assessed a point probe at each fixed location. Both comparisons use a ±0.1 mm allowance without pose adjustment. All 23 exact-name rollers were eligible. Roller 12 had a suffixed owner and remained excluded.
+
+| Geometric test | Outside allowance |
+| --- | ---: |
+| First contact over the complete patch | 0 of 23 patches |
+| Fixed point probe | 171 of 483 points |
+| At least one point outside allowance | 21 of 23 patches |
+| Earlier phase and translation refit | 17 of 23 patches |
+
+First-contact shifts ranged from −0.060 to +0.069 mm. Individual points crossed the allowance in both directions, with 114 earlier and 57 later. A flat tool can encounter the highest sample at nearly the expected height even when a narrow probe would encounter a different surface. These sampled heights omit between-ray geometry, tool compliance and contact forces.
+
+Run `python -m scripts.workcell_roller_contact artifacts/beta/complex-workcell-001` for [per-point shifts and patch maxima](workcell-roller-contact-v1.json).

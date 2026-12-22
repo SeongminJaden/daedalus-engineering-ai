@@ -511,3 +511,5 @@ WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-
 [Minimum common columns](pai-2-compression.md#minimum-common-depth-columns) preserved rejection with 15 rays per exact-name roller on archived WEB 400. The suffix control needed separate coverage.
 
 [Transfer to 20 remaining rollers](pai-2-compression.md#transfer-to-remaining-rollers) showed that every reduced set missed at least six of 14 full-fit failures. Same WEB 400 export, no new report.
+
+[Fixed contact height](pai-2-compression.md#fixed-contact-height) stayed within allowance on 23 broad patches, while 171 individual point probes exceeded it. Offline analysis of WEB 400 only.

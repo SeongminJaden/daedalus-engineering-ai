@@ -18126,3 +18126,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [One-interval fits](pai-4-demonstrations.md#payload-identification-from-one-command) estimated 275.702 g at 0.1 mrad and 269.317 g at 1 mrad. Next replay the matched composite reset with the first command unchanged at 250 g and the 0.1 mrad estimate from command two through hold. Verify first-state continuity, label processing latency idealized and compare release against both fixed controls.
 
 [Transferred subsets](pai-2-compression.md#transfer-to-remaining-rollers) missed rollers 2, 9 and 10 under every reduced set. Retain 21 rays. Next compare full-patch residuals to a task-level fixed contact height allowance with no pose refit across all 23 exact-name rollers. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Early payload update and fixed contact
+
+[Closed-loop compensation](pai-4-demonstrations.md#early-payload-update-in-closed-loop) restored simulated release at tick 18 with the 0.1 mrad fit and zero latency. Next replay a one-command processing delay, using the same first-interval observations and estimate but applying it only from command three onward. Preserve the first two fixed-control commands and verify continuity.
+
+[Fixed contact](pai-2-compression.md#fixed-contact-height) passed on all broad patches but missed local deviations. Next compare contiguous footprint widths at common centers using the same stored depths or verified scenes. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

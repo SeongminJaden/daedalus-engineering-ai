@@ -1047,3 +1047,5 @@ For a future APP comparison, retain the [seven lateral columns](pai-2-compressio
 For a future APP export, compare all [three reduced sampling sets](pai-2-compression.md#minimum-common-depth-columns) with the full 21-ray reference. Retain the full patch for the primary decision. Report any disagreement separately.
 
 [Within-scene transfer](pai-2-compression.md#transfer-to-remaining-rollers) supports keeping 21 rays on every eligible APP patch. Record reduced-set misses against the full fit and exclude ownership mismatches from the denominator.
+
+Repeat the [fixed contact comparison](pai-2-compression.md#fixed-contact-height) on future APP exports. Score pointwise shifts and first contact separately using identical source offsets and owner checks.

@@ -3704,3 +3704,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [Correcting mass at hold entry](pai-4-demonstrations.md#payload-correction-at-hold-entry) did not recover release. Evaluate payload identification before arrival using only observations available to the controller.
 
 [One-command payload fitting](pai-4-demonstrations.md#payload-identification-from-one-command) uses only the first two position readings, initial velocity and applied torque. The next experiment must preserve that first command when changing compensation.
+
+[Updating compensation after one command](pai-4-demonstrations.md#early-payload-update-in-closed-loop) restored simulated release under idealized timing. Test computation delay before treating the fit as an online control option.

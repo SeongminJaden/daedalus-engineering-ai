@@ -2170,3 +2170,17 @@ Can the controller infer the load before reaching the hold? We used the first ap
 Both position samples used the same zero-origin grid. Initial velocity and applied torque remained exact. The estimator and plant share a rigid model, so the unrounded result checks numerical consistency. The observation interval gives no bound on computation time. These trials do not establish real-time feasibility, hardware accuracy or release after compensation.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_first_fit` for [observations and fitted residuals](embodiment-behavior-clone-detour-first-fit-v1.json).
+
+### Early payload update in closed loop
+
+The first command retained the 250 g compensation on the 275 g simulated load. At the next position sample we repeated the fit with 0.1 mrad rounding on both estimator position inputs. The controller used the resulting 275.702 g estimate for the remaining 24 outbound commands and the hold. The first torque and resulting joint state were unchanged from the underestimated trial.
+
+| Compensation | Outbound RMS (mm) | Arrival error (mm) | Hold error at 250 ms (mm) | Release |
+| --- | ---: | ---: | ---: | --- |
+| Fixed 250 g | 9.847 | 15.722 | 16.629 | Timeout |
+| Estimated after command one | 0.560 | 0.100 | 0.331 | 375 ms |
+| Known 275 g | 0.143 | 0.0695 | 0.046 | 250 ms |
+
+The estimated controller completed the combined window at tick 18 with 0.355 mm error and 0.132 mm/s tool speed. It retained 6.344 N·m of hold torque headroom without clipping or integral saturation. This single simulated trajectory assumes immediate computation, exact torque and initial velocity, matched rigid dynamics and unrounded feedback outside the estimator. The result establishes no hardware timing guarantee.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_first_update` for the [fit receipt, command history and hold](embodiment-behavior-clone-detour-first-update-v1.json).

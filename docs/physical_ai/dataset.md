@@ -1592,3 +1592,5 @@ The [payload intervention](embodiment-behavior-clone-detour-reset-payload-v1.jso
 The [hold correction record](embodiment-behavior-clone-detour-reset-recovery-v1.json) hashes the reused outbound evidence. Count the shared prefix once when calculating independent trajectory counts.
 
 The [first-command estimates](embodiment-behavior-clone-detour-first-fit-v1.json) record observation digests, encoder increments and scoring mass separately. The three rows derive from one trajectory. Use only the observation fields for fitting.
+
+The [early payload update](embodiment-behavior-clone-detour-first-update-v1.json) stores the estimate receipt, command-two state and payload schedule. Its first interval overlaps the fixed 250 g baseline. Keep both in the same development split.
