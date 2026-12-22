@@ -1,0 +1,562 @@
+{
+  "common_sites_sha256": "e8b763582232c42fdc1b93a3da2e45a1847b8a61c60ef8934fd3e9a4a2dc493d",
+  "default_selection": null,
+  "method": "All nine designs define each scale. Orient each objective to minimize. Min-max uses exact rational differences of archive decimals. Standard scores use population mean and standard deviation, zero for constant columns; bounds apply only on this finite roster. 60/90-digit Decimal arithmetic checks all winners with 1e-50/1e-80 sum-score tie guards. Counts refer only to the fixed preference grid on exploratory reused static evidence.",
+  "objectives": [
+    "forearm_mass_kg",
+    "peak_root_normal_stress_pa",
+    "peak_transverse_deflection_m",
+    "teacher_sites_passed",
+    "clone_sites_passed"
+  ],
+  "pareto_sha256": "8c65cb58e9338bded13992f343b26aa13ba3db0dd802096329bf8ed72e897c37",
+  "rank_archive_sha256": "d5315f2cff611c5fb846aba0a7adc1c4eb88d7a743e06ca7b5187375cbfe4f95",
+  "schema": "daedalus.heldout_normalization.v1",
+  "scopes": {
+    "all_accepted_peaks": {
+      "comparisons": {
+        "dense_vs_minmax": {
+          "changed_winner_sets": 112,
+          "disjoint_winner_sets": 66,
+          "first_difference": {
+            "weight_numerators": [
+              0,
+              0,
+              5,
+              0,
+              3
+            ],
+            "winners": {
+              "dense": [
+                "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+              ],
+              "minmax": [
+                "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+              ],
+              "standard": [
+                "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+              ]
+            }
+          }
+        },
+        "dense_vs_standard": {
+          "changed_winner_sets": 113,
+          "disjoint_winner_sets": 61,
+          "first_difference": {
+            "weight_numerators": [
+              0,
+              1,
+              4,
+              0,
+              3
+            ],
+            "winners": {
+              "dense": [
+                "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+                "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+              ],
+              "minmax": [
+                "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+              ],
+              "standard": [
+                "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+              ]
+            }
+          }
+        },
+        "minmax_vs_standard": {
+          "changed_winner_sets": 83,
+          "disjoint_winner_sets": 83,
+          "first_difference": {
+            "weight_numerators": [
+              0,
+              0,
+              5,
+              0,
+              3
+            ],
+            "winners": {
+              "dense": [
+                "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+              ],
+              "minmax": [
+                "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+              ],
+              "standard": [
+                "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+              ]
+            }
+          }
+        }
+      },
+      "grid_size": 495,
+      "histograms": {
+        "dense": [
+          {
+            "count": 14,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135"
+            ]
+          },
+          {
+            "count": 15,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+            ]
+          },
+          {
+            "count": 9,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          },
+          {
+            "count": 11,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          },
+          {
+            "count": 112,
+            "designs": [
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+            ]
+          },
+          {
+            "count": 3,
+            "designs": [
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d"
+            ]
+          },
+          {
+            "count": 3,
+            "designs": [
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+            ]
+          },
+          {
+            "count": 6,
+            "designs": [
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          },
+          {
+            "count": 29,
+            "designs": [
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d"
+            ]
+          },
+          {
+            "count": 6,
+            "designs": [
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+            ]
+          },
+          {
+            "count": 7,
+            "designs": [
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+              "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+            ]
+          },
+          {
+            "count": 28,
+            "designs": [
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+            ]
+          },
+          {
+            "count": 111,
+            "designs": [
+              "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+            ]
+          },
+          {
+            "count": 4,
+            "designs": [
+              "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          },
+          {
+            "count": 137,
+            "designs": [
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          }
+        ],
+        "minmax": [
+          {
+            "count": 45,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135"
+            ]
+          },
+          {
+            "count": 9,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          },
+          {
+            "count": 99,
+            "designs": [
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+            ]
+          },
+          {
+            "count": 26,
+            "designs": [
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d"
+            ]
+          },
+          {
+            "count": 47,
+            "designs": [
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+            ]
+          },
+          {
+            "count": 83,
+            "designs": [
+              "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+            ]
+          },
+          {
+            "count": 186,
+            "designs": [
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "count": 41,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135"
+            ]
+          },
+          {
+            "count": 9,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          },
+          {
+            "count": 71,
+            "designs": [
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+            ]
+          },
+          {
+            "count": 35,
+            "designs": [
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d"
+            ]
+          },
+          {
+            "count": 64,
+            "designs": [
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+            ]
+          },
+          {
+            "count": 119,
+            "designs": [
+              "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+            ]
+          },
+          {
+            "count": 156,
+            "designs": [
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          }
+        ]
+      }
+    },
+    "common_peaks": {
+      "comparisons": {
+        "dense_vs_minmax": {
+          "changed_winner_sets": 101,
+          "disjoint_winner_sets": 61,
+          "first_difference": {
+            "weight_numerators": [
+              0,
+              0,
+              5,
+              0,
+              3
+            ],
+            "winners": {
+              "dense": [
+                "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+              ],
+              "minmax": [
+                "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+              ],
+              "standard": [
+                "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+              ]
+            }
+          }
+        },
+        "dense_vs_standard": {
+          "changed_winner_sets": 97,
+          "disjoint_winner_sets": 58,
+          "first_difference": {
+            "weight_numerators": [
+              1,
+              0,
+              1,
+              0,
+              6
+            ],
+            "winners": {
+              "dense": [
+                "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+              ],
+              "minmax": [
+                "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135"
+              ],
+              "standard": [
+                "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135"
+              ]
+            }
+          }
+        },
+        "minmax_vs_standard": {
+          "changed_winner_sets": 54,
+          "disjoint_winner_sets": 54,
+          "first_difference": {
+            "weight_numerators": [
+              0,
+              0,
+              5,
+              0,
+              3
+            ],
+            "winners": {
+              "dense": [
+                "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+              ],
+              "minmax": [
+                "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+              ],
+              "standard": [
+                "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+              ]
+            }
+          }
+        }
+      },
+      "grid_size": 495,
+      "histograms": {
+        "dense": [
+          {
+            "count": 10,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135"
+            ]
+          },
+          {
+            "count": 4,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+            ]
+          },
+          {
+            "count": 24,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          },
+          {
+            "count": 5,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          },
+          {
+            "count": 107,
+            "designs": [
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+            ]
+          },
+          {
+            "count": 3,
+            "designs": [
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+            ]
+          },
+          {
+            "count": 3,
+            "designs": [
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+            ]
+          },
+          {
+            "count": 13,
+            "designs": [
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d"
+            ]
+          },
+          {
+            "count": 7,
+            "designs": [
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+            ]
+          },
+          {
+            "count": 1,
+            "designs": [
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+              "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+            ]
+          },
+          {
+            "count": 5,
+            "designs": [
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+              "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+            ]
+          },
+          {
+            "count": 30,
+            "designs": [
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+            ]
+          },
+          {
+            "count": 104,
+            "designs": [
+              "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+            ]
+          },
+          {
+            "count": 179,
+            "designs": [
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          }
+        ],
+        "minmax": [
+          {
+            "count": 50,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135"
+            ]
+          },
+          {
+            "count": 9,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          },
+          {
+            "count": 87,
+            "designs": [
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+            ]
+          },
+          {
+            "count": 22,
+            "designs": [
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d"
+            ]
+          },
+          {
+            "count": 38,
+            "designs": [
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+            ]
+          },
+          {
+            "count": 81,
+            "designs": [
+              "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+            ]
+          },
+          {
+            "count": 208,
+            "designs": [
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          }
+        ],
+        "standard": [
+          {
+            "count": 44,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135"
+            ]
+          },
+          {
+            "count": 9,
+            "designs": [
+              "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          },
+          {
+            "count": 81,
+            "designs": [
+              "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2"
+            ]
+          },
+          {
+            "count": 34,
+            "designs": [
+              "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d"
+            ]
+          },
+          {
+            "count": 42,
+            "designs": [
+              "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+            ]
+          },
+          {
+            "count": 109,
+            "designs": [
+              "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+            ]
+          },
+          {
+            "count": 176,
+            "designs": [
+              "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "split": "held_out",
+  "trajectory_group_id": "4a46fcd7811d5cd1bb3713dcec85921c2a3c6248022c370d756cc03db13c442c",
+  "weight_denominator": 8
+}
