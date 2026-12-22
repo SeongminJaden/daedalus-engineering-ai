@@ -326,3 +326,7 @@ The comparison ranks all nine designs from best (0) to worst (1) within each obj
 Holding the 495 weight vectors, nine designs and five objectives fixed, replacing dense ranks with min–max scaling changed the winning set at 112 weight vectors using all accepted sites and at 101 using the two common sites. At 66 and 61 vectors respectively, the two methods shared no winner. Population standard scores also changed the dense-rank winning set, at 113 and 97 vectors respectively. Ranks count ordered steps between distinct values. Min–max scaling measures differences as fractions of the observed range, while standard scores measure differences in units of the population standard deviation over these nine candidates. Identical numerical weights can therefore express different trade-offs. The counts describe this grid and candidate roster. All ties are retained and no default design is selected. [Normalization comparison](embodiment-heldout-normalization-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_heldout_normalization`.
+
+### Published actuator data for the development shoulder
+
+Across the three short-arm wall variants, joint 2 demanded the highest peak torque, from 3.787 to 4.147 N·m. The [shoulder actuator audit](development-shoulder-actuator-audit.md) compares those output-side requirements with one manufacturer’s integrated actuator specification and dimensioned drawing. It preserves the distinct speed and torque peak times and records which thermal, inertial, mounting and control inputs remain open.
