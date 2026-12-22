@@ -531,3 +531,11 @@ Each short/long and teacher/clone reference starts from its own pinned failed to
 None of the four cases met both post-start deadlines at 1×, 2× or 4× at either integration rate. At 800 Hz the short teacher’s worst error fell from 4.687 mm at 2× to 2.169 mm at 4×, and the short clone’s from 4.531 to 2.118 mm. On the long arm the same change increased worst error from 1.720 to 1.820 mm for the teacher and from 1.443 to 1.755 mm for the clone. All four cases reached the second goal at 2× and missed it at 4×. Neither slower scale clipped any commands. Both plant rates reproduced these reversals. No sampled failure/success bracket exists; feasibility at other scales remains unresolved.
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_feedback_slowing`.
+
+### Reference acceleration over a held command
+
+For each 40 Hz command on the development panel, the controller can compute the prescribed change in joint velocity over the upcoming hold and divide it by the hold duration. This gives the mean reference acceleration even when the hold crosses a waypoint or ends early at the route deadline. Only this feedforward term changes. The controller uses the current measured state for feedback, keeps the previous gains and torque caps, and carries state across deadlines. The four cases use the same frozen 2× durations as the instantaneous-acceleration controls. This preview uses a known reference trajectory and has no access to future plant state. [Paired commands and deadline errors](embodiment-cartesian-hold-feedforward-v1.json)
+
+At 800 Hz plant integration, averaging reduced the short arm’s final error from 4.687 to 1.561 mm for the teacher and from 4.531 to 1.587 mm for the clone. For the long arm the final error changed from 1.720 to 1.692 mm for the teacher and from 1.443 to 1.713 mm for the clone. All four cases lost the intermediate goal they had passed under the original controller. Neither controller clipped any torque at this duration, and the 400 Hz check preserved every verdict. Mean reference acceleration alone did not recover either deadline.
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_hold_feedforward`.

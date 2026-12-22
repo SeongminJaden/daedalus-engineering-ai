@@ -12,7 +12,7 @@ SOURCE = ("embodiment-cartesian-policy-retime-v1.json",
 CONTROL_HZ = 40
 
 
-def replay(arm, trial, dt, hz):
+def replay(arm, trial, dt, hz, *, hold_acceleration=None):
     rows = trial["rows"]
     knots = [np.array(r["retained_q_rad"]) for r in rows]
     q, v = knots[0].copy(), np.zeros_like(knots[0])
@@ -34,6 +34,9 @@ def replay(arm, trial, dt, hz):
         if t in ticks:
             i = min(int(t/dt),len(knots)-2)
             qr,vr,ar = retime.policy.segments.quintic(knots[i],knots[i+1],(t-i*dt)/dt,dt)
+            if hold_acceleration is not None:
+                end = min((ticks[t]+1)/CONTROL_HZ, finish)
+                ar = hold_acceleration(knots, dt, t, end, vr)
             tau = fb.requested_torque(arm,q,v,ar+fb.KP*(qr-q)+fb.KD*(vr-v))
             applied = np.clip(tau,-10.,10.)
             commands.append(dict(time_s=t,requested_nm=tau.tolist(),applied_nm=applied.tolist(),

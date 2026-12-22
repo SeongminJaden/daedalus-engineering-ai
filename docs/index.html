@@ -177,6 +177,9 @@
 <h3>Does uniformly slower motion fix the deadline misses?</h3>
 <p>In four paired short/long teacher/clone cases, doubling both segment times reached the intermediate 1 mm goal but missed the final goal. At four times baseline, every case missed the intermediate goal again. The long-arm worst error increased from 2× to 4× at both tested integration rates. No tested scale met both deadlines, and the finite observations do not establish a global feasible-time threshold.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-cartesian-feedback-slowing-v1.json">Inspect bounded retiming trials and controls</a></p>
+<h3>Does averaging acceleration over the 40 Hz command hold help?</h3>
+<p>At 2× duration, reference-hold averaging reduced short-arm final error to 1.56–1.59 mm. All four paired cases then missed the intermediate goal; none met both deadlines. The long teacher improved slightly, while the long clone worsened. No torque clipping or joint-travel stop occurred at either plant rate.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-cartesian-hold-feedforward-v1.json">Inspect paired feedforward commands and errors</a></p>
 <h3>Does the alternative posture survive feedback tracking?</h3>
 <p>In one exploratory replay, branch 1 → 4 met the tracking, torque, dwell and support criteria with the original support. Peak deformation increased from 0.876 µm under prescribed motion to 0.962 µm under feedback. The original trial also used a different command correction. Hardware performance remains unverified.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#closed-loop-branch-replay">Read the closed-loop comparison</a></p>
