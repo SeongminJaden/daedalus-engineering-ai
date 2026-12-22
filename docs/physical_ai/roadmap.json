@@ -53,7 +53,7 @@
       "depends_on": [
         "PAI-3"
       ],
-      "summary": "Import licensed demonstrations, freeze a versioned policy and compare direct replay, adapter-only transfer and fine-tuning under matched conditions. On one inspection-stair development group, both the frozen synthetic teacher and clone pass all 18 design/site transitions within 1 mm on one call; a conditional second query is unused. This does not measure latency or held-out performance."
+      "summary": "Import licensed demonstrations, freeze a versioned policy and compare direct replay, adapter-only transfer and fine-tuning under matched conditions. On one inspection-stair development group, both the frozen synthetic teacher and clone pass all 18 design/site transitions within 1 mm on one call; a conditional second query is unused. This does not measure latency or held-out performance. An exact rigid-path audit now checks translation, proper rotation and traversal reversal across the registered synthetic split, finding no cross-split collisions among four shapes; resampling and approximate duplicates remain unassessed."
     },
     {
       "id": "PAI-5",
