@@ -1,0 +1,3588 @@
+{
+  "cases": [
+    {
+      "design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "length_m": 0.14546153846153848,
+      "mass_kg": 0.18223421538461557,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "peaks": {
+        "extreme_root_normal_stress_pa": {
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "sample": 1,
+          "value": 205098.80067034336
+        },
+        "tip_transverse_deflection_m": {
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "sample": 1,
+          "value": 6.952023585879758e-07
+        }
+      },
+      "rows": [
+        {
+          "accepted": true,
+          "goal_error_m": 0.0002263147318633427,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "5ee29f58818bfc4371822765baff006df861cc315085855daf5c81b55715a241",
+          "policy": "clone",
+          "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+          "q_rad": [
+            -0.07582539128827297,
+            -1.2030876365957177,
+            1.87681443232274,
+            -0.007683841443173396,
+            -0.22953021227194317,
+            -3.461538976148202e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 1.7670063622022683,
+            "downstream_link_moment_nm": [
+              0.00027943215025230336,
+              -0.00022308134517472404,
+              -0.8760797595330125
+            ],
+            "extreme_root_normal_stress_pa": 200496.2201671048,
+            "forearm_self_moment_nm": [
+              -1.4751124175158604e-18,
+              1.1776385147029614e-18,
+              -0.1015778083420169
+            ],
+            "jacobian_elbow_holding_nm": 1.7670062413198648,
+            "maximum_signed_corner_pa": 177816.51068553538,
+            "minimum_signed_corner_pa": -200496.2201671048,
+            "payload_moment_nm": [
+              0.0005392752354325669,
+              -0.0004305239924292547,
+              -0.7893486734448353
+            ],
+            "projected_elbow_holding_nm": 1.7670062413198648,
+            "root_force_local_n": [
+              -5.261692599724109,
+              -6.590806936169259,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0008187073856848687,
+              -0.0006536053376039776,
+              -1.7670062413198648
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -6.766113063244774e-07,
+              5.096691020927743e-10
+            ],
+            "tip_transverse_deflection_m": 6.766114982829581e-07,
+            "verification_error_nm": 7.719519468096792e-17,
+            "virtual_work_moment_nm": [
+              0.0008187073856847915,
+              -0.0006536053376039741,
+              -1.7670062413198648
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00015954180705275313,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "442eaffb4da19ddfc0f4310bc6039bd6e32d22fead8dab6fe4fb97f3ff059a90",
+          "policy": "clone",
+          "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+          "q_rad": [
+            -0.10274208423225534,
+            -0.6732467977858541,
+            1.3256227924906379,
+            -0.009750144941183713,
+            -0.3163105445213314,
+            -1.4753061643944179e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 1.8122496029683477,
+            "downstream_link_moment_nm": [
+              0.000492919938628157,
+              -0.0003765712631046568,
+              -0.8961121047532736
+            ],
+            "extreme_root_normal_stress_pa": 205089.4563881169,
+            "forearm_self_moment_nm": [
+              1.848958646283466e-18,
+              -1.4125309980298458e-18,
+              -0.10328593510370657
+            ],
+            "jacobian_elbow_holding_nm": 1.8122492671139399,
+            "maximum_signed_corner_pa": 183021.41742290862,
+            "minimum_signed_corner_pa": -205089.4563881169,
+            "payload_moment_nm": [
+              0.0009512846525107832,
+              -0.0007267437064222608,
+              -0.8128512272569596
+            ],
+            "projected_elbow_holding_nm": 1.8122492671139399,
+            "root_force_local_n": [
+              -5.11978503992833,
+              -6.7016375781427,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.001444204591138942,
+              -0.001103314969526919,
+              -1.8122492671139399
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -6.951644162649487e-07,
+              8.60344182478227e-10
+            ],
+            "tip_transverse_deflection_m": 6.951649486511092e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.001444204591139031,
+              -0.001103314969526925,
+              -1.81224926711394
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13571183369122092,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "bbddaa4c4df2666f3e01d379a238d5b604a5f07ccee5fa2b8bf24a5a796b8960",
+          "policy": "clone",
+          "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+          "q_rad": [
+            -0.10274208423225534,
+            -0.6732467977858541,
+            1.3256227924906379,
+            -0.009750144941183713,
+            -0.3163105445213314,
+            -1.4753061643944179e-18
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.32629422002173625,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "359eca9d1c4223c5f58b81d4e82ddbfb5900458130afc881b538130d01270c0b",
+          "policy": "clone",
+          "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+          "q_rad": [
+            -0.10274208423225534,
+            -0.6732467977858541,
+            1.3256227924906379,
+            -0.009750144941183713,
+            -0.3163105445213314,
+            -1.4753061643944179e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 2.0310807180166757e-07,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "8638ccddeab20e6e31c52ef029ca95aeab91b7facdc8134a896de361a4fd4334",
+          "policy": "teacher",
+          "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+          "q_rad": [
+            -0.07605090079320315,
+            -1.20411264546842,
+            1.8778809622883497,
+            -0.007706985559352063,
+            -0.22934956135313725,
+            1.3881123048464168e-18
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 1.7669084858122326,
+            "downstream_link_moment_nm": [
+              0.0002800478082057539,
+              -0.00022359188789119588,
+              -0.8760373041563234
+            ],
+            "extreme_root_normal_stress_pa": 200486.52991316855,
+            "forearm_self_moment_nm": [
+              2.1645997119013946e-18,
+              -1.7282296876866881e-18,
+              -0.10157444116622891
+            ],
+            "jacobian_elbow_holding_nm": 1.7669083643691672,
+            "maximum_signed_corner_pa": 177805.64089292902,
+            "minimum_signed_corner_pa": -200486.52991316855,
+            "payload_moment_nm": [
+              0.0005404633917971597,
+              -0.0004315092872257772,
+              -0.7892966190466151
+            ],
+            "projected_elbow_holding_nm": 1.7669083643691672,
+            "root_force_local_n": [
+              -5.261966252695579,
+              -6.5905884592607595,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0008205112000029158,
+              -0.0006551011751169748,
+              -1.7669083643691674
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -6.765707175733357e-07,
+              5.108355279437614e-10
+            ],
+            "tip_transverse_deflection_m": 6.765709104230207e-07,
+            "verification_error_nm": 9.996344030316351e-17,
+            "virtual_work_moment_nm": [
+              0.0008205112000028159,
+              -0.0006551011751169747,
+              -1.7669083643691674
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 2.604238463461623e-06,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "7f36de8955959c60770dff93e5ef3129b2840c7e1ff1f67581413a90a36bea83",
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "q_rad": [
+            -0.10277956373800767,
+            -0.6723578227059797,
+            1.3246778869603661,
+            -0.009751981328591027,
+            -0.31646141731812705,
+            2.202646941936852e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 1.812343715462009,
+            "downstream_link_moment_nm": [
+              0.000493261103823596,
+              -0.00037678821180402383,
+              -0.8961560860413982
+            ],
+            "extreme_root_normal_stress_pa": 205098.80067034336,
+            "forearm_self_moment_nm": [
+              -2.5870168379733565e-18,
+              1.9761490227607354e-18,
+              -0.10329034821005784
+            ],
+            "jacobian_elbow_holding_nm": 1.8123433792379684,
+            "maximum_signed_corner_pa": 183032.3773672723,
+            "minimum_signed_corner_pa": -205098.80067034336,
+            "payload_moment_nm": [
+              0.0009519430661576127,
+              -0.0007271623950406614,
+              -0.8128969449865121
+            ],
+            "projected_elbow_holding_nm": 1.8123433792379682,
+            "root_force_local_n": [
+              -5.119410206312486,
+              -6.701923919543687,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.001445204169981206,
+              -0.0011039506068446833,
+              -1.812343379237968
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -6.952018256168877e-07,
+              8.608398404576903e-10
+            ],
+            "tip_transverse_deflection_m": 6.952023585879758e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.0014452041699811735,
+              -0.001103950606844692,
+              -1.8123433792379682
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13564854187300554,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "85979c7378c8d23830f195b2b72d3b69c1452eae3b823d3c345b002248b058ee",
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "q_rad": [
+            -0.10277956373800767,
+            -0.6723578227059797,
+            1.3246778869603661,
+            -0.009751981328591027,
+            -0.31646141731812705,
+            2.202646941936852e-18
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.3261924811649184,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "ec211098907761e325c0044362a8c8c8c34d9779142cd2da97a0004fb15a9186",
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "q_rad": [
+            -0.10277956373800767,
+            -0.6723578227059797,
+            1.3246778869603661,
+            -0.009751981328591027,
+            -0.31646141731812705,
+            2.202646941936852e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        }
+      ],
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.002
+      },
+      "source_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "wall_mm": 2
+    },
+    {
+      "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "length_m": 0.14546153846153848,
+      "mass_kg": 0.26863836923076934,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "peaks": {
+        "extreme_root_normal_stress_pa": {
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "sample": 1,
+          "value": 147546.32373642785
+        },
+        "tip_transverse_deflection_m": {
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "sample": 1,
+          "value": 4.93834301489902e-07
+        }
+      },
+      "rows": [
+        {
+          "accepted": true,
+          "goal_error_m": 0.0002263147318633427,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "5ee29f58818bfc4371822765baff006df861cc315085855daf5c81b55715a241",
+          "policy": "clone",
+          "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+          "q_rad": [
+            -0.07582539128827297,
+            -1.2030876365957177,
+            1.87681443232274,
+            -0.007683841443173396,
+            -0.22953021227194317,
+            -3.461538976148202e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 1.8151682508811944,
+            "downstream_link_moment_nm": [
+              0.00027943215025230336,
+              -0.00022308134517472404,
+              -0.8760797595330125
+            ],
+            "extreme_root_normal_stress_pa": 144282.74676141722,
+            "forearm_self_moment_nm": [
+              -2.1745191672001033e-18,
+              1.7360016035707438e-18,
+              -0.14973970022831795
+            ],
+            "jacobian_elbow_holding_nm": 1.815168133206166,
+            "maximum_signed_corner_pa": 127351.90619885895,
+            "minimum_signed_corner_pa": -144282.74676141722,
+            "payload_moment_nm": [
+              0.0005392752354325669,
+              -0.0004305239924292547,
+              -0.7893486734448353
+            ],
+            "projected_elbow_holding_nm": 1.815168133206166,
+            "root_force_local_n": [
+              -5.790347472394928,
+              -7.253001113347381,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0008187073856848681,
+              -0.000653605337603977,
+              -1.815168133206166
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -4.807085836204657e-07,
+              3.594057376654302e-10
+            ],
+            "tip_transverse_deflection_m": 4.807087179767791e-07,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.0008187073856846805,
+              -0.000653605337603981,
+              -1.8151681332061655
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00015954180705275313,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "442eaffb4da19ddfc0f4310bc6039bd6e32d22fead8dab6fe4fb97f3ff059a90",
+          "policy": "clone",
+          "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+          "q_rad": [
+            -0.10274208423225534,
+            -0.6732467977858541,
+            1.3256227924906379,
+            -0.009750144941183713,
+            -0.3163105445213314,
+            -1.4753061643944179e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 1.8612213737065022,
+            "downstream_link_moment_nm": [
+              0.000492919938628157,
+              -0.0003765712631046568,
+              -0.8961121047532736
+            ],
+            "extreme_root_normal_stress_pa": 147539.67376673326,
+            "forearm_self_moment_nm": [
+              2.7256200734006247e-18,
+              -2.082265522957789e-18,
+              -0.15225771467873978
+            ],
+            "jacobian_elbow_holding_nm": 1.861221046688973,
+            "maximum_signed_corner_pa": 131065.45704222476,
+            "minimum_signed_corner_pa": -147539.67376673326,
+            "payload_moment_nm": [
+              0.0009512846525107832,
+              -0.0007267437064222608,
+              -0.8128512272569596
+            ],
+            "projected_elbow_holding_nm": 1.8612210466889734,
+            "root_force_local_n": [
+              -5.6341821197819115,
+              -7.374967175684139,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0014442045911389428,
+              -0.0011033149695269197,
+              -1.8612210466889731
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -4.938074424674981e-07,
+              6.066929195434398e-10
+            ],
+            "tip_transverse_deflection_m": 4.93807815159491e-07,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.001444204591139031,
+              -0.001103314969526925,
+              -1.8612210466889731
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13571183369122092,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "bbddaa4c4df2666f3e01d379a238d5b604a5f07ccee5fa2b8bf24a5a796b8960",
+          "policy": "clone",
+          "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+          "q_rad": [
+            -0.10274208423225534,
+            -0.6732467977858541,
+            1.3256227924906379,
+            -0.009750144941183713,
+            -0.3163105445213314,
+            -1.4753061643944179e-18
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.32629422002173625,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "359eca9d1c4223c5f58b81d4e82ddbfb5900458130afc881b538130d01270c0b",
+          "policy": "clone",
+          "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+          "q_rad": [
+            -0.10274208423225534,
+            -0.6732467977858541,
+            1.3256227924906379,
+            -0.009750144941183713,
+            -0.3163105445213314,
+            -1.4753061643944179e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 2.0310807180166757e-07,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "8638ccddeab20e6e31c52ef029ca95aeab91b7facdc8134a896de361a4fd4334",
+          "policy": "teacher",
+          "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+          "q_rad": [
+            -0.07605090079320315,
+            -1.20411264546842,
+            1.8778809622883497,
+            -0.007706985559352063,
+            -0.22934956135313725,
+            1.3881123048464168e-18
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 1.8150687779704513,
+            "downstream_link_moment_nm": [
+              0.0002800478082057539,
+              -0.00022359188789119588,
+              -0.8760373041563234
+            ],
+            "extreme_root_normal_stress_pa": 144275.88339472105,
+            "forearm_self_moment_nm": [
+              3.1909185408201575e-18,
+              -2.5476489361588233e-18,
+              -0.14973473654676836
+            ],
+            "jacobian_elbow_holding_nm": 1.8150686597497068,
+            "maximum_signed_corner_pa": 127344.1622837952,
+            "minimum_signed_corner_pa": -144275.88339472105,
+            "payload_moment_nm": [
+              0.0005404633917971597,
+              -0.0004315092872257772,
+              -0.7892966190466151
+            ],
+            "projected_elbow_holding_nm": 1.815068659749707,
+            "root_force_local_n": [
+              -5.790648619936643,
+              -7.252760685539991,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0008205112000029168,
+              -0.0006551011751169756,
+              -1.815068659749707
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -4.80679955473404e-07,
+              3.6022827162262846e-10
+            ],
+            "tip_transverse_deflection_m": 4.806800904534338e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.0008205112000030379,
+              -0.0006551011751169816,
+              -1.8150686597497068
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 2.604238463461623e-06,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "7f36de8955959c60770dff93e5ef3129b2840c7e1ff1f67581413a90a36bea83",
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "q_rad": [
+            -0.10277956373800767,
+            -0.6723578227059797,
+            1.3246778869603661,
+            -0.009751981328591027,
+            -0.31646141731812705,
+            2.202646941936852e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 1.861317578611632,
+            "downstream_link_moment_nm": [
+              0.000493261103823596,
+              -0.00037678821180402383,
+              -0.8961560860413982
+            ],
+            "extreme_root_normal_stress_pa": 147546.32373642785,
+            "forearm_self_moment_nm": [
+              -3.813619649081411e-18,
+              2.9131162318283237e-18,
+              -0.15226422020620586
+            ],
+            "jacobian_elbow_holding_nm": 1.8613172512341163,
+            "maximum_signed_corner_pa": 131073.31313486685,
+            "minimum_signed_corner_pa": -147546.32373642785,
+            "payload_moment_nm": [
+              0.0009519430661576127,
+              -0.0007271623950406614,
+              -0.8128969449865121
+            ],
+            "projected_elbow_holding_nm": 1.8613172512341163,
+            "root_force_local_n": [
+              -5.633769625733858,
+              -7.375282286492312,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.001445204169981205,
+              -0.0011039506068446824,
+              -1.8613172512341163
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -4.938339283883697e-07,
+              6.070424449924169e-10
+            ],
+            "tip_transverse_deflection_m": 4.93834301489902e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.0014452041699810625,
+              -0.001103950606844678,
+              -1.861317251234116
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13564854187300554,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "85979c7378c8d23830f195b2b72d3b69c1452eae3b823d3c345b002248b058ee",
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "q_rad": [
+            -0.10277956373800767,
+            -0.6723578227059797,
+            1.3246778869603661,
+            -0.009751981328591027,
+            -0.31646141731812705,
+            2.202646941936852e-18
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.3261924811649184,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "ec211098907761e325c0044362a8c8c8c34d9779142cd2da97a0004fb15a9186",
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "q_rad": [
+            -0.10277956373800767,
+            -0.6723578227059797,
+            1.3246778869603661,
+            -0.009751981328591027,
+            -0.31646141731812705,
+            2.202646941936852e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        }
+      ],
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.003
+      },
+      "source_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "wall_mm": 3
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "length_m": 0.14546153846153848,
+      "mass_kg": 0.35190055384615393,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "peaks": {
+        "extreme_root_normal_stress_pa": {
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "sample": 1,
+          "value": 119182.34139518447
+        },
+        "tip_transverse_deflection_m": {
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "sample": 1,
+          "value": 3.943857957136746e-07
+        }
+      },
+      "rows": [
+        {
+          "accepted": true,
+          "goal_error_m": 0.0002263147318633427,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "5ee29f58818bfc4371822765baff006df861cc315085855daf5c81b55715a241",
+          "policy": "clone",
+          "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+          "q_rad": [
+            -0.07582539128827297,
+            -1.2030876365957177,
+            1.87681443232274,
+            -0.007683841443173396,
+            -0.22953021227194317,
+            -3.461538976148202e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 1.8615787983106304,
+            "downstream_link_moment_nm": [
+              0.00027943215025230336,
+              -0.00022308134517472404,
+              -0.8760797595330125
+            ],
+            "extreme_root_normal_stress_pa": 116579.37013023096,
+            "forearm_self_moment_nm": [
+              -2.8484929441685557e-18,
+              2.2740605801160615e-18,
+              -0.19615025059148075
+            ],
+            "jacobian_elbow_holding_nm": 1.8615786835693287,
+            "maximum_signed_corner_pa": 102517.36447952988,
+            "minimum_signed_corner_pa": -116579.37013023096,
+            "payload_moment_nm": [
+              0.0005392752354325669,
+              -0.0004305239924292547,
+              -0.7893486734448353
+            ],
+            "projected_elbow_holding_nm": 1.8615786835693287,
+            "root_force_local_n": [
+              -6.2997785315140815,
+              -7.891115502264479,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0008187073856848674,
+              -0.0006536053376039765,
+              -1.8615786835693284
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -3.839632699617437e-07,
+              2.8518900069524723e-10
+            ],
+            "tip_transverse_deflection_m": 3.8396337587389895e-07,
+            "verification_error_nm": 1.8691645453650096e-16,
+            "virtual_work_moment_nm": [
+              0.0008187073856846805,
+              -0.0006536053376039741,
+              -1.8615786835693284
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00015954180705275313,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "442eaffb4da19ddfc0f4310bc6039bd6e32d22fead8dab6fe4fb97f3ff059a90",
+          "policy": "clone",
+          "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+          "q_rad": [
+            -0.10274208423225534,
+            -0.6732467977858541,
+            1.3256227924906379,
+            -0.009750144941183713,
+            -0.3163105445213314,
+            -1.4753061643944179e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 1.908412353210539,
+            "downstream_link_moment_nm": [
+              0.000492919938628157,
+              -0.0003765712631046568,
+              -0.8961121047532736
+            ],
+            "extreme_root_normal_stress_pa": 119177.01887650536,
+            "forearm_self_moment_nm": [
+              3.5704029031680696e-18,
+              -2.7276460651610797e-18,
+              -0.1994487022692263
+            ],
+            "jacobian_elbow_holding_nm": 1.9084120342794597,
+            "maximum_signed_corner_pa": 105494.26474419022,
+            "minimum_signed_corner_pa": -119177.01887650536,
+            "payload_moment_nm": [
+              0.0009512846525107832,
+              -0.0007267437064222608,
+              -0.8128512272569596
+            ],
+            "projected_elbow_holding_nm": 1.9084120342794597,
+            "root_force_local_n": [
+              -6.12987385127718,
+              -8.023812060587709,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0014442045911389437,
+              -0.0011033149695269203,
+              -1.9084120342794595
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -3.9436441475416655e-07,
+              4.814117564660069e-10
+            ],
+            "tip_transverse_deflection_m": 3.943647085905071e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.00144420459113892,
+              -0.001103314969526925,
+              -1.9084120342794597
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13571183369122092,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "bbddaa4c4df2666f3e01d379a238d5b604a5f07ccee5fa2b8bf24a5a796b8960",
+          "policy": "clone",
+          "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+          "q_rad": [
+            -0.10274208423225534,
+            -0.6732467977858541,
+            1.3256227924906379,
+            -0.009750144941183713,
+            -0.3163105445213314,
+            -1.4753061643944179e-18
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.32629422002173625,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "359eca9d1c4223c5f58b81d4e82ddbfb5900458130afc881b538130d01270c0b",
+          "policy": "clone",
+          "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+          "q_rad": [
+            -0.10274208423225534,
+            -0.6732467977858541,
+            1.3256227924906379,
+            -0.009750144941183713,
+            -0.3163105445213314,
+            -1.4753061643944179e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 2.0310807180166757e-07,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "8638ccddeab20e6e31c52ef029ca95aeab91b7facdc8134a896de361a4fd4334",
+          "policy": "teacher",
+          "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+          "q_rad": [
+            -0.07605090079320315,
+            -1.20411264546842,
+            1.8778809622883497,
+            -0.007706985559352063,
+            -0.22934956135313725,
+            1.3881123048464168e-18
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 1.8614777869352137,
+            "downstream_link_moment_nm": [
+              0.0002800478082057539,
+              -0.00022359188789119588,
+              -0.8760373041563234
+            ],
+            "extreme_root_normal_stress_pa": 116573.90207453708,
+            "forearm_self_moment_nm": [
+              4.179916685050966e-18,
+              -3.3372711210501538e-18,
+              -0.19614374845892463
+            ],
+            "jacobian_elbow_holding_nm": 1.8614776716618628,
+            "maximum_signed_corner_pa": 102511.16507939536,
+            "minimum_signed_corner_pa": -116573.90207453708,
+            "payload_moment_nm": [
+              0.0005404633917971597,
+              -0.0004315092872257772,
+              -0.7892966190466151
+            ],
+            "projected_elbow_holding_nm": 1.8614776716618633,
+            "root_force_local_n": [
+              -6.300106173823487,
+              -7.890853921772704,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0008205112000029178,
+              -0.0006551011751169764,
+              -1.8614776716618633
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -3.8394055902885227e-07,
+              2.858416826441082e-10
+            ],
+            "tip_transverse_deflection_m": 3.8394066543263575e-07,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.0008205112000029269,
+              -0.0006551011751169747,
+              -1.861477671661863
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 2.604238463461623e-06,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "7f36de8955959c60770dff93e5ef3129b2840c7e1ff1f67581413a90a36bea83",
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "q_rad": [
+            -0.10277956373800767,
+            -0.6723578227059797,
+            1.3246778869603661,
+            -0.009751981328591027,
+            -0.31646141731812705,
+            2.202646941936852e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 1.908510574439912,
+            "downstream_link_moment_nm": [
+              0.000493261103823596,
+              -0.00037678821180402383,
+              -0.8961560860413982
+            ],
+            "extreme_root_normal_stress_pa": 119182.34139518447,
+            "forearm_self_moment_nm": [
+              -4.995618721603719e-18,
+              3.816011906020728e-18,
+              -0.19945722412976669
+            ],
+            "jacobian_elbow_holding_nm": 1.9085102551576774,
+            "maximum_signed_corner_pa": 105500.5890151238,
+            "minimum_signed_corner_pa": -119182.34139518447,
+            "payload_moment_nm": [
+              0.0009519430661576127,
+              -0.0007271623950406614,
+              -0.8128969449865121
+            ],
+            "projected_elbow_holding_nm": 1.908510255157677,
+            "root_force_local_n": [
+              -6.12942506626718,
+              -8.024154894642804,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0014452041699812039,
+              -0.0011039506068446813,
+              -1.908510255157677
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -3.943855015543979e-07,
+              4.81689105442567e-10
+            ],
+            "tip_transverse_deflection_m": 3.943857957136746e-07,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.0014452041699810625,
+              -0.001103950606844692,
+              -1.9085102551576767
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13564854187300554,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "85979c7378c8d23830f195b2b72d3b69c1452eae3b823d3c345b002248b058ee",
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "q_rad": [
+            -0.10277956373800767,
+            -0.6723578227059797,
+            1.3246778869603661,
+            -0.009751981328591027,
+            -0.31646141731812705,
+            2.202646941936852e-18
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.3261924811649184,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "ec211098907761e325c0044362a8c8c8c34d9779142cd2da97a0004fb15a9186",
+          "policy": "teacher",
+          "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+          "q_rad": [
+            -0.10277956373800767,
+            -0.6723578227059797,
+            1.3246778869603661,
+            -0.009751981328591027,
+            -0.31646141731812705,
+            2.202646941936852e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        }
+      ],
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.004
+      },
+      "source_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "wall_mm": 4
+    },
+    {
+      "design_sha256": "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9",
+      "length_m": 0.16546153846153847,
+      "mass_kg": 0.2072902153846156,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "peaks": {
+        "extreme_root_normal_stress_pa": {
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "sample": 1,
+          "value": 218080.3674074746
+        },
+        "tip_transverse_deflection_m": {
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "sample": 1,
+          "value": 9.4166302645897e-07
+        }
+      },
+      "rows": [
+        {
+          "accepted": true,
+          "goal_error_m": 0.0002593607081514622,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "5dd3b3b727aac4d289d4416c815cbeecc62f14c8e7ee3d250de7b83d1e46c8d4",
+          "policy": "clone",
+          "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+          "q_rad": [
+            -0.07539822391061791,
+            -1.2988341079929193,
+            1.986324841941117,
+            -0.008742595900724785,
+            -0.305916109779615,
+            -6.505552009510717e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 1.9007274645454204,
+            "downstream_link_moment_nm": [
+              0.0004161832439413119,
+              -0.0003417390021419379,
+              -0.938392345403918
+            ],
+            "extreme_root_normal_stress_pa": 215379.87189522776,
+            "forearm_self_moment_nm": [
+              1.6586122187279993e-19,
+              -1.3619300940632324e-19,
+              -0.12997403361028692
+            ],
+            "jacobian_elbow_holding_nm": 1.9007272008248846,
+            "maximum_signed_corner_pa": 191639.1917803216,
+            "minimum_signed_corner_pa": -215379.87189522776,
+            "payload_moment_nm": [
+              0.000803190744718869,
+              -0.0006595210346060264,
+              -0.8323608218106796
+            ],
+            "projected_elbow_holding_nm": 1.9007272008248848,
+            "root_force_local_n": [
+              -5.5078377866582375,
+              -6.707662229908101,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.001219373988660181,
+              -0.0010012600367479644,
+              -1.9007272008248846
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -9.281134344644093e-07,
+              1.0102232545376964e-09
+            ],
+            "tip_transverse_deflection_m": 9.281139842628951e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.0012193739886602328,
+              -0.0010012600367479696,
+              -1.9007272008248846
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00015840459433248745,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "6d63a13284b1d2464e3cc8a46dd58baef059df0ad360d13391ce221626f7d400",
+          "policy": "clone",
+          "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+          "q_rad": [
+            -0.10247331498699117,
+            -0.7761044056237298,
+            1.4497346836462073,
+            -0.011293390286992413,
+            -0.34677938282401494,
+            -1.2979948125148087e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 1.9272702109554476,
+            "downstream_link_moment_nm": [
+              0.0006135426754726704,
+              -0.0004897175706140779,
+              -0.9507202429492755
+            ],
+            "extreme_root_normal_stress_pa": 218074.3735349895,
+            "forearm_self_moment_nm": [
+              1.4680728384419915e-19,
+              -1.1717865645979016e-19,
+              -0.13144076013091793
+            ],
+            "jacobian_elbow_holding_nm": 1.9272696768543143,
+            "maximum_signed_corner_pa": 194736.6991656211,
+            "minimum_signed_corner_pa": -218074.3735349895,
+            "payload_moment_nm": [
+              0.001184074096215148,
+              -0.0009451044124662058,
+              -0.8451086737741205
+            ],
+            "projected_elbow_holding_nm": 1.927269676854314,
+            "root_force_local_n": [
+              -5.414340453693477,
+              -6.783356626786944,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0017976167716878186,
+              -0.0014348219830802838,
+              -1.927269676854314
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -9.416319210974503e-07,
+              1.44766642054092e-09
+            ],
+            "tip_transverse_deflection_m": 9.416330339191271e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.0017976167716877711,
+              -0.0014348219830802866,
+              -1.9272696768543138
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13571080855937848,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "86ef69d1f30b0a7c0283c3c494bedae9118da57514b59c40211f9b73fe69f6b6",
+          "policy": "clone",
+          "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+          "q_rad": [
+            -0.10247331498699117,
+            -0.7761044056237298,
+            1.4497346836462073,
+            -0.011293390286992413,
+            -0.34677938282401494,
+            -1.2979948125148087e-18
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.32629301283786855,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "703333c63a1d391fdcb030c7a7b7ebdef1c56a778cb04eb13a40f5403f85c02f",
+          "policy": "clone",
+          "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+          "q_rad": [
+            -0.10247331498699117,
+            -0.7761044056237298,
+            1.4497346836462073,
+            -0.011293390286992413,
+            -0.34677938282401494,
+            -1.2979948125148087e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 6.570367729990195e-05,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "93cb15445fd099aa28b7dd8457ebf47a979ffa5c6f1eadf493a4fd06b520b499",
+          "policy": "teacher",
+          "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+          "q_rad": [
+            -0.07562686441299402,
+            -1.300032866356439,
+            1.9875454827075318,
+            -0.008771934577796311,
+            -0.30582544274069445,
+            5.818069178496287e-20
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 1.9006781590556656,
+            "downstream_link_moment_nm": [
+              0.00041745246935232796,
+              -0.00034279649079667183,
+              -0.9383703117473687
+            ],
+            "extreme_root_normal_stress_pa": 215375.31194154389,
+            "forearm_self_moment_nm": [
+              -3.340569569051489e-19,
+              2.7431518786070747e-19,
+              -0.12997169817762505
+            ],
+            "jacobian_elbow_holding_nm": 1.9006778936935895,
+            "maximum_signed_corner_pa": 191633.99916091055,
+            "minimum_signed_corner_pa": -215375.31194154389,
+            "payload_moment_nm": [
+              0.0008056402188817966,
+              -0.0006615618786632585,
+              -0.8323358837685957
+            ],
+            "projected_elbow_holding_nm": 1.9006778936935893,
+            "root_force_local_n": [
+              -5.507984565106941,
+              -6.707541703576636,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0012230926882341243,
+              -0.00100435836945993,
+              -1.9006778936935893
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -9.280876979838766e-07,
+              1.0133493233320619e-09
+            ],
+            "tip_transverse_deflection_m": 9.280882512055965e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.001223092688234062,
+              -0.0010043583694599179,
+              -1.9006778936935893
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 1.3086064419506675e-06,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "52d9182fedf028dfea444c30f373bafeecfd48b4ca4abd674c9534f7424e4bbb",
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "q_rad": [
+            -0.10251106428880444,
+            -0.7752582744381545,
+            1.4488531177515709,
+            -0.011296244232940506,
+            -0.346856631170505,
+            5.42339097996594e-19
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 1.9273303395351689,
+            "downstream_link_moment_nm": [
+              0.0006138462582790448,
+              -0.0004899242762476655,
+              -0.950749049943592
+            ],
+            "extreme_root_normal_stress_pa": 218080.3674074746,
+            "forearm_self_moment_nm": [
+              -3.0809872575084256e-19,
+              2.45900407782061e-19,
+              -0.1314444776242956
+            ],
+            "jacobian_elbow_holding_nm": 1.9273298049997374,
+            "maximum_signed_corner_pa": 194743.72911425983,
+            "minimum_signed_corner_pa": -218080.3674074746,
+            "payload_moment_nm": [
+              0.0011846599797265178,
+              -0.0009455033330239025,
+              -0.8451362774318503
+            ],
+            "projected_elbow_holding_nm": 1.9273298049997376,
+            "root_force_local_n": [
+              -5.4141000840258275,
+              -6.783548478106985,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0017985062380055624,
+              -0.0014354276092715676,
+              -1.9273298049997378
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -9.416619127331433e-07,
+              1.4482774682603314e-09
+            ],
+            "tip_transverse_deflection_m": 9.4166302645897e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.0017985062380057038,
+              -0.0014354276092715668,
+              -1.9273298049997378
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13564745065116574,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "9f09bbc365928d04a63c737baaf24ee61e270c2110d386dd8ffa666672592e8a",
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "q_rad": [
+            -0.10251106428880444,
+            -0.7752582744381545,
+            1.4488531177515709,
+            -0.011296244232940506,
+            -0.346856631170505,
+            5.42339097996594e-19
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.3261912274073868,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "115a3abb120a5c568e6c0a8f7b924fb03124da8ad2b8c2e4d15a0cc1d2a3482b",
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "q_rad": [
+            -0.10251106428880444,
+            -0.7752582744381545,
+            1.4488531177515709,
+            -0.011296244232940506,
+            -0.346856631170505,
+            5.42339097996594e-19
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        }
+      ],
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.002
+      },
+      "source_design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "wall_mm": 2
+    },
+    {
+      "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+      "length_m": 0.16546153846153847,
+      "mass_kg": 0.3055743692307693,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "peaks": {
+        "extreme_root_normal_stress_pa": {
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "sample": 1,
+          "value": 157732.6333979262
+        },
+        "tip_transverse_deflection_m": {
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "sample": 1,
+          "value": 6.712163304968363e-07
+        }
+      },
+      "rows": [
+        {
+          "accepted": true,
+          "goal_error_m": 0.0002593607081514622,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "5dd3b3b727aac4d289d4416c815cbeecc62f14c8e7ee3d250de7b83d1e46c8d4",
+          "policy": "clone",
+          "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+          "q_rad": [
+            -0.07539822391061791,
+            -1.2988341079929193,
+            1.986324841941117,
+            -0.008742595900724785,
+            -0.305916109779615,
+            -6.505552009510717e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 1.9623530756477436,
+            "downstream_link_moment_nm": [
+              0.0004161832439413119,
+              -0.0003417390021419379,
+              -0.938392345403918
+            ],
+            "extreme_root_normal_stress_pa": 155803.63094306827,
+            "forearm_self_moment_nm": [
+              2.445023184504204e-19,
+              -2.0076728110759706e-19,
+              -0.19159965299447454
+            ],
+            "jacobian_elbow_holding_nm": 1.9623528202090719,
+            "maximum_signed_corner_pa": 137910.3868146234,
+            "minimum_signed_corner_pa": -155803.63094306827,
+            "payload_moment_nm": [
+              0.000803190744718869,
+              -0.0006595210346060264,
+              -0.8323608218106796
+            ],
+            "projected_elbow_holding_nm": 1.9623528202090719,
+            "root_force_local_n": [
+              -6.119489491928143,
+              -7.45255581614189,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0012193739886601812,
+              -0.0010012600367479646,
+              -1.9623528202090719
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -6.615998958652976e-07,
+              7.123838437783139e-10
+            ],
+            "tip_transverse_deflection_m": 6.616002793981525e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.0012193739886602328,
+              -0.0010012600367479696,
+              -1.962352820209072
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00015840459433248745,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "6d63a13284b1d2464e3cc8a46dd58baef059df0ad360d13391ce221626f7d400",
+          "policy": "clone",
+          "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+          "q_rad": [
+            -0.10247331498699117,
+            -0.7761044056237298,
+            1.4497346836462073,
+            -0.011293390286992413,
+            -0.34677938282401494,
+            -1.2979948125148087e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 1.98959124428758,
+            "downstream_link_moment_nm": [
+              0.0006135426754726704,
+              -0.0004897175706140779,
+              -0.9507202429492755
+            ],
+            "extreme_root_normal_stress_pa": 157728.3398956541,
+            "forearm_self_moment_nm": [
+              2.1641418566687963e-19,
+              -1.7273750219503536e-19,
+              -0.19376181019299094
+            ],
+            "jacobian_elbow_holding_nm": 1.9895907269163873,
+            "maximum_signed_corner_pa": 140138.83939018767,
+            "minimum_signed_corner_pa": -157728.3398956541,
+            "payload_moment_nm": [
+              0.001184074096215148,
+              -0.0009451044124662058,
+              -0.8451086737741205
+            ],
+            "projected_elbow_holding_nm": 1.9895907269163868,
+            "root_force_local_n": [
+              -6.015609172869526,
+              -7.536656162637199,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0017976167716878188,
+              -0.001434821983080284,
+              -1.989590726916387
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -6.711942219805924e-07,
+              1.0208576812515368e-09
+            ],
+            "tip_transverse_deflection_m": 6.711949983205612e-07,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.0017976167716878821,
+              -0.0014348219830802866,
+              -1.9895907269163868
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13571080855937848,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "86ef69d1f30b0a7c0283c3c494bedae9118da57514b59c40211f9b73fe69f6b6",
+          "policy": "clone",
+          "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+          "q_rad": [
+            -0.10247331498699117,
+            -0.7761044056237298,
+            1.4497346836462073,
+            -0.011293390286992413,
+            -0.34677938282401494,
+            -1.2979948125148087e-18
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.32629301283786855,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "703333c63a1d391fdcb030c7a7b7ebdef1c56a778cb04eb13a40f5403f85c02f",
+          "policy": "clone",
+          "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+          "q_rad": [
+            -0.10247331498699117,
+            -0.7761044056237298,
+            1.4497346836462073,
+            -0.011293390286992413,
+            -0.34677938282401494,
+            -1.2979948125148087e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 6.570367729990195e-05,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "93cb15445fd099aa28b7dd8457ebf47a979ffa5c6f1eadf493a4fd06b520b499",
+          "policy": "teacher",
+          "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+          "q_rad": [
+            -0.07562686441299402,
+            -1.300032866356439,
+            1.9875454827075318,
+            -0.008771934577796311,
+            -0.30582544274069445,
+            5.818069178496287e-20
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 1.9623026627891635,
+            "downstream_link_moment_nm": [
+              0.00041745246935232796,
+              -0.00034279649079667183,
+              -0.9383703117473687
+            ],
+            "extreme_root_normal_stress_pa": 155800.38064310094,
+            "forearm_self_moment_nm": [
+              -4.924460312998312e-19,
+              4.043784234843185e-19,
+              -0.19159621024460233
+            ],
+            "jacobian_elbow_holding_nm": 1.9623024057605665,
+            "maximum_signed_corner_pa": 137906.65967733494,
+            "minimum_signed_corner_pa": -155800.38064310094,
+            "payload_moment_nm": [
+              0.0008056402188817966,
+              -0.0006615618786632585,
+              -0.8323358837685957
+            ],
+            "projected_elbow_holding_nm": 1.9623024057605667,
+            "root_force_local_n": [
+              -6.119652570291971,
+              -7.452421905223035,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.001223092688234124,
+              -0.00100435836945993,
+              -1.9623024057605667
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -6.615816754622254e-07,
+              7.145882682890767e-10
+            ],
+            "tip_transverse_deflection_m": 6.615820613830143e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.001223092688234173,
+              -0.0010043583694599179,
+              -1.9623024057605667
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 1.3086064419506675e-06,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "52d9182fedf028dfea444c30f373bafeecfd48b4ca4abd674c9534f7424e4bbb",
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "q_rad": [
+            -0.10251106428880444,
+            -0.7752582744381545,
+            1.4488531177515709,
+            -0.011296244232940506,
+            -0.346856631170505,
+            5.42339097996594e-19
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 1.9896531354583635,
+            "downstream_link_moment_nm": [
+              0.0006138462582790448,
+              -0.0004899242762476655,
+              -0.950749049943592
+            ],
+            "extreme_root_normal_stress_pa": 157732.6333979262,
+            "forearm_self_moment_nm": [
+              -4.541800181327073e-19,
+              3.6249111836838283e-19,
+              -0.19376729029098735
+            ],
+            "jacobian_elbow_holding_nm": 1.989652617666429,
+            "maximum_signed_corner_pa": 140143.9137784101,
+            "minimum_signed_corner_pa": -157732.6333979262,
+            "payload_moment_nm": [
+              0.0011846599797265178,
+              -0.0009455033330239025,
+              -0.8451362774318503
+            ],
+            "projected_elbow_holding_nm": 1.9896526176664293,
+            "root_force_local_n": [
+              -6.015342109874513,
+              -7.536869319266439,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0017985062380055622,
+              -0.0014354276092715676,
+              -1.9896526176664295
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -6.712155535260497e-07,
+              1.021288576621576e-09
+            ],
+            "tip_transverse_deflection_m": 6.712163304968363e-07,
+            "verification_error_nm": 2.220446049250313e-16,
+            "virtual_work_moment_nm": [
+              0.0017985062380054817,
+              -0.0014354276092715668,
+              -1.9896526176664295
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13564745065116574,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "9f09bbc365928d04a63c737baaf24ee61e270c2110d386dd8ffa666672592e8a",
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "q_rad": [
+            -0.10251106428880444,
+            -0.7752582744381545,
+            1.4488531177515709,
+            -0.011296244232940506,
+            -0.346856631170505,
+            5.42339097996594e-19
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.3261912274073868,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "115a3abb120a5c568e6c0a8f7b924fb03124da8ad2b8c2e4d15a0cc1d2a3482b",
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "q_rad": [
+            -0.10251106428880444,
+            -0.7752582744381545,
+            1.4488531177515709,
+            -0.011296244232940506,
+            -0.346856631170505,
+            5.42339097996594e-19
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        }
+      ],
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.003
+      },
+      "source_design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "wall_mm": 3
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "length_m": 0.16546153846153847,
+      "mass_kg": 0.4002845538461539,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "peaks": {
+        "extreme_root_normal_stress_pa": {
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "sample": 1,
+          "value": 128031.12568054529
+        },
+        "tip_transverse_deflection_m": {
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "sample": 1,
+          "value": 5.377689895023339e-07
+        }
+      },
+      "rows": [
+        {
+          "accepted": true,
+          "goal_error_m": 0.0002593607081514622,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "5dd3b3b727aac4d289d4416c815cbeecc62f14c8e7ee3d250de7b83d1e46c8d4",
+          "policy": "clone",
+          "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+          "q_rad": [
+            -0.07539822391061791,
+            -1.2988341079929193,
+            1.986324841941117,
+            -0.008742595900724785,
+            -0.305916109779615,
+            -6.505552009510717e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 2.0217377559149377,
+            "downstream_link_moment_nm": [
+              0.0004161832439413119,
+              -0.0003417390021419379,
+              -0.938392345403918
+            ],
+            "extreme_root_normal_stress_pa": 126481.88201119294,
+            "forearm_self_moment_nm": [
+              3.202837387888548e-19,
+              -2.6299339747427917e-19,
+              -0.2509843407646918
+            ],
+            "jacobian_elbow_holding_nm": 2.021737507979289,
+            "maximum_signed_corner_pa": 111506.66032144648,
+            "minimum_signed_corner_pa": -126481.88201119294,
+            "payload_moment_nm": [
+              0.000803190744718869,
+              -0.0006595210346060264,
+              -0.8323608218106796
+            ],
+            "projected_elbow_holding_nm": 2.021737507979289,
+            "root_force_local_n": [
+              -6.708899317006416,
+              -8.170362362876268,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0012193739886601812,
+              -0.0010012600367479646,
+              -2.021737507979289
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -5.300954279603305e-07,
+              5.652776659556318e-10
+            ],
+            "tip_transverse_deflection_m": 5.300957293577129e-07,
+            "verification_error_nm": 5.941427905220564e-17,
+            "virtual_work_moment_nm": [
+              0.0012193739886601218,
+              -0.0010012600367479557,
+              -2.021737507979289
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00015840459433248745,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "6d63a13284b1d2464e3cc8a46dd58baef059df0ad360d13391ce221626f7d400",
+          "policy": "clone",
+          "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+          "q_rad": [
+            -0.10247331498699117,
+            -0.7761044056237298,
+            1.4497346836462073,
+            -0.011293390286992413,
+            -0.34677938282401494,
+            -1.2979948125148087e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 2.0496460591883694,
+            "downstream_link_moment_nm": [
+              0.0006135426754726704,
+              -0.0004897175706140779,
+              -0.9507202429492755
+            ],
+            "extreme_root_normal_stress_pa": 128027.6683116148,
+            "forearm_self_moment_nm": [
+              2.8348992742328086e-19,
+              -2.262760262671808e-19,
+              -0.2538166402528068
+            ],
+            "jacobian_elbow_holding_nm": 2.049645556976203,
+            "maximum_signed_corner_pa": 113306.65586745268,
+            "minimum_signed_corner_pa": -128027.6683116148,
+            "payload_moment_nm": [
+              0.001184074096215148,
+              -0.0009451044124662058,
+              -0.8451086737741205
+            ],
+            "projected_elbow_holding_nm": 2.049645556976203,
+            "root_force_local_n": [
+              -6.59501357498463,
+              -8.262562988092899,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0017976167716878188,
+              -0.001434821983080284,
+              -2.049645556976203
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -5.377513228836971e-07,
+              8.100521262106616e-10
+            ],
+            "tip_transverse_deflection_m": 5.3775193300221e-07,
+            "verification_error_nm": 4.7704895589362195e-17,
+            "virtual_work_moment_nm": [
+              0.0017976167716877711,
+              -0.0014348219830802866,
+              -2.049645556976203
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13571080855937848,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "86ef69d1f30b0a7c0283c3c494bedae9118da57514b59c40211f9b73fe69f6b6",
+          "policy": "clone",
+          "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+          "q_rad": [
+            -0.10247331498699117,
+            -0.7761044056237298,
+            1.4497346836462073,
+            -0.011293390286992413,
+            -0.34677938282401494,
+            -1.2979948125148087e-18
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.32629301283786855,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "703333c63a1d391fdcb030c7a7b7ebdef1c56a778cb04eb13a40f5403f85c02f",
+          "policy": "clone",
+          "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+          "q_rad": [
+            -0.10247331498699117,
+            -0.7761044056237298,
+            1.4497346836462073,
+            -0.011293390286992413,
+            -0.34677938282401494,
+            -1.2979948125148087e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 6.570367729990195e-05,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "93cb15445fd099aa28b7dd8457ebf47a979ffa5c6f1eadf493a4fd06b520b499",
+          "policy": "teacher",
+          "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+          "q_rad": [
+            -0.07562686441299402,
+            -1.300032866356439,
+            1.9875454827075318,
+            -0.008771934577796311,
+            -0.30582544274069445,
+            5.818069178496287e-20
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 2.0216862759584697,
+            "downstream_link_moment_nm": [
+              0.00041745246935232796,
+              -0.00034279649079667183,
+              -0.9383703117473687
+            ],
+            "extreme_root_normal_stress_pa": 126479.27694337221,
+            "forearm_self_moment_nm": [
+              -6.450755029892526e-19,
+              5.297120869034347e-19,
+              -0.25097983096368953
+            ],
+            "jacobian_elbow_holding_nm": 2.021686026479654,
+            "maximum_signed_corner_pa": 111503.65617872673,
+            "minimum_signed_corner_pa": -126479.27694337221,
+            "payload_moment_nm": [
+              0.0008056402188817966,
+              -0.0006615618786632585,
+              -0.8323358837685957
+            ],
+            "projected_elbow_holding_nm": 2.0216860264796543,
+            "root_force_local_n": [
+              -6.7090781025611825,
+              -8.170215554082295,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.001223092688234124,
+              -0.0010043583694599298,
+              -2.021686026479654
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -5.300809225811575e-07,
+              5.670268801652218e-10
+            ],
+            "tip_transverse_deflection_m": 5.300812258550324e-07,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.001223092688234173,
+              -0.0010043583694599179,
+              -2.021686026479654
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 1.3086064419506675e-06,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "52d9182fedf028dfea444c30f373bafeecfd48b4ca4abd674c9534f7424e4bbb",
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "q_rad": [
+            -0.10251106428880444,
+            -0.7752582744381545,
+            1.4488531177515709,
+            -0.011296244232940506,
+            -0.346856631170505,
+            5.42339097996594e-19
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 2.049709648856772,
+            "downstream_link_moment_nm": [
+              0.0006138462582790448,
+              -0.0004899242762476655,
+              -0.950749049943592
+            ],
+            "extreme_root_normal_stress_pa": 128031.12568054529,
+            "forearm_self_moment_nm": [
+              -5.949492635188679e-19,
+              4.748421667515657e-19,
+              -0.25382381886070854
+            ],
+            "jacobian_elbow_holding_nm": 2.0497091462361503,
+            "maximum_signed_corner_pa": 113310.76677579372,
+            "minimum_signed_corner_pa": -128031.12568054529,
+            "payload_moment_nm": [
+              0.0011846599797265178,
+              -0.0009455033330239025,
+              -0.8451362774318503
+            ],
+            "projected_elbow_holding_nm": 2.0497091462361507,
+            "root_force_local_n": [
+              -6.5947207893287,
+              -8.262796675292822,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.001798506238005562,
+              -0.0014354276092715674,
+              -2.0497091462361507
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -5.377683788880278e-07,
+              8.103940423436202e-10
+            ],
+            "tip_transverse_deflection_m": 5.377689895023339e-07,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.0017985062380054817,
+              -0.0014354276092715668,
+              -2.0497091462361507
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.13564745065116574,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "9f09bbc365928d04a63c737baaf24ee61e270c2110d386dd8ffa666672592e8a",
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "q_rad": [
+            -0.10251106428880444,
+            -0.7752582744381545,
+            1.4488531177515709,
+            -0.011296244232940506,
+            -0.346856631170505,
+            5.42339097996594e-19
+          ],
+          "sample": 2,
+          "static_response": null,
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.3261912274073868,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "115a3abb120a5c568e6c0a8f7b924fb03124da8ad2b8c2e4d15a0cc1d2a3482b",
+          "policy": "teacher",
+          "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+          "q_rad": [
+            -0.10251106428880444,
+            -0.7752582744381545,
+            1.4488531177515709,
+            -0.011296244232940506,
+            -0.346856631170505,
+            5.42339097996594e-19
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        }
+      ],
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.004
+      },
+      "source_design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "wall_mm": 4
+    },
+    {
+      "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+      "length_m": 0.18546153846153846,
+      "mass_kg": 0.2323462153846156,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "peaks": {
+        "extreme_root_normal_stress_pa": {
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "sample": 2,
+          "value": 266531.05733581545
+        },
+        "tip_transverse_deflection_m": {
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "sample": 2,
+          "value": 1.4605642010515867e-06
+        }
+      },
+      "rows": [
+        {
+          "accepted": true,
+          "goal_error_m": 0.00027870208140937173,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "85776907da91ed1350f04bd81b28baa689875abcf0477c55df659c9f0c991a2b",
+          "policy": "clone",
+          "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+          "q_rad": [
+            -0.0749399289480552,
+            -1.3898571307386336,
+            2.0920480496213916,
+            -0.009933874551179667,
+            -0.3983941513567704,
+            -8.495159420327545e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 2.034402469825243,
+            "downstream_link_moment_nm": [
+              0.0006017218242113276,
+              -0.0005090810789739855,
+              -0.9986666236337693
+            ],
+            "extreme_root_normal_stress_pa": 230299.74560131875,
+            "forearm_self_moment_nm": [
+              -2.2657488291672723e-18,
+              1.9169154453527392e-18,
+              -0.16130534219448944
+            ],
+            "jacobian_elbow_holding_nm": 2.0344019230463126,
+            "maximum_signed_corner_pa": 205452.55335973055,
+            "minimum_signed_corner_pa": -230299.74560131875,
+            "payload_moment_nm": [
+              0.0011612610722262634,
+              -0.0009824739868697363,
+              -0.8744299572180539
+            ],
+            "projected_elbow_holding_nm": 2.034401923046312,
+            "root_force_local_n": [
+              -5.764548600048466,
+              -6.8135604378910095,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0017629828964375888,
+              -0.0014915550658437201,
+              -2.0344019230463126
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -1.2318642545991642e-06,
+              1.890703248180371e-09
+            ],
+            "tip_transverse_deflection_m": 1.2318657055531367e-06,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.0017629828964376149,
+              -0.0014915550658437249,
+              -2.034401923046313
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00015799303958407947,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "6f8e7302abc99c8b4081a5de90de2e2142003f223809d745e4cfd298dd0449f5",
+          "policy": "clone",
+          "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+          "q_rad": [
+            -0.10211246288355721,
+            -0.8732319396846232,
+            1.5646722549137106,
+            -0.013036261719371368,
+            -0.3870099160440707,
+            -1.6623830995571844e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 2.047502507532638,
+            "downstream_link_moment_nm": [
+              0.0007751671956108075,
+              -0.0006416527215005849,
+              -1.0058878460041005
+            ],
+            "extreme_root_normal_stress_pa": 231592.9536125275,
+            "forearm_self_moment_nm": [
+              4.211596567119063e-20,
+              -3.486192932900205e-20,
+              -0.16276313672883888
+            ],
+            "jacobian_elbow_holding_nm": 2.047501644453923,
+            "maximum_signed_corner_pa": 207062.92341313188,
+            "minimum_signed_corner_pa": -231592.9536125275,
+            "payload_moment_nm": [
+              0.0014959927536440502,
+              -0.0012383235863902644,
+              -0.8788506617209842
+            ],
+            "projected_elbow_holding_nm": 2.0475016444539236,
+            "root_force_local_n": [
+              -5.6909670062597915,
+              -6.875137884928325,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.002271159949254858,
+              -0.0018799763078908493,
+              -2.0475016444539236
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -1.2390267493498096e-06,
+              2.3830681100739133e-09
+            ],
+            "tip_transverse_deflection_m": 1.239029041071263e-06,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.002271159949254753,
+              -0.0018799763078908432,
+              -2.0475016444539236
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00014910113605063696,
+          "ik_status": "reached",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "c7c44c27643654658d76b8ff85f8932bff0ce09ce7b5da9ef878eb029c4233e4",
+          "policy": "clone",
+          "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+          "q_rad": [
+            -0.04959244446763851,
+            -0.30721094358456114,
+            0.5860518726208338,
+            -0.005486089937142188,
+            -0.30852025874490413,
+            -2.9538009626300607e-18
+          ],
+          "sample": 2,
+          "static_response": {
+            "bending_moment_nm": 2.440818038227617,
+            "downstream_link_moment_nm": [
+              0.000327550348494257,
+              -9.377760963576581e-05,
+              -1.216282533398136
+            ],
+            "extreme_root_normal_stress_pa": 266500.4857528316,
+            "forearm_self_moment_nm": [
+              1.0094215001161718e-18,
+              -2.889972055624395e-19,
+              -0.20312950684227324
+            ],
+            "jacobian_elbow_holding_nm": 2.4408180227630556,
+            "maximum_signed_corner_pa": 255912.0578539131,
+            "minimum_signed_corner_pa": -266500.4857528316,
+            "payload_moment_nm": [
+              0.0006321383961751367,
+              -0.00018098111641401727,
+              -1.0214059825226467
+            ],
+            "projected_elbow_holding_nm": 2.4408180227630565,
+            "root_force_local_n": [
+              -2.456515272549102,
+              -8.580219060073425,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0009596887446693947,
+              -0.0002747587260497834,
+              -2.440818022763056
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -1.4603287858852898e-06,
+              3.482856434230065e-10
+            ],
+            "tip_transverse_deflection_m": 1.4603288274180216e-06,
+            "verification_error_nm": 8.881784197001252e-16,
+            "virtual_work_moment_nm": [
+              0.0009596887446693403,
+              -0.0002747587260497758,
+              -2.440818022763056
+            ]
+          },
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.2001335080703717,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "a619acc471ba4ebf372a728031d0f6e3a6bd49b20730d8bf6d2016c6e37a194b",
+          "policy": "clone",
+          "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+          "q_rad": [
+            -0.04959244446763851,
+            -0.30721094358456114,
+            0.5860518726208338,
+            -0.005486089937142188,
+            -0.30852025874490413,
+            -2.9538009626300607e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 2.461198803124472e-06,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "4565968d0ad2f200a3e7dcfd57a7764ff5312968d01e73cf2367f1a27eb69301",
+          "policy": "teacher",
+          "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+          "q_rad": [
+            -0.07518055102007411,
+            -1.3912345627583074,
+            2.093418666408443,
+            -0.009970798686783485,
+            -0.3984648003332468,
+            -5.759905954632591e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 2.034424735620406,
+            "downstream_link_moment_nm": [
+              0.0006040632024360251,
+              -0.0005110549164015695,
+              -0.998675976317102
+            ],
+            "extreme_root_normal_stress_pa": 230302.77348699872,
+            "forearm_self_moment_nm": [
+              -1.2210210056115045e-18,
+              1.0330190374631122e-18,
+              -0.1613062722714323
+            ],
+            "jacobian_elbow_holding_nm": 2.034424184599283,
+            "maximum_signed_corner_pa": 205455.7814011573,
+            "minimum_signed_corner_pa": -230302.77348699872,
+            "payload_moment_nm": [
+              0.001165779690761075,
+              -0.0009862832895662867,
+              -0.8744419360107482
+            ],
+            "projected_elbow_holding_nm": 2.0344241845992825,
+            "root_force_local_n": [
+              -5.764502163915218,
+              -6.813599724472446,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.001769842893197099,
+              -0.0014973382059678552,
+              -2.0344241845992825
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -1.2318792675813904e-06,
+              1.8980339878009007e-09
+            ],
+            "tip_transverse_deflection_m": 1.2318807297907869e-06,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.0017698428931971488,
+              -0.0014973382059678686,
+              -2.0344241845992825
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 8.393263092069395e-07,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "b2391682461d6f49d34454973559f7d44a2dc091706bf1ae886d753b6ef96fad",
+          "policy": "teacher",
+          "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+          "q_rad": [
+            -0.10215045325914543,
+            -0.8724173580795842,
+            1.5638338575671826,
+            -0.013039187396555378,
+            -0.38700892561495087,
+            -1.493334304797932e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 2.0475356961072686,
+            "downstream_link_moment_nm": [
+              0.0007753545539268816,
+              -0.000641776691843687,
+              -1.005905226607934
+            ],
+            "extreme_root_normal_stress_pa": 231596.19876739007,
+            "forearm_self_moment_nm": [
+              -1.944603115706109e-18,
+              1.6095874438682714e-18,
+              -0.162766345350905
+            ],
+            "jacobian_elbow_holding_nm": 2.0475348327090157,
+            "maximum_signed_corner_pa": 207066.87433575516,
+            "minimum_signed_corner_pa": -231596.19876739007,
+            "payload_moment_nm": [
+              0.0014963543358740134,
+              -0.0012385628363688482,
+              -0.8788632607501763
+            ],
+            "projected_elbow_holding_nm": 2.047534832709015,
+            "root_force_local_n": [
+              -5.690803268139309,
+              -6.875273417577602,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.002271708889800893,
+              -0.0018803395282125336,
+              -2.0475348327090153
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -1.2390457856120729e-06,
+              2.383528530113202e-09
+            ],
+            "tip_transverse_deflection_m": 1.239048078183931e-06,
+            "verification_error_nm": 8.881784197001252e-16,
+            "virtual_work_moment_nm": [
+              0.002271708889800883,
+              -0.001880339528212538,
+              -2.0475348327090153
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 5.5874495229747206e-06,
+          "ik_status": "reached",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "f114ef9d61a543f478ee87011eddc2df1ef2edf625913c9ab9babc5b2341f7be",
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "q_rad": [
+            -0.049513474529611565,
+            -0.3060690003560813,
+            0.584080884655163,
+            -0.005476758741095656,
+            -0.30799766575569926,
+            -3.3637906015429705e-18
+          ],
+          "sample": 2,
+          "static_response": {
+            "bending_moment_nm": 2.4412491032942922,
+            "downstream_link_moment_nm": [
+              0.0003265343613208768,
+              -9.31939009454792e-05,
+              -1.2165204849594375
+            ],
+            "extreme_root_normal_stress_pa": 266531.05733581545,
+            "forearm_self_moment_nm": [
+              2.6112485165086384e-18,
+              -7.452582772824923e-19,
+              -0.20317765090874834
+            ],
+            "jacobian_elbow_holding_nm": 2.441249088024344,
+            "maximum_signed_corner_pa": 255973.29421638357,
+            "minimum_signed_corner_pa": -266531.05733581545,
+            "payload_moment_nm": [
+              0.0006301776456973452,
+              -0.00017985461883278646,
+              -1.021550952156158
+            ],
+            "projected_elbow_holding_nm": 2.4412490880243443,
+            "root_force_local_n": [
+              -2.4494010437081926,
+              -8.582252672241449,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0009567120070182246,
+              -0.0002730485197782664,
+              -2.4412490880243443
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -1.4605641600408878e-06,
+              3.461177767269236e-10
+            ],
+            "tip_transverse_deflection_m": 1.4605642010515867e-06,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.00095671200701819,
+              -0.00027304851977827393,
+              -2.4412490880243443
+            ]
+          },
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.20000556402747366,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "fd0fa5654cdb63dda6cd7107a1508471a218bf5946350cd3bd503ccdbe4c3b5e",
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "q_rad": [
+            -0.049513474529611565,
+            -0.3060690003560813,
+            0.584080884655163,
+            -0.005476758741095656,
+            -0.30799766575569926,
+            -3.3637906015429705e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        }
+      ],
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.002
+      },
+      "source_design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "wall_mm": 2
+    },
+    {
+      "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+      "length_m": 0.18546153846153846,
+      "mass_kg": 0.34251036923076933,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "peaks": {
+        "extreme_root_normal_stress_pa": {
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "sample": 2,
+          "value": 193827.18696585155
+        },
+        "tip_transverse_deflection_m": {
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "sample": 2,
+          "value": 1.0461791917629787e-06
+        }
+      },
+      "rows": [
+        {
+          "accepted": true,
+          "goal_error_m": 0.00027870208140937173,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "85776907da91ed1350f04bd81b28baa689875abcf0477c55df659c9f0c991a2b",
+          "policy": "clone",
+          "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+          "q_rad": [
+            -0.0749399289480552,
+            -1.3898571307386336,
+            2.0920480496213916,
+            -0.009933874551179667,
+            -0.3983941513567704,
+            -8.495159420327545e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 2.110883431227395,
+            "downstream_link_moment_nm": [
+              0.0006017218242113276,
+              -0.0005090810789739855,
+              -0.9986666236337693
+            ],
+            "extreme_root_normal_stress_pa": 167458.1430314545,
+            "forearm_self_moment_nm": [
+              -3.3400262912724424e-18,
+              2.825797768580329e-18,
+              -0.23778632340739375
+            ],
+            "jacobian_elbow_holding_nm": 2.110882904259217,
+            "maximum_signed_corner_pa": 148562.43473562723,
+            "minimum_signed_corner_pa": -167458.1430314545,
+            "payload_moment_nm": [
+              0.0011612610722262634,
+              -0.0009824739868697363,
+              -0.8744299572180539
+            ],
+            "projected_elbow_holding_nm": 2.110882904259217,
+            "root_force_local_n": [
+              -6.462332237172924,
+              -7.638324233633652,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0017629828964375875,
+              -0.001491555065843719,
+              -2.110882904259217
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -8.811131704337961e-07,
+              1.3332760271879253e-09
+            ],
+            "tip_transverse_deflection_m": 8.811141791713832e-07,
+            "verification_error_nm": 2.7321894746634712e-17,
+            "virtual_work_moment_nm": [
+              0.0017629828964376149,
+              -0.001491555065843711,
+              -2.110882904259217
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00015799303958407947,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "6f8e7302abc99c8b4081a5de90de2e2142003f223809d745e4cfd298dd0449f5",
+          "policy": "clone",
+          "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+          "q_rad": [
+            -0.10211246288355721,
+            -0.8732319396846232,
+            1.5646722549137106,
+            -0.013036261719371368,
+            -0.3870099160440707,
+            -1.6623830995571844e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 2.1246746530812914,
+            "downstream_link_moment_nm": [
+              0.0007751671956108075,
+              -0.0006416527215005849,
+              -1.0058878460041005
+            ],
+            "extreme_root_normal_stress_pa": 168404.3096260168,
+            "forearm_self_moment_nm": [
+              6.208474249804821e-20,
+              -5.139129237292539e-20,
+              -0.23993531362613305
+            ],
+            "jacobian_elbow_holding_nm": 2.1246738213512173,
+            "maximum_signed_corner_pa": 149749.7956419456,
+            "minimum_signed_corner_pa": -168404.3096260168,
+            "payload_moment_nm": [
+              0.0014959927536440502,
+              -0.0012383235863902644,
+              -0.8788506617209842
+            ],
+            "projected_elbow_holding_nm": 2.1246738213512177,
+            "root_force_local_n": [
+              -6.379843782552364,
+              -7.707355470714161,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.002271159949254858,
+              -0.0018799763078908493,
+              -2.1246738213512177
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -8.863009827213643e-07,
+              1.6804792530903163e-09
+            ],
+            "tip_transverse_deflection_m": 8.863025758641211e-07,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.002271159949254753,
+              -0.0018799763078908432,
+              -2.1246738213512177
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00014910113605063696,
+          "ik_status": "reached",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "c7c44c27643654658d76b8ff85f8932bff0ce09ce7b5da9ef878eb029c4233e4",
+          "policy": "clone",
+          "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+          "q_rad": [
+            -0.04959244446763851,
+            -0.30721094358456114,
+            0.5860518726208338,
+            -0.005486089937142188,
+            -0.30852025874490413,
+            -2.9538009626300607e-18
+          ],
+          "sample": 2,
+          "static_response": {
+            "bending_moment_nm": 2.53712944174682,
+            "downstream_link_moment_nm": [
+              0.000327550348494257,
+              -9.377760963576581e-05,
+              -1.216282533398136
+            ],
+            "extreme_root_normal_stress_pa": 193805.05548679535,
+            "forearm_self_moment_nm": [
+              1.4880265217229764e-18,
+              -4.2602174268256145e-19,
+              -0.2994409109485233
+            ],
+            "jacobian_elbow_holding_nm": 2.5371294268693054,
+            "maximum_signed_corner_pa": 185752.80383018826,
+            "minimum_signed_corner_pa": -193805.05548679535,
+            "payload_moment_nm": [
+              0.0006321383961751367,
+              -0.00018098111641401727,
+              -1.0214059825226467
+            ],
+            "projected_elbow_holding_nm": 2.5371294268693068,
+            "root_force_local_n": [
+              -2.7538700665596307,
+              -9.618832293902749,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0009596887446693951,
+              -0.0002747587260497835,
+              -2.5371294268693063
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -1.0460086516029142e-06,
+              2.4560221147158945e-10
+            ],
+            "tip_transverse_deflection_m": 1.0460086804365408e-06,
+            "verification_error_nm": 1.3322676295501878e-15,
+            "virtual_work_moment_nm": [
+              0.0009596887446694513,
+              -0.0002747587260497897,
+              -2.5371294268693063
+            ]
+          },
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.2001335080703717,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "a619acc471ba4ebf372a728031d0f6e3a6bd49b20730d8bf6d2016c6e37a194b",
+          "policy": "clone",
+          "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+          "q_rad": [
+            -0.04959244446763851,
+            -0.30721094358456114,
+            0.5860518726208338,
+            -0.005486089937142188,
+            -0.30852025874490413,
+            -2.9538009626300607e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 2.461198803124472e-06,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "4565968d0ad2f200a3e7dcfd57a7764ff5312968d01e73cf2367f1a27eb69301",
+          "policy": "teacher",
+          "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+          "q_rad": [
+            -0.07518055102007411,
+            -1.3912345627583074,
+            2.093418666408443,
+            -0.009970798686783485,
+            -0.3984648003332468,
+            -5.759905954632591e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 2.110906137853713,
+            "downstream_link_moment_nm": [
+              0.0006040632024360251,
+              -0.0005110549164015695,
+              -0.998675976317102
+            ],
+            "extreme_root_normal_stress_pa": 167460.290888627,
+            "forearm_self_moment_nm": [
+              -1.7999533789617853e-18,
+              1.522812546605104e-18,
+              -0.23778769446909398
+            ],
+            "jacobian_elbow_holding_nm": 2.1109056067969445,
+            "maximum_signed_corner_pa": 148564.73480656167,
+            "minimum_signed_corner_pa": -167460.290888627,
+            "payload_moment_nm": [
+              0.001165779690761075,
+              -0.0009862832895662867,
+              -0.8744419360107482
+            ],
+            "projected_elbow_holding_nm": 2.1109056067969445,
+            "root_force_local_n": [
+              -6.462280180066345,
+              -7.638368275753743,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0017698428931970983,
+              -0.0014973382059678547,
+              -2.110905606796944
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -8.8112377982553e-07,
+              1.3384454790344885e-09
+            ],
+            "tip_transverse_deflection_m": 8.811247963883036e-07,
+            "verification_error_nm": 5.0523821237824507e-17,
+            "virtual_work_moment_nm": [
+              0.0017698428931971488,
+              -0.0014973382059678547,
+              -2.110905606796944
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 8.393263092069395e-07,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "b2391682461d6f49d34454973559f7d44a2dc091706bf1ae886d753b6ef96fad",
+          "policy": "teacher",
+          "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+          "q_rad": [
+            -0.10215045325914543,
+            -0.8724173580795842,
+            1.5638338575671826,
+            -0.013039187396555378,
+            -0.38700892561495087,
+            -1.493334304797932e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 2.1247093629736375,
+            "downstream_link_moment_nm": [
+              0.0007753545539268816,
+              -0.000641776691843687,
+              -1.005905226607934
+            ],
+            "extreme_root_normal_stress_pa": 168406.67026146737,
+            "forearm_self_moment_nm": [
+              -2.8666132136702104e-18,
+              2.3727539043230536e-18,
+              -0.23994004357762702
+            ],
+            "jacobian_elbow_holding_nm": 2.1247085309357376,
+            "maximum_signed_corner_pa": 149752.69299726377,
+            "minimum_signed_corner_pa": -168406.67026146737,
+            "payload_moment_nm": [
+              0.0014963543358740134,
+              -0.0012385628363688482,
+              -0.8788632607501763
+            ],
+            "projected_elbow_holding_nm": 2.1247085309357367,
+            "root_force_local_n": [
+              -6.379660224357636,
+              -7.707507409238644,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.002271708889800892,
+              -0.0018803395282125327,
+              -2.124708530935737
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -8.863146878583421e-07,
+              1.6808039296366813e-09
+            ],
+            "tip_transverse_deflection_m": 8.863162815921189e-07,
+            "verification_error_nm": 8.881784197001252e-16,
+            "virtual_work_moment_nm": [
+              0.002271708889800883,
+              -0.001880339528212524,
+              -2.124708530935737
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 5.5874495229747206e-06,
+          "ik_status": "reached",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "f114ef9d61a543f478ee87011eddc2df1ef2edf625913c9ab9babc5b2341f7be",
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "q_rad": [
+            -0.049513474529611565,
+            -0.3060690003560813,
+            0.584080884655163,
+            -0.005476758741095656,
+            -0.30799766575569926,
+            -3.3637906015429705e-18
+          ],
+          "sample": 2,
+          "static_response": {
+            "bending_moment_nm": 2.53758333374892,
+            "downstream_link_moment_nm": [
+              0.0003265343613208768,
+              -9.31939009454792e-05,
+              -1.2165204849594375
+            ],
+            "extreme_root_normal_stress_pa": 193827.18696585155,
+            "forearm_self_moment_nm": [
+              3.849340485542904e-18,
+              -1.0986134949595355e-18,
+              -0.2995118819430685
+            ],
+            "jacobian_elbow_holding_nm": 2.5375833190586636,
+            "maximum_signed_corner_pa": 185798.2551565134,
+            "minimum_signed_corner_pa": -193827.18696585155,
+            "payload_moment_nm": [
+              0.0006301776456973452,
+              -0.00017985461883278646,
+              -1.021550952156158
+            ],
+            "projected_elbow_holding_nm": 2.5375833190586645,
+            "root_force_local_n": [
+              -2.745894678793649,
+              -9.621112069542288,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0009567120070182258,
+              -0.0002730485197782668,
+              -2.5375833190586645
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -1.04617916329182e-06,
+              2.440734868032375e-10
+            ],
+            "tip_transverse_deflection_m": 1.0461791917629787e-06,
+            "verification_error_nm": 8.881784197001252e-16,
+            "virtual_work_moment_nm": [
+              0.00095671200701819,
+              -0.00027304851977826006,
+              -2.5375833190586645
+            ]
+          },
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.20000556402747366,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "fd0fa5654cdb63dda6cd7107a1508471a218bf5946350cd3bd503ccdbe4c3b5e",
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "q_rad": [
+            -0.049513474529611565,
+            -0.3060690003560813,
+            0.584080884655163,
+            -0.005476758741095656,
+            -0.30799766575569926,
+            -3.3637906015429705e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        }
+      ],
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.003
+      },
+      "source_design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "wall_mm": 3
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "length_m": 0.18546153846153846,
+      "mass_kg": 0.4486685538461539,
+      "material_id": "alsi10mg_slm",
+      "modulus_pa": 70000000000.0,
+      "peaks": {
+        "extreme_root_normal_stress_pa": {
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "sample": 2,
+          "value": 158128.60684141295
+        },
+        "tip_transverse_deflection_m": {
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "sample": 2,
+          "value": 8.419672133966464e-07
+        }
+      },
+      "rows": [
+        {
+          "accepted": true,
+          "goal_error_m": 0.00027870208140937173,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "85776907da91ed1350f04bd81b28baa689875abcf0477c55df659c9f0c991a2b",
+          "policy": "clone",
+          "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+          "q_rad": [
+            -0.0749399289480552,
+            -1.3898571307386336,
+            2.0920480496213916,
+            -0.009933874551179667,
+            -0.3983941513567704,
+            -8.495159420327545e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 2.1845832680727595,
+            "downstream_link_moment_nm": [
+              0.0006017218242113276,
+              -0.0005090810789739855,
+              -0.9986666236337693
+            ],
+            "extreme_root_normal_stress_pa": 136571.3718846745,
+            "forearm_self_moment_nm": [
+              -4.37523911839197e-18,
+              3.7016298255087344e-18,
+              -0.31148617803073797
+            ],
+            "jacobian_elbow_holding_nm": 2.184582758882561,
+            "maximum_signed_corner_pa": 120645.60866178056,
+            "minimum_signed_corner_pa": -136571.3718846745,
+            "payload_moment_nm": [
+              0.0011612610722262634,
+              -0.0009824739868697363,
+              -0.8744299572180539
+            ],
+            "projected_elbow_holding_nm": 2.184582758882561,
+            "root_force_local_n": [
+              -7.134741923856494,
+              -8.433096618622018,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0017629828964375867,
+              -0.0014915550658437182,
+              -2.1845827588825615
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -7.081959142482179e-07,
+              1.0579565599439985e-09
+            ],
+            "tip_transverse_deflection_m": 7.081967044754952e-07,
+            "verification_error_nm": 2.8189256484623115e-17,
+            "virtual_work_moment_nm": [
+              0.0017629828964376149,
+              -0.001491555065843711,
+              -2.1845827588825615
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00015799303958407947,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "6f8e7302abc99c8b4081a5de90de2e2142003f223809d745e4cfd298dd0449f5",
+          "policy": "clone",
+          "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+          "q_rad": [
+            -0.10211246288355721,
+            -0.8732319396846232,
+            1.5646722549137106,
+            -0.013036261719371368,
+            -0.3870099160440707,
+            -1.6623830995571844e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 2.199040540873522,
+            "downstream_link_moment_nm": [
+              0.0007751671956108075,
+              -0.0006416527215005849,
+              -1.0058878460041005
+            ],
+            "extreme_root_normal_stress_pa": 137348.14791624135,
+            "forearm_self_moment_nm": [
+              8.132738198574736e-20,
+              -6.7319587669797e-20,
+              -0.3143012295453438
+            ],
+            "jacobian_elbow_holding_nm": 2.199039737270428,
+            "maximum_signed_corner_pa": 121625.66913442776,
+            "minimum_signed_corner_pa": -137348.14791624135,
+            "payload_moment_nm": [
+              0.0014959927536440502,
+              -0.0012383235863902644,
+              -0.8788506617209842
+            ],
+            "projected_elbow_holding_nm": 2.199039737270428,
+            "root_force_local_n": [
+              -7.04367049425248,
+              -8.509310598835055,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.002271159949254858,
+              -0.0018799763078908493,
+              -2.1990397372704282
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -7.124135495306304e-07,
+              1.333462848954457e-09
+            ],
+            "tip_transverse_deflection_m": 7.1241479748669e-07,
+            "verification_error_nm": 1.0495077029659683e-16,
+            "virtual_work_moment_nm": [
+              0.002271159949254753,
+              -0.0018799763078908432,
+              -2.1990397372704282
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 0.00014910113605063696,
+          "ik_status": "reached",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "c7c44c27643654658d76b8ff85f8932bff0ce09ce7b5da9ef878eb029c4233e4",
+          "policy": "clone",
+          "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+          "q_rad": [
+            -0.04959244446763851,
+            -0.30721094358456114,
+            0.5860518726208338,
+            -0.005486089937142188,
+            -0.30852025874490413,
+            -2.9538009626300607e-18
+          ],
+          "sample": 2,
+          "static_response": {
+            "bending_moment_nm": 2.6299386124514594,
+            "downstream_link_moment_nm": [
+              0.000327550348494257,
+              -9.377760963576581e-05,
+              -1.216282533398136
+            ],
+            "extreme_root_normal_stress_pa": 158110.56494862662,
+            "forearm_self_moment_nm": [
+              1.949227724362261e-18,
+              -5.580635693619517e-19,
+              -0.39225008217818247
+            ],
+            "jacobian_elbow_holding_nm": 2.6299385980989647,
+            "maximum_signed_corner_pa": 151323.93111164053,
+            "minimum_signed_corner_pa": -158110.56494862662,
+            "payload_moment_nm": [
+              0.0006321383961751367,
+              -0.00018098111641401727,
+              -1.0214059825226467
+            ],
+            "projected_elbow_holding_nm": 2.6299385980989656,
+            "root_force_local_n": [
+              -3.0404119589697767,
+              -10.619677773774644,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0009596887446693957,
+              -0.0002747587260497836,
+              -2.629938598098965
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -8.418285453009354e-07,
+              1.9488572918479186e-10
+            ],
+            "tip_transverse_deflection_m": 8.418285678592385e-07,
+            "verification_error_nm": 8.881784197001252e-16,
+            "virtual_work_moment_nm": [
+              0.0009596887446693958,
+              -0.0002747587260497897,
+              -2.629938598098965
+            ]
+          },
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.2001335080703717,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "a619acc471ba4ebf372a728031d0f6e3a6bd49b20730d8bf6d2016c6e37a194b",
+          "policy": "clone",
+          "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+          "q_rad": [
+            -0.04959244446763851,
+            -0.30721094358456114,
+            0.5860518726208338,
+            -0.005486089937142188,
+            -0.30852025874490413,
+            -2.9538009626300607e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 2.461198803124472e-06,
+          "ik_status": "reached",
+          "pair_id": "f3b491eb4cd3c7d37f3299d5504acd26a917440f9a3020310625e24cf0e97d0a",
+          "parent_row_sha256": "4565968d0ad2f200a3e7dcfd57a7764ff5312968d01e73cf2367f1a27eb69301",
+          "policy": "teacher",
+          "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+          "q_rad": [
+            -0.07518055102007411,
+            -1.3912345627583074,
+            2.093418666408443,
+            -0.009970798686783485,
+            -0.3984648003332468,
+            -5.759905954632591e-19
+          ],
+          "sample": 0,
+          "static_response": {
+            "bending_moment_nm": 2.184606399510177,
+            "downstream_link_moment_nm": [
+              0.0006040632024360251,
+              -0.0005110549164015695,
+              -0.998675976317102
+            ],
+            "extreme_root_normal_stress_pa": 136573.08553779242,
+            "forearm_self_moment_nm": [
+              -2.35783366600842e-18,
+              1.994795382687387e-18,
+              -0.3114879740413862
+            ],
+            "jacobian_elbow_holding_nm": 2.1846058863692366,
+            "maximum_signed_corner_pa": 120647.45060436471,
+            "minimum_signed_corner_pa": -136573.08553779242,
+            "payload_moment_nm": [
+              0.001165779690761075,
+              -0.0009862832895662867,
+              -0.8744419360107482
+            ],
+            "projected_elbow_holding_nm": 2.1846058863692366,
+            "root_force_local_n": [
+              -7.134684450175612,
+              -8.433145243352083,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0017698428931970977,
+              -0.0014973382059678543,
+              -2.184605886369236
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -7.0820434608484e-07,
+              1.0620585278642658e-09
+            ],
+            "tip_transverse_deflection_m": 7.082051424423381e-07,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.0017698428931971488,
+              -0.0014973382059678547,
+              -2.1846058863692366
+            ]
+          },
+          "time_label_s": 0.0
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 8.393263092069395e-07,
+          "ik_status": "reached",
+          "pair_id": "ca6dde7a8834469c8f94db9482100a611c0ac7f1f78f1f29f8e15b8384b6a0a6",
+          "parent_row_sha256": "b2391682461d6f49d34454973559f7d44a2dc091706bf1ae886d753b6ef96fad",
+          "policy": "teacher",
+          "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+          "q_rad": [
+            -0.10215045325914543,
+            -0.8724173580795842,
+            1.5638338575671826,
+            -0.013039187396555378,
+            -0.38700892561495087,
+            -1.493334304797932e-18
+          ],
+          "sample": 1,
+          "static_response": {
+            "bending_moment_nm": 2.199076716763725,
+            "downstream_link_moment_nm": [
+              0.0007753545539268816,
+              -0.000641776691843687,
+              -1.005905226607934
+            ],
+            "extreme_root_normal_stress_pa": 137350.07586079827,
+            "forearm_self_moment_nm": [
+              -3.755095671708345e-18,
+              3.108168857124935e-18,
+              -0.3143074255051956
+            ],
+            "jacobian_elbow_holding_nm": 2.1990759128633064,
+            "maximum_signed_corner_pa": 121628.04943956282,
+            "minimum_signed_corner_pa": -137350.07586079827,
+            "payload_moment_nm": [
+              0.0014963543358740134,
+              -0.0012385628363688482,
+              -0.8788632607501763
+            ],
+            "projected_elbow_holding_nm": 2.1990759128633055,
+            "root_force_local_n": [
+              -7.043467836713479,
+              -8.509478346657469,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.0022717088898008913,
+              -0.001880339528212532,
+              -2.199075912863306
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -7.12424631046713e-07,
+              1.3337204802889163e-09
+            ],
+            "tip_transverse_deflection_m": 7.124258794656218e-07,
+            "verification_error_nm": 8.881784197001252e-16,
+            "virtual_work_moment_nm": [
+              0.002271708889801105,
+              -0.001880339528212524,
+              -2.199075912863306
+            ]
+          },
+          "time_label_s": 0.4
+        },
+        {
+          "accepted": true,
+          "goal_error_m": 5.5874495229747206e-06,
+          "ik_status": "reached",
+          "pair_id": "e812b2acc8e338df788c4e40389de20fd0ad5d308cb8a4b67abc7563d29e5452",
+          "parent_row_sha256": "f114ef9d61a543f478ee87011eddc2df1ef2edf625913c9ab9babc5b2341f7be",
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "q_rad": [
+            -0.049513474529611565,
+            -0.3060690003560813,
+            0.584080884655163,
+            -0.005476758741095656,
+            -0.30799766575569926,
+            -3.3637906015429705e-18
+          ],
+          "sample": 2,
+          "static_response": {
+            "bending_moment_nm": 2.6304145013180964,
+            "downstream_link_moment_nm": [
+              0.0003265343613208768,
+              -9.31939009454792e-05,
+              -1.2165204849594375
+            ],
+            "extreme_root_normal_stress_pa": 158128.60684141295,
+            "forearm_self_moment_nm": [
+              5.04241092843047e-18,
+              -1.4391194319937772e-18,
+              -0.39234305003068615
+            ],
+            "jacobian_elbow_holding_nm": 2.6304144871462816,
+            "maximum_signed_corner_pa": 151361.6275397417,
+            "minimum_signed_corner_pa": -158128.60684141295,
+            "payload_moment_nm": [
+              0.0006301776456973452,
+              -0.00017985461883278646,
+              -1.021550952156158
+            ],
+            "projected_elbow_holding_nm": 2.6304144871462816,
+            "root_force_local_n": [
+              -3.0316067271487257,
+              -10.622194761486734,
+              0.0
+            ],
+            "root_moment_local_nm": [
+              0.000956712007018227,
+              -0.0002730485197782671,
+              -2.6304144871462816
+            ],
+            "tip_transverse_deflection_local_m": [
+              0.0,
+              -8.419671911219614e-07,
+              1.9367268383015342e-10
+            ],
+            "tip_transverse_deflection_m": 8.419672133966464e-07,
+            "verification_error_nm": 4.440892098500626e-16,
+            "virtual_work_moment_nm": [
+              0.0009567120070182455,
+              -0.00027304851977827393,
+              -2.630414487146282
+            ]
+          },
+          "time_label_s": 0.9
+        },
+        {
+          "accepted": false,
+          "goal_error_m": 0.20000556402747366,
+          "ik_status": "outside_reach_bound",
+          "pair_id": "376e5f74d94e41ade79144e00fe33c10b8da6697493b2c036f497eba4f400fd0",
+          "parent_row_sha256": "fd0fa5654cdb63dda6cd7107a1508471a218bf5946350cd3bd503ccdbe4c3b5e",
+          "policy": "teacher",
+          "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+          "q_rad": [
+            -0.049513474529611565,
+            -0.3060690003560813,
+            0.584080884655163,
+            -0.005476758741095656,
+            -0.30799766575569926,
+            -3.3637906015429705e-18
+          ],
+          "sample": 3,
+          "static_response": null,
+          "time_label_s": 1.4
+        }
+      ],
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.004
+      },
+      "source_design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "wall_mm": 4
+    }
+  ],
+  "checkpoint_content_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "demo_content_sha256": "52da2cf476af2023b935d70667e30d9fdd14258ba15255eaaafd8f16b1fa9c23",
+  "demo_file_sha256": "fc71cce7663fb8fc781c04a8384a1f778f2778bff87858dd56ff9809d719fd9b",
+  "demo_id": "bench-transfer-001",
+  "density_kg_m3": 2700.0,
+  "payload_com_tool_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "payload_kg": 0.25,
+  "permitted_use": [
+    "static_evaluation",
+    "redistribution"
+  ],
+  "provenance": {
+    "creator": "Daedalus Engineering AI",
+    "kind": "synthetic",
+    "method": "Manually specified transfer waypoints in the arm base frame"
+  },
+  "schema": "daedalus.heldout_static_policy_structure.v1",
+  "scope": "Static clamped linear forearm cantilever, local X along length. Distributed tube self-weight, downstream modeled rigid-link weights at their CoMs and TCP point weight. Peak absolute root normal stress includes axial and biaxial bending; reported deflection is transverse at the forearm free end. Exact accepted 4 mm IK poses reused across walls; rejected poses unassessed. No allowables, loaded pose prediction, dynamics, shear, local buckling or structural qualification.",
+  "source_sha256": "8f19981260af151fc2bf06a6d1ec8fbc66273a8572be1c09f5bfbff35201178e",
+  "split": "held_out",
+  "teacher_content_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+  "trajectory_group_id": "4a46fcd7811d5cd1bb3713dcec85921c2a3c6248022c370d756cc03db13c442c"
+}

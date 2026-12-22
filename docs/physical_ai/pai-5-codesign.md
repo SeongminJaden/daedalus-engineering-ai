@@ -264,3 +264,15 @@ Four additional rigid simulations changed the controller from 20 to 40 Hz at a f
 ### One proportional-gain change at 40 Hz
 
 At the same 1.520 kg load and 400 Hz plant, raising Kp from 36 to 45 with Kd fixed at 12 slightly increased all four first-deadline errors (by 0.022–0.026 mm). At 0.80 s, three of four pairs now passed 1 mm: short clone, long teacher and long clone. Short teacher missed at 1.0012 mm. Final errors fell in all four cases but remained above 1 mm: 1.197/1.163 mm on the short teacher/clone and 2.238/2.202 mm on the long pair. Short-arm clipping fell from five 25 ms commands to four (125 to 100 ms); long-arm clipping stayed at seven (175 ms). All four runs completed without a travel stop. This single, prespecified gain change on one synthetic development path did not produce an end-to-end pass. The [paired gain archive](embodiment-development-policy-gain-v1.json) links each control to its original 40 Hz trajectory. Reproduce with `python -m projects.manipulator.embodiment_development_policy_gain`.
+
+### Static forearm loading on accepted held-out bench poses
+
+The [held-out structural archive](embodiment-heldout-policy-structure-v1.json) applies a 250 g TCP point load, downstream link weights, and distributed forearm self-weight to the accepted teacher and clone poses of `bench-transfer-001`. The model holds those joint coordinates fixed while changing the 50 × 70 mm rectangular tube wall. Each cell below gives **peak absolute root normal stress (kPa) / forearm free-end transverse deflection (µm)** over the accepted poses for that length.
+
+| Forearm length | 2 mm wall | 3 mm wall | 4 mm wall |
+|---|---:|---:|---:|
+| 145.46 mm | 205.1 / 0.695 | 147.5 / 0.494 | 119.2 / 0.394 |
+| 165.46 mm | 218.1 / 0.942 | 157.7 / 0.671 | 128.0 / 0.538 |
+| 185.46 mm | 266.5 / 1.461 | 193.8 / 1.046 | 158.1 / 0.842 |
+
+Fourteen accepted source poses give 42 section evaluations. Ten out-of-reach source records retain null responses for all three walls. The long arm's peak occurs at the third waypoint, which the other arms could not reach; their maxima cover different pose sets. The clamped linear beam calculation uses 70 GPa elastic modulus and 2700 kg/m³ link density. It supplies no material allowable or structural qualification. Reproduce with `python -m projects.manipulator.embodiment_heldout_policy_structure`.
