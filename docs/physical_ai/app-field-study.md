@@ -1045,3 +1045,5 @@ Preserve full precision depths before applying the [shared grid control](pai-2-c
 For a future APP comparison, retain the [seven lateral columns](pai-2-compression.md#missing-depth-columns) and log coverage before fitting. Mark an incomplete patch separately if any expected ray misses or changes owner.
 
 For a future APP export, compare all [three reduced sampling sets](pai-2-compression.md#minimum-common-depth-columns) with the full 21-ray reference. Retain the full patch for the primary decision. Report any disagreement separately.
+
+[Within-scene transfer](pai-2-compression.md#transfer-to-remaining-rollers) supports keeping 21 rays on every eligible APP patch. Record reduced-set misses against the full fit and exclude ownership mismatches from the denominator.

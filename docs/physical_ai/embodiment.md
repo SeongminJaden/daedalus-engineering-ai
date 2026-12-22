@@ -3702,3 +3702,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [Underestimating payload by 25 g](pai-4-demonstrations.md#payload-error-after-reset) reversed the release decision on the matched composite trajectory. Include payload estimation error in controller comparisons.
 
 [Correcting mass at hold entry](pai-4-demonstrations.md#payload-correction-at-hold-entry) did not recover release. Evaluate payload identification before arrival using only observations available to the controller.
+
+[One-command payload fitting](pai-4-demonstrations.md#payload-identification-from-one-command) uses only the first two position readings, initial velocity and applied torque. The next experiment must preserve that first command when changing compensation.

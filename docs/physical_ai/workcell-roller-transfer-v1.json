@@ -1,0 +1,1647 @@
+{
+  "schema": "daedalus.roller_transfer.v1",
+  "parent_sha256": "ed40cd8a1142d6e24c519e4c43ea44e089dcf69854f0838f0a4fcf28a425bae8",
+  "cases": [
+    {
+      "roller": 0,
+      "owners": [
+        "roller-00"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.1476224526386165,
+        "lower_mm": 0.1426458032118535,
+        "upper_mm": 0.1476224626386165,
+        "evaluations": 99,
+        "slope_mm_per_rad": 5.312509625744193,
+        "angle_deg": -4.5703125,
+        "dx_mm": 0.14943114239900468,
+        "dy_mm": 0.023390452664576955,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.1476224526386165,
+          "lower_mm": 0.1426458032118535,
+          "upper_mm": 0.1476224626386165,
+          "evaluations": 119,
+          "slope_mm_per_rad": 5.312509625744193,
+          "angle_deg": -4.5703125,
+          "dx_mm": 0.14943114239900468,
+          "dy_mm": 0.023390452664576955,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.2664168881775719,
+          "lower_mm": 0.07469765294750019,
+          "upper_mm": 0.07956333453959724,
+          "evaluations": 83,
+          "slope_mm_per_rad": 5.312509625744193,
+          "angle_deg": -2.34375,
+          "dx_mm": -0.05020674471170761,
+          "dy_mm": 0.08757412337033266,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.392636187116274,
+          "lower_mm": 0.06494043880413358,
+          "upper_mm": 0.06987867544898224,
+          "evaluations": 93,
+          "slope_mm_per_rad": 5.312509625744193,
+          "angle_deg": -3.837890625,
+          "dx_mm": -0.20888119689446433,
+          "dy_mm": 0.14001578522663394,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 1,
+      "owners": [
+        "roller-01"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.13705618254462237,
+        "lower_mm": 0.13225461895818078,
+        "upper_mm": 0.13705619254462237,
+        "evaluations": 57,
+        "slope_mm_per_rad": 5.312529941161166,
+        "angle_deg": -4.1015625,
+        "dx_mm": 0.08192009051854438,
+        "dy_mm": 0.011423956093551624,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.13705618254462237,
+          "lower_mm": 0.132067939200422,
+          "upper_mm": 0.13705619254462237,
+          "evaluations": 69,
+          "slope_mm_per_rad": 5.312529941161166,
+          "angle_deg": -4.1015625,
+          "dx_mm": 0.08192009051854438,
+          "dy_mm": 0.011423956093551624,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.28386109770106316,
+          "lower_mm": 0.08098254568303177,
+          "upper_mm": 0.08556350416324593,
+          "evaluations": 77,
+          "slope_mm_per_rad": 5.312529941161166,
+          "angle_deg": 5.419921875,
+          "dx_mm": 0.02380974962243404,
+          "dy_mm": -0.01697978080654039,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.2899000247840089,
+          "lower_mm": 0.05562178391666392,
+          "upper_mm": 0.05997722968520686,
+          "evaluations": 117,
+          "slope_mm_per_rad": 5.312529941161166,
+          "angle_deg": -5.126953125,
+          "dx_mm": 0.34005708327207707,
+          "dy_mm": -0.020974965105809318,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 2,
+      "owners": [
+        "roller-02"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.10764992194374301,
+        "lower_mm": 0.10492479663435188,
+        "upper_mm": 0.107649931943743,
+        "evaluations": 205,
+        "slope_mm_per_rad": 5.312525872408208,
+        "angle_deg": -7.20703125,
+        "dx_mm": 0.07272710153334211,
+        "dy_mm": 0.05414474301694128,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.15163254202286325,
+          "lower_mm": 0.06352729455015245,
+          "upper_mm": 0.06847016828491365,
+          "evaluations": 93,
+          "slope_mm_per_rad": 5.312525872408208,
+          "angle_deg": 6.2109375,
+          "dx_mm": -0.06936692106661113,
+          "dy_mm": 0.00658807112260007,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.1462658238046437,
+          "lower_mm": 0.0582959766571905,
+          "upper_mm": 0.06328997977684298,
+          "evaluations": 101,
+          "slope_mm_per_rad": 5.312525872408208,
+          "angle_deg": -5.9765625,
+          "dx_mm": 0.14791289853678627,
+          "dy_mm": 0.012336232914648804,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.17837902492777324,
+          "lower_mm": 0.07984362999997481,
+          "upper_mm": 0.08480229770578257,
+          "evaluations": 131,
+          "slope_mm_per_rad": 5.312525872408208,
+          "angle_deg": -4.951171875,
+          "dx_mm": 0.0773154653294954,
+          "dy_mm": 0.06067964457720798,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 3,
+      "owners": [
+        "roller-03"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.13699517411415307,
+        "lower_mm": 0.1324951575269639,
+        "upper_mm": 0.13699518411415307,
+        "evaluations": 57,
+        "slope_mm_per_rad": 5.312530433007741,
+        "angle_deg": 4.1015625,
+        "dx_mm": -0.08481192996237774,
+        "dy_mm": 0.0118807195256867,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.23598820383076458,
+          "lower_mm": 0.08910912674797616,
+          "upper_mm": 0.09390201625210098,
+          "evaluations": 49,
+          "slope_mm_per_rad": 5.312530433007741,
+          "angle_deg": 2.51953125,
+          "dx_mm": -0.17807177193300355,
+          "dy_mm": 0.053371558140511866,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.13699517411415307,
+          "lower_mm": 0.13211183195142334,
+          "upper_mm": 0.13699518411415307,
+          "evaluations": 87,
+          "slope_mm_per_rad": 5.312530433007741,
+          "angle_deg": 4.1015625,
+          "dx_mm": -0.08481192996237774,
+          "dy_mm": 0.0118807195256867,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.242064989925467,
+          "lower_mm": 0.07616291234586775,
+          "upper_mm": 0.08108082749205098,
+          "evaluations": 41,
+          "slope_mm_per_rad": 5.312530433007741,
+          "angle_deg": 2.6953125,
+          "dx_mm": -0.2926528983584876,
+          "dy_mm": 0.07684722594629534,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 4,
+      "owners": [
+        "roller-04"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.08752100795110351,
+        "lower_mm": 0.08312748888069282,
+        "upper_mm": 0.08752101795110351,
+        "evaluations": 73,
+        "slope_mm_per_rad": 5.312539062041395,
+        "angle_deg": -0.87890625,
+        "dx_mm": 0.275474697951663,
+        "dy_mm": -0.02882281795884367,
+        "decision": "pass"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.18305491593780943,
+          "lower_mm": 0.051768235878108464,
+          "upper_mm": 0.056713323687396296,
+          "evaluations": 81,
+          "slope_mm_per_rad": 5.312539062041395,
+          "angle_deg": -3.3984375,
+          "dx_mm": 0.3245923448575661,
+          "dy_mm": -0.05082703775794073,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.2037056315703918,
+          "lower_mm": 0.060841171816149946,
+          "upper_mm": 0.06555301582426148,
+          "evaluations": 83,
+          "slope_mm_per_rad": 5.312539062041395,
+          "angle_deg": 6.533203125,
+          "dx_mm": 0.03724689910748427,
+          "dy_mm": -0.047285779527753036,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.08752100795110351,
+          "lower_mm": 0.08312748888069282,
+          "upper_mm": 0.08752101795110351,
+          "evaluations": 75,
+          "slope_mm_per_rad": 5.312539062041395,
+          "angle_deg": -0.87890625,
+          "dx_mm": 0.275474697951663,
+          "dy_mm": -0.02882281795884367,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 5,
+      "owners": [
+        "roller-05"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.09390777968981467,
+        "lower_mm": 0.08954172964296288,
+        "upper_mm": 0.09390778968981467,
+        "evaluations": 53,
+        "slope_mm_per_rad": 5.312552616159882,
+        "angle_deg": -0.908203125,
+        "dx_mm": 0.04755652413390782,
+        "dy_mm": 0.06625481517196619,
+        "decision": "pass"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.09735803821232736,
+          "lower_mm": 0.08817982484832261,
+          "upper_mm": 0.09269621020606694,
+          "evaluations": 55,
+          "slope_mm_per_rad": 5.312552616159882,
+          "angle_deg": -0.908203125,
+          "dx_mm": 0.03905690764840686,
+          "dy_mm": 0.06872280861599478,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.09390777968981467,
+          "lower_mm": 0.08894424620016583,
+          "upper_mm": 0.09390778968981467,
+          "evaluations": 55,
+          "slope_mm_per_rad": 5.312552616159882,
+          "angle_deg": -0.908203125,
+          "dx_mm": 0.04755652413390976,
+          "dy_mm": 0.06625481517196619,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.09735803821232736,
+          "lower_mm": 0.08824335052858008,
+          "upper_mm": 0.09269621020606694,
+          "evaluations": 53,
+          "slope_mm_per_rad": 5.312552616159882,
+          "angle_deg": -0.908203125,
+          "dx_mm": 0.0390569076484088,
+          "dy_mm": 0.06872280861599478,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 6,
+      "owners": [
+        "roller-06"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.1367234833864206,
+        "lower_mm": 0.13188857402179927,
+        "upper_mm": 0.1367234933864206,
+        "evaluations": 89,
+        "slope_mm_per_rad": 5.312512191194712,
+        "angle_deg": 2.607421875,
+        "dx_mm": 0.1124136928285126,
+        "dy_mm": -0.015203459469697478,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.22236738900555686,
+          "lower_mm": 0.1000181055705041,
+          "upper_mm": 0.10453455985987953,
+          "evaluations": 57,
+          "slope_mm_per_rad": 5.312512191194712,
+          "angle_deg": 2.607421875,
+          "dx_mm": -0.12063622516033104,
+          "dy_mm": 0.03693618744021343,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.1367234833864206,
+          "lower_mm": 0.13188857402179927,
+          "upper_mm": 0.1367234933864206,
+          "evaluations": 103,
+          "slope_mm_per_rad": 5.312512191194712,
+          "angle_deg": 2.607421875,
+          "dx_mm": 0.11241369282851327,
+          "dy_mm": -0.015203459469697478,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.22236738900555686,
+          "lower_mm": 0.1000181055705041,
+          "upper_mm": 0.10453455985987953,
+          "evaluations": 51,
+          "slope_mm_per_rad": 5.312512191194712,
+          "angle_deg": 2.607421875,
+          "dx_mm": -0.12063622516033073,
+          "dy_mm": 0.03693618744021343,
+          "decision": "fail"
+        }
+      ]
+    },
+    {
+      "roller": 7,
+      "owners": [
+        "roller-07"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.15056004687135882,
+        "lower_mm": 0.14581051674235257,
+        "upper_mm": 0.15056005687135882,
+        "evaluations": 93,
+        "slope_mm_per_rad": 5.312689172981487,
+        "angle_deg": 4.189453125,
+        "dx_mm": -0.19149182285385113,
+        "dy_mm": 0.0067717813070835575,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.27656684065644477,
+          "lower_mm": 0.10949661537799005,
+          "upper_mm": 0.11446883509583922,
+          "evaluations": 77,
+          "slope_mm_per_rad": 5.312689172981487,
+          "angle_deg": -5.0390625,
+          "dx_mm": 0.07219616495162451,
+          "dy_mm": -0.011530783593004301,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.15056004687135882,
+          "lower_mm": 0.14581051674235257,
+          "upper_mm": 0.15056005687135882,
+          "evaluations": 99,
+          "slope_mm_per_rad": 5.312689172981487,
+          "angle_deg": 4.189453125,
+          "dx_mm": -0.19149182285385113,
+          "dy_mm": 0.0067717813070835575,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.28237810715113554,
+          "lower_mm": 0.0895462026096216,
+          "upper_mm": 0.09439403014332998,
+          "evaluations": 95,
+          "slope_mm_per_rad": 5.312689172981487,
+          "angle_deg": -5.44921875,
+          "dx_mm": 0.17079269683154585,
+          "dy_mm": -0.01590105619813187,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 8,
+      "owners": [
+        "roller-08"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.15165660848468931,
+        "lower_mm": 0.1467762908574984,
+        "upper_mm": 0.1516566184846893,
+        "evaluations": 71,
+        "slope_mm_per_rad": 5.312689172981043,
+        "angle_deg": 3.28125,
+        "dx_mm": -0.15193101269115605,
+        "dy_mm": -0.002267982525317791,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.18691960093478244,
+          "lower_mm": 0.1355120543480287,
+          "upper_mm": 0.14038001550121765,
+          "evaluations": 55,
+          "slope_mm_per_rad": 5.312689172981043,
+          "angle_deg": 2.578125,
+          "dx_mm": -0.13887693848233956,
+          "dy_mm": 0.0025952278886798297,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.15165660848468931,
+          "lower_mm": 0.1467762908574984,
+          "upper_mm": 0.1516566184846893,
+          "evaluations": 71,
+          "slope_mm_per_rad": 5.312689172981043,
+          "angle_deg": 3.28125,
+          "dx_mm": -0.15193101269115605,
+          "dy_mm": -0.002267982525317791,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.18691960093478244,
+          "lower_mm": 0.1355120543480287,
+          "upper_mm": 0.14038001550121765,
+          "evaluations": 55,
+          "slope_mm_per_rad": 5.312689172981043,
+          "angle_deg": 2.578125,
+          "dx_mm": -0.13887693848233987,
+          "dy_mm": 0.0025952278886798297,
+          "decision": "fail"
+        }
+      ]
+    },
+    {
+      "roller": 9,
+      "owners": [
+        "roller-09"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.11016080476432144,
+        "lower_mm": 0.10520762728414534,
+        "upper_mm": 0.11016081476432144,
+        "evaluations": 209,
+        "slope_mm_per_rad": 5.312512191194323,
+        "angle_deg": -7.08984375,
+        "dx_mm": 0.10097892970426242,
+        "dy_mm": 0.0518591799303163,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.158205096429338,
+          "lower_mm": 0.06421623990126402,
+          "upper_mm": 0.06918698926112926,
+          "evaluations": 93,
+          "slope_mm_per_rad": 5.312512191194323,
+          "angle_deg": 6.26953125,
+          "dx_mm": -0.05416676852009672,
+          "dy_mm": 0.00018910028898488918,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.1505672985926818,
+          "lower_mm": 0.05679810362844216,
+          "upper_mm": 0.061758696879448634,
+          "evaluations": 103,
+          "slope_mm_per_rad": 5.312512191194323,
+          "angle_deg": -5.91796875,
+          "dx_mm": 0.16311960291545932,
+          "dy_mm": 0.008179339733148439,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.18830436824884345,
+          "lower_mm": 0.07988691897908917,
+          "upper_mm": 0.08484588712621305,
+          "evaluations": 133,
+          "slope_mm_per_rad": 5.312512191194323,
+          "angle_deg": -4.951171875,
+          "dx_mm": 0.0778637303539883,
+          "dy_mm": 0.06078343972769318,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 10,
+      "owners": [
+        "roller-10"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.11302257092503787,
+        "lower_mm": 0.10805850397059187,
+        "upper_mm": 0.11302258092503786,
+        "evaluations": 221,
+        "slope_mm_per_rad": 5.312643824256241,
+        "angle_deg": 7.3828125,
+        "dx_mm": -0.02673258848605481,
+        "dy_mm": 0.04485839863768071,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.1683716491009779,
+          "lower_mm": 0.0607465586204234,
+          "upper_mm": 0.0656919151512208,
+          "evaluations": 97,
+          "slope_mm_per_rad": 5.312643824256241,
+          "angle_deg": -6.03515625,
+          "dx_mm": 0.12747924370209507,
+          "dy_mm": -0.013730524542564737,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.1682064220433066,
+          "lower_mm": 0.0609485210818181,
+          "upper_mm": 0.06594793333839016,
+          "evaluations": 111,
+          "slope_mm_per_rad": 5.312643824256241,
+          "angle_deg": -6.416015625,
+          "dx_mm": 0.09801189286597922,
+          "dy_mm": -0.012037008141250638,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.17634973465620973,
+          "lower_mm": 0.0876443388609462,
+          "upper_mm": 0.09258654421637674,
+          "evaluations": 131,
+          "slope_mm_per_rad": 5.312643824256241,
+          "angle_deg": -5.2734375,
+          "dx_mm": 0.0028240252057510906,
+          "dy_mm": 0.05040232201203665,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 11,
+      "owners": [
+        "roller-11"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.14226412201306005,
+        "lower_mm": 0.13782568428013528,
+        "upper_mm": 0.14226413201306004,
+        "evaluations": 69,
+        "slope_mm_per_rad": 5.312922693889557,
+        "angle_deg": 4.21875,
+        "dx_mm": -0.09390865713526375,
+        "dy_mm": 0.01897074485132677,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.23033404229753884,
+          "lower_mm": 0.08931106712322112,
+          "upper_mm": 0.09388488849115634,
+          "evaluations": 45,
+          "slope_mm_per_rad": 5.312922693889557,
+          "angle_deg": 2.666015625,
+          "dx_mm": -0.1831406050786305,
+          "dy_mm": 0.051886901840877186,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.14226412201306005,
+          "lower_mm": 0.13796650715703423,
+          "upper_mm": 0.14226413201306004,
+          "evaluations": 111,
+          "slope_mm_per_rad": 5.312922693889557,
+          "angle_deg": 4.21875,
+          "dx_mm": -0.09390865713526375,
+          "dy_mm": 0.01897074485132677,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.24262864878238233,
+          "lower_mm": 0.07770540546789124,
+          "upper_mm": 0.0815902820063093,
+          "evaluations": 39,
+          "slope_mm_per_rad": 5.312922693889557,
+          "angle_deg": 2.666015625,
+          "dx_mm": -0.2721949765997973,
+          "dy_mm": 0.07171345814484553,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 14,
+      "owners": [
+        "roller-14"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.16134662250456522,
+        "lower_mm": 0.15656182455814788,
+        "upper_mm": 0.1613466325045652,
+        "evaluations": 75,
+        "slope_mm_per_rad": 5.312922693888421,
+        "angle_deg": 3.896484375,
+        "dx_mm": -0.1118679914935149,
+        "dy_mm": -0.014767278222103997,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.2766346064660947,
+          "lower_mm": 0.10305061674203761,
+          "upper_mm": 0.10310045964508158,
+          "evaluations": 89,
+          "slope_mm_per_rad": 5.312922693888421,
+          "angle_deg": 2.435302734375,
+          "dx_mm": -0.3508114007041234,
+          "dy_mm": 0.06047404881505436,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.16134662250456522,
+          "lower_mm": 0.1565780391505343,
+          "upper_mm": 0.1613466325045652,
+          "evaluations": 87,
+          "slope_mm_per_rad": 5.312922693888421,
+          "angle_deg": 3.896484375,
+          "dx_mm": -0.1118679914935149,
+          "dy_mm": -0.014767278222103997,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.28544822476210463,
+          "lower_mm": 0.10032447445705168,
+          "upper_mm": 0.10036694196403056,
+          "evaluations": 71,
+          "slope_mm_per_rad": 5.312922693888421,
+          "angle_deg": 2.366180419921875,
+          "dx_mm": -0.374358590287156,
+          "dy_mm": 0.06847064190975694,
+          "decision": "fail"
+        }
+      ]
+    },
+    {
+      "roller": 15,
+      "owners": [
+        "roller-15"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.15025426891637572,
+        "lower_mm": 0.14581239447069058,
+        "upper_mm": 0.15025427891637572,
+        "evaluations": 69,
+        "slope_mm_per_rad": 5.312643824256241,
+        "angle_deg": -3.33984375,
+        "dx_mm": 0.18841497390775394,
+        "dy_mm": 0.002813470466618284,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.16907938216290574,
+          "lower_mm": 0.13596515476185903,
+          "upper_mm": 0.13992777959202402,
+          "evaluations": 51,
+          "slope_mm_per_rad": 5.312643824256241,
+          "angle_deg": -3.10546875,
+          "dx_mm": 0.12464070199629608,
+          "dy_mm": -0.02210876689039054,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.34696612343569555,
+          "lower_mm": 0.04309798578491693,
+          "upper_mm": 0.047194222790692804,
+          "evaluations": 47,
+          "slope_mm_per_rad": 5.312643824256241,
+          "angle_deg": 3.076171875,
+          "dx_mm": 0.07961830064328491,
+          "dy_mm": -0.06929981166392096,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.3378074983482797,
+          "lower_mm": 0.022561572818173364,
+          "upper_mm": 0.0275468612165169,
+          "evaluations": 53,
+          "slope_mm_per_rad": 5.312643824256241,
+          "angle_deg": 1.845703125,
+          "dx_mm": 0.1035429390087701,
+          "dy_mm": -0.07057947352975091,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 16,
+      "owners": [
+        "roller-16"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.0928519346922787,
+        "lower_mm": 0.0885948876692961,
+        "upper_mm": 0.0928519446922787,
+        "evaluations": 49,
+        "slope_mm_per_rad": 5.312922693889557,
+        "angle_deg": -1.083984375,
+        "dx_mm": 0.025482579810246042,
+        "dy_mm": 0.06644919295532326,
+        "decision": "pass"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.0928519346922787,
+          "lower_mm": 0.088263151743039,
+          "upper_mm": 0.0928519446922787,
+          "evaluations": 55,
+          "slope_mm_per_rad": 5.312922693889557,
+          "angle_deg": -1.083984375,
+          "dx_mm": 0.02548257981024582,
+          "dy_mm": 0.06644919295532326,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.09429687895248584,
+          "lower_mm": 0.08736651150394532,
+          "upper_mm": 0.0923439945412961,
+          "evaluations": 51,
+          "slope_mm_per_rad": 5.312922693889557,
+          "angle_deg": -1.083984375,
+          "dx_mm": 0.021925485794094923,
+          "dy_mm": 0.0674941123076156,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.09429687895248584,
+          "lower_mm": 0.0873921468113159,
+          "upper_mm": 0.0923439945412961,
+          "evaluations": 55,
+          "slope_mm_per_rad": 5.312922693889557,
+          "angle_deg": -1.083984375,
+          "dx_mm": 0.021925485794096256,
+          "dy_mm": 0.0674941123076156,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 18,
+      "owners": [
+        "roller-18"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.02803484587343341,
+        "lower_mm": 0.023319484559744332,
+        "upper_mm": 0.028034855873433413,
+        "evaluations": 51,
+        "slope_mm_per_rad": 5.312825217003516,
+        "angle_deg": 0.263671875,
+        "dx_mm": -0.05895295192793637,
+        "dy_mm": -0.010803282730686092,
+        "decision": "pass"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.02803484587343341,
+          "lower_mm": 0.023319484559744332,
+          "upper_mm": 0.028034855873433413,
+          "evaluations": 63,
+          "slope_mm_per_rad": 5.312825217003516,
+          "angle_deg": 0.263671875,
+          "dx_mm": -0.05895295192793659,
+          "dy_mm": -0.010803282730686092,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.032096377290194766,
+          "lower_mm": 0.02202356183341805,
+          "upper_mm": 0.026634749681025367,
+          "evaluations": 55,
+          "slope_mm_per_rad": 5.312825217003516,
+          "angle_deg": 0.380859375,
+          "dx_mm": -0.0613316734469197,
+          "dy_mm": -0.01260550121014603,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.03125485613976409,
+          "lower_mm": 0.021966550314921698,
+          "upper_mm": 0.02681020003535923,
+          "evaluations": 47,
+          "slope_mm_per_rad": 5.312825217003516,
+          "angle_deg": 0.3515625,
+          "dx_mm": -0.06073719923140353,
+          "dy_mm": -0.012320193491095921,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 19,
+      "owners": [
+        "roller-19"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.1388749421529667,
+        "lower_mm": 0.1339110295490305,
+        "upper_mm": 0.1388749521529667,
+        "evaluations": 57,
+        "slope_mm_per_rad": 5.312922693888421,
+        "angle_deg": 4.1015625,
+        "dx_mm": -0.09087239826675397,
+        "dy_mm": 0.010933012270061937,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.23601092296253867,
+          "lower_mm": 0.0918713539979536,
+          "upper_mm": 0.09638644559409487,
+          "evaluations": 49,
+          "slope_mm_per_rad": 5.312922693888421,
+          "angle_deg": 2.51953125,
+          "dx_mm": -0.16999548484671922,
+          "dy_mm": 0.0495028309423482,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.1388749421529667,
+          "lower_mm": 0.1339110295490305,
+          "upper_mm": 0.1388749521529667,
+          "evaluations": 93,
+          "slope_mm_per_rad": 5.312922693888421,
+          "angle_deg": 4.1015625,
+          "dx_mm": -0.09087239826675397,
+          "dy_mm": 0.010933012270061937,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.24452707265754192,
+          "lower_mm": 0.0779738959022514,
+          "upper_mm": 0.08209525513184085,
+          "evaluations": 43,
+          "slope_mm_per_rad": 5.312922693888421,
+          "angle_deg": 2.6953125,
+          "dx_mm": -0.2987282565437933,
+          "dy_mm": 0.0766325029090229,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 20,
+      "owners": [
+        "roller-20"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.08781568722891286,
+        "lower_mm": 0.08337456568511394,
+        "upper_mm": 0.08781569722891286,
+        "evaluations": 91,
+        "slope_mm_per_rad": 5.312785976238394,
+        "angle_deg": -1.025390625,
+        "dx_mm": 0.2964419940287369,
+        "dy_mm": 0.005208533643189739,
+        "decision": "pass"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.16377850773473313,
+          "lower_mm": 0.04921840865726357,
+          "upper_mm": 0.05419917739041497,
+          "evaluations": 91,
+          "slope_mm_per_rad": 5.312785976238394,
+          "angle_deg": -3.779296875,
+          "dx_mm": 0.34690538795350734,
+          "dy_mm": -0.02398256050528147,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.17781322407313205,
+          "lower_mm": 0.05090508569617886,
+          "upper_mm": 0.055883361883389666,
+          "evaluations": 85,
+          "slope_mm_per_rad": 5.312785976238394,
+          "angle_deg": 7.353515625,
+          "dx_mm": 0.10273459489204256,
+          "dy_mm": -0.01901900895306774,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.08781568722891286,
+          "lower_mm": 0.08337456568511394,
+          "upper_mm": 0.08781569722891286,
+          "evaluations": 93,
+          "slope_mm_per_rad": 5.312785976238394,
+          "angle_deg": -1.025390625,
+          "dx_mm": 0.2964419940287369,
+          "dy_mm": 0.005208533643189739,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 21,
+      "owners": [
+        "roller-21"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.03726041451597162,
+        "lower_mm": 0.03264670713901286,
+        "upper_mm": 0.03726042451597162,
+        "evaluations": 49,
+        "slope_mm_per_rad": 5.313482326731353,
+        "angle_deg": 0.380859375,
+        "dx_mm": -0.077656947968893,
+        "dy_mm": -0.01825643702911428,
+        "decision": "pass"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.03726041451597162,
+          "lower_mm": 0.03264670713901286,
+          "upper_mm": 0.03726042451597162,
+          "evaluations": 63,
+          "slope_mm_per_rad": 5.313482326731353,
+          "angle_deg": 0.380859375,
+          "dx_mm": -0.077656947968897,
+          "dy_mm": -0.01825643702911428,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.03726041451597162,
+          "lower_mm": 0.03236851099407861,
+          "upper_mm": 0.03726042451597162,
+          "evaluations": 61,
+          "slope_mm_per_rad": 5.313482326731353,
+          "angle_deg": 0.380859375,
+          "dx_mm": -0.07765694796889644,
+          "dy_mm": -0.01825643702911428,
+          "decision": "pass"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.03726041451597162,
+          "lower_mm": 0.03264670713901286,
+          "upper_mm": 0.03726042451597162,
+          "evaluations": 49,
+          "slope_mm_per_rad": 5.313482326731353,
+          "angle_deg": 0.380859375,
+          "dx_mm": -0.07765694796889311,
+          "dy_mm": -0.01825643702911428,
+          "decision": "pass"
+        }
+      ]
+    },
+    {
+      "roller": 22,
+      "owners": [
+        "roller-22"
+      ],
+      "full": {
+        "columns_mm": [
+          -8,
+          -4,
+          -1,
+          0,
+          1,
+          4,
+          8
+        ],
+        "full_witness_peak_mm": 0.14924364448892646,
+        "lower_mm": 0.14460803794816635,
+        "upper_mm": 0.14924365448892646,
+        "evaluations": 65,
+        "slope_mm_per_rad": 5.313112600847643,
+        "angle_deg": 3.3984375,
+        "dx_mm": -0.1768922498556207,
+        "dy_mm": 0.002366856592679767,
+        "decision": "fail"
+      },
+      "reduced": [
+        {
+          "columns_mm": [
+            -8.0,
+            -4.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.1988097874369732,
+          "lower_mm": 0.12388151831317666,
+          "upper_mm": 0.1288241525690959,
+          "evaluations": 53,
+          "slope_mm_per_rad": 5.313112600847643,
+          "angle_deg": 2.578125,
+          "dx_mm": -0.2152942476271371,
+          "dy_mm": 0.02090773806476598,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            -1.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.14924364448892646,
+          "lower_mm": 0.14460803794816635,
+          "upper_mm": 0.14924365448892646,
+          "evaluations": 69,
+          "slope_mm_per_rad": 5.313112600847643,
+          "angle_deg": 3.3984375,
+          "dx_mm": -0.1768922498556207,
+          "dy_mm": 0.002366856592679767,
+          "decision": "fail"
+        },
+        {
+          "columns_mm": [
+            -8.0,
+            0.0,
+            1.0,
+            4.0,
+            8.0
+          ],
+          "full_witness_peak_mm": 0.1988097874369732,
+          "lower_mm": 0.12388151831317666,
+          "upper_mm": 0.1288241525690959,
+          "evaluations": 51,
+          "slope_mm_per_rad": 5.313112600847643,
+          "angle_deg": 2.578125,
+          "dx_mm": -0.2152942476271371,
+          "dy_mm": 0.02090773806476598,
+          "decision": "fail"
+        }
+      ]
+    }
+  ],
+  "scope": "Static WEB 400. Same scene, previously unused rollers for column selection. Require all 21 exact owners. Compare three frozen subsets with full refits."
+}

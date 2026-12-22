@@ -509,3 +509,5 @@ WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-
 [Missing depth columns](pai-2-compression.md#missing-depth-columns) changed six of 21 single omissions on exact-name patches from failure to pass. This is offline sensitivity analysis of WEB 400.
 
 [Minimum common columns](pai-2-compression.md#minimum-common-depth-columns) preserved rejection with 15 rays per exact-name roller on archived WEB 400. The suffix control needed separate coverage.
+
+[Transfer to 20 remaining rollers](pai-2-compression.md#transfer-to-remaining-rollers) showed that every reduced set missed at least six of 14 full-fit failures. Same WEB 400 export, no new report.

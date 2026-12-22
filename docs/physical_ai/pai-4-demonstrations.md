@@ -2156,3 +2156,17 @@ We replayed the hold from the archived 250 g compensation trial. The simulated l
 Late correction eliminated all 28 integral-cap events and left 6.201 N·m of torque headroom. The smaller early error coincided with higher speed. Both trials starting with a mass underestimate missed the 72-command deadline. No payload estimation or physical measurement entered this comparison.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_reset_recovery` for the [hold intervention and outbound digest](embodiment-behavior-clone-detour-reset-recovery-v1.json).
+
+### Payload identification from one command
+
+Can the controller infer the load before reaching the hold? We used the first applied torque, the initial joint state and the next six joint positions, separated by one 48 Hz interval (20.83 ms). For each candidate point mass we integrated four midpoint steps at 192 Hz and minimized the squared position residual. A 16-point scan from 100 to 400 g preceded local refinement. Each fit used 25 forward evaluations. The 275 g reference entered scoring after fitting.
+
+| Position bin | Estimate (g) | Signed error (g) |
+| --- | ---: | ---: |
+| Unrounded | 274.999998 | −0.000002 |
+| 0.1 mrad | 275.702 | +0.702 |
+| 1 mrad | 269.317 | −5.683 |
+
+Both position samples used the same zero-origin grid. Initial velocity and applied torque remained exact. The estimator and plant share a rigid model, so the unrounded result checks numerical consistency. The observation interval gives no bound on computation time. These trials do not establish real-time feasibility, hardware accuracy or release after compensation.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_first_fit` for [observations and fitted residuals](embodiment-behavior-clone-detour-first-fit-v1.json).

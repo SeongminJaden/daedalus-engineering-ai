@@ -16233,3 +16233,17 @@ A passing fit remains feasible after removing any subset of its observations. Si
 Adding any one of −4, −1 or 0 mm restored rejection at 0.1 mm on all three exact-name patches. Each minimum uses 15 rays instead of 21, with all three axial offsets retained per column. The suffix control 12 admitted a fit on every five-column minimum. Including that control requires at least six columns and omitting −1 mm alone suffices.
 
 These minima describe the archived WEB 400 depths and fixed candidate locations. They give no guarantee for new exports. Run `python -m scripts.workcell_roller_minimum artifacts/beta/complex-workcell-001` for the [subset bounds and witnesses](workcell-roller-minimum-v1.json).
+
+### Transfer to remaining rollers
+
+We froze the three five-column sets before fitting the remaining 20 rollers in WEB 400. All 21 source and export rays on each patch had finite depth and the expected owner. The full fit exceeded 0.1 mm on 14 patches. All six full passes remained passes after subsampling.
+
+| Fifth column added to −8, +1, +4, +8 mm | Full failures detected | Full failures missed |
+| --- | ---: | ---: |
+| −4 mm | 8/14 | 6 |
+| −1 mm | 8/14 | 6 |
+| 0 mm | 4/14 | 10 |
+
+All three subsets missed rollers 2, 9 and 10. The minimal sets selected on rollers 13, 17 and 23 lost sensitivity even within the same scene. Keep all 21 rays for the primary decision. The full fit supplies a geometric reference, without independent physical validation.
+
+Run `python -m scripts.workcell_roller_transfer artifacts/beta/complex-workcell-001` for [full and reduced fits](workcell-roller-transfer-v1.json).

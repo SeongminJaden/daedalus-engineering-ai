@@ -1590,3 +1590,5 @@ The [controller and memory matrix](embodiment-behavior-clone-detour-integral-mat
 The [payload intervention](embodiment-behavior-clone-detour-reset-payload-v1.json) separates simulated load from controller compensation. Retain the timeout and integral-cap events alongside the successful reset in the same development split.
 
 The [hold correction record](embodiment-behavior-clone-detour-reset-recovery-v1.json) hashes the reused outbound evidence. Count the shared prefix once when calculating independent trajectory counts.
+
+The [first-command estimates](embodiment-behavior-clone-detour-first-fit-v1.json) record observation digests, encoder increments and scoring mass separately. The three rows derive from one trajectory. Use only the observation fields for fitting.
