@@ -330,3 +330,9 @@ Reproduce with `python -m projects.manipulator.embodiment_heldout_normalization`
 ### Published actuator data for the development shoulder
 
 Across the three short-arm wall variants, joint 2 demanded the highest peak torque, from 3.787 to 4.147 N·m. The [shoulder actuator audit](development-shoulder-actuator-audit.md) compares those output-side requirements with one manufacturer’s integrated actuator specification and dimensioned drawing. It preserves the distinct speed and torque peak times and records which thermal, inertial, mounting and control inputs remain open.
+
+### Loaded holding torque at the held-out beam poses
+
+At the 42 accepted design/policy/site records from the bench transfer, a 250 g TCP point load and the arm’s own weight leave positive margins against the registered illustrative 10 N·m limits on all six joints. The limiting record is the teacher’s third site on the long 4 mm forearm: shoulder holding torque magnitude is 5.1604 N·m, leaving 4.8396 N·m. At the same site the long 2 mm forearm retains 5.4192 N·m. At each accepted pose the elbow result agrees with the archived independent projection of the forearm root wrench within 10⁻¹⁰ N·m. The 30 unreachable records retain null loads. This reuse of static synthetic poses supplies neither a continuous-duty rating nor evidence of loaded tracking. [Six-joint signed holding torques and margins](embodiment-heldout-holding-torque-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_heldout_holding_torque`.
